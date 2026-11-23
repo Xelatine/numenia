@@ -16,6 +16,7 @@ from s5_common import columns_mycelia
 from repaired_mycelia import build_repaired, load_brain, teacher_parts
 from dense_model import load_dense_donor
 from micro_dense import DenseTransformer
+from s9_demo import append as append_s9
 
 BENCH_DIR = LAB / "s8"
 DONORS_DIR = BENCH_DIR / "donors"
@@ -360,7 +361,9 @@ def main():
     lines.append("Le chat NUMENIA (`/api/status`) confirme la voix NUMENIA avec le génome chargé")
     lines.append("(532 nœuds, step 56).")
     lines.append("")
-    lines.append("*Démo générée par `scripts/lab/showcase.py` — S8-REPAIR-AD.*")
+    append_s9(lines)
+
+    lines.append("*Démo générée par `scripts/lab/showcase.py` — S8-REPAIR-AD, sections S9.*")
     lines.append("")
     
     OUT.write_text("\n".join(lines), encoding="utf-8")

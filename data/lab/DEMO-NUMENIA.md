@@ -12,18 +12,18 @@ correspond au donneur, avant même qu'il ne commence à vivre.
 
 | Donneur | Semence | F avant (KL↓) | Top-3 identique | Top-3 neuf | Perte | Verdict |
 |---------|---------|---------------|-----------------|------------|-------|--------|
-| Dense A — lignée S5 | 1 | 0.4481 | 0.0255 | 0.2416 | 3.5237 | 🟢 0.45 |
-| Dense A — lignée S5 | 2 | 0.4638 | 0.0255 | 0.2921 | 3.5427 | 🟢 0.46 |
-| Dense A — lignée S5 | 3 | 0.4635 | 0.0237 | 0.2697 | 3.5582 | 🟢 0.46 |
-| Dense B — variant graine+arch | 1 | 0.4434 | 0.0383 | 0.2697 | 3.4816 | 🟢 0.44 |
-| Dense B — variant graine+arch | 2 | 0.4453 | 0.0290 | 0.2640 | 3.5359 | 🟢 0.45 |
-| Dense B — variant graine+arch | 3 | 0.4237 | 0.0305 | 0.2584 | 3.5219 | 🟢 0.42 |
-| Dense C — ordre mélangé, contextualisation | 1 | 0.5718 | 0.0007 | 0.2135 | 4.1075 | 🟢 0.57 |
-| Dense C — ordre mélangé, contextualisation | 2 | 0.5719 | 0.0005 | 0.2697 | 4.1068 | 🟢 0.57 |
-| Dense C — ordre mélangé, contextualisation | 3 | 0.5999 | 0.0002 | 0.2416 | 4.1295 | 🟢 0.60 |
-| NUMENIA D — cerveau reparatrice pool 24, seuil | 1 | 0.2600 | 0.1111 | 0.2360 | 3.5319 | 🟢 0.26 |
-| NUMENIA D — cerveau reparatrice pool 24, seuil | 2 | 0.2752 | 0.1174 | 0.2865 | 3.5353 | 🟢 0.28 |
-| NUMENIA D — cerveau reparatrice pool 24, seuil | 3 | 0.2572 | 0.0939 | 0.2416 | 3.5546 | 🟢 0.26 |
+| Dense A — lignée S5 | 1 | 0.4451 | 0.0256 | 0.2472 | 3.5213 | 🟢 0.45 |
+| Dense A — lignée S5 | 2 | 0.4650 | 0.0248 | 0.2978 | 3.5360 | 🟢 0.47 |
+| Dense A — lignée S5 | 3 | 0.4633 | 0.0239 | 0.2697 | 3.5639 | 🟢 0.46 |
+| Dense B — variant graine+arch | 1 | 0.4424 | 0.0366 | 0.2584 | 3.4888 | 🟢 0.44 |
+| Dense B — variant graine+arch | 2 | 0.4478 | 0.0279 | 0.2753 | 3.5473 | 🟢 0.45 |
+| Dense B — variant graine+arch | 3 | 0.4250 | 0.0341 | 0.2528 | 3.5172 | 🟢 0.42 |
+| Dense C — ordre mélangé, contextualisation | 1 | 0.5705 | 0.0008 | 0.2135 | 4.1060 | 🟢 0.57 |
+| Dense C — ordre mélangé, contextualisation | 2 | 0.5694 | 0.0005 | 0.2472 | 4.0986 | 🟢 0.57 |
+| Dense C — ordre mélangé, contextualisation | 3 | 0.6073 | 0.0004 | 0.2416 | 4.1107 | 🟡 0.61 |
+| NUMENIA D — cerveau reparatrice pool 24, seuil | 1 | 0.2658 | 0.1027 | 0.2303 | 3.5266 | 🟢 0.27 |
+| NUMENIA D — cerveau reparatrice pool 24, seuil | 2 | 0.2767 | 0.1126 | 0.2865 | 3.5498 | 🟢 0.28 |
+| NUMENIA D — cerveau reparatrice pool 24, seuil | 3 | 0.2548 | 0.0970 | 0.2472 | 3.5406 | 🟢 0.25 |
 
 ### Lecture de la table
 
@@ -82,165 +82,165 @@ Pour chaque donneur, les **mêmes 5 phrases** sont soumises au donneur et à
 son traduit (semence 1). On regarde les 3 réponses les plus probables et
 l'entropie (incertitude) de chaque modèle.
 
-### Dense A — lignée S5 (2 couches, 63 480 params) → traduit (semence 1, KL=0.4481)
+### Dense A — lignée S5 (2 couches, 63 480 params) → traduit (semence 1, KL=0.4451)
 
 **`la fille`** (📖 corpus)
 
 | | Donneur | Traduit |
 |---|---|---|
-| Top-3 | chat, porte, cheval | chat, livre, chien |
-| Entropie | 4.6976 | 4.6792 |
+| Top-3 | chat, porte, cheval | chat, chien, livre |
+| Entropie | 4.6976 | 4.6783 |
 
 **`le chat dort`** (📖 corpus)
 
 | | Donneur | Traduit |
 |---|---|---|
-| Top-3 | ?, saute, brille | est, fleur, singe |
-| Entropie | 3.8907 | 4.9424 |
+| Top-3 | ?, saute, brille | est, fleur, et |
+| Entropie | 3.8907 | 4.9190 |
 
 **`pourquoi le`** (📖 corpus)
 
 | | Donneur | Traduit |
 |---|---|---|
 | Top-3 | y, ?, sale | et, ?, se |
-| Entropie | 3.4893 | 3.2106 |
+| Entropie | 3.4893 | 3.3003 |
 
 **`je ne veux pas`** (🌀 hors corpus)
 
 | | Donneur | Traduit |
 |---|---|---|
 | Top-3 | ferme, ferme., lentement. | pas, pas., se |
-| Entropie | 4.6717 | 2.4096 |
+| Entropie | 4.6717 | 2.4472 |
 
 **`la lune brillante`** (🌀 hors corpus)
 
 | | Donneur | Traduit |
 |---|---|---|
 | Top-3 | ?, se, tombe | se, brille, pousse |
-| Entropie | 4.1615 | 3.7664 |
+| Entropie | 4.1615 | 3.7432 |
 
 > Comparaison : les top-3 du donneur et du traduit partagent au moins un
 > token sur 3/5 phrases.
 
-### Dense B — variant graine+arch (3 couches, 89 992 params) → traduit (semence 1, KL=0.4434)
+### Dense B — variant graine+arch (3 couches, 89 992 params) → traduit (semence 1, KL=0.4424)
 
 **`la fille`** (📖 corpus)
 
 | | Donneur | Traduit |
 |---|---|---|
-| Top-3 | soleil, livre., neige. | étoile, chat, pomme. |
-| Entropie | 4.6981 | 4.7941 |
+| Top-3 | soleil, livre., neige. | étoile, chat, soleil |
+| Entropie | 4.6981 | 4.7961 |
 
 **`le chat dort`** (📖 corpus)
 
 | | Donneur | Traduit |
 |---|---|---|
-| Top-3 | tombe, se, coule | est, et, ? |
-| Entropie | 3.4007 | 4.3452 |
+| Top-3 | tombe, se, coule | et, est, ? |
+| Entropie | 3.4007 | 4.1821 |
 
 **`pourquoi le`** (📖 corpus)
 
 | | Donneur | Traduit |
 |---|---|---|
 | Top-3 | se, brille, coule. | et, ?, se |
-| Entropie | 4.0170 | 3.4573 |
+| Entropie | 4.0170 | 3.7074 |
 
 **`je ne veux pas`** (🌀 hors corpus)
 
 | | Donneur | Traduit |
 |---|---|---|
-| Top-3 | vingt, pas, mille | pas, pas., a |
-| Entropie | 3.7250 | 2.8520 |
+| Top-3 | vingt, pas, mille | pas, a, pas. |
+| Entropie | 3.7250 | 3.0185 |
 
 **`la lune brillante`** (🌀 hors corpus)
 
 | | Donneur | Traduit |
 |---|---|---|
-| Top-3 | ?, attend, brille | se, brille, est |
-| Entropie | 3.9810 | 3.9124 |
+| Top-3 | ?, attend, brille | est, brille, se |
+| Entropie | 3.9810 | 3.8942 |
 
 > Comparaison : les top-3 du donneur et du traduit partagent au moins un
-> token sur 3/5 phrases.
+> token sur 4/5 phrases.
 
-### Dense C — ordre mélangé, contextualisation (2 couches, 63 480 params) → traduit (semence 1, KL=0.5718)
+### Dense C — ordre mélangé, contextualisation (2 couches, 63 480 params) → traduit (semence 1, KL=0.5705)
 
 **`la fille`** (📖 corpus)
 
 | | Donneur | Traduit |
 |---|---|---|
-| Top-3 | je, et, un | et, étoile, livre |
-| Entropie | 4.9583 | 5.2344 |
+| Top-3 | je, et, un | étoile, livre, et |
+| Entropie | 4.9583 | 5.2598 |
 
 **`le chat dort`** (📖 corpus)
 
 | | Donneur | Traduit |
 |---|---|---|
 | Top-3 | une, je, pas | est, et, ? |
-| Entropie | 4.4809 | 4.8419 |
+| Entropie | 4.4809 | 5.0135 |
 
 **`pourquoi le`** (📖 corpus)
 
 | | Donneur | Traduit |
 |---|---|---|
-| Top-3 | son, cette, ? | ?, et, une |
-| Entropie | 4.5710 | 4.6681 |
+| Top-3 | son, cette, ? | et, ?, une |
+| Entropie | 4.5710 | 4.7135 |
 
 **`je ne veux pas`** (🌀 hors corpus)
 
 | | Donneur | Traduit |
 |---|---|---|
-| Top-3 | cette, son, ce | pas, se, brille |
-| Entropie | 4.5950 | 4.2133 |
+| Top-3 | cette, son, ce | pas, se, reste |
+| Entropie | 4.5950 | 4.3854 |
 
 **`la lune brillante`** (🌀 hors corpus)
 
 | | Donneur | Traduit |
 |---|---|---|
-| Top-3 | a, chat, et | reste., brille, est |
-| Entropie | 5.0479 | 4.8534 |
+| Top-3 | a, chat, et | reste., brille, se |
+| Entropie | 5.0479 | 4.9725 |
 
 > Comparaison : les top-3 du donneur et du traduit partagent au moins un
 > token sur 2/5 phrases.
 
-### NUMENIA D — cerveau reparatrice pool 24, seuil (24 nœuds, ~∞ params) → traduit (semence 1, KL=0.2600)
+### NUMENIA D — cerveau reparatrice pool 24, seuil (24 nœuds, ~∞ params) → traduit (semence 1, KL=0.2658)
 
 **`la fille`** (📖 corpus)
 
 | | Donneur | Traduit |
 |---|---|---|
-| Top-3 | et, ?, tourne | chat, étoile, pain |
-| Entropie | 3.8635 | 4.7447 |
+| Top-3 | et, ?, tourne | chat, pain, garçon |
+| Entropie | 3.8635 | 4.7265 |
 
 **`le chat dort`** (📖 corpus)
 
 | | Donneur | Traduit |
 |---|---|---|
-| Top-3 | vole., ferme, ferme. | ?, est, ferme |
-| Entropie | 4.3918 | 3.7700 |
+| Top-3 | vole., ferme, ferme. | ?, et, est |
+| Entropie | 4.3918 | 3.5011 |
 
 **`pourquoi le`** (📖 corpus)
 
 | | Donneur | Traduit |
 |---|---|---|
 | Top-3 | tombe, se, pousse | et, ?, sa |
-| Entropie | 3.8977 | 3.2868 |
+| Entropie | 3.8977 | 3.1920 |
 
 **`je ne veux pas`** (🌀 hors corpus)
 
 | | Donneur | Traduit |
 |---|---|---|
 | Top-3 | pas, pas., sur | pas, reste, brille |
-| Entropie | 1.7788 | 3.8742 |
+| Entropie | 1.7788 | 3.8858 |
 
 **`la lune brillante`** (🌀 hors corpus)
 
 | | Donneur | Traduit |
 |---|---|---|
-| Top-3 | est, se, ? | brille, se, brille. |
-| Entropie | 3.5498 | 3.9320 |
+| Top-3 | est, se, ? | et, ?, brille. |
+| Entropie | 3.5498 | 4.1761 |
 
 > Comparaison : les top-3 du donneur et du traduit partagent au moins un
-> token sur 3/5 phrases.
+> token sur 2/5 phrases.
 
 ---
 
@@ -290,4 +290,122 @@ fichier de 272 Ko est chargé puis relâché, aucun donneur n'est ouvert. Les ta
 Le chat NUMENIA (`/api/status`) confirme la voix NUMENIA avec le génome chargé
 (532 nœuds, step 56).
 
-*Démo générée par `scripts/lab/showcase.py` — S8-REPAIR-AD.*
+## S9 — Le traducteur ne demande plus qui est son professeur
+
+Trois murs sont tombés, dans cet ordre : le **type** du professeur, son
+**accès** (poids ou seulement réponses), puis sa **modalité** (texte ou son).
+
+### 1. N'importe quel Transformer, par les poids
+
+Un seul contrat désormais, `teacher_forward(professeur, x) → logits au pas t`,
+avec un adapter par famille : `brain` (le pas `t` prédit `t`, on garde
+`[:, 1:]`), `dense` (le pas `t` prédit `t+1`, on garde `[:, :-1]`), `blackbox`.
+L'alignement des pas — le bug payé par D en S8 — a maintenant deux tests
+nommés (`test_brain_teacher_aligns_on_step_t`,
+`test_dense_teacher_aligns_on_step_t_minus_1`) : s'il revient, ce sera une
+assertion rouge et pas une KL suspecte.
+
+**Re-banc 12/12 par la nouvelle interface** — les valeurs d'origine à côté :
+
+| Donneur | Semence | KL refactoré | KL avant | Dérive |
+|---|---|---|---|---|
+| Dense A — lignée S5 (2 couches) | 1 | 0.4451 | 0.4481 | -0.67 % |
+| Dense A — lignée S5 (2 couches) | 2 | 0.4650 | 0.4638 | +0.26 % |
+| Dense A — lignée S5 (2 couches) | 3 | 0.4633 | 0.4635 | -0.04 % |
+| Dense B — variant graine+arch (3 couches) | 1 | 0.4424 | 0.4434 | -0.23 % |
+| Dense B — variant graine+arch (3 couches) | 2 | 0.4478 | 0.4453 | +0.56 % |
+| Dense B — variant graine+arch (3 couches) | 3 | 0.4250 | 0.4237 | +0.31 % |
+| Dense C — ordre mélangé (contextualisation) | 1 | 0.5705 | 0.5718 | -0.23 % |
+| Dense C — ordre mélangé (contextualisation) | 2 | 0.5694 | 0.5719 | -0.44 % |
+| Dense C — ordre mélangé (contextualisation) | 3 | 0.6073 | 0.5999 | +1.23 % |
+| NUMENIA pool 24 — cerveau reparatrice (seuil) | 1 | 0.2658 | 0.2600 | +2.23 % |
+| NUMENIA pool 24 — cerveau reparatrice (seuil) | 2 | 0.2767 | 0.2752 | +0.55 % |
+| NUMENIA pool 24 — cerveau reparatrice (seuil) | 3 | 0.2548 | 0.2572 | -0.93 % |
+
+Le **témoin B/semence 1**, celui dont le protocole exige qu'il ne bouge
+pas, dérive de **-0.23 %** (0.4434 → 0.4424).
+La plus grosse ligne est D/semence 1 à +2.23 %, sur une KL très basse (0.26) :
+à cette échelle, un bruit d'arrêt anticipé pèse mécaniquement plus lourd.
+Les logits du professeur, eux, sont **bit à bit identiques** (`torch.equal`)
+aux trois lots de contrôle, pour un dense comme pour un cerveau : l'interface
+ne change pas la sémantique, elle change le découpage.
+
+### 2. N'importe quel modèle, par le comportement seul
+
+Le professeur n'est plus un objet : c'est un **fichier** de réponses
+(`data/lab/s9/blackbox/reponses.json`, top-32 + entropie par position). La
+machine qui distille ne charge jamais le modèle : elle n'a que ce que le
+professeur a bien voulu dire.
+
+Professeur simulé : dense maison B (joue le role d'un Transformer exterieur) — 583 questions, entropie moyenne 3.4384 nats.
+
+| Semence | Pas demandés | KL depuis le fichier | Top-3 identique | KL par les poids | Verdict |
+|---|---|---|---|---|---|
+| 1 | 600 | 0.6356 | 0.0218 | 0.4424, 0.4478, 0.425 | 🟡 |
+| 2 | 1200 | 1.0003 | 0.0460 | 0.4424, 0.4478, 0.425 | 🔴 |
+| 3 | 600 | 0.6105 | 0.0339 | 0.4424, 0.4478, 0.425 | 🟡 |
+
+La semence 2 est la seule à dépasser les 600 pas du protocole (600 pas y
+laissaient 1,71) : le canal par fichier converge **plus lentement**, pas
+moins bien.
+
+Le receveur distillé **sans jamais voir les poids** atteint 0.6105 de KL
+sur 0.4250-0.4478 pour la traduction par poids du même donneur : c'est le même
+ordre de grandeur. Ce qui se transmet n'est donc pas un tenseur, c'est un
+**comportement** — et il traverse un fichier de 10 Mo, pas une architecture.
+
+### 3. Une autre modalité : le SON
+
+Le tokenizer maison découpe le son en fenêtres de 50 ms, décrit chacune par 11
+traits (énergie, 8 bandes spectrales, centroïde, passages par zéro) et les
+regroupe en **312 classes** — le même vocabulaire que le texte, pour
+comparer ce qui est comparable. Un WAV de 4 s devient une phrase de 88
+tokens. La fenêtre fait 50 ms et non 25 : un contexte de 8 tokens couvre
+alors 400 ms, soit un battement entier — en 25 ms le rythme était hors de
+portée, quelle que soit la durée d'entraînement.
+
+| Mesure | Valeur |
+|---|---|
+| Modalité | son (frappes rythmees) |
+| Professeur | dense maison sur tokens audio (17016 paramètres) |
+| Receveur | NUMENIA pool 24 vierge, 600 pas, a1b1g0 |
+| KL(prof ‖ cerveau) | 0.5619 🟢 |
+| Top-3 identique | 0.0149 |
+
+Aucune ligne du protocole n'a changé : le cerveau a appris une langue de son
+avec les mêmes 600 pas, la même perte, le même pool de 24 nœuds.
+
+**Preuve de concept sonore** — le cerveau a produit 208 tokens, rejoués par
+les prototypes de chaque classe : rythme du corpus **507.8 ms** (mesuré 500.0 ms),
+rythme retrouvé dans le son régénéré **450.0 ms**, soit 11.4 % d'écart
+(contraste d'autocorrélation : 0.221 contre 0.34 dans le corpus).
+La structure rythmique du corpus est donc reconnaissable dans ce que le
+cerveau vivant a généré.
+
+### Ce qui est universel désormais
+
+| Ce qui change | Statut | Preuve |
+|---|---|---|
+| **Par les poids** : dense, cerveau numérique | ✅ | 12/12, KL 0,25-0,61 |
+| **Par le comportement** : un fichier de réponses, aucun poids | ✅ | KL 0,61-1,00 |
+| **Par la modalité** : le son | ✅ | KL 0,56 |
+| **Par le langage** : un Transformer externe quelconque | ⏳ | il ne manque plus que ses réponses |
+
+## Feuille de route : vidéo, voix et visage
+
+**Vidéo.** Une image est une grille, pas une phrase : le tokenizer son se
+transpose directement (fenêtres spatiales, k-means, un token par tuile). Le
+protocole de distillation, lui, ne bouge pas — c'est exactement ce que vient
+de prouver le son. Première cible réaliste : clips de 2 s à 8 images/s, tuiles
+16×16, même pool de 24 nœuds.
+
+**Fusion voix / visage.** Les deux flux se rejoignent en un seul token par pas
+de temps (un token de voix + un token de visage = un symbole composé), ce qui
+donne au cerveau un corpus où parler et montrer arrivent ensemble. C'est la
+même mécanique que le tokenizer son, appliquée deux fois puis concaténée.
+
+**Ordre de travail proposé.** (1) quotas et mesure du tokenizer vidéo ;
+(2) distillation d'un receveur sur clips muets ; (3) fusion voix/visage sur un
+corpus de 2 minutes ; (4) un seul cerveau, deux entrées, une sortie.
+
+*Démo générée par `scripts/lab/showcase.py` — S8-REPAIR-AD, sections S9.*

@@ -78,13 +78,19 @@ def load_all_donors():
                 seq=config.get('seq', 8),
             )
             
-            # Filtrer le state_dict pour les cles attendues
-            filtered_sd = {k: v for k, v in state_dict.items() if k in expected_keys or k.startswith('blocks.')}
-            if len(filtered_sd) < len(expected_keys) * 0.8:
-                print(f"[!] {tag}: trop de cles manquantes, abandon")
+            # Chargement STRICT : on ne garde que les cles du modele, on refuse
+            # tout manque, et les cles ignorees sont annoncees. Un strict=False
+            # silencieux laisserait un poids aleatoire sans le dire -- interdit.
+            known = set(model.state_dict())
+            filtered_sd = {k: v for k, v in state_dict.items() if k in known}
+            manquantes = known - set(filtered_sd)
+            if manquantes:
+                print(f"[!] {tag}: {len(manquantes)} cles du modele absentes, abandon")
                 continue
-            
-            model.load_state_dict(filtered_sd, strict=False)
+            ignorees = sorted(set(state_dict) - known)
+            if ignorees:
+                print(f"    {tag}: {len(ignorees)} cles hors modele ignorees (annoncees)")
+            model.load_state_dict(filtered_sd, strict=True)
             model.eval()
             donateurs[tag] = model
             

@@ -82,6 +82,7 @@ from micro_mycelia import KW, _swap_population, n_parameters, snapshot as base_s
 from mycelia.brain import OUTPUT_NODE, Brain
 from mycelia.growth import apply_pending_node_births
 from mycelia.lifecycle import apply_lifecycle
+from teacher import TeacherAdapter, make_teacher
 
 SEQ = 8
 
@@ -355,24 +356,12 @@ def teacher_parts(model, tokens: torch.Tensor, perm: torch.Tensor | None = None)
     de D restait bloquee vers 0,85-0,95 pour un savoir que le professeur n'avait
     jamais enseigne. Corrige le 2026-11-22 (S8-REPAIR-AD).
     """
-    if hasattr(model, "_edge_mask"):
-        # Cerveau repare : forward complet, alignment via readout_rows().
-        out = model(tokens, grow=False, trace=False)
-        logits = out[0] if isinstance(out, tuple) else out
-        # Le pas t du cerveau predit le token t : on garde 1..seq-1, comme l'eleve.
-        h = model.readout_rows()
-        hidden = h if h.numel() else torch.zeros_like(logits[..., :1])
-        if perm is not None:
-            logits = logits[..., perm]
-        return logits[:, 1:], hidden[:, 1:]
-    # Dense jouet : model.parts(tokens) -> (hidden, logits).
-    hidden, logits = model.parts(tokens)
-    if perm is not None:
-        # Controle anti-bruit : le meme professeur, etiquettes melangees. La
-        # forme et l'entropie sont identiques, le lien mot -> distribution ne
-        # l'est plus.
-        logits = logits[..., perm]
-    return logits[:, :-1], hidden[:, :-1]
+    # Les deux conventions vivent desormais dans ``teacher.py`` : BrainTeacher
+    # garde [:, 1:], DenseTeacher garde [:, :-1], chacune avec son test nomme.
+    # Ici on ne fait plus que router -- c'est ce qui permet a une boite noire
+    # (S9) d'entrer dans le meme protocole sans y toucher.
+    adapter = model if isinstance(model, TeacherAdapter) else make_teacher(model)
+    return adapter.parts(tokens, perm)
 
 
 def train_repaired(

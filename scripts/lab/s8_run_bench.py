@@ -21,6 +21,7 @@ import torch.nn.functional as F
 from lab_common import LAB, ToyCorpus, set_seed, write_json
 from s5_common import kl_direction, topk_overlap, columns_mycelia, L_REF
 from repaired_mycelia import build_repaired, train_repaired, save_brain, teacher_parts, load_brain
+from teacher import make_teacher, teacher_forward
 from dense_model import load_dense_donor
 
 # Configuration
@@ -66,25 +67,13 @@ def load_all_donors():
     return donateurs
 
 def _teacher_logits(teacher, x):
-    """Logits du professeur, alignes sur les pas 1..seq-1 de MYCELIA.
+    """Logits du professeur au pas t, via l'interface universelle (S9-U1).
 
-    Pour un dense : ``teacher.parts(x)`` rend (hidden, logits) ; on prend
-    logits[:, :-1] pour predire le token t a partir du prefixe 0..t-1.
-    Pour un brain repare : on utilise teacher_parts du module repaired.
+    L'alignement ([:, 1:] pour un cerveau, [:, :-1] pour un dense, fichier pour
+    une boite noire) vit dans ``teacher.py`` et y est teste par famille : le banc
+    n'a plus a savoir quelle famille il interroge.
     """
-    if hasattr(teacher, "parts") and not hasattr(teacher, "_edge_mask"):
-        # Dense jouet.
-        _, logits = teacher.parts(x)
-        return logits[:, :-1]
-    if hasattr(teacher, "_edge_mask"):
-        # Brain repare : teacher_parts sait aligner.
-        t_logits, _ = teacher_parts(teacher, x)
-        return t_logits
-    # Fallback dense sans parts.
-    out = teacher(x)
-    if isinstance(out, tuple):
-        out = out[0]
-    return out[:, :-1]
+    return teacher_forward(teacher, x)
 
 
 def compute_fidelity(brain, teacher, corpus, val):
@@ -224,7 +213,9 @@ def main():
             print(f"[!] Donneur {tag} non trouvé, saut")
             continue
         
-        teacher = donateurs[tag]
+        # Le donneur brut reste pour compter ses parametres ; le protocole ne
+        # voit que l'adapter de sa famille.
+        teacher = make_teacher(donateurs[tag])
         donor_cfg = DONOR_CONFIG_MAPPING.get(tag, {})
         
         print(f"\n[{tag}] Début de la traduction (type={donor_cfg.get('type')}, label={donor_cfg.get('label')})...")
@@ -263,7 +254,7 @@ def main():
                 "donneur_tag": tag,
                 "donneur_label": donor_cfg.get("label", f"donneur-{tag}"),
                 "donneur_type": donor_cfg.get("type", "unknown"),
-                "donneur_params": sum(p.numel() for p in teacher.parameters()) if hasattr(teacher, 'parameters') else 0,
+                "donneur_params": teacher.describe()["parametres"],
                 "seed_receveur": seed,
                 "entrainement": {
                     "best_val": train_result["best_val"],

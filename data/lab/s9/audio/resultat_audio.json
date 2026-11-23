@@ -1,0 +1,27 @@
+{
+  "modalite": "son (frappes rythmees)",
+  "tokenizer": {
+    "classes": 312,
+    "frame_ms": 50.0,
+    "hop_ms": 50.0,
+    "methode": "k-means sur 11 traits"
+  },
+  "professeur": {
+    "type": "dense maison sur tokens audio",
+    "parametres": 17016,
+    "perte_finale": 2.4273
+  },
+  "seed_receveur": 1,
+  "entrainement": {
+    "best_val": 5.3302,
+    "best_step": 500,
+    "seconds": 143.9
+  },
+  "fidelite": {
+    "kl": 0.5619,
+    "top3_identiques": 0.0149,
+    "top3_recouvrement": 0.1507
+  },
+  "verdict": "🟢",
+  "protocole": "S8 inchange : pool 24 vierge, a1b1g0, 600 pas, KL(prof ‖ cerveau)"
+}
