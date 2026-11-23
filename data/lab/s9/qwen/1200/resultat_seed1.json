@@ -1,0 +1,67 @@
+{
+  "canal": "fichier de reponses (top-k + entropie)",
+  "professeur": "Qwen2.5-0.5B-Instruct Q8_0 (GGUF, llama.cpp, sans transformers)",
+  "fichier_reponses": "data\\lab\\s9\\qwen\\reponses_qwen.json",
+  "projection": {
+    "methode": "premier sous-mot de chaque symbole (avec puis sans espace initial) ; un sous-mot partage entre plusieurs symboles distribue sa masse a parts egales ; probabilites BRUTES restreintes aux V symboles (la masse hors vocabulaire est conservee et chiffree)",
+    "symboles": 312,
+    "symboles_mappes": 312,
+    "masse_couverte_moyenne": 0.2876,
+    "masse_couverte_min": 0.0,
+    "exemples": {
+      "<pad>": [
+        366,
+        7926
+      ],
+      "<unk>": [
+        366,
+        128243
+      ],
+      "?": [
+        937,
+        30
+      ],
+      "a": [
+        264,
+        64
+      ],
+      "ami": [
+        51727,
+        10606
+      ],
+      "ami.": [
+        51727,
+        10606
+      ],
+      "arbre": [
+        796,
+        277
+      ],
+      "arbre.": [
+        796,
+        277
+      ]
+    }
+  },
+  "poids_vus_par_le_traducteur": false,
+  "seed_receveur": 1,
+  "fenetres_train": 524,
+  "fenetres_val": 59,
+  "pas_demandes": 1200,
+  "entrainement": {
+    "best_val": 4.3946,
+    "best_step": 500,
+    "seconds": 343.8
+  },
+  "fidelite": {
+    "kl": 0.9713,
+    "top3_identiques": 0.0,
+    "top3_recouvrement": 0.0597
+  },
+  "par_poids_meme_donneur": [
+    0.4424,
+    0.4478,
+    0.425
+  ],
+  "verdict": "🟡"
+}

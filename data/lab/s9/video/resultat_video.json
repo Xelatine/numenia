@@ -1,0 +1,29 @@
+{
+  "modalite": "video (decors qui alternent, objet qui avance)",
+  "tokenizer": {
+    "classes": 312,
+    "tuile": 32,
+    "image": 64,
+    "tokens_par_image": 4,
+    "contexte_images": 2.0,
+    "methode": "k-means sur 7 traits par tuile"
+  },
+  "professeur": {
+    "type": "dense maison sur tuiles",
+    "parametres": 17016,
+    "perte_finale": 1.942
+  },
+  "seed_receveur": 1,
+  "entrainement": {
+    "best_val": 4.0116,
+    "best_step": 700,
+    "seconds": 336.0
+  },
+  "fidelite": {
+    "kl": 1.5138,
+    "top3_identiques": 0.0891,
+    "top3_recouvrement": 0.4431
+  },
+  "verdict": "🔴",
+  "protocole": "S8 inchange : pool 24 vierge, a1b1g0, 600 pas, KL(prof ‖ cerveau)"
+}

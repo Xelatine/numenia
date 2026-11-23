@@ -191,7 +191,15 @@ def measure(teacher: BlackboxTeacher, val, brain, temperature: float = 1.0) -> d
 
 
 def translate(args) -> None:
-    """Distiller un receveur a partir du SEUL fichier de reponses."""
+    """Distiller un receveur a partir du SEUL fichier de reponses.
+
+    Le fichier et le dossier de sortie sont des parametres : c'est ce qui permet
+    de traduire un Qwen reel (ou n'importe quelle boite noire) sans changer une
+    ligne du traducteur -- il ne sait pas qui a repondu.
+    """
+    global REPONSES, OUT_DIR
+    REPONSES = Path(getattr(args, "reponses", "") or REPONSES)
+    OUT_DIR = Path(getattr(args, "out_dir", "") or OUT_DIR)
     if not REPONSES.exists():
         raise SystemExit("fichier absent : %s (lancer generate d'abord)" % REPONSES)
     corpus = FileCorpus(REPONSES)
@@ -262,6 +270,8 @@ def translate(args) -> None:
         result = {
             "canal": "fichier de reponses (top-k + entropie)",
             "professeur": blob.get("modele"),
+            "fichier_reponses": str(REPONSES),
+            "projection": blob.get("projection"),
             "poids_vus_par_le_traducteur": False,
             "seed_receveur": seed,
             "fenetres_train": len(train_teacher.table),
@@ -333,6 +343,8 @@ def main() -> None:
     tra.add_argument("--seeds", nargs="+", type=int, default=[1, 2, 3])
     tra.add_argument("--steps", type=int, default=TRAIN_STEPS)
     tra.add_argument("--val", type=int, default=100)
+    tra.add_argument("--reponses", default="", help="fichier de reponses (defaut : S9 dense B)")
+    tra.add_argument("--out-dir", default="", help="dossier des resultats")
 
     args = parser.parse_args()
     if args.cmd == "generate":

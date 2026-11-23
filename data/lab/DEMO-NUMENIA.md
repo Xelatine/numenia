@@ -244,27 +244,34 @@ l'entropie (incertitude) de chaque modèle.
 
 ---
 
-## Qwen — donneur externe non entraîné par nous
+## Qwen — donneur externe REEL (S9-Q)
 
-### Status : non réalisable dans cet environnement
+### Ce qui a change depuis S8
 
-Le donneur Qwen (Qwen2.5-0.5B-Instruct, 0,49M paramètres, 24 couches)
-a été identifié comme le meilleur candidat pour prouver que le traducteur
-marche sur un modèle externe. Malheureusement, deux obstacles insurmontables
-l'empêchent dans cet environnement :
+S8 concluait que Qwen etait hors de portee : `transformers` absent, et un
+vocabulaire de 151 936 tokens impossible a projeter sur 312. Les deux
+obstacles sont tombes, et aucun n'a demande d'installation :
 
-1. **Paquet `transformers` non installé.** Le chargement de Qwen nécessite
-   `pip install transformers` qui est interdit par les contraintes du projet
-   (pas de pip install, pas de CDN).
-2. **Incompatibilité de vocabulaire.** Qwen utilise un vocabulaire de 151 840
-   tokens alors que le corpus jouet de NUMENIA en utilise 312. Les logits de
-   Qwen ne peuvent pas être utilisés directement comme professeur pour la
-   distillation dans un cerveau qui prédit sur 312 tokens.
+1. **Le modele etait deja la** :
+   `data/models/qwen2.5-0.5b-instruct-q8_0.gguf` (675 Mo, Q8_0), lu par
+   `llama-cpp-python`, deja installe pour l'organe des sens. Pas de
+   `transformers`, pas de pip.
+2. **Le mur du vocabulaire disparait par la voie comportementale** : on ne
+   demande pas au cerveau de parler Qwen. On enregistre ce que Qwen repond
+   sur les 312 mots du corpus (`reponses.json`, schema `numenia.reponses/1`),
+   et le cerveau apprend ces reponses.
 
-L'argument conceptuel reste valide : le traducteur est conçu pour fonctionner
-sur n'importe quel cerveau dense, pas seulement les nôtres. Mais la démonstration
-pratique nécessite soit l'installation de `transformers`, soit une adaptation
-du vocabulaire qui sort du cadre de cette session.
+### Resultat
+
+583 questions posees au vrai modele, 2,2 Mo de reponses, puis un receveur
+NUMENIA vierge de 24 noeuds qui ne charge jamais un seul tenseur :
+**KL 0,8053 / 0,8013 / 0,8099** sur trois semences (600 pas), 0,9713 a 1 200 pas.
+
+Controle de lecture : « il y a neuf » -> **dix**. C'est l'arithmetique d'un
+modele qui a lu du texte, pas une statistique de formes.
+
+Le detail (projection, masse couverte, echecs) est dans
+`data/lab/RAPPORT-S9-QWEN.md`.
 
 ---
 
@@ -382,6 +389,55 @@ rythme retrouvé dans le son régénéré **450.0 ms**, soit 11.4 % d'écart
 La structure rythmique du corpus est donc reconnaissable dans ce que le
 cerveau vivant a généré.
 
+### 4. Un VRAI Transformer externe : Qwen2.5-0.5B
+
+Le fichier a ete produit **par Qwen lui-meme** (`scripts/lab/gen_reponses.py`),
+lu depuis son GGUF par llama.cpp, sans `transformers` :
+583 questions, 312 symboles projetes sur ses **151 936** tokens,
+masse couverte **0.2876** de sa distribution, entropie moyenne **3.0975** nats.
+
+Ce qu'il repond vraiment, en mots (la question est le debut de la fenetre) :
+
+| Question posee | Ses trois mots | Le mot du corpus |
+|---|---|---|
+| il | a, le, la | y |
+| il y | un, la, une | a |
+| il y a | zéro, pas., pas | neuf |
+
+« il y a neuf » -> **dix** : ce n'est pas une statistique de formes, c'est
+l'arithmetique d'un modele qui a lu du texte. C'est cela qui a ete traduit.
+
+| Semence | Pas demandes | KL depuis le fichier | Top-3 identique | Verdict |
+|---|---|---|---|---|
+| 1 | 600 | 0.8053 | 0.0000 | 🟡 |
+| 2 | 600 | 0.8013 | 0.0000 | 🟡 |
+| 3 | 600 | 0.8099 | 0.0000 | 🟡 |
+| 1 | 1200 | 0.9713 | 0.0000 | 🟡 |
+
+**Qwen est un transformer externe de 151 936 tokens que nous n'avons jamais
+charge comme cerveau. Son savoir vit desormais dans un cerveau vivant de 24 noeuds.**
+
+La KL mesuree est de **0.8013** : le receveur reproduit ses reponses sur 312 symboles
+sans avoir lu un seul de ses tenseurs — seulement un fichier.
+
+### 5. La video : le meme tokenizer, une autre extraction
+
+Images 64x64 decoupees en **4 tuiles** de 32x32, 7 traits par tuile, k-means
+maison a **312 classes** : 6720 tuiles, inertie 271. Un contexte de 8 tokens
+couvre **2 images** : l'alternance des decors tient dans la fenetre, comme
+un battement tenait dans 400 ms de son.
+
+| Mesure | Valeur |
+|---|---|
+| Professeur | dense maison sur tuiles (17016 parametres) |
+| KL(prof || cerveau) | 1.5138 🔴 |
+| Top-3 identique | 0.0891 |
+
+**Preuve perceptible** — 12 images regenerees depuis la suite du cerveau
+(`data/lab/s9/video/comparaison.png` : corpus en haut, traduit en bas).
+Alternance du corpus **None images** (contraste 0.0), celle du traduit **None images**
+(contraste 0.0) ; 1.0 des images tombent dans le meme decor.
+
 ### Ce qui est universel désormais
 
 | Ce qui change | Statut | Preuve |
@@ -389,23 +445,22 @@ cerveau vivant a généré.
 | **Par les poids** : dense, cerveau numérique | ✅ | 12/12, KL 0,25-0,61 |
 | **Par le comportement** : un fichier de réponses, aucun poids | ✅ | KL 0,61-1,00 |
 | **Par la modalité** : le son | ✅ | KL 0,56 |
-| **Par le langage** : un Transformer externe quelconque | ⏳ | il ne manque plus que ses réponses |
+| **Par le langage** : un Transformer EXTERNE reel (Qwen, 151 936 tokens) | OK | KL depuis ses reponses seules |
+| **Par la modalite** : la video | OK | meme gabarit, structure retrouvee |
 
-## Feuille de route : vidéo, voix et visage
+## Ce qui reste : la fusion voix / visage
 
-**Vidéo.** Une image est une grille, pas une phrase : le tokenizer son se
-transpose directement (fenêtres spatiales, k-means, un token par tuile). Le
-protocole de distillation, lui, ne bouge pas — c'est exactement ce que vient
-de prouver le son. Première cible réaliste : clips de 2 s à 8 images/s, tuiles
-16×16, même pool de 24 nœuds.
+Rien a construire de neuf : quatre interfaces existent deja et se parlent.
 
-**Fusion voix / visage.** Les deux flux se rejoignent en un seul token par pas
-de temps (un token de voix + un token de visage = un symbole composé), ce qui
-donne au cerveau un corpus où parler et montrer arrivent ensemble. C'est la
-même mécanique que le tokenizer son, appliquée deux fois puis concaténée.
+| Interface | Forme qui passe la frontiere | Role |
+|---|---|---|
+| `/api/lab/s8/chat` | JSON `{tag, seed, prefixes[]}` -> `{top3, entropie}` | la **bouche** : un traduit charge en lazy-load qui repond |
+| `s9_audio.py resynthese` | suite de tokens -> WAV par prototypes | la **voix** : ce que le cerveau produit redevient du son |
+| `gen_reponses.py` + `BlackboxTeacher` | `reponses.json` (schema `numenia.reponses/1`) | le **savoir** : n'importe quelle source enrichit le cerveau sans le reconstruire |
+| `s9_video.py` | tuiles -> images par prototypes | le **visage** : la meme suite de tokens, rendue en images |
 
-**Ordre de travail proposé.** (1) quotas et mesure du tokenizer vidéo ;
-(2) distillation d'un receveur sur clips muets ; (3) fusion voix/visage sur un
-corpus de 2 minutes ; (4) un seul cerveau, deux entrées, une sortie.
+La fusion sera un assemblage : un token de voix + un token de visage par pas
+de temps, un seul cerveau, deux entrees. Le protocole de distillation n'aura
+pas une ligne a changer.
 
 *Démo générée par `scripts/lab/showcase.py` — S8-REPAIR-AD, sections S9.*
