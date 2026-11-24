@@ -420,23 +420,44 @@ charge comme cerveau. Son savoir vit desormais dans un cerveau vivant de 24 noeu
 La KL mesuree est de **0.8013** : le receveur reproduit ses reponses sur 312 symboles
 sans avoir lu un seul de ses tenseurs — seulement un fichier.
 
-### 5. La video : le meme tokenizer, une autre extraction
+### 5. La video : le meme tokenizer, un corpus qui dit quelque chose
 
-Images 64x64 decoupees en **4 tuiles** de 32x32, 7 traits par tuile, k-means
-maison a **312 classes** : 6720 tuiles, inertie 271. Un contexte de 8 tokens
-couvre **2 images** : l'alternance des decors tient dans la fenetre, comme
-un battement tenait dans 400 ms de son.
+Images 64x64 en **4 tuiles** de 32x32, 7 traits par tuile, k-means maison a
+**312 classes** : 6720 tuiles, 374 apparences distinctes, inertie 6. Un decor
+immobile par clip, et une fenetre qui deroule un **recit de 14 formes**,
+une par image : voila la structure temporelle que S9 n'avait pas.
+
+**Le materiau passe la barriere** (verificateur V0, cinq portes) :
+
+| Porte | Mesure | Seuil |
+|---|---|---|
+| classes actives | 312 | >= 250 |
+| inertie k-means | 6.2 | > 1,0 |
+| H(professeur) | 1.3749 | <= 2,5 |
+| CE(professeur) | 0.6502 | <= 2,0 |
+| rang de l'ordre | **+0.897** | >= +0,5 |
+
+Le meme verificateur **refuse** le corpus S9 (H 2,92 ; CE 3,26 ; rang 0,08) :
+la barriere a ete posee avant le corpus, pas apres.
 
 | Mesure | Valeur |
 |---|---|
-| Professeur | dense maison sur tuiles (17016 parametres) |
-| KL(prof || cerveau) | 1.5138 🔴 |
-| Top-3 identique | 0.0891 |
+| Professeur | dense maison sur tuiles (17016 parametres), H 1.37 / CE 0.65 |
+| KL(prof || cerveau), 600 pas, seed 1 | **0.9798** 🟡 |
+| KL, seeds 2 et 3 | 1.0884 / 1.0725 |
+| KL a 1200 pas (meilleur pas 900) | 0.9214 |
+| Top-3 identique | 0.0071 |
 
-**Preuve perceptible** — 12 images regenerees depuis la suite du cerveau
-(`data/lab/s9/video/comparaison.png` : corpus en haut, traduit en bas).
-Alternance du corpus **None images** (contraste 0.0), celle du traduit **None images**
-(contraste 0.0) ; 1.0 des images tombent dans le meme decor.
+Le critere de sortie (KL <= 0,6) **n'est pas atteint**, et le diagnostic est
+precis : le cerveau copie deux tuiles de decor sur trois (top-1 0,98) mais rate
+celle qui est a quatre tokens (top-1 0,29) et l'etape du recit (top-1 0,02).
+Doubler le budget ne gagne que 0,06 : c'est la capacite du receveur, pas le materiau.
+
+**Preuve perceptible** — 12 images regenerees par le cerveau
+(`data/lab/s9/video/comparaison_v2.png` : corpus en haut, cerveau en bas).
+Rang de l'ordre produit **-0.145** ; formes lues : 10, 12, 10, 12, 10, 12, 10, 12.
+Le cerveau oscille entre deux images : la structure narrative n'est pas
+visible, et la planche est livree comme preuve de cet echec.
 
 ### Ce qui est universel désormais
 
@@ -446,7 +467,7 @@ Alternance du corpus **None images** (contraste 0.0), celle du traduit **None im
 | **Par le comportement** : un fichier de réponses, aucun poids | ✅ | KL 0,61-1,00 |
 | **Par la modalité** : le son | ✅ | KL 0,56 |
 | **Par le langage** : un Transformer EXTERNE reel (Qwen, 151 936 tokens) | OK | KL depuis ses reponses seules |
-| **Par la modalite** : la video | OK | meme gabarit, structure retrouvee |
+| **Par la modalite** : la video | OK | meme gabarit, materiau corrige (KL 0,98 ; ordre non tenu par le cerveau) |
 
 ## Ce qui reste : la fusion voix / visage
 

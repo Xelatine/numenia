@@ -1,0 +1,61 @@
+{
+  "modalite": "video v2 (flip-book de 14 formes, 120 decors, sans bruit)",
+  "tokenizer": {
+    "classes": 312,
+    "tuile": 32,
+    "image": 64,
+    "tokens_par_image": 4,
+    "contexte_images": 2.0,
+    "methode": "k-means sur 7 traits par tuile",
+    "apparences_distinctes": 374,
+    "inertie": 6.2
+  },
+  "professeur": {
+    "type": "dense maison sur tuiles",
+    "parametres": 17016,
+    "perte_finale": 0.5247,
+    "H": 1.3749,
+    "CE": 0.6502
+  },
+  "materiau": {
+    "classes_actives": 312,
+    "inertie": 6.2,
+    "entropie_unigramme": 5.4533,
+    "entropie_bigramme": 2.0008,
+    "information_transitions": 3.4525,
+    "rang_transitions": 0.897,
+    "ordre": {
+      "rang_moyen": 0.897,
+      "rang_min": 0.176,
+      "accord_token_moyen": 0.75,
+      "clips_mesures": 8
+    }
+  },
+  "verificateur": {
+    "passe": true,
+    "controles": {
+      "classes_actives": true,
+      "inertie": true,
+      "entropie_professeur": true,
+      "cross_entropy": true,
+      "rang_transitions": true
+    }
+  },
+  "seed_receveur": 1,
+  "entrainement": {
+    "best_val": 2.4056,
+    "best_step": 600,
+    "seconds": 121.4
+  },
+  "fidelite": {
+    "kl": 0.9798,
+    "top3_identiques": 0.0071,
+    "top3_recouvrement": 0.3576
+  },
+  "verdict": "🟡",
+  "critere": {
+    "kl_max": 0.6,
+    "rang_min": 0.5
+  },
+  "protocole": "S8 inchange : pool 24 vierge, a1b1g0, 600 pas, KL(prof || cerveau)"
+}

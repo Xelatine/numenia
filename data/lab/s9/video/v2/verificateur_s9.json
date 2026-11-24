@@ -1,0 +1,69 @@
+{
+  "modalite": "?",
+  "tuiles_ou_tokens": 6720,
+  "classes": 312,
+  "classes_actives": 312,
+  "inertie": 270.61,
+  "entropie_unigramme": 5.2536,
+  "entropie_bigramme": 1.9658,
+  "information_transitions": 3.2878,
+  "professeur": {
+    "parametres": 17016,
+    "perte_train_finale": 2.2049,
+    "val_finale": 3.3574
+  },
+  "entropie_professeur": 2.9161,
+  "cross_entropy": 3.2624,
+  "uniforme_reference": 5.743,
+  "ordre": {
+    "rang_moyen": 0.081,
+    "rang_min": 0.0,
+    "accord_token_moyen": 0.141,
+    "clips_mesures": 8
+  },
+  "seq_len": 8,
+  "unite_tokens": 4,
+  "rang_transitions": 0.081,
+  "verdict": {
+    "passe": false,
+    "controles": {
+      "classes_actives": {
+        "mesure": 312,
+        "seuil": 250,
+        "passe": true,
+        "regle": "le vocabulaire doit etre rempli (>= 250)"
+      },
+      "inertie": {
+        "mesure": 270.61,
+        "seuil": 1.0,
+        "passe": true,
+        "regle": "le k-means doit trancher dans du contenu (inertie > 0)"
+      },
+      "entropie_professeur": {
+        "mesure": 2.9161,
+        "seuil": 2.5,
+        "passe": false,
+        "regle": "le professeur doit savoir (H <= 2.5 nats)"
+      },
+      "cross_entropy": {
+        "mesure": 3.2624,
+        "seuil": 2.0,
+        "passe": false,
+        "regle": "le vrai token doit etre probable (CE <= 2.0)"
+      },
+      "rang_transitions": {
+        "mesure": 0.081,
+        "seuil": 0.5,
+        "passe": false,
+        "regle": "la suite doit etre produit dans l'ordre (rang >= +0.5)"
+      }
+    },
+    "seuils": {
+      "classes_actives": 250,
+      "inertie": 1.0,
+      "entropie_professeur": 2.5,
+      "cross_entropy": 2.0,
+      "rang_transitions": 0.5
+    }
+  }
+}

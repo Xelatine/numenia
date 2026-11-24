@@ -1,0 +1,162 @@
+# LES LOIS DE NUMENIA
+
+> Une leçon se raconte. Une loi se teste.
+> Ce fichier ne contient que ce qui a coûté une mesure, qui est écrit dans du
+> code, et qu'un test refuse de laisser disparaître.
+
+Le projet a assez d'histoire pour avoir une constitution : onze sessions, des
+centaines de mesures, et quelques erreurs qui sont revenues parce qu'elles
+n'étaient écrites nulle part. Chaque loi ci-dessous porte trois choses — la
+preuve, le code qui la garde, le test qui la garde vivante.
+
+---
+
+## Loi 0 — Les inviolables (antérieures à toute mesure)
+
+Elles ne sont pas démontrées ici ; elles sont les conditions du banc.
+
+| Inviolable | Vérification |
+|---|---|
+| Pas de `pip install`, pas de CDN | `grep` : zéro installation exécutable dans le dépôt |
+| Génome de Nyra intact | `md5 data/genome.pt` = `ffa53e100c1d4f642a0290517d99f856` |
+| Identifiants `mycelia_*` immuables | aucune écriture sur ces clés |
+| Zéro `strict=False` | `grep` : zéro `torch.load(..., strict=False)` exécutable |
+| Toute modification re-testée sur le témoin B/seed1 | dérive > 1 % → revert |
+
+Le laboratoire écrit **sous** `data/lab/`, lit `data/genome.pt` sans jamais
+l'écrire, et n'ajoute aucune dépendance : tout est torch, numpy, standard.
+
+---
+
+## Loi 1 — Aucune renormalisation du professeur
+
+**Énoncé.** Une distribution restreinte (top-k d'un modèle externe, projection
+d'un vocabulaire sur un autre) garde ses probabilités **brutes**. Sa masse
+manquante se transporte comme **métadonnée** et se répartit explicitement ; elle
+ne se divise jamais en silence par la couverture.
+
+**Preuve, deux fois.**
+
+1. *S9-QWEN, top-8 renormalisé.* La même réponse de Qwen, lue en top-8 puis
+   renormalisée, détruisait **4,11 nats** de la distribution réelle. La KL
+   mesurée contre ce fichier ne mesurait plus un désaccord de savoir, elle
+   mesurait un mensonge de format.
+2. *S9-QWEN, projection divisée.* Projeter les 151 936 tokens de Qwen sur les
+   312 symboles puis diviser par la couverture (0,2876) durcissait la
+   distribution d'un facteur 3,4 et faisait échouer la traduction : **KL 2,15**
+   contre **0,81** en probabilités brutes. Le fichier porte désormais
+   `masse_couverte` par pas et `masse_couverte_moyenne` par projection.
+
+**Le code qui la garde.**
+
+| Endroit | Ce qu'il fait |
+|---|---|
+| `scripts/lab/gen_reponses.py::Projection.projeter` | rend les probabilités **brutes** ; `coverage` est rendu séparément |
+| `scripts/lab/gen_reponses.py::Projection.describe` | écrit `masse_couverte_moyenne` dans le contrat `numenia.reponses/1` |
+| `scripts/lab/teacher.py::BlackboxTeacher.parts` | remplit la masse absente par un plancher uniforme, **sans toucher** aux valeurs du top-k |
+
+**Le test qui la garde vivante.** `test_chain.py::test_no_renormalization_of_teacher`
+échoue si la projection retrouve une somme de 1 alors que la couverture vaut
+0,28, si la couverture disparaît des métadonnées, ou si un top-k à 0,5 devient
+1,0. Il vérifie les deux formes légales (brut + métadonnée ; brut + plancher
+explicite) pour qu'aucune correction future ne puisse « simplifier » la loi.
+
+**Ce que la loi interdit.** Diviser une distribution par sa couverture.
+Renuméroter un top-k. Comparer une KL à un professeur renormalisé. Écrire un
+fichier de réponses sans sa couverture.
+
+---
+
+## Loi 2 — Un corpus n'entre pas parce qu'il existe : il entre mesuré
+
+**Énoncé.** Aucun corpus de modalité (son, vidéo, futur) n'atteint un receveur
+avant d'avoir passé le **vérificateur de matériau**. Un corpus refusé arrête la
+chaîne, il ne se contourne pas.
+
+**Preuve.** S9 a entraîné 600 pas de cerveau sur un corpus inaprenable :
+H(professeur) 3,15, CE 4,68 pour une référence uniforme de 5,74, rang de
+l'ordre −0,14. Le diagnostic a coûté une session ; la barrière coûte quarante
+secondes et l'aurait refusé avant le premier pas.
+
+Re-mesure S10, sur des fenêtres alignées (voir Loi 4) : H 2,92, CE 3,53,
+rang 0,03 → **refusé**. Corpus v2 : H 1,37, CE 0,65, rang 0,90, 312 classes
+actives, inertie 6,2 → **accepté**.
+
+**Les cinq portes** (`scripts/lab/verificateur_materiau.py::SEUILS`), écrites
+avant la première mesure du corpus v2 et non ajustées après :
+
+| Porte | Seuil | Ce qu'elle protège |
+|---|---|---|
+| `classes_actives` | ≥ 250 | le vocabulaire est rempli (« 129 classes sur 312 ») |
+| `inertie` | > 1,0 | le k-means a tranché dans du contenu, pas dans des doublons |
+| `entropie_professeur` | ≤ 2,5 nats | le professeur sait ; sinon la KL ne mesure rien |
+| `cross_entropy` | ≤ 2,0 | le vrai token est probable (uniforme 312 = 5,74) |
+| `rang_transitions` | ≥ +0,5 | la suite est produite **dans l'ordre** |
+
+**Le code.** `verificateur_materiau.py::barriere` lève `SystemExit` : `distille`
+appelle la barrière **après** avoir entraîné le professeur et **avant** de
+créer le receveur (dans `s9_video.py`, `s10_video.py`, et demain chaque
+modalité). Le passage `--seuils-ouverts` existe pour le diagnostic seulement et
+écrit son contournement dans le journal.
+
+**Le test.** `test_chain.py::test_material_verifier_gates_corpus` : un corpus à
+grammaire déterministe est accepté, un corpus aléatoire est refusé, et
+`barriere` lève bien `SystemExit`.
+
+**Ce que la loi interdit.** Donner un corpus à un receveur sans H(professeur),
+CE et rang mesurés. Choisir les seuils après avoir vu les chiffres.
+
+---
+
+## Loi 3 — Un symptôme d'environnement ne se corrige pas dans le code
+
+**Énoncé.** Si les DLL de PyTorch ne se chargent pas (`WinError 1114`,
+`WinError 1455`), la cause est la pression mémoire de Windows. On ferme des
+applications, on vérifie la mémoire, on relance. On **ne touche pas** au code.
+
+**Preuve, deux épisodes.**
+
+1. Un diagnostic de chat avait conclu « 952 Mo saturés » et proposé de changer
+   le code. Faux diagnostic : le commit libre était tombé à ~700 Mo et c'est
+   Windows qui refusait de réserver les DLL du système PyTorch.
+2. Le contournement propre a été l'interpréteur `.venv` (torch 2.14.0+cu126,
+   `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1`) — un choix d'**environnement**,
+   pas une ligne de code.
+
+**La règle opératoire.**
+
+1. Lire la mémoire libre (RAM et commit) **avant** un gros job.
+2. Si `WinError 1114` / `1455` : fermer les applications, relancer.
+3. Choisir un interpréteur dont torch charge (`.venv`), jamais réécrire le
+   modèle, le protocole ou les données pour faire passer un import.
+
+**Ce que la loi interdit.** Modifier le code pour un symptôme de mémoire.
+Réduire un modèle, changer un protocole ou jeter des mesures à cause d'une DLL.
+
+---
+
+## Loi 4 — Une fenêtre de mesure ne traverse jamais deux scènes
+
+**Énoncé.** Sur un corpus de clips (son, vidéo), une fenêtre d'entraînement ou
+de mesure commence sur une frontière de scène et ne chevauche jamais deux
+clips ; une génération glisse par **unités entières**, jamais par un token.
+
+**Preuve, quatre mesures fausses trouvées en S10.** Aucune ne venait du
+cerveau : toutes venaient de la fenêtre.
+
+| Défaut | Effet mesuré | Correction |
+|---|---|---|
+| validation = décalage de flux (`tokens[cut-9:]`) | CE 5,97 pour une perte d'entraînement de 0,84 ; le meilleur état restauré était un modèle non entraîné | découpage par fenêtres **dans** chaque clip |
+| cible de CE décalée d'un pas (`y[:,1:]` au lieu de `y[:,:-1]`) | CE 6,45 au lieu de 0,68 : un bon professeur jugé mauvais | ligne `i` prédit `x[i+1]` ⇒ cible `y[i]` |
+| génération glissant d'un token | la tuile 1 occupe la position 0 : le modèle est hors distribution, la suite part au hasard alors que la prédiction forcée coûte 0,18 nat | `fenetre_aliginee` : frontières d'image entières |
+| clip de 14 images sur un cycle de 12 | les images 0 et 12 sont identiques : l'appariement préfère la première, rang 0,16 pour une génération exacte | un récit de 14 formes, aucune image répétée |
+
+**Le code.** `verificateur_materiau.py::FluxCorpus` (fenêtres par clip,
+validation temporelle), `fenetre_aliginee`, `s10_video.py::RECIT`.
+
+**Le test.** La loi est gardée par construction dans `FluxCorpus` et par le
+vérificateur de matériau : une génération désalignée fait tomber
+`rang_transitions` sous 0,5, donc le corpus est refusé.
+
+**Ce que la loi interdit.** Mesurer un corpus de scènes avec une fenêtre de
+texte. Juger une génération faite avec une fenêtre désalignée.

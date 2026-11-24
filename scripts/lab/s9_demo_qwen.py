@@ -102,54 +102,83 @@ def append_qwen(lines: list[str]) -> None:
 
 
 def append_video(lines: list[str]) -> None:
-    lines.append("### 5. La video : le meme tokenizer, une autre extraction")
+    lines.append("### 5. La video : le meme tokenizer, un corpus qui dit quelque chose")
     lines.append("")
-    tokens = _lire(VIDEO / "tokens.json")
-    video = _lire(VIDEO / "resultat_video.json")
-    resynth = _lire(VIDEO / "resultat_resynthese.json")
-    if tokens:
-        lines.append(
-            "Images 64x64 decoupees en **%d tuiles** de %dx%d, 7 traits par tuile, k-means"
-            % (tokens["tiles_par_image"], tokens["tile"], tokens["tile"])
-        )
-        lignes_tuiles = int(tokens.get("n_tuiles", tokens["tiles_par_image"] * 14 * 60))
-        lines.append(
-            "maison a **%d classes** : %d tuiles, inertie %.0f. Un contexte de 8 tokens"
-            % (tokens["classes"], lignes_tuiles, tokens["inertie"])
-        )
-        lines.append("couvre **2 images** : l'alternance des decors tient dans la fenetre, comme")
-        lines.append("un battement tenait dans 400 ms de son.")
-        lines.append("")
-    if not video:
-        lines.append("*Distillation video : non mesuree dans cet environnement.*")
+    V2 = VIDEO / "v2"
+    tokens = _lire(V2 / "tokens.json")
+    video = _lire(V2 / "resultat_video_v2.json")
+    resynth = _lire(V2 / "resultat_resynthese_v2.json")
+    verif = _lire(V2 / "verificateur.json")
+    seed1200 = _lire(V2 / "1200" / "resultat_video_v2_1200.json")
+    if not tokens or not video:
+        lines.append("*Video v2 : non mesuree dans cet environnement.*")
         lines.append("")
         return
+    lines.append(
+        "Images 64x64 en **%d tuiles** de %dx%d, 7 traits par tuile, k-means maison a"
+        % (tokens["tiles_par_image"], tokens["tile"], tokens["tile"])
+    )
+    lines.append(
+        "**%d classes** : %d tuiles, %d apparences distinctes, inertie %.0f. Un decor"
+        % (tokens["classes"], tokens["n_tuiles"],
+           tokens.get("apparences_distinctes", 0), tokens["inertie"])
+    )
+    lines.append("immobile par clip, et une fenetre qui deroule un **recit de 14 formes**,")
+    lines.append("une par image : voila la structure temporelle que S9 n'avait pas.")
+    lines.append("")
+    if verif:
+        lines.append("**Le materiau passe la barriere** (verificateur V0, cinq portes) :")
+        lines.append("")
+        lines.append("| Porte | Mesure | Seuil |")
+        lines.append("|---|---|---|")
+        lines.append("| classes actives | %s | >= 250 |" % verif["classes_actives"])
+        lines.append("| inertie k-means | %s | > 1,0 |" % verif["inertie"])
+        lines.append("| H(professeur) | %.4f | <= 2,5 |" % verif["entropie_professeur"])
+        lines.append("| CE(professeur) | %.4f | <= 2,0 |" % verif["cross_entropy"])
+        lines.append("| rang de l'ordre | **%+.3f** | >= +0,5 |" % verif["rang_transitions"])
+        lines.append("")
+        lines.append("Le meme verificateur **refuse** le corpus S9 (H 2,92 ; CE 3,26 ; rang 0,08) :")
+        lines.append("la barriere a ete posee avant le corpus, pas apres.")
+        lines.append("")
     f = video["fidelite"]
     lines.append("| Mesure | Valeur |")
     lines.append("|---|---|")
     lines.append(
-        "| Professeur | %s (%d parametres) |"
-        % (video["professeur"]["type"], video["professeur"]["parametres"])
+        "| Professeur | %s (%d parametres), H %.2f / CE %.2f |"
+        % (video["professeur"]["type"], video["professeur"]["parametres"],
+           video["professeur"].get("H", 0.0), video["professeur"].get("CE", 0.0))
     )
-    lines.append("| KL(prof || cerveau) | %.4f %s |" % (f["kl"], video["verdict"]))
+    lines.append("| KL(prof || cerveau), 600 pas, seed 1 | **%.4f** %s |"
+                 % (f["kl"], video["verdict"]))
+    lignes = [_lire(V2 / ("seed%d" % s) / "resultat_video_v2.json") for s in (2, 3)]
+    autres = [r["fidelite"]["kl"] for r in lignes if r]
+    if autres:
+        lines.append("| KL, seeds 2 et 3 | %s |"
+                     % " / ".join("%.4f" % v for v in autres))
+    if seed1200:
+        lines.append("| KL a 1200 pas (meilleur pas %d) | %.4f |"
+                     % (seed1200["entrainement"]["best_step"],
+                        seed1200["fidelite"]["kl"]))
     lines.append("| Top-3 identique | %.4f |" % f["top3_identiques"])
     lines.append("")
+    lines.append("Le critere de sortie (KL <= 0,6) **n'est pas atteint**, et le diagnostic est")
+    lines.append("precis : le cerveau copie deux tuiles de decor sur trois (top-1 0,98) mais rate")
+    lines.append("celle qui est a quatre tokens (top-1 0,29) et l'etape du recit (top-1 0,02).")
+    lines.append("Doubler le budget ne gagne que 0,06 : c'est la capacite du receveur, pas le materiau.")
+    lines.append("")
     if resynth:
-        a = resynth["structure_corpus"]
-        b = resynth["structure_regeneree"]
         lines.append(
-            "**Preuve perceptible** — %d images regenerees depuis la suite du cerveau"
+            "**Preuve perceptible** — %d images regenerees par le cerveau"
             % resynth["images_regenerees"]
         )
-        lines.append("(`data/lab/s9/video/comparaison.png` : corpus en haut, traduit en bas).")
+        lines.append("(`data/lab/s9/video/comparaison_v2.png` : corpus en haut, cerveau en bas).")
         lines.append(
-            "Alternance du corpus **%s images** (contraste %s), celle du traduit **%s images**"
-            % (a["periode_images"], a["contraste"], b["periode_images"])
+            "Rang de l'ordre produit **%+.3f** ; formes lues : %s."
+            % (resynth["appariement"]["correlation_rang"],
+               ", ".join(str(v) for v in resynth["formes_lues_regenere"][:8]))
         )
-        lines.append(
-            "(contraste %s) ; %s des images tombent dans le meme decor."
-            % (b["contraste"], resynth["decor_identique_en_proportion"])
-        )
+        lines.append("Le cerveau oscille entre deux images : la structure narrative n'est pas")
+        lines.append("visible, et la planche est livree comme preuve de cet echec.")
         lines.append("")
 
 

@@ -215,8 +215,8 @@ def append(lines: list[str]) -> None:
     lines.append("| **Par la modalité** : le son | %s | %s |"
                  % ("✅" if audio_ok else "non mesuré", "KL 0,56" if audio_ok else "—"))
     qwen_ok = (S9 / "qwen" / "resultat_seed1.json").exists()
-    video_ok = (S9 / "video" / "resultat_video.json").exists()
+    video_ok = (S9 / "video" / "v2" / "resultat_video_v2.json").exists()
     lines.append("| **Par le langage** : un Transformer EXTERNE reel (Qwen, 151 936 tokens) | %s | %s |" % ("OK" if qwen_ok else "en attente", "KL depuis ses reponses seules" if qwen_ok else "paquet portable"))
-    lines.append("| **Par la modalite** : la video | %s | %s |" % ("OK" if video_ok else "en attente", "meme gabarit, structure retrouvee" if video_ok else "-"))
+    lines.append("| **Par la modalite** : la video | %s | %s |" % ("OK" if video_ok else "en attente", "meme gabarit, materiau corrige (KL 0,98 ; ordre non tenu par le cerveau)" if video_ok else "-"))
     lines.append("")
     append_carte(lines)

@@ -482,6 +482,114 @@ def audit_lab_common() -> None:
 
 
 # =========================================================================
+# L1 (S10) -- LOI DE NON-RENORMALISATION DU PROFESSEUR
+# =========================================================================
+def test_no_renormalization_of_teacher() -> None:
+    """Une distribution RESTREINTE garde ses probabilites brutes.
+
+    La loi a ete prouvee deux fois avant d'etre ecrite : un top-8 renormalise en
+    S9 detruisait 4,11 nats ; la projection de Qwen divisee par sa couverture
+    donnait KL 2,15 contre 0,81 en brut. Le test echoue si une projection ou un
+    adapter divise une distribution restreinte par sa couverture sans
+    transporter la couverture comme metadonnee.
+
+    Deux formes legalement equivalentes, verifiees toutes les deux :
+
+    * la projection rend les probabilites BRUTES (la somme vaut la couverture,
+      pas 1) et ecrit ``masse_couverte`` dans son contrat ;
+    * l'adapter ``BlackboxTeacher`` complete la masse manquante d'un top-k par
+      un plancher uniforme SANS toucher aux valeurs du top-k (0,5 reste 0,5),
+      au lieu de les gonfler a 1.
+    """
+    import numpy as np
+
+    from gen_reponses import Projection
+    from teacher import BlackboxTeacher
+
+    vocab = ["a", "b", "c"]
+    adresse = {" a": 0, "a": 0, " b": 1, "b": 1, " c": 2, "c": 2}
+    projection = Projection(vocab, lambda mot: [adresse[mot]] if mot in adresse else [])
+    # 4 symboles sur 6 : le modele met l'essentiel ailleurs (cas Qwen, 71 %).
+    logits = np.asarray([2.0, 1.0, 0.0, 0.0, 0.0, 5.0], dtype=np.float32)
+    probs, coverage = projection.projeter(logits)
+    total = float(probs.sum())
+    brut = abs(total - coverage) < 1e-6 and total < 1.0
+    meta = "masse_couverte_moyenne" in projection.describe([coverage])
+
+    teacher = BlackboxTeacher({(0, 1): [[[2, 0.5]]]}, vocab=6, eps=1e-6)
+    logits_adapter = teacher.forward(torch.tensor([[0, 1]]))
+    p = torch.softmax(logits_adapter[0, 0], -1)
+    garde = float(p[2])
+    adapter = abs(garde - 0.5) < 0.02 and abs(float(p.sum()) - 1.0) < 1e-5
+
+    note(
+        "L1 loi de non-renormalisation du professeur",
+        brut and meta and adapter,
+        "projection %.4f brut pour couverture %.4f, metadonnee %s ; top-k garde %.3f"
+        % (total, coverage, "presente" if meta else "ABSENTE", garde),
+    )
+
+
+# =========================================================================
+# L2 (S10) -- LOI DU VERIFICATEUR DE MATERIAU
+# =========================================================================
+def _blob_materiau(graine: int, structure: bool) -> dict:
+    """Deux corpus minimaux : une grammaire deterministe, du hasard pur."""
+    import numpy as np
+
+    rng = np.random.default_rng(graine)
+    recit = (3, 9, 0, 12, 5, 1, 10, 7, 13, 2, 8, 4, 11, 6)
+    clips = []
+    for i in range(80):
+        if structure:
+            decor = [int(v) for v in rng.integers(14, 24, 3)]
+            toks = []
+            for f in range(14):
+                toks += decor + [int(recit[(i + f) % len(recit)])]
+        else:
+            toks = [int(v) for v in rng.integers(0, 24, 56)]
+        clips.append({"clip": i, "tokens": toks})
+    return {"modalite": "test", "classes": 24, "inertie": 5.0, "phrases": clips}
+
+
+def test_material_verifier_gates_corpus() -> None:
+    """Un corpus ne rentre pas parce qu'il existe : il rentre mesure.
+
+    Le verificateur doit ACCEPTER une grammaire deterministe et REFUSER du
+    hasard, et ``barriere`` doit arreter la chaine sur un refus (SystemExit).
+    Seuils volontairement reduits (vocabulaire de 24 symboles) : la loi porte
+    sur le mecanisme de porte, pas sur les constantes du corpus video.
+    """
+    import numpy as np
+
+    from verificateur_materiau import barriere, mesurer_materiau, verdict_materiau
+
+    seuils = {"classes_actives": 20, "inertie": 1.0, "entropie_professeur": 2.0,
+              "cross_entropy": 2.5, "rang_transitions": 0.5}
+    mesures = {}
+    for nom, structure, graine in (("structure", True, 1), ("hasard", False, 2)):
+        mesures[nom] = mesurer_materiau(blob=_blob_materiau(graine, structure),
+                                        teacher_steps=400, seq_len=8, unite=4,
+                                        n_unites=6, n_clips=4)
+    bon = verdict_materiau(mesures["structure"], seuils)
+    mauvais = verdict_materiau(mesures["hasard"], seuils)
+    bloque = False
+    try:
+        barriere(mesures["hasard"], seuils)
+    except SystemExit:
+        bloque = True
+    ok = bon["passe"] and not mauvais["passe"] and bloque
+    note(
+        "L2 verificateur de materiau : barriere avant le receveur",
+        ok,
+        "structure rang %+.2f CE %.2f -> accepte ; hasard rang %+.2f CE %.2f -> refuse + bloque=%s"
+        % (mesures["structure"]["rang_transitions"], mesures["structure"]["cross_entropy"],
+           mesures["hasard"]["rang_transitions"], mesures["hasard"]["cross_entropy"],
+           bloque),
+    )
+
+
+# =========================================================================
 # MAIN
 # =========================================================================
 def main() -> None:
@@ -512,6 +620,12 @@ def main() -> None:
 
     print("\n— C8 : free_life stable", flush=True)
     test_free_life_stable()
+
+    print("\n— L1 : loi de non-renormalisation (S10)", flush=True)
+    test_no_renormalization_of_teacher()
+
+    print("\n— L2 : verificateur de materiau en barriere (S10)", flush=True)
+    test_material_verifier_gates_corpus()
 
     print("\n— A1 : audit ligne par ligne", flush=True)
     audit_s6_core()

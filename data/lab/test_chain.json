@@ -1,6 +1,6 @@
 {
-  "date": "2026-11-23 22:12:24",
-  "duree_s": 52.8,
+  "date": "2026-11-24 20:26:06",
+  "duree_s": 25.8,
   "contrats": [
     {
       "test": "C1 mycelia_loss = -log p(token courant)",
@@ -24,48 +24,60 @@
       "test": "C5 distillation : mesure F fonctionne",
       "ok": true,
       "detail": "F = 0.0308 (KL(A||MYC)=0.8318, plafond=0.8582)",
-      "t": 5.6
+      "t": 3.0
     },
     {
       "test": "C6 alignement : profils identiques -> 8 paires",
       "ok": true,
       "detail": "paires 8/8",
-      "t": 5.6
+      "t": 3.0
     },
     {
       "test": "C7 dense_loss : predict presque parfait",
       "ok": true,
       "detail": "loss = 0.606504 (< log(V)=2.3026, OK)",
-      "t": 5.6
+      "t": 3.0
     },
     {
       "test": "C8 free_life : perte stable apres 100 pas",
       "ok": true,
       "detail": "5.0340 -> 5.0340 (L_ref 5.0829)",
-      "t": 52.8
+      "t": 20.3
+    },
+    {
+      "test": "L1 loi de non-renormalisation du professeur",
+      "ok": true,
+      "detail": "projection 0.0688 brut pour couverture 0.0688, metadonnee presente ; top-k garde 0.500",
+      "t": 20.3
+    },
+    {
+      "test": "L2 verificateur de materiau : barriere avant le receveur",
+      "ok": true,
+      "detail": "structure rang +1.00 CE 0.75 -> accepte ; hasard rang +0.01 CE 3.21 -> refuse + bloque=True",
+      "t": 25.8
     },
     {
       "test": "A1 audit s6_core : aucun defaut recurrent restant",
       "ok": true,
       "detail": "toutes les operations booleennes sont reaffectees",
-      "t": 52.8
+      "t": 25.8
     },
     {
       "test": "A1 audit s5_distill : relecture visuelle",
       "ok": true,
       "detail": "aucun defaut structurel repere",
-      "t": 52.8
+      "t": 25.8
     },
     {
       "test": "A1 audit lab_common : deux colonnes documentees",
       "ok": true,
       "detail": "mycelia_loss (x[t]) et mycelia_loss_legacy (y[t]) presents",
-      "t": 52.8
+      "t": 25.8
     }
   ],
   "resume": {
-    "contrats_ok": 10,
-    "contrats_total": 10,
+    "contrats_ok": 12,
+    "contrats_total": 12,
     "contrats_passes": true,
     "audit_s6_core": "A1 vérifié — bug starved_now corrigé, aucun autre défaut trouvé",
     "audit_s5_distill": "A1 vérifié — relecture visuelle, aucun défaut structurel",
