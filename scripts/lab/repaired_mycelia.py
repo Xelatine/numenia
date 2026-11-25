@@ -411,8 +411,14 @@ def train_repaired(
     gamma: float | None = None,
     temperature: float = 1.0,
     projector_init: str = "identity",
+    on_step=None,
 ) -> dict:
     """Entraine (ou distille) le cerveau repare, metabolisme actif.
+
+    ``on_step(brain, step, x)`` (S14) est appele apres chaque pas, une fois la
+    vie appliquee : c'est la seule fenetre d'observation dont le genealogiste a
+    besoin pour dater les naissances d'aretes. Par defaut ``None`` : le
+    comportement est identique au bit pres.
 
     ``teacher`` est soit None (controle M0 : cross-entropy seule, ``beta``
     force a 1), soit un dense jouet. Dans ce cas la perte est la formule
@@ -492,6 +498,8 @@ def train_repaired(
             report = apply_lifecycle(brain, step=step)
             if report["edge_deaths"] or report["node_deaths"]:
                 events.append({"step": step, **report, "pool": int(brain.n_nodes)})
+        if on_step is not None:
+            on_step(brain, step, x)
 
         if step % int(log_every) == 0 or step == 1:
             brain.eval()

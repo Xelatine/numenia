@@ -160,3 +160,53 @@ vérificateur de matériau : une génération désalignée fait tomber
 
 **Ce que la loi interdit.** Mesurer un corpus de scènes avec une fenêtre de
 texte. Juger une génération faite avec une fenêtre désalignée.
+
+---
+
+## Loi 5 — Une règle injectée n'est une règle que si elle survit à la vie
+
+**Énoncé.** Une règle ne se câble pas avec une arête. Elle se câble en **trois
+morceaux** — un détecteur d'antécédent, les arêtes entrée → nœud → sortie, une
+ligne de sortie — et sa survie après la vie se **mesure**, elle ne se suppose
+pas. Une règle qui n'est pas encore dans le câblage ne peut pas être révélée par
+l'ablation : couper une arête concurrente ne fait pas apparaître une règle
+absente.
+
+**Preuve, trois mesures de S14.**
+
+| Mesure | Résultat | Ce qu'elle établit |
+|---|---|---|
+| arêtes + détecteurs **sans** ligne de sortie | **0,0 %** de top-1 | la lecture d'un receveur neuf ignore le graphe : une arête seule est un câble débranché |
+| injection seule (b) | 21,8 % | le squelette seul ne suffit pas |
+| injection **puis** 600 pas (c) | **52,3 %** (contre 47,1 % pour la distillation seule) | la vie ajoute au squelette au lieu de l'effacer |
+| style injecté, avant → après la vie | 21,5 % → **70,5 %** | la personnalité survit et se renforce quand le style est fréquent dans le corpus |
+
+**Ce que la loi interdit.** Annoncer « règle injectée » après avoir posé des
+arêtes sans tête de lecture. Croire qu'une ablation qui change la sortie prouve
+que la bonne réponse était là : en S14, couper les cinq arêtes coupables fait
+tomber le mauvais token de 0,836 à 0,0004, sans que le bon (0,002) apparaisse.
+
+**Le code.** `scripts/lab/injecteur_regles.py::injecter` (les trois morceaux),
+`scripts/lab/microscope.py::chirurgie` (cause vs corrélation),
+`scripts/lab/s14_precision.py::chantier_conditions` (a/b/c, trois semences).
+
+**La mesure qui la garde vivante.** `data/lab/s14/conditions.json` porte les
+trois conditions, les trois semences et la survie du style ; un chiffre sans son
+écart entre semences n'y est pas écrit.
+
+---
+
+## Extension de la loi 2 — la barrière juge aussi les professeurs
+
+**Énoncé.** Un professeur synthétique passe la barrière avant tout entraînement
+de receveur : masse couverte ≥ 0,9, entropie ≤ 1,0 nat, cross-entropy ≤ 0,35,
+couverture = 1. Un professeur qui hésite ne peut pas révéler la perte du
+traducteur, il la mélange à la sienne.
+
+**Preuve.** Le professeur de règles S14 : masse 1,000, H 0,118, CE 0,111,
+couverture 1,000 — accepté. Un professeur de type Qwen (masse 0,13, H 5,65)
+aurait été refusé, et c'est précisément pour cela que S11 ne pouvait pas
+conclure sur la perte.
+
+**Le code.** `verificateur_materiau.py::mesurer_professeur`, `verdict_professeur`,
+`barriere_professeur`.

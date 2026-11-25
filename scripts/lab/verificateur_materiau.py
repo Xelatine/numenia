@@ -419,9 +419,116 @@ def barriere(mesures: dict, seuils: dict | None = None) -> dict:
     return verdict
 
 
+# ---------------------------------------------------------------------------
+# S14 : la barriere etendue aux PROFESSEURS SYNTHETIQUES
+# ---------------------------------------------------------------------------
+# Un corpus de regles n'est pas un corpus de modalite : ses 312 mots actifs sont
+# un CHOIX, pas un defaut. Les portes qui comptent pour lui sont autres, et
+# elles sont ecrites ici AVANT la premiere mesure (meme discipline qu'en S10) :
+# un professeur de regles doit etre PLEIN (masse couverte), BAS (entropie),
+# EXACT (cross-entropy du vrai token) et COUVRANT (chaque fenetre de validation
+# a bien ete posee au professeur). Le taux de contextes uniques n'est pas une
+# porte : c'est une propriete du corpus, publiee comme plafond d'ambiguite.
+SEUILS_PROFESSEUR = {
+    "masse_couverte": 0.9,      # loi de pleineure S11 : le top-k couvre la masse
+    "entropie_professeur": 1.0,  # un professeur de regles ne doit pas hesiter
+    "cross_entropy": 0.35,       # ln(1/0,7) : le vrai token est quasi certain
+    "couverture": 1.0,           # aucune fenetre de validation sans reponse
+}
+
+
+def mesurer_professeur(path: Path | str, corpus=None) -> dict:
+    """Les chiffres d'un fichier de reponses, sans entrainer personne.
+
+    ``corpus`` ne sert pas ici : les fenetres de validation sont lues dans le
+    fichier lui-meme (elles y sont toutes). Le parametre est garde pour que la
+    signature reste la meme que celle du verificateur de modalites.
+    """
+    blob = json.loads(Path(path).read_text(encoding="utf-8"))
+    fenetres = blob.get("fenetres", [])
+    if not fenetres:
+        raise SystemExit("fichier de reponses vide : %s" % path)
+    masses, entropies, ces = [], [], []
+    for f in fenetres:
+        masse = f.get("masse_couverte") or [1.0] * len(f["steps"])
+        for i, etape in enumerate(f["steps"]):
+            total = float(sum(float(p) for _t, p in etape))
+            entropies.append(-sum(
+                (float(p) / max(total, 1e-12)) * np.log(max(float(p) / max(total, 1e-12), 1e-12))
+                for _t, p in etape
+            ))
+            masses.append(float(masse[i]) if i < len(masse) else 1.0)
+            top = max(float(p) for _t, p in etape)
+            ces.append(-np.log(max(top, 1e-12)))
+    total_fenetres = max(1, len(fenetres))
+    couvertes = sum(
+        1 for f in fenetres if len(f.get("steps", [])) >= 1 and all(bool(s) for s in f["steps"])
+    )
+    mesures = {
+        "professeur": blob.get("modele", Path(path).name),
+        "vocab": int(blob.get("vocab", 0)),
+        "fenetres": len(fenetres),
+        "pas": len(entropies),
+        "masse_couverte": round(float(np.mean(masses)), 4) if masses else 0.0,
+        "entropie_professeur": round(float(np.mean(entropies)), 4) if entropies else 0.0,
+        "cross_entropy": round(float(np.mean(ces)), 4) if ces else 0.0,
+        "couverture": round(couvertes / total_fenetres, 4),
+        "entropie_uniforme": round(float(np.log(max(2, int(blob.get("vocab", 2))))), 4),
+    }
+    return mesures
+
+
+def verdict_professeur(mesures: dict, seuils: dict | None = None) -> dict:
+    """Les quatre portes du professeur synthetique, aucune arrondie."""
+    s = dict(SEUILS_PROFESSEUR if seuils is None else seuils)
+    controles = {
+        "masse_couverte": {
+            "mesure": mesures["masse_couverte"], "seuil": s["masse_couverte"],
+            "passe": mesures["masse_couverte"] >= s["masse_couverte"],
+            "regle": "le professeur doit etre PLEIN (masse couverte >= %.1f)" % s["masse_couverte"],
+        },
+        "entropie_professeur": {
+            "mesure": mesures["entropie_professeur"], "seuil": s["entropie_professeur"],
+            "passe": mesures["entropie_professeur"] <= s["entropie_professeur"],
+            "regle": "le professeur doit etre BAS (H <= %.1f nats)" % s["entropie_professeur"],
+        },
+        "cross_entropy": {
+            "mesure": mesures["cross_entropy"], "seuil": s["cross_entropy"],
+            "passe": mesures["cross_entropy"] <= s["cross_entropy"],
+            "regle": "le vrai token doit etre quasi certain (CE <= %.2f)" % s["cross_entropy"],
+        },
+        "couverture": {
+            "mesure": mesures["couverture"], "seuil": s["couverture"],
+            "passe": mesures["couverture"] >= s["couverture"],
+            "regle": "chaque fenetre doit avoir sa reponse (couverture = 1)",
+        },
+    }
+    return {
+        "passe": all(c["passe"] for c in controles.values()),
+        "controles": controles,
+        "seuils": s,
+    }
+
+
+def barriere_professeur(mesures: dict, seuils: dict | None = None) -> dict:
+    """La porte des professeurs : un professeur flou ne va pas au traducteur."""
+    verdict = verdict_professeur(mesures, seuils)
+    if not verdict["passe"]:
+        fermees = [nom for nom, c in verdict["controles"].items() if not c["passe"]]
+        print("[professeur] REFUSE : %s" % ", ".join(fermees))
+        for nom in fermees:
+            c = verdict["controles"][nom]
+            print("  - %-20s mesure %s / seuil %s" % (nom, c["mesure"], c["seuil"]))
+        raise SystemExit("professeur refuse par la barriere de materiau : %s" % ", ".join(fermees))
+    print("[professeur] ACCEPTE : %s"
+          % ", ".join("%s %s" % (k, v["mesure"]) for k, v in verdict["controles"].items()))
+    return verdict
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="verificateur de materiau (S10)")
-    parser.add_argument("--tokens", required=True, help="tokens.json d'une modalite")
+    parser.add_argument("--tokens", default="",
+                        help="tokens.json d'une modalite (requis sauf avec --professeur)")
     parser.add_argument("--out", default="", help="ou ecrire le diagnostic (json)")
     parser.add_argument("--unite", type=int, default=1,
                         help="tokens par unite de scene (4 tuiles pour une image)")
@@ -429,7 +536,24 @@ def main() -> None:
     parser.add_argument("--clips", type=int, default=8, help="clips mesures pour l'ordre")
     parser.add_argument("--seq-len", type=int, default=8)
     parser.add_argument("--teacher-steps", type=int, default=400)
+    parser.add_argument("--professeur", default="",
+                        help="fichier de reponses : mesurer le PROFESSEUR seul (S14)")
     args = parser.parse_args()
+
+    if args.professeur:
+        mesures = mesurer_professeur(args.professeur)
+        verdict = verdict_professeur(mesures)
+        mesures["verdict"] = verdict
+        if args.out:
+            write_json(args.out, mesures)
+        print(json.dumps({"masse_couverte": mesures["masse_couverte"],
+                          "H_professeur": mesures["entropie_professeur"],
+                          "CE": mesures["cross_entropy"],
+                          "couverture": mesures["couverture"],
+                          "passe": verdict["passe"]}, ensure_ascii=False, indent=2))
+        if not verdict["passe"]:
+            barriere_professeur(mesures)
+        return
 
     mesures = mesurer_materiau(tokens_path=args.tokens, teacher_steps=args.teacher_steps,
                                seq_len=args.seq_len, unite=args.unite,

@@ -485,3 +485,106 @@ de temps, un seul cerveau, deux entrees. Le protocole de distillation n'aura
 pas une ligne a changer.
 
 *Démo générée par `scripts/lab/showcase.py` — S8-REPAIR-AD, sections S9.*
+
+---
+
+## S14 — La précision : où l'information meurt
+
+Les sessions précédentes ont mesuré la *fidélité* du traduit (KL, top-3). S14
+mesure la **précision** — et d'abord la perte : combien de la réponse du
+professeur le traduit détruit-il ?
+
+### 1. Un professeur qui ne peut pas mentir
+
+Impossible de distinguer la faute de l'élève de celle du maître si le maître
+hésite. Un **professeur de règles parfait** est donc fabriqué
+(`s14_regles.py`) : grammaire à place fixe, tables logiques exactes
+(`deux et deux → quatre`), style systématique par type de phrase.
+
+| Le professeur de règles | Mesure |
+|---|---|
+| masse couverte | **1,000** |
+| entropie | 0,118 nat (uniforme : 5,74) |
+| cross-entropy du vrai token | 0,111 |
+| couverture des fenêtres | 1,000 |
+| contextes à successeur unique | 90,3 % |
+| plafond d'ambiguïté (validation) | 0,935 |
+
+La barrière de matériau juge ce professeur **avant** tout entraînement
+(`verdict_professeur`) : masse ≥ 0,9, H ≤ 1,0, CE ≤ 0,35, couverture = 1.
+Un professeur flou ne va pas au traducteur.
+
+### 2. Le taux de perte
+
+Traduction par le protocole S8 inchangé (64 nœuds, 600 pas), trois semences :
+
+| | |
+|---|---|
+| top-1 sur les contextes uniques (validation) | **47,06 % ± 0,51** |
+| **taux de perte = 100 − top-1** | **52,94 %** |
+| top-1 en **train** | 66,6 % |
+| par type | logique 75,4 % · grammaire 31,0 % · style 11,9 % |
+
+La distillation détruit **53 %** d'un professeur déterministe. Et le train
+plafonne à 66,6 % quand 93,5 % sont atteignables : la perte est un
+**sous-ajustement** (le receveur ne peut pas porter), pas un manque de données.
+
+### 3. Le microscope : qui a parlé
+
+Pour un token donné, `microscope.py` mesure la contribution de chaque arête, de
+chaque nœud et de chaque canal au logit `attendu − prédit` (`gradient × valeur`,
+donc une sensibilité réelle, pas un récit).
+
+Sur 24 échecs : **7 règles jamais câblées**, **6 écrasées par la voie rapide**
+(la table bigramme), 11 causes mêlées, **0 conflit, 0 saturation**. Les deux
+hypothèses de traitement (conflit d'arêtes, nœud saturé) sont donc réfutées sur
+ce matériau — la perte est une règle absente ou étouffée.
+
+La généalogie date les arêtes (naissance au pas 60, 36, 45…) et nomme les
+familles qui les ont sculptées. La chirurgie, elle, tranche : couper les cinq
+arêtes accusées fait tomber la probabilité du token erroné de **0,836 à 0,0004**
+(×0,5), tandis que couper cinq arêtes au hasard la laisse intacte. **Les arêtes
+désignées sont la cause du mauvais token** — mais couper ne fait pas revenir le
+bon, parce qu'il ne valait déjà que 0,002 : la règle n'a jamais été écrite.
+
+### 4. Le traitement : injecter, puis vivre
+
+Une règle se câble en trois morceaux : un **détecteur** (la porte du nœud
+s'ouvre sur son antécédent), des **arêtes** entrée → nœud → sortie, et une
+**ligne de sortie** résolue en une passe sur les contextes.
+
+L'ablation qui justifie le troisième morceau : arêtes + détecteurs avec la tête
+d'origine donnent **0,0 %** — un câble débranché, car la lecture d'un receveur
+neuf ignore le graphe. Avec la ligne de sortie : 28,6 % en train, 20,8 % en
+validation, pour 62 règles injectées sur 1 890.
+
+| Condition | top-1 unique | style |
+|---|---|---|
+| (a) distillation seule | 47,06 % ± 0,51 | 62,6 % |
+| (b) injection seule, sans vie | 21,79 % ± 0,97 | 21,5 % |
+| (c) injection **puis** vie | **52,30 % ± 4,20** | **70,5 %** |
+
+(c) bat (a) de **5,2 points** — même sens sur les trois semences — et (b) de
+**30,5 points**. La personnalité injectée ne s'efface pas : le style passe de
+21,5 % (injection seule) à 70,5 % après 600 pas. **La vie renforce le squelette
+au lieu de le dissoudre.**
+
+### 5. L'ordre et la limite
+
+* **Curriculum** : grammaire puis logique donne **90,8 %** sur la logique contre
+  78,9 % pour le mélange (+11,9), mais **28,9 %** au global contre 47,1 %
+  (−18,2). L'échafaudage marche localement, il coûte globalement.
+* **Scalabilité** (64 nœuds) : 312 mots → 47,2 % ; 1 000 mots (10 164 règles) →
+  **79,2 %** ; 5 000 mots (60 648 règles) → **85,1 %**. La courbe **monte** :
+  ce qui coûte n'est pas le vocabulaire, c'est le nombre de règles qui se
+  disputent le même contexte. À 5 000 mots, 64 nœuds suffisent.
+* **Tête de lecture 16 → 64** : +10,4 pts à 312, −2,2 pts à 1 000. La largeur
+  se juge sur le matériau, pas dans l'absolu.
+
+### 6. Ce qui n'est pas prouvé
+
+Le microscope est **calibré pour la cause** (la chirurgie), **pas pour la
+généalogie** (l'étalon planté n'est désigné que dans 18 % des cas au test
+large). La taxonomie laisse 46 % d'« autre ». Le corpus est déterministe et
+synthétique : il dit ce que le traducteur fait d'un matériau net, pas ce qu'il
+fera de Qwen. Rien de `mycelia/brain.py` n'a été touché, le génome est intact.

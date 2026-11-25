@@ -1,0 +1,3661 @@
+{
+  "professeur": "professeur_v312.json",
+  "vocab": 312,
+  "seeds": [
+    {
+      "seed": 1,
+      "secondes": 204.1,
+      "best_step": 200,
+      "best_val": 3.1694,
+      "val": {
+        "top1": 0.4329,
+        "top1_unique": 0.4722,
+        "n": 462,
+        "n_unique": 413,
+        "ce": 2.8774,
+        "par_type": {
+          "grammaire": 0.3095,
+          "logique": 0.754,
+          "style": 0.119,
+          "remplissage": 0.3631
+        },
+        "style": 0.6287,
+        "style_positions": 237
+      },
+      "train": {
+        "top1": 0.6239,
+        "top1_unique": 0.6664,
+        "n": 1428,
+        "n_unique": 1268,
+        "ce": 1.8999,
+        "par_type": {
+          "grammaire": 0.5317,
+          "logique": 0.7751,
+          "style": 0.4286,
+          "remplissage": 0.6282
+        }
+      },
+      "perte_pct": 52.78,
+      "taxonomie": {
+        "canal_rapide": 6,
+        "autre": 11,
+        "regle_absente": 7
+      },
+      "cas": [
+        {
+          "prefixe": [
+            "fenêtre"
+          ],
+          "attendu": "curieux",
+          "predit": "gentil",
+          "etiquette": "canal_rapide",
+          "gap": 2.5862,
+          "canaux_bon": {
+            "lent": 0.94075,
+            "noeud1": 0.03634,
+            "rapide": -0.89266,
+            "total": 0.08443
+          },
+          "canaux_faux": {
+            "lent": 0.20147,
+            "noeud1": -0.04582,
+            "rapide": -0.1445,
+            "total": 0.01115
+          },
+          "aretes_accusees": [
+            {
+              "arete": "0->21",
+              "contribution": 0.06705,
+              "force": 0.5049
+            },
+            {
+              "arete": "6->1",
+              "contribution": 0.06454,
+              "force": 0.5529
+            },
+            {
+              "arete": "4->5",
+              "contribution": 0.05506,
+              "force": 0.5374
+            },
+            {
+              "arete": "4->1",
+              "contribution": 0.05101,
+              "force": 0.5424
+            },
+            {
+              "arete": "3->1",
+              "contribution": -0.04073,
+              "force": 0.5133
+            }
+          ],
+          "noeuds": [
+            {
+              "noeud": 0,
+              "contribution": 0.09959
+            },
+            {
+              "noeud": 4,
+              "contribution": 0.0875
+            },
+            {
+              "noeud": 2,
+              "contribution": -0.08383
+            },
+            {
+              "noeud": 3,
+              "contribution": -0.07432
+            },
+            {
+              "noeud": 6,
+              "contribution": 0.06961
+            }
+          ],
+          "chirurgie": {
+            "aretes": [
+              490,
+              10,
+              292,
+              8,
+              7
+            ],
+            "controle": [
+              47,
+              307,
+              376,
+              52,
+              374
+            ],
+            "avant": {
+              "p_attendu": 0.0022,
+              "p_predit": 0.0295
+            },
+            "essais": [
+              {
+                "groupe": "accusees",
+                "facteur": 0.5,
+                "p_attendu": 0.0016,
+                "p_predit": 0.0364,
+                "gagnant": 283,
+                "corrige": false
+              },
+              {
+                "groupe": "accusees",
+                "facteur": 0.1,
+                "p_attendu": 0.001,
+                "p_predit": 0.033,
+                "gagnant": 77,
+                "corrige": false
+              },
+              {
+                "groupe": "accusees",
+                "facteur": 0.0,
+                "p_attendu": 0.0013,
+                "p_predit": 0.0358,
+                "gagnant": 77,
+                "corrige": false
+              },
+              {
+                "groupe": "controle",
+                "facteur": 0.5,
+                "p_attendu": 0.0022,
+                "p_predit": 0.0292,
+                "gagnant": 102,
+                "corrige": false
+              },
+              {
+                "groupe": "controle",
+                "facteur": 0.1,
+                "p_attendu": 0.0022,
+                "p_predit": 0.029,
+                "gagnant": 102,
+                "corrige": false
+              },
+              {
+                "groupe": "controle",
+                "facteur": 0.0,
+                "p_attendu": 0.0022,
+                "p_predit": 0.029,
+                "gagnant": 102,
+                "corrige": false
+              }
+            ]
+          },
+          "genealogie": [
+            {
+              "arete": "0->21",
+              "naissance": 60,
+              "familles": [
+                [
+                  "l10",
+                  0.841288
+                ],
+                [
+                  "l01",
+                  0.840063
+                ]
+              ]
+            },
+            {
+              "arete": "6->1",
+              "naissance": 0,
+              "familles": [
+                [
+                  "l10",
+                  0.825905
+                ],
+                [
+                  "s00",
+                  0.788998
+                ]
+              ]
+            },
+            {
+              "arete": "4->5",
+              "naissance": 36,
+              "familles": [
+                [
+                  "l01",
+                  0.71604
+                ],
+                [
+                  "l10",
+                  0.654889
+                ]
+              ]
+            },
+            {
+              "arete": "4->1",
+              "naissance": 0,
+              "familles": [
+                [
+                  "l04",
+                  1.54614
+                ],
+                [
+                  "l01",
+                  1.545856
+                ]
+              ]
+            },
+            {
+              "arete": "3->1",
+              "naissance": 0,
+              "familles": [
+                [
+                  "l10",
+                  1.685148
+                ],
+                [
+                  "l04",
+                  1.591501
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "prefixe": [
+            "fenêtre",
+            "curieux"
+          ],
+          "attendu": "compte",
+          "predit": "et",
+          "etiquette": "canal_rapide",
+          "gap": 2.4155,
+          "canaux_bon": {
+            "lent": 0.20397,
+            "noeud1": 0.262,
+            "rapide": -0.51475,
+            "total": -0.04878
+          },
+          "canaux_faux": {
+            "lent": 0.68832,
+            "noeud1": 1.29742,
+            "rapide": -2.14266,
+            "total": -0.15692
+          },
+          "aretes_accusees": [
+            {
+              "arete": "0->41",
+              "contribution": 0.76057,
+              "force": 0.5167
+            },
+            {
+              "arete": "0->45",
+              "contribution": -0.72965,
+              "force": 0.545
+            },
+            {
+              "arete": "5->1",
+              "contribution": 0.72724,
+              "force": 0.5032
+            },
+            {
+              "arete": "5->7",
+              "contribution": 0.51508,
+              "force": 0.4816
+            },
+            {
+              "arete": "3->47",
+              "contribution": 0.50856,
+              "force": 0.5012
+            }
+          ],
+          "noeuds": [
+            {
+              "noeud": 5,
+              "contribution": 1.73563
+            },
+            {
+              "noeud": 2,
+              "contribution": 1.17869
+            },
+            {
+              "noeud": 45,
+              "contribution": 0.92038
+            },
+            {
+              "noeud": 21,
+              "contribution": -0.84903
+            },
+            {
+              "noeud": 55,
+              "contribution": 0.79116
+            }
+          ],
+          "chirurgie": {
+            "aretes": [
+              368,
+              440,
+              9,
+              118,
+              470
+            ],
+            "controle": [
+              302,
+              320,
+              310,
+              272,
+              370
+            ],
+            "avant": {
+              "p_attendu": 0.0105,
+              "p_predit": 0.118
+            },
+            "essais": [
+              {
+                "groupe": "accusees",
+                "facteur": 0.5,
+                "p_attendu": 0.0061,
+                "p_predit": 0.0177,
+                "gagnant": 77,
+                "corrige": false
+              },
+              {
+                "groupe": "accusees",
+                "facteur": 0.1,
+                "p_attendu": 0.0022,
+                "p_predit": 0.0008,
+                "gagnant": 310,
+                "corrige": false
+              },
+              {
+                "groupe": "accusees",
+                "facteur": 0.0,
+                "p_attendu": 0.0017,
+                "p_predit": 0.0005,
+                "gagnant": 310,
+                "corrige": false
+              },
+              {
+                "groupe": "controle",
+                "facteur": 0.5,
+                "p_attendu": 0.0102,
+                "p_predit": 0.1059,
+                "gagnant": 77,
+                "corrige": false
+              },
+              {
+                "groupe": "controle",
+                "facteur": 0.1,
+                "p_attendu": 0.0099,
+                "p_predit": 0.0979,
+                "gagnant": 77,
+                "corrige": false
+              },
+              {
+                "groupe": "controle",
+                "facteur": 0.0,
+                "p_attendu": 0.0099,
+                "p_predit": 0.0963,
+                "gagnant": 77,
+                "corrige": false
+              }
+            ]
+          },
+          "genealogie": [
+            {
+              "arete": "0->41",
+              "naissance": 45,
+              "familles": [
+                [
+                  "l00",
+                  1.169845
+                ],
+                [
+                  "g08",
+                  1.09849
+                ]
+              ]
+            },
+            {
+              "arete": "0->45",
+              "naissance": 54,
+              "familles": [
+                [
+                  "l04",
+                  0.723904
+                ],
+                [
+                  "g06",
+                  0.700484
+                ]
+              ]
+            },
+            {
+              "arete": "5->1",
+              "naissance": 0,
+              "familles": [
+                [
+                  "l01",
+                  1.937702
+                ],
+                [
+                  "l04",
+                  1.332498
+                ]
+              ]
+            },
+            {
+              "arete": "5->7",
+              "naissance": 14,
+              "familles": [
+                [
+                  "l01",
+                  1.084997
+                ],
+                [
+                  "l04",
+                  1.011849
+                ]
+              ]
+            },
+            {
+              "arete": "3->47",
+              "naissance": 58,
+              "familles": [
+                [
+                  "g10",
+                  0.258545
+                ],
+                [
+                  "l02",
+                  0.208787
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "prefixe": [
+            "fenêtre",
+            "curieux",
+            "compte"
+          ],
+          "attendu": "vers",
+          "predit": "content.",
+          "etiquette": "canal_rapide",
+          "gap": 7.7704,
+          "canaux_bon": {
+            "lent": 0.22182,
+            "noeud1": 0.06344,
+            "rapide": -0.32149,
+            "total": -0.03623
+          },
+          "canaux_faux": {
+            "lent": -0.0969,
+            "noeud1": 0.06473,
+            "rapide": 0.02339,
+            "total": -0.00878
+          },
+          "aretes_accusees": [
+            {
+              "arete": "6->1",
+              "contribution": 0.10264,
+              "force": 0.5529
+            },
+            {
+              "arete": "3->1",
+              "contribution": -0.05657,
+              "force": 0.5133
+            },
+            {
+              "arete": "39->6",
+              "contribution": 0.03891,
+              "force": 0.5099
+            },
+            {
+              "arete": "0->41",
+              "contribution": -0.03645,
+              "force": 0.5167
+            },
+            {
+              "arete": "54->6",
+              "contribution": 0.03255,
+              "force": 0.5348
+            }
+          ],
+          "noeuds": [
+            {
+              "noeud": 3,
+              "contribution": -0.12351
+            },
+            {
+              "noeud": 2,
+              "contribution": -0.10347
+            },
+            {
+              "noeud": 6,
+              "contribution": 0.09924
+            },
+            {
+              "noeud": 4,
+              "contribution": 0.0824
+            },
+            {
+              "noeud": 41,
+              "contribution": 0.04465
+            }
+          ],
+          "chirurgie": {
+            "aretes": [
+              10,
+              7,
+              149,
+              368,
+              199
+            ],
+            "controle": [
+              559,
+              0,
+              143,
+              443,
+              507
+            ],
+            "avant": {
+              "p_attendu": 0.0004,
+              "p_predit": 0.8364
+            },
+            "essais": [
+              {
+                "groupe": "accusees",
+                "facteur": 0.5,
+                "p_attendu": 0.0004,
+                "p_predit": 0.8314,
+                "gagnant": 52,
+                "corrige": false
+              },
+              {
+                "groupe": "accusees",
+                "facteur": 0.1,
+                "p_attendu": 0.0004,
+                "p_predit": 0.8383,
+                "gagnant": 52,
+                "corrige": false
+              },
+              {
+                "groupe": "accusees",
+                "facteur": 0.0,
+                "p_attendu": 0.0004,
+                "p_predit": 0.8265,
+                "gagnant": 52,
+                "corrige": false
+              },
+              {
+                "groupe": "controle",
+                "facteur": 0.5,
+                "p_attendu": 0.0004,
+                "p_predit": 0.8338,
+                "gagnant": 52,
+                "corrige": false
+              },
+              {
+                "groupe": "controle",
+                "facteur": 0.1,
+                "p_attendu": 0.0004,
+                "p_predit": 0.8303,
+                "gagnant": 52,
+                "corrige": false
+              },
+              {
+                "groupe": "controle",
+                "facteur": 0.0,
+                "p_attendu": 0.0003,
+                "p_predit": 0.8301,
+                "gagnant": 52,
+                "corrige": false
+              }
+            ]
+          },
+          "genealogie": [
+            {
+              "arete": "6->1",
+              "naissance": 0,
+              "familles": [
+                [
+                  "l10",
+                  0.825905
+                ],
+                [
+                  "s00",
+                  0.788998
+                ]
+              ]
+            },
+            {
+              "arete": "3->1",
+              "naissance": 0,
+              "familles": [
+                [
+                  "l10",
+                  1.685148
+                ],
+                [
+                  "l04",
+                  1.591501
+                ]
+              ]
+            },
+            {
+              "arete": "39->6",
+              "naissance": 18,
+              "familles": [
+                [
+                  "l00",
+                  0.27934
+                ],
+                [
+                  "l01",
+                  0.23613
+                ]
+              ]
+            },
+            {
+              "arete": "0->41",
+              "naissance": 45,
+              "familles": [
+                [
+                  "l00",
+                  1.169845
+                ],
+                [
+                  "g08",
+                  1.09849
+                ]
+              ]
+            },
+            {
+              "arete": "54->6",
+              "naissance": 24,
+              "familles": [
+                [
+                  "g06",
+                  0.291297
+                ],
+                [
+                  "g04",
+                  0.258655
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "prefixe": [
+            "fenêtre",
+            "curieux",
+            "compte",
+            "vers"
+          ],
+          "attendu": "un",
+          "predit": "et",
+          "etiquette": "autre",
+          "gap": 4.7848,
+          "canaux_bon": {
+            "lent": -0.85046,
+            "noeud1": 0.20642,
+            "rapide": 0.68144,
+            "total": 0.0374
+          },
+          "canaux_faux": {
+            "lent": 0.88584,
+            "noeud1": 0.25838,
+            "rapide": -1.20992,
+            "total": -0.0657
+          },
+          "aretes_accusees": [
+            {
+              "arete": "4->1",
+              "contribution": -0.46214,
+              "force": 0.5424
+            },
+            {
+              "arete": "61->7",
+              "contribution": -0.39559,
+              "force": 0.5054
+            },
+            {
+              "arete": "0->6",
+              "contribution": -0.34277,
+              "force": 0.6459
+            },
+            {
+              "arete": "3->1",
+              "contribution": -0.34202,
+              "force": 0.5133
+            },
+            {
+              "arete": "7->1",
+              "contribution": 0.31685,
+              "force": 0.5896
+            }
+          ],
+          "noeuds": [
+            {
+              "noeud": 2,
+              "contribution": 0.91094
+            },
+            {
+              "noeud": 0,
+              "contribution": -0.81965
+            },
+            {
+              "noeud": 29,
+              "contribution": -0.74954
+            },
+            {
+              "noeud": 5,
+              "contribution": 0.67974
+            },
+            {
+              "noeud": 6,
+              "contribution": -0.44595
+            }
+          ],
+          "chirurgie": {
+            "aretes": [
+              8,
+              208,
+              4,
+              7,
+              11
+            ],
+            "controle": [
+              139,
+              509,
+              478,
+              365,
+              574
+            ],
+            "avant": {
+              "p_attendu": 0.0051,
+              "p_predit": 0.6061
+            },
+            "essais": [
+              {
+                "groupe": "accusees",
+                "facteur": 0.5,
+                "p_attendu": 0.0021,
+                "p_predit": 0.7236,
+                "gagnant": 77,
+                "corrige": false
+              },
+              {
+                "groupe": "accusees",
+                "facteur": 0.1,
+                "p_attendu": 0.0011,
+                "p_predit": 0.797,
+                "gagnant": 77,
+                "corrige": false
+              },
+              {
+                "groupe": "accusees",
+                "facteur": 0.0,
+                "p_attendu": 0.0014,
+                "p_predit": 0.6771,
+                "gagnant": 77,
+                "corrige": false
+              },
+              {
+                "groupe": "controle",
+                "facteur": 0.5,
+                "p_attendu": 0.005,
+                "p_predit": 0.6113,
+                "gagnant": 77,
+                "corrige": false
+              },
+              {
+                "groupe": "controle",
+                "facteur": 0.1,
+                "p_attendu": 0.0049,
+                "p_predit": 0.6147,
+                "gagnant": 77,
+                "corrige": false
+              },
+              {
+                "groupe": "controle",
+                "facteur": 0.0,
+                "p_attendu": 0.0049,
+                "p_predit": 0.6155,
+                "gagnant": 77,
+                "corrige": false
+              }
+            ]
+          },
+          "genealogie": [
+            {
+              "arete": "4->1",
+              "naissance": 0,
+              "familles": [
+                [
+                  "l04",
+                  1.54614
+                ],
+                [
+                  "l01",
+                  1.545856
+                ]
+              ]
+            },
+            {
+              "arete": "61->7",
+              "naissance": 25,
+              "familles": [
+                [
+                  "l01",
+                  1.708915
+                ],
+                [
+                  "l04",
+                  1.169672
+                ]
+              ]
+            },
+            {
+              "arete": "0->6",
+              "naissance": 0,
+              "familles": [
+                [
+                  "l01",
+                  0.641713
+                ],
+                [
+                  "l10",
+                  0.466344
+                ]
+              ]
+            },
+            {
+              "arete": "3->1",
+              "naissance": 0,
+              "familles": [
+                [
+                  "l10",
+                  1.685148
+                ],
+                [
+                  "l04",
+                  1.591501
+                ]
+              ]
+            },
+            {
+              "arete": "7->1",
+              "naissance": 0,
+              "familles": [
+                [
+                  "l01",
+                  1.13973
+                ],
+                [
+                  "l00",
+                  0.895003
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "prefixe": [
+            "fenêtre",
+            "curieux",
+            "compte",
+            "vers",
+            "un"
+          ],
+          "attendu": "facteur",
+          "predit": "et",
+          "etiquette": "autre",
+          "gap": 7.2324,
+          "canaux_bon": {
+            "lent": -1.10136,
+            "noeud1": -0.01482,
+            "rapide": 1.17827,
+            "total": 0.06209
+          },
+          "canaux_faux": {
+            "lent": 1.62919,
+            "noeud1": -0.31635,
+            "rapide": -1.43431,
+            "total": -0.12147
+          },
+          "aretes_accusees": [
+            {
+              "arete": "0->41",
+              "contribution": 1.90006,
+              "force": 0.5167
+            },
+            {
+              "arete": "41->3",
+              "contribution": -1.16517,
+              "force": 0.5138
+            },
+            {
+              "arete": "4->1",
+              "contribution": -1.04289,
+              "force": 0.5424
+            },
+            {
+              "arete": "0->2",
+              "contribution": 0.93198,
+              "force": 0.686
+            },
+            {
+              "arete": "0->7",
+              "contribution": 0.87498,
+              "force": 0.6203
+            }
+          ],
+          "noeuds": [
+            {
+              "noeud": 0,
+              "contribution": 7.26675
+            },
+            {
+              "noeud": 2,
+              "contribution": 1.54239
+            },
+            {
+              "noeud": 41,
+              "contribution": -1.34653
+            },
+            {
+              "noeud": 13,
+              "contribution": -1.26564
+            },
+            {
+              "noeud": 5,
+              "contribution": 1.19863
+            }
+          ],
+          "chirurgie": {
+            "aretes": [
+              368,
+              156,
+              8,
+              0,
+              5
+            ],
+            "controle": [
+              599,
+              440,
+              467,
+              216,
+              475
+            ],
+            "avant": {
+              "p_attendu": 0.0003,
+              "p_predit": 0.3827
+            },
+            "essais": [
+              {
+                "groupe": "accusees",
+                "facteur": 0.5,
+                "p_attendu": 0.0005,
+                "p_predit": 0.3041,
+                "gagnant": 77,
+                "corrige": false
+              },
+              {
+                "groupe": "accusees",
+                "facteur": 0.1,
+                "p_attendu": 0.0006,
+                "p_predit": 0.3971,
+                "gagnant": 77,
+                "corrige": false
+              },
+              {
+                "groupe": "accusees",
+                "facteur": 0.0,
+                "p_attendu": 0.0006,
+                "p_predit": 0.2634,
+                "gagnant": 77,
+                "corrige": false
+              },
+              {
+                "groupe": "controle",
+                "facteur": 0.5,
+                "p_attendu": 0.0003,
+                "p_predit": 0.3712,
+                "gagnant": 77,
+                "corrige": false
+              },
+              {
+                "groupe": "controle",
+                "facteur": 0.1,
+                "p_attendu": 0.0003,
+                "p_predit": 0.4096,
+                "gagnant": 77,
+                "corrige": false
+              },
+              {
+                "groupe": "controle",
+                "facteur": 0.0,
+                "p_attendu": 0.0003,
+                "p_predit": 0.2955,
+                "gagnant": 77,
+                "corrige": false
+              }
+            ]
+          },
+          "genealogie": [
+            {
+              "arete": "0->41",
+              "naissance": 45,
+              "familles": [
+                [
+                  "l00",
+                  1.169845
+                ],
+                [
+                  "g08",
+                  1.09849
+                ]
+              ]
+            },
+            {
+              "arete": "41->3",
+              "naissance": 19,
+              "familles": [
+                [
+                  "l01",
+                  1.271657
+                ],
+                [
+                  "l04",
+                  0.891719
+                ]
+              ]
+            },
+            {
+              "arete": "4->1",
+              "naissance": 0,
+              "familles": [
+                [
+                  "l04",
+                  1.54614
+                ],
+                [
+                  "l01",
+                  1.545856
+                ]
+              ]
+            },
+            {
+              "arete": "0->2",
+              "naissance": 0,
+              "familles": [
+                [
+                  "g10",
+                  0.511629
+                ],
+                [
+                  "l01",
+                  0.493106
+                ]
+              ]
+            },
+            {
+              "arete": "0->7",
+              "naissance": 0,
+              "familles": [
+                [
+                  "g10",
+                  0.952866
+                ],
+                [
+                  "s01",
+                  0.952188
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "prefixe": [
+            "fenêtre",
+            "curieux",
+            "compte",
+            "vers",
+            "un",
+            "facteur"
+          ],
+          "attendu": "fort",
+          "predit": "compte",
+          "etiquette": "autre",
+          "gap": 3.7626,
+          "canaux_bon": {
+            "lent": -0.00088,
+            "noeud1": -0.10753,
+            "rapide": 0.1644,
+            "total": 0.05599
+          },
+          "canaux_faux": {
+            "lent": 0.1099,
+            "noeud1": -0.22476,
+            "rapide": 0.05779,
+            "total": -0.05707
+          },
+          "aretes_accusees": [
+            {
+              "arete": "2->1",
+              "contribution": 0.38648,
+              "force": 0.4888
+            },
+            {
+              "arete": "4->1",
+              "contribution": -0.31893,
+              "force": 0.5424
+            },
+            {
+              "arete": "61->7",
+              "contribution": -0.11467,
+              "force": 0.5054
+            },
+            {
+              "arete": "28->7",
+              "contribution": -0.10262,
+              "force": 0.5009
+            },
+            {
+              "arete": "1->6",
+              "contribution": 0.10261,
+              "force": 0.538
+            }
+          ],
+          "noeuds": [
+            {
+              "noeud": 2,
+              "contribution": 0.38317
+            },
+            {
+              "noeud": 4,
+              "contribution": -0.33817
+            },
+            {
+              "noeud": 0,
+              "contribution": 0.22553
+            },
+            {
+              "noeud": 1,
+              "contribution": 0.20707
+            },
+            {
+              "noeud": 28,
+              "contribution": -0.17175
+            }
+          ],
+          "chirurgie": {
+            "aretes": [
+              6,
+              8,
+              208,
+              480,
+              26
+            ],
+            "controle": [
+              309,
+              528,
+              462,
+              401,
+              384
+            ],
+            "avant": {
+              "p_attendu": 0.0015,
+              "p_predit": 0.064
+            },
+            "essais": [
+              {
+                "groupe": "accusees",
+                "facteur": 0.5,
+                "p_attendu": 0.0014,
+                "p_predit": 0.0868,
+                "gagnant": 50,
+                "corrige": false
+              },
+              {
+                "groupe": "accusees",
+                "facteur": 0.1,
+                "p_attendu": 0.0013,
+                "p_predit": 0.1073,
+                "gagnant": 50,
+                "corrige": false
+              },
+              {
+                "groupe": "accusees",
+                "facteur": 0.0,
+                "p_attendu": 0.0013,
+                "p_predit": 0.1121,
+                "gagnant": 50,
+                "corrige": false
+              },
+              {
+                "groupe": "controle",
+                "facteur": 0.5,
+                "p_attendu": 0.0015,
+                "p_predit": 0.0631,
+                "gagnant": 50,
+                "corrige": false
+              },
+              {
+                "groupe": "controle",
+                "facteur": 0.1,
+                "p_attendu": 0.0015,
+                "p_predit": 0.0624,
+                "gagnant": 50,
+                "corrige": false
+              },
+              {
+                "groupe": "controle",
+                "facteur": 0.0,
+                "p_attendu": 0.0015,
+                "p_predit": 0.0622,
+                "gagnant": 50,
+                "corrige": false
+              }
+            ]
+          },
+          "genealogie": [
+            {
+              "arete": "2->1",
+              "naissance": 0,
+              "familles": [
+                [
+                  "g06",
+                  0.908604
+                ],
+                [
+                  "s00",
+                  0.766488
+                ]
+              ]
+            },
+            {
+              "arete": "4->1",
+              "naissance": 0,
+              "familles": [
+                [
+                  "l04",
+                  1.54614
+                ],
+                [
+                  "l01",
+                  1.545856
+                ]
+              ]
+            },
+            {
+              "arete": "61->7",
+              "naissance": 25,
+              "familles": [
+                [
+                  "l01",
+                  1.708915
+                ],
+                [
+                  "l04",
+                  1.169672
+                ]
+              ]
+            },
+            {
+              "arete": "28->7",
+              "naissance": 59,
+              "familles": [
+                [
+                  "l00",
+                  0.940187
+                ],
+                [
+                  "l04",
+                  0.747688
+                ]
+              ]
+            },
+            {
+              "arete": "1->6",
+              "naissance": 2,
+              "familles": [
+                [
+                  "g10",
+                  0.399807
+                ],
+                [
+                  "l04",
+                  0.349861
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "naissances_aretes": [
+        {
+          "pas": 1,
+          "aretes": [
+            [
+              2,
+              36
+            ],
+            [
+              2,
+              41
+            ],
+            [
+              2,
+              46
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              3,
+              46
+            ],
+            [
+              4,
+              45
+            ],
+            [
+              5,
+              21
+            ],
+            [
+              7,
+              28
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "pas": 2,
+          "aretes": [
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              32
+            ],
+            [
+              3,
+              10
+            ],
+            [
+              28,
+              14
+            ],
+            [
+              28,
+              36
+            ],
+            [
+              28,
+              46
+            ],
+            [
+              45,
+              28
+            ],
+            [
+              45,
+              29
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "pas": 3,
+          "aretes": [
+            [
+              1,
+              18
+            ],
+            [
+              2,
+              14
+            ],
+            [
+              6,
+              46
+            ],
+            [
+              21,
+              39
+            ],
+            [
+              21,
+              43
+            ],
+            [
+              29,
+              48
+            ],
+            [
+              29,
+              51
+            ],
+            [
+              46,
+              49
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "pas": 4,
+          "aretes": [
+            [
+              5,
+              27
+            ],
+            [
+              28,
+              47
+            ],
+            [
+              29,
+              55
+            ],
+            [
+              32,
+              26
+            ],
+            [
+              39,
+              11
+            ],
+            [
+              39,
+              20
+            ],
+            [
+              41,
+              25
+            ],
+            [
+              46,
+              26
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "pas": 5,
+          "aretes": [
+            [
+              0,
+              17
+            ],
+            [
+              1,
+              32
+            ],
+            [
+              14,
+              19
+            ],
+            [
+              26,
+              15
+            ],
+            [
+              29,
+              57
+            ],
+            [
+              36,
+              57
+            ],
+            [
+              41,
+              15
+            ],
+            [
+              45,
+              40
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "pas": 6,
+          "aretes": [
+            [
+              7,
+              11
+            ],
+            [
+              7,
+              48
+            ],
+            [
+              18,
+              28
+            ],
+            [
+              18,
+              55
+            ],
+            [
+              36,
+              16
+            ],
+            [
+              45,
+              55
+            ],
+            [
+              47,
+              14
+            ],
+            [
+              47,
+              28
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "pas": 7,
+          "aretes": [
+            [
+              7,
+              10
+            ],
+            [
+              14,
+              57
+            ],
+            [
+              15,
+              53
+            ],
+            [
+              16,
+              14
+            ],
+            [
+              17,
+              13
+            ],
+            [
+              27,
+              31
+            ],
+            [
+              39,
+              31
+            ],
+            [
+              57,
+              3
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "pas": 8,
+          "aretes": [
+            [
+              1,
+              59
+            ],
+            [
+              2,
+              47
+            ],
+            [
+              2,
+              60
+            ],
+            [
+              4,
+              12
+            ],
+            [
+              5,
+              15
+            ],
+            [
+              40,
+              37
+            ],
+            [
+              40,
+              49
+            ],
+            [
+              46,
+              59
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "pas": 9,
+          "aretes": [
+            [
+              4,
+              25
+            ],
+            [
+              5,
+              61
+            ],
+            [
+              11,
+              26
+            ],
+            [
+              12,
+              20
+            ],
+            [
+              16,
+              26
+            ],
+            [
+              17,
+              11
+            ],
+            [
+              27,
+              39
+            ],
+            [
+              47,
+              23
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "pas": 10,
+          "aretes": [
+            [
+              1,
+              55
+            ],
+            [
+              2,
+              25
+            ],
+            [
+              2,
+              26
+            ],
+            [
+              15,
+              17
+            ],
+            [
+              26,
+              11
+            ],
+            [
+              26,
+              36
+            ],
+            [
+              45,
+              14
+            ],
+            [
+              45,
+              36
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "pas": 11,
+          "aretes": [
+            [
+              5,
+              42
+            ],
+            [
+              7,
+              62
+            ],
+            [
+              16,
+              23
+            ],
+            [
+              17,
+              25
+            ],
+            [
+              18,
+              34
+            ],
+            [
+              23,
+              26
+            ],
+            [
+              43,
+              63
+            ],
+            [
+              47,
+              31
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "pas": 12,
+          "aretes": [
+            [
+              6,
+              22
+            ],
+            [
+              21,
+              58
+            ],
+            [
+              23,
+              20
+            ],
+            [
+              31,
+              6
+            ],
+            [
+              31,
+              39
+            ],
+            [
+              49,
+              10
+            ],
+            [
+              55,
+              8
+            ],
+            [
+              55,
+              16
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "pas": 13,
+          "aretes": [
+            [
+              5,
+              57
+            ],
+            [
+              11,
+              36
+            ],
+            [
+              14,
+              23
+            ],
+            [
+              25,
+              22
+            ],
+            [
+              26,
+              37
+            ],
+            [
+              29,
+              45
+            ],
+            [
+              55,
+              25
+            ],
+            [
+              57,
+              29
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "pas": 14,
+          "aretes": [
+            [
+              5,
+              7
+            ],
+            [
+              13,
+              32
+            ],
+            [
+              16,
+              32
+            ],
+            [
+              18,
+              33
+            ],
+            [
+              27,
+              40
+            ],
+            [
+              39,
+              40
+            ],
+            [
+              43,
+              7
+            ],
+            [
+              59,
+              22
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "pas": 15,
+          "aretes": [
+            [
+              7,
+              43
+            ],
+            [
+              13,
+              41
+            ],
+            [
+              13,
+              49
+            ],
+            [
+              18,
+              52
+            ],
+            [
+              27,
+              17
+            ],
+            [
+              55,
+              17
+            ],
+            [
+              58,
+              35
+            ],
+            [
+              60,
+              15
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "pas": 16,
+          "aretes": [
+            [
+              0,
+              38
+            ],
+            [
+              10,
+              35
+            ],
+            [
+              11,
+              43
+            ],
+            [
+              12,
+              43
+            ],
+            [
+              13,
+              38
+            ],
+            [
+              14,
+              55
+            ],
+            [
+              53,
+              30
+            ],
+            [
+              63,
+              48
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "pas": 17,
+          "aretes": [
+            [
+              14,
+              42
+            ],
+            [
+              16,
+              45
+            ],
+            [
+              16,
+              63
+            ],
+            [
+              21,
+              37
+            ],
+            [
+              22,
+              63
+            ],
+            [
+              27,
+              44
+            ],
+            [
+              29,
+              53
+            ],
+            [
+              55,
+              10
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "pas": 18,
+          "aretes": [
+            [
+              3,
+              59
+            ],
+            [
+              11,
+              58
+            ],
+            [
+              20,
+              13
+            ],
+            [
+              25,
+              19
+            ],
+            [
+              27,
+              36
+            ],
+            [
+              39,
+              6
+            ],
+            [
+              53,
+              43
+            ],
+            [
+              62,
+              20
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "pas": 19,
+          "aretes": [
+            [
+              4,
+              8
+            ],
+            [
+              29,
+              17
+            ],
+            [
+              29,
+              21
+            ],
+            [
+              29,
+              46
+            ],
+            [
+              41,
+              3
+            ],
+            [
+              43,
+              54
+            ],
+            [
+              48,
+              37
+            ],
+            [
+              60,
+              28
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "pas": 20,
+          "aretes": [
+            [
+              11,
+              39
+            ],
+            [
+              11,
+              47
+            ],
+            [
+              45,
+              61
+            ],
+            [
+              47,
+              37
+            ],
+            [
+              48,
+              23
+            ],
+            [
+              54,
+              5
+            ],
+            [
+              54,
+              8
+            ],
+            [
+              58,
+              52
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "pas": 21,
+          "aretes": [
+            [
+              4,
+              16
+            ],
+            [
+              12,
+              34
+            ],
+            [
+              21,
+              16
+            ],
+            [
+              31,
+              51
+            ],
+            [
+              39,
+              26
+            ],
+            [
+              44,
+              27
+            ],
+            [
+              46,
+              16
+            ],
+            [
+              54,
+              59
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "pas": 22,
+          "aretes": [
+            [
+              0,
+              14
+            ],
+            [
+              12,
+              26
+            ],
+            [
+              20,
+              41
+            ],
+            [
+              26,
+              12
+            ],
+            [
+              43,
+              30
+            ],
+            [
+              45,
+              54
+            ],
+            [
+              49,
+              40
+            ],
+            [
+              58,
+              41
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "pas": 23,
+          "aretes": [
+            [
+              1,
+              49
+            ],
+            [
+              12,
+              49
+            ],
+            [
+              18,
+              49
+            ],
+            [
+              22,
+              46
+            ],
+            [
+              28,
+              61
+            ],
+            [
+              32,
+              38
+            ],
+            [
+              35,
+              2
+            ],
+            [
+              39,
+              21
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "pas": 24,
+          "aretes": [
+            [
+              13,
+              8
+            ],
+            [
+              13,
+              36
+            ],
+            [
+              14,
+              36
+            ],
+            [
+              15,
+              33
+            ],
+            [
+              29,
+              22
+            ],
+            [
+              30,
+              15
+            ],
+            [
+              35,
+              15
+            ],
+            [
+              54,
+              6
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "pas": 25,
+          "aretes": [
+            [
+              1,
+              3
+            ],
+            [
+              6,
+              62
+            ],
+            [
+              21,
+              18
+            ],
+            [
+              33,
+              59
+            ],
+            [
+              49,
+              39
+            ],
+            [
+              54,
+              44
+            ],
+            [
+              61,
+              7
+            ],
+            [
+              62,
+              21
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "pas": 26,
+          "aretes": [
+            [
+              15,
+              63
+            ],
+            [
+              26,
+              62
+            ],
+            [
+              30,
+              31
+            ],
+            [
+              32,
+              5
+            ],
+            [
+              33,
+              61
+            ],
+            [
+              41,
+              53
+            ],
+            [
+              55,
+              50
+            ],
+            [
+              58,
+              11
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "pas": 27,
+          "aretes": [
+            [
+              3,
+              31
+            ],
+            [
+              16,
+              3
+            ],
+            [
+              16,
+              37
+            ],
+            [
+              20,
+              47
+            ],
+            [
+              23,
+              7
+            ],
+            [
+              27,
+              48
+            ],
+            [
+              43,
+              18
+            ],
+            [
+              47,
+              60
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "pas": 28,
+          "aretes": [
+            [
+              10,
+              24
+            ],
+            [
+              17,
+              44
+            ],
+            [
+              30,
+              4
+            ],
+            [
+              33,
+              31
+            ],
+            [
+              48,
+              53
+            ],
+            [
+              60,
+              39
+            ],
+            [
+              62,
+              14
+            ],
+            [
+              63,
+              30
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "pas": 29,
+          "aretes": [
+            [
+              1,
+              8
+            ],
+            [
+              3,
+              36
+            ],
+            [
+              18,
+              11
+            ],
+            [
+              18,
+              38
+            ],
+            [
+              23,
+              25
+            ],
+            [
+              34,
+              27
+            ],
+            [
+              47,
+              36
+            ],
+            [
+              49,
+              8
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "pas": 30,
+          "aretes": [
+            [
+              5,
+              28
+            ],
+            [
+              12,
+              51
+            ],
+            [
+              13,
+              51
+            ],
+            [
+              15,
+              56
+            ],
+            [
+              23,
+              2
+            ],
+            [
+              33,
+              29
+            ],
+            [
+              36,
+              27
+            ],
+            [
+              42,
+              29
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "pas": 31,
+          "aretes": [
+            [
+              0,
+              19
+            ],
+            [
+              6,
+              33
+            ],
+            [
+              7,
+              49
+            ],
+            [
+              13,
+              28
+            ],
+            [
+              28,
+              5
+            ],
+            [
+              33,
+              20
+            ],
+            [
+              41,
+              33
+            ],
+            [
+              47,
+              54
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "pas": 32,
+          "aretes": [
+            [
+              1,
+              17
+            ],
+            [
+              6,
+              26
+            ],
+            [
+              7,
+              6
+            ],
+            [
+              8,
+              50
+            ],
+            [
+              16,
+              60
+            ],
+            [
+              36,
+              56
+            ],
+            [
+              45,
+              22
+            ],
+            [
+              46,
+              17
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "pas": 33,
+          "aretes": [
+            [
+              11,
+              25
+            ],
+            [
+              12,
+              11
+            ],
+            [
+              14,
+              49
+            ],
+            [
+              19,
+              45
+            ],
+            [
+              54,
+              19
+            ],
+            [
+              54,
+              38
+            ],
+            [
+              56,
+              54
+            ],
+            [
+              60,
+              29
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "pas": 34,
+          "aretes": [
+            [
+              2,
+              4
+            ],
+            [
+              6,
+              30
+            ],
+            [
+              15,
+              54
+            ],
+            [
+              31,
+              20
+            ],
+            [
+              34,
+              53
+            ],
+            [
+              47,
+              32
+            ],
+            [
+              51,
+              56
+            ],
+            [
+              56,
+              17
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "pas": 35,
+          "aretes": [
+            [
+              0,
+              55
+            ],
+            [
+              3,
+              32
+            ],
+            [
+              8,
+              35
+            ],
+            [
+              10,
+              8
+            ],
+            [
+              35,
+              54
+            ],
+            [
+              48,
+              34
+            ],
+            [
+              50,
+              34
+            ],
+            [
+              59,
+              35
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "pas": 36,
+          "aretes": [
+            [
+              4,
+              5
+            ],
+            [
+              4,
+              19
+            ],
+            [
+              18,
+              37
+            ],
+            [
+              32,
+              4
+            ],
+            [
+              34,
+              18
+            ],
+            [
+              46,
+              37
+            ],
+            [
+              50,
+              52
+            ],
+            [
+              54,
+              18
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "pas": 37,
+          "aretes": [
+            [
+              2,
+              55
+            ],
+            [
+              11,
+              38
+            ],
+            [
+              21,
+              29
+            ],
+            [
+              30,
+              37
+            ],
+            [
+              34,
+              38
+            ],
+            [
+              37,
+              45
+            ],
+            [
+              50,
+              18
+            ],
+            [
+              61,
+              50
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "pas": 38,
+          "aretes": [
+            [
+              4,
+              15
+            ],
+            [
+              11,
+              21
+            ],
+            [
+              29,
+              49
+            ],
+            [
+              37,
+              63
+            ],
+            [
+              54,
+              43
+            ],
+            [
+              56,
+              39
+            ],
+            [
+              59,
+              44
+            ],
+            [
+              62,
+              49
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "pas": 39,
+          "aretes": [
+            [
+              7,
+              47
+            ],
+            [
+              21,
+              9
+            ],
+            [
+              21,
+              45
+            ],
+            [
+              32,
+              14
+            ],
+            [
+              37,
+              3
+            ],
+            [
+              46,
+              14
+            ],
+            [
+              51,
+              26
+            ],
+            [
+              60,
+              32
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "pas": 40,
+          "aretes": [
+            [
+              3,
+              62
+            ],
+            [
+              12,
+              46
+            ],
+            [
+              13,
+              22
+            ],
+            [
+              17,
+              48
+            ],
+            [
+              21,
+              13
+            ],
+            [
+              37,
+              2
+            ],
+            [
+              48,
+              16
+            ],
+            [
+              54,
+              28
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "pas": 41,
+          "aretes": [
+            [
+              1,
+              31
+            ],
+            [
+              11,
+              37
+            ],
+            [
+              24,
+              27
+            ],
+            [
+              30,
+              40
+            ],
+            [
+              34,
+              20
+            ],
+            [
+              40,
+              11
+            ],
+            [
+              41,
+              22
+            ],
+            [
+              57,
+              9
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "pas": 42,
+          "aretes": [
+            [
+              3,
+              56
+            ],
+            [
+              7,
+              34
+            ],
+            [
+              10,
+              27
+            ],
+            [
+              20,
+              50
+            ],
+            [
+              40,
+              60
+            ],
+            [
+              42,
+              19
+            ],
+            [
+              59,
+              58
+            ],
+            [
+              63,
+              35
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "pas": 43,
+          "aretes": [
+            [
+              9,
+              18
+            ],
+            [
+              10,
+              50
+            ],
+            [
+              36,
+              11
+            ],
+            [
+              46,
+              19
+            ],
+            [
+              49,
+              30
+            ],
+            [
+              51,
+              60
+            ],
+            [
+              52,
+              9
+            ],
+            [
+              52,
+              36
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "pas": 44,
+          "aretes": [
+            [
+              12,
+              63
+            ],
+            [
+              18,
+              45
+            ],
+            [
+              26,
+              20
+            ],
+            [
+              26,
+              35
+            ],
+            [
+              27,
+              56
+            ],
+            [
+              41,
+              63
+            ],
+            [
+              53,
+              6
+            ],
+            [
+              54,
+              45
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "pas": 45,
+          "aretes": [
+            [
+              0,
+              41
+            ],
+            [
+              7,
+              45
+            ],
+            [
+              27,
+              34
+            ],
+            [
+              33,
+              45
+            ],
+            [
+              34,
+              51
+            ],
+            [
+              42,
+              23
+            ],
+            [
+              52,
+              23
+            ],
+            [
+              63,
+              32
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "pas": 46,
+          "aretes": [
+            [
+              11,
+              52
+            ],
+            [
+              20,
+              33
+            ],
+            [
+              25,
+              12
+            ],
+            [
+              40,
+              3
+            ],
+            [
+              45,
+              39
+            ],
+            [
+              46,
+              40
+            ],
+            [
+              50,
+              40
+            ],
+            [
+              55,
+              46
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "pas": 47,
+          "aretes": [
+            [
+              5,
+              52
+            ],
+            [
+              27,
+              41
+            ],
+            [
+              35,
+              18
+            ],
+            [
+              45,
+              18
+            ],
+            [
+              49,
+              3
+            ],
+            [
+              52,
+              2
+            ],
+            [
+              54,
+              13
+            ],
+            [
+              59,
+              43
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "pas": 48,
+          "aretes": [
+            [
+              6,
+              29
+            ],
+            [
+              8,
+              17
+            ],
+            [
+              17,
+              12
+            ],
+            [
+              32,
+              53
+            ],
+            [
+              33,
+              51
+            ],
+            [
+              43,
+              59
+            ],
+            [
+              47,
+              12
+            ],
+            [
+              55,
+              45
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "pas": 49,
+          "aretes": [
+            [
+              4,
+              23
+            ],
+            [
+              4,
+              37
+            ],
+            [
+              12,
+              35
+            ],
+            [
+              17,
+              42
+            ],
+            [
+              48,
+              54
+            ],
+            [
+              51,
+              14
+            ],
+            [
+              63,
+              14
+            ],
+            [
+              63,
+              44
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "pas": 50,
+          "aretes": [
+            [
+              15,
+              31
+            ],
+            [
+              16,
+              43
+            ],
+            [
+              17,
+              38
+            ],
+            [
+              18,
+              58
+            ],
+            [
+              26,
+              4
+            ],
+            [
+              34,
+              57
+            ],
+            [
+              38,
+              61
+            ],
+            [
+              44,
+              38
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "pas": 51,
+          "aretes": [
+            [
+              8,
+              23
+            ],
+            [
+              13,
+              61
+            ],
+            [
+              15,
+              49
+            ],
+            [
+              18,
+              27
+            ],
+            [
+              27,
+              14
+            ],
+            [
+              30,
+              49
+            ],
+            [
+              37,
+              38
+            ],
+            [
+              41,
+              51
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "pas": 52,
+          "aretes": [
+            [
+              1,
+              50
+            ],
+            [
+              11,
+              27
+            ],
+            [
+              16,
+              47
+            ],
+            [
+              21,
+              7
+            ],
+            [
+              21,
+              34
+            ],
+            [
+              27,
+              4
+            ],
+            [
+              43,
+              27
+            ],
+            [
+              59,
+              8
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "pas": 53,
+          "aretes": [
+            [
+              20,
+              40
+            ],
+            [
+              25,
+              17
+            ],
+            [
+              41,
+              29
+            ],
+            [
+              45,
+              46
+            ],
+            [
+              48,
+              29
+            ],
+            [
+              54,
+              29
+            ],
+            [
+              59,
+              7
+            ],
+            [
+              59,
+              10
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "pas": 54,
+          "aretes": [
+            [
+              0,
+              45
+            ],
+            [
+              2,
+              58
+            ],
+            [
+              7,
+              57
+            ],
+            [
+              28,
+              58
+            ],
+            [
+              32,
+              40
+            ],
+            [
+              33,
+              5
+            ],
+            [
+              46,
+              33
+            ],
+            [
+              48,
+              51
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "pas": 55,
+          "aretes": [
+            [
+              6,
+              21
+            ],
+            [
+              8,
+              47
+            ],
+            [
+              13,
+              50
+            ],
+            [
+              15,
+              47
+            ],
+            [
+              34,
+              32
+            ],
+            [
+              46,
+              53
+            ],
+            [
+              52,
+              31
+            ],
+            [
+              60,
+              18
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "pas": 56,
+          "aretes": [
+            [
+              7,
+              2
+            ],
+            [
+              20,
+              46
+            ],
+            [
+              22,
+              53
+            ],
+            [
+              36,
+              12
+            ],
+            [
+              42,
+              28
+            ],
+            [
+              53,
+              5
+            ],
+            [
+              59,
+              29
+            ],
+            [
+              59,
+              57
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "pas": 57,
+          "aretes": [
+            [
+              6,
+              34
+            ],
+            [
+              7,
+              37
+            ],
+            [
+              9,
+              45
+            ],
+            [
+              16,
+              25
+            ],
+            [
+              19,
+              46
+            ],
+            [
+              34,
+              44
+            ],
+            [
+              57,
+              12
+            ],
+            [
+              63,
+              61
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "pas": 58,
+          "aretes": [
+            [
+              2,
+              20
+            ],
+            [
+              3,
+              47
+            ],
+            [
+              14,
+              41
+            ],
+            [
+              21,
+              63
+            ],
+            [
+              26,
+              51
+            ],
+            [
+              55,
+              20
+            ],
+            [
+              58,
+              51
+            ],
+            [
+              61,
+              45
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "pas": 59,
+          "aretes": [
+            [
+              12,
+              18
+            ],
+            [
+              28,
+              7
+            ],
+            [
+              29,
+              38
+            ],
+            [
+              39,
+              4
+            ],
+            [
+              41,
+              49
+            ],
+            [
+              56,
+              47
+            ],
+            [
+              60,
+              23
+            ],
+            [
+              63,
+              12
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "pas": 60,
+          "aretes": [
+            [
+              0,
+              21
+            ],
+            [
+              22,
+              9
+            ],
+            [
+              34,
+              29
+            ],
+            [
+              41,
+              10
+            ],
+            [
+              47,
+              5
+            ],
+            [
+              56,
+              53
+            ],
+            [
+              59,
+              32
+            ],
+            [
+              60,
+              48
+            ]
+          ],
+          "n": 8
+        }
+      ],
+      "aretes_finales": 600,
+      "noeuds_finaux": 64
+    }
+  ],
+  "resume": {
+    "top1_unique": {
+      "moyenne": 0.4722,
+      "ecart": 0.0,
+      "n": 1,
+      "valeurs": [
+        0.4722
+      ]
+    },
+    "top1": {
+      "moyenne": 0.4329,
+      "ecart": 0.0,
+      "n": 1,
+      "valeurs": [
+        0.4329
+      ]
+    },
+    "perte_pct": {
+      "moyenne": 52.78,
+      "ecart": 0.0,
+      "n": 1,
+      "valeurs": [
+        52.78
+      ]
+    },
+    "style": {
+      "moyenne": 0.6287,
+      "ecart": 0.0,
+      "n": 1,
+      "valeurs": [
+        0.6287
+      ]
+    },
+    "train_top1_unique": {
+      "moyenne": 0.6664,
+      "ecart": 0.0,
+      "n": 1,
+      "valeurs": [
+        0.6664
+      ]
+    }
+  }
+}

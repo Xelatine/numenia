@@ -1,0 +1,46 @@
+{
+  "professeur": "professeur de regles parfait (v312)",
+  "vocab": 312,
+  "fenetres": 270,
+  "pas": 2160,
+  "masse_couverte": 1.0,
+  "entropie_professeur": 0.1184,
+  "cross_entropy": 0.1106,
+  "couverture": 1.0,
+  "entropie_uniforme": 5.743,
+  "verdict": {
+    "passe": true,
+    "controles": {
+      "masse_couverte": {
+        "mesure": 1.0,
+        "seuil": 0.9,
+        "passe": true,
+        "regle": "le professeur doit etre PLEIN (masse couverte >= 0.9)"
+      },
+      "entropie_professeur": {
+        "mesure": 0.1184,
+        "seuil": 1.0,
+        "passe": true,
+        "regle": "le professeur doit etre BAS (H <= 1.0 nats)"
+      },
+      "cross_entropy": {
+        "mesure": 0.1106,
+        "seuil": 0.35,
+        "passe": true,
+        "regle": "le vrai token doit etre quasi certain (CE <= 0.35)"
+      },
+      "couverture": {
+        "mesure": 1.0,
+        "seuil": 1.0,
+        "passe": true,
+        "regle": "chaque fenetre doit avoir sa reponse (couverture = 1)"
+      }
+    },
+    "seuils": {
+      "masse_couverte": 0.9,
+      "entropie_professeur": 1.0,
+      "cross_entropy": 0.35,
+      "couverture": 1.0
+    }
+  }
+}
