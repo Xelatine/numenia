@@ -143,6 +143,8 @@ class BlackboxTeacher(TeacherAdapter):
         eps: float = 1e-4,
         name: str = "blackbox",
         meta: dict | None = None,
+        coverages: dict | None = None,
+        cible: str = "brute",
     ) -> None:
         super().__init__(name)
         self.table = {tuple(int(i) for i in key): value for key, value in table.items()}
@@ -151,6 +153,23 @@ class BlackboxTeacher(TeacherAdapter):
         self.eps = float(eps)
         self.meta = dict(meta or {})
         self.misses = 0
+        # S11 : quelle masse le modele mettait REELLEMENT sur nos symboles, par
+        # pas. Le fichier la porte (``masse_couverte``) ; sans elle, on suppose 1.
+        self.coverages = {
+            tuple(int(i) for i in key): [float(v) for v in value]
+            for key, value in (coverages or {}).items()
+        }
+        # ``cible`` ne change PAS le fichier (loi L1 : les probabilites restent
+        # brutes) ; elle change le denominateur de la seule distillation :
+        #   "brute"          : P(symbole) tel quel, la masse manquante est un
+        #                      plancher uniforme (defaut, mesure publiee) ;
+        #   "conditionnelle" : P(symbole | symbole dans notre vocabulaire), en
+        #                      divisant par la masse couverte. C'est la question
+        #                      qu'on pose vraiment au cerveau : choisir parmi
+        #                      NOS 312 symboles, pas parmi les 151 936 de Qwen.
+        self.cible = str(cible)
+        if self.cible not in ("brute", "conditionnelle"):
+            raise ValueError("cible inconnue : %s" % self.cible)
 
     # -- chargement -------------------------------------------------------
     @classmethod
@@ -160,13 +179,18 @@ class BlackboxTeacher(TeacherAdapter):
         split: str | None = None,
         hidden_dim: int = 32,
         eps: float = 1e-4,
+        cible: str = "brute",
     ) -> "BlackboxTeacher":
         blob = json.loads(Path(path).read_text(encoding="utf-8"))
         table = {}
+        coverages = {}
         for fenetre in blob.get("fenetres", []):
             if split is not None and fenetre.get("split", "train") != split:
                 continue
-            table[tuple(fenetre["ids"])] = fenetre["steps"]
+            cle = tuple(int(i) for i in fenetre["ids"])
+            table[cle] = fenetre["steps"]
+            if fenetre.get("masse_couverte"):
+                coverages[cle] = [float(v) for v in fenetre["masse_couverte"]]
         meta = {k: v for k, v in blob.items() if k != "fenetres"}
         return cls(
             table,
@@ -175,6 +199,8 @@ class BlackboxTeacher(TeacherAdapter):
             eps=eps,
             name=str(blob.get("modele", "blackbox")),
             meta=meta,
+            coverages=coverages,
+            cible=cible,
         )
 
     # -- contrat ----------------------------------------------------------
@@ -192,6 +218,7 @@ class BlackboxTeacher(TeacherAdapter):
                 # manque est compte plus haut.
                 logits[r].fill_(math.log(1.0 / max(1, self.vocab)))
                 continue
+            couverture = self.coverages.get(tuple(int(i) for i in ids)) or []
             for i in range(min(seq - 1, len(steps))):
                 probs = torch.zeros(self.vocab, dtype=torch.float64)
                 for token, prob in steps[i]:
@@ -201,7 +228,12 @@ class BlackboxTeacher(TeacherAdapter):
                 if total <= 0.0:
                     probs.fill_(1.0 / max(1, self.vocab))
                 else:
-                    rest = 1.0 - total
+                    # Denominateur : 1 en mode brut, la masse couverte en mode
+                    # conditionnel. Jamais moins que le top-k lui-meme.
+                    denom = 1.0
+                    if self.cible == "conditionnelle" and i < len(couverture):
+                        denom = max(float(couverture[i]), total)
+                    rest = denom - total
                     if rest > 0.0:
                         empty = probs == 0
                         probs[empty] = rest / max(1, int(empty.sum()))

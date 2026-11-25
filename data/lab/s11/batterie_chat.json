@@ -1,0 +1,4257 @@
+{
+  "schema": "numenia.batterie_chat/1",
+  "date": "2026-11-25T14:18:05",
+  "baseline": true,
+  "questions": 22,
+  "categories": [
+    "a_corpus",
+    "b_reformulee",
+    "c_hors_corpus",
+    "d_enchaine",
+    "e_repete"
+  ],
+  "seuil_temps_confortable_ms": 1000.0,
+  "resultats": [
+    {
+      "tag": "trad_D",
+      "label": "NUMENIA traduite du cerveau D",
+      "kl_reference": 0.2658,
+      "fichier": "recipient_D_seed1.pt",
+      "octets": 272219,
+      "chargement_a_froid_ms": 13.5,
+      "chargement": {
+        "tag": "trad_D",
+        "seed": 1,
+        "fichier": "recipient_D_seed1.pt",
+        "octets": 272219,
+        "t_charge_ms": 7.57,
+        "depuis_cache": false,
+        "attendu_ms": 100.0,
+        "au_dessus_de_l_attendu": false
+      },
+      "reglages": {
+        "fenetre": 8,
+        "max_new": 10,
+        "temperature": 0.8,
+        "seed_tirage": 20261125,
+        "seed_modele": 1,
+        "corpus": "data/lab/corpus_toy.txt",
+        "longueur_moyenne_corpus": 4.66,
+        "bigrammes_corpus": 2845
+      },
+      "categories": {
+        "a_corpus": {
+          "n": 6,
+          "n_hit": 6,
+          "taux_hit": 0.0,
+          "taux_attendu_dans_top3": 0.0,
+          "taux_attendu_dans_top32": 0.6667,
+          "plafond_du_hasard_moyen": 0.1342,
+          "taux_hit_tete": 0.0,
+          "t_total_moyen_ms": 217.04,
+          "t_total_ecart_ms": 20.43,
+          "t_charge_moyen_ms": 0.0,
+          "t_cerveau_moyen_ms": 216.99,
+          "forme": {
+            "oov_question": 0.0,
+            "bigrammes_attestes": 0.6297,
+            "fin_ponctuee": 0.1667,
+            "longueur": 10.0
+          }
+        },
+        "b_reformulee": {
+          "n": 5,
+          "n_hit": 5,
+          "taux_hit": 0.4,
+          "taux_attendu_dans_top3": 0.8,
+          "taux_attendu_dans_top32": 0.8,
+          "plafond_du_hasard_moyen": null,
+          "taux_hit_tete": 0.4,
+          "t_total_moyen_ms": 225.31,
+          "t_total_ecart_ms": 21.19,
+          "t_charge_moyen_ms": 0.0,
+          "t_cerveau_moyen_ms": 225.26,
+          "forme": {
+            "oov_question": 0.0,
+            "bigrammes_attestes": 0.7111,
+            "fin_ponctuee": 0.4,
+            "longueur": 10.0
+          }
+        },
+        "c_hors_corpus": {
+          "n": 5,
+          "n_hit": 0,
+          "taux_hit": null,
+          "taux_attendu_dans_top3": null,
+          "taux_attendu_dans_top32": null,
+          "plafond_du_hasard_moyen": null,
+          "taux_hit_tete": null,
+          "t_total_moyen_ms": 249.7,
+          "t_total_ecart_ms": 22.38,
+          "t_charge_moyen_ms": 0.0,
+          "t_cerveau_moyen_ms": 249.65,
+          "forme": {
+            "oov_question": 0.8833,
+            "bigrammes_attestes": 0.7778,
+            "fin_ponctuee": 0.4,
+            "longueur": 10.0
+          }
+        },
+        "d_enchaine": {
+          "n": 3,
+          "n_hit": 3,
+          "taux_hit": 0.0,
+          "taux_attendu_dans_top3": null,
+          "taux_attendu_dans_top32": null,
+          "plafond_du_hasard_moyen": null,
+          "taux_hit_tete": 0.0,
+          "t_total_moyen_ms": 437.91,
+          "t_total_ecart_ms": 15.35,
+          "t_charge_moyen_ms": 0.0,
+          "t_cerveau_moyen_ms": 437.85,
+          "forme": {
+            "oov_question": 0.0833,
+            "bigrammes_attestes": 0.8889,
+            "fin_ponctuee": 0.6667,
+            "longueur": 10.0
+          }
+        },
+        "e_repete": {
+          "n": 3,
+          "n_hit": 0,
+          "taux_hit": null,
+          "taux_attendu_dans_top3": null,
+          "taux_attendu_dans_top32": null,
+          "plafond_du_hasard_moyen": null,
+          "taux_hit_tete": null,
+          "t_total_moyen_ms": 280.2,
+          "t_total_ecart_ms": 60.16,
+          "t_charge_moyen_ms": 0.0,
+          "t_cerveau_moyen_ms": 280.14,
+          "forme": {
+            "oov_question": 0.0,
+            "bigrammes_attestes": 0.5556,
+            "fin_ponctuee": 0.0,
+            "longueur": 10.0
+          }
+        }
+      },
+      "global": {
+        "n": 22,
+        "n_hit": 14,
+        "taux_hit": 0.1429,
+        "taux_attendu_dans_top3": 0.3636,
+        "taux_attendu_dans_top32": 0.7273,
+        "plafond_du_hasard_moyen": 0.1342,
+        "taux_hit_tete": 0.1429,
+        "t_total_moyen_ms": 265.07,
+        "t_total_ecart_ms": 77.47,
+        "t_charge_moyen_ms": 0.0,
+        "t_cerveau_moyen_ms": 265.02,
+        "forme": {
+          "oov_question": 0.2121,
+          "bigrammes_attestes": 0.7071,
+          "fin_ponctuee": 0.3182,
+          "longueur": 10.0
+        }
+      },
+      "score_interlocuteur": 0.1,
+      "items": [
+        {
+          "categorie": "a_corpus",
+          "question": "il y a deux",
+          "source_attendu": "corpus",
+          "attendu": [
+            "ours."
+          ],
+          "rang_attendu": {
+            "rang": null,
+            "p": 0.0,
+            "dans_top3": false,
+            "dans_top32": false
+          },
+          "regle_attendu": null,
+          "attendu_atteste_dans_corpus": true,
+          "concurrence": 5,
+          "plafond_du_hasard": 0.2,
+          "reponse": "grenouille. je ne s'ouvre pas mon vélo. les maîtresse tourne",
+          "hit": false,
+          "hit_tete": false,
+          "forme": {
+            "oov_question": 0.0,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.6667,
+            "fin_ponctuee": false,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 229.93,
+            "t_total_ms": 229.99
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 14,
+            "tokens_prompt": 4,
+            "tokens_retenus": 4,
+            "tronque": true
+          },
+          "entropie_moyenne": 2.9696,
+          "premier_top3": [
+            {
+              "token": "père.",
+              "p": 0.027655
+            },
+            {
+              "token": "neige.",
+              "p": 0.025299
+            },
+            {
+              "token": "ville.",
+              "p": 0.022725
+            }
+          ],
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "a_corpus",
+          "question": "un fleur brille",
+          "source_attendu": "corpus",
+          "attendu": [
+            "vers"
+          ],
+          "rang_attendu": {
+            "rang": 13,
+            "p": 0.026778,
+            "dans_top3": false,
+            "dans_top32": true
+          },
+          "regle_attendu": null,
+          "attendu_atteste_dans_corpus": true,
+          "concurrence": 19,
+          "plafond_du_hasard": 0.0526,
+          "reponse": "les montagne. son voiture. cette facteur arrive ma gâteau. les",
+          "hit": false,
+          "hit_tete": false,
+          "forme": {
+            "oov_question": 0.0,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.5556,
+            "fin_ponctuee": false,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 193.96,
+            "t_total_ms": 194.01
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 13,
+            "tokens_prompt": 3,
+            "tokens_retenus": 3,
+            "tronque": true
+          },
+          "entropie_moyenne": 3.8373,
+          "premier_top3": [
+            {
+              "token": "le",
+              "p": 0.078776
+            },
+            {
+              "token": "sa",
+              "p": 0.07661
+            },
+            {
+              "token": "les",
+              "p": 0.076143
+            }
+          ],
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "a_corpus",
+          "question": "mon mère est",
+          "source_attendu": "corpus",
+          "attendu": [
+            "gentil."
+          ],
+          "rang_attendu": {
+            "rang": 6,
+            "p": 0.048027,
+            "dans_top3": false,
+            "dans_top32": true
+          },
+          "regle_attendu": null,
+          "attendu_atteste_dans_corpus": true,
+          "concurrence": 23,
+          "plafond_du_hasard": 0.0435,
+          "reponse": "sale. une ballon se ferme les voiture tourne. je suis",
+          "hit": false,
+          "hit_tete": false,
+          "forme": {
+            "oov_question": 0.0,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.6667,
+            "fin_ponctuee": false,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 198.84,
+            "t_total_ms": 198.89
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 13,
+            "tokens_prompt": 3,
+            "tokens_retenus": 3,
+            "tronque": true
+          },
+          "entropie_moyenne": 2.8279,
+          "premier_top3": [
+            {
+              "token": "rapide.",
+              "p": 0.072096
+            },
+            {
+              "token": "propre.",
+              "p": 0.070459
+            },
+            {
+              "token": "chaud.",
+              "p": 0.066457
+            }
+          ],
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "a_corpus",
+          "question": "la chambre sale",
+          "source_attendu": "corpus",
+          "attendu": [
+            "tombe."
+          ],
+          "rang_attendu": {
+            "rang": 5,
+            "p": 0.037852,
+            "dans_top3": false,
+            "dans_top32": true
+          },
+          "regle_attendu": null,
+          "attendu_atteste_dans_corpus": true,
+          "concurrence": 4,
+          "plafond_du_hasard": 0.25,
+          "reponse": "et je ne pousse pas mon enfant. mon frère tombe",
+          "hit": false,
+          "hit_tete": false,
+          "forme": {
+            "oov_question": 0.0,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.6667,
+            "fin_ponctuee": false,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 209.88,
+            "t_total_ms": 209.93
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 13,
+            "tokens_prompt": 3,
+            "tokens_retenus": 3,
+            "tronque": true
+          },
+          "entropie_moyenne": 3.1057,
+          "premier_top3": [
+            {
+              "token": "?",
+              "p": 0.151743
+            },
+            {
+              "token": "tourne.",
+              "p": 0.088276
+            },
+            {
+              "token": "est",
+              "p": 0.057666
+            }
+          ],
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "a_corpus",
+          "question": "un renard",
+          "source_attendu": "corpus",
+          "attendu": [
+            "mange."
+          ],
+          "rang_attendu": {
+            "rang": 23,
+            "p": 0.011445,
+            "dans_top3": false,
+            "dans_top32": true
+          },
+          "regle_attendu": null,
+          "attendu_atteste_dans_corpus": true,
+          "concurrence": 8,
+          "plafond_du_hasard": 0.125,
+          "reponse": "est chaud. ma chambre brille beaucoup. il y a mille",
+          "hit": false,
+          "hit_tete": false,
+          "forme": {
+            "oov_question": 0.0,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.6667,
+            "fin_ponctuee": false,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 214.64,
+            "t_total_ms": 214.69
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 12,
+            "tokens_prompt": 2,
+            "tokens_retenus": 2,
+            "tronque": true
+          },
+          "entropie_moyenne": 2.8211,
+          "premier_top3": [
+            {
+              "token": "est",
+              "p": 0.075187
+            },
+            {
+              "token": "?",
+              "p": 0.066542
+            },
+            {
+              "token": "tourne.",
+              "p": 0.040071
+            }
+          ],
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "a_corpus",
+          "question": "il y a neuf",
+          "source_attendu": "qwen",
+          "attendu": [
+            "dix"
+          ],
+          "rang_attendu": {
+            "rang": null,
+            "p": 0.0,
+            "dans_top3": false,
+            "dans_top32": false
+          },
+          "regle_attendu": null,
+          "attendu_atteste_dans_corpus": null,
+          "concurrence": null,
+          "plafond_du_hasard": null,
+          "reponse": "fleur la chat ferme la chat vieux voiture est beau.",
+          "hit": false,
+          "hit_tete": false,
+          "forme": {
+            "oov_question": 0.0,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.5556,
+            "fin_ponctuee": true,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 254.69,
+            "t_total_ms": 254.74
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 14,
+            "tokens_prompt": 4,
+            "tokens_retenus": 4,
+            "tronque": true
+          },
+          "entropie_moyenne": 3.6687,
+          "premier_top3": [
+            {
+              "token": "y",
+              "p": 0.11619
+            },
+            {
+              "token": "grenouille.",
+              "p": 0.031947
+            },
+            {
+              "token": "livre.",
+              "p": 0.024316
+            }
+          ],
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "b_reformulee",
+          "question": "mon chat",
+          "source_attendu": null,
+          "attendu": [
+            "?",
+            "attend.",
+            "court",
+            "crie",
+            "crie.",
+            "dort",
+            "dort.",
+            "doux",
+            "est",
+            "et",
+            "vole",
+            "vole."
+          ],
+          "rang_attendu": {
+            "rang": 0,
+            "p": 0.050511,
+            "dans_top3": true,
+            "dans_top32": true
+          },
+          "regle_attendu": "12 successeurs attestes de « chat »",
+          "attendu_atteste_dans_corpus": true,
+          "concurrence": null,
+          "plafond_du_hasard": null,
+          "reponse": "dort. je ne crie pas les garçon ? mon canard",
+          "hit": true,
+          "hit_tete": true,
+          "forme": {
+            "oov_question": 0.0,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.8889,
+            "fin_ponctuee": false,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 195.62,
+            "t_total_ms": 195.67
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 12,
+            "tokens_prompt": 2,
+            "tokens_retenus": 2,
+            "tronque": true
+          },
+          "entropie_moyenne": 2.7394,
+          "premier_top3": [
+            {
+              "token": "est",
+              "p": 0.050511
+            },
+            {
+              "token": "dort",
+              "p": 0.042935
+            },
+            {
+              "token": "ferme",
+              "p": 0.042447
+            }
+          ],
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "b_reformulee",
+          "question": "le chien",
+          "source_attendu": null,
+          "attendu": [
+            "?",
+            "attend",
+            "crie",
+            "dort",
+            "est",
+            "et",
+            "nage",
+            "saute",
+            "vole",
+            "vole."
+          ],
+          "rang_attendu": {
+            "rang": 0,
+            "p": 0.172533,
+            "dans_top3": true,
+            "dans_top32": true
+          },
+          "regle_attendu": "10 successeurs attestes de « chien »",
+          "attendu_atteste_dans_corpus": true,
+          "concurrence": null,
+          "plafond_du_hasard": null,
+          "reponse": "? ce lapin dort. tu brille le pluie. ce table",
+          "hit": true,
+          "hit_tete": true,
+          "forme": {
+            "oov_question": 0.0,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.5556,
+            "fin_ponctuee": false,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 211.74,
+            "t_total_ms": 211.79
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 12,
+            "tokens_prompt": 2,
+            "tokens_retenus": 2,
+            "tronque": true
+          },
+          "entropie_moyenne": 3.4834,
+          "premier_top3": [
+            {
+              "token": "?",
+              "p": 0.172533
+            },
+            {
+              "token": "est",
+              "p": 0.121908
+            },
+            {
+              "token": "et",
+              "p": 0.0807
+            }
+          ],
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "b_reformulee",
+          "question": "mon frère mange les",
+          "source_attendu": null,
+          "attendu": [
+            "avec",
+            "cette",
+            "demain.",
+            "la",
+            "le",
+            "les",
+            "ma",
+            "mon",
+            "pas",
+            "pas.",
+            "sur",
+            "un",
+            "une"
+          ],
+          "rang_attendu": {
+            "rang": null,
+            "p": 0.0,
+            "dans_top3": false,
+            "dans_top32": false
+          },
+          "regle_attendu": "13 successeurs attestes de « mange »",
+          "attendu_atteste_dans_corpus": true,
+          "concurrence": null,
+          "plafond_du_hasard": null,
+          "reponse": "jardin et mère tombe souvent. mon facteur attend. les village.",
+          "hit": false,
+          "hit_tete": false,
+          "forme": {
+            "oov_question": 0.0,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.4444,
+            "fin_ponctuee": true,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 256.89,
+            "t_total_ms": 256.93
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 14,
+            "tokens_prompt": 4,
+            "tokens_retenus": 4,
+            "tronque": true
+          },
+          "entropie_moyenne": 3.9114,
+          "premier_top3": [
+            {
+              "token": "grenouille.",
+              "p": 0.036928
+            },
+            {
+              "token": "étoile.",
+              "p": 0.036622
+            },
+            {
+              "token": "poisson.",
+              "p": 0.028121
+            }
+          ],
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "b_reformulee",
+          "question": "le renard court",
+          "source_attendu": null,
+          "attendu": [
+            "cette",
+            "demain.",
+            "la",
+            "le",
+            "les",
+            "là.",
+            "mon",
+            "pas",
+            "pas.",
+            "pour",
+            "sa",
+            "sans",
+            "une"
+          ],
+          "rang_attendu": {
+            "rang": 0,
+            "p": 0.090554,
+            "dans_top3": true,
+            "dans_top32": true
+          },
+          "regle_attendu": "13 successeurs attestes de « court »",
+          "attendu_atteste_dans_corpus": true,
+          "concurrence": null,
+          "plafond_du_hasard": null,
+          "reponse": "ma ville. je ne lit pas ce vélo. les village.",
+          "hit": false,
+          "hit_tete": false,
+          "forme": {
+            "oov_question": 0.0,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.6667,
+            "fin_ponctuee": true,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 223.38,
+            "t_total_ms": 223.44
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 13,
+            "tokens_prompt": 3,
+            "tokens_retenus": 3,
+            "tronque": true
+          },
+          "entropie_moyenne": 2.9256,
+          "premier_top3": [
+            {
+              "token": "les",
+              "p": 0.090554
+            },
+            {
+              "token": "sa",
+              "p": 0.088236
+            },
+            {
+              "token": "le",
+              "p": 0.064971
+            }
+          ],
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "b_reformulee",
+          "question": "une maison propre",
+          "source_attendu": null,
+          "attendu": [
+            "coule.",
+            "pousse.",
+            "se",
+            "tombe.",
+            "tourne."
+          ],
+          "rang_attendu": {
+            "rang": 2,
+            "p": 0.075009,
+            "dans_top3": true,
+            "dans_top32": true
+          },
+          "regle_attendu": "5 successeurs attestes de « propre »",
+          "attendu_atteste_dans_corpus": true,
+          "concurrence": null,
+          "plafond_du_hasard": null,
+          "reponse": "? je ne pousse pas ma village. je ne rit",
+          "hit": false,
+          "hit_tete": false,
+          "forme": {
+            "oov_question": 0.0,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 1.0,
+            "fin_ponctuee": false,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 238.68,
+            "t_total_ms": 238.74
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 13,
+            "tokens_prompt": 3,
+            "tokens_retenus": 3,
+            "tronque": true
+          },
+          "entropie_moyenne": 2.4448,
+          "premier_top3": [
+            {
+              "token": "?",
+              "p": 0.167573
+            },
+            {
+              "token": "et",
+              "p": 0.075194
+            },
+            {
+              "token": "tourne.",
+              "p": 0.075009
+            }
+          ],
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "c_hors_corpus",
+          "question": "ordinateur quantique pense ?",
+          "source_attendu": null,
+          "attendu": null,
+          "rang_attendu": {
+            "rang": null,
+            "p": null,
+            "dans_top3": null,
+            "dans_top32": null
+          },
+          "regle_attendu": null,
+          "attendu_atteste_dans_corpus": null,
+          "concurrence": null,
+          "plafond_du_hasard": null,
+          "reponse": "les chat ? je ne se ferme pas ce garçon.",
+          "hit": null,
+          "hit_tete": null,
+          "forme": {
+            "oov_question": 0.75,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 1.0,
+            "fin_ponctuee": true,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 289.66,
+            "t_total_ms": 289.72
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 14,
+            "tokens_prompt": 4,
+            "tokens_retenus": 4,
+            "tronque": true
+          },
+          "entropie_moyenne": 2.562,
+          "premier_top3": [
+            {
+              "token": "je",
+              "p": 0.174673
+            },
+            {
+              "token": "il",
+              "p": 0.117613
+            },
+            {
+              "token": "tu",
+              "p": 0.092517
+            }
+          ],
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "c_hors_corpus",
+          "question": "blockchain café demain",
+          "source_attendu": null,
+          "attendu": null,
+          "rang_attendu": {
+            "rang": null,
+            "p": null,
+            "dans_top3": null,
+            "dans_top32": null
+          },
+          "regle_attendu": null,
+          "attendu_atteste_dans_corpus": null,
+          "concurrence": null,
+          "plafond_du_hasard": null,
+          "reponse": "son lune se ferme sans ce fenêtre. je ne tourne",
+          "hit": null,
+          "hit_tete": null,
+          "forme": {
+            "oov_question": 1.0,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.7778,
+            "fin_ponctuee": false,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 220.61,
+            "t_total_ms": 220.67
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 13,
+            "tokens_prompt": 3,
+            "tokens_retenus": 3,
+            "tronque": true
+          },
+          "entropie_moyenne": 2.8671,
+          "premier_top3": [
+            {
+              "token": "il",
+              "p": 0.096847
+            },
+            {
+              "token": "le",
+              "p": 0.074627
+            },
+            {
+              "token": "la",
+              "p": 0.069455
+            }
+          ],
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "c_hors_corpus",
+          "question": "internet téléphone portable",
+          "source_attendu": null,
+          "attendu": null,
+          "rang_attendu": {
+            "rang": null,
+            "p": null,
+            "dans_top3": null,
+            "dans_top32": null
+          },
+          "regle_attendu": null,
+          "attendu_atteste_dans_corpus": null,
+          "concurrence": null,
+          "plafond_du_hasard": null,
+          "reponse": "qui ? sa boulanger est sale. il y a quatre",
+          "hit": null,
+          "hit_tete": null,
+          "forme": {
+            "oov_question": 1.0,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.7778,
+            "fin_ponctuee": false,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 249.6,
+            "t_total_ms": 249.65
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 13,
+            "tokens_prompt": 3,
+            "tokens_retenus": 3,
+            "tronque": true
+          },
+          "entropie_moyenne": 2.4861,
+          "premier_top3": [
+            {
+              "token": "il",
+              "p": 0.096847
+            },
+            {
+              "token": "le",
+              "p": 0.074627
+            },
+            {
+              "token": "la",
+              "p": 0.069455
+            }
+          ],
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "c_hors_corpus",
+          "question": "fusée électrique vole",
+          "source_attendu": null,
+          "attendu": null,
+          "rang_attendu": {
+            "rang": null,
+            "p": null,
+            "dans_top3": null,
+            "dans_top32": null
+          },
+          "regle_attendu": null,
+          "attendu_atteste_dans_corpus": null,
+          "concurrence": null,
+          "plafond_du_hasard": null,
+          "reponse": "une maîtresse ? sa village est rapide. une neige tourne.",
+          "hit": null,
+          "hit_tete": null,
+          "forme": {
+            "oov_question": 0.6667,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.6667,
+            "fin_ponctuee": true,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 244.03,
+            "t_total_ms": 244.08
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 13,
+            "tokens_prompt": 3,
+            "tokens_retenus": 3,
+            "tronque": true
+          },
+          "entropie_moyenne": 3.2439,
+          "premier_top3": [
+            {
+              "token": "les",
+              "p": 0.114651
+            },
+            {
+              "token": "cette",
+              "p": 0.107487
+            },
+            {
+              "token": "le",
+              "p": 0.100748
+            }
+          ],
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "c_hors_corpus",
+          "question": "musique électrique danse",
+          "source_attendu": null,
+          "attendu": null,
+          "rang_attendu": {
+            "rang": null,
+            "p": null,
+            "dans_top3": null,
+            "dans_top32": null
+          },
+          "regle_attendu": null,
+          "attendu_atteste_dans_corpus": null,
+          "concurrence": null,
+          "plafond_du_hasard": null,
+          "reponse": "il y a cent mère ferme il y a vingt",
+          "hit": null,
+          "hit_tete": null,
+          "forme": {
+            "oov_question": 1.0,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.6667,
+            "fin_ponctuee": false,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 244.33,
+            "t_total_ms": 244.37
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 13,
+            "tokens_prompt": 3,
+            "tokens_retenus": 3,
+            "tronque": true
+          },
+          "entropie_moyenne": 2.1785,
+          "premier_top3": [
+            {
+              "token": "il",
+              "p": 0.096847
+            },
+            {
+              "token": "le",
+              "p": 0.074627
+            },
+            {
+              "token": "la",
+              "p": 0.069455
+            }
+          ],
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "d_enchaine",
+          "question": "il est content ?",
+          "avant": "le chat dort",
+          "reponse_avant": "un pluie. son fenêtre ? je ne attend pas sa",
+          "reponse_avec_histoire": "tu se ferme le chambre vole son livre est heureux.",
+          "reponse_sans_histoire": "il y a trente six ? je ne pousse pas",
+          "hit": false,
+          "hit_tete": false,
+          "memoire": {
+            "influence": true,
+            "sujet_present": false,
+            "partage_avec_le_tour_A": 0.0952,
+            "sujet_attendu": [
+              "chat",
+              "dort."
+            ]
+          },
+          "forme": {
+            "oov_question": 0.25,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.8889,
+            "fin_ponctuee": true,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 424.02,
+            "t_total_ms": 424.08
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 27,
+            "tokens_prompt": 8,
+            "tokens_retenus": 8,
+            "tronque": true
+          },
+          "entropie_moyenne": 3.1749,
+          "premier_top3": [
+            {
+              "token": "je",
+              "p": 0.206817
+            },
+            {
+              "token": "il",
+              "p": 0.1473
+            },
+            {
+              "token": "tu",
+              "p": 0.105869
+            }
+          ],
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "d_enchaine",
+          "question": "la lune brille ?",
+          "avant": "la fille regarde la lune",
+          "reponse_avant": "et je ne pousse pas cette vache arrive. ma voiture.",
+          "reponse_avec_histoire": "je ne pousse pas mon maîtresse. tu coule cette village",
+          "reponse_sans_histoire": "le oiseau. où tourne ma village. mon singe est rapide.",
+          "hit": false,
+          "hit_tete": false,
+          "memoire": {
+            "influence": true,
+            "sujet_present": false,
+            "partage_avec_le_tour_A": 0.2632,
+            "sujet_attendu": [
+              "lune",
+              "fille",
+              "regarde"
+            ]
+          },
+          "forme": {
+            "oov_question": 0.0,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 1.0,
+            "fin_ponctuee": false,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 430.27,
+            "t_total_ms": 430.33
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 29,
+            "tokens_prompt": 8,
+            "tokens_retenus": 8,
+            "tronque": true
+          },
+          "entropie_moyenne": 2.7514,
+          "premier_top3": [
+            {
+              "token": "je",
+              "p": 0.181748
+            },
+            {
+              "token": "il",
+              "p": 0.126782
+            },
+            {
+              "token": "tu",
+              "p": 0.108477
+            }
+          ],
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "d_enchaine",
+          "question": "il est fatigué ?",
+          "avant": "mon frère arrive demain.",
+          "reponse_avant": "les maison attend sa mère. les boulanger ? il y",
+          "reponse_avec_histoire": "il y a quinze neige. il y a mille pluie.",
+          "reponse_sans_histoire": "une maison reste les livre. les souris. je suis jeune.",
+          "hit": false,
+          "hit_tete": false,
+          "memoire": {
+            "influence": true,
+            "sujet_present": false,
+            "partage_avec_le_tour_A": 0.1111,
+            "sujet_attendu": [
+              "frère",
+              "arrive",
+              "demain."
+            ]
+          },
+          "forme": {
+            "oov_question": 0.0,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.7778,
+            "fin_ponctuee": true,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 459.25,
+            "t_total_ms": 459.31
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 28,
+            "tokens_prompt": 8,
+            "tokens_retenus": 8,
+            "tronque": true
+          },
+          "entropie_moyenne": 2.1266,
+          "premier_top3": [
+            {
+              "token": "je",
+              "p": 0.204696
+            },
+            {
+              "token": "il",
+              "p": 0.127539
+            },
+            {
+              "token": "tu",
+              "p": 0.10461
+            }
+          ],
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "e_repete",
+          "question": "le chat",
+          "repetitions_libres": [
+            "vole. il y a cent village. son vent brille. je",
+            "? je ne reste pas la facteur et pain tourne",
+            "? je ne dort pas la garçon tourne une mère"
+          ],
+          "repetitions_deterministes": [
+            "est rapide. je ne pousse pas les étoile. les chat",
+            "est rapide. je ne pousse pas les étoile. les chat",
+            "est rapide. je ne pousse pas les étoile. les chat"
+          ],
+          "hit": null,
+          "hit_tete": null,
+          "stabilite": {
+            "distinctes": 3,
+            "jaccard_moyen": 0.1779,
+            "longueurs": [
+              10,
+              10,
+              10
+            ],
+            "variance_longueur": 0,
+            "distinctes_deterministe": 1
+          },
+          "forme": {
+            "oov_question": 0.0,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.5556,
+            "fin_ponctuee": false,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 208.76,
+            "t_total_ms": 208.81
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 12,
+            "tokens_prompt": 2,
+            "tokens_retenus": 2,
+            "tronque": true
+          },
+          "entropie_moyenne": 2.7213,
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "e_repete",
+          "question": "il y a deux",
+          "repetitions_libres": [
+            "lune tourne. une rivière et femme reste demain. je ne",
+            "pomme. je ne se ferme pas le ami ? il",
+            "gâteau. la école et maîtresse regarde pas. tu se ferme"
+          ],
+          "repetitions_deterministes": [
+            "père. je ne pousse pas les étoile. ce facteur travaille.",
+            "père. je ne pousse pas les étoile. ce facteur travaille.",
+            "père. je ne pousse pas les étoile. ce facteur travaille."
+          ],
+          "hit": null,
+          "hit_tete": null,
+          "stabilite": {
+            "distinctes": 3,
+            "jaccard_moyen": 0.0916,
+            "longueurs": [
+              10,
+              10,
+              10
+            ],
+            "variance_longueur": 0,
+            "distinctes_deterministe": 1
+          },
+          "forme": {
+            "oov_question": 0.0,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.3333,
+            "fin_ponctuee": false,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 355.91,
+            "t_total_ms": 355.98
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 14,
+            "tokens_prompt": 4,
+            "tokens_retenus": 4,
+            "tronque": true
+          },
+          "entropie_moyenne": 3.0625,
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "e_repete",
+          "question": "la fille regarde",
+          "repetitions_libres": [
+            "un boulanger. je ne rit pas sa montagne. ce fleur",
+            "son homme. ma vélo reste son maîtresse. les maison tombe",
+            "son lune. il y a vingt table coule son route"
+          ],
+          "repetitions_deterministes": [
+            "ce femme. je ne pousse pas les étoile. les chat",
+            "ce femme. je ne pousse pas les étoile. les chat",
+            "ce femme. je ne pousse pas les étoile. les chat"
+          ],
+          "hit": null,
+          "hit_tete": null,
+          "stabilite": {
+            "distinctes": 3,
+            "jaccard_moyen": 0.0196,
+            "longueurs": [
+              10,
+              10,
+              10
+            ],
+            "variance_longueur": 0,
+            "distinctes_deterministe": 1
+          },
+          "forme": {
+            "oov_question": 0.0,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.7778,
+            "fin_ponctuee": false,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 275.76,
+            "t_total_ms": 275.82
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 13,
+            "tokens_prompt": 3,
+            "tokens_retenus": 3,
+            "tronque": true
+          },
+          "entropie_moyenne": 3.1694,
+          "fenetre_utilisee": 8
+        }
+      ],
+      "duree_s": 11.88
+    },
+    {
+      "tag": "trad_Q",
+      "label": "NUMENIA traduite des reponses du vrai Qwen (24 noeuds)",
+      "kl_reference": 0.8053,
+      "fichier": "recipient_blackbox_seed1.pt",
+      "octets": 272833,
+      "chargement_a_froid_ms": 6.08,
+      "chargement": {
+        "tag": "trad_Q",
+        "seed": 1,
+        "fichier": "recipient_blackbox_seed1.pt",
+        "octets": 272833,
+        "t_charge_ms": 5.79,
+        "depuis_cache": false,
+        "attendu_ms": 100.0,
+        "au_dessus_de_l_attendu": false
+      },
+      "reglages": {
+        "fenetre": 8,
+        "max_new": 10,
+        "temperature": 0.8,
+        "seed_tirage": 20261125,
+        "seed_modele": 1,
+        "corpus": "data/lab/corpus_toy.txt",
+        "longueur_moyenne_corpus": 4.66,
+        "bigrammes_corpus": 2845
+      },
+      "categories": {
+        "a_corpus": {
+          "n": 6,
+          "n_hit": 6,
+          "taux_hit": 0.0,
+          "taux_attendu_dans_top3": 0.0,
+          "taux_attendu_dans_top32": 0.8333,
+          "plafond_du_hasard_moyen": 0.1342,
+          "taux_hit_tete": 0.0,
+          "t_total_moyen_ms": 300.52,
+          "t_total_ecart_ms": 36.03,
+          "t_charge_moyen_ms": 0.0,
+          "t_cerveau_moyen_ms": 300.45,
+          "forme": {
+            "oov_question": 0.0,
+            "bigrammes_attestes": 0.2777,
+            "fin_ponctuee": 0.0,
+            "longueur": 10.0
+          }
+        },
+        "b_reformulee": {
+          "n": 5,
+          "n_hit": 5,
+          "taux_hit": 0.2,
+          "taux_attendu_dans_top3": 0.8,
+          "taux_attendu_dans_top32": 0.8,
+          "plafond_du_hasard_moyen": null,
+          "taux_hit_tete": 0.2,
+          "t_total_moyen_ms": 264.0,
+          "t_total_ecart_ms": 32.12,
+          "t_charge_moyen_ms": 0.0,
+          "t_cerveau_moyen_ms": 263.94,
+          "forme": {
+            "oov_question": 0.0,
+            "bigrammes_attestes": 0.3333,
+            "fin_ponctuee": 0.4,
+            "longueur": 10.0
+          }
+        },
+        "c_hors_corpus": {
+          "n": 5,
+          "n_hit": 0,
+          "taux_hit": null,
+          "taux_attendu_dans_top3": null,
+          "taux_attendu_dans_top32": null,
+          "plafond_du_hasard_moyen": null,
+          "taux_hit_tete": null,
+          "t_total_moyen_ms": 297.47,
+          "t_total_ecart_ms": 20.86,
+          "t_charge_moyen_ms": 0.0,
+          "t_cerveau_moyen_ms": 297.4,
+          "forme": {
+            "oov_question": 0.8833,
+            "bigrammes_attestes": 0.3111,
+            "fin_ponctuee": 0.2,
+            "longueur": 10.0
+          }
+        },
+        "d_enchaine": {
+          "n": 3,
+          "n_hit": 3,
+          "taux_hit": 0.0,
+          "taux_attendu_dans_top3": null,
+          "taux_attendu_dans_top32": null,
+          "plafond_du_hasard_moyen": null,
+          "taux_hit_tete": 0.0,
+          "t_total_moyen_ms": 512.13,
+          "t_total_ecart_ms": 2.51,
+          "t_charge_moyen_ms": 0.0,
+          "t_cerveau_moyen_ms": 512.06,
+          "forme": {
+            "oov_question": 0.0833,
+            "bigrammes_attestes": 0.3333,
+            "fin_ponctuee": 0.0,
+            "longueur": 10.0
+          }
+        },
+        "e_repete": {
+          "n": 3,
+          "n_hit": 0,
+          "taux_hit": null,
+          "taux_attendu_dans_top3": null,
+          "taux_attendu_dans_top32": null,
+          "plafond_du_hasard_moyen": null,
+          "taux_hit_tete": null,
+          "t_total_moyen_ms": 276.15,
+          "t_total_ecart_ms": 36.83,
+          "t_charge_moyen_ms": 0.0,
+          "t_cerveau_moyen_ms": 276.1,
+          "forme": {
+            "oov_question": 0.0,
+            "bigrammes_attestes": 0.3333,
+            "fin_ponctuee": 0.6667,
+            "longueur": 10.0
+          }
+        }
+      },
+      "global": {
+        "n": 22,
+        "n_hit": 14,
+        "taux_hit": 0.0714,
+        "taux_attendu_dans_top3": 0.3636,
+        "taux_attendu_dans_top32": 0.8182,
+        "plafond_du_hasard_moyen": 0.1342,
+        "taux_hit_tete": 0.0714,
+        "t_total_moyen_ms": 317.06,
+        "t_total_ecart_ms": 84.21,
+        "t_charge_moyen_ms": 0.0,
+        "t_cerveau_moyen_ms": 317.0,
+        "forme": {
+          "oov_question": 0.2121,
+          "bigrammes_attestes": 0.3131,
+          "fin_ponctuee": 0.2273,
+          "longueur": 10.0
+        }
+      },
+      "score_interlocuteur": 0.05,
+      "items": [
+        {
+          "categorie": "a_corpus",
+          "question": "il y a deux",
+          "source_attendu": "corpus",
+          "attendu": [
+            "ours."
+          ],
+          "rang_attendu": {
+            "rang": 14,
+            "p": 0.008954,
+            "dans_top3": false,
+            "dans_top32": true
+          },
+          "regle_attendu": null,
+          "attendu_atteste_dans_corpus": true,
+          "concurrence": 5,
+          "plafond_du_hasard": 0.2,
+          "reponse": "enfant dort court plein. chaise et poule cheval mal. ma",
+          "hit": false,
+          "hit_tete": false,
+          "forme": {
+            "oov_question": 0.0,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.2222,
+            "fin_ponctuee": false,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 339.11,
+            "t_total_ms": 339.18
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 14,
+            "tokens_prompt": 4,
+            "tokens_retenus": 4,
+            "tronque": true
+          },
+          "entropie_moyenne": 5.02,
+          "premier_top3": [
+            {
+              "token": "un",
+              "p": 0.024118
+            },
+            {
+              "token": "quelle",
+              "p": 0.022162
+            },
+            {
+              "token": "neige.",
+              "p": 0.02044
+            }
+          ],
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "a_corpus",
+          "question": "un fleur brille",
+          "source_attendu": "corpus",
+          "attendu": [
+            "vers"
+          ],
+          "rang_attendu": {
+            "rang": 9,
+            "p": 0.017277,
+            "dans_top3": false,
+            "dans_top32": true
+          },
+          "regle_attendu": null,
+          "attendu_atteste_dans_corpus": true,
+          "concurrence": 19,
+          "plafond_du_hasard": 0.0526,
+          "reponse": "écrit la suis deux propre singe regarde ce voisine qui",
+          "hit": false,
+          "hit_tete": false,
+          "forme": {
+            "oov_question": 0.0,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.1111,
+            "fin_ponctuee": false,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 321.47,
+            "t_total_ms": 321.53
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 13,
+            "tokens_prompt": 3,
+            "tokens_retenus": 3,
+            "tronque": true
+          },
+          "entropie_moyenne": 4.8646,
+          "premier_top3": [
+            {
+              "token": "sa",
+              "p": 0.041719
+            },
+            {
+              "token": "dans",
+              "p": 0.039869
+            },
+            {
+              "token": "sans",
+              "p": 0.036444
+            }
+          ],
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "a_corpus",
+          "question": "mon mère est",
+          "source_attendu": "corpus",
+          "attendu": [
+            "gentil."
+          ],
+          "rang_attendu": {
+            "rang": 5,
+            "p": 0.021488,
+            "dans_top3": false,
+            "dans_top32": true
+          },
+          "regle_attendu": null,
+          "attendu_atteste_dans_corpus": true,
+          "concurrence": 23,
+          "plafond_du_hasard": 0.0435,
+          "reponse": "lourd. tu arrive garçon une soleil travaille. tombe. une pain",
+          "hit": false,
+          "hit_tete": false,
+          "forme": {
+            "oov_question": 0.0,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.2222,
+            "fin_ponctuee": false,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 293.05,
+            "t_total_ms": 293.14
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 13,
+            "tokens_prompt": 3,
+            "tokens_retenus": 3,
+            "tronque": true
+          },
+          "entropie_moyenne": 4.7563,
+          "premier_top3": [
+            {
+              "token": "propre.",
+              "p": 0.036555
+            },
+            {
+              "token": "chaud.",
+              "p": 0.029307
+            },
+            {
+              "token": "rapide.",
+              "p": 0.029051
+            }
+          ],
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "a_corpus",
+          "question": "la chambre sale",
+          "source_attendu": "corpus",
+          "attendu": [
+            "tombe."
+          ],
+          "rang_attendu": {
+            "rang": 3,
+            "p": 0.024641,
+            "dans_top3": false,
+            "dans_top32": true
+          },
+          "regle_attendu": null,
+          "attendu_atteste_dans_corpus": true,
+          "concurrence": 4,
+          "plafond_du_hasard": 0.25,
+          "reponse": "mange. chaud tourne. mon garçon inquiet garçon. rivière. singe. les",
+          "hit": false,
+          "hit_tete": false,
+          "forme": {
+            "oov_question": 0.0,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.3333,
+            "fin_ponctuee": false,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 288.17,
+            "t_total_ms": 288.24
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 13,
+            "tokens_prompt": 3,
+            "tokens_retenus": 3,
+            "tronque": true
+          },
+          "entropie_moyenne": 4.9464,
+          "premier_top3": [
+            {
+              "token": "tourne.",
+              "p": 0.044139
+            },
+            {
+              "token": "pousse.",
+              "p": 0.03115
+            },
+            {
+              "token": "reste.",
+              "p": 0.026174
+            }
+          ],
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "a_corpus",
+          "question": "un renard",
+          "source_attendu": "corpus",
+          "attendu": [
+            "mange."
+          ],
+          "rang_attendu": {
+            "rang": 22,
+            "p": 0.008241,
+            "dans_top3": false,
+            "dans_top32": true
+          },
+          "regle_attendu": null,
+          "attendu_atteste_dans_corpus": true,
+          "concurrence": 8,
+          "plafond_du_hasard": 0.125,
+          "reponse": "reste. cette lourd sale léger sa maîtresse brille. je ne",
+          "hit": false,
+          "hit_tete": false,
+          "forme": {
+            "oov_question": 0.0,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.3333,
+            "fin_ponctuee": false,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 231.22,
+            "t_total_ms": 231.29
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 12,
+            "tokens_prompt": 2,
+            "tokens_retenus": 2,
+            "tronque": true
+          },
+          "entropie_moyenne": 4.7467,
+          "premier_top3": [
+            {
+              "token": "?",
+              "p": 0.062597
+            },
+            {
+              "token": "est",
+              "p": 0.040097
+            },
+            {
+              "token": "tourne.",
+              "p": 0.029279
+            }
+          ],
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "a_corpus",
+          "question": "il y a neuf",
+          "source_attendu": "qwen",
+          "attendu": [
+            "dix"
+          ],
+          "rang_attendu": {
+            "rang": null,
+            "p": 0.0,
+            "dans_top3": false,
+            "dans_top32": false
+          },
+          "regle_attendu": null,
+          "attendu_atteste_dans_corpus": null,
+          "concurrence": null,
+          "plafond_du_hasard": null,
+          "reponse": "garçon. cette porte. ours. maintenant. les montagne brille. son facteur",
+          "hit": false,
+          "hit_tete": false,
+          "forme": {
+            "oov_question": 0.0,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.4444,
+            "fin_ponctuee": false,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 329.69,
+            "t_total_ms": 329.75
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 14,
+            "tokens_prompt": 4,
+            "tokens_retenus": 4,
+            "tronque": true
+          },
+          "entropie_moyenne": 4.8785,
+          "premier_top3": [
+            {
+              "token": "y",
+              "p": 0.023214
+            },
+            {
+              "token": "mon",
+              "p": 0.016268
+            },
+            {
+              "token": "grenouille.",
+              "p": 0.013657
+            }
+          ],
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "b_reformulee",
+          "question": "mon chat",
+          "source_attendu": null,
+          "attendu": [
+            "?",
+            "attend.",
+            "court",
+            "crie",
+            "crie.",
+            "dort",
+            "dort.",
+            "doux",
+            "est",
+            "et",
+            "vole",
+            "vole."
+          ],
+          "rang_attendu": {
+            "rang": 0,
+            "p": 0.031151,
+            "dans_top3": true,
+            "dans_top32": true
+          },
+          "regle_attendu": "12 successeurs attestes de « chat »",
+          "attendu_atteste_dans_corpus": true,
+          "concurrence": null,
+          "plafond_du_hasard": null,
+          "reponse": "tourne une vélo voiture frère et soleil s'ouvre. encore. bien.",
+          "hit": false,
+          "hit_tete": false,
+          "forme": {
+            "oov_question": 0.0,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.5556,
+            "fin_ponctuee": true,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 235.53,
+            "t_total_ms": 235.59
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 12,
+            "tokens_prompt": 2,
+            "tokens_retenus": 2,
+            "tronque": true
+          },
+          "entropie_moyenne": 4.6164,
+          "premier_top3": [
+            {
+              "token": "est",
+              "p": 0.031151
+            },
+            {
+              "token": "dort",
+              "p": 0.024478
+            },
+            {
+              "token": "crie",
+              "p": 0.023737
+            }
+          ],
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "b_reformulee",
+          "question": "le chien",
+          "source_attendu": null,
+          "attendu": [
+            "?",
+            "attend",
+            "crie",
+            "dort",
+            "est",
+            "et",
+            "nage",
+            "saute",
+            "vole",
+            "vole."
+          ],
+          "rang_attendu": {
+            "rang": 0,
+            "p": 0.065245,
+            "dans_top3": true,
+            "dans_top32": true
+          },
+          "regle_attendu": "10 successeurs attestes de « chien »",
+          "attendu_atteste_dans_corpus": true,
+          "concurrence": null,
+          "plafond_du_hasard": null,
+          "reponse": "lentement. oiseau. il a sale. poisson ami garçon. lit. facteur",
+          "hit": false,
+          "hit_tete": false,
+          "forme": {
+            "oov_question": 0.0,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.1111,
+            "fin_ponctuee": false,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 221.32,
+            "t_total_ms": 221.38
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 12,
+            "tokens_prompt": 2,
+            "tokens_retenus": 2,
+            "tronque": true
+          },
+          "entropie_moyenne": 4.4992,
+          "premier_top3": [
+            {
+              "token": "est",
+              "p": 0.065245
+            },
+            {
+              "token": "?",
+              "p": 0.038157
+            },
+            {
+              "token": "dort",
+              "p": 0.026615
+            }
+          ],
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "b_reformulee",
+          "question": "mon frère mange les",
+          "source_attendu": null,
+          "attendu": [
+            "avec",
+            "cette",
+            "demain.",
+            "la",
+            "le",
+            "les",
+            "ma",
+            "mon",
+            "pas",
+            "pas.",
+            "sur",
+            "un",
+            "une"
+          ],
+          "rang_attendu": {
+            "rang": null,
+            "p": 0.0,
+            "dans_top3": false,
+            "dans_top32": false
+          },
+          "regle_attendu": "13 successeurs attestes de « mange »",
+          "attendu_atteste_dans_corpus": true,
+          "concurrence": null,
+          "plafond_du_hasard": null,
+          "reponse": "mal. mon porte poule école. école frère. jeune cheval dort",
+          "hit": false,
+          "hit_tete": false,
+          "forme": {
+            "oov_question": 0.0,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.3333,
+            "fin_ponctuee": false,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 311.46,
+            "t_total_ms": 311.53
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 14,
+            "tokens_prompt": 4,
+            "tokens_retenus": 4,
+            "tronque": true
+          },
+          "entropie_moyenne": 4.9857,
+          "premier_top3": [
+            {
+              "token": "maison.",
+              "p": 0.024565
+            },
+            {
+              "token": "pomme.",
+              "p": 0.022106
+            },
+            {
+              "token": "ami.",
+              "p": 0.01725
+            }
+          ],
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "b_reformulee",
+          "question": "le renard court",
+          "source_attendu": null,
+          "attendu": [
+            "cette",
+            "demain.",
+            "la",
+            "le",
+            "les",
+            "là.",
+            "mon",
+            "pas",
+            "pas.",
+            "pour",
+            "sa",
+            "sans",
+            "une"
+          ],
+          "rang_attendu": {
+            "rang": 0,
+            "p": 0.031393,
+            "dans_top3": true,
+            "dans_top32": true
+          },
+          "regle_attendu": "13 successeurs attestes de « court »",
+          "attendu_atteste_dans_corpus": true,
+          "concurrence": null,
+          "plafond_du_hasard": null,
+          "reponse": "sans quatre la oiseau cheval. la route. tourne. je suis",
+          "hit": true,
+          "hit_tete": true,
+          "forme": {
+            "oov_question": 0.0,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.3333,
+            "fin_ponctuee": false,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 275.34,
+            "t_total_ms": 275.41
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 13,
+            "tokens_prompt": 3,
+            "tokens_retenus": 3,
+            "tronque": true
+          },
+          "entropie_moyenne": 4.7069,
+          "premier_top3": [
+            {
+              "token": "sa",
+              "p": 0.031393
+            },
+            {
+              "token": "sans",
+              "p": 0.028971
+            },
+            {
+              "token": "ma",
+              "p": 0.028762
+            }
+          ],
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "b_reformulee",
+          "question": "une maison propre",
+          "source_attendu": null,
+          "attendu": [
+            "coule.",
+            "pousse.",
+            "se",
+            "tombe.",
+            "tourne."
+          ],
+          "rang_attendu": {
+            "rang": 0,
+            "p": 0.026739,
+            "dans_top3": true,
+            "dans_top32": true
+          },
+          "regle_attendu": "5 successeurs attestes de « propre »",
+          "attendu_atteste_dans_corpus": true,
+          "concurrence": null,
+          "plafond_du_hasard": null,
+          "reponse": "cette lune chaud brille. loup. poisson vélo. méchant. son mère.",
+          "hit": false,
+          "hit_tete": false,
+          "forme": {
+            "oov_question": 0.0,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.3333,
+            "fin_ponctuee": true,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 276.04,
+            "t_total_ms": 276.11
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 13,
+            "tokens_prompt": 3,
+            "tokens_retenus": 3,
+            "tronque": true
+          },
+          "entropie_moyenne": 4.9556,
+          "premier_top3": [
+            {
+              "token": "tourne.",
+              "p": 0.026739
+            },
+            {
+              "token": "reste.",
+              "p": 0.020342
+            },
+            {
+              "token": "coule.",
+              "p": 0.016162
+            }
+          ],
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "c_hors_corpus",
+          "question": "ordinateur quantique pense ?",
+          "source_attendu": null,
+          "attendu": null,
+          "rang_attendu": {
+            "rang": null,
+            "p": null,
+            "dans_top3": null,
+            "dans_top32": null
+          },
+          "regle_attendu": null,
+          "attendu_atteste_dans_corpus": null,
+          "concurrence": null,
+          "plafond_du_hasard": null,
+          "reponse": "nage. la école vole. nage <unk> il y a y",
+          "hit": null,
+          "hit_tete": null,
+          "forme": {
+            "oov_question": 0.75,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.2222,
+            "fin_ponctuee": false,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 337.93,
+            "t_total_ms": 338.0
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 14,
+            "tokens_prompt": 4,
+            "tokens_retenus": 4,
+            "tronque": true
+          },
+          "entropie_moyenne": 4.3967,
+          "premier_top3": [
+            {
+              "token": "je",
+              "p": 0.044502
+            },
+            {
+              "token": "le",
+              "p": 0.033702
+            },
+            {
+              "token": "tu",
+              "p": 0.032506
+            }
+          ],
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "c_hors_corpus",
+          "question": "blockchain café demain",
+          "source_attendu": null,
+          "attendu": null,
+          "rang_attendu": {
+            "rang": null,
+            "p": null,
+            "dans_top3": null,
+            "dans_top32": null
+          },
+          "regle_attendu": null,
+          "attendu_atteste_dans_corpus": null,
+          "concurrence": null,
+          "plafond_du_hasard": null,
+          "reponse": "coule voisine et femme mal. nage tu coule douze mon",
+          "hit": null,
+          "hit_tete": null,
+          "forme": {
+            "oov_question": 1.0,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.3333,
+            "fin_ponctuee": false,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 279.72,
+            "t_total_ms": 279.79
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 13,
+            "tokens_prompt": 3,
+            "tokens_retenus": 3,
+            "tronque": true
+          },
+          "entropie_moyenne": 4.9087,
+          "premier_top3": [
+            {
+              "token": "il",
+              "p": 0.042463
+            },
+            {
+              "token": "et",
+              "p": 0.020945
+            },
+            {
+              "token": "le",
+              "p": 0.020435
+            }
+          ],
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "c_hors_corpus",
+          "question": "internet téléphone portable",
+          "source_attendu": null,
+          "attendu": null,
+          "rang_attendu": {
+            "rang": null,
+            "p": null,
+            "dans_top3": null,
+            "dans_top32": null
+          },
+          "regle_attendu": null,
+          "attendu_atteste_dans_corpus": null,
+          "concurrence": null,
+          "plafond_du_hasard": null,
+          "reponse": "reste rivière. lit. femme et compte court saute aussi. ce",
+          "hit": null,
+          "hit_tete": null,
+          "forme": {
+            "oov_question": 1.0,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.1111,
+            "fin_ponctuee": false,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 286.03,
+            "t_total_ms": 286.09
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 13,
+            "tokens_prompt": 3,
+            "tokens_retenus": 3,
+            "tronque": true
+          },
+          "entropie_moyenne": 4.7177,
+          "premier_top3": [
+            {
+              "token": "il",
+              "p": 0.042463
+            },
+            {
+              "token": "et",
+              "p": 0.020945
+            },
+            {
+              "token": "le",
+              "p": 0.020435
+            }
+          ],
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "c_hors_corpus",
+          "question": "fusée électrique vole",
+          "source_attendu": null,
+          "attendu": null,
+          "rang_attendu": {
+            "rang": null,
+            "p": null,
+            "dans_top3": null,
+            "dans_top32": null
+          },
+          "regle_attendu": null,
+          "attendu_atteste_dans_corpus": null,
+          "concurrence": null,
+          "plafond_du_hasard": null,
+          "reponse": "cette sœur inquiet rit. le soleil reste quand écrit voiture",
+          "hit": null,
+          "hit_tete": null,
+          "forme": {
+            "oov_question": 0.6667,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.5556,
+            "fin_ponctuee": false,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 288.18,
+            "t_total_ms": 288.24
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 13,
+            "tokens_prompt": 3,
+            "tokens_retenus": 3,
+            "tronque": true
+          },
+          "entropie_moyenne": 4.7308,
+          "premier_top3": [
+            {
+              "token": "cette",
+              "p": 0.053127
+            },
+            {
+              "token": "ce",
+              "p": 0.040276
+            },
+            {
+              "token": "le",
+              "p": 0.035828
+            }
+          ],
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "c_hors_corpus",
+          "question": "musique électrique danse",
+          "source_attendu": null,
+          "attendu": null,
+          "rang_attendu": {
+            "rang": null,
+            "p": null,
+            "dans_top3": null,
+            "dans_top32": null
+          },
+          "regle_attendu": null,
+          "attendu_atteste_dans_corpus": null,
+          "concurrence": null,
+          "plafond_du_hasard": null,
+          "reponse": "ce nage. la route. canard saute une pas les hier.",
+          "hit": null,
+          "hit_tete": null,
+          "forme": {
+            "oov_question": 1.0,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.3333,
+            "fin_ponctuee": true,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 295.16,
+            "t_total_ms": 295.23
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 13,
+            "tokens_prompt": 3,
+            "tokens_retenus": 3,
+            "tronque": true
+          },
+          "entropie_moyenne": 4.9644,
+          "premier_top3": [
+            {
+              "token": "il",
+              "p": 0.042463
+            },
+            {
+              "token": "et",
+              "p": 0.020945
+            },
+            {
+              "token": "le",
+              "p": 0.020435
+            }
+          ],
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "d_enchaine",
+          "question": "il est content ?",
+          "avant": "le chat dort",
+          "reponse_avant": "un mère il a renard. dans une porte femme lapin.",
+          "reponse_avec_histoire": "il a quatorze poisson. soleil. montagne mille arbre arrive. voiture",
+          "reponse_sans_histoire": "arbre. garçon a lit. les arbre brille chaud. un boulanger.",
+          "hit": false,
+          "hit_tete": false,
+          "memoire": {
+            "influence": true,
+            "sujet_present": false,
+            "partage_avec_le_tour_A": 0.0952,
+            "sujet_attendu": [
+              "chat",
+              "dort."
+            ]
+          },
+          "forme": {
+            "oov_question": 0.25,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.1111,
+            "fin_ponctuee": false,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 509.07,
+            "t_total_ms": 509.14
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 27,
+            "tokens_prompt": 8,
+            "tokens_retenus": 8,
+            "tronque": true
+          },
+          "entropie_moyenne": 4.5122,
+          "premier_top3": [
+            {
+              "token": "je",
+              "p": 0.044867
+            },
+            {
+              "token": "tu",
+              "p": 0.035077
+            },
+            {
+              "token": "le",
+              "p": 0.023396
+            }
+          ],
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "d_enchaine",
+          "question": "la lune brille ?",
+          "avant": "la fille regarde la lune",
+          "reponse_avant": "la canard. saute cette village propre calme aussi. cette femme",
+          "reponse_avec_histoire": "il a six table s'ouvre. sous mon mère neige et",
+          "reponse_sans_histoire": "une presque. dessine. heureux. les pain village compte mal. le",
+          "hit": false,
+          "hit_tete": false,
+          "memoire": {
+            "influence": true,
+            "sujet_present": false,
+            "partage_avec_le_tour_A": 0.0,
+            "sujet_attendu": [
+              "lune",
+              "fille",
+              "regarde"
+            ]
+          },
+          "forme": {
+            "oov_question": 0.0,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.5556,
+            "fin_ponctuee": false,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 511.89,
+            "t_total_ms": 511.95
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 29,
+            "tokens_prompt": 8,
+            "tokens_retenus": 8,
+            "tronque": true
+          },
+          "entropie_moyenne": 4.3604,
+          "premier_top3": [
+            {
+              "token": "une",
+              "p": 0.04498
+            },
+            {
+              "token": "je",
+              "p": 0.042435
+            },
+            {
+              "token": "le",
+              "p": 0.041983
+            }
+          ],
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "d_enchaine",
+          "question": "il est fatigué ?",
+          "avant": "mon frère arrive demain.",
+          "reponse_avant": "poisson. beaucoup. et dessine son fenêtre. pluie. boulanger. rivière femme",
+          "reponse_avec_histoire": "vert. ce chat et chaise pousse pomme arbre brille. une",
+          "reponse_sans_histoire": "jeune renard pousse les pluie. combien voiture femme. cette neige.",
+          "hit": false,
+          "hit_tete": false,
+          "memoire": {
+            "influence": true,
+            "sujet_present": false,
+            "partage_avec_le_tour_A": 0.0435,
+            "sujet_attendu": [
+              "frère",
+              "arrive",
+              "demain."
+            ]
+          },
+          "forme": {
+            "oov_question": 0.0,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.3333,
+            "fin_ponctuee": false,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 515.23,
+            "t_total_ms": 515.29
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 28,
+            "tokens_prompt": 8,
+            "tokens_retenus": 8,
+            "tronque": true
+          },
+          "entropie_moyenne": 4.8433,
+          "premier_top3": [
+            {
+              "token": "je",
+              "p": 0.05865
+            },
+            {
+              "token": "une",
+              "p": 0.027175
+            },
+            {
+              "token": "tu",
+              "p": 0.025662
+            }
+          ],
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "e_repete",
+          "question": "le chat",
+          "repetitions_libres": [
+            "ami. mange tu se renard. les cheval est rapide. saute.",
+            "doux sœur près sa neige pousse. qui vide. ma canard",
+            "vole ami. ville. pluie il quand dort tu table. garçon."
+          ],
+          "repetitions_deterministes": [
+            "est propre. je ne tombe pas ce femme. un femme",
+            "est propre. je ne tombe pas ce femme. un femme",
+            "est propre. je ne tombe pas ce femme. un femme"
+          ],
+          "hit": null,
+          "hit_tete": null,
+          "stabilite": {
+            "distinctes": 3,
+            "jaccard_moyen": 0.037,
+            "longueurs": [
+              10,
+              10,
+              10
+            ],
+            "variance_longueur": 0,
+            "distinctes_deterministe": 1
+          },
+          "forme": {
+            "oov_question": 0.0,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.5556,
+            "fin_ponctuee": true,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 228.74,
+            "t_total_ms": 228.79
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 12,
+            "tokens_prompt": 2,
+            "tokens_retenus": 2,
+            "tronque": true
+          },
+          "entropie_moyenne": 4.7685,
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "e_repete",
+          "question": "il y a deux",
+          "repetitions_libres": [
+            "tu la étoile. sa mère. grenouille chaise ours lune. fatigué.",
+            "mon ballon court les voiture. écrit. coule. je ne médecin",
+            "vélo. vélo. ferme une frère est triste. je ne reste"
+          ],
+          "repetitions_deterministes": [
+            "un livre. quel coule ce facteur ? je ne reste",
+            "un livre. quel coule ce facteur ? je ne reste",
+            "un livre. quel coule ce facteur ? je ne reste"
+          ],
+          "hit": null,
+          "hit_tete": null,
+          "stabilite": {
+            "distinctes": 3,
+            "jaccard_moyen": 0.0392,
+            "longueurs": [
+              10,
+              10,
+              10
+            ],
+            "variance_longueur": 0,
+            "distinctes_deterministe": 1
+          },
+          "forme": {
+            "oov_question": 0.0,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.2222,
+            "fin_ponctuee": true,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 318.54,
+            "t_total_ms": 318.59
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 14,
+            "tokens_prompt": 4,
+            "tokens_retenus": 4,
+            "tronque": true
+          },
+          "entropie_moyenne": 4.7986,
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "e_repete",
+          "question": "la fille regarde",
+          "repetitions_libres": [
+            "pousse. mon montagne. ? vieux et voisine content. nage ma",
+            "la pousse. je suis jeune. comment court son pluie. le",
+            "sa pomme. la tourne. les gâteau reste lentement. ce grenouille"
+          ],
+          "repetitions_deterministes": [
+            "sa livre ? je ne tombe pas ce femme. je",
+            "sa livre ? je ne tombe pas ce femme. je",
+            "sa livre ? je ne tombe pas ce femme. je"
+          ],
+          "hit": null,
+          "hit_tete": null,
+          "stabilite": {
+            "distinctes": 3,
+            "jaccard_moyen": 0.0351,
+            "longueurs": [
+              10,
+              10,
+              10
+            ],
+            "variance_longueur": 0,
+            "distinctes_deterministe": 1
+          },
+          "forme": {
+            "oov_question": 0.0,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.2222,
+            "fin_ponctuee": false,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 281.01,
+            "t_total_ms": 281.08
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 13,
+            "tokens_prompt": 3,
+            "tokens_retenus": 3,
+            "tronque": true
+          },
+          "entropie_moyenne": 4.779,
+          "fenetre_utilisee": 8
+        }
+      ],
+      "duree_s": 13.14
+    },
+    {
+      "tag": "trad_Q64",
+      "label": "NUMENIA traduite de Qwen, 64 noeuds / 600 aretes (S11)",
+      "kl_reference": 0.5944,
+      "fichier": "recipient_qwen_bru_seed1.pt",
+      "octets": 597697,
+      "chargement_a_froid_ms": 5.64,
+      "chargement": {
+        "tag": "trad_Q64",
+        "seed": 1,
+        "fichier": "recipient_qwen_bru_seed1.pt",
+        "octets": 597697,
+        "t_charge_ms": 5.41,
+        "depuis_cache": false,
+        "attendu_ms": 100.0,
+        "au_dessus_de_l_attendu": false
+      },
+      "reglages": {
+        "fenetre": 8,
+        "max_new": 10,
+        "temperature": 0.8,
+        "seed_tirage": 20261125,
+        "seed_modele": 1,
+        "corpus": "data/lab/corpus_toy.txt",
+        "longueur_moyenne_corpus": 4.66,
+        "bigrammes_corpus": 2845
+      },
+      "categories": {
+        "a_corpus": {
+          "n": 6,
+          "n_hit": 6,
+          "taux_hit": 0.0,
+          "taux_attendu_dans_top3": 0.0,
+          "taux_attendu_dans_top32": 0.8333,
+          "plafond_du_hasard_moyen": 0.1342,
+          "taux_hit_tete": 0.0,
+          "t_total_moyen_ms": 417.48,
+          "t_total_ecart_ms": 39.25,
+          "t_charge_moyen_ms": 0.0,
+          "t_cerveau_moyen_ms": 417.42,
+          "forme": {
+            "oov_question": 0.0,
+            "bigrammes_attestes": 0.7408,
+            "fin_ponctuee": 0.1667,
+            "longueur": 10.0
+          }
+        },
+        "b_reformulee": {
+          "n": 5,
+          "n_hit": 5,
+          "taux_hit": 0.4,
+          "taux_attendu_dans_top3": 0.8,
+          "taux_attendu_dans_top32": 0.8,
+          "plafond_du_hasard_moyen": null,
+          "taux_hit_tete": 0.4,
+          "t_total_moyen_ms": 375.19,
+          "t_total_ecart_ms": 33.87,
+          "t_charge_moyen_ms": 0.0,
+          "t_cerveau_moyen_ms": 375.13,
+          "forme": {
+            "oov_question": 0.0,
+            "bigrammes_attestes": 0.7778,
+            "fin_ponctuee": 0.0,
+            "longueur": 10.0
+          }
+        },
+        "c_hors_corpus": {
+          "n": 5,
+          "n_hit": 0,
+          "taux_hit": null,
+          "taux_attendu_dans_top3": null,
+          "taux_attendu_dans_top32": null,
+          "plafond_du_hasard_moyen": null,
+          "taux_hit_tete": null,
+          "t_total_moyen_ms": 397.72,
+          "t_total_ecart_ms": 23.88,
+          "t_charge_moyen_ms": 0.0,
+          "t_cerveau_moyen_ms": 397.66,
+          "forme": {
+            "oov_question": 0.8833,
+            "bigrammes_attestes": 0.8445,
+            "fin_ponctuee": 0.0,
+            "longueur": 10.0
+          }
+        },
+        "d_enchaine": {
+          "n": 3,
+          "n_hit": 3,
+          "taux_hit": 0.0,
+          "taux_attendu_dans_top3": null,
+          "taux_attendu_dans_top32": null,
+          "plafond_du_hasard_moyen": null,
+          "taux_hit_tete": 0.0,
+          "t_total_moyen_ms": 710.37,
+          "t_total_ecart_ms": 10.3,
+          "t_charge_moyen_ms": 0.0,
+          "t_cerveau_moyen_ms": 710.31,
+          "forme": {
+            "oov_question": 0.0833,
+            "bigrammes_attestes": 0.8889,
+            "fin_ponctuee": 0.3333,
+            "longueur": 10.0
+          }
+        },
+        "e_repete": {
+          "n": 3,
+          "n_hit": 0,
+          "taux_hit": null,
+          "taux_attendu_dans_top3": null,
+          "taux_attendu_dans_top32": null,
+          "plafond_du_hasard_moyen": null,
+          "taux_hit_tete": null,
+          "t_total_moyen_ms": 398.39,
+          "t_total_ecart_ms": 54.39,
+          "t_charge_moyen_ms": 0.0,
+          "t_cerveau_moyen_ms": 398.33,
+          "forme": {
+            "oov_question": 0.0,
+            "bigrammes_attestes": 0.8148,
+            "fin_ponctuee": 0.0,
+            "longueur": 10.0
+          }
+        }
+      },
+      "global": {
+        "n": 22,
+        "n_hit": 14,
+        "taux_hit": 0.1429,
+        "taux_attendu_dans_top3": 0.3636,
+        "taux_attendu_dans_top32": 0.8182,
+        "plafond_du_hasard_moyen": 0.1342,
+        "taux_hit_tete": 0.1429,
+        "t_total_moyen_ms": 440.71,
+        "t_total_ecart_ms": 113.71,
+        "t_charge_moyen_ms": 0.0,
+        "t_cerveau_moyen_ms": 440.65,
+        "forme": {
+          "oov_question": 0.2121,
+          "bigrammes_attestes": 0.8031,
+          "fin_ponctuee": 0.0909,
+          "longueur": 10.0
+        }
+      },
+      "score_interlocuteur": 0.1,
+      "items": [
+        {
+          "categorie": "a_corpus",
+          "question": "il y a deux",
+          "source_attendu": "corpus",
+          "attendu": [
+            "ours."
+          ],
+          "rang_attendu": {
+            "rang": 10,
+            "p": 0.012026,
+            "dans_top3": false,
+            "dans_top32": true
+          },
+          "regle_attendu": null,
+          "attendu_atteste_dans_corpus": true,
+          "concurrence": 5,
+          "plafond_du_hasard": 0.2,
+          "reponse": "grenouille travaille. le jardin léger tombe. une maison ? sa",
+          "hit": false,
+          "hit_tete": false,
+          "forme": {
+            "oov_question": 0.0,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.6667,
+            "fin_ponctuee": false,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 447.6,
+            "t_total_ms": 447.65
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 14,
+            "tokens_prompt": 4,
+            "tokens_retenus": 4,
+            "tronque": true
+          },
+          "entropie_moyenne": 3.6912,
+          "premier_top3": [
+            {
+              "token": "livre.",
+              "p": 0.020303
+            },
+            {
+              "token": "neige.",
+              "p": 0.019546
+            },
+            {
+              "token": "grenouille",
+              "p": 0.016785
+            }
+          ],
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "a_corpus",
+          "question": "un fleur brille",
+          "source_attendu": "corpus",
+          "attendu": [
+            "vers"
+          ],
+          "rang_attendu": {
+            "rang": 5,
+            "p": 0.042769,
+            "dans_top3": false,
+            "dans_top32": true
+          },
+          "regle_attendu": null,
+          "attendu_atteste_dans_corpus": true,
+          "concurrence": 19,
+          "plafond_du_hasard": 0.0526,
+          "reponse": "pas sa école et maîtresse part mal. cette soleil ?",
+          "hit": false,
+          "hit_tete": false,
+          "forme": {
+            "oov_question": 0.0,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.5556,
+            "fin_ponctuee": true,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 411.08,
+            "t_total_ms": 411.13
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 13,
+            "tokens_prompt": 3,
+            "tokens_retenus": 3,
+            "tronque": true
+          },
+          "entropie_moyenne": 3.7397,
+          "premier_top3": [
+            {
+              "token": "pas",
+              "p": 0.177315
+            },
+            {
+              "token": "pas.",
+              "p": 0.078554
+            },
+            {
+              "token": "ma",
+              "p": 0.066758
+            }
+          ],
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "a_corpus",
+          "question": "mon mère est",
+          "source_attendu": "corpus",
+          "attendu": [
+            "gentil."
+          ],
+          "rang_attendu": {
+            "rang": 10,
+            "p": 0.035394,
+            "dans_top3": false,
+            "dans_top32": true
+          },
+          "regle_attendu": null,
+          "attendu_atteste_dans_corpus": true,
+          "concurrence": 23,
+          "plafond_du_hasard": 0.0435,
+          "reponse": "content. tu se ferme la porte. la table. il y",
+          "hit": false,
+          "hit_tete": false,
+          "forme": {
+            "oov_question": 0.0,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.6667,
+            "fin_ponctuee": false,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 408.93,
+            "t_total_ms": 409.0
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 13,
+            "tokens_prompt": 3,
+            "tokens_retenus": 3,
+            "tronque": true
+          },
+          "entropie_moyenne": 2.9968,
+          "premier_top3": [
+            {
+              "token": "sale.",
+              "p": 0.072661
+            },
+            {
+              "token": "triste.",
+              "p": 0.070519
+            },
+            {
+              "token": "beau.",
+              "p": 0.066906
+            }
+          ],
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "a_corpus",
+          "question": "la chambre sale",
+          "source_attendu": "corpus",
+          "attendu": [
+            "tombe."
+          ],
+          "rang_attendu": {
+            "rang": 6,
+            "p": 0.03205,
+            "dans_top3": false,
+            "dans_top32": true
+          },
+          "regle_attendu": null,
+          "attendu_atteste_dans_corpus": true,
+          "concurrence": 4,
+          "plafond_du_hasard": 0.25,
+          "reponse": "est petit. une montagne brille sans le route se ferme",
+          "hit": false,
+          "hit_tete": false,
+          "forme": {
+            "oov_question": 0.0,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.7778,
+            "fin_ponctuee": false,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 427.88,
+            "t_total_ms": 427.95
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 13,
+            "tokens_prompt": 3,
+            "tokens_retenus": 3,
+            "tronque": true
+          },
+          "entropie_moyenne": 3.4473,
+          "premier_top3": [
+            {
+              "token": "tourne.",
+              "p": 0.077621
+            },
+            {
+              "token": "?",
+              "p": 0.072699
+            },
+            {
+              "token": "et",
+              "p": 0.051534
+            }
+          ],
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "a_corpus",
+          "question": "un renard",
+          "source_attendu": "corpus",
+          "attendu": [
+            "mange."
+          ],
+          "rang_attendu": {
+            "rang": 29,
+            "p": 0.004024,
+            "dans_top3": false,
+            "dans_top32": true
+          },
+          "regle_attendu": null,
+          "attendu_atteste_dans_corpus": true,
+          "concurrence": 8,
+          "plafond_du_hasard": 0.125,
+          "reponse": "? sa arbre ? je ne tourne pas cette sœur",
+          "hit": false,
+          "hit_tete": false,
+          "forme": {
+            "oov_question": 0.0,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 1.0,
+            "fin_ponctuee": false,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 342.16,
+            "t_total_ms": 342.23
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 12,
+            "tokens_prompt": 2,
+            "tokens_retenus": 2,
+            "tronque": true
+          },
+          "entropie_moyenne": 2.6157,
+          "premier_top3": [
+            {
+              "token": "et",
+              "p": 0.24459
+            },
+            {
+              "token": "?",
+              "p": 0.20101
+            },
+            {
+              "token": "est",
+              "p": 0.148197
+            }
+          ],
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "a_corpus",
+          "question": "il y a neuf",
+          "source_attendu": "qwen",
+          "attendu": [
+            "dix"
+          ],
+          "rang_attendu": {
+            "rang": null,
+            "p": 0.0,
+            "dans_top3": false,
+            "dans_top32": false
+          },
+          "regle_attendu": null,
+          "attendu_atteste_dans_corpus": null,
+          "concurrence": null,
+          "plafond_du_hasard": null,
+          "reponse": "fille. je ne reste pas mon frère vole dans mon",
+          "hit": false,
+          "hit_tete": false,
+          "forme": {
+            "oov_question": 0.0,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.7778,
+            "fin_ponctuee": false,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 466.88,
+            "t_total_ms": 466.95
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 14,
+            "tokens_prompt": 4,
+            "tokens_retenus": 4,
+            "tronque": true
+          },
+          "entropie_moyenne": 2.9784,
+          "premier_top3": [
+            {
+              "token": "ours.",
+              "p": 0.01854
+            },
+            {
+              "token": "livre.",
+              "p": 0.015189
+            },
+            {
+              "token": "poisson.",
+              "p": 0.014819
+            }
+          ],
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "b_reformulee",
+          "question": "mon chat",
+          "source_attendu": null,
+          "attendu": [
+            "?",
+            "attend.",
+            "court",
+            "crie",
+            "crie.",
+            "dort",
+            "dort.",
+            "doux",
+            "est",
+            "et",
+            "vole",
+            "vole."
+          ],
+          "rang_attendu": {
+            "rang": 0,
+            "p": 0.101651,
+            "dans_top3": true,
+            "dans_top32": true
+          },
+          "regle_attendu": "12 successeurs attestes de « chat »",
+          "attendu_atteste_dans_corpus": true,
+          "concurrence": null,
+          "plafond_du_hasard": null,
+          "reponse": "est vieux. tu reste ce lune. je ne tourne pas",
+          "hit": true,
+          "hit_tete": true,
+          "forme": {
+            "oov_question": 0.0,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.8889,
+            "fin_ponctuee": false,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 340.33,
+            "t_total_ms": 340.38
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 12,
+            "tokens_prompt": 2,
+            "tokens_retenus": 2,
+            "tronque": true
+          },
+          "entropie_moyenne": 2.7748,
+          "premier_top3": [
+            {
+              "token": "est",
+              "p": 0.101651
+            },
+            {
+              "token": "et",
+              "p": 0.085272
+            },
+            {
+              "token": "?",
+              "p": 0.073017
+            }
+          ],
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "b_reformulee",
+          "question": "le chien",
+          "source_attendu": null,
+          "attendu": [
+            "?",
+            "attend",
+            "crie",
+            "dort",
+            "est",
+            "et",
+            "nage",
+            "saute",
+            "vole",
+            "vole."
+          ],
+          "rang_attendu": {
+            "rang": 0,
+            "p": 0.219256,
+            "dans_top3": true,
+            "dans_top32": true
+          },
+          "regle_attendu": "10 successeurs attestes de « chien »",
+          "attendu_atteste_dans_corpus": true,
+          "concurrence": null,
+          "plafond_du_hasard": null,
+          "reponse": "est joli. un montagne ? mon sœur dessine sans mon",
+          "hit": true,
+          "hit_tete": true,
+          "forme": {
+            "oov_question": 0.0,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.6667,
+            "fin_ponctuee": false,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 333.11,
+            "t_total_ms": 333.17
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 12,
+            "tokens_prompt": 2,
+            "tokens_retenus": 2,
+            "tronque": true
+          },
+          "entropie_moyenne": 3.5255,
+          "premier_top3": [
+            {
+              "token": "?",
+              "p": 0.219256
+            },
+            {
+              "token": "est",
+              "p": 0.211426
+            },
+            {
+              "token": "et",
+              "p": 0.192756
+            }
+          ],
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "b_reformulee",
+          "question": "mon frère mange les",
+          "source_attendu": null,
+          "attendu": [
+            "avec",
+            "cette",
+            "demain.",
+            "la",
+            "le",
+            "les",
+            "ma",
+            "mon",
+            "pas",
+            "pas.",
+            "sur",
+            "un",
+            "une"
+          ],
+          "rang_attendu": {
+            "rang": null,
+            "p": 0.0,
+            "dans_top3": false,
+            "dans_top32": false
+          },
+          "regle_attendu": "13 successeurs attestes de « mange »",
+          "attendu_atteste_dans_corpus": true,
+          "concurrence": null,
+          "plafond_du_hasard": null,
+          "reponse": "frère. un route et oiseau attend maintenant. mon grand une",
+          "hit": false,
+          "hit_tete": false,
+          "forme": {
+            "oov_question": 0.0,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.5556,
+            "fin_ponctuee": false,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 423.22,
+            "t_total_ms": 423.29
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 14,
+            "tokens_prompt": 4,
+            "tokens_retenus": 4,
+            "tronque": true
+          },
+          "entropie_moyenne": 3.9257,
+          "premier_top3": [
+            {
+              "token": "lune",
+              "p": 0.037413
+            },
+            {
+              "token": "pain",
+              "p": 0.026943
+            },
+            {
+              "token": "rivière.",
+              "p": 0.025344
+            }
+          ],
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "b_reformulee",
+          "question": "le renard court",
+          "source_attendu": null,
+          "attendu": [
+            "cette",
+            "demain.",
+            "la",
+            "le",
+            "les",
+            "là.",
+            "mon",
+            "pas",
+            "pas.",
+            "pour",
+            "sa",
+            "sans",
+            "une"
+          ],
+          "rang_attendu": {
+            "rang": 0,
+            "p": 0.191394,
+            "dans_top3": true,
+            "dans_top32": true
+          },
+          "regle_attendu": "13 successeurs attestes de « court »",
+          "attendu_atteste_dans_corpus": true,
+          "concurrence": null,
+          "plafond_du_hasard": null,
+          "reponse": "son gâteau ? il y a quinze sœur. je ne",
+          "hit": false,
+          "hit_tete": false,
+          "forme": {
+            "oov_question": 0.0,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.7778,
+            "fin_ponctuee": false,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 393.46,
+            "t_total_ms": 393.53
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 13,
+            "tokens_prompt": 3,
+            "tokens_retenus": 3,
+            "tronque": true
+          },
+          "entropie_moyenne": 2.4257,
+          "premier_top3": [
+            {
+              "token": "le",
+              "p": 0.191394
+            },
+            {
+              "token": "ce",
+              "p": 0.083549
+            },
+            {
+              "token": "un",
+              "p": 0.065678
+            }
+          ],
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "b_reformulee",
+          "question": "une maison propre",
+          "source_attendu": null,
+          "attendu": [
+            "coule.",
+            "pousse.",
+            "se",
+            "tombe.",
+            "tourne."
+          ],
+          "rang_attendu": {
+            "rang": 1,
+            "p": 0.043468,
+            "dans_top3": true,
+            "dans_top32": true
+          },
+          "regle_attendu": "5 successeurs attestes de « propre »",
+          "attendu_atteste_dans_corpus": true,
+          "concurrence": null,
+          "plafond_du_hasard": null,
+          "reponse": "sale. je ne brille pas ma route tourne la cheval",
+          "hit": false,
+          "hit_tete": false,
+          "forme": {
+            "oov_question": 0.0,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 1.0,
+            "fin_ponctuee": false,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 385.51,
+            "t_total_ms": 385.57
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 13,
+            "tokens_prompt": 3,
+            "tokens_retenus": 3,
+            "tronque": true
+          },
+          "entropie_moyenne": 2.9967,
+          "premier_top3": [
+            {
+              "token": "est",
+              "p": 0.055472
+            },
+            {
+              "token": "se",
+              "p": 0.043468
+            },
+            {
+              "token": "coule.",
+              "p": 0.043376
+            }
+          ],
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "c_hors_corpus",
+          "question": "ordinateur quantique pense ?",
+          "source_attendu": null,
+          "attendu": null,
+          "rang_attendu": {
+            "rang": null,
+            "p": null,
+            "dans_top3": null,
+            "dans_top32": null
+          },
+          "regle_attendu": null,
+          "attendu_atteste_dans_corpus": null,
+          "concurrence": null,
+          "plafond_du_hasard": null,
+          "reponse": "ce soleil. singe est triste. sa fille et sœur attend",
+          "hit": null,
+          "hit_tete": null,
+          "forme": {
+            "oov_question": 0.75,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.6667,
+            "fin_ponctuee": false,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 434.51,
+            "t_total_ms": 434.57
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 14,
+            "tokens_prompt": 4,
+            "tokens_retenus": 4,
+            "tronque": true
+          },
+          "entropie_moyenne": 3.5905,
+          "premier_top3": [
+            {
+              "token": "je",
+              "p": 0.223839
+            },
+            {
+              "token": "il",
+              "p": 0.110905
+            },
+            {
+              "token": "tu",
+              "p": 0.091858
+            }
+          ],
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "c_hors_corpus",
+          "question": "blockchain café demain",
+          "source_attendu": null,
+          "attendu": null,
+          "rang_attendu": {
+            "rang": null,
+            "p": null,
+            "dans_top3": null,
+            "dans_top32": null
+          },
+          "regle_attendu": null,
+          "attendu_atteste_dans_corpus": null,
+          "concurrence": null,
+          "plafond_du_hasard": null,
+          "reponse": "il y a cent enfant. je ne tourne pas ce",
+          "hit": null,
+          "hit_tete": null,
+          "forme": {
+            "oov_question": 1.0,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.8889,
+            "fin_ponctuee": false,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 368.79,
+            "t_total_ms": 368.86
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 13,
+            "tokens_prompt": 3,
+            "tokens_retenus": 3,
+            "tronque": true
+          },
+          "entropie_moyenne": 2.0105,
+          "premier_top3": [
+            {
+              "token": "je",
+              "p": 0.15213
+            },
+            {
+              "token": "il",
+              "p": 0.115759
+            },
+            {
+              "token": "sa",
+              "p": 0.070527
+            }
+          ],
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "c_hors_corpus",
+          "question": "internet téléphone portable",
+          "source_attendu": null,
+          "attendu": null,
+          "rang_attendu": {
+            "rang": null,
+            "p": null,
+            "dans_top3": null,
+            "dans_top32": null
+          },
+          "regle_attendu": null,
+          "attendu_atteste_dans_corpus": null,
+          "concurrence": null,
+          "plafond_du_hasard": null,
+          "reponse": "où pousse le souris. mon garçon. sa poule et poule",
+          "hit": null,
+          "hit_tete": null,
+          "forme": {
+            "oov_question": 1.0,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.8889,
+            "fin_ponctuee": false,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 412.25,
+            "t_total_ms": 412.3
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 13,
+            "tokens_prompt": 3,
+            "tokens_retenus": 3,
+            "tronque": true
+          },
+          "entropie_moyenne": 3.7591,
+          "premier_top3": [
+            {
+              "token": "je",
+              "p": 0.15213
+            },
+            {
+              "token": "il",
+              "p": 0.115759
+            },
+            {
+              "token": "sa",
+              "p": 0.070527
+            }
+          ],
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "c_hors_corpus",
+          "question": "fusée électrique vole",
+          "source_attendu": null,
+          "attendu": null,
+          "rang_attendu": {
+            "rang": null,
+            "p": null,
+            "dans_top3": null,
+            "dans_top32": null
+          },
+          "regle_attendu": null,
+          "attendu_atteste_dans_corpus": null,
+          "concurrence": null,
+          "plafond_du_hasard": null,
+          "reponse": "mon vache est beau. je ne vole pas une montagne",
+          "hit": null,
+          "hit_tete": null,
+          "forme": {
+            "oov_question": 0.6667,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 1.0,
+            "fin_ponctuee": false,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 396.21,
+            "t_total_ms": 396.28
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 13,
+            "tokens_prompt": 3,
+            "tokens_retenus": 3,
+            "tronque": true
+          },
+          "entropie_moyenne": 2.7481,
+          "premier_top3": [
+            {
+              "token": "le",
+              "p": 0.144316
+            },
+            {
+              "token": "ce",
+              "p": 0.098775
+            },
+            {
+              "token": "un",
+              "p": 0.091603
+            }
+          ],
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "c_hors_corpus",
+          "question": "musique électrique danse",
+          "source_attendu": null,
+          "attendu": null,
+          "rang_attendu": {
+            "rang": null,
+            "p": null,
+            "dans_top3": null,
+            "dans_top32": null
+          },
+          "regle_attendu": null,
+          "attendu_atteste_dans_corpus": null,
+          "concurrence": null,
+          "plafond_du_hasard": null,
+          "reponse": "je ne tourne pas son boulanger. un poule arrive sous",
+          "hit": null,
+          "hit_tete": null,
+          "forme": {
+            "oov_question": 1.0,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.7778,
+            "fin_ponctuee": false,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 376.53,
+            "t_total_ms": 376.59
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 13,
+            "tokens_prompt": 3,
+            "tokens_retenus": 3,
+            "tronque": true
+          },
+          "entropie_moyenne": 3.1361,
+          "premier_top3": [
+            {
+              "token": "je",
+              "p": 0.15213
+            },
+            {
+              "token": "il",
+              "p": 0.115759
+            },
+            {
+              "token": "sa",
+              "p": 0.070527
+            }
+          ],
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "d_enchaine",
+          "question": "il est content ?",
+          "avant": "le chat dort",
+          "reponse_avant": "ce gâteau. ce maîtresse. il y a seize étoile pousse.",
+          "reponse_avec_histoire": "je ne reste pas cette ours ? ce oiseau part",
+          "reponse_sans_histoire": "il y a vingt village est sale. il y a",
+          "hit": false,
+          "hit_tete": false,
+          "memoire": {
+            "influence": true,
+            "sujet_present": false,
+            "partage_avec_le_tour_A": 0.0476,
+            "sujet_attendu": [
+              "chat",
+              "dort."
+            ]
+          },
+          "forme": {
+            "oov_question": 0.25,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.8889,
+            "fin_ponctuee": false,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 721.85,
+            "t_total_ms": 721.91
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 27,
+            "tokens_prompt": 8,
+            "tokens_retenus": 8,
+            "tronque": true
+          },
+          "entropie_moyenne": 2.8991,
+          "premier_top3": [
+            {
+              "token": "je",
+              "p": 0.233167
+            },
+            {
+              "token": "il",
+              "p": 0.115846
+            },
+            {
+              "token": "tu",
+              "p": 0.096856
+            }
+          ],
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "d_enchaine",
+          "question": "la lune brille ?",
+          "avant": "la fille regarde la lune",
+          "reponse_avant": "attend sans ce médecin. une vent est joli. la maison",
+          "reponse_avec_histoire": "il y a mille oiseau. je ne tombe pas un",
+          "reponse_sans_histoire": "le fenêtre est sale. les renard arrive il y a",
+          "hit": false,
+          "hit_tete": false,
+          "memoire": {
+            "influence": true,
+            "sujet_present": false,
+            "partage_avec_le_tour_A": 0.0,
+            "sujet_attendu": [
+              "lune",
+              "fille",
+              "regarde"
+            ]
+          },
+          "forme": {
+            "oov_question": 0.0,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.8889,
+            "fin_ponctuee": false,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 712.22,
+            "t_total_ms": 712.28
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 29,
+            "tokens_prompt": 8,
+            "tokens_retenus": 8,
+            "tronque": true
+          },
+          "entropie_moyenne": 2.0538,
+          "premier_top3": [
+            {
+              "token": "je",
+              "p": 0.14271
+            },
+            {
+              "token": "ce",
+              "p": 0.085405
+            },
+            {
+              "token": "il",
+              "p": 0.081567
+            }
+          ],
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "d_enchaine",
+          "question": "il est fatigué ?",
+          "avant": "mon frère arrive demain.",
+          "reponse_avant": "je ne vole pas une étoile brille pas le rivière.",
+          "reponse_avec_histoire": "ma village. tu se ferme sa oiseau ? mon garçon.",
+          "reponse_sans_histoire": "sa voiture pousse pas mon assez. où pousse son chambre.",
+          "hit": false,
+          "hit_tete": false,
+          "memoire": {
+            "influence": true,
+            "sujet_present": false,
+            "partage_avec_le_tour_A": 0.0455,
+            "sujet_attendu": [
+              "frère",
+              "arrive",
+              "demain."
+            ]
+          },
+          "forme": {
+            "oov_question": 0.0,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.8889,
+            "fin_ponctuee": true,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 696.85,
+            "t_total_ms": 696.91
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 28,
+            "tokens_prompt": 8,
+            "tokens_retenus": 8,
+            "tronque": true
+          },
+          "entropie_moyenne": 3.2667,
+          "premier_top3": [
+            {
+              "token": "je",
+              "p": 0.210479
+            },
+            {
+              "token": "il",
+              "p": 0.104136
+            },
+            {
+              "token": "tu",
+              "p": 0.089213
+            }
+          ],
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "e_repete",
+          "question": "le chat",
+          "repetitions_libres": [
+            "reste maintenant. il y a vingt maîtresse. tu pousse le",
+            "est heureux. je ne tombe pas sa pas. il y",
+            "est chaud. il y a trois mer est lourd. sa"
+          ],
+          "repetitions_deterministes": [
+            "est sale. je ne tombe pas le femme. je ne",
+            "est sale. je ne tombe pas le femme. je ne",
+            "est sale. je ne tombe pas le femme. je ne"
+          ],
+          "hit": null,
+          "hit_tete": null,
+          "stabilite": {
+            "distinctes": 3,
+            "jaccard_moyen": 0.1884,
+            "longueurs": [
+              10,
+              10,
+              10
+            ],
+            "variance_longueur": 0,
+            "distinctes_deterministe": 1
+          },
+          "forme": {
+            "oov_question": 0.0,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.8889,
+            "fin_ponctuee": false,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 334.52,
+            "t_total_ms": 334.58
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 12,
+            "tokens_prompt": 2,
+            "tokens_retenus": 2,
+            "tronque": true
+          },
+          "entropie_moyenne": 2.5772,
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "e_repete",
+          "question": "il y a deux",
+          "repetitions_libres": [
+            "rivière est sale. et fleur coule lentement. ce souris et",
+            "onze livre. femme et neige. ? tu brille les rivière.",
+            "table. travaille. je suis heureux. ma neige se ferme le"
+          ],
+          "repetitions_deterministes": [
+            "livre. je ne tombe pas ce femme. je ne tombe",
+            "livre. je ne tombe pas ce femme. je ne tombe",
+            "livre. je ne tombe pas ce femme. je ne tombe"
+          ],
+          "hit": null,
+          "hit_tete": null,
+          "stabilite": {
+            "distinctes": 3,
+            "jaccard_moyen": 0.0185,
+            "longueurs": [
+              10,
+              10,
+              10
+            ],
+            "variance_longueur": 0,
+            "distinctes_deterministe": 1
+          },
+          "forme": {
+            "oov_question": 0.0,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.6667,
+            "fin_ponctuee": false,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 467.43,
+            "t_total_ms": 467.49
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 14,
+            "tokens_prompt": 4,
+            "tokens_retenus": 4,
+            "tronque": true
+          },
+          "entropie_moyenne": 3.569,
+          "fenetre_utilisee": 8
+        },
+        {
+          "categorie": "e_repete",
+          "question": "la fille regarde",
+          "repetitions_libres": [
+            "ce vélo. est sale. je ne tombe pas ce facteur",
+            "cette père. sa livre se ferme sans ma fenêtre. ce",
+            "ma canard se ferme avec mon lapin. il y a"
+          ],
+          "repetitions_deterministes": [
+            "ce femme. je ne tombe pas le femme. je ne",
+            "ce femme. je ne tombe pas le femme. je ne",
+            "ce femme. je ne tombe pas le femme. je ne"
+          ],
+          "hit": null,
+          "hit_tete": null,
+          "stabilite": {
+            "distinctes": 3,
+            "jaccard_moyen": 0.0773,
+            "longueurs": [
+              10,
+              10,
+              10
+            ],
+            "variance_longueur": 0,
+            "distinctes_deterministe": 1
+          },
+          "forme": {
+            "oov_question": 0.0,
+            "hors_vocab_reponse": 0.0,
+            "bigrammes_attestes": 0.8889,
+            "fin_ponctuee": false,
+            "longueur": 10,
+            "longueur_vs_corpus": 2.144
+          },
+          "temps": {
+            "t_charge_ms": 0.0,
+            "t_cerveau_ms": 393.03,
+            "t_total_ms": 393.09
+          },
+          "contexte": {
+            "fenetre": 8,
+            "tokens_conversation": 13,
+            "tokens_prompt": 3,
+            "tokens_retenus": 3,
+            "tronque": true
+          },
+          "entropie_moyenne": 3.0211,
+          "fenetre_utilisee": 8
+        }
+      ],
+      "duree_s": 18.39
+    }
+  ],
+  "verdict": {
+    "meilleur": "trad_D",
+    "score": 0.1,
+    "phrase": "Meilleur interlocuteur mesure : **trad_D** (score 0.100, KL banc 0.266). La KL du banc ne designe pas le meme gagnant : fidelite au professeur et qualite conversationnelle sont deux choses."
+  }
+}

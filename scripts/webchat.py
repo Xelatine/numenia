@@ -3883,6 +3883,74 @@ def index():
 
 
 
+# -- S11 : le site du chat et sa route de dialogue -------------------------
+# Le panneau mesure (top-3, entropie) ; ce site parle (N tokens, temps par etage).
+# Aucune ligne du cerveau n'est touchee : la generation vit dans scripts/lab/chat_vivant.py.
+CHAT_TAGS = ("trad_D", "trad_A", "trad_B", "trad_Q", "trad_Q64")
+
+
+@app.route("/chat-numenia", methods=["GET"])
+def chat_numenia_page():
+    """La page du chat : une seule page, aucun CDN, aucun modele externe."""
+    try:
+        from chat_site import CHAT_PAGE
+    except Exception as exc:
+        return "page indisponible (%s)" % type(exc).__name__, 503
+    return CHAT_PAGE
+
+
+@app.route("/api/lab/s8/dialogue", methods=["POST"])
+def api_lab_s8_dialogue():
+    """Un tour de conversation avec un traduit.
+
+    Corps attendu :
+        tag: "trad_D"|"trad_A"|"trad_B"|"trad_Q"
+        message: "le chat dort"
+        histoire: [{"role": "moi", "texte": "..."}]  (facultatif)
+        fenetre: 8, max_new: 10, temperature: 0.8, seed: 1
+    Resultat : { ok, reponse, ids_reponse, temps{t_charge_ms,t_cerveau_ms,t_total_ms},
+                 contexte{fenetre,tokens_retenus,tokens_conversation,tronque},
+                 premier_top3, entropie_moyenne }
+    """
+    _s8_paths()
+    body = request.get_json(silent=True) or {}
+    tag = str(body.get("tag", "trad_D")).strip()
+    if tag not in CHAT_TAGS:
+        return jsonify({"ok": False, "error": "tag inconnu : " + tag}), 400
+    message = str(body.get("message", "")).strip()
+    if not message:
+        return jsonify({"ok": False, "error": "message vide"}), 400
+    try:
+        seed = int(body.get("seed", 1))
+        fenetre = max(1, min(64, int(body.get("fenetre", S8_SEQ))))
+        max_new = max(1, min(40, int(body.get("max_new", 10))))
+        temperature = float(body.get("temperature", 0.8))
+    except (TypeError, ValueError):
+        return jsonify({"ok": False, "error": "reglage invalide"}), 400
+    histoire = body.get("histoire") or []
+    if not isinstance(histoire, list):
+        histoire = []
+    try:
+        from chat_vivant import repondre
+
+        tour = repondre(
+            tag,
+            message,
+            seed=seed,
+            histoire=histoire,
+            fenetre=fenetre,
+            max_new=max_new,
+            temperature=temperature,
+        )
+    except FileNotFoundError as exc:
+        return jsonify({"ok": False, "error": str(exc)}), 404
+    except Exception as exc:
+        return jsonify(
+            {"ok": False, "error": "generation impossible (%s)" % type(exc).__name__}
+        ), 500
+    return jsonify(dict({"ok": True}, **tour))
+
+
 # -- Lancement -------------------------------------------------------------
 
 

@@ -1,0 +1,136 @@
+{
+  "schema": "numenia.interlocuteur/1",
+  "traduit": "recipient_qwen_bru_seed1.pt",
+  "professeur": "reponses.json",
+  "cible": "brute",
+  "seed": 1,
+  "noeuds": 64,
+  "aretes": 600,
+  "pas_demandes": 900,
+  "entrainement": {
+    "best_val": 3.9785,
+    "best_step": 500,
+    "seconds": 232.1
+  },
+  "secondes": 234.0,
+  "kl_val_cible_brute": 0.5944,
+  "kl_val_cible_conditionnelle": 0.5944,
+  "kl_train_cible_brute": 0.4642,
+  "top3_train_recouvrement_brut": 0.4396,
+  "top3_identiques_brut": 0.0121,
+  "top3_recouvrement_brut": 0.4044,
+  "top3_identiques_cond": 0.0121,
+  "top3_recouvrement_cond": 0.4044,
+  "sondes": [
+    {
+      "prefixe": "il y a neuf",
+      "top": [
+        {
+          "token": "ours.",
+          "p": 0.0185
+        },
+        {
+          "token": "livre.",
+          "p": 0.0152
+        },
+        {
+          "token": "poisson.",
+          "p": 0.0148
+        },
+        {
+          "token": "neige.",
+          "p": 0.0141
+        }
+      ],
+      "entropie": 5.398
+    },
+    {
+      "prefixe": "le chat dort",
+      "top": [
+        {
+          "token": "un",
+          "p": 0.0779
+        },
+        {
+          "token": "ce",
+          "p": 0.0766
+        },
+        {
+          "token": "cette",
+          "p": 0.0743
+        },
+        {
+          "token": "les",
+          "p": 0.0604
+        }
+      ],
+      "entropie": 3.7492
+    },
+    {
+      "prefixe": "la fille regarde la lune",
+      "top": [
+        {
+          "token": "?",
+          "p": 0.1224
+        },
+        {
+          "token": "et",
+          "p": 0.0974
+        },
+        {
+          "token": "est",
+          "p": 0.0845
+        },
+        {
+          "token": "se",
+          "p": 0.0791
+        }
+      ],
+      "entropie": 3.5864
+    },
+    {
+      "prefixe": "mon frère arrive demain",
+      "top": [
+        {
+          "token": "je",
+          "p": 0.1004
+        },
+        {
+          "token": "il",
+          "p": 0.0949
+        },
+        {
+          "token": "sa",
+          "p": 0.0782
+        },
+        {
+          "token": "ce",
+          "p": 0.0688
+        }
+      ],
+      "entropie": 3.8348
+    },
+    {
+      "prefixe": "le chien court",
+      "top": [
+        {
+          "token": "le",
+          "p": 0.1891
+        },
+        {
+          "token": "ce",
+          "p": 0.0994
+        },
+        {
+          "token": "cette",
+          "p": 0.0767
+        },
+        {
+          "token": "un",
+          "p": 0.0742
+        }
+      ],
+      "entropie": 3.2384
+    }
+  ]
+}

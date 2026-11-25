@@ -90,7 +90,8 @@ SEQ = 8
 class RepairedBrain(Brain):
     """Le cerveau jouet + la tete de lecture pleine, et la voie rapide."""
 
-    def __init__(self, *args, nodes_read: int = 8, two_speeds: bool = True, **kwargs):
+    def __init__(self, *args, nodes_read: int = 8, two_speeds: bool = True,
+                 read_width: int | None = None, **kwargs):
         super().__init__(*args, **kwargs)
         self.nodes_read = max(1, min(int(nodes_read), self.n_nodes))
         self.two_speeds = bool(two_speeds)
@@ -108,6 +109,13 @@ class RepairedBrain(Brain):
             # graphe a ete mesure et refuse (deux objectifs inconciliables).
             self.fast_embed = nn.Embedding(self.vocab, self.dim)
         self.read_mix = nn.Linear(self.dim * (3 if self.two_speeds else 2), self.dim)
+        # S11 : la lecture etait comprimee dans ``dim`` = 16 nombres avant les
+        # 312 sorties. Mesure : au pool 64 noeuds, l'entrainement plafonnait a
+        # 44 % de top-3 en TRAIN (sous-ajustement, pas surapprentissage).
+        # ``read_width`` elargit ce goulot SANS toucher le cerveau : c'est la
+        # tete de lecture du traducteur, pas l'anatomie de la colonie. La valeur
+        # par defaut (dim) garde les cerveaux deja sauvegardes identiques.
+        self.read_width = int(read_width or self.dim)
         d = self.dim
         with torch.no_grad():
             # Initialisation bigramme : la voie rapide passe telle quelle, les
@@ -117,6 +125,9 @@ class RepairedBrain(Brain):
             self.read_mix.bias.zero_()
             block = 2 * d if self.two_speeds else 0
             self.read_mix.weight[:, block : block + d] = torch.eye(d)
+        if self.read_width != self.dim:
+            self.read_out = nn.Linear(self.dim, self.read_width)
+            self.output_head = nn.Linear(self.read_width, self.vocab)
         self._last_token: torch.Tensor | None = None
         self._h_rows: list[torch.Tensor] = []
         self.embedding.register_forward_pre_hook(self._remember_token)
@@ -153,7 +164,10 @@ class RepairedBrain(Brain):
         # (top-3, generation) ne fait pas partie d'une sequence de lecture.
         if isinstance(self._h_rows, list):
             self._h_rows.append(h)
-        return self.output_head(self.readout_norm(h))
+        h = self.readout_norm(h)
+        if self.read_width != self.dim:
+            h = self.read_out(h)
+        return self.output_head(h)
 
     def forward(self, *args, **kwargs):
         # Une ligne de lecture par position, dans l'ordre : c'est ce que la
@@ -169,6 +183,16 @@ class RepairedBrain(Brain):
         """[batch, seq, dim] : les vecteurs de lecture du dernier forward."""
         return self._h_rows
 
+    def config(self) -> dict:
+        """Les kwargs de construction, ``read_width`` compris.
+
+        Les cerveaux anterieurs n'ont pas la cle : ils se rechargent avec la
+        valeur par defaut (dim) et restent identiques au bit pres.
+        """
+        cfg = dict(super().config())
+        cfg["read_width"] = int(self.read_width)
+        return cfg
+
     def readout_modules(self) -> list[nn.Module]:
         modules = [self.read_in_norm, self.read_slow, self.read_node1_norm, self.read_mix]
         if self.two_speeds:
@@ -182,6 +206,7 @@ def build_repaired(
     two_speeds: bool = True,
     overrides: dict | None = None,
     nodes_read: int | None = None,
+    read_width: int | None = None,
 ) -> RepairedBrain:
     """Meme construction que ``micro_mycelia.build_mycelia``, tete reparee.
 
@@ -198,6 +223,7 @@ def build_repaired(
         vocab=int(vocab),
         two_speeds=bool(two_speeds),
         nodes_read=int(nodes_read if nodes_read is not None else n_nodes),
+        read_width=None if read_width is None else int(read_width),
         **kwargs,
     )
 
