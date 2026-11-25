@@ -3886,7 +3886,7 @@ def index():
 # -- S11 : le site du chat et sa route de dialogue -------------------------
 # Le panneau mesure (top-3, entropie) ; ce site parle (N tokens, temps par etage).
 # Aucune ligne du cerveau n'est touchee : la generation vit dans scripts/lab/chat_vivant.py.
-CHAT_TAGS = ("trad_D", "trad_A", "trad_B", "trad_Q", "trad_Q64")
+CHAT_TAGS = ("trad_D", "trad_A", "trad_B", "trad_Q", "trad_Q64", "trad_S15")
 
 
 @app.route("/chat-numenia", methods=["GET"])

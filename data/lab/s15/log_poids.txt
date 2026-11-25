@@ -1,0 +1,98 @@
+Traceback (most recent call last):
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 436, in <module>
+    main()
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 432, in main
+    chantier_poids(args)
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 371, in chantier_poids
+    brain, trained = entrainer(professeur, seed, args.steps, brain=brain, corpus=corpus)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 153, in entrainer
+    trained = train_repaired(
+              ^^^^^^^^^^^^^^^
+  File "G:\mycelia\scripts\lab\repaired_mycelia.py", line 488, in train_repaired
+    optimizer.step()
+  File "G:\mycelia\.venv\Lib\site-packages\torch\optim\optimizer.py", line 549, in wrapper
+    out = func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\.venv\Lib\site-packages\torch\optim\optimizer.py", line 79, in _use_grad
+    ret = func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\.venv\Lib\site-packages\torch\optim\adam.py", line 222, in step
+    self._accelerator_graph_capture_health_check()
+  File "G:\mycelia\.venv\Lib\site-packages\torch\optim\optimizer.py", line 485, in _accelerator_graph_capture_health_check
+    capturing = torch.accelerator.current_stream().is_capturing()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\.venv\Lib\site-packages\torch\accelerator\__init__.py", line 233, in current_stream
+    return torch._C._accelerator_getStream(device_index)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: out of memory
+Search for `cudaErrorMemoryAllocation' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+
+POIDS exit=1
+Traceback (most recent call last):
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 40, in <module>
+    import torch
+  File "G:\mycelia\.venv\Lib\site-packages\torch\__init__.py", line 309, in <module>
+    _load_dll_libraries()
+  File "G:\mycelia\.venv\Lib\site-packages\torch\__init__.py", line 292, in _load_dll_libraries
+    raise err
+OSError: [WinError 1455] Le fichier de pagination est insuffisant pour terminer cette opération. Error loading "G:\mycelia\.venv\Lib\site-packages\torch\lib\cublas64_12.dll" or one of its dependencies.
+RETRY poids seed1
+Traceback (most recent call last):
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 40, in <module>
+    import torch
+  File "G:\mycelia\.venv\Lib\site-packages\torch\__init__.py", line 309, in <module>
+    _load_dll_libraries()
+  File "G:\mycelia\.venv\Lib\site-packages\torch\__init__.py", line 292, in _load_dll_libraries
+    raise err
+OSError: [WinError 1455] Le fichier de pagination est insuffisant pour terminer cette opération. Error loading "G:\mycelia\.venv\Lib\site-packages\torch\lib\nvperf_host.dll" or one of its dependencies.
+RETRY poids seed1
+ECHEC poids seed1
+Traceback (most recent call last):
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 40, in <module>
+    import torch
+  File "G:\mycelia\.venv\Lib\site-packages\torch\__init__.py", line 309, in <module>
+    _load_dll_libraries()
+  File "G:\mycelia\.venv\Lib\site-packages\torch\__init__.py", line 292, in _load_dll_libraries
+    raise err
+OSError: [WinError 1455] Le fichier de pagination est insuffisant pour terminer cette opération. Error loading "G:\mycelia\.venv\Lib\site-packages\torch\lib\nvperf_host.dll" or one of its dependencies.
+RETRY poids seed2
+Traceback (most recent call last):
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 40, in <module>
+    import torch
+  File "G:\mycelia\.venv\Lib\site-packages\torch\__init__.py", line 309, in <module>
+    _load_dll_libraries()
+  File "G:\mycelia\.venv\Lib\site-packages\torch\__init__.py", line 292, in _load_dll_libraries
+    raise err
+OSError: [WinError 1455] Le fichier de pagination est insuffisant pour terminer cette opération. Error loading "G:\mycelia\.venv\Lib\site-packages\torch\lib\curand64_10.dll" or one of its dependencies.
+RETRY poids seed2
+ECHEC poids seed2
+Traceback (most recent call last):
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 40, in <module>
+    import torch
+  File "G:\mycelia\.venv\Lib\site-packages\torch\__init__.py", line 309, in <module>
+    _load_dll_libraries()
+  File "G:\mycelia\.venv\Lib\site-packages\torch\__init__.py", line 292, in _load_dll_libraries
+    raise err
+OSError: [WinError 1455] Le fichier de pagination est insuffisant pour terminer cette opération. Error loading "G:\mycelia\.venv\Lib\site-packages\torch\lib\cufft64_11.dll" or one of its dependencies.
+RETRY poids seed3
+Traceback (most recent call last):
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 40, in <module>
+    import torch
+  File "G:\mycelia\.venv\Lib\site-packages\torch\__init__.py", line 309, in <module>
+    _load_dll_libraries()
+  File "G:\mycelia\.venv\Lib\site-packages\torch\__init__.py", line 292, in _load_dll_libraries
+    raise err
+OSError: [WinError 1455] Le fichier de pagination est insuffisant pour terminer cette opération. Error loading "G:\mycelia\.venv\Lib\site-packages\torch\lib\cufft64_11.dll" or one of its dependencies.
+RETRY poids seed3
+ECHEC poids seed3
+POIDS_DONE
+[poids seed1] sans 53.7 % (H 1.33) | poids 53.7 % (H 1.33) | canal_rapide 8 -> 8
+[poids] sans 53.7 % | avec poids 53.7 % (+0.0 pts) | canal_rapide 8 -> 8 -> nul
+[poids seed1] sans 53.7 % (H 1.33) | poids 48.8 % (H 1.83) | canal_rapide 8 -> 14
+[poids] sans 53.7 % | avec poids 48.8 % (-4.9 pts) | canal_rapide 8 -> 14 -> sans
+[poids seed2] sans 51.2 % (H 1.66) | poids 51.2 % (H 1.63) | canal_rapide 8 -> 0
+[poids] sans 52.4 % | avec poids 50.0 % (-2.4 pts) | canal_rapide 16 -> 14 -> sans
+[poids seed3] sans 48.8 % (H 1.95) | poids 51.2 % (H 1.41) | canal_rapide 8 -> 14
+[poids] sans 51.2 % | avec poids 50.4 % (-0.8 pts) | canal_rapide 24 -> 28 -> nul
+POIDS_DONE

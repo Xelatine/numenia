@@ -58,7 +58,11 @@ CACHE_MAX = 1
 
 # Les quatre interlocuteurs mesures. trad_Q n'est pas traduit par poids : c'est le
 # receveur distille des reponses du vrai Qwen (S9-Q), KL 0,80.
-TAGS = ("trad_D", "trad_A", "trad_B", "trad_Q", "trad_Q64")
+TAGS = ("trad_D", "trad_A", "trad_B", "trad_Q", "trad_Q64", "trad_S15")
+
+# Un interlocuteur de S15 a une reponse FINIE : il s'arrete a la ponctuation au
+# lieu de continuer a parler (les autres continuent un texte, ils n'y touchent pas).
+ARRET_PAR_TAG = {"trad_S15": (".", "?")}
 
 # Attendu par l'enonce de mission (< 100 ms pour 272 Ko). Sert au diagnostic, pas
 # a un echec : on rapporte, on ne masque pas.
@@ -78,9 +82,29 @@ def corpus_lab() -> ToyCorpus:
     return _CORPUS
 
 
+def corpus_pour(tag: str):
+    """Le vocabulaire de l'interlocuteur : les 312 mots du banc, ou 316 pour S15.
+
+    Le cerveau S15 a ete entraine sur un vocabulaire de 316 symboles (312 + les
+    quatre mots de la couche salutation) : lui donner le vocabulaire du banc
+    decalerait toutes ses lectures d'un cran. Le choix se fait par tag, jamais
+    par une globale implicite.
+    """
+    if str(tag) == "trad_S15":
+        from s15_corpus import corpus_chat
+
+        return corpus_chat()
+    return corpus_lab()
+
+
 def fichier_pour(tag: str, seed: int = 1) -> Path:
     """Le fichier .pt d'un tag, sans jamais ouvrir un donneur pour un traduit."""
     tag = str(tag)
+    if tag == "trad_S15":
+        # S15 : le cerveau publie est celui du 600e pas (sans arret precoce) ;
+        # le nom est distinct de cerveau_s15_seed*.pt pour que les fichiers
+        # d'experience (arret val contre sans arret) ne se melangent pas.
+        return LAB / "s15" / ("chat_s15_seed%d.pt" % int(seed))
     if tag == "trad_Q":
         return LAB / "s9" / "qwen" / ("recipient_blackbox_seed%d.pt" % int(seed))
     if tag == "trad_Q64":
@@ -177,6 +201,7 @@ def generer(
     top_p: float = TOP_P,
     seed=None,
     fenetre: int = FENETRE_DEFAUT,
+    arret=None,
 ):
     """Parle depuis un prompt deja encode : N tokens, un pas a la fois.
 
@@ -199,6 +224,7 @@ def generer(
     pas_ms: list[float] = []
     sortie: list[int] = []
     premier = None
+    entropie_premier = None
 
     t0 = time.perf_counter()
     _logits, etat, _trace = cerveau(
@@ -209,6 +235,11 @@ def generer(
         logits = cerveau.predict(etat)[0].float().cpu()
         if premier is None:
             premier = _top(corpus, logits, 32)
+            # L'entropie du PREMIER pas, avant toute penalite : c'est la
+            # certitude du cerveau au moment ou il choisit sa reponse. C'est le
+            # chiffre que S15 publie sous la bulle.
+            p0 = torch.softmax(logits, dim=-1)
+            entropie_premier = float(-(p0 * p0.clamp_min(1e-12).log()).sum())
         penalise = apply_repetition_penalty(logits.clone(), ids + sortie)
         if temperature and temperature > 0:
             echelle = penalise / float(temperature)
@@ -224,6 +255,11 @@ def generer(
             suivant = 0
         sortie.append(suivant)
         pas_ms.append(round((time.perf_counter() - t_pas) * 1000.0, 2))
+        # Arret a la ponctuation : un interlocuteur S15 repond par une phrase
+        # finie. Sans cela il continue a parler apres sa reponse, et le chat
+        # afficherait du remplissage a cote du savoir.
+        if arret and 0 <= suivant < len(corpus.vocab) and str(corpus.vocab[suivant]).endswith(arret):
+            break
         _logits, etat, _trace = cerveau(
             torch.tensor([[suivant]], dtype=torch.long), state=etat, grow=False, return_state=True
         )
@@ -240,6 +276,8 @@ def generer(
         "ids": sortie,
         "texte": corpus.decode(sortie),
         "entropie_moyenne": round(sum(entropies) / max(1, len(entropies)), 4),
+        "entropie_premier": (None if entropie_premier is None
+                             else round(float(entropie_premier), 4)),
         "t_cerveau_ms": round(t_total, 2),
         "ms_par_token": pas_ms,
         "premier_top32": premier or [],
@@ -278,13 +316,13 @@ class Conversation:
 
     def nourrir(self, texte: str) -> int:
         """Ajoute un texte au flux sans repondre (l'historique d'un chat web)."""
-        ids = corpus_lab().encode(str(texte))
+        ids = corpus_pour(self.tag).encode(str(texte))
         self.flux.extend(ids)
         return len(ids)
 
     def dire(self, message: str, max_new: int | None = None) -> dict:
         t0 = time.perf_counter()
-        corpus = corpus_lab()
+        corpus = corpus_pour(self.tag)
         cerveau, info = charger(self.tag, self.seed, self.utiliser_cache)
 
         ids_message = corpus.encode(str(message))
@@ -298,6 +336,7 @@ class Conversation:
             temperature=self.temperature,
             top_p=self.top_p,
             fenetre=self.fenetre,
+            arret=ARRET_PAR_TAG.get(self.tag),
         )
         self.flux.extend(gen["ids"])
         t_total = (time.perf_counter() - t0) * 1000.0
@@ -308,6 +347,7 @@ class Conversation:
             "reponse": gen["texte"],
             "ids_reponse": gen["ids"],
             "entropie_moyenne": gen["entropie_moyenne"],
+            "entropie_premier": gen.get("entropie_premier"),
             "premier_top3": gen["premier_top3"],
             "premier_top32": gen["premier_top32"],
             "temperature": gen["temperature"],

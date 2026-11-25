@@ -1,0 +1,261 @@
+Traceback (most recent call last):
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 436, in <module>
+    main()
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 430, in main
+    chantier_curriculum(args)
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 314, in chantier_curriculum
+    brain, trained = entrainer(professeur, seed, args.steps, corpus=corpus,
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 153, in entrainer
+    trained = train_repaired(
+              ^^^^^^^^^^^^^^^
+  File "G:\mycelia\scripts\lab\repaired_mycelia.py", line 464, in train_repaired
+    logits = brain(x, grow=True, trace=False)[0]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\scripts\lab\repaired_mycelia.py", line 176, in forward
+    out = super().forward(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\mycelia\brain.py", line 1030, in forward
+    outputs = self._hop(
+              ^^^^^^^^^^
+  File "G:\mycelia\mycelia\brain.py", line 685, in _hop
+    routed = self._route(out, state, ids, src_all, tgt_all, mask_all, alive_all)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\mycelia\brain.py", line 753, in _route
+    key_c = self.bank.keys(state[recv_c], recv_c)
+                           ~~~~~^^^^^^^^
+RuntimeError: [enforce fail at alloc_cpu.cpp:117] data. DefaultCPUAllocator: not enough memory: you tried to allocate 524288 bytes.
+CURRICULUM exit=1
+Traceback (most recent call last):
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 467, in <module>
+    main()
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 461, in main
+    chantier_curriculum(args)
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 337, in chantier_curriculum
+    brain, trained = entrainer(professeur, seed, args.steps, corpus=corpus,
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 169, in entrainer
+    trained = train_repaired(
+              ^^^^^^^^^^^^^^^
+  File "G:\mycelia\scripts\lab\repaired_mycelia.py", line 449, in train_repaired
+    optimizer = torch.optim.AdamW(
+                ^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\.venv\Lib\site-packages\torch\optim\adamw.py", line 35, in __init__
+    super().__init__(
+  File "G:\mycelia\.venv\Lib\site-packages\torch\optim\adam.py", line 102, in __init__
+    super().__init__(params, defaults)
+  File "G:\mycelia\.venv\Lib\site-packages\torch\optim\optimizer.py", line 424, in __init__
+    self.add_param_group(cast(dict[str, Any], param_group))
+  File "G:\mycelia\.venv\Lib\site-packages\torch\_compile.py", line 47, in inner
+    import torch._dynamo
+  File "G:\mycelia\.venv\Lib\site-packages\torch\_dynamo\__init__.py", line 13, in <module>
+    from . import (
+  File "G:\mycelia\.venv\Lib\site-packages\torch\_dynamo\aot_compile.py", line 17, in <module>
+    from torch._dynamo.convert_frame import GraphRuntimeEnv
+  File "G:\mycelia\.venv\Lib\site-packages\torch\_dynamo\convert_frame.py", line 62, in <module>
+    from torch._dynamo.symbolic_convert import TensorifyState
+  File "G:\mycelia\.venv\Lib\site-packages\torch\_dynamo\symbolic_convert.py", line 54, in <module>
+    from torch._dynamo.exc import (
+  File "G:\mycelia\.venv\Lib\site-packages\torch\_dynamo\exc.py", line 72, in <module>
+    from .utils import counters
+  File "G:\mycelia\.venv\Lib\site-packages\torch\_dynamo\utils.py", line 68, in <module>
+    import torch.fx.experimental.symbolic_shapes
+  File "G:\mycelia\.venv\Lib\site-packages\torch\fx\experimental\symbolic_shapes.py", line 3, in <module>
+    import sympy
+  File "G:\mycelia\.venv\Lib\site-packages\sympy\__init__.py", line 77, in <module>
+    from .polys import (Poly, PurePoly, poly_from_expr, parallel_poly_from_expr,
+  File "G:\mycelia\.venv\Lib\site-packages\sympy\polys\__init__.py", line 79, in <module>
+    from .polyfuncs import (symmetrize, horner, interpolate,
+  File "G:\mycelia\.venv\Lib\site-packages\sympy\polys\polyfuncs.py", line 10, in <module>
+    from sympy.polys.specialpolys import (
+  File "G:\mycelia\.venv\Lib\site-packages\sympy\polys\specialpolys.py", line 298, in <module>
+    from sympy.polys.rings import ring
+  File "G:\mycelia\.venv\Lib\site-packages\sympy\polys\rings.py", line 31, in <module>
+    from sympy.printing.defaults import DefaultPrinting
+  File "G:\mycelia\.venv\Lib\site-packages\sympy\printing\__init__.py", line 45, in <module>
+    from .maple import maple_code, print_maple_code
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1322, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1262, in _find_spec
+  File "<frozen importlib._bootstrap_external>", line 1532, in find_spec
+  File "<frozen importlib._bootstrap_external>", line 1506, in _get_spec
+  File "<frozen importlib._bootstrap_external>", line 1633, in find_spec
+MemoryError
+RETRY curriculum seed1
+Traceback (most recent call last):
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 40, in <module>
+    import torch
+  File "G:\mycelia\.venv\Lib\site-packages\torch\__init__.py", line 309, in <module>
+    _load_dll_libraries()
+  File "G:\mycelia\.venv\Lib\site-packages\torch\__init__.py", line 292, in _load_dll_libraries
+    raise err
+OSError: [WinError 1114] Une routine d’initialisation d’une bibliothèque de liens dynamiques (DLL) a échoué. Error loading "G:\mycelia\.venv\Lib\site-packages\torch\lib\shm.dll" or one of its dependencies.
+RETRY curriculum seed1
+ECHEC curriculum seed1
+Traceback (most recent call last):
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 40, in <module>
+    import torch
+  File "G:\mycelia\.venv\Lib\site-packages\torch\__init__.py", line 309, in <module>
+    _load_dll_libraries()
+  File "G:\mycelia\.venv\Lib\site-packages\torch\__init__.py", line 292, in _load_dll_libraries
+    raise err
+OSError: [WinError 1455] Le fichier de pagination est insuffisant pour terminer cette opération. Error loading "G:\mycelia\.venv\Lib\site-packages\torch\lib\curand64_10.dll" or one of its dependencies.
+RETRY curriculum seed2
+Traceback (most recent call last):
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 40, in <module>
+    import torch
+  File "G:\mycelia\.venv\Lib\site-packages\torch\__init__.py", line 309, in <module>
+    _load_dll_libraries()
+  File "G:\mycelia\.venv\Lib\site-packages\torch\__init__.py", line 292, in _load_dll_libraries
+    raise err
+OSError: [WinError 1455] Le fichier de pagination est insuffisant pour terminer cette opération. Error loading "G:\mycelia\.venv\Lib\site-packages\torch\lib\cufft64_11.dll" or one of its dependencies.
+RETRY curriculum seed2
+ECHEC curriculum seed2
+Traceback (most recent call last):
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 40, in <module>
+    import torch
+  File "G:\mycelia\.venv\Lib\site-packages\torch\__init__.py", line 309, in <module>
+    _load_dll_libraries()
+  File "G:\mycelia\.venv\Lib\site-packages\torch\__init__.py", line 292, in _load_dll_libraries
+    raise err
+OSError: [WinError 1455] Le fichier de pagination est insuffisant pour terminer cette opération. Error loading "G:\mycelia\.venv\Lib\site-packages\torch\lib\cufft64_11.dll" or one of its dependencies.
+RETRY curriculum seed3
+Traceback (most recent call last):
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 40, in <module>
+    import torch
+  File "G:\mycelia\.venv\Lib\site-packages\torch\__init__.py", line 309, in <module>
+    _load_dll_libraries()
+  File "G:\mycelia\.venv\Lib\site-packages\torch\__init__.py", line 292, in _load_dll_libraries
+    raise err
+OSError: [WinError 1455] Le fichier de pagination est insuffisant pour terminer cette opération. Error loading "G:\mycelia\.venv\Lib\site-packages\torch\lib\cufft64_11.dll" or one of its dependencies.
+RETRY curriculum seed3
+ECHEC curriculum seed3
+CURRICULUM_DONE
+Traceback (most recent call last):
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 550, in <module>
+    main()
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 542, in main
+    chantier_curriculum(args)
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 360, in chantier_curriculum
+    brain, trained = entrainer(professeur, seed, args.steps, corpus=corpus,
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 187, in entrainer
+    trained = train_repaired(
+              ^^^^^^^^^^^^^^^
+  File "G:\mycelia\scripts\lab\repaired_mycelia.py", line 464, in train_repaired
+    logits = brain(x, grow=True, trace=False)[0]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\scripts\lab\repaired_mycelia.py", line 176, in forward
+    out = super().forward(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\mycelia\brain.py", line 1030, in forward
+    outputs = self._hop(
+              ^^^^^^^^^^
+  File "G:\mycelia\mycelia\brain.py", line 685, in _hop
+    routed = self._route(out, state, ids, src_all, tgt_all, mask_all, alive_all)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\mycelia\brain.py", line 754, in _route
+    query_c = self.bank.queries(out[rows_c], src_e[start:stop])
+                                ~~~^^^^^^^^
+RuntimeError: [enforce fail at alloc_cpu.cpp:117] data. DefaultCPUAllocator: not enough memory: you tried to allocate 131072 bytes.
+RETRY curriculum seed1
+Traceback (most recent call last):
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 550, in <module>
+    main()
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 542, in main
+    chantier_curriculum(args)
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 360, in chantier_curriculum
+    brain, trained = entrainer(professeur, seed, args.steps, corpus=corpus,
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 187, in entrainer
+    trained = train_repaired(
+              ^^^^^^^^^^^^^^^
+  File "G:\mycelia\scripts\lab\repaired_mycelia.py", line 488, in train_repaired
+    optimizer.step()
+  File "G:\mycelia\.venv\Lib\site-packages\torch\optim\optimizer.py", line 549, in wrapper
+    out = func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\.venv\Lib\site-packages\torch\optim\optimizer.py", line 79, in _use_grad
+    ret = func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\.venv\Lib\site-packages\torch\optim\adam.py", line 222, in step
+    self._accelerator_graph_capture_health_check()
+  File "G:\mycelia\.venv\Lib\site-packages\torch\optim\optimizer.py", line 485, in _accelerator_graph_capture_health_check
+    capturing = torch.accelerator.current_stream().is_capturing()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\.venv\Lib\site-packages\torch\accelerator\__init__.py", line 233, in current_stream
+    return torch._C._accelerator_getStream(device_index)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: out of memory
+Search for `cudaErrorMemoryAllocation' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+
+RETRY curriculum seed1
+ECHEC curriculum seed1
+Traceback (most recent call last):
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 550, in <module>
+    main()
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 542, in main
+    chantier_curriculum(args)
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 360, in chantier_curriculum
+    brain, trained = entrainer(professeur, seed, args.steps, corpus=corpus,
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 187, in entrainer
+    trained = train_repaired(
+              ^^^^^^^^^^^^^^^
+  File "G:\mycelia\scripts\lab\repaired_mycelia.py", line 488, in train_repaired
+    optimizer.step()
+  File "G:\mycelia\.venv\Lib\site-packages\torch\optim\optimizer.py", line 549, in wrapper
+    out = func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\.venv\Lib\site-packages\torch\optim\optimizer.py", line 79, in _use_grad
+    ret = func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\.venv\Lib\site-packages\torch\optim\adam.py", line 222, in step
+    self._accelerator_graph_capture_health_check()
+  File "G:\mycelia\.venv\Lib\site-packages\torch\optim\optimizer.py", line 485, in _accelerator_graph_capture_health_check
+    capturing = torch.accelerator.current_stream().is_capturing()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\.venv\Lib\site-packages\torch\accelerator\__init__.py", line 233, in current_stream
+    return torch._C._accelerator_getStream(device_index)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: out of memory
+Search for `cudaErrorMemoryAllocation' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+
+RETRY curriculum seed2
+Traceback (most recent call last):
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 40, in <module>
+    import torch
+  File "G:\mycelia\.venv\Lib\site-packages\torch\__init__.py", line 309, in <module>
+    _load_dll_libraries()
+  File "G:\mycelia\.venv\Lib\site-packages\torch\__init__.py", line 292, in _load_dll_libraries
+    raise err
+OSError: [WinError 1455] Le fichier de pagination est insuffisant pour terminer cette opération. Error loading "G:\mycelia\.venv\Lib\site-packages\torch\lib\torch_python.dll" or one of its dependencies.
+RETRY curriculum seed2
+ECHEC curriculum seed2
+Traceback (most recent call last):
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 40, in <module>
+    import torch
+  File "G:\mycelia\.venv\Lib\site-packages\torch\__init__.py", line 309, in <module>
+    _load_dll_libraries()
+  File "G:\mycelia\.venv\Lib\site-packages\torch\__init__.py", line 292, in _load_dll_libraries
+    raise err
+OSError: [WinError 1114] Une routine d’initialisation d’une bibliothèque de liens dynamiques (DLL) a échoué. Error loading "G:\mycelia\.venv\Lib\site-packages\torch\lib\shm.dll" or one of its dependencies.
+RETRY curriculum seed3
+[curriculum seed1] lineaire 17.1 % (logique 46.7 %) | cyclique 17.1 % (logique 46.7 %)
+[curriculum] lineaire 17.1 % | cyclique 17.1 % -> lineaire (global>=40 % NON, logique>=80 % NON)
+[curriculum seed2] lineaire 17.1 % (logique 46.7 %) | cyclique 14.6 % (logique 40.0 %)
+[curriculum] lineaire 17.1 % | cyclique 15.8 % -> lineaire (global>=40 % NON, logique>=80 % NON)
+[curriculum seed3] lineaire 17.1 % (logique 46.7 %) | cyclique 17.1 % (logique 46.7 %)
+[curriculum] lineaire 17.1 % | cyclique 16.3 % -> lineaire (global>=40 % NON, logique>=80 % NON)

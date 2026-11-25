@@ -1,0 +1,144 @@
+Traceback (most recent call last):
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 436, in <module>
+    main()
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 428, in main
+    chantier_vie(args)
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 223, in chantier_vie
+    brain_c, t_c = entrainer(professeur, seed, args.steps, brain=brain_c)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 153, in entrainer
+    trained = train_repaired(
+              ^^^^^^^^^^^^^^^
+  File "G:\mycelia\scripts\lab\repaired_mycelia.py", line 464, in train_repaired
+    logits = brain(x, grow=True, trace=False)[0]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\scripts\lab\repaired_mycelia.py", line 176, in forward
+    out = super().forward(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\mycelia\brain.py", line 1030, in forward
+    outputs = self._hop(
+              ^^^^^^^^^^
+  File "G:\mycelia\mycelia\brain.py", line 685, in _hop
+    routed = self._route(out, state, ids, src_all, tgt_all, mask_all, alive_all)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\mycelia\brain.py", line 753, in _route
+    key_c = self.bank.keys(state[recv_c], recv_c)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\mycelia\node.py", line 248, in keys
+    return _blinear(x, self.k_w[ids], self.k_b[ids])
+                       ~~~~~~~~^^^^^
+RuntimeError: [enforce fail at alloc_cpu.cpp:117] data. DefaultCPUAllocator: not enough memory: you tried to allocate 70656 bytes.
+VIE exit=1
+Traceback (most recent call last):
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 467, in <module>
+    main()
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 459, in main
+    chantier_vie(args)
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 232, in chantier_vie
+    brain_a, t_a = entrainer(professeur, seed, args.steps)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 169, in entrainer
+    trained = train_repaired(
+              ^^^^^^^^^^^^^^^
+  File "G:\mycelia\scripts\lab\repaired_mycelia.py", line 488, in train_repaired
+    optimizer.step()
+  File "G:\mycelia\.venv\Lib\site-packages\torch\optim\optimizer.py", line 549, in wrapper
+    out = func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\.venv\Lib\site-packages\torch\optim\optimizer.py", line 79, in _use_grad
+    ret = func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\.venv\Lib\site-packages\torch\optim\adam.py", line 222, in step
+    self._accelerator_graph_capture_health_check()
+  File "G:\mycelia\.venv\Lib\site-packages\torch\optim\optimizer.py", line 485, in _accelerator_graph_capture_health_check
+    capturing = torch.accelerator.current_stream().is_capturing()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\.venv\Lib\site-packages\torch\accelerator\__init__.py", line 233, in current_stream
+    return torch._C._accelerator_getStream(device_index)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: out of memory
+Search for `cudaErrorMemoryAllocation' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+
+RETRY vie seed1
+Traceback (most recent call last):
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 467, in <module>
+    main()
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 459, in main
+    chantier_vie(args)
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 232, in chantier_vie
+    brain_a, t_a = entrainer(professeur, seed, args.steps)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 169, in entrainer
+    trained = train_repaired(
+              ^^^^^^^^^^^^^^^
+  File "G:\mycelia\scripts\lab\repaired_mycelia.py", line 488, in train_repaired
+    optimizer.step()
+  File "G:\mycelia\.venv\Lib\site-packages\torch\optim\optimizer.py", line 549, in wrapper
+    out = func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\.venv\Lib\site-packages\torch\optim\optimizer.py", line 79, in _use_grad
+    ret = func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\.venv\Lib\site-packages\torch\optim\adam.py", line 222, in step
+    self._accelerator_graph_capture_health_check()
+  File "G:\mycelia\.venv\Lib\site-packages\torch\optim\optimizer.py", line 485, in _accelerator_graph_capture_health_check
+    capturing = torch.accelerator.current_stream().is_capturing()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\.venv\Lib\site-packages\torch\accelerator\__init__.py", line 233, in current_stream
+    return torch._C._accelerator_getStream(device_index)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: CUDA-capable device(s) is/are busy or unavailable
+Search for `cudaErrorDevicesUnavailable' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+
+RETRY vie seed1
+ECHEC vie seed1
+Traceback (most recent call last):
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 467, in <module>
+    main()
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 459, in main
+    chantier_vie(args)
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 232, in chantier_vie
+    brain_a, t_a = entrainer(professeur, seed, args.steps)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 169, in entrainer
+    trained = train_repaired(
+              ^^^^^^^^^^^^^^^
+  File "G:\mycelia\scripts\lab\repaired_mycelia.py", line 488, in train_repaired
+    optimizer.step()
+  File "G:\mycelia\.venv\Lib\site-packages\torch\optim\optimizer.py", line 549, in wrapper
+    out = func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\.venv\Lib\site-packages\torch\optim\optimizer.py", line 79, in _use_grad
+    ret = func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\.venv\Lib\site-packages\torch\optim\adam.py", line 222, in step
+    self._accelerator_graph_capture_health_check()
+  File "G:\mycelia\.venv\Lib\site-packages\torch\optim\optimizer.py", line 485, in _accelerator_graph_capture_health_check
+    capturing = torch.accelerator.current_stream().is_capturing()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\.venv\Lib\site-packages\torch\accelerator\__init__.py", line 233, in current_stream
+    return torch._C._accelerator_getStream(device_index)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: out of memory
+Search for `cudaErrorMemoryAllocation' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+
+RETRY vie seed2
+[vie seed1] a temoin     top-1   9.8 % | exact   7.3 % | H 4.19 | fenetres  36.9 %
+            c injection  top-1  19.5 % | exact   9.8 % | H 4.45 | fenetres  39.9 %
+            avant vie (injection seule) : top-1 14.6 % / H 5.76
+[vie] a 4.9 % (H 4.97) | c 12.2 % (H 5.10) | criteres top-1 60 % NON, H<=2.0 NON
+[vie seed2] a temoin     top-1  14.6 % | exact  12.2 % | H 4.89 | fenetres  43.9 %
+            c injection  top-1  17.1 % | exact  12.2 % | H 4.63 | fenetres  39.1 %
+            avant vie (injection seule) : top-1 14.6 % / H 5.76
+[vie] a 8.1 % (H 4.94) | c 13.8 % (H 4.95) | criteres top-1 60 % NON, H<=2.0 NON
+[vie seed3] a temoin     top-1  21.9 % | exact  12.2 % | H 4.71 | fenetres  43.6 %
+            c injection  top-1  14.6 % | exact   4.9 % | H 4.57 | fenetres  38.9 %
+            avant vie (injection seule) : top-1 14.6 % / H 5.76
+[vie] a 11.6 % (H 4.89) | c 14.0 % (H 4.85) | criteres top-1 60 % NON, H<=2.0 NON
+VIE_DONE

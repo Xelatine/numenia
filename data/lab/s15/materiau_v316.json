@@ -1,0 +1,7439 @@
+{
+  "vocabulaire": 316,
+  "mots_ajoutes": [
+    "bonjour",
+    "salut",
+    "ça",
+    "va"
+  ],
+  "familles": 13,
+  "familles_val": 3,
+  "echanges": 41,
+  "paires": 41,
+  "paires_val": 14,
+  "paires_train": 27,
+  "fenetres": 177,
+  "classes_actives": 60,
+  "tokens": 279,
+  "contexte_total": 1416,
+  "contexte_unique": 1141,
+  "taux_unique": 0.8058,
+  "entropie_professeur": 0.2177,
+  "masse_couverte": 1.0,
+  "plafond_ambiguite_val": 0.8719,
+  "plafond_question": 1.0,
+  "plafond_fenetre": 1.0,
+  "plafond_bigramme": 0.3415,
+  "longueur_question_max": 6,
+  "longueur_contexte_max": 7,
+  "types": {
+    "salutation": 6,
+    "logique": 15,
+    "enchaine": 20
+  },
+  "regles": [
+    {
+      "antecedent": [
+        "bonjour",
+        "?"
+      ],
+      "consequent": "bonjour",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "bonjour",
+        "?",
+        "bonjour"
+      ],
+      "consequent": "ça",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "bonjour",
+        "?",
+        "bonjour",
+        "ça"
+      ],
+      "consequent": "va",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "bonjour",
+        "?",
+        "bonjour",
+        "ça",
+        "va"
+      ],
+      "consequent": "bien.",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "bonjour",
+        "?",
+        "bonjour",
+        "ça",
+        "va",
+        "bien."
+      ],
+      "consequent": "salut",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "bonjour",
+        "?",
+        "bonjour",
+        "ça",
+        "va",
+        "bien.",
+        "salut"
+      ],
+      "consequent": "?",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "bonjour",
+        "?",
+        "bonjour",
+        "ça",
+        "va",
+        "bien.",
+        "salut",
+        "?"
+      ],
+      "consequent": "salut",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "?",
+        "bonjour"
+      ],
+      "consequent": "ça",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "?",
+        "bonjour",
+        "ça"
+      ],
+      "consequent": "va",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "?",
+        "bonjour",
+        "ça",
+        "va"
+      ],
+      "consequent": "bien.",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "?",
+        "bonjour",
+        "ça",
+        "va",
+        "bien."
+      ],
+      "consequent": "salut",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "?",
+        "bonjour",
+        "ça",
+        "va",
+        "bien.",
+        "salut"
+      ],
+      "consequent": "?",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "?",
+        "bonjour",
+        "ça",
+        "va",
+        "bien.",
+        "salut",
+        "?"
+      ],
+      "consequent": "salut",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "?",
+        "bonjour",
+        "ça",
+        "va",
+        "bien.",
+        "salut",
+        "?",
+        "salut"
+      ],
+      "consequent": "comment",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "bonjour",
+        "ça"
+      ],
+      "consequent": "va",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "bonjour",
+        "ça",
+        "va"
+      ],
+      "consequent": "bien.",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "bonjour",
+        "ça",
+        "va",
+        "bien."
+      ],
+      "consequent": "salut",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "bonjour",
+        "ça",
+        "va",
+        "bien.",
+        "salut"
+      ],
+      "consequent": "?",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "bonjour",
+        "ça",
+        "va",
+        "bien.",
+        "salut",
+        "?"
+      ],
+      "consequent": "salut",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "bonjour",
+        "ça",
+        "va",
+        "bien.",
+        "salut",
+        "?",
+        "salut"
+      ],
+      "consequent": "comment",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "bonjour",
+        "ça",
+        "va",
+        "bien.",
+        "salut",
+        "?",
+        "salut",
+        "comment"
+      ],
+      "consequent": "va",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "ça"
+      ],
+      "consequent": "va",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "ça",
+        "va",
+        "bien."
+      ],
+      "consequent": "salut",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "ça",
+        "va",
+        "bien.",
+        "salut"
+      ],
+      "consequent": "?",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "ça",
+        "va",
+        "bien.",
+        "salut",
+        "?"
+      ],
+      "consequent": "salut",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "ça",
+        "va",
+        "bien.",
+        "salut",
+        "?",
+        "salut"
+      ],
+      "consequent": "comment",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "ça",
+        "va",
+        "bien.",
+        "salut",
+        "?",
+        "salut",
+        "comment"
+      ],
+      "consequent": "va",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "ça",
+        "va",
+        "bien.",
+        "salut",
+        "?",
+        "salut",
+        "comment",
+        "va"
+      ],
+      "consequent": "le",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "va",
+        "bien."
+      ],
+      "consequent": "salut",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "va",
+        "bien.",
+        "salut"
+      ],
+      "consequent": "?",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "va",
+        "bien.",
+        "salut",
+        "?"
+      ],
+      "consequent": "salut",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "va",
+        "bien.",
+        "salut",
+        "?",
+        "salut"
+      ],
+      "consequent": "comment",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "va",
+        "bien.",
+        "salut",
+        "?",
+        "salut",
+        "comment"
+      ],
+      "consequent": "va",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "va",
+        "bien.",
+        "salut",
+        "?",
+        "salut",
+        "comment",
+        "va"
+      ],
+      "consequent": "le",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "va",
+        "bien.",
+        "salut",
+        "?",
+        "salut",
+        "comment",
+        "va",
+        "le"
+      ],
+      "consequent": "chat.",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "bien.",
+        "salut"
+      ],
+      "consequent": "?",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "bien.",
+        "salut",
+        "?"
+      ],
+      "consequent": "salut",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "bien.",
+        "salut",
+        "?",
+        "salut"
+      ],
+      "consequent": "comment",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "bien.",
+        "salut",
+        "?",
+        "salut",
+        "comment"
+      ],
+      "consequent": "va",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "bien.",
+        "salut",
+        "?",
+        "salut",
+        "comment",
+        "va"
+      ],
+      "consequent": "le",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "bien.",
+        "salut",
+        "?",
+        "salut",
+        "comment",
+        "va",
+        "le"
+      ],
+      "consequent": "chat.",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "bien.",
+        "salut",
+        "?",
+        "salut",
+        "comment",
+        "va",
+        "le",
+        "chat."
+      ],
+      "consequent": "ça",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "salut",
+        "?"
+      ],
+      "consequent": "salut",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "salut",
+        "?",
+        "salut"
+      ],
+      "consequent": "comment",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "salut",
+        "?",
+        "salut",
+        "comment"
+      ],
+      "consequent": "va",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "salut",
+        "?",
+        "salut",
+        "comment",
+        "va"
+      ],
+      "consequent": "le",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "salut",
+        "?",
+        "salut",
+        "comment",
+        "va",
+        "le"
+      ],
+      "consequent": "chat.",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "salut",
+        "?",
+        "salut",
+        "comment",
+        "va",
+        "le",
+        "chat."
+      ],
+      "consequent": "ça",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "salut",
+        "?",
+        "salut",
+        "comment",
+        "va",
+        "le",
+        "chat.",
+        "ça"
+      ],
+      "consequent": "va",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "?",
+        "salut"
+      ],
+      "consequent": "comment",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "?",
+        "salut",
+        "comment"
+      ],
+      "consequent": "va",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "?",
+        "salut",
+        "comment",
+        "va"
+      ],
+      "consequent": "le",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "?",
+        "salut",
+        "comment",
+        "va",
+        "le"
+      ],
+      "consequent": "chat.",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "?",
+        "salut",
+        "comment",
+        "va",
+        "le",
+        "chat."
+      ],
+      "consequent": "ça",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "?",
+        "salut",
+        "comment",
+        "va",
+        "le",
+        "chat.",
+        "ça"
+      ],
+      "consequent": "va",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "?",
+        "salut",
+        "comment",
+        "va",
+        "le",
+        "chat.",
+        "ça",
+        "va"
+      ],
+      "consequent": "?",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "salut",
+        "comment"
+      ],
+      "consequent": "va",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "salut",
+        "comment",
+        "va"
+      ],
+      "consequent": "le",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "salut",
+        "comment",
+        "va",
+        "le"
+      ],
+      "consequent": "chat.",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "salut",
+        "comment",
+        "va",
+        "le",
+        "chat."
+      ],
+      "consequent": "ça",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "salut",
+        "comment",
+        "va",
+        "le",
+        "chat.",
+        "ça"
+      ],
+      "consequent": "va",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "salut",
+        "comment",
+        "va",
+        "le",
+        "chat.",
+        "ça",
+        "va"
+      ],
+      "consequent": "?",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "salut",
+        "comment",
+        "va",
+        "le",
+        "chat.",
+        "ça",
+        "va",
+        "?"
+      ],
+      "consequent": "ça",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "comment"
+      ],
+      "consequent": "va",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "comment",
+        "va",
+        "le",
+        "chat."
+      ],
+      "consequent": "ça",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "comment",
+        "va",
+        "le",
+        "chat.",
+        "ça"
+      ],
+      "consequent": "va",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "comment",
+        "va",
+        "le",
+        "chat.",
+        "ça",
+        "va"
+      ],
+      "consequent": "?",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "comment",
+        "va",
+        "le",
+        "chat.",
+        "ça",
+        "va",
+        "?"
+      ],
+      "consequent": "ça",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "comment",
+        "va",
+        "le",
+        "chat.",
+        "ça",
+        "va",
+        "?",
+        "ça"
+      ],
+      "consequent": "va",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "va",
+        "le",
+        "chat."
+      ],
+      "consequent": "ça",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "va",
+        "le",
+        "chat.",
+        "ça"
+      ],
+      "consequent": "va",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "va",
+        "le",
+        "chat.",
+        "ça",
+        "va"
+      ],
+      "consequent": "?",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "va",
+        "le",
+        "chat.",
+        "ça",
+        "va",
+        "?"
+      ],
+      "consequent": "ça",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "va",
+        "le",
+        "chat.",
+        "ça",
+        "va",
+        "?",
+        "ça"
+      ],
+      "consequent": "va",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "va",
+        "le",
+        "chat.",
+        "ça",
+        "va",
+        "?",
+        "ça",
+        "va"
+      ],
+      "consequent": "bien.",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "comment"
+      ],
+      "consequent": "va",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "comment",
+        "va",
+        "le",
+        "chat"
+      ],
+      "consequent": "?",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "comment",
+        "va",
+        "le",
+        "chat",
+        "?"
+      ],
+      "consequent": "le",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "comment",
+        "va",
+        "le",
+        "chat",
+        "?",
+        "le"
+      ],
+      "consequent": "chat",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "comment",
+        "va",
+        "le",
+        "chat",
+        "?",
+        "le",
+        "chat"
+      ],
+      "consequent": "est",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "comment",
+        "va",
+        "le",
+        "chat",
+        "?",
+        "le",
+        "chat",
+        "est"
+      ],
+      "consequent": "calme.",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "va",
+        "le",
+        "chat"
+      ],
+      "consequent": "?",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "va",
+        "le",
+        "chat",
+        "?"
+      ],
+      "consequent": "le",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "va",
+        "le",
+        "chat",
+        "?",
+        "le"
+      ],
+      "consequent": "chat",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "va",
+        "le",
+        "chat",
+        "?",
+        "le",
+        "chat"
+      ],
+      "consequent": "est",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "va",
+        "le",
+        "chat",
+        "?",
+        "le",
+        "chat",
+        "est"
+      ],
+      "consequent": "calme.",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "va",
+        "le",
+        "chat",
+        "?",
+        "le",
+        "chat",
+        "est",
+        "calme."
+      ],
+      "consequent": "comment",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "le",
+        "chat",
+        "?",
+        "le"
+      ],
+      "consequent": "chat",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "le",
+        "chat",
+        "?",
+        "le",
+        "chat"
+      ],
+      "consequent": "est",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "le",
+        "chat",
+        "?",
+        "le",
+        "chat",
+        "est"
+      ],
+      "consequent": "calme.",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "le",
+        "chat",
+        "?",
+        "le",
+        "chat",
+        "est",
+        "calme."
+      ],
+      "consequent": "comment",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "le",
+        "chat",
+        "?",
+        "le",
+        "chat",
+        "est",
+        "calme.",
+        "comment"
+      ],
+      "consequent": "va",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "chat",
+        "?",
+        "le"
+      ],
+      "consequent": "chat",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "chat",
+        "?",
+        "le",
+        "chat"
+      ],
+      "consequent": "est",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "chat",
+        "?",
+        "le",
+        "chat",
+        "est"
+      ],
+      "consequent": "calme.",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "chat",
+        "?",
+        "le",
+        "chat",
+        "est",
+        "calme."
+      ],
+      "consequent": "comment",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "chat",
+        "?",
+        "le",
+        "chat",
+        "est",
+        "calme.",
+        "comment"
+      ],
+      "consequent": "va",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "chat",
+        "?",
+        "le",
+        "chat",
+        "est",
+        "calme.",
+        "comment",
+        "va"
+      ],
+      "consequent": "tu",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "?",
+        "le",
+        "chat"
+      ],
+      "consequent": "est",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "?",
+        "le",
+        "chat",
+        "est"
+      ],
+      "consequent": "calme.",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "?",
+        "le",
+        "chat",
+        "est",
+        "calme."
+      ],
+      "consequent": "comment",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "?",
+        "le",
+        "chat",
+        "est",
+        "calme.",
+        "comment"
+      ],
+      "consequent": "va",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "?",
+        "le",
+        "chat",
+        "est",
+        "calme.",
+        "comment",
+        "va"
+      ],
+      "consequent": "tu",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "?",
+        "le",
+        "chat",
+        "est",
+        "calme.",
+        "comment",
+        "va",
+        "tu"
+      ],
+      "consequent": "?",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "le",
+        "chat",
+        "est"
+      ],
+      "consequent": "calme.",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "le",
+        "chat",
+        "est",
+        "calme."
+      ],
+      "consequent": "comment",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "le",
+        "chat",
+        "est",
+        "calme.",
+        "comment"
+      ],
+      "consequent": "va",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "le",
+        "chat",
+        "est",
+        "calme.",
+        "comment",
+        "va"
+      ],
+      "consequent": "tu",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "le",
+        "chat",
+        "est",
+        "calme.",
+        "comment",
+        "va",
+        "tu"
+      ],
+      "consequent": "?",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "le",
+        "chat",
+        "est",
+        "calme.",
+        "comment",
+        "va",
+        "tu",
+        "?"
+      ],
+      "consequent": "je",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "chat",
+        "est"
+      ],
+      "consequent": "calme.",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "chat",
+        "est",
+        "calme."
+      ],
+      "consequent": "comment",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "chat",
+        "est",
+        "calme.",
+        "comment"
+      ],
+      "consequent": "va",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "chat",
+        "est",
+        "calme.",
+        "comment",
+        "va"
+      ],
+      "consequent": "tu",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "chat",
+        "est",
+        "calme.",
+        "comment",
+        "va",
+        "tu"
+      ],
+      "consequent": "?",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "chat",
+        "est",
+        "calme.",
+        "comment",
+        "va",
+        "tu",
+        "?"
+      ],
+      "consequent": "je",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "chat",
+        "est",
+        "calme.",
+        "comment",
+        "va",
+        "tu",
+        "?",
+        "je"
+      ],
+      "consequent": "suis",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "est",
+        "calme."
+      ],
+      "consequent": "comment",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "est",
+        "calme.",
+        "comment"
+      ],
+      "consequent": "va",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "est",
+        "calme.",
+        "comment",
+        "va"
+      ],
+      "consequent": "tu",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "est",
+        "calme.",
+        "comment",
+        "va",
+        "tu"
+      ],
+      "consequent": "?",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "est",
+        "calme.",
+        "comment",
+        "va",
+        "tu",
+        "?"
+      ],
+      "consequent": "je",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "est",
+        "calme.",
+        "comment",
+        "va",
+        "tu",
+        "?",
+        "je"
+      ],
+      "consequent": "suis",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "est",
+        "calme.",
+        "comment",
+        "va",
+        "tu",
+        "?",
+        "je",
+        "suis"
+      ],
+      "consequent": "bien.",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "calme."
+      ],
+      "consequent": "comment",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "calme.",
+        "comment"
+      ],
+      "consequent": "va",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "calme.",
+        "comment",
+        "va"
+      ],
+      "consequent": "tu",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "calme.",
+        "comment",
+        "va",
+        "tu"
+      ],
+      "consequent": "?",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "calme.",
+        "comment",
+        "va",
+        "tu",
+        "?"
+      ],
+      "consequent": "je",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "calme.",
+        "comment",
+        "va",
+        "tu",
+        "?",
+        "je"
+      ],
+      "consequent": "suis",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "calme.",
+        "comment",
+        "va",
+        "tu",
+        "?",
+        "je",
+        "suis"
+      ],
+      "consequent": "bien.",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "calme.",
+        "comment",
+        "va",
+        "tu",
+        "?",
+        "je",
+        "suis",
+        "bien."
+      ],
+      "consequent": "qui",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "comment"
+      ],
+      "consequent": "va",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "comment",
+        "va",
+        "tu"
+      ],
+      "consequent": "?",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "comment",
+        "va",
+        "tu",
+        "?"
+      ],
+      "consequent": "je",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "comment",
+        "va",
+        "tu",
+        "?",
+        "je"
+      ],
+      "consequent": "suis",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "comment",
+        "va",
+        "tu",
+        "?",
+        "je",
+        "suis"
+      ],
+      "consequent": "bien.",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "comment",
+        "va",
+        "tu",
+        "?",
+        "je",
+        "suis",
+        "bien."
+      ],
+      "consequent": "qui",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "comment",
+        "va",
+        "tu",
+        "?",
+        "je",
+        "suis",
+        "bien.",
+        "qui"
+      ],
+      "consequent": "est",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "va",
+        "tu"
+      ],
+      "consequent": "?",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "va",
+        "tu",
+        "?"
+      ],
+      "consequent": "je",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "va",
+        "tu",
+        "?",
+        "je"
+      ],
+      "consequent": "suis",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "va",
+        "tu",
+        "?",
+        "je",
+        "suis"
+      ],
+      "consequent": "bien.",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "va",
+        "tu",
+        "?",
+        "je",
+        "suis",
+        "bien."
+      ],
+      "consequent": "qui",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "va",
+        "tu",
+        "?",
+        "je",
+        "suis",
+        "bien.",
+        "qui"
+      ],
+      "consequent": "est",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "va",
+        "tu",
+        "?",
+        "je",
+        "suis",
+        "bien.",
+        "qui",
+        "est"
+      ],
+      "consequent": "là.",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "tu"
+      ],
+      "consequent": "?",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "tu",
+        "?"
+      ],
+      "consequent": "je",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "tu",
+        "?",
+        "je"
+      ],
+      "consequent": "suis",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "tu",
+        "?",
+        "je",
+        "suis"
+      ],
+      "consequent": "bien.",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "tu",
+        "?",
+        "je",
+        "suis",
+        "bien."
+      ],
+      "consequent": "qui",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "tu",
+        "?",
+        "je",
+        "suis",
+        "bien.",
+        "qui"
+      ],
+      "consequent": "est",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "tu",
+        "?",
+        "je",
+        "suis",
+        "bien.",
+        "qui",
+        "est"
+      ],
+      "consequent": "là.",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "tu",
+        "?",
+        "je",
+        "suis",
+        "bien.",
+        "qui",
+        "est",
+        "là."
+      ],
+      "consequent": "?",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "?",
+        "je"
+      ],
+      "consequent": "suis",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "?",
+        "je",
+        "suis",
+        "bien."
+      ],
+      "consequent": "qui",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "?",
+        "je",
+        "suis",
+        "bien.",
+        "qui"
+      ],
+      "consequent": "est",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "?",
+        "je",
+        "suis",
+        "bien.",
+        "qui",
+        "est"
+      ],
+      "consequent": "là.",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "?",
+        "je",
+        "suis",
+        "bien.",
+        "qui",
+        "est",
+        "là."
+      ],
+      "consequent": "?",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "?",
+        "je",
+        "suis",
+        "bien.",
+        "qui",
+        "est",
+        "là.",
+        "?"
+      ],
+      "consequent": "je",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "je"
+      ],
+      "consequent": "suis",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "je",
+        "suis",
+        "bien."
+      ],
+      "consequent": "qui",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "je",
+        "suis",
+        "bien.",
+        "qui"
+      ],
+      "consequent": "est",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "je",
+        "suis",
+        "bien.",
+        "qui",
+        "est"
+      ],
+      "consequent": "là.",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "je",
+        "suis",
+        "bien.",
+        "qui",
+        "est",
+        "là."
+      ],
+      "consequent": "?",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "je",
+        "suis",
+        "bien.",
+        "qui",
+        "est",
+        "là.",
+        "?"
+      ],
+      "consequent": "je",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "je",
+        "suis",
+        "bien.",
+        "qui",
+        "est",
+        "là.",
+        "?",
+        "je"
+      ],
+      "consequent": "suis",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "suis",
+        "bien."
+      ],
+      "consequent": "qui",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "suis",
+        "bien.",
+        "qui"
+      ],
+      "consequent": "est",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "suis",
+        "bien.",
+        "qui",
+        "est"
+      ],
+      "consequent": "là.",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "suis",
+        "bien.",
+        "qui",
+        "est",
+        "là."
+      ],
+      "consequent": "?",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "suis",
+        "bien.",
+        "qui",
+        "est",
+        "là.",
+        "?"
+      ],
+      "consequent": "je",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "suis",
+        "bien.",
+        "qui",
+        "est",
+        "là.",
+        "?",
+        "je"
+      ],
+      "consequent": "suis",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "suis",
+        "bien.",
+        "qui",
+        "est",
+        "là.",
+        "?",
+        "je",
+        "suis"
+      ],
+      "consequent": "ici.",
+      "type": "salutation"
+    },
+    {
+      "antecedent": [
+        "le",
+        "père",
+        "part"
+      ],
+      "consequent": "quand",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "le",
+        "père",
+        "part",
+        "quand"
+      ],
+      "consequent": "?",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "le",
+        "père",
+        "part",
+        "quand",
+        "?"
+      ],
+      "consequent": "demain.",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "le",
+        "père",
+        "part",
+        "quand",
+        "?",
+        "demain."
+      ],
+      "consequent": "le",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "le",
+        "père",
+        "part",
+        "quand",
+        "?",
+        "demain.",
+        "le"
+      ],
+      "consequent": "père",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "le",
+        "père",
+        "part",
+        "quand",
+        "?",
+        "demain.",
+        "le",
+        "père"
+      ],
+      "consequent": "arrive",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "père",
+        "part"
+      ],
+      "consequent": "quand",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "père",
+        "part",
+        "quand"
+      ],
+      "consequent": "?",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "père",
+        "part",
+        "quand",
+        "?"
+      ],
+      "consequent": "demain.",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "père",
+        "part",
+        "quand",
+        "?",
+        "demain."
+      ],
+      "consequent": "le",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "père",
+        "part",
+        "quand",
+        "?",
+        "demain.",
+        "le"
+      ],
+      "consequent": "père",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "père",
+        "part",
+        "quand",
+        "?",
+        "demain.",
+        "le",
+        "père"
+      ],
+      "consequent": "arrive",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "père",
+        "part",
+        "quand",
+        "?",
+        "demain.",
+        "le",
+        "père",
+        "arrive"
+      ],
+      "consequent": "quand",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "part"
+      ],
+      "consequent": "quand",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "part",
+        "quand"
+      ],
+      "consequent": "?",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "part",
+        "quand",
+        "?",
+        "demain."
+      ],
+      "consequent": "le",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "part",
+        "quand",
+        "?",
+        "demain.",
+        "le"
+      ],
+      "consequent": "père",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "part",
+        "quand",
+        "?",
+        "demain.",
+        "le",
+        "père"
+      ],
+      "consequent": "arrive",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "part",
+        "quand",
+        "?",
+        "demain.",
+        "le",
+        "père",
+        "arrive"
+      ],
+      "consequent": "quand",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "part",
+        "quand",
+        "?",
+        "demain.",
+        "le",
+        "père",
+        "arrive",
+        "quand"
+      ],
+      "consequent": "?",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "quand"
+      ],
+      "consequent": "?",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "quand",
+        "?",
+        "demain."
+      ],
+      "consequent": "le",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "quand",
+        "?",
+        "demain.",
+        "le",
+        "père"
+      ],
+      "consequent": "arrive",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "quand",
+        "?",
+        "demain.",
+        "le",
+        "père",
+        "arrive"
+      ],
+      "consequent": "quand",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "quand",
+        "?",
+        "demain.",
+        "le",
+        "père",
+        "arrive",
+        "quand"
+      ],
+      "consequent": "?",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "quand",
+        "?",
+        "demain.",
+        "le",
+        "père",
+        "arrive",
+        "quand",
+        "?"
+      ],
+      "consequent": "maintenant.",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "?",
+        "demain."
+      ],
+      "consequent": "le",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "?",
+        "demain.",
+        "le",
+        "père"
+      ],
+      "consequent": "arrive",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "?",
+        "demain.",
+        "le",
+        "père",
+        "arrive"
+      ],
+      "consequent": "quand",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "?",
+        "demain.",
+        "le",
+        "père",
+        "arrive",
+        "quand"
+      ],
+      "consequent": "?",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "?",
+        "demain.",
+        "le",
+        "père",
+        "arrive",
+        "quand",
+        "?"
+      ],
+      "consequent": "maintenant.",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "?",
+        "demain.",
+        "le",
+        "père",
+        "arrive",
+        "quand",
+        "?",
+        "maintenant."
+      ],
+      "consequent": "la",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "demain."
+      ],
+      "consequent": "le",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "demain.",
+        "le",
+        "père"
+      ],
+      "consequent": "arrive",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "demain.",
+        "le",
+        "père",
+        "arrive"
+      ],
+      "consequent": "quand",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "demain.",
+        "le",
+        "père",
+        "arrive",
+        "quand"
+      ],
+      "consequent": "?",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "demain.",
+        "le",
+        "père",
+        "arrive",
+        "quand",
+        "?"
+      ],
+      "consequent": "maintenant.",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "demain.",
+        "le",
+        "père",
+        "arrive",
+        "quand",
+        "?",
+        "maintenant."
+      ],
+      "consequent": "la",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "demain.",
+        "le",
+        "père",
+        "arrive",
+        "quand",
+        "?",
+        "maintenant.",
+        "la"
+      ],
+      "consequent": "mère",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "le",
+        "père",
+        "arrive"
+      ],
+      "consequent": "quand",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "le",
+        "père",
+        "arrive",
+        "quand"
+      ],
+      "consequent": "?",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "le",
+        "père",
+        "arrive",
+        "quand",
+        "?"
+      ],
+      "consequent": "maintenant.",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "le",
+        "père",
+        "arrive",
+        "quand",
+        "?",
+        "maintenant."
+      ],
+      "consequent": "la",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "le",
+        "père",
+        "arrive",
+        "quand",
+        "?",
+        "maintenant.",
+        "la"
+      ],
+      "consequent": "mère",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "le",
+        "père",
+        "arrive",
+        "quand",
+        "?",
+        "maintenant.",
+        "la",
+        "mère"
+      ],
+      "consequent": "part",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "père",
+        "arrive"
+      ],
+      "consequent": "quand",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "père",
+        "arrive",
+        "quand"
+      ],
+      "consequent": "?",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "père",
+        "arrive",
+        "quand",
+        "?"
+      ],
+      "consequent": "maintenant.",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "père",
+        "arrive",
+        "quand",
+        "?",
+        "maintenant."
+      ],
+      "consequent": "la",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "père",
+        "arrive",
+        "quand",
+        "?",
+        "maintenant.",
+        "la"
+      ],
+      "consequent": "mère",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "père",
+        "arrive",
+        "quand",
+        "?",
+        "maintenant.",
+        "la",
+        "mère"
+      ],
+      "consequent": "part",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "père",
+        "arrive",
+        "quand",
+        "?",
+        "maintenant.",
+        "la",
+        "mère",
+        "part"
+      ],
+      "consequent": "quand",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "arrive"
+      ],
+      "consequent": "quand",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "arrive",
+        "quand"
+      ],
+      "consequent": "?",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "arrive",
+        "quand",
+        "?",
+        "maintenant."
+      ],
+      "consequent": "la",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "arrive",
+        "quand",
+        "?",
+        "maintenant.",
+        "la",
+        "mère"
+      ],
+      "consequent": "part",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "arrive",
+        "quand",
+        "?",
+        "maintenant.",
+        "la",
+        "mère",
+        "part"
+      ],
+      "consequent": "quand",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "arrive",
+        "quand",
+        "?",
+        "maintenant.",
+        "la",
+        "mère",
+        "part",
+        "quand"
+      ],
+      "consequent": "?",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "quand"
+      ],
+      "consequent": "?",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "quand",
+        "?",
+        "maintenant."
+      ],
+      "consequent": "la",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "quand",
+        "?",
+        "maintenant.",
+        "la",
+        "mère"
+      ],
+      "consequent": "part",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "quand",
+        "?",
+        "maintenant.",
+        "la",
+        "mère",
+        "part"
+      ],
+      "consequent": "quand",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "quand",
+        "?",
+        "maintenant.",
+        "la",
+        "mère",
+        "part",
+        "quand"
+      ],
+      "consequent": "?",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "quand",
+        "?",
+        "maintenant.",
+        "la",
+        "mère",
+        "part",
+        "quand",
+        "?"
+      ],
+      "consequent": "maintenant.",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "deux",
+        "pomme."
+      ],
+      "consequent": "une",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "deux",
+        "pomme.",
+        "une"
+      ],
+      "consequent": "part.",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "deux",
+        "pomme.",
+        "une",
+        "part."
+      ],
+      "consequent": "combien",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "deux",
+        "pomme.",
+        "une",
+        "part.",
+        "combien"
+      ],
+      "consequent": "?",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "deux",
+        "pomme.",
+        "une",
+        "part.",
+        "combien",
+        "?"
+      ],
+      "consequent": "une",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "deux",
+        "pomme.",
+        "une",
+        "part.",
+        "combien",
+        "?",
+        "une"
+      ],
+      "consequent": "trois",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "deux",
+        "pomme.",
+        "une",
+        "part.",
+        "combien",
+        "?",
+        "une",
+        "trois"
+      ],
+      "consequent": "pomme.",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "pomme."
+      ],
+      "consequent": "une",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "pomme.",
+        "une"
+      ],
+      "consequent": "part.",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "pomme.",
+        "une",
+        "part."
+      ],
+      "consequent": "combien",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "pomme.",
+        "une",
+        "part.",
+        "combien"
+      ],
+      "consequent": "?",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "pomme.",
+        "une",
+        "part.",
+        "combien",
+        "?",
+        "une"
+      ],
+      "consequent": "trois",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "pomme.",
+        "une",
+        "part.",
+        "combien",
+        "?",
+        "une",
+        "trois"
+      ],
+      "consequent": "pomme.",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "pomme.",
+        "une",
+        "part.",
+        "combien",
+        "?",
+        "une",
+        "trois",
+        "pomme."
+      ],
+      "consequent": "une",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "une",
+        "part."
+      ],
+      "consequent": "combien",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "une",
+        "part.",
+        "combien"
+      ],
+      "consequent": "?",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "une",
+        "part.",
+        "combien",
+        "?",
+        "une"
+      ],
+      "consequent": "trois",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "une",
+        "part.",
+        "combien",
+        "?",
+        "une",
+        "trois"
+      ],
+      "consequent": "pomme.",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "une",
+        "part.",
+        "combien",
+        "?",
+        "une",
+        "trois",
+        "pomme."
+      ],
+      "consequent": "une",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "une",
+        "part.",
+        "combien",
+        "?",
+        "une",
+        "trois",
+        "pomme.",
+        "une"
+      ],
+      "consequent": "part.",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "part."
+      ],
+      "consequent": "combien",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "part.",
+        "combien"
+      ],
+      "consequent": "?",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "part.",
+        "combien",
+        "?",
+        "une"
+      ],
+      "consequent": "trois",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "part.",
+        "combien",
+        "?",
+        "une",
+        "trois"
+      ],
+      "consequent": "pomme.",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "part.",
+        "combien",
+        "?",
+        "une",
+        "trois",
+        "pomme."
+      ],
+      "consequent": "une",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "part.",
+        "combien",
+        "?",
+        "une",
+        "trois",
+        "pomme.",
+        "une"
+      ],
+      "consequent": "part.",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "part.",
+        "combien",
+        "?",
+        "une",
+        "trois",
+        "pomme.",
+        "une",
+        "part."
+      ],
+      "consequent": "combien",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "combien"
+      ],
+      "consequent": "?",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "combien",
+        "?",
+        "une"
+      ],
+      "consequent": "trois",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "combien",
+        "?",
+        "une",
+        "trois"
+      ],
+      "consequent": "pomme.",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "combien",
+        "?",
+        "une",
+        "trois",
+        "pomme."
+      ],
+      "consequent": "une",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "combien",
+        "?",
+        "une",
+        "trois",
+        "pomme.",
+        "une"
+      ],
+      "consequent": "part.",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "combien",
+        "?",
+        "une",
+        "trois",
+        "pomme.",
+        "une",
+        "part."
+      ],
+      "consequent": "combien",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "combien",
+        "?",
+        "une",
+        "trois",
+        "pomme.",
+        "une",
+        "part.",
+        "combien"
+      ],
+      "consequent": "?",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "?",
+        "une"
+      ],
+      "consequent": "trois",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "?",
+        "une",
+        "trois"
+      ],
+      "consequent": "pomme.",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "?",
+        "une",
+        "trois",
+        "pomme."
+      ],
+      "consequent": "une",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "?",
+        "une",
+        "trois",
+        "pomme.",
+        "une"
+      ],
+      "consequent": "part.",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "?",
+        "une",
+        "trois",
+        "pomme.",
+        "une",
+        "part."
+      ],
+      "consequent": "combien",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "?",
+        "une",
+        "trois",
+        "pomme.",
+        "une",
+        "part.",
+        "combien"
+      ],
+      "consequent": "?",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "?",
+        "une",
+        "trois",
+        "pomme.",
+        "une",
+        "part.",
+        "combien",
+        "?"
+      ],
+      "consequent": "deux",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "une",
+        "trois"
+      ],
+      "consequent": "pomme.",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "une",
+        "trois",
+        "pomme."
+      ],
+      "consequent": "une",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "une",
+        "trois",
+        "pomme.",
+        "une"
+      ],
+      "consequent": "part.",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "une",
+        "trois",
+        "pomme.",
+        "une",
+        "part."
+      ],
+      "consequent": "combien",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "une",
+        "trois",
+        "pomme.",
+        "une",
+        "part.",
+        "combien"
+      ],
+      "consequent": "?",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "une",
+        "trois",
+        "pomme.",
+        "une",
+        "part.",
+        "combien",
+        "?"
+      ],
+      "consequent": "deux",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "une",
+        "trois",
+        "pomme.",
+        "une",
+        "part.",
+        "combien",
+        "?",
+        "deux"
+      ],
+      "consequent": "quatre",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "trois",
+        "pomme."
+      ],
+      "consequent": "une",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "trois",
+        "pomme.",
+        "une"
+      ],
+      "consequent": "part.",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "trois",
+        "pomme.",
+        "une",
+        "part."
+      ],
+      "consequent": "combien",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "trois",
+        "pomme.",
+        "une",
+        "part.",
+        "combien"
+      ],
+      "consequent": "?",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "trois",
+        "pomme.",
+        "une",
+        "part.",
+        "combien",
+        "?"
+      ],
+      "consequent": "deux",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "trois",
+        "pomme.",
+        "une",
+        "part.",
+        "combien",
+        "?",
+        "deux"
+      ],
+      "consequent": "quatre",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "trois",
+        "pomme.",
+        "une",
+        "part.",
+        "combien",
+        "?",
+        "deux",
+        "quatre"
+      ],
+      "consequent": "pomme.",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "pomme."
+      ],
+      "consequent": "une",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "pomme.",
+        "une"
+      ],
+      "consequent": "part.",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "pomme.",
+        "une",
+        "part."
+      ],
+      "consequent": "combien",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "pomme.",
+        "une",
+        "part.",
+        "combien"
+      ],
+      "consequent": "?",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "pomme.",
+        "une",
+        "part.",
+        "combien",
+        "?",
+        "deux"
+      ],
+      "consequent": "quatre",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "pomme.",
+        "une",
+        "part.",
+        "combien",
+        "?",
+        "deux",
+        "quatre"
+      ],
+      "consequent": "pomme.",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "pomme.",
+        "une",
+        "part.",
+        "combien",
+        "?",
+        "deux",
+        "quatre",
+        "pomme."
+      ],
+      "consequent": "une",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "une",
+        "part."
+      ],
+      "consequent": "combien",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "une",
+        "part.",
+        "combien"
+      ],
+      "consequent": "?",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "une",
+        "part.",
+        "combien",
+        "?",
+        "deux"
+      ],
+      "consequent": "quatre",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "une",
+        "part.",
+        "combien",
+        "?",
+        "deux",
+        "quatre"
+      ],
+      "consequent": "pomme.",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "une",
+        "part.",
+        "combien",
+        "?",
+        "deux",
+        "quatre",
+        "pomme."
+      ],
+      "consequent": "une",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "une",
+        "part.",
+        "combien",
+        "?",
+        "deux",
+        "quatre",
+        "pomme.",
+        "une"
+      ],
+      "consequent": "part.",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "part."
+      ],
+      "consequent": "combien",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "part.",
+        "combien"
+      ],
+      "consequent": "?",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "part.",
+        "combien",
+        "?",
+        "deux"
+      ],
+      "consequent": "quatre",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "part.",
+        "combien",
+        "?",
+        "deux",
+        "quatre"
+      ],
+      "consequent": "pomme.",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "part.",
+        "combien",
+        "?",
+        "deux",
+        "quatre",
+        "pomme."
+      ],
+      "consequent": "une",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "part.",
+        "combien",
+        "?",
+        "deux",
+        "quatre",
+        "pomme.",
+        "une"
+      ],
+      "consequent": "part.",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "part.",
+        "combien",
+        "?",
+        "deux",
+        "quatre",
+        "pomme.",
+        "une",
+        "part."
+      ],
+      "consequent": "combien",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "combien"
+      ],
+      "consequent": "?",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "combien",
+        "?",
+        "deux"
+      ],
+      "consequent": "quatre",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "combien",
+        "?",
+        "deux",
+        "quatre"
+      ],
+      "consequent": "pomme.",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "combien",
+        "?",
+        "deux",
+        "quatre",
+        "pomme."
+      ],
+      "consequent": "une",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "combien",
+        "?",
+        "deux",
+        "quatre",
+        "pomme.",
+        "une"
+      ],
+      "consequent": "part.",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "combien",
+        "?",
+        "deux",
+        "quatre",
+        "pomme.",
+        "une",
+        "part."
+      ],
+      "consequent": "combien",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "combien",
+        "?",
+        "deux",
+        "quatre",
+        "pomme.",
+        "une",
+        "part.",
+        "combien"
+      ],
+      "consequent": "?",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "?",
+        "deux"
+      ],
+      "consequent": "quatre",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "?",
+        "deux",
+        "quatre"
+      ],
+      "consequent": "pomme.",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "?",
+        "deux",
+        "quatre",
+        "pomme."
+      ],
+      "consequent": "une",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "?",
+        "deux",
+        "quatre",
+        "pomme.",
+        "une"
+      ],
+      "consequent": "part.",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "?",
+        "deux",
+        "quatre",
+        "pomme.",
+        "une",
+        "part."
+      ],
+      "consequent": "combien",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "?",
+        "deux",
+        "quatre",
+        "pomme.",
+        "une",
+        "part.",
+        "combien"
+      ],
+      "consequent": "?",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "?",
+        "deux",
+        "quatre",
+        "pomme.",
+        "une",
+        "part.",
+        "combien",
+        "?"
+      ],
+      "consequent": "trois",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "cinq",
+        "pomme."
+      ],
+      "consequent": "une",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "cinq",
+        "pomme.",
+        "une"
+      ],
+      "consequent": "part.",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "cinq",
+        "pomme.",
+        "une",
+        "part."
+      ],
+      "consequent": "combien",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "cinq",
+        "pomme.",
+        "une",
+        "part.",
+        "combien"
+      ],
+      "consequent": "?",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "cinq",
+        "pomme.",
+        "une",
+        "part.",
+        "combien",
+        "?"
+      ],
+      "consequent": "quatre",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "cinq",
+        "pomme.",
+        "une",
+        "part.",
+        "combien",
+        "?",
+        "quatre"
+      ],
+      "consequent": "six",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "cinq",
+        "pomme.",
+        "une",
+        "part.",
+        "combien",
+        "?",
+        "quatre",
+        "six"
+      ],
+      "consequent": "pomme.",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "pomme."
+      ],
+      "consequent": "une",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "pomme.",
+        "une"
+      ],
+      "consequent": "part.",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "pomme.",
+        "une",
+        "part."
+      ],
+      "consequent": "combien",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "pomme.",
+        "une",
+        "part.",
+        "combien"
+      ],
+      "consequent": "?",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "pomme.",
+        "une",
+        "part.",
+        "combien",
+        "?",
+        "quatre"
+      ],
+      "consequent": "six",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "pomme.",
+        "une",
+        "part.",
+        "combien",
+        "?",
+        "quatre",
+        "six"
+      ],
+      "consequent": "pomme.",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "pomme.",
+        "une",
+        "part.",
+        "combien",
+        "?",
+        "quatre",
+        "six",
+        "pomme."
+      ],
+      "consequent": "une",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "une",
+        "part."
+      ],
+      "consequent": "combien",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "une",
+        "part.",
+        "combien"
+      ],
+      "consequent": "?",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "une",
+        "part.",
+        "combien",
+        "?",
+        "quatre"
+      ],
+      "consequent": "six",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "une",
+        "part.",
+        "combien",
+        "?",
+        "quatre",
+        "six"
+      ],
+      "consequent": "pomme.",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "une",
+        "part.",
+        "combien",
+        "?",
+        "quatre",
+        "six",
+        "pomme."
+      ],
+      "consequent": "une",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "une",
+        "part.",
+        "combien",
+        "?",
+        "quatre",
+        "six",
+        "pomme.",
+        "une"
+      ],
+      "consequent": "part.",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "part."
+      ],
+      "consequent": "combien",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "part.",
+        "combien"
+      ],
+      "consequent": "?",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "part.",
+        "combien",
+        "?",
+        "quatre"
+      ],
+      "consequent": "six",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "part.",
+        "combien",
+        "?",
+        "quatre",
+        "six"
+      ],
+      "consequent": "pomme.",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "part.",
+        "combien",
+        "?",
+        "quatre",
+        "six",
+        "pomme."
+      ],
+      "consequent": "une",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "part.",
+        "combien",
+        "?",
+        "quatre",
+        "six",
+        "pomme.",
+        "une"
+      ],
+      "consequent": "part.",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "part.",
+        "combien",
+        "?",
+        "quatre",
+        "six",
+        "pomme.",
+        "une",
+        "part."
+      ],
+      "consequent": "combien",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "combien"
+      ],
+      "consequent": "?",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "combien",
+        "?",
+        "quatre"
+      ],
+      "consequent": "six",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "combien",
+        "?",
+        "quatre",
+        "six"
+      ],
+      "consequent": "pomme.",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "combien",
+        "?",
+        "quatre",
+        "six",
+        "pomme."
+      ],
+      "consequent": "une",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "combien",
+        "?",
+        "quatre",
+        "six",
+        "pomme.",
+        "une"
+      ],
+      "consequent": "part.",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "combien",
+        "?",
+        "quatre",
+        "six",
+        "pomme.",
+        "une",
+        "part."
+      ],
+      "consequent": "combien",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "combien",
+        "?",
+        "quatre",
+        "six",
+        "pomme.",
+        "une",
+        "part.",
+        "combien"
+      ],
+      "consequent": "?",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "?",
+        "quatre"
+      ],
+      "consequent": "six",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "?",
+        "quatre",
+        "six"
+      ],
+      "consequent": "pomme.",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "?",
+        "quatre",
+        "six",
+        "pomme."
+      ],
+      "consequent": "une",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "?",
+        "quatre",
+        "six",
+        "pomme.",
+        "une"
+      ],
+      "consequent": "part.",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "?",
+        "quatre",
+        "six",
+        "pomme.",
+        "une",
+        "part."
+      ],
+      "consequent": "combien",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "?",
+        "quatre",
+        "six",
+        "pomme.",
+        "une",
+        "part.",
+        "combien"
+      ],
+      "consequent": "?",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "?",
+        "quatre",
+        "six",
+        "pomme.",
+        "une",
+        "part.",
+        "combien",
+        "?"
+      ],
+      "consequent": "cinq",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "quatre",
+        "six"
+      ],
+      "consequent": "pomme.",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "quatre",
+        "six",
+        "pomme."
+      ],
+      "consequent": "une",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "quatre",
+        "six",
+        "pomme.",
+        "une"
+      ],
+      "consequent": "part.",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "quatre",
+        "six",
+        "pomme.",
+        "une",
+        "part."
+      ],
+      "consequent": "combien",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "quatre",
+        "six",
+        "pomme.",
+        "une",
+        "part.",
+        "combien"
+      ],
+      "consequent": "?",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "quatre",
+        "six",
+        "pomme.",
+        "une",
+        "part.",
+        "combien",
+        "?"
+      ],
+      "consequent": "cinq",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "quatre",
+        "six",
+        "pomme.",
+        "une",
+        "part.",
+        "combien",
+        "?",
+        "cinq"
+      ],
+      "consequent": "sept",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "six",
+        "pomme."
+      ],
+      "consequent": "une",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "six",
+        "pomme.",
+        "une"
+      ],
+      "consequent": "part.",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "six",
+        "pomme.",
+        "une",
+        "part."
+      ],
+      "consequent": "combien",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "six",
+        "pomme.",
+        "une",
+        "part.",
+        "combien"
+      ],
+      "consequent": "?",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "six",
+        "pomme.",
+        "une",
+        "part.",
+        "combien",
+        "?"
+      ],
+      "consequent": "cinq",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "six",
+        "pomme.",
+        "une",
+        "part.",
+        "combien",
+        "?",
+        "cinq"
+      ],
+      "consequent": "sept",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "six",
+        "pomme.",
+        "une",
+        "part.",
+        "combien",
+        "?",
+        "cinq",
+        "sept"
+      ],
+      "consequent": "pomme.",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "pomme."
+      ],
+      "consequent": "une",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "pomme.",
+        "une"
+      ],
+      "consequent": "part.",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "pomme.",
+        "une",
+        "part."
+      ],
+      "consequent": "combien",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "pomme.",
+        "une",
+        "part.",
+        "combien"
+      ],
+      "consequent": "?",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "pomme.",
+        "une",
+        "part.",
+        "combien",
+        "?",
+        "cinq"
+      ],
+      "consequent": "sept",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "pomme.",
+        "une",
+        "part.",
+        "combien",
+        "?",
+        "cinq",
+        "sept"
+      ],
+      "consequent": "pomme.",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "pomme.",
+        "une",
+        "part.",
+        "combien",
+        "?",
+        "cinq",
+        "sept",
+        "pomme."
+      ],
+      "consequent": "une",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "une",
+        "part."
+      ],
+      "consequent": "combien",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "une",
+        "part.",
+        "combien"
+      ],
+      "consequent": "?",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "une",
+        "part.",
+        "combien",
+        "?",
+        "cinq"
+      ],
+      "consequent": "sept",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "une",
+        "part.",
+        "combien",
+        "?",
+        "cinq",
+        "sept"
+      ],
+      "consequent": "pomme.",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "une",
+        "part.",
+        "combien",
+        "?",
+        "cinq",
+        "sept",
+        "pomme."
+      ],
+      "consequent": "une",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "une",
+        "part.",
+        "combien",
+        "?",
+        "cinq",
+        "sept",
+        "pomme.",
+        "une"
+      ],
+      "consequent": "part.",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "part."
+      ],
+      "consequent": "combien",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "part.",
+        "combien"
+      ],
+      "consequent": "?",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "part.",
+        "combien",
+        "?",
+        "cinq"
+      ],
+      "consequent": "sept",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "part.",
+        "combien",
+        "?",
+        "cinq",
+        "sept"
+      ],
+      "consequent": "pomme.",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "part.",
+        "combien",
+        "?",
+        "cinq",
+        "sept",
+        "pomme."
+      ],
+      "consequent": "une",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "part.",
+        "combien",
+        "?",
+        "cinq",
+        "sept",
+        "pomme.",
+        "une"
+      ],
+      "consequent": "part.",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "part.",
+        "combien",
+        "?",
+        "cinq",
+        "sept",
+        "pomme.",
+        "une",
+        "part."
+      ],
+      "consequent": "combien",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "combien"
+      ],
+      "consequent": "?",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "combien",
+        "?",
+        "cinq"
+      ],
+      "consequent": "sept",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "combien",
+        "?",
+        "cinq",
+        "sept"
+      ],
+      "consequent": "pomme.",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "combien",
+        "?",
+        "cinq",
+        "sept",
+        "pomme."
+      ],
+      "consequent": "une",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "combien",
+        "?",
+        "cinq",
+        "sept",
+        "pomme.",
+        "une"
+      ],
+      "consequent": "part.",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "combien",
+        "?",
+        "cinq",
+        "sept",
+        "pomme.",
+        "une",
+        "part."
+      ],
+      "consequent": "combien",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "combien",
+        "?",
+        "cinq",
+        "sept",
+        "pomme.",
+        "une",
+        "part.",
+        "combien"
+      ],
+      "consequent": "?",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "?",
+        "cinq",
+        "sept"
+      ],
+      "consequent": "pomme.",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "?",
+        "cinq",
+        "sept",
+        "pomme."
+      ],
+      "consequent": "une",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "?",
+        "cinq",
+        "sept",
+        "pomme.",
+        "une"
+      ],
+      "consequent": "part.",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "?",
+        "cinq",
+        "sept",
+        "pomme.",
+        "une",
+        "part."
+      ],
+      "consequent": "combien",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "?",
+        "cinq",
+        "sept",
+        "pomme.",
+        "une",
+        "part.",
+        "combien"
+      ],
+      "consequent": "?",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "?",
+        "cinq",
+        "sept",
+        "pomme.",
+        "une",
+        "part.",
+        "combien",
+        "?"
+      ],
+      "consequent": "six",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "trois",
+        "et",
+        "trois"
+      ],
+      "consequent": "?",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "trois",
+        "et",
+        "trois",
+        "?"
+      ],
+      "consequent": "six",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "trois",
+        "et",
+        "trois",
+        "?",
+        "six"
+      ],
+      "consequent": "quatre",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "trois",
+        "et",
+        "trois",
+        "?",
+        "six",
+        "quatre"
+      ],
+      "consequent": "et",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "trois",
+        "et",
+        "trois",
+        "?",
+        "six",
+        "quatre",
+        "et"
+      ],
+      "consequent": "quatre",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "trois",
+        "et",
+        "trois",
+        "?",
+        "six",
+        "quatre",
+        "et",
+        "quatre"
+      ],
+      "consequent": "?",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "et",
+        "trois"
+      ],
+      "consequent": "?",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "et",
+        "trois",
+        "?",
+        "six"
+      ],
+      "consequent": "quatre",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "et",
+        "trois",
+        "?",
+        "six",
+        "quatre"
+      ],
+      "consequent": "et",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "et",
+        "trois",
+        "?",
+        "six",
+        "quatre",
+        "et"
+      ],
+      "consequent": "quatre",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "et",
+        "trois",
+        "?",
+        "six",
+        "quatre",
+        "et",
+        "quatre"
+      ],
+      "consequent": "?",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "et",
+        "trois",
+        "?",
+        "six",
+        "quatre",
+        "et",
+        "quatre",
+        "?"
+      ],
+      "consequent": "huit",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "trois",
+        "?",
+        "six"
+      ],
+      "consequent": "quatre",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "trois",
+        "?",
+        "six",
+        "quatre"
+      ],
+      "consequent": "et",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "trois",
+        "?",
+        "six",
+        "quatre",
+        "et"
+      ],
+      "consequent": "quatre",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "trois",
+        "?",
+        "six",
+        "quatre",
+        "et",
+        "quatre"
+      ],
+      "consequent": "?",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "trois",
+        "?",
+        "six",
+        "quatre",
+        "et",
+        "quatre",
+        "?"
+      ],
+      "consequent": "huit",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "trois",
+        "?",
+        "six",
+        "quatre",
+        "et",
+        "quatre",
+        "?",
+        "huit"
+      ],
+      "consequent": "cinq",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "?",
+        "six"
+      ],
+      "consequent": "quatre",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "?",
+        "six",
+        "quatre"
+      ],
+      "consequent": "et",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "?",
+        "six",
+        "quatre",
+        "et"
+      ],
+      "consequent": "quatre",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "?",
+        "six",
+        "quatre",
+        "et",
+        "quatre"
+      ],
+      "consequent": "?",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "?",
+        "six",
+        "quatre",
+        "et",
+        "quatre",
+        "?"
+      ],
+      "consequent": "huit",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "?",
+        "six",
+        "quatre",
+        "et",
+        "quatre",
+        "?",
+        "huit"
+      ],
+      "consequent": "cinq",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "?",
+        "six",
+        "quatre",
+        "et",
+        "quatre",
+        "?",
+        "huit",
+        "cinq"
+      ],
+      "consequent": "et",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "six",
+        "quatre"
+      ],
+      "consequent": "et",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "six",
+        "quatre",
+        "et"
+      ],
+      "consequent": "quatre",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "six",
+        "quatre",
+        "et",
+        "quatre"
+      ],
+      "consequent": "?",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "six",
+        "quatre",
+        "et",
+        "quatre",
+        "?"
+      ],
+      "consequent": "huit",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "six",
+        "quatre",
+        "et",
+        "quatre",
+        "?",
+        "huit"
+      ],
+      "consequent": "cinq",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "six",
+        "quatre",
+        "et",
+        "quatre",
+        "?",
+        "huit",
+        "cinq"
+      ],
+      "consequent": "et",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "six",
+        "quatre",
+        "et",
+        "quatre",
+        "?",
+        "huit",
+        "cinq",
+        "et"
+      ],
+      "consequent": "cinq",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "quatre",
+        "et"
+      ],
+      "consequent": "quatre",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "quatre",
+        "et",
+        "quatre"
+      ],
+      "consequent": "?",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "quatre",
+        "et",
+        "quatre",
+        "?"
+      ],
+      "consequent": "huit",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "quatre",
+        "et",
+        "quatre",
+        "?",
+        "huit"
+      ],
+      "consequent": "cinq",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "quatre",
+        "et",
+        "quatre",
+        "?",
+        "huit",
+        "cinq"
+      ],
+      "consequent": "et",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "quatre",
+        "et",
+        "quatre",
+        "?",
+        "huit",
+        "cinq",
+        "et"
+      ],
+      "consequent": "cinq",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "quatre",
+        "et",
+        "quatre",
+        "?",
+        "huit",
+        "cinq",
+        "et",
+        "cinq"
+      ],
+      "consequent": "?",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "et",
+        "quatre"
+      ],
+      "consequent": "?",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "et",
+        "quatre",
+        "?",
+        "huit"
+      ],
+      "consequent": "cinq",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "et",
+        "quatre",
+        "?",
+        "huit",
+        "cinq"
+      ],
+      "consequent": "et",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "et",
+        "quatre",
+        "?",
+        "huit",
+        "cinq",
+        "et"
+      ],
+      "consequent": "cinq",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "et",
+        "quatre",
+        "?",
+        "huit",
+        "cinq",
+        "et",
+        "cinq"
+      ],
+      "consequent": "?",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "et",
+        "quatre",
+        "?",
+        "huit",
+        "cinq",
+        "et",
+        "cinq",
+        "?"
+      ],
+      "consequent": "dix",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "deux",
+        "et",
+        "trois"
+      ],
+      "consequent": "?",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "deux",
+        "et",
+        "trois",
+        "?"
+      ],
+      "consequent": "cinq",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "deux",
+        "et",
+        "trois",
+        "?",
+        "cinq"
+      ],
+      "consequent": "trois",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "deux",
+        "et",
+        "trois",
+        "?",
+        "cinq",
+        "trois"
+      ],
+      "consequent": "et",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "deux",
+        "et",
+        "trois",
+        "?",
+        "cinq",
+        "trois",
+        "et"
+      ],
+      "consequent": "quatre",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "deux",
+        "et",
+        "trois",
+        "?",
+        "cinq",
+        "trois",
+        "et",
+        "quatre"
+      ],
+      "consequent": "?",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "et",
+        "trois"
+      ],
+      "consequent": "?",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "et",
+        "trois",
+        "?",
+        "cinq"
+      ],
+      "consequent": "trois",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "et",
+        "trois",
+        "?",
+        "cinq",
+        "trois"
+      ],
+      "consequent": "et",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "et",
+        "trois",
+        "?",
+        "cinq",
+        "trois",
+        "et"
+      ],
+      "consequent": "quatre",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "et",
+        "trois",
+        "?",
+        "cinq",
+        "trois",
+        "et",
+        "quatre"
+      ],
+      "consequent": "?",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "et",
+        "trois",
+        "?",
+        "cinq",
+        "trois",
+        "et",
+        "quatre",
+        "?"
+      ],
+      "consequent": "sept",
+      "type": "logique"
+    },
+    {
+      "antecedent": [
+        "où",
+        "est",
+        "le",
+        "chat"
+      ],
+      "consequent": "?",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "où",
+        "est",
+        "le",
+        "chat",
+        "?"
+      ],
+      "consequent": "sous",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "où",
+        "est",
+        "le",
+        "chat",
+        "?",
+        "sous"
+      ],
+      "consequent": "la",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "où",
+        "est",
+        "le",
+        "chat",
+        "?",
+        "sous",
+        "la"
+      ],
+      "consequent": "table.",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "où",
+        "est",
+        "le",
+        "chat",
+        "?",
+        "sous",
+        "la",
+        "table."
+      ],
+      "consequent": "et",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "est",
+        "le",
+        "chat"
+      ],
+      "consequent": "?",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "est",
+        "le",
+        "chat",
+        "?"
+      ],
+      "consequent": "sous",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "est",
+        "le",
+        "chat",
+        "?",
+        "sous"
+      ],
+      "consequent": "la",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "est",
+        "le",
+        "chat",
+        "?",
+        "sous",
+        "la"
+      ],
+      "consequent": "table.",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "est",
+        "le",
+        "chat",
+        "?",
+        "sous",
+        "la",
+        "table."
+      ],
+      "consequent": "et",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "est",
+        "le",
+        "chat",
+        "?",
+        "sous",
+        "la",
+        "table.",
+        "et"
+      ],
+      "consequent": "il",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "le",
+        "chat",
+        "?",
+        "sous"
+      ],
+      "consequent": "la",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "le",
+        "chat",
+        "?",
+        "sous",
+        "la"
+      ],
+      "consequent": "table.",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "le",
+        "chat",
+        "?",
+        "sous",
+        "la",
+        "table."
+      ],
+      "consequent": "et",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "le",
+        "chat",
+        "?",
+        "sous",
+        "la",
+        "table.",
+        "et"
+      ],
+      "consequent": "il",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "le",
+        "chat",
+        "?",
+        "sous",
+        "la",
+        "table.",
+        "et",
+        "il"
+      ],
+      "consequent": "dort",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "chat",
+        "?",
+        "sous"
+      ],
+      "consequent": "la",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "chat",
+        "?",
+        "sous",
+        "la"
+      ],
+      "consequent": "table.",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "chat",
+        "?",
+        "sous",
+        "la",
+        "table."
+      ],
+      "consequent": "et",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "chat",
+        "?",
+        "sous",
+        "la",
+        "table.",
+        "et"
+      ],
+      "consequent": "il",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "chat",
+        "?",
+        "sous",
+        "la",
+        "table.",
+        "et",
+        "il"
+      ],
+      "consequent": "dort",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "chat",
+        "?",
+        "sous",
+        "la",
+        "table.",
+        "et",
+        "il",
+        "dort"
+      ],
+      "consequent": "où",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "?",
+        "sous"
+      ],
+      "consequent": "la",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "?",
+        "sous",
+        "la"
+      ],
+      "consequent": "table.",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "?",
+        "sous",
+        "la",
+        "table.",
+        "et"
+      ],
+      "consequent": "il",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "?",
+        "sous",
+        "la",
+        "table.",
+        "et",
+        "il"
+      ],
+      "consequent": "dort",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "?",
+        "sous",
+        "la",
+        "table.",
+        "et",
+        "il",
+        "dort"
+      ],
+      "consequent": "où",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "?",
+        "sous",
+        "la",
+        "table.",
+        "et",
+        "il",
+        "dort",
+        "où"
+      ],
+      "consequent": "?",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "sous"
+      ],
+      "consequent": "la",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "sous",
+        "la"
+      ],
+      "consequent": "table.",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "sous",
+        "la",
+        "table.",
+        "et"
+      ],
+      "consequent": "il",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "sous",
+        "la",
+        "table.",
+        "et",
+        "il"
+      ],
+      "consequent": "dort",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "sous",
+        "la",
+        "table.",
+        "et",
+        "il",
+        "dort"
+      ],
+      "consequent": "où",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "sous",
+        "la",
+        "table.",
+        "et",
+        "il",
+        "dort",
+        "où"
+      ],
+      "consequent": "?",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "sous",
+        "la",
+        "table.",
+        "et",
+        "il",
+        "dort",
+        "où",
+        "?"
+      ],
+      "consequent": "sous",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "la",
+        "table.",
+        "et"
+      ],
+      "consequent": "il",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "la",
+        "table.",
+        "et",
+        "il"
+      ],
+      "consequent": "dort",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "la",
+        "table.",
+        "et",
+        "il",
+        "dort"
+      ],
+      "consequent": "où",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "la",
+        "table.",
+        "et",
+        "il",
+        "dort",
+        "où"
+      ],
+      "consequent": "?",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "la",
+        "table.",
+        "et",
+        "il",
+        "dort",
+        "où",
+        "?"
+      ],
+      "consequent": "sous",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "la",
+        "table.",
+        "et",
+        "il",
+        "dort",
+        "où",
+        "?",
+        "sous"
+      ],
+      "consequent": "la",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "table.",
+        "et"
+      ],
+      "consequent": "il",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "table.",
+        "et",
+        "il"
+      ],
+      "consequent": "dort",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "table.",
+        "et",
+        "il",
+        "dort"
+      ],
+      "consequent": "où",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "table.",
+        "et",
+        "il",
+        "dort",
+        "où"
+      ],
+      "consequent": "?",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "table.",
+        "et",
+        "il",
+        "dort",
+        "où",
+        "?"
+      ],
+      "consequent": "sous",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "table.",
+        "et",
+        "il",
+        "dort",
+        "où",
+        "?",
+        "sous"
+      ],
+      "consequent": "la",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "table.",
+        "et",
+        "il",
+        "dort",
+        "où",
+        "?",
+        "sous",
+        "la"
+      ],
+      "consequent": "table.",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "et",
+        "il",
+        "dort"
+      ],
+      "consequent": "où",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "et",
+        "il",
+        "dort",
+        "où"
+      ],
+      "consequent": "?",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "et",
+        "il",
+        "dort",
+        "où",
+        "?"
+      ],
+      "consequent": "sous",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "et",
+        "il",
+        "dort",
+        "où",
+        "?",
+        "sous"
+      ],
+      "consequent": "la",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "et",
+        "il",
+        "dort",
+        "où",
+        "?",
+        "sous",
+        "la"
+      ],
+      "consequent": "table.",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "et",
+        "il",
+        "dort",
+        "où",
+        "?",
+        "sous",
+        "la",
+        "table."
+      ],
+      "consequent": "qui",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "il",
+        "dort"
+      ],
+      "consequent": "où",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "il",
+        "dort",
+        "où"
+      ],
+      "consequent": "?",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "il",
+        "dort",
+        "où",
+        "?"
+      ],
+      "consequent": "sous",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "il",
+        "dort",
+        "où",
+        "?",
+        "sous"
+      ],
+      "consequent": "la",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "il",
+        "dort",
+        "où",
+        "?",
+        "sous",
+        "la"
+      ],
+      "consequent": "table.",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "il",
+        "dort",
+        "où",
+        "?",
+        "sous",
+        "la",
+        "table."
+      ],
+      "consequent": "qui",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "il",
+        "dort",
+        "où",
+        "?",
+        "sous",
+        "la",
+        "table.",
+        "qui"
+      ],
+      "consequent": "dort",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "dort",
+        "où"
+      ],
+      "consequent": "?",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "dort",
+        "où",
+        "?"
+      ],
+      "consequent": "sous",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "dort",
+        "où",
+        "?",
+        "sous"
+      ],
+      "consequent": "la",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "dort",
+        "où",
+        "?",
+        "sous",
+        "la"
+      ],
+      "consequent": "table.",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "dort",
+        "où",
+        "?",
+        "sous",
+        "la",
+        "table."
+      ],
+      "consequent": "qui",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "dort",
+        "où",
+        "?",
+        "sous",
+        "la",
+        "table.",
+        "qui"
+      ],
+      "consequent": "dort",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "dort",
+        "où",
+        "?",
+        "sous",
+        "la",
+        "table.",
+        "qui",
+        "dort"
+      ],
+      "consequent": "sous",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "où",
+        "?",
+        "sous"
+      ],
+      "consequent": "la",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "où",
+        "?",
+        "sous",
+        "la"
+      ],
+      "consequent": "table.",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "où",
+        "?",
+        "sous",
+        "la",
+        "table."
+      ],
+      "consequent": "qui",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "où",
+        "?",
+        "sous",
+        "la",
+        "table.",
+        "qui"
+      ],
+      "consequent": "dort",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "où",
+        "?",
+        "sous",
+        "la",
+        "table.",
+        "qui",
+        "dort"
+      ],
+      "consequent": "sous",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "où",
+        "?",
+        "sous",
+        "la",
+        "table.",
+        "qui",
+        "dort",
+        "sous"
+      ],
+      "consequent": "la",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "?",
+        "sous"
+      ],
+      "consequent": "la",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "?",
+        "sous",
+        "la"
+      ],
+      "consequent": "table.",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "?",
+        "sous",
+        "la",
+        "table.",
+        "qui"
+      ],
+      "consequent": "dort",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "?",
+        "sous",
+        "la",
+        "table.",
+        "qui",
+        "dort"
+      ],
+      "consequent": "sous",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "?",
+        "sous",
+        "la",
+        "table.",
+        "qui",
+        "dort",
+        "sous"
+      ],
+      "consequent": "la",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "?",
+        "sous",
+        "la",
+        "table.",
+        "qui",
+        "dort",
+        "sous",
+        "la"
+      ],
+      "consequent": "table.",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "sous"
+      ],
+      "consequent": "la",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "sous",
+        "la"
+      ],
+      "consequent": "table.",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "sous",
+        "la",
+        "table.",
+        "qui"
+      ],
+      "consequent": "dort",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "sous",
+        "la",
+        "table.",
+        "qui",
+        "dort"
+      ],
+      "consequent": "sous",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "sous",
+        "la",
+        "table.",
+        "qui",
+        "dort",
+        "sous"
+      ],
+      "consequent": "la",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "sous",
+        "la",
+        "table.",
+        "qui",
+        "dort",
+        "sous",
+        "la"
+      ],
+      "consequent": "table.",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "sous",
+        "la",
+        "table.",
+        "qui",
+        "dort",
+        "sous",
+        "la",
+        "table."
+      ],
+      "consequent": "?",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "la",
+        "table.",
+        "qui"
+      ],
+      "consequent": "dort",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "la",
+        "table.",
+        "qui",
+        "dort"
+      ],
+      "consequent": "sous",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "la",
+        "table.",
+        "qui",
+        "dort",
+        "sous"
+      ],
+      "consequent": "la",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "la",
+        "table.",
+        "qui",
+        "dort",
+        "sous",
+        "la"
+      ],
+      "consequent": "table.",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "la",
+        "table.",
+        "qui",
+        "dort",
+        "sous",
+        "la",
+        "table."
+      ],
+      "consequent": "?",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "la",
+        "table.",
+        "qui",
+        "dort",
+        "sous",
+        "la",
+        "table.",
+        "?"
+      ],
+      "consequent": "le",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "table.",
+        "qui"
+      ],
+      "consequent": "dort",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "table.",
+        "qui",
+        "dort"
+      ],
+      "consequent": "sous",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "table.",
+        "qui",
+        "dort",
+        "sous"
+      ],
+      "consequent": "la",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "table.",
+        "qui",
+        "dort",
+        "sous",
+        "la"
+      ],
+      "consequent": "table.",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "table.",
+        "qui",
+        "dort",
+        "sous",
+        "la",
+        "table."
+      ],
+      "consequent": "?",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "table.",
+        "qui",
+        "dort",
+        "sous",
+        "la",
+        "table.",
+        "?"
+      ],
+      "consequent": "le",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "table.",
+        "qui",
+        "dort",
+        "sous",
+        "la",
+        "table.",
+        "?",
+        "le"
+      ],
+      "consequent": "chat.",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "où",
+        "est",
+        "le",
+        "garçon"
+      ],
+      "consequent": "?",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "où",
+        "est",
+        "le",
+        "garçon",
+        "?"
+      ],
+      "consequent": "dans",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "où",
+        "est",
+        "le",
+        "garçon",
+        "?",
+        "dans"
+      ],
+      "consequent": "le",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "où",
+        "est",
+        "le",
+        "garçon",
+        "?",
+        "dans",
+        "le"
+      ],
+      "consequent": "village.",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "où",
+        "est",
+        "le",
+        "garçon",
+        "?",
+        "dans",
+        "le",
+        "village."
+      ],
+      "consequent": "et",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "est",
+        "le",
+        "garçon"
+      ],
+      "consequent": "?",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "est",
+        "le",
+        "garçon",
+        "?"
+      ],
+      "consequent": "dans",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "est",
+        "le",
+        "garçon",
+        "?",
+        "dans"
+      ],
+      "consequent": "le",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "est",
+        "le",
+        "garçon",
+        "?",
+        "dans",
+        "le"
+      ],
+      "consequent": "village.",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "est",
+        "le",
+        "garçon",
+        "?",
+        "dans",
+        "le",
+        "village."
+      ],
+      "consequent": "et",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "est",
+        "le",
+        "garçon",
+        "?",
+        "dans",
+        "le",
+        "village.",
+        "et"
+      ],
+      "consequent": "il",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "le",
+        "garçon"
+      ],
+      "consequent": "?",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "le",
+        "garçon",
+        "?"
+      ],
+      "consequent": "dans",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "le",
+        "garçon",
+        "?",
+        "dans"
+      ],
+      "consequent": "le",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "le",
+        "garçon",
+        "?",
+        "dans",
+        "le"
+      ],
+      "consequent": "village.",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "le",
+        "garçon",
+        "?",
+        "dans",
+        "le",
+        "village."
+      ],
+      "consequent": "et",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "le",
+        "garçon",
+        "?",
+        "dans",
+        "le",
+        "village.",
+        "et"
+      ],
+      "consequent": "il",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "le",
+        "garçon",
+        "?",
+        "dans",
+        "le",
+        "village.",
+        "et",
+        "il"
+      ],
+      "consequent": "mange",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "garçon"
+      ],
+      "consequent": "?",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "garçon",
+        "?"
+      ],
+      "consequent": "dans",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "garçon",
+        "?",
+        "dans"
+      ],
+      "consequent": "le",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "garçon",
+        "?",
+        "dans",
+        "le"
+      ],
+      "consequent": "village.",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "garçon",
+        "?",
+        "dans",
+        "le",
+        "village."
+      ],
+      "consequent": "et",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "garçon",
+        "?",
+        "dans",
+        "le",
+        "village.",
+        "et"
+      ],
+      "consequent": "il",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "garçon",
+        "?",
+        "dans",
+        "le",
+        "village.",
+        "et",
+        "il"
+      ],
+      "consequent": "mange",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "garçon",
+        "?",
+        "dans",
+        "le",
+        "village.",
+        "et",
+        "il",
+        "mange"
+      ],
+      "consequent": "où",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "?",
+        "dans",
+        "le",
+        "village.",
+        "et"
+      ],
+      "consequent": "il",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "?",
+        "dans",
+        "le",
+        "village.",
+        "et",
+        "il"
+      ],
+      "consequent": "mange",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "?",
+        "dans",
+        "le",
+        "village.",
+        "et",
+        "il",
+        "mange"
+      ],
+      "consequent": "où",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "?",
+        "dans",
+        "le",
+        "village.",
+        "et",
+        "il",
+        "mange",
+        "où"
+      ],
+      "consequent": "?",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "dans",
+        "le",
+        "village.",
+        "et"
+      ],
+      "consequent": "il",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "dans",
+        "le",
+        "village.",
+        "et",
+        "il"
+      ],
+      "consequent": "mange",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "dans",
+        "le",
+        "village.",
+        "et",
+        "il",
+        "mange"
+      ],
+      "consequent": "où",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "dans",
+        "le",
+        "village.",
+        "et",
+        "il",
+        "mange",
+        "où"
+      ],
+      "consequent": "?",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "dans",
+        "le",
+        "village.",
+        "et",
+        "il",
+        "mange",
+        "où",
+        "?"
+      ],
+      "consequent": "dans",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "le",
+        "village.",
+        "et"
+      ],
+      "consequent": "il",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "le",
+        "village.",
+        "et",
+        "il"
+      ],
+      "consequent": "mange",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "le",
+        "village.",
+        "et",
+        "il",
+        "mange"
+      ],
+      "consequent": "où",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "le",
+        "village.",
+        "et",
+        "il",
+        "mange",
+        "où"
+      ],
+      "consequent": "?",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "le",
+        "village.",
+        "et",
+        "il",
+        "mange",
+        "où",
+        "?"
+      ],
+      "consequent": "dans",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "le",
+        "village.",
+        "et",
+        "il",
+        "mange",
+        "où",
+        "?",
+        "dans"
+      ],
+      "consequent": "le",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "village.",
+        "et"
+      ],
+      "consequent": "il",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "village.",
+        "et",
+        "il"
+      ],
+      "consequent": "mange",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "village.",
+        "et",
+        "il",
+        "mange"
+      ],
+      "consequent": "où",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "village.",
+        "et",
+        "il",
+        "mange",
+        "où"
+      ],
+      "consequent": "?",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "village.",
+        "et",
+        "il",
+        "mange",
+        "où",
+        "?"
+      ],
+      "consequent": "dans",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "village.",
+        "et",
+        "il",
+        "mange",
+        "où",
+        "?",
+        "dans"
+      ],
+      "consequent": "le",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "village.",
+        "et",
+        "il",
+        "mange",
+        "où",
+        "?",
+        "dans",
+        "le"
+      ],
+      "consequent": "village.",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "et",
+        "il",
+        "mange"
+      ],
+      "consequent": "où",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "et",
+        "il",
+        "mange",
+        "où"
+      ],
+      "consequent": "?",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "et",
+        "il",
+        "mange",
+        "où",
+        "?"
+      ],
+      "consequent": "dans",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "et",
+        "il",
+        "mange",
+        "où",
+        "?",
+        "dans"
+      ],
+      "consequent": "le",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "et",
+        "il",
+        "mange",
+        "où",
+        "?",
+        "dans",
+        "le"
+      ],
+      "consequent": "village.",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "et",
+        "il",
+        "mange",
+        "où",
+        "?",
+        "dans",
+        "le",
+        "village."
+      ],
+      "consequent": "qui",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "il",
+        "mange"
+      ],
+      "consequent": "où",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "il",
+        "mange",
+        "où"
+      ],
+      "consequent": "?",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "il",
+        "mange",
+        "où",
+        "?"
+      ],
+      "consequent": "dans",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "il",
+        "mange",
+        "où",
+        "?",
+        "dans"
+      ],
+      "consequent": "le",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "il",
+        "mange",
+        "où",
+        "?",
+        "dans",
+        "le"
+      ],
+      "consequent": "village.",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "il",
+        "mange",
+        "où",
+        "?",
+        "dans",
+        "le",
+        "village."
+      ],
+      "consequent": "qui",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "il",
+        "mange",
+        "où",
+        "?",
+        "dans",
+        "le",
+        "village.",
+        "qui"
+      ],
+      "consequent": "mange",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "mange",
+        "où"
+      ],
+      "consequent": "?",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "mange",
+        "où",
+        "?"
+      ],
+      "consequent": "dans",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "mange",
+        "où",
+        "?",
+        "dans"
+      ],
+      "consequent": "le",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "mange",
+        "où",
+        "?",
+        "dans",
+        "le"
+      ],
+      "consequent": "village.",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "mange",
+        "où",
+        "?",
+        "dans",
+        "le",
+        "village."
+      ],
+      "consequent": "qui",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "mange",
+        "où",
+        "?",
+        "dans",
+        "le",
+        "village.",
+        "qui"
+      ],
+      "consequent": "mange",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "mange",
+        "où",
+        "?",
+        "dans",
+        "le",
+        "village.",
+        "qui",
+        "mange"
+      ],
+      "consequent": "dans",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "où",
+        "?",
+        "dans",
+        "le",
+        "village."
+      ],
+      "consequent": "qui",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "où",
+        "?",
+        "dans",
+        "le",
+        "village.",
+        "qui"
+      ],
+      "consequent": "mange",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "où",
+        "?",
+        "dans",
+        "le",
+        "village.",
+        "qui",
+        "mange"
+      ],
+      "consequent": "dans",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "où",
+        "?",
+        "dans",
+        "le",
+        "village.",
+        "qui",
+        "mange",
+        "dans"
+      ],
+      "consequent": "le",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "?",
+        "dans",
+        "le",
+        "village.",
+        "qui"
+      ],
+      "consequent": "mange",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "?",
+        "dans",
+        "le",
+        "village.",
+        "qui",
+        "mange"
+      ],
+      "consequent": "dans",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "?",
+        "dans",
+        "le",
+        "village.",
+        "qui",
+        "mange",
+        "dans"
+      ],
+      "consequent": "le",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "?",
+        "dans",
+        "le",
+        "village.",
+        "qui",
+        "mange",
+        "dans",
+        "le"
+      ],
+      "consequent": "village.",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "dans",
+        "le",
+        "village.",
+        "qui"
+      ],
+      "consequent": "mange",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "dans",
+        "le",
+        "village.",
+        "qui",
+        "mange"
+      ],
+      "consequent": "dans",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "dans",
+        "le",
+        "village.",
+        "qui",
+        "mange",
+        "dans"
+      ],
+      "consequent": "le",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "dans",
+        "le",
+        "village.",
+        "qui",
+        "mange",
+        "dans",
+        "le"
+      ],
+      "consequent": "village.",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "dans",
+        "le",
+        "village.",
+        "qui",
+        "mange",
+        "dans",
+        "le",
+        "village."
+      ],
+      "consequent": "?",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "le",
+        "village.",
+        "qui"
+      ],
+      "consequent": "mange",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "le",
+        "village.",
+        "qui",
+        "mange"
+      ],
+      "consequent": "dans",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "le",
+        "village.",
+        "qui",
+        "mange",
+        "dans"
+      ],
+      "consequent": "le",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "le",
+        "village.",
+        "qui",
+        "mange",
+        "dans",
+        "le"
+      ],
+      "consequent": "village.",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "le",
+        "village.",
+        "qui",
+        "mange",
+        "dans",
+        "le",
+        "village."
+      ],
+      "consequent": "?",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "le",
+        "village.",
+        "qui",
+        "mange",
+        "dans",
+        "le",
+        "village.",
+        "?"
+      ],
+      "consequent": "le",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "village.",
+        "qui"
+      ],
+      "consequent": "mange",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "village.",
+        "qui",
+        "mange"
+      ],
+      "consequent": "dans",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "village.",
+        "qui",
+        "mange",
+        "dans"
+      ],
+      "consequent": "le",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "village.",
+        "qui",
+        "mange",
+        "dans",
+        "le"
+      ],
+      "consequent": "village.",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "village.",
+        "qui",
+        "mange",
+        "dans",
+        "le",
+        "village."
+      ],
+      "consequent": "?",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "village.",
+        "qui",
+        "mange",
+        "dans",
+        "le",
+        "village.",
+        "?"
+      ],
+      "consequent": "le",
+      "type": "enchaine"
+    },
+    {
+      "antecedent": [
+        "village.",
+        "qui",
+        "mange",
+        "dans",
+        "le",
+        "village.",
+        "?",
+        "le"
+      ],
+      "consequent": "garçon.",
+      "type": "enchaine"
+    }
+  ]
+}

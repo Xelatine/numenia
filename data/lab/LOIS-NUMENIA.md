@@ -210,3 +210,33 @@ conclure sur la perte.
 
 **Le code.** `verificateur_materiau.py::mesurer_professeur`, `verdict_professeur`,
 `barriere_professeur`.
+
+---
+
+## Loi 6 — un savoir de mémoire ne se valide pas sur une question qu'on ne peut pas déduire
+
+**Énoncé.** Quand le matériau est une table de questions → réponses (une réponse
+par question, aucune règle qui la produise), la perte de validation mesurée sur
+des questions **jamais posées** n'est pas une mesure de généralisation : c'est
+une erreur irréductible. Choisir le pas publié sur ce chiffre restaure un
+cerveau sous-entraîné, et la perte annoncée est celle de l'arrêt précoce, pas
+celle du matériau. Le pas d'arrêt doit venir du matériau que le cerveau doit
+savoir, ou ne pas exister ; dans tous les cas le chiffre publié porte le pas
+réellement utilisé.
+
+**Preuve (S15, semence 1, même dépense, une seule variable).**
+
+| Arrêt | Pas publié | top-1 paires | train | H |
+|---|---|---|---|---|
+| validation « familles tenues à part » | 200 / 600 | 19,5 % | 22,2 % | 4,45 |
+| aucun (dernier pas) | 600 / 600 | **53,7 %** | **66,7 %** | **1,33** |
+
+**Ce que la loi interdit.** Publier « le cerveau a échoué à apprendre le
+corpus » quand c'est la règle d'arrêt qui l'a empêché d'apprendre. En S14 la
+validation par familles tenues à part était juste, parce qu'une famille portait
+une règle de deux tokens qui se généralise ; en S15 elle ne l'est plus, et le
+même protocole devient un piège. Un protocole n'est pas vrai dans l'absolu : il
+est vrai pour un matériau.
+
+**Le code.** `scripts/lab/s15_vie.py::entrainer` (paramètre `arret`),
+`chantier_arret` (les deux bras, trois semences).

@@ -1,0 +1,1473 @@
+{
+  "seed": 1,
+  "val": {
+    "bilan": {
+      "fenetres": {
+        "top1": 0.3475,
+        "top1_unique": 0.399,
+        "n": 518,
+        "n_unique": 401,
+        "ce": 4.0076,
+        "par_type": {
+          "enchaine": 0.2704,
+          "logique": 0.5873
+        }
+      },
+      "corpus": {
+        "top1": 0.1951,
+        "exact": 0.0976,
+        "H": 4.4498,
+        "n": 41,
+        "par_type": {
+          "salutation": 0.1667,
+          "enchaine": 0.25,
+          "logique": 0.1333
+        },
+        "n_par_type": {
+          "salutation": 6,
+          "enchaine": 20,
+          "logique": 15
+        },
+        "echecs": [
+          {
+            "id": "s1",
+            "type": "salutation",
+            "question": "bonjour ?",
+            "attendu": "bonjour ça va bien.",
+            "predit_tete": "255",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 4.68
+          },
+          {
+            "id": "s2",
+            "type": "salutation",
+            "question": "salut ?",
+            "attendu": "salut comment va le chat.",
+            "predit_tete": "255",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 4.6916
+          },
+          {
+            "id": "s3",
+            "type": "salutation",
+            "question": "ça va ?",
+            "attendu": "ça va bien.",
+            "predit_tete": "255",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 5.0048
+          },
+          {
+            "id": "s4",
+            "type": "salutation",
+            "question": "comment va le chat ?",
+            "attendu": "le chat est calme.",
+            "predit_tete": "132",
+            "ok_tete": true,
+            "ok_complet": false,
+            "H": 4.5075
+          },
+          {
+            "id": "s5",
+            "type": "salutation",
+            "question": "comment va tu ?",
+            "attendu": "je suis bien.",
+            "predit_tete": "255",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 4.9629
+          },
+          {
+            "id": "s6",
+            "type": "salutation",
+            "question": "qui est là. ?",
+            "attendu": "je suis ici.",
+            "predit_tete": "255",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 4.6397
+          },
+          {
+            "id": "q1",
+            "type": "enchaine",
+            "question": "le père part quand ?",
+            "attendu": "demain.",
+            "predit_tete": "255",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 4.9574
+          },
+          {
+            "id": "q2",
+            "type": "enchaine",
+            "question": "le père arrive quand ?",
+            "attendu": "maintenant.",
+            "predit_tete": "255",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 4.8105
+          },
+          {
+            "id": "q3",
+            "type": "enchaine",
+            "question": "la mère part quand ?",
+            "attendu": "maintenant.",
+            "predit_tete": "129",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 4.4282
+          },
+          {
+            "id": "q4",
+            "type": "enchaine",
+            "question": "la mère arrive quand ?",
+            "attendu": "demain.",
+            "predit_tete": "255",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 4.5604
+          },
+          {
+            "id": "q5",
+            "type": "enchaine",
+            "question": "le chat part quand ?",
+            "attendu": "jamais.",
+            "predit_tete": "255",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 4.8029
+          },
+          {
+            "id": "q6",
+            "type": "enchaine",
+            "question": "le chat arrive quand ?",
+            "attendu": "maintenant.",
+            "predit_tete": "132",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 4.0454
+          }
+        ]
+      },
+      "train": {
+        "top1": 0.2222,
+        "exact": 0.1111,
+        "H": 4.4673,
+        "n": 27,
+        "par_type": {
+          "salutation": 0.1667,
+          "enchaine": 0.4,
+          "logique": 0.0909
+        },
+        "n_par_type": {
+          "salutation": 6,
+          "enchaine": 10,
+          "logique": 11
+        },
+        "echecs": [
+          {
+            "id": "s1",
+            "type": "salutation",
+            "question": "bonjour ?",
+            "attendu": "bonjour ça va bien.",
+            "predit_tete": "255",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 4.68
+          },
+          {
+            "id": "s2",
+            "type": "salutation",
+            "question": "salut ?",
+            "attendu": "salut comment va le chat.",
+            "predit_tete": "255",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 4.6916
+          },
+          {
+            "id": "s3",
+            "type": "salutation",
+            "question": "ça va ?",
+            "attendu": "ça va bien.",
+            "predit_tete": "255",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 5.0048
+          },
+          {
+            "id": "s4",
+            "type": "salutation",
+            "question": "comment va le chat ?",
+            "attendu": "le chat est calme.",
+            "predit_tete": "132",
+            "ok_tete": true,
+            "ok_complet": false,
+            "H": 4.5075
+          },
+          {
+            "id": "s5",
+            "type": "salutation",
+            "question": "comment va tu ?",
+            "attendu": "je suis bien.",
+            "predit_tete": "255",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 4.9629
+          },
+          {
+            "id": "s6",
+            "type": "salutation",
+            "question": "qui est là. ?",
+            "attendu": "je suis ici.",
+            "predit_tete": "255",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 4.6397
+          },
+          {
+            "id": "q1",
+            "type": "enchaine",
+            "question": "le père part quand ?",
+            "attendu": "demain.",
+            "predit_tete": "255",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 4.9574
+          },
+          {
+            "id": "q2",
+            "type": "enchaine",
+            "question": "le père arrive quand ?",
+            "attendu": "maintenant.",
+            "predit_tete": "255",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 4.8105
+          },
+          {
+            "id": "q3",
+            "type": "enchaine",
+            "question": "la mère part quand ?",
+            "attendu": "maintenant.",
+            "predit_tete": "129",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 4.4282
+          },
+          {
+            "id": "q8",
+            "type": "enchaine",
+            "question": "la fille arrive quand ?",
+            "attendu": "demain.",
+            "predit_tete": "151",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 4.9577
+          },
+          {
+            "id": "b1",
+            "type": "logique",
+            "question": "deux pomme. une part. combien ?",
+            "attendu": "une",
+            "predit_tete": "216",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 4.3656
+          },
+          {
+            "id": "b2",
+            "type": "logique",
+            "question": "trois pomme. une part. combien ?",
+            "attendu": "deux",
+            "predit_tete": "216",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 4.1742
+          }
+        ]
+      },
+      "val": {
+        "top1": 0.1429,
+        "exact": 0.0714,
+        "H": 4.416,
+        "n": 14,
+        "par_type": {
+          "enchaine": 0.1,
+          "logique": 0.25
+        },
+        "n_par_type": {
+          "enchaine": 10,
+          "logique": 4
+        },
+        "echecs": [
+          {
+            "id": "q4",
+            "type": "enchaine",
+            "question": "la mère arrive quand ?",
+            "attendu": "demain.",
+            "predit_tete": "255",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 4.5604
+          },
+          {
+            "id": "q5",
+            "type": "enchaine",
+            "question": "le chat part quand ?",
+            "attendu": "jamais.",
+            "predit_tete": "255",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 4.8029
+          },
+          {
+            "id": "q6",
+            "type": "enchaine",
+            "question": "le chat arrive quand ?",
+            "attendu": "maintenant.",
+            "predit_tete": "132",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 4.0454
+          },
+          {
+            "id": "q7",
+            "type": "enchaine",
+            "question": "la fille part quand ?",
+            "attendu": "hier.",
+            "predit_tete": "129",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 4.5305
+          },
+          {
+            "id": "b7",
+            "type": "logique",
+            "question": "huit pomme. une part. combien ?",
+            "attendu": "sept",
+            "predit_tete": "216",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 4.1703
+          },
+          {
+            "id": "b8",
+            "type": "logique",
+            "question": "neuf pomme. une part. combien ?",
+            "attendu": "huit",
+            "predit_tete": "216",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 3.9673
+          },
+          {
+            "id": "b9",
+            "type": "logique",
+            "question": "dix pomme. une part. combien ?",
+            "attendu": "neuf",
+            "predit_tete": "216",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 4.323
+          },
+          {
+            "id": "c4",
+            "type": "enchaine",
+            "question": "où est le chien ?",
+            "attendu": "dans le jardin.",
+            "predit_tete": "132",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 4.3457
+          },
+          {
+            "id": "c5",
+            "type": "enchaine",
+            "question": "et il court où ?",
+            "attendu": "dans le jardin.",
+            "predit_tete": "255",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 4.4182
+          },
+          {
+            "id": "c6",
+            "type": "enchaine",
+            "question": "qui court dans le jardin. ?",
+            "attendu": "le chien.",
+            "predit_tete": "132",
+            "ok_tete": true,
+            "ok_complet": false,
+            "H": 3.8213
+          },
+          {
+            "id": "c7",
+            "type": "enchaine",
+            "question": "où est la fille ?",
+            "attendu": "dans la chambre.",
+            "predit_tete": "132",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 5.1431
+          },
+          {
+            "id": "c8",
+            "type": "enchaine",
+            "question": "la fille lit où ?",
+            "attendu": "dans la chambre.",
+            "predit_tete": "255",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 5.0935
+          }
+        ]
+      },
+      "logique": {
+        "top1": 0.1333,
+        "exact": 0.1333,
+        "H": 4.2473,
+        "n": 15,
+        "par_type": {
+          "logique": 0.1333
+        },
+        "n_par_type": {
+          "logique": 15
+        },
+        "echecs": [
+          {
+            "id": "b1",
+            "type": "logique",
+            "question": "deux pomme. une part. combien ?",
+            "attendu": "une",
+            "predit_tete": "216",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 4.3656
+          },
+          {
+            "id": "b2",
+            "type": "logique",
+            "question": "trois pomme. une part. combien ?",
+            "attendu": "deux",
+            "predit_tete": "216",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 4.1742
+          },
+          {
+            "id": "b3",
+            "type": "logique",
+            "question": "quatre pomme. une part. combien ?",
+            "attendu": "trois",
+            "predit_tete": "216",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 4.0927
+          },
+          {
+            "id": "b5",
+            "type": "logique",
+            "question": "six pomme. une part. combien ?",
+            "attendu": "cinq",
+            "predit_tete": "216",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 4.1264
+          },
+          {
+            "id": "b6",
+            "type": "logique",
+            "question": "sept pomme. une part. combien ?",
+            "attendu": "six",
+            "predit_tete": "216",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 4.1683
+          },
+          {
+            "id": "b7",
+            "type": "logique",
+            "question": "huit pomme. une part. combien ?",
+            "attendu": "sept",
+            "predit_tete": "216",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 4.1703
+          },
+          {
+            "id": "b8",
+            "type": "logique",
+            "question": "neuf pomme. une part. combien ?",
+            "attendu": "huit",
+            "predit_tete": "216",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 3.9673
+          },
+          {
+            "id": "b9",
+            "type": "logique",
+            "question": "dix pomme. une part. combien ?",
+            "attendu": "neuf",
+            "predit_tete": "216",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 4.323
+          },
+          {
+            "id": "b11",
+            "type": "logique",
+            "question": "trois et trois ?",
+            "attendu": "six",
+            "predit_tete": "216",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 3.9699
+          },
+          {
+            "id": "b12",
+            "type": "logique",
+            "question": "quatre et quatre ?",
+            "attendu": "huit",
+            "predit_tete": "255",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 4.5159
+          },
+          {
+            "id": "b13",
+            "type": "logique",
+            "question": "cinq et cinq ?",
+            "attendu": "dix",
+            "predit_tete": "255",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 4.2341
+          },
+          {
+            "id": "b14",
+            "type": "logique",
+            "question": "deux et trois ?",
+            "attendu": "cinq",
+            "predit_tete": "255",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 4.6022
+          }
+        ]
+      },
+      "salutation": {
+        "top1": 0.1667,
+        "exact": 0.0,
+        "H": 4.7478,
+        "n": 6,
+        "par_type": {
+          "salutation": 0.1667
+        },
+        "n_par_type": {
+          "salutation": 6
+        },
+        "echecs": [
+          {
+            "id": "s1",
+            "type": "salutation",
+            "question": "bonjour ?",
+            "attendu": "bonjour ça va bien.",
+            "predit_tete": "255",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 4.68
+          },
+          {
+            "id": "s2",
+            "type": "salutation",
+            "question": "salut ?",
+            "attendu": "salut comment va le chat.",
+            "predit_tete": "255",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 4.6916
+          },
+          {
+            "id": "s3",
+            "type": "salutation",
+            "question": "ça va ?",
+            "attendu": "ça va bien.",
+            "predit_tete": "255",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 5.0048
+          },
+          {
+            "id": "s4",
+            "type": "salutation",
+            "question": "comment va le chat ?",
+            "attendu": "le chat est calme.",
+            "predit_tete": "132",
+            "ok_tete": true,
+            "ok_complet": false,
+            "H": 4.5075
+          },
+          {
+            "id": "s5",
+            "type": "salutation",
+            "question": "comment va tu ?",
+            "attendu": "je suis bien.",
+            "predit_tete": "255",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 4.9629
+          },
+          {
+            "id": "s6",
+            "type": "salutation",
+            "question": "qui est là. ?",
+            "attendu": "je suis ici.",
+            "predit_tete": "255",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 4.6397
+          }
+        ]
+      },
+      "enchaine": {
+        "top1": 0.25,
+        "exact": 0.1,
+        "H": 4.5123,
+        "n": 20,
+        "par_type": {
+          "enchaine": 0.25
+        },
+        "n_par_type": {
+          "enchaine": 20
+        },
+        "echecs": [
+          {
+            "id": "q1",
+            "type": "enchaine",
+            "question": "le père part quand ?",
+            "attendu": "demain.",
+            "predit_tete": "255",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 4.9574
+          },
+          {
+            "id": "q2",
+            "type": "enchaine",
+            "question": "le père arrive quand ?",
+            "attendu": "maintenant.",
+            "predit_tete": "255",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 4.8105
+          },
+          {
+            "id": "q3",
+            "type": "enchaine",
+            "question": "la mère part quand ?",
+            "attendu": "maintenant.",
+            "predit_tete": "129",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 4.4282
+          },
+          {
+            "id": "q4",
+            "type": "enchaine",
+            "question": "la mère arrive quand ?",
+            "attendu": "demain.",
+            "predit_tete": "255",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 4.5604
+          },
+          {
+            "id": "q5",
+            "type": "enchaine",
+            "question": "le chat part quand ?",
+            "attendu": "jamais.",
+            "predit_tete": "255",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 4.8029
+          },
+          {
+            "id": "q6",
+            "type": "enchaine",
+            "question": "le chat arrive quand ?",
+            "attendu": "maintenant.",
+            "predit_tete": "132",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 4.0454
+          },
+          {
+            "id": "q7",
+            "type": "enchaine",
+            "question": "la fille part quand ?",
+            "attendu": "hier.",
+            "predit_tete": "129",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 4.5305
+          },
+          {
+            "id": "q8",
+            "type": "enchaine",
+            "question": "la fille arrive quand ?",
+            "attendu": "demain.",
+            "predit_tete": "151",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 4.9577
+          },
+          {
+            "id": "c3",
+            "type": "enchaine",
+            "question": "qui dort sous la table. ?",
+            "attendu": "le chat.",
+            "predit_tete": "132",
+            "ok_tete": true,
+            "ok_complet": false,
+            "H": 4.1174
+          },
+          {
+            "id": "c4",
+            "type": "enchaine",
+            "question": "où est le chien ?",
+            "attendu": "dans le jardin.",
+            "predit_tete": "132",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 4.3457
+          },
+          {
+            "id": "c5",
+            "type": "enchaine",
+            "question": "et il court où ?",
+            "attendu": "dans le jardin.",
+            "predit_tete": "255",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 4.4182
+          },
+          {
+            "id": "c6",
+            "type": "enchaine",
+            "question": "qui court dans le jardin. ?",
+            "attendu": "le chien.",
+            "predit_tete": "132",
+            "ok_tete": true,
+            "ok_complet": false,
+            "H": 3.8213
+          }
+        ]
+      }
+    },
+    "best_step": 200
+  },
+  "aucun": {
+    "bilan": {
+      "fenetres": {
+        "top1": 0.3591,
+        "top1_unique": 0.4165,
+        "n": 518,
+        "n_unique": 401,
+        "ce": 5.3704,
+        "par_type": {
+          "enchaine": 0.2908,
+          "logique": 0.5714
+        }
+      },
+      "corpus": {
+        "top1": 0.5366,
+        "exact": 0.3659,
+        "H": 1.3313,
+        "n": 41,
+        "par_type": {
+          "salutation": 0.8333,
+          "enchaine": 0.5,
+          "logique": 0.4667
+        },
+        "n_par_type": {
+          "salutation": 6,
+          "enchaine": 20,
+          "logique": 15
+        },
+        "echecs": [
+          {
+            "id": "s1",
+            "type": "salutation",
+            "question": "bonjour ?",
+            "attendu": "bonjour ça va bien.",
+            "predit_tete": "132",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 3.8375
+          },
+          {
+            "id": "s3",
+            "type": "salutation",
+            "question": "ça va ?",
+            "attendu": "ça va bien.",
+            "predit_tete": "314",
+            "ok_tete": true,
+            "ok_complet": false,
+            "H": 0.3206
+          },
+          {
+            "id": "s6",
+            "type": "salutation",
+            "question": "qui est là. ?",
+            "attendu": "je suis ici.",
+            "predit_tete": "124",
+            "ok_tete": true,
+            "ok_complet": false,
+            "H": 0.4326
+          },
+          {
+            "id": "q1",
+            "type": "enchaine",
+            "question": "le père part quand ?",
+            "attendu": "demain.",
+            "predit_tete": "151",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 2.228
+          },
+          {
+            "id": "q3",
+            "type": "enchaine",
+            "question": "la mère part quand ?",
+            "attendu": "maintenant.",
+            "predit_tete": "62",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 3.2552
+          },
+          {
+            "id": "q4",
+            "type": "enchaine",
+            "question": "la mère arrive quand ?",
+            "attendu": "demain.",
+            "predit_tete": "151",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 1.8919
+          },
+          {
+            "id": "q5",
+            "type": "enchaine",
+            "question": "le chat part quand ?",
+            "attendu": "jamais.",
+            "predit_tete": "151",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 1.5663
+          },
+          {
+            "id": "q6",
+            "type": "enchaine",
+            "question": "le chat arrive quand ?",
+            "attendu": "maintenant.",
+            "predit_tete": "132",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 1.6609
+          },
+          {
+            "id": "q7",
+            "type": "enchaine",
+            "question": "la fille part quand ?",
+            "attendu": "hier.",
+            "predit_tete": "151",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 2.3858
+          },
+          {
+            "id": "q8",
+            "type": "enchaine",
+            "question": "la fille arrive quand ?",
+            "attendu": "demain.",
+            "predit_tete": "151",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 1.7932
+          },
+          {
+            "id": "b1",
+            "type": "logique",
+            "question": "deux pomme. une part. combien ?",
+            "attendu": "une",
+            "predit_tete": "65",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 2.2689
+          },
+          {
+            "id": "b3",
+            "type": "logique",
+            "question": "quatre pomme. une part. combien ?",
+            "attendu": "trois",
+            "predit_tete": "65",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 2.3541
+          }
+        ]
+      },
+      "train": {
+        "top1": 0.6667,
+        "exact": 0.5185,
+        "H": 1.0921,
+        "n": 27,
+        "par_type": {
+          "salutation": 0.8333,
+          "enchaine": 0.7,
+          "logique": 0.5455
+        },
+        "n_par_type": {
+          "salutation": 6,
+          "enchaine": 10,
+          "logique": 11
+        },
+        "echecs": [
+          {
+            "id": "s1",
+            "type": "salutation",
+            "question": "bonjour ?",
+            "attendu": "bonjour ça va bien.",
+            "predit_tete": "132",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 3.8375
+          },
+          {
+            "id": "s3",
+            "type": "salutation",
+            "question": "ça va ?",
+            "attendu": "ça va bien.",
+            "predit_tete": "314",
+            "ok_tete": true,
+            "ok_complet": false,
+            "H": 0.3206
+          },
+          {
+            "id": "s6",
+            "type": "salutation",
+            "question": "qui est là. ?",
+            "attendu": "je suis ici.",
+            "predit_tete": "124",
+            "ok_tete": true,
+            "ok_complet": false,
+            "H": 0.4326
+          },
+          {
+            "id": "q1",
+            "type": "enchaine",
+            "question": "le père part quand ?",
+            "attendu": "demain.",
+            "predit_tete": "151",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 2.228
+          },
+          {
+            "id": "q3",
+            "type": "enchaine",
+            "question": "la mère part quand ?",
+            "attendu": "maintenant.",
+            "predit_tete": "62",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 3.2552
+          },
+          {
+            "id": "q8",
+            "type": "enchaine",
+            "question": "la fille arrive quand ?",
+            "attendu": "demain.",
+            "predit_tete": "151",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 1.7932
+          },
+          {
+            "id": "b1",
+            "type": "logique",
+            "question": "deux pomme. une part. combien ?",
+            "attendu": "une",
+            "predit_tete": "65",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 2.2689
+          },
+          {
+            "id": "b3",
+            "type": "logique",
+            "question": "quatre pomme. une part. combien ?",
+            "attendu": "trois",
+            "predit_tete": "65",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 2.3541
+          },
+          {
+            "id": "b6",
+            "type": "logique",
+            "question": "sept pomme. une part. combien ?",
+            "attendu": "six",
+            "predit_tete": "65",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 2.0544
+          },
+          {
+            "id": "b13",
+            "type": "logique",
+            "question": "cinq et cinq ?",
+            "attendu": "dix",
+            "predit_tete": "47",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 0.9212
+          },
+          {
+            "id": "b15",
+            "type": "logique",
+            "question": "trois et quatre ?",
+            "attendu": "sept",
+            "predit_tete": "115",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 0.462
+          },
+          {
+            "id": "c3",
+            "type": "enchaine",
+            "question": "qui dort sous la table. ?",
+            "attendu": "le chat.",
+            "predit_tete": "132",
+            "ok_tete": true,
+            "ok_complet": false,
+            "H": 0.7271
+          }
+        ]
+      },
+      "val": {
+        "top1": 0.2857,
+        "exact": 0.0714,
+        "H": 1.7925,
+        "n": 14,
+        "par_type": {
+          "enchaine": 0.3,
+          "logique": 0.25
+        },
+        "n_par_type": {
+          "enchaine": 10,
+          "logique": 4
+        },
+        "echecs": [
+          {
+            "id": "q4",
+            "type": "enchaine",
+            "question": "la mère arrive quand ?",
+            "attendu": "demain.",
+            "predit_tete": "151",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 1.8919
+          },
+          {
+            "id": "q5",
+            "type": "enchaine",
+            "question": "le chat part quand ?",
+            "attendu": "jamais.",
+            "predit_tete": "151",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 1.5663
+          },
+          {
+            "id": "q6",
+            "type": "enchaine",
+            "question": "le chat arrive quand ?",
+            "attendu": "maintenant.",
+            "predit_tete": "132",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 1.6609
+          },
+          {
+            "id": "q7",
+            "type": "enchaine",
+            "question": "la fille part quand ?",
+            "attendu": "hier.",
+            "predit_tete": "151",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 2.3858
+          },
+          {
+            "id": "b7",
+            "type": "logique",
+            "question": "huit pomme. une part. combien ?",
+            "attendu": "sept",
+            "predit_tete": "47",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 1.484
+          },
+          {
+            "id": "b8",
+            "type": "logique",
+            "question": "neuf pomme. une part. combien ?",
+            "attendu": "huit",
+            "predit_tete": "47",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 1.3007
+          },
+          {
+            "id": "b9",
+            "type": "logique",
+            "question": "dix pomme. une part. combien ?",
+            "attendu": "neuf",
+            "predit_tete": "65",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 1.9915
+          },
+          {
+            "id": "c4",
+            "type": "enchaine",
+            "question": "où est le chien ?",
+            "attendu": "dans le jardin.",
+            "predit_tete": "61",
+            "ok_tete": true,
+            "ok_complet": false,
+            "H": 1.5238
+          },
+          {
+            "id": "c5",
+            "type": "enchaine",
+            "question": "et il court où ?",
+            "attendu": "dans le jardin.",
+            "predit_tete": "61",
+            "ok_tete": true,
+            "ok_complet": false,
+            "H": 2.2719
+          },
+          {
+            "id": "c6",
+            "type": "enchaine",
+            "question": "qui court dans le jardin. ?",
+            "attendu": "le chien.",
+            "predit_tete": "132",
+            "ok_tete": true,
+            "ok_complet": false,
+            "H": 1.5253
+          },
+          {
+            "id": "c7",
+            "type": "enchaine",
+            "question": "où est la fille ?",
+            "attendu": "dans la chambre.",
+            "predit_tete": "132",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 2.4406
+          },
+          {
+            "id": "c8",
+            "type": "enchaine",
+            "question": "la fille lit où ?",
+            "attendu": "dans la chambre.",
+            "predit_tete": "255",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 2.3939
+          }
+        ]
+      },
+      "logique": {
+        "top1": 0.4667,
+        "exact": 0.4667,
+        "H": 1.3691,
+        "n": 15,
+        "par_type": {
+          "logique": 0.4667
+        },
+        "n_par_type": {
+          "logique": 15
+        },
+        "echecs": [
+          {
+            "id": "b1",
+            "type": "logique",
+            "question": "deux pomme. une part. combien ?",
+            "attendu": "une",
+            "predit_tete": "65",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 2.2689
+          },
+          {
+            "id": "b3",
+            "type": "logique",
+            "question": "quatre pomme. une part. combien ?",
+            "attendu": "trois",
+            "predit_tete": "65",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 2.3541
+          },
+          {
+            "id": "b6",
+            "type": "logique",
+            "question": "sept pomme. une part. combien ?",
+            "attendu": "six",
+            "predit_tete": "65",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 2.0544
+          },
+          {
+            "id": "b7",
+            "type": "logique",
+            "question": "huit pomme. une part. combien ?",
+            "attendu": "sept",
+            "predit_tete": "47",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 1.484
+          },
+          {
+            "id": "b8",
+            "type": "logique",
+            "question": "neuf pomme. une part. combien ?",
+            "attendu": "huit",
+            "predit_tete": "47",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 1.3007
+          },
+          {
+            "id": "b9",
+            "type": "logique",
+            "question": "dix pomme. une part. combien ?",
+            "attendu": "neuf",
+            "predit_tete": "65",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 1.9915
+          },
+          {
+            "id": "b13",
+            "type": "logique",
+            "question": "cinq et cinq ?",
+            "attendu": "dix",
+            "predit_tete": "47",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 0.9212
+          },
+          {
+            "id": "b15",
+            "type": "logique",
+            "question": "trois et quatre ?",
+            "attendu": "sept",
+            "predit_tete": "115",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 0.462
+          }
+        ]
+      },
+      "salutation": {
+        "top1": 0.8333,
+        "exact": 0.5,
+        "H": 0.8839,
+        "n": 6,
+        "par_type": {
+          "salutation": 0.8333
+        },
+        "n_par_type": {
+          "salutation": 6
+        },
+        "echecs": [
+          {
+            "id": "s1",
+            "type": "salutation",
+            "question": "bonjour ?",
+            "attendu": "bonjour ça va bien.",
+            "predit_tete": "132",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 3.8375
+          },
+          {
+            "id": "s3",
+            "type": "salutation",
+            "question": "ça va ?",
+            "attendu": "ça va bien.",
+            "predit_tete": "314",
+            "ok_tete": true,
+            "ok_complet": false,
+            "H": 0.3206
+          },
+          {
+            "id": "s6",
+            "type": "salutation",
+            "question": "qui est là. ?",
+            "attendu": "je suis ici.",
+            "predit_tete": "124",
+            "ok_tete": true,
+            "ok_complet": false,
+            "H": 0.4326
+          }
+        ]
+      },
+      "enchaine": {
+        "top1": 0.5,
+        "exact": 0.25,
+        "H": 1.4371,
+        "n": 20,
+        "par_type": {
+          "enchaine": 0.5
+        },
+        "n_par_type": {
+          "enchaine": 20
+        },
+        "echecs": [
+          {
+            "id": "q1",
+            "type": "enchaine",
+            "question": "le père part quand ?",
+            "attendu": "demain.",
+            "predit_tete": "151",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 2.228
+          },
+          {
+            "id": "q3",
+            "type": "enchaine",
+            "question": "la mère part quand ?",
+            "attendu": "maintenant.",
+            "predit_tete": "62",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 3.2552
+          },
+          {
+            "id": "q4",
+            "type": "enchaine",
+            "question": "la mère arrive quand ?",
+            "attendu": "demain.",
+            "predit_tete": "151",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 1.8919
+          },
+          {
+            "id": "q5",
+            "type": "enchaine",
+            "question": "le chat part quand ?",
+            "attendu": "jamais.",
+            "predit_tete": "151",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 1.5663
+          },
+          {
+            "id": "q6",
+            "type": "enchaine",
+            "question": "le chat arrive quand ?",
+            "attendu": "maintenant.",
+            "predit_tete": "132",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 1.6609
+          },
+          {
+            "id": "q7",
+            "type": "enchaine",
+            "question": "la fille part quand ?",
+            "attendu": "hier.",
+            "predit_tete": "151",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 2.3858
+          },
+          {
+            "id": "q8",
+            "type": "enchaine",
+            "question": "la fille arrive quand ?",
+            "attendu": "demain.",
+            "predit_tete": "151",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 1.7932
+          },
+          {
+            "id": "c3",
+            "type": "enchaine",
+            "question": "qui dort sous la table. ?",
+            "attendu": "le chat.",
+            "predit_tete": "132",
+            "ok_tete": true,
+            "ok_complet": false,
+            "H": 0.7271
+          },
+          {
+            "id": "c4",
+            "type": "enchaine",
+            "question": "où est le chien ?",
+            "attendu": "dans le jardin.",
+            "predit_tete": "61",
+            "ok_tete": true,
+            "ok_complet": false,
+            "H": 1.5238
+          },
+          {
+            "id": "c5",
+            "type": "enchaine",
+            "question": "et il court où ?",
+            "attendu": "dans le jardin.",
+            "predit_tete": "61",
+            "ok_tete": true,
+            "ok_complet": false,
+            "H": 2.2719
+          },
+          {
+            "id": "c6",
+            "type": "enchaine",
+            "question": "qui court dans le jardin. ?",
+            "attendu": "le chien.",
+            "predit_tete": "132",
+            "ok_tete": true,
+            "ok_complet": false,
+            "H": 1.5253
+          },
+          {
+            "id": "c7",
+            "type": "enchaine",
+            "question": "où est la fille ?",
+            "attendu": "dans la chambre.",
+            "predit_tete": "132",
+            "ok_tete": false,
+            "ok_complet": false,
+            "H": 2.4406
+          }
+        ]
+      }
+    },
+    "best_step": 200
+  }
+}

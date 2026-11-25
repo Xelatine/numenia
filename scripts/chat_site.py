@@ -120,6 +120,7 @@ CHAT_PAGE = r"""<!doctype html>
       <option value="trad_B">traduit B — dense B (KL 0,44)</option>
       <option value="trad_Q">traduit Q — savoir Qwen (KL 0,80)</option>
       <option value="trad_Q64">traduit Q64 — Qwen, 64 nœuds (top-3 40 %)</option>
+      <option value="trad_S15">traduit S15 — conversation, 316 mots (Q→R)</option>
     </select>
     <button class="ghost" id="reset" type="button">Nouveau</button>
   </div>
@@ -161,7 +162,7 @@ CHAT_PAGE = r"""<!doctype html>
 
   var ETIQUETTES = {
     trad_D: 'traduit D', trad_A: 'traduit A', trad_B: 'traduit B', trad_Q: 'traduit Q',
-    trad_Q64: 'traduit Q64'
+    trad_Q64: 'traduit Q64', trad_S15: 'traduit S15'
   };
 
   function esc(t){
@@ -194,13 +195,16 @@ CHAT_PAGE = r"""<!doctype html>
     var total = temps.t_total_ms || 0;
     var charge = temps.t_charge_ms || 0;
     var cerveau = temps.t_cerveau_ms || 0;
+    // S15 publie l'entropie du PREMIER pas (la certitude de choisir sa reponse),
+    // les autres l'entropie moyenne des pas : on affiche celle qui existe.
+    var hh = (t.entropie_premier != null ? t.entropie_premier : t.entropie_moyenne);
     return '<div class="meta">'
       + '<span>' + esc(ETIQUETTES[tag] || tag) + '</span>'
       + '<span class="pastille ' + classeTemps(total) + '">total <b>' + total.toFixed(0) + ' ms</b></span>'
       + '<span>charge <b>' + charge.toFixed(0) + ' ms</b>' + (((t.charge||{}).depuis_cache) ? ' (cache)' : '') + '</span>'
       + '<span>cerveau <b>' + cerveau.toFixed(0) + ' ms</b></span>'
       + '<span>contexte <b>' + (ctx.tokens_retenus || 0) + '/' + (ctx.fenetre || 8) + '</b> tokens</span>'
-      + '<span>H <b>' + (t.entropie_moyenne != null ? t.entropie_moyenne.toFixed(2) : '?') + '</b></span>'
+      + '<span>H <b>' + (hh != null ? hh.toFixed(2) : '?') + '</b></span>'
       + '</div>';
   }
 
@@ -222,8 +226,9 @@ CHAT_PAGE = r"""<!doctype html>
         message: texte,
         histoire: histoire.slice(0, -1),
         fenetre: 8,
-        max_new: 10,
-        temperature: 0.8
+        // S15 repond par une phrase finie : moins de tokens, et en deterministe.
+        max_new: (tag === 'trad_S15' ? 6 : 10),
+        temperature: (tag === 'trad_S15' ? 0 : 0.8)
       })
     }).then(function(r){ return r.json().then(function(j){ return {ok:r.ok, j:j}; }); })
       .then(function(res){

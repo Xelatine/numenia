@@ -588,3 +588,74 @@ généalogie** (l'étalon planté n'est désigné que dans 18 % des cas au test
 large). La taxonomie laisse 46 % d'« autre ». Le corpus est déterministe et
 synthétique : il dit ce que le traducteur fait d'un matériau net, pas ce qu'il
 fera de Qwen. Rien de `mycelia/brain.py` n'a été touché, le génome est intact.
+
+---
+
+## S15 — le corpus conversationnel : le savoir, et ce qu'il coûte
+
+S14 avait prouvé le traducteur ; il manquait le savoir à transmettre. S15 le
+fabrique et le juge avant de le payer : **41 questions, une seule réponse
+chacune**, 13 conversations, un plafond connu avant le premier pas.
+
+### Ce que le chat répond, avant et après
+
+Le même site (`/chat-numenia`), deux interlocuteurs : `trad_Q64` (le traduit de
+Qwen, S11) et `trad_S15` (le cerveau conversationnel — 316 mots, 600 pas,
+injection des règles avant la vie). Température 0, une seule chose change : le
+cerveau.
+
+| Question posée | `trad_Q64` (avant) | `trad_S15` (après) | Attendu | H |
+|---|---|---|---|---|
+| `bonjour` | je ne tombe pas le femme… (H 2,84) | **le chat est calme.** (H 3,84) | bonjour ça va bien. | ✗ |
+| `salut` | je ne tombe pas le femme… (H 2,56) | **salut comment va le chat.** (H 0,43) | idem | ✓ |
+| `deux pomme. une part. combien ?` | je ne tombe pas… (H 2,49) | **deux** (H 2,27) | une | ✗ |
+| `trois pomme. une part. combien ?` | je ne tombe pas… (H 2,50) | **deux** (H 2,11) | deux | ✓ |
+| `où est le chat ?` | je ne tombe pas… (H 2,50) | **sous la table.** (H 0,45) | sous la table. | ✓ |
+| `et il dort où ?` (après la réponse précédente) | je ne tombe pas… (H 2,52) | **sous la table.** (H 0,31) | sous la table. | ✓ |
+
+Ce que la table dit, sans embellir :
+
+* **La certitude est là.** H passe de ~2,5 (le traduit de Qwen, qui répète la
+  même phrase quelle que soit la question) à **0,31–0,45** sur les réponses
+  justes. C'est le signal que la mission demandait : le cerveau devient sûr
+  *quand il sait*. Sur l'ensemble des 41 paires, H = **1,65 ± 0,31**.
+* **L'enchaînement marche.** « et il dort où ? » ne contient pas l'animal : la
+  réponse est dans le tour précédent, resté dans la fenêtre de 8 tokens. Sans
+  historique, le même cerveau répond autre chose (couche `enchaine` : 56,7 %).
+* **Quatre questions sur six sont justes, deux ne le sont pas** — et les deux
+  échecs sont instructifs :
+  * `bonjour` : la réponse du corpus commence par le mot de la question
+    (« bonjour ? » → « bonjour ça va bien. »). Recopier le token qu'on vient de
+    lire n'est appris sur **aucune** des trois semences (H 3,7–4,1). C'est la
+    seule salutation qui manque, et elle manque partout.
+  * `deux pomme…` : la couche logique est à 40 % (contre 83 % pour les
+    salutations). Le nombre à cinq tokens en arrière est exactement ce qui
+    résiste — la mémoire longue, pas la traduction.
+
+**Note de lecture.** Les réponses de la logique sont des **nombres nus** : le
+corpus ne porte pas de marque de fin après « une », donc la démonstration arrête
+le chat après le premier token pour ces questions (c'est le token mesuré). Les
+réponses de conversation finissent par un point et le chat s'arrête seul.
+
+### La découverte de la session : le pas d'arrêt vaut 34 points
+
+Le protocole S8 publie le cerveau du meilleur pas de validation. Sur ce
+matériau, les familles tenues à part contiennent des questions dont la réponse ne
+se déduit pas : la validation mesure une erreur irréductible, et le « meilleur
+pas » tombe au pas 200 sur 600. Même semence, même dépense, seule la règle
+d'arrêt change :
+
+| Arrêt | top-1 paires | H |
+|---|---|---|
+| validation (protocole S8) | 19,5 % | 4,45 |
+| **aucun (600 pas)** | **53,7 %** | **1,33** |
+
+C'est la loi 6 (LOIS-NUMENIA.md) : un savoir de mémoire ne se valide pas sur une
+question qu'on ne peut pas déduire.
+
+### Ce que S15 laisse ouvert
+
+* le seuil de 60 % n'est pas atteint : **51,2 % ± 2,5** sur les trois semences ;
+* `bonjour` (recopie) et la logique à cinq tokens restent les deux échecs nommés ;
+* le corpus est synthétique (41 questions, 60 symboles actifs sur 316) : il dit
+  ce que le cerveau fait d'un savoir net, pas ce qu'il fera d'un dialogue réel.

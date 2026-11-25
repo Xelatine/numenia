@@ -1,0 +1,81 @@
+[arret seed1] val : pas 200, top-1 19.5 % (train 22.2, H 4.45) | sans arret : pas 200, top-1 53.7 % (train 66.7, H 1.33)
+[arret] avec arret val 19.5 % (pas 200.0) | sans arret 53.7 % (pas 600) | ecart +34.2 pts
+Traceback (most recent call last):
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 550, in <module>
+    main()
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 546, in main
+    chantier_arret(args)
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 485, in chantier_arret
+    brain, trained = entrainer(professeur, seed, args.steps, brain=brain, arret=nom)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 187, in entrainer
+    trained = train_repaired(
+              ^^^^^^^^^^^^^^^
+  File "G:\mycelia\scripts\lab\repaired_mycelia.py", line 488, in train_repaired
+    optimizer.step()
+  File "G:\mycelia\.venv\Lib\site-packages\torch\optim\optimizer.py", line 549, in wrapper
+    out = func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\.venv\Lib\site-packages\torch\optim\optimizer.py", line 79, in _use_grad
+    ret = func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\.venv\Lib\site-packages\torch\optim\adam.py", line 222, in step
+    self._accelerator_graph_capture_health_check()
+  File "G:\mycelia\.venv\Lib\site-packages\torch\optim\optimizer.py", line 485, in _accelerator_graph_capture_health_check
+    capturing = torch.accelerator.current_stream().is_capturing()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\.venv\Lib\site-packages\torch\accelerator\__init__.py", line 233, in current_stream
+    return torch._C._accelerator_getStream(device_index)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: out of memory
+Search for `cudaErrorMemoryAllocation' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+
+RETRY arret seed2
+Traceback (most recent call last):
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 40, in <module>
+    import torch
+  File "G:\mycelia\.venv\Lib\site-packages\torch\__init__.py", line 309, in <module>
+    _load_dll_libraries()
+  File "G:\mycelia\.venv\Lib\site-packages\torch\__init__.py", line 292, in _load_dll_libraries
+    raise err
+OSError: [WinError 1114] Une routine d’initialisation d’une bibliothèque de liens dynamiques (DLL) a échoué. Error loading "G:\mycelia\.venv\Lib\site-packages\torch\lib\shm.dll" or one of its dependencies.
+RETRY arret seed2
+ECHEC arret seed2
+Traceback (most recent call last):
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 550, in <module>
+    main()
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 546, in main
+    chantier_arret(args)
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 485, in chantier_arret
+    brain, trained = entrainer(professeur, seed, args.steps, brain=brain, arret=nom)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 187, in entrainer
+    trained = train_repaired(
+              ^^^^^^^^^^^^^^^
+  File "G:\mycelia\scripts\lab\repaired_mycelia.py", line 464, in train_repaired
+    logits = brain(x, grow=True, trace=False)[0]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\scripts\lab\repaired_mycelia.py", line 176, in forward
+    out = super().forward(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\mycelia\brain.py", line 1030, in forward
+    outputs = self._hop(
+              ^^^^^^^^^^
+  File "G:\mycelia\mycelia\brain.py", line 685, in _hop
+    routed = self._route(out, state, ids, src_all, tgt_all, mask_all, alive_all)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\mycelia\brain.py", line 763, in _route
+    message_c = out[rows_c] * score_c * mask_c.view(-1, 1, 1) * self.dissipation
+                ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+RuntimeError: [enforce fail at alloc_cpu.cpp:117] data. DefaultCPUAllocator: not enough memory: you tried to allocate 345088 bytes.
+RETRY arret seed3
+[arret seed2] val : pas 200, top-1 17.1 % (train 25.9, H 4.63) | sans arret : pas 600, top-1 51.2 % (train 66.7, H 1.66)
+[arret] avec arret val 18.3 % (pas 200.0) | sans arret 52.4 % (pas 600) | ecart +34.2 pts
+[arret seed3] val : pas 200, top-1 14.6 % (train 14.8, H 4.57) | sans arret : pas 600, top-1 48.8 % (train 63.0, H 1.95)
+[arret] avec arret val 17.1 % (pas 200.0) | sans arret 51.2 % (pas 600) | ecart +34.2 pts
