@@ -1,0 +1,15 @@
+[s16] regles dures du professeur 3B : 0 pas sur 1239 (0.00 %)
+Traceback (most recent call last):
+  File "G:\mycelia\scripts\lab\s16_transmission.py", line 156, in <module>
+    main()
+  File "G:\mycelia\scripts\lab\s16_transmission.py", line 119, in main
+    kl = kl_vers_cerveau(load_brain(nom), PROF, val)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\.venv\Lib\site-packages\torch\utils\_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\scripts\lab\s16_transmission.py", line 54, in kl_vers_cerveau
+    pt = teacher(x)[0].float()                       # [seq-1, V]
+         ^^^^^^^^^^
+TypeError: 'BlackboxTeacher' object is not callable
+[s16] regles dures du professeur 3B : 0 pas sur 1239 (0.00 %)
