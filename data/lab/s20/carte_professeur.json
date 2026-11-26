@@ -1,0 +1,224 @@
+{
+  "schema": "numenia.s20.carte/1",
+  "professeur": "data/lab/s18/professeur.json",
+  "L1_lecture": {
+    "fenetres": 1487,
+    "pas_par_fenetre": 11,
+    "top_k": 32,
+    "entrees_token_prob": 49742,
+    "connexions_distinctes": 10975,
+    "connexions_dupliquees": 1754,
+    "paires_par_connexion_moyenne": 4.532,
+    "parametres_lus": 49742,
+    "parametres_total": 49742,
+    "pourcent_lu": 100.0
+  },
+  "L1_connexions_utiles": {
+    "definition": "une connexion (prefixe -> distribution) est utile si un fait mesure la traverse",
+    "faits_mesures": 2400,
+    "faits_couverts": 1744,
+    "connexions_utiles": 876,
+    "certificats": 876,
+    "justes": 1283,
+    "top1_professeur_sur_couverts": 0.7357,
+    "par_zone": {
+      "A": {
+        "couverts": 1338,
+        "justes": 1017,
+        "top1": 0.7601
+      },
+      "B": {
+        "couverts": 215,
+        "justes": 127,
+        "top1": 0.5907
+      },
+      "C": {
+        "couverts": 191,
+        "justes": 139,
+        "top1": 0.7277
+      }
+    }
+  },
+  "L2_validation": {
+    "carte_resumee": "top-1 + prob par prefixe (k=1)",
+    "comparaisons": 16357,
+    "identiques": 16357,
+    "taux": 1.0,
+    "verdict": "le cartographe reproduit le professeur"
+  },
+  "L3_etiquettes": {
+    "structure (amorce)": 105,
+    "choix de token (gabarit)": 6616,
+    "memoire de contexte (copie)": 4254
+  },
+  "L3_par_pas": {
+    "0": {
+      "n": 1487,
+      "entropie_moyenne": 1.6119,
+      "p_top1_moyenne": 0.4336,
+      "part_copie": 0.0,
+      "successeurs_distincts": 12,
+      "role": "structure (amorce)"
+    },
+    "1": {
+      "n": 1487,
+      "entropie_moyenne": 0.9737,
+      "p_top1_moyenne": 0.5689,
+      "part_copie": 0.0081,
+      "successeurs_distincts": 46,
+      "role": "choix de token"
+    },
+    "2": {
+      "n": 1487,
+      "entropie_moyenne": 0.7867,
+      "p_top1_moyenne": 0.6298,
+      "part_copie": 0.0208,
+      "successeurs_distincts": 61,
+      "role": "choix de token"
+    },
+    "3": {
+      "n": 1487,
+      "entropie_moyenne": 0.5267,
+      "p_top1_moyenne": 0.7435,
+      "part_copie": 0.0679,
+      "successeurs_distincts": 75,
+      "role": "choix de token"
+    },
+    "4": {
+      "n": 1487,
+      "entropie_moyenne": 0.5115,
+      "p_top1_moyenne": 0.7628,
+      "part_copie": 0.1701,
+      "successeurs_distincts": 75,
+      "role": "choix de token"
+    },
+    "5": {
+      "n": 1487,
+      "entropie_moyenne": 0.2742,
+      "p_top1_moyenne": 0.865,
+      "part_copie": 0.2858,
+      "successeurs_distincts": 85,
+      "role": "choix de token"
+    },
+    "6": {
+      "n": 1487,
+      "entropie_moyenne": 0.1604,
+      "p_top1_moyenne": 0.9137,
+      "part_copie": 0.3578,
+      "successeurs_distincts": 104,
+      "role": "choix de token"
+    },
+    "7": {
+      "n": 1487,
+      "entropie_moyenne": 0.1543,
+      "p_top1_moyenne": 0.918,
+      "part_copie": 0.4902,
+      "successeurs_distincts": 97,
+      "role": "choix de token"
+    },
+    "8": {
+      "n": 1487,
+      "entropie_moyenne": 0.1047,
+      "p_top1_moyenne": 0.9405,
+      "part_copie": 0.5151,
+      "successeurs_distincts": 102,
+      "role": "memoire de contexte"
+    },
+    "9": {
+      "n": 1487,
+      "entropie_moyenne": 0.0787,
+      "p_top1_moyenne": 0.9553,
+      "part_copie": 0.5649,
+      "successeurs_distincts": 79,
+      "role": "memoire de contexte"
+    },
+    "10": {
+      "n": 1487,
+      "entropie_moyenne": 0.0761,
+      "p_top1_moyenne": 0.9524,
+      "part_copie": 0.6113,
+      "successeurs_distincts": 94,
+      "role": "memoire de contexte"
+    }
+  },
+  "L3_top_tokens": [
+    {
+      "token": "?",
+      "id": 2,
+      "argmax": 2076,
+      "prob_moyenne": 0.9566
+    },
+    {
+      "token": "la",
+      "id": 129,
+      "argmax": 1808,
+      "prob_moyenne": 0.8786
+    },
+    {
+      "token": "dans",
+      "id": 61,
+      "argmax": 1385,
+      "prob_moyenne": 0.8033
+    },
+    {
+      "token": "le",
+      "id": 132,
+      "argmax": 1319,
+      "prob_moyenne": 0.786
+    },
+    {
+      "token": "où",
+      "id": 181,
+      "argmax": 1128,
+      "prob_moyenne": 0.9594
+    },
+    {
+      "token": "et",
+      "id": 77,
+      "argmax": 991,
+      "prob_moyenne": 0.6809
+    },
+    {
+      "token": "est",
+      "id": 76,
+      "argmax": 662,
+      "prob_moyenne": 0.9207
+    },
+    {
+      "token": "il",
+      "id": 117,
+      "argmax": 566,
+      "prob_moyenne": 0.9823
+    },
+    {
+      "token": "quand",
+      "id": 214,
+      "argmax": 466,
+      "prob_moyenne": 0.9671
+    },
+    {
+      "token": "table.",
+      "id": 262,
+      "argmax": 352,
+      "prob_moyenne": 0.4624
+    },
+    {
+      "token": "jardin.",
+      "id": 122,
+      "argmax": 340,
+      "prob_moyenne": 0.475
+    },
+    {
+      "token": "qui",
+      "id": 219,
+      "argmax": 305,
+      "prob_moyenne": 1.0
+    }
+  ],
+  "L4_limites": {
+    "professeur_lourd": "qwen2.5:3b : 0 % cartographie",
+    "raison": "ne tient pas en memoire (S16 : CPU_REPACK 2,9 Go ; S18 : 1,3 Go)",
+    "pourcent_cartographie_du_professeur_utilise": 100.0,
+    "pourcent_du_professeur_lourd": 0.0
+  }
+}
