@@ -1,0 +1,41 @@
+[seed1] A 68.1 % (n 1600) | B 61.5 % (n 400) | C 73.2 % (n 400) | 427 s
+[seed2] A 68.6 % (n 1600) | B 60.8 % (n 400) | C 74.2 % (n 400) | 404 s
+Traceback (most recent call last):
+  File "G:\mycelia\scripts\lab\s18_echelle.py", line 693, in <module>
+    main()
+  File "G:\mycelia\scripts\lab\s18_echelle.py", line 687, in main
+    volume(args.seeds, args.steps)
+  File "G:\mycelia\scripts\lab\s18_echelle.py", line 539, in volume
+    brain, trained = V.entrainer(m["professeur"], seed, steps, brain=brain,
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\scripts\lab\s15_vie.py", line 194, in entrainer
+    trained = train_repaired(
+              ^^^^^^^^^^^^^^^
+  File "G:\mycelia\scripts\lab\repaired_mycelia.py", line 464, in train_repaired
+    logits = brain(x, grow=True, trace=False)[0]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\scripts\lab\repaired_mycelia.py", line 176, in forward
+    out = super().forward(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\mycelia\brain.py", line 1030, in forward
+    outputs = self._hop(
+              ^^^^^^^^^^
+  File "G:\mycelia\mycelia\brain.py", line 685, in _hop
+    routed = self._route(out, state, ids, src_all, tgt_all, mask_all, alive_all)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\mycelia\brain.py", line 753, in _route
+    key_c = self.bank.keys(state[recv_c], recv_c)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\mycelia\node.py", line 248, in keys
+    return _blinear(x, self.k_w[ids], self.k_b[ids])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\mycelia\mycelia\node.py", line 52, in _blinear
+    return torch.baddbmm(bias.unsqueeze(-1), weight, x.transpose(1, 2)).transpose(1, 2)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: [enforce fail at alloc_cpu.cpp:117] data. DefaultCPUAllocator: not enough memory: you tried to allocate 524288 bytes.
