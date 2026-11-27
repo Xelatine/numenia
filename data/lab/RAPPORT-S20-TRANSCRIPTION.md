@@ -267,8 +267,8 @@ ses trois cerveaux sont sur le disque, ils n'ont pas été repayés.
 | | zone A | zone B | zone C | écart A−B |
 |---|---|---|---|---|
 | témoin plat (S18) | **68,52 %** | **61,92 %** | **74,92 %** | 6,60 |
-| D2 (moyenne 3 semences) | 67,20 % | 60,02 % | 71,47 % | 7,20 |
-| écart | **−1,32** | **−1,90** | **−3,44** | +0,60 |
+| D2 (moyenne 3 semences) | 67,25 % | 60,00 % | 71,50 % | 7,25 |
+| écart | **−1,27** | **−1,92** | **−3,42** | +0,65 |
 
 Par semence, la zone C baisse **les trois fois** (68,2 / 73,0 / 73,2 contre
 73,25 / 74,25 / 77,25) : ce n'est pas une semence malheureuse, c'est le
@@ -280,6 +280,10 @@ plasticité moyenne de 0,94 et un minimum de 0,07 : le mécanisme fait exactemen
 ce qu'il annonce, et c'est précisément ce qui coûte.
 
 ### 3.3 Le verdict, et l'hypothèse à tester ensuite
+
+*(Chiffres de ce tableau corrigés en S21 : 67,20 / 71,47 / 7,20 étaient des
+erreurs de recopie, les fichiers `data/lab/s19/D2_seed*.json` donnent
+67,25 / 71,50 / 7,25. Le verdict ne change pas.)*
 
 **D2 est refusé et consigné** (D7 : « une régression à une étape → on revient,
 la différence est consignée »). Le receveur plat reste la référence.

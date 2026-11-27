@@ -97,24 +97,33 @@ def main() -> None:
     ap.add_argument("--seeds", nargs="+", type=int, default=[1, 2, 3])
     ap.add_argument("--steps", type=int, default=STEPS)
     ap.add_argument("--plancher", type=float, default=0.05)
+    ap.add_argument("--tag", default=None,
+                    help="etiquette de sortie ; par defaut le bras, ou D2_p<plancher> "
+                         "des que le plancher n'est plus 0,05 (une variante = une variable)")
     a = ap.parse_args()
+
+    tag = a.tag
+    if tag is None:
+        tag = a.bras
+        if a.bras == "D2" and abs(a.plancher - 0.05) > 1e-12:
+            tag = "D2_p" + ("%g" % a.plancher).replace(".", "")
 
     prof = S18 / "professeur.json"
     faits = json.loads((S18 / "faits.json").read_text(encoding="utf-8"))["faits"]
     corpus = Corpus18(prof)
-    res = {"schema": "numenia.s19.mecanismes/1", "bras": a.bras, "steps": a.steps,
+    res = {"schema": "numenia.s19.mecanismes/1", "bras": a.bras, "tag": tag, "steps": a.steps,
            "temoin": "receveur plat S18 (cerveau_s18_seedN.pt, meme recette)",
            "faits": len(faits), "seeds": []}
     if a.bras == "D2":
         res["plancher"] = a.plancher
 
     for seed in a.seeds:
-        deja = OUT / ("%s_seed%d.json" % (a.bras, seed))
+        deja = OUT / ("%s_seed%d.json" % (tag, seed))
         if deja.exists():
             ligne = json.loads(deja.read_text(encoding="utf-8"))
             res["seeds"].append(ligne)
             print("[%s seed%d] deja mesure : %s (repris)"
-                  % (a.bras, seed, ligne.get("top1")), flush=True)
+                  % (tag, seed, ligne.get("top1")), flush=True)
             continue
         debut = time.perf_counter()
         brain = construire(corpus.vocab_size, seed)
@@ -130,7 +139,7 @@ def main() -> None:
             on_step = None
         brain, trained = V.entrainer(prof, seed, a.steps, brain=brain, corpus=corpus,
                                      arret="aucun", on_step=on_step)
-        nom = OUT / ("%s_seed%d.pt" % (a.bras, seed))
+        nom = OUT / ("%s_seed%d.pt" % (tag, seed))
         save_brain(nom, brain, step=trained["best_step"],
                    extra={"type": "brain", "canal": "S19 " + a.bras, "seed": seed})
         mesure = tenir(load_brain(nom), faits)
@@ -143,7 +152,7 @@ def main() -> None:
         res["seeds"].append(ligne)
         write_json(deja, ligne)
         print("[%s seed%d] A %.1f %% | B %.1f %% | C %.1f %% | %.0f s%s"
-              % (a.bras, seed, 100 * mesure["top1"].get("A", 0),
+              % (tag, seed, 100 * mesure["top1"].get("A", 0),
                  100 * mesure["top1"].get("B", 0), 100 * mesure["top1"].get("C", 0),
                  ligne["secondes"],
                  "" if plast is None else " | consolidees %d/%d"
@@ -156,9 +165,9 @@ def main() -> None:
     res["resume"] = {"zone_a": moy("top1", "A"), "zone_b": moy("top1", "B"),
                      "zone_c": moy("top1", "C")}
     res["resume"]["ecart_a_b"] = round(res["resume"]["zone_a"] - res["resume"]["zone_b"], 4)
-    write_json(OUT / ("%s.json" % a.bras), res)
+    write_json(OUT / ("%s.json" % tag), res)
     print("[%s] A %.1f %% | B %.1f %% | C %.1f %% | ecart %.1f pts"
-          % (a.bras, 100 * res["resume"]["zone_a"], 100 * res["resume"]["zone_b"],
+          % (tag, 100 * res["resume"]["zone_a"], 100 * res["resume"]["zone_b"],
              100 * res["resume"]["zone_c"], 100 * res["resume"]["ecart_a_b"]))
 
 
