@@ -1,0 +1,137 @@
+{
+  "schema": "numenia.s21.match/1",
+  "definition": "top-1 par zone, 3 semences, memes 2 400 faits S18",
+  "transcrit": {
+    "moyennes": {
+      "A": 0.6681,
+      "A_par_semence": [
+        0.6681,
+        0.6744,
+        0.6619
+      ],
+      "A_etendue": 0.0125,
+      "B": 0.605,
+      "B_par_semence": [
+        0.6,
+        0.6125,
+        0.6025
+      ],
+      "B_etendue": 0.0125,
+      "C": 0.6967,
+      "C_par_semence": [
+        0.6975,
+        0.7175,
+        0.675
+      ],
+      "C_etendue": 0.0425
+    },
+    "par_semence": [
+      {
+        "A": 0.6681,
+        "B": 0.6,
+        "C": 0.6975
+      },
+      {
+        "A": 0.6744,
+        "B": 0.6125,
+        "C": 0.7175
+      },
+      {
+        "A": 0.6619,
+        "B": 0.6025,
+        "C": 0.675
+      }
+    ]
+  },
+  "distille_s18": {
+    "moyennes": {
+      "A": 0.6852,
+      "A_par_semence": [
+        0.6806,
+        0.6856,
+        0.6894
+      ],
+      "A_etendue": 0.0088,
+      "B": 0.6192,
+      "B_par_semence": [
+        0.615,
+        0.6075,
+        0.635
+      ],
+      "B_etendue": 0.0275,
+      "C": 0.7492,
+      "C_par_semence": [
+        0.7325,
+        0.7425,
+        0.7725
+      ],
+      "C_etendue": 0.04
+    },
+    "par_semence": [
+      {
+        "A": 0.6806,
+        "B": 0.615,
+        "C": 0.7325
+      },
+      {
+        "A": 0.6856,
+        "B": 0.6075,
+        "C": 0.7425
+      },
+      {
+        "A": 0.6894,
+        "B": 0.635,
+        "C": 0.7725
+      }
+    ]
+  },
+  "professeur": {
+    "zone_A": {
+      "couverts": 1338,
+      "justes": 1017,
+      "top1": 0.7601
+    },
+    "zone_B": {
+      "couverts": 215,
+      "justes": 127,
+      "top1": 0.5907
+    },
+    "zone_C": {
+      "couverts": 191,
+      "justes": 139,
+      "top1": 0.7277
+    }
+  },
+  "lignes": [
+    {
+      "zone": "A",
+      "transcrit": 0.6681,
+      "distille_s18": 0.6852,
+      "professeur": 0.7601,
+      "professeur_couverts": 1338,
+      "ecart_transcrit_plat": -0.0171
+    },
+    {
+      "zone": "B",
+      "transcrit": 0.605,
+      "distille_s18": 0.6192,
+      "professeur": 0.5907,
+      "professeur_couverts": 215,
+      "ecart_transcrit_plat": -0.0142
+    },
+    {
+      "zone": "C",
+      "transcrit": 0.6967,
+      "distille_s18": 0.7492,
+      "professeur": 0.7277,
+      "professeur_couverts": 191,
+      "ecart_transcrit_plat": -0.0525
+    }
+  ],
+  "M2": {
+    "delta_zone_b": -0.0142,
+    "delta_zone_a": -0.0171,
+    "etendue_max_zone_b": 0.0275,
+    "verdict": "B baisse de 1.4 pt : la disposition cerebrale ne generalise PAS mieux que la disposition plate"
+  }
+}

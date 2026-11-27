@@ -1,0 +1,528 @@
+{
+  "schema": "numenia.s21.transcription/1",
+  "seed": 1,
+  "vocab": 316,
+  "decisions": 16357,
+  "capacite": {
+    "connexions_utiles": 876,
+    "occurrences_utiles": 1653,
+    "noeuds_lents": 32,
+    "noeuds_rapides": 24,
+    "aretes_totales": 600,
+    "aretes_tronc": 12,
+    "aretes_libres": 588,
+    "plafond_aretes_lente": 102,
+    "plafond_aretes_rapide": 29,
+    "aretes_allouables": 131,
+    "connexions_par_arete_si_copie_stricte": 1.49,
+    "deficit_copie_stricte": 288,
+    "verdict_copie_stricte": "REFUS : une connexion par arete ne tient pas -> 288 connexions sans arete (32.9 %)",
+    "decision": "ecriture par BLOCS : 131 aretes portent 876 connexions (6.7 par arete)"
+  },
+  "ecriture": {
+    "blocs": 13,
+    "noeuds_ecrits": 13,
+    "aretes_ecrites": 131,
+    "densite": {
+      "lente": 0.0996,
+      "rapide": 0.0503
+    },
+    "certificats": [
+      {
+        "noeud": 8,
+        "region": "lente",
+        "blocs": [
+          "lente/R/milieu"
+        ],
+        "fonction": {
+          "gabarit": 109
+        },
+        "connexions": 109,
+        "familles": 52,
+        "aretes_entrantes": 4,
+        "verifie": true
+      },
+      {
+        "noeud": 9,
+        "region": "lente",
+        "blocs": [
+          "lente/R/fin"
+        ],
+        "fonction": {
+          "gabarit": 94
+        },
+        "connexions": 94,
+        "familles": 78,
+        "aretes_entrantes": 3,
+        "verifie": true
+      },
+      {
+        "noeud": 10,
+        "region": "lente",
+        "blocs": [
+          "lente/T/milieu"
+        ],
+        "fonction": {
+          "gabarit": 80
+        },
+        "connexions": 80,
+        "familles": 37,
+        "aretes_entrantes": 3,
+        "verifie": true
+      },
+      {
+        "noeud": 11,
+        "region": "lente",
+        "blocs": [
+          "lente/C/fin"
+        ],
+        "fonction": {
+          "gabarit": 35
+        },
+        "connexions": 35,
+        "familles": 29,
+        "aretes_entrantes": 4,
+        "verifie": true
+      },
+      {
+        "noeud": 12,
+        "region": "lente",
+        "blocs": [
+          "lente/A/milieu"
+        ],
+        "fonction": {
+          "gabarit": 16
+        },
+        "connexions": 16,
+        "familles": 9,
+        "aretes_entrantes": 4,
+        "verifie": true
+      },
+      {
+        "noeud": 13,
+        "region": "lente",
+        "blocs": [
+          "lente/A/amorce"
+        ],
+        "fonction": {
+          "amorce": 9
+        },
+        "connexions": 9,
+        "familles": 9,
+        "aretes_entrantes": 4,
+        "verifie": true
+      },
+      {
+        "noeud": 14,
+        "region": "lente",
+        "blocs": [
+          "lente/C/milieu"
+        ],
+        "fonction": {
+          "gabarit": 7
+        },
+        "connexions": 7,
+        "familles": 6,
+        "aretes_entrantes": 4,
+        "verifie": true
+      },
+      {
+        "noeud": 15,
+        "region": "lente",
+        "blocs": [
+          "lente/R/amorce"
+        ],
+        "fonction": {
+          "amorce": 3
+        },
+        "connexions": 3,
+        "familles": 3,
+        "aretes_entrantes": 4,
+        "verifie": true
+      },
+      {
+        "noeud": 40,
+        "region": "rapide",
+        "blocs": [
+          "rapide/R/fin"
+        ],
+        "fonction": {
+          "copie": 359
+        },
+        "connexions": 359,
+        "familles": 201,
+        "aretes_entrantes": 2,
+        "verifie": true
+      },
+      {
+        "noeud": 41,
+        "region": "rapide",
+        "blocs": [
+          "rapide/C/fin"
+        ],
+        "fonction": {
+          "copie": 150
+        },
+        "connexions": 150,
+        "familles": 97,
+        "aretes_entrantes": 2,
+        "verifie": true
+      },
+      {
+        "noeud": 42,
+        "region": "rapide",
+        "blocs": [
+          "rapide/R/milieu"
+        ],
+        "fonction": {
+          "copie": 10
+        },
+        "connexions": 10,
+        "familles": 10,
+        "aretes_entrantes": 2,
+        "verifie": true
+      },
+      {
+        "noeud": 43,
+        "region": "rapide",
+        "blocs": [
+          "rapide/C/milieu"
+        ],
+        "fonction": {
+          "copie": 2
+        },
+        "connexions": 2,
+        "familles": 2,
+        "aretes_entrantes": 2,
+        "verifie": true
+      },
+      {
+        "noeud": 44,
+        "region": "rapide",
+        "blocs": [
+          "rapide/A/milieu"
+        ],
+        "fonction": {
+          "copie": 2
+        },
+        "connexions": 2,
+        "familles": 2,
+        "aretes_entrantes": 2,
+        "verifie": true
+      }
+    ],
+    "connexions_par_bloc": {
+      "lente/A/amorce": 9,
+      "lente/A/milieu": 16,
+      "lente/C/fin": 35,
+      "lente/C/milieu": 7,
+      "lente/R/amorce": 3,
+      "lente/R/fin": 94,
+      "lente/R/milieu": 109,
+      "lente/T/milieu": 80,
+      "rapide/A/milieu": 2,
+      "rapide/C/fin": 150,
+      "rapide/C/milieu": 2,
+      "rapide/R/fin": 359,
+      "rapide/R/milieu": 10
+    },
+    "noeud_par_bloc": {
+      "lente/A/amorce": 13,
+      "lente/A/milieu": 12,
+      "lente/C/fin": 11,
+      "lente/C/milieu": 14,
+      "lente/R/amorce": 15,
+      "lente/R/fin": 9,
+      "lente/R/milieu": 8,
+      "lente/T/milieu": 10,
+      "rapide/A/milieu": 44,
+      "rapide/C/fin": 41,
+      "rapide/C/milieu": 43,
+      "rapide/R/fin": 40,
+      "rapide/R/milieu": 42
+    }
+  },
+  "identite": {
+    "comparaisons": 16357,
+    "identiques": 13703,
+    "taux": 0.8377,
+    "par_region": {
+      "lente": {
+        "n": 11759,
+        "identiques": 10039,
+        "taux": 0.8537
+      },
+      "rapide": {
+        "n": 4598,
+        "identiques": 3664,
+        "taux": 0.7969
+      }
+    },
+    "par_label": {
+      "amorce": {
+        "n": 1487,
+        "identiques": 1480,
+        "taux": 0.9953
+      },
+      "gabarit": {
+        "n": 10272,
+        "identiques": 8559,
+        "taux": 0.8332
+      },
+      "copie": {
+        "n": 4598,
+        "identiques": 3664,
+        "taux": 0.7969
+      }
+    },
+    "par_bloc": {
+      "lente/A/amorce": {
+        "n": 46,
+        "identiques": 44,
+        "taux": 0.9565
+      },
+      "lente/A/fin": {
+        "n": 48,
+        "identiques": 10,
+        "taux": 0.2083
+      },
+      "lente/A/milieu": {
+        "n": 165,
+        "identiques": 59,
+        "taux": 0.3576
+      },
+      "lente/C/amorce": {
+        "n": 367,
+        "identiques": 367,
+        "taux": 1.0
+      },
+      "lente/C/fin": {
+        "n": 563,
+        "identiques": 437,
+        "taux": 0.7762
+      },
+      "lente/C/milieu": {
+        "n": 2134,
+        "identiques": 1913,
+        "taux": 0.8964
+      },
+      "lente/R/amorce": {
+        "n": 823,
+        "identiques": 819,
+        "taux": 0.9951
+      },
+      "lente/R/fin": {
+        "n": 1170,
+        "identiques": 930,
+        "taux": 0.7949
+      },
+      "lente/R/milieu": {
+        "n": 4827,
+        "identiques": 4190,
+        "taux": 0.868
+      },
+      "lente/T/amorce": {
+        "n": 251,
+        "identiques": 250,
+        "taux": 0.996
+      },
+      "lente/T/fin": {
+        "n": 165,
+        "identiques": 86,
+        "taux": 0.5212
+      },
+      "lente/T/milieu": {
+        "n": 1200,
+        "identiques": 934,
+        "taux": 0.7783
+      },
+      "rapide/A/fin": {
+        "n": 90,
+        "identiques": 67,
+        "taux": 0.7444
+      },
+      "rapide/A/milieu": {
+        "n": 157,
+        "identiques": 88,
+        "taux": 0.5605
+      },
+      "rapide/C/fin": {
+        "n": 538,
+        "identiques": 444,
+        "taux": 0.8253
+      },
+      "rapide/C/milieu": {
+        "n": 435,
+        "identiques": 366,
+        "taux": 0.8414
+      },
+      "rapide/R/fin": {
+        "n": 1299,
+        "identiques": 1105,
+        "taux": 0.8507
+      },
+      "rapide/R/milieu": {
+        "n": 934,
+        "identiques": 794,
+        "taux": 0.8501
+      },
+      "rapide/T/fin": {
+        "n": 588,
+        "identiques": 408,
+        "taux": 0.6939
+      },
+      "rapide/T/milieu": {
+        "n": 557,
+        "identiques": 392,
+        "taux": 0.7038
+      }
+    }
+  },
+  "deviants": [
+    {
+      "noeud": 12,
+      "accord": 0.3576,
+      "n": 165
+    }
+  ],
+  "identite_apres_reecriture": {
+    "comparaisons": 16357,
+    "identiques": 13704,
+    "taux": 0.8378,
+    "par_region": {
+      "lente": {
+        "n": 11759,
+        "identiques": 10043,
+        "taux": 0.8541
+      },
+      "rapide": {
+        "n": 4598,
+        "identiques": 3661,
+        "taux": 0.7962
+      }
+    },
+    "par_label": {
+      "amorce": {
+        "n": 1487,
+        "identiques": 1484,
+        "taux": 0.998
+      },
+      "gabarit": {
+        "n": 10272,
+        "identiques": 8559,
+        "taux": 0.8332
+      },
+      "copie": {
+        "n": 4598,
+        "identiques": 3661,
+        "taux": 0.7962
+      }
+    },
+    "par_bloc": {
+      "lente/A/amorce": {
+        "n": 46,
+        "identiques": 44,
+        "taux": 0.9565
+      },
+      "lente/A/fin": {
+        "n": 48,
+        "identiques": 10,
+        "taux": 0.2083
+      },
+      "lente/A/milieu": {
+        "n": 165,
+        "identiques": 59,
+        "taux": 0.3576
+      },
+      "lente/C/amorce": {
+        "n": 367,
+        "identiques": 367,
+        "taux": 1.0
+      },
+      "lente/C/fin": {
+        "n": 563,
+        "identiques": 437,
+        "taux": 0.7762
+      },
+      "lente/C/milieu": {
+        "n": 2134,
+        "identiques": 1910,
+        "taux": 0.895
+      },
+      "lente/R/amorce": {
+        "n": 823,
+        "identiques": 823,
+        "taux": 1.0
+      },
+      "lente/R/fin": {
+        "n": 1170,
+        "identiques": 928,
+        "taux": 0.7932
+      },
+      "lente/R/milieu": {
+        "n": 4827,
+        "identiques": 4197,
+        "taux": 0.8695
+      },
+      "lente/T/amorce": {
+        "n": 251,
+        "identiques": 250,
+        "taux": 0.996
+      },
+      "lente/T/fin": {
+        "n": 165,
+        "identiques": 86,
+        "taux": 0.5212
+      },
+      "lente/T/milieu": {
+        "n": 1200,
+        "identiques": 932,
+        "taux": 0.7767
+      },
+      "rapide/A/fin": {
+        "n": 90,
+        "identiques": 68,
+        "taux": 0.7556
+      },
+      "rapide/A/milieu": {
+        "n": 157,
+        "identiques": 83,
+        "taux": 0.5287
+      },
+      "rapide/C/fin": {
+        "n": 538,
+        "identiques": 443,
+        "taux": 0.8234
+      },
+      "rapide/C/milieu": {
+        "n": 435,
+        "identiques": 367,
+        "taux": 0.8437
+      },
+      "rapide/R/fin": {
+        "n": 1299,
+        "identiques": 1104,
+        "taux": 0.8499
+      },
+      "rapide/R/milieu": {
+        "n": 934,
+        "identiques": 794,
+        "taux": 0.8501
+      },
+      "rapide/T/fin": {
+        "n": 588,
+        "identiques": 410,
+        "taux": 0.6973
+      },
+      "rapide/T/milieu": {
+        "n": 557,
+        "identiques": 392,
+        "taux": 0.7038
+      }
+    }
+  },
+  "noeuds_deviants_retires": [
+    12
+  ],
+  "fichier": "data\\lab\\s21\\transcrit_seed1.pt"
+}

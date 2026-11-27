@@ -659,3 +659,29 @@ question qu'on ne peut pas déduire.
 * `bonjour` (recopie) et la logique à cinq tokens restent les deux échecs nommés ;
 * le corpus est synthétique (41 questions, 60 symboles actifs sur 316) : il dit
   ce que le cerveau fait d'un savoir net, pas ce qu'il fera d'un dialogue réel.
+
+---
+
+## Le comptoir de transcription (S21)
+
+Ce que coûte — et ce que rend — l'écriture d'une carte vérifiée dans un
+cerveau à deux régions. Tout est mesuré sur 3 semences ; les fichiers sont
+dans `data/lab/s21/`.
+
+| | valeur |
+|---|---|
+| paramètres lus (S20) | **49 742 / 49 742** (100 %) |
+| connexions utiles placées | **876 / 876** |
+| arêtes écrites | **131** (densité 9.96 % lente / 5.03 % rapide) |
+| nœuds écrits / vérifiés | **13 / 13** |
+| décisions reproduites | **40769 / 49071** (**83.08 %**) |
+| après réécriture du nœud déviant | 40708 / 49071 (`82.96 %`) |
+| faits tenus par le transcrit (A+B) | **1311 / 2 000** |
+| zone A / B / C du transcrit | 66.8 % / 60.5 % / 69.7 % |
+| faits par million de poids | **2795,6** (468952 paramètres, contre 9 265,6 pour le plat S18) |
+
+La progression publique, dans l'ordre de la discipline FlyWire : lire (S20 :
+100 %), écrire (S21 : 876/876 connexions, 13 nœuds), vérifier (83,1 % des
+16 357 décisions), puis seulement faire vivre (D3/D4, §5 du rapport). La
+marche qui manque est nommée : **17 % de la carte ne passe pas dans le
+receveur**, et la vie réécrit l'écrit en cinq pas.

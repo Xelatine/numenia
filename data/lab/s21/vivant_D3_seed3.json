@@ -1,0 +1,118 @@
+{
+  "seed": 3,
+  "top1": {
+    "A": 0.7288,
+    "B": 0.65,
+    "C": 0.7725
+  },
+  "n": {
+    "A": 1600,
+    "B": 400,
+    "C": 400
+  },
+  "par_type": {
+    "A/R": 0.7949,
+    "A/C": 0.777,
+    "A/A": 0.3696,
+    "A/T": 0.4821,
+    "B/R": 0.7248,
+    "B/A": 0.0625,
+    "B/T": 0.5,
+    "C/C": 0.7725
+  },
+  "par_copie": {
+    "A/copie": 0.9139,
+    "A/gabarit": 0.6095,
+    "B/gabarit": 0.5142,
+    "B/copie": 0.8693,
+    "C/gabarit": 0.662,
+    "C/copie": 0.8984
+  },
+  "erreurs": [
+    {
+      "zone": "A",
+      "type": "R",
+      "contexte": "où est le père ? dans le jardin. et il",
+      "attendu": "mange",
+      "predit_id": 306
+    },
+    {
+      "zone": "A",
+      "type": "R",
+      "contexte": "où est le",
+      "attendu": "père",
+      "predit_id": 225
+    },
+    {
+      "zone": "A",
+      "type": "R",
+      "contexte": "où est le",
+      "attendu": "père",
+      "predit_id": 225
+    },
+    {
+      "zone": "A",
+      "type": "R",
+      "contexte": "où est le père ? dans la",
+      "attendu": "mer.",
+      "predit_id": 95
+    },
+    {
+      "zone": "A",
+      "type": "R",
+      "contexte": "où est le père ? dans la",
+      "attendu": "rivière.",
+      "predit_id": 95
+    },
+    {
+      "zone": "A",
+      "type": "R",
+      "contexte": "? dans la rivière. qui nage dans la rivière. ? le",
+      "attendu": "père.",
+      "predit_id": 180
+    }
+  ],
+  "pool": 64,
+  "aretes": 540,
+  "secondes": 478.2,
+  "entrainement": {
+    "final_val": 0.9967,
+    "best_val": 0.9881,
+    "edge_deaths": 540,
+    "births": 938,
+    "perturbations": 0,
+    "memoire": 64,
+    "courbe": [
+      {
+        "step": 400,
+        "loss": 1.6683,
+        "val": 1.385,
+        "pool": 64,
+        "edges": 540,
+        "ce": 1.6683,
+        "kl": null,
+        "align": null
+      },
+      {
+        "step": 600,
+        "loss": 1.2704,
+        "val": 1.1098,
+        "pool": 64,
+        "edges": 540,
+        "ce": 1.2704,
+        "kl": null,
+        "align": null
+      },
+      {
+        "step": 800,
+        "loss": 1.0089,
+        "val": 0.9881,
+        "pool": 64,
+        "edges": 540,
+        "ce": 1.0089,
+        "kl": null,
+        "align": null
+      }
+    ]
+  }
+}
