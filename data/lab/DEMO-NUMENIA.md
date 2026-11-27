@@ -685,3 +685,59 @@ La progression publique, dans l'ordre de la discipline FlyWire : lire (S20 :
 16 357 décisions), puis seulement faire vivre (D3/D4, §5 du rapport). La
 marche qui manque est nommée : **17 % de la carte ne passe pas dans le
 receveur**, et la vie réécrit l'écrit en cinq pas.
+---
+
+## La transcription close (S22) — 16 357 / 16 357
+
+Le déficit de S21 était de 16,9 %, concentré sur l'arithmétique. La session l'a
+fermé — et a dû publier, avant de le fêter, ce que le chiffre vaut.
+
+**Le professeur de S18 n'a aucun poids.** Son fichier le dit : *oracle, fichier
+de réponses, top-k + entropie*. Il n'y a ni couche, ni attention, ni MLP à
+tracer : le chemin d'une décision, pour une table, c'est **son support** — les
+positions du corpus qui l'ont votée. Ce support est reconstruit et rejoué :
+
+| | valeur |
+|---|---|
+| paramètres du professeur | **0** |
+| décisions tracées, chacune avec son support | **16 357** |
+| décisions rejouées depuis leur support seul | **16 357 / 16 357** (sans tolérance) |
+| circuits distincts (suffixe suffisant + successeur) | **4 972** (3,29 décisions par circuit) |
+| décisions répondues par une règle plus courte que le préfixe | **8 887 (54,3 %)** |
+| circuits copiés dans le cerveau | **4 972 / 4 972**, sur **56 nœuds-relais** |
+| arêtes ajoutées par la copie | **0** |
+| règle calculatoire énoncée | **1** (somme de deux nombres), 0 paramètre |
+| **décisions reproduites** | **16 357 / 16 357** — argmax **et** logits, erreur **0,0** |
+| arithmétique jamais vue (zone B) | tête 0,0 % → **100,0 %** avec la règle |
+| faits tenus — tête seule / hybride | 66,8 · 60,5 · 69,7 → **77,5 · 70,2 · 79,2** |
+| rétention à 900 pas de vie (cerveau plastique) | **71,7 % nu / 73,2 % protégé** (critère 95 % : non atteint) |
+| **le 100 % à 900 pas** | **16 357 / 16 357**, sur 3 semences, dans les deux bras |
+
+Trois choses que ce tableau dit, et qu'il ne dit pas :
+
+1. **le 100 % est une copie**, pas une reconstruction. 4 972 circuits portent la
+   distribution du professeur ; quand le même suffixe revient, la copie rend
+   cette distribution. Le critère E3 (« 16 357/16 357 argmax ET logits ») est
+   atteint exactement, et il est atteint *parce que* E1 demandait de copier ;
+2. **ce que la copie ne savait pas faire, la règle le fait** : une somme jamais
+   vue passe de 0 % à 100 %. Le couple hybride ne mémorise pas, il calcule ;
+3. **le 100 % survit à 900 pas parce qu'il n'est pas dans les poids.** La partie
+   reconstruite (la tête) dérive : identité 83 → 72 %, mais les faits *montent*
+   de 5 points — la vie échange la fidélité contre la compétence. Protéger les
+   arêtes portantes (92 % du câblage !) n'achète que 1,6 point.
+
+### L'interface, cette fois
+
+Le chat de S22 parle en flux continu : **p, millisecondes et route** par token,
+retour arrière sous p < 0,25, refus nommant la région muette. Il produit une
+page, et la page est capturée — le manque consigné trois fois est clos :
+
+![Capture d'écran du chat S22](s22/capture-chat.png)
+
+Six tours réels (`data/lab/s22/chat_session.json`) : `où est le père ?` →
+`dans la chambre.` (3 circuits), `sept et huit ?` → `quinze` (règle, p = 1,00),
+`où est la licorne ?` → `je ne sais pas` (muet en lente **et** rapide).
+
+**Ce qui reste ouvert** : la consolidation (95 % non atteint), le rejeu varié
+K4 (non fait), le 3B (0 %, hors mémoire), le plancher de règle dans `motor.rs`
+et le contrat de tolérance Rust — inchangés.

@@ -1,0 +1,313 @@
+{
+  "schema": "numenia.s22.trace/1",
+  "professeur": {
+    "poids": 0,
+    "nature": "oracle : comptage de successeurs sur le flux du corpus",
+    "declare_par": "data/lab/s18/professeur.json -> canal",
+    "attention": 0,
+    "couches": 0,
+    "dimensions_mlp": 0,
+    "consequence": "il n'y a pas de chemin de calcul neuronal a extraire ; le chemin d'une decision est son support corpus"
+  },
+  "corpus": {
+    "lignes": 829,
+    "lignes_vues": 665,
+    "tokens": 9649
+  },
+  "C1_chemins": {
+    "fichier": "data/lab/s22/chemins_decisions.json",
+    "decisions": 16357
+  },
+  "C2_validation": {
+    "comparaisons": 16357,
+    "rejouees": 16357,
+    "taux": 1.0,
+    "sans_support": 0,
+    "verdict": "le trace rejoue : chaque distribution se recompte depuis son support, terme a terme"
+  },
+  "C3_circuits": {
+    "decisions": 16357,
+    "circuits_distincts": 4972,
+    "compression": 3.2898,
+    "decisions_par_regle_plus_courte": 8887,
+    "part_par_regle_plus_courte": 0.5433,
+    "prefixe_longueur_moyenne": 6.0,
+    "circuits_de_longueur_1_ou_2": 522,
+    "decisions_couvertes_par_un_circuit_partage": 13465,
+    "circuits_partages": 2080,
+    "reutilisation_histogramme": {
+      "1": 2892,
+      "2": 783,
+      "3": 361,
+      "4": 286,
+      "5": 165,
+      "6": 114,
+      "7": 50,
+      "8": 22,
+      "9": 10,
+      "10": 15,
+      "11": 14,
+      "12": 27,
+      "13": 22,
+      "14": 19,
+      "15": 15,
+      "16": 9,
+      "17": 11,
+      "18": 3,
+      "19": 7,
+      "20": 7,
+      "21": 12,
+      "22": 14,
+      "23": 9,
+      "24": 23,
+      "25": 16,
+      "26": 1,
+      "27": 7,
+      "28": 11,
+      "29": 3,
+      "30": 6,
+      "32": 2,
+      "33": 2,
+      "34": 2,
+      "35": 1,
+      "36": 1,
+      "37": 2,
+      "38": 1,
+      "39": 1,
+      "40": 1,
+      "43": 1,
+      "45": 2,
+      "49": 2,
+      "50": 1,
+      "55": 4,
+      "56": 4,
+      "57": 1,
+      "59": 1,
+      "69": 1,
+      "71": 1,
+      "105": 1,
+      "133": 1,
+      "184": 1,
+      "192": 1,
+      "217": 1,
+      "253": 1,
+      "450": 1
+    },
+    "longueur_suffixe_histogramme": {
+      "1": 2793,
+      "2": 4016,
+      "3": 2392,
+      "4": 1741,
+      "5": 1905,
+      "6": 1564,
+      "7": 825,
+      "8": 402,
+      "9": 334,
+      "10": 206,
+      "11": 179
+    },
+    "longueur_suffixe_moyenne": 3.662,
+    "par_type": {
+      "A": {
+        "1": 48,
+        "2": 217,
+        "3": 163,
+        "4": 67,
+        "5": 11
+      },
+      "C": {
+        "1": 598,
+        "2": 902,
+        "3": 603,
+        "4": 497,
+        "5": 467,
+        "6": 308,
+        "7": 261,
+        "8": 151,
+        "9": 108,
+        "10": 78,
+        "11": 64
+      },
+      "R": {
+        "1": 1493,
+        "2": 2291,
+        "3": 1423,
+        "4": 1028,
+        "5": 1028,
+        "6": 530,
+        "7": 559,
+        "8": 243,
+        "9": 215,
+        "10": 128,
+        "11": 115
+      },
+      "T": {
+        "1": 654,
+        "2": 606,
+        "3": 203,
+        "4": 149,
+        "5": 399,
+        "6": 726,
+        "7": 5,
+        "8": 8,
+        "9": 11
+      }
+    },
+    "top_partages": [
+      {
+        "circuit": "214>2",
+        "decisions": 450,
+        "suffixe": [
+          "quand"
+        ],
+        "successeur": "?",
+        "types": {
+          "T": 450
+        }
+      },
+      {
+        "circuit": "255>129",
+        "decisions": 253,
+        "suffixe": [
+          "sous"
+        ],
+        "successeur": "la",
+        "types": {
+          "R": 174,
+          "C": 79
+        }
+      },
+      {
+        "circuit": "2>61",
+        "decisions": 217,
+        "suffixe": [
+          "?"
+        ],
+        "successeur": "dans",
+        "types": {
+          "R": 108,
+          "C": 50,
+          "A": 9,
+          "T": 50
+        }
+      },
+      {
+        "circuit": "258>129",
+        "decisions": 192,
+        "suffixe": [
+          "sur"
+        ],
+        "successeur": "la",
+        "types": {
+          "R": 192
+        }
+      },
+      {
+        "circuit": "129>262",
+        "decisions": 184,
+        "suffixe": [
+          "la"
+        ],
+        "successeur": "table.",
+        "types": {
+          "R": 112,
+          "C": 50,
+          "A": 1,
+          "T": 21
+        }
+      },
+      {
+        "circuit": "132>122",
+        "decisions": 133,
+        "suffixe": [
+          "le"
+        ],
+        "successeur": "jardin.",
+        "types": {
+          "R": 68,
+          "C": 36,
+          "T": 29
+        }
+      },
+      {
+        "circuit": "181>76",
+        "decisions": 105,
+        "suffixe": [
+          "où"
+        ],
+        "successeur": "est",
+        "types": {
+          "R": 70,
+          "C": 35
+        }
+      },
+      {
+        "circuit": "2,61>129",
+        "decisions": 71,
+        "suffixe": [
+          "?",
+          "dans"
+        ],
+        "successeur": "la",
+        "types": {
+          "R": 49,
+          "C": 22
+        }
+      },
+      {
+        "circuit": "61>129",
+        "decisions": 69,
+        "suffixe": [
+          "dans"
+        ],
+        "successeur": "la",
+        "types": {
+          "R": 49,
+          "C": 20
+        }
+      },
+      {
+        "circuit": "77>117",
+        "decisions": 59,
+        "suffixe": [
+          "et"
+        ],
+        "successeur": "il",
+        "types": {
+          "R": 34,
+          "C": 11,
+          "A": 14
+        }
+      },
+      {
+        "circuit": "37,77>117",
+        "decisions": 57,
+        "suffixe": [
+          "chambre.",
+          "et"
+        ],
+        "successeur": "il",
+        "types": {
+          "R": 29,
+          "C": 28
+        }
+      },
+      {
+        "circuit": "181,76>132",
+        "decisions": 56,
+        "suffixe": [
+          "où",
+          "est"
+        ],
+        "successeur": "le",
+        "types": {
+          "R": 37,
+          "C": 19
+        }
+      }
+    ],
+    "lecture": "la table se comprime en circuits : 16357 decisions -> 4972 regles (3.29 par circuit), dont 8887 (54.3 %) repondues par une regle plus courte que le prefixe et 522 regles de longueur <= 2"
+  },
+  "limite": "le professeur lourd (3B) reste a 0 % : hors memoire, non trace ; le trace porte sur le professeur cartographie",
+  "secondes": 1.4
+}

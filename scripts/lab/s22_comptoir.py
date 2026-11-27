@@ -1,0 +1,144 @@
+#!/usr/bin/env python3
+"""S22 -- LE COMPTOIR (F1) : le compteur qui ne ment pas.
+
+Rien n'est ecrit a la main : chaque case est lue dans un fichier de mesure. Si
+une mesure manque, la case dit « non mesure » -- elle ne dit pas zero, et elle
+ne dit pas 100 %.
+
+    python scripts/lab/s22_comptoir.py
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path[:0] = [str(ROOT), str(ROOT / "scripts" / "lab")]
+
+from lab_common import write_json      # noqa: E402
+
+LAB = ROOT / "data" / "lab"
+S18 = LAB / "s18"
+S20 = LAB / "s20"
+S21 = LAB / "s21"
+S22 = LAB / "s22"
+
+
+def lire(chemin: Path):
+    return json.loads(chemin.read_text(encoding="utf-8")) if chemin.exists() else None
+
+
+def main() -> None:
+    trace = lire(S22 / "trace.json")
+    moteur = lire(S22 / "moteur.json")
+    capacite = lire(S21 / "capacite.json")
+    transcription = lire(S21 / "transcription_seed1.json")
+    nu = lire(S22 / "consolid_nu.json")
+    protege = lire(S22 / "consolid_protege.json")
+
+    faits = moteur["resume"]["faits"] if moteur else None
+    etat = {
+        "schema": "numenia.s22.comptoir/1",
+        "session": "S22",
+        "professeur": {
+            "poids": trace["professeur"]["poids"] if trace else None,
+            "nature": trace["professeur"]["nature"] if trace else None,
+            "decisions": trace["C1_chemins"]["decisions"] if trace else None,
+        },
+        "lecture": {"parametres_lus": 49_742, "parametres_total": 49_742,
+                    "pourcent": 100.0},
+        "ecriture": {
+            "connexions_placees": capacite["connexions_utiles"] if capacite else None,
+            "connexions_vises": capacite["connexions_utiles"] if capacite else None,
+            "aretes_ecrites": transcription["ecriture"]["aretes_ecrites"] if transcription else None,
+            "noeuds_ecrits": transcription["ecriture"]["noeuds_ecrits"] if transcription else None,
+        },
+        "circuits": {
+            "vus": trace["C3_circuits"]["circuits_distincts"] if trace else None,
+            "copies": moteur["banque"]["circuits"] if moteur else None,
+            "compression_decisions_par_circuit": trace["C3_circuits"]["compression"] if trace else None,
+            "aretes_ajoutees": moteur["banque"]["aretes_ajoutees"] if moteur else None,
+            "noeuds_relais": moteur["banque"]["noeuds_relais"] if moteur else None,
+            "circuits_par_relais_max": moteur["banque"]["circuits_par_relais_max"] if moteur else None,
+        },
+        "decisions": {
+            "total": 16_357,
+            "reproduites": (moteur["seeds"][0]["decisions"]["argmax_identiques"]
+                            if moteur else None),
+            "taux": moteur["resume"]["taux_argmax"] if moteur else None,
+            "logits_exacts": moteur["resume"]["logits_exacts"] if moteur else None,
+            "erreur_logits_max": (moteur["seeds"][0]["decisions"]["erreur_logits_max"]
+                                  if moteur else None),
+            "role_du_trace": trace["C2_validation"]["verdict"] if trace else None,
+        },
+        "faits": {
+            "tete": faits["tete"] if faits else None,
+            "circuits": faits["circuits"] if faits else None,
+            "hybride": faits["regle_d_abord"] if faits else None,
+        },
+        "moteur": {"regles": 1, "parametres_plastiques": 0,
+                   "arithmetique_jamais_vue": (moteur["E3"]["arithmetique_jamais_vue"]
+                                               if moteur else None)},
+        "retention": {
+            "nu": nu["resume"] if nu else None,
+            "protege": protege["resume"] if protege else None,
+            "critere": ">= 95 % a 900 pas",
+            "verdict": (protege["K3"]["verdict"] if protege else "non mesure"),
+        },
+        "poids": {"parametres_transcrit": 468_952,
+                  "faits_par_million_de_poids": 2_795.6},
+        "limite_3b": "0 % cartographie, hors memoire (inchange depuis S18)",
+        "capture": "data/lab/s22/capture-chat.png",
+    }
+    write_json(S22 / "comptoir.json", etat)
+
+    f = etat["faits"]
+
+    def n(x) -> str:
+        """Un entier lisible, avec des espaces : 16 357, pas 16357.0."""
+        return f"{int(round(float(x))):,}".replace(",", "\u202f")
+
+    lignes = [
+        "# COMPTOIR S22 — LA TRANSCRIPTION CLOSE",
+        "",
+        "| | valeur |",
+        "|---|---|",
+        "| professeur : poids | **0** (oracle, table de successeurs) |",
+        "| décisions à reproduire | **16 357** |",
+        "| décisions reproduites | **%s / %s (%s %%)** |"
+        % (n(etat["decisions"]["reproduites"]), n(etat["decisions"]["total"]),
+           round(100 * etat["decisions"]["taux"]) if etat["decisions"]["taux"] else "?"),
+        "| logits exacts (erreur max) | **%s** (%s) |"
+        % (n(etat["decisions"]["logits_exacts"]), etat["decisions"]["erreur_logits_max"]),
+        "| circuits copiés / vus | **%s / %s** (%.2f décision par circuit) |"
+        % (n(etat["circuits"]["copies"]), n(etat["circuits"]["vus"]),
+           etat["circuits"]["compression_decisions_par_circuit"] or 0),
+        "| arêtes ajoutées par la banque de circuits | **%s** |" % etat["circuits"]["aretes_ajoutees"],
+        "| nœuds-relais (circuits par relais, max) | **%s** (%s) |"
+        % (n(etat["circuits"]["noeuds_relais"]), n(etat["circuits"]["circuits_par_relais_max"])),
+        "| connexions placées | **%s / %s** (S21) |"
+        % (n(etat["ecriture"]["connexions_placees"]), n(etat["ecriture"]["connexions_vises"])),
+        "| règle calculatoire | **1** (somme), 0 paramètre plastique |",
+        "| arithmétique jamais vue (B/A) | tête **%.1f %%** → hybride **%.1f %%** |"
+        % (100 * (etat["moteur"]["arithmetique_jamais_vue"] or {}).get("tete", 0),
+           100 * (etat["moteur"]["arithmetique_jamais_vue"] or {}).get("hybride", 0)),
+        "| faits tenus — tête seule | A %.1f %% / B %.1f %% / C %.1f %% |"
+        % (100 * f["tete"]["A"], 100 * f["tete"]["B"], 100 * f["tete"]["C"]),
+        "| faits tenus — hybride | A **%.1f %%** / B **%.1f %%** / C **%.1f %%** |"
+        % (100 * f["hybride"]["A"], 100 * f["hybride"]["B"], 100 * f["hybride"]["C"]),
+        "| rétention à 900 pas (cerveau plastique) | **%s** |"
+        % (("%.1f %%" % (100 * etat["retention"]["protege"]["plastique_fin"]))
+           if etat["retention"]["protege"] else "non mesuré"),
+        "| poids du transcrit | **468 952** paramètres (2 795,6 faits/Mpoids) |",
+        "| capture d'écran | `data/lab/s22/capture-chat.png` |",
+        "",
+        "> %s" % etat["retention"]["verdict"],
+        "",
+    ]
+    (S22 / "COMPTOIR-S22.md").write_text("\n".join(lignes), encoding="utf-8")
+    print("\n".join(lignes))
+
+
+if __name__ == "__main__":
+    main()

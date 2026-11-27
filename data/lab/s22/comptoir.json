@@ -1,0 +1,105 @@
+{
+  "schema": "numenia.s22.comptoir/1",
+  "session": "S22",
+  "professeur": {
+    "poids": 0,
+    "nature": "oracle : comptage de successeurs sur le flux du corpus",
+    "decisions": 16357
+  },
+  "lecture": {
+    "parametres_lus": 49742,
+    "parametres_total": 49742,
+    "pourcent": 100.0
+  },
+  "ecriture": {
+    "connexions_placees": 876,
+    "connexions_vises": 876,
+    "aretes_ecrites": 131,
+    "noeuds_ecrits": 13
+  },
+  "circuits": {
+    "vus": 4972,
+    "copies": 4972,
+    "compression_decisions_par_circuit": 3.2898,
+    "aretes_ajoutees": 0,
+    "noeuds_relais": 56,
+    "circuits_par_relais_max": 137
+  },
+  "decisions": {
+    "total": 16357,
+    "reproduites": 16357,
+    "taux": 1.0,
+    "logits_exacts": 16357.0,
+    "erreur_logits_max": 0.0,
+    "role_du_trace": "le trace rejoue : chaque distribution se recompte depuis son support, terme a terme"
+  },
+  "faits": {
+    "tete": {
+      "A": 0.6681,
+      "B": 0.605,
+      "C": 0.6967
+    },
+    "circuits": {
+      "A": 0.775,
+      "B": 0.6625,
+      "C": 0.7925
+    },
+    "hybride": {
+      "A": 0.775,
+      "B": 0.7025,
+      "C": 0.7925
+    }
+  },
+  "moteur": {
+    "regles": 1,
+    "parametres_plastiques": 0,
+    "arithmetique_jamais_vue": {
+      "tete": 0.0,
+      "hybride": 1.0
+    }
+  },
+  "retention": {
+    "nu": {
+      "plastique_pas0": 0.8342,
+      "plastique_fin": 0.7165,
+      "hybride_fin": 1.0,
+      "faits_fin": {
+        "A": 0.775,
+        "B": 0.7025,
+        "C": 0.7925
+      },
+      "courbe": {
+        "0": 0.8342,
+        "100": 0.6027,
+        "300": 0.686,
+        "600": 0.7285,
+        "900": 0.7121
+      }
+    },
+    "protege": {
+      "plastique_pas0": 0.8342,
+      "plastique_fin": 0.7323,
+      "hybride_fin": 1.0,
+      "faits_fin": {
+        "A": 0.775,
+        "B": 0.7025,
+        "C": 0.7925
+      },
+      "courbe": {
+        "0": 0.8342,
+        "100": 0.5981,
+        "300": 0.6481,
+        "600": 0.7121,
+        "900": 0.7328
+      }
+    },
+    "critere": ">= 95 % a 900 pas",
+    "verdict": "la consolidation ne suffit pas : 73.2 % retenu (protection de 600 pas, relachement jusqu'a 900)"
+  },
+  "poids": {
+    "parametres_transcrit": 468952,
+    "faits_par_million_de_poids": 2795.6
+  },
+  "limite_3b": "0 % cartographie, hors memoire (inchange depuis S18)",
+  "capture": "data/lab/s22/capture-chat.png"
+}
