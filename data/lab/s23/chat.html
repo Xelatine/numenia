@@ -15,34 +15,39 @@
  .tour{border:1px solid var(--ligne);border-radius:10px;margin:0 0 16px;overflow:hidden}
  .q{background:#111823;padding:11px 16px;border-bottom:1px solid var(--ligne)}
  .q b{color:var(--dim);font-weight:400;margin-right:10px}
- .a{padding:13px 16px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+ .a{padding:11px 16px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+ .a + .a{border-top:1px dashed var(--ligne)}
  .mot{font-size:15px}
  .etiquette{font-size:10.5px;border:1px solid var(--ligne);border-radius:20px;
             padding:1px 8px;color:var(--dim)}
+ .seed{min-width:64px;text-align:center;border-color:#233043}
  .copie{color:var(--copie);border-color:#1d3a26}
  .regle{color:var(--regle);border-color:#3d3115}
  .tete{color:var(--tete);border-color:#17304d}
  .refus{color:var(--refus);border-color:#3d1515}
  .nm{color:var(--dim);font-size:11.5px;margin-left:auto}
- .note{color:var(--dim);font-size:11.5px;padding:0 16px 12px}
+ .note{color:var(--dim);font-size:11.5px;padding:9px 16px 12px;
+       border-top:1px solid var(--ligne)}
  .pied{color:var(--dim);font-size:11.5px;border-top:1px solid var(--ligne);
-       margin-top:22px;padding-top:12px}
- table{border-collapse:collapse;font-size:12px;margin-top:8px}
+       margin-top:22px;padding-top:12px;line-height:1.7}
+ .pied b{color:var(--fg);font-weight:400}
+ table{border-collapse:collapse;font-size:12px;margin:8px 0}
  td,th{border:1px solid var(--ligne);padding:4px 9px;text-align:left}
  th{color:var(--dim);font-weight:400}
+ td.n{text-align:right}
 </style></head><body>
 <header>
  <h1>NUMENIA <span>· S23 · le correspondant</span></h1>
  <div class="sous">format [Q] ... [R] ... · la reponse du professeur, pas une continuation
-  · seed 1 · 28/11/2026 12:26</div>
+  · 3 traductions · 28/11/2026 21:23</div>
 </header>
 <main>
-<div class="tour"><div class="q"><b>vous</b>salut</div><div class="a"><span class="mot">salut comment va le chat.</span><span class="etiquette copie">copie</span><span class="nm">0.0 ms</span></div><div class="note"></div></div>
-<div class="tour"><div class="q"><b>vous</b>où est le chat ?</div><div class="a"><span class="mot">dans la chambre.</span><span class="etiquette copie">copie</span><span class="nm">0.0 ms</span></div><div class="note"></div></div>
-<div class="tour"><div class="q"><b>vous</b>et il lit où ?</div><div class="a"><span class="mot">dans la chambre.</span><span class="etiquette regle">regle</span><span class="nm">0.0 ms · reprend « le chat »</span></div><div class="note">lieu_verbe(le chat)</div></div>
-<div class="tour"><div class="q"><b>vous</b>sept et huit ?</div><div class="a"><span class="mot">quinze</span><span class="etiquette copie">copie</span><span class="nm">0.0 ms</span></div><div class="note"></div></div>
-<div class="tour"><div class="q"><b>vous</b>où est la licorne ?</div><div class="a"><span class="mot">je ne sais pas</span><span class="etiquette refus">refus</span><span class="nm">0.0 ms</span></div><div class="note">mot(s) hors vocabulaire : licorne ; regions muettes · mots hors couverture : licorne</div></div>
+<div class="tour"><div class="q"><b>vous</b>salut</div><div class="a"><span class="etiquette seed">seed 1</span><span class="mot">salut comment va le chat.</span><span class="etiquette copie">copie</span><span class="nm">0.0 ms</span></div><div class="a"><span class="etiquette seed">seed 2</span><span class="mot">salut comment va le chat.</span><span class="etiquette copie">copie</span><span class="nm">0.0 ms</span></div><div class="a"><span class="etiquette seed">seed 3</span><span class="mot">salut comment va le chat.</span><span class="etiquette copie">copie</span><span class="nm">0.0 ms</span></div><div class="note">les 3 traductions repondent la meme chose</div></div>
+<div class="tour"><div class="q"><b>vous</b>où est le chat ?</div><div class="a"><span class="etiquette seed">seed 1</span><span class="mot">dans la chambre.</span><span class="etiquette copie">copie</span><span class="nm">0.0 ms</span></div><div class="a"><span class="etiquette seed">seed 2</span><span class="mot">dans la chambre.</span><span class="etiquette copie">copie</span><span class="nm">0.0 ms</span></div><div class="a"><span class="etiquette seed">seed 3</span><span class="mot">dans la chambre.</span><span class="etiquette copie">copie</span><span class="nm">0.0 ms</span></div><div class="note">les 3 traductions repondent la meme chose</div></div>
+<div class="tour"><div class="q"><b>vous</b>et il lit où ?</div><div class="a"><span class="etiquette seed">seed 1</span><span class="mot">dans la chambre.</span><span class="etiquette regle">regle</span><span class="nm">0.0 ms</span></div><div class="a"><span class="etiquette seed">seed 2</span><span class="mot">dans la chambre.</span><span class="etiquette regle">regle</span><span class="nm">0.0 ms</span></div><div class="a"><span class="etiquette seed">seed 3</span><span class="mot">dans la chambre.</span><span class="etiquette regle">regle</span><span class="nm">0.0 ms</span></div><div class="note">lieu_verbe(le chat) · reprend « le chat » · les 3 traductions repondent la meme chose</div></div>
+<div class="tour"><div class="q"><b>vous</b>sept et huit ?</div><div class="a"><span class="etiquette seed">seed 1</span><span class="mot">quinze</span><span class="etiquette copie">copie</span><span class="nm">0.0 ms</span></div><div class="a"><span class="etiquette seed">seed 2</span><span class="mot">quinze</span><span class="etiquette copie">copie</span><span class="nm">0.0 ms</span></div><div class="a"><span class="etiquette seed">seed 3</span><span class="mot">quinze</span><span class="etiquette copie">copie</span><span class="nm">0.0 ms</span></div><div class="note">les 3 traductions repondent la meme chose</div></div>
+<div class="tour"><div class="q"><b>vous</b>où est la licorne ?</div><div class="a"><span class="etiquette seed">seed 1</span><span class="mot">je ne sais pas</span><span class="etiquette refus">refus</span><span class="nm">0.0 ms</span></div><div class="a"><span class="etiquette seed">seed 2</span><span class="mot">je ne sais pas</span><span class="etiquette refus">refus</span><span class="nm">0.0 ms</span></div><div class="a"><span class="etiquette seed">seed 3</span><span class="mot">je ne sais pas</span><span class="etiquette refus">refus</span><span class="nm">0.0 ms</span></div><div class="note">mot(s) hors vocabulaire : licorne ; regions muettes · les 3 traductions repondent la meme chose</div></div>
 <div class="pied">
- <b>Deux compteurs, jamais confondus.</b><table><tr><th>tache</th><th>chiffre</th><th>ce que c'est</th></tr><tr><td>continuation (S22)</td><td>16 357 / 16 357</td><td>decisions de continuation transcrites, argmax + logits</td></tr><tr><td>conversation (S23)</td><td>A-qr 100.0 % · B-qr 90.8 % · refus 100.0 %</td><td>paires tenues a part : copie exacte, reformulation, refus honnete</td></tr></table><div style='margin-top:8px'>Tete seule sur A-qr : 11.0 %. Le 100 % de continuation ne dit rien de la conversation, et ce chiffre-ci ne dit rien de la continuation.</div>
+ <b>Ce que chaque traduction rend, mesure sur les 298 paires (S23).</b><table><tr><th>traduction</th><th>A-qr copie</th><th>A-qr hors copie</th><th>B-qr</th><th>refus</th><th>tete seule</th></tr><tr><td>seed 1</td><td class='n'>100.0 % (143/143)</td><td class='n'>100.0 % (32/32)</td><td class='n'>90.8 % (108/119)</td><td class='n'>100.0 % (4/4)</td><td class='n'>10.5 %</td></tr><tr><td>seed 2</td><td class='n'>100.0 % (143/143)</td><td class='n'>100.0 % (32/32)</td><td class='n'>90.8 % (108/119)</td><td class='n'>100.0 % (4/4)</td><td class='n'>9.1 %</td></tr><tr><td>seed 3</td><td class='n'>100.0 % (143/143)</td><td class='n'>100.0 % (32/32)</td><td class='n'>90.8 % (108/119)</td><td class='n'>100.0 % (4/4)</td><td class='n'>13.3 %</td></tr></table><div>La <b>tete seule</b> — sans copie ni regle — va de 9.1 % a 13.3 % selon la traduction : c'est elle qui montre que les poids n'ont pas appris a repondre, et que ce sont la table et les regles qui repondent.</div><div>Effectifs lus dans <code>oracle-qr.json</code> et recoupes avec <code>juge.json</code> : 143 + 32 + 119 + 4 = 298 questions.</div><div>Le compteur de <b>continuation</b> (S22, 16 357/16 357) reste au comptoir, nomme : il ne mesure pas cette conversation (loi 9).</div>
 </div>
 </main></body></html>

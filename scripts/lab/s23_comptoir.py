@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import json
 import sys
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -35,12 +36,56 @@ def lire(chemin: Path) -> dict | None:
     return json.loads(chemin.read_text(encoding="utf-8")) if chemin.exists() else None
 
 
+def effectifs(juge: dict, oracle: dict) -> dict[str, int]:
+    """Les n se lisent dans les artefacts, jamais dans ce fichier.
+
+    `oracle-qr.json` porte une ligne par question : c'est le corpus.
+    `juge.json` porte ce que le juge a note pour chaque zone. On lit les deux
+    et on leve au moindre ecart : un compteur qui publie un n que le corpus
+    contredit est un compteur qui ment.
+    """
+    reponses = oracle["reponses"]
+    zones = Counter((r["zone"], r["split"]) for r in reponses)
+    n = {
+        "A_qr_copie": zones[("A-qr", "vue")],
+        "A_qr_hors_copie": zones[("A-qr", "tenue")],
+        "B_qr": zones[("B-qr", "vue")],
+        "refus": zones[("refus", "refus")],
+    }
+    conc = oracle["concordance"]
+    seed = juge["seeds"][0] if juge.get("seeds") else {}
+    verifs = [
+        ("A-qr, concordance de l'oracle", conc["A-qr"]["n"],
+         n["A_qr_copie"] + n["A_qr_hors_copie"]),
+        ("B-qr, concordance de l'oracle", conc["B-qr"]["n"], n["B_qr"]),
+        ("refus, concordance de l'oracle", conc["refus"]["n"], n["refus"]),
+        ("appels de l'oracle", oracle["appels"], len(reponses)),
+        ("somme des zones", len(reponses), sum(n.values())),
+    ]
+    if seed:
+        for cle in n:
+            verifs.append(("%s, note du juge" % cle, seed[cle]["n"], n[cle]))
+        verifs.append(("tete_seule, note du juge", seed["tete_seule"]["n"],
+                       n["A_qr_copie"]))
+    ecarts = ["  %s : %r != %r" % (nom, gauche, droite)
+              for nom, gauche, droite in verifs if gauche != droite]
+    if ecarts:
+        raise SystemExit(
+            "effectifs incoherents : le compteur refuse de publier un n que le "
+            "corpus contredit\n" + "\n".join(ecarts)
+        )
+    return n
+
+
 def main() -> None:
     juge = lire(S23 / "juge.json")
     oracle = lire(S23 / "oracle-qr.json")
     s22 = lire(S22 / "comptoir.json")
     if juge is None:
         raise SystemExit("juge.json absent : lancer s23_cerveau.py d'abord")
+    if oracle is None:
+        raise SystemExit("oracle-qr.json absent : lancer s23_oracle.py d'abord")
+    n = effectifs(juge, oracle)
     r = juge["resume"]
     dec = (s22 or {}).get("decisions", {})
     etat = {
@@ -55,15 +100,17 @@ def main() -> None:
         "conversation": {
             "A_qr_copie": r["A_qr_copie"], "A_qr_hors_copie": r["A_qr_hors_copie"],
             "B_qr": r["B_qr"], "refus": r["refus"],
-            "paires_tenues_a_part": sum(
-                v["n"] for k, v in juge["seeds"][0]["B_qr"]["par_zone"].items()
-                if k.startswith("B-qr")) if juge.get("seeds") else 0,
+            "paires_tenues_a_part": n["B_qr"],
         },
-        "A_qr_copie": {"taux": r["A_qr_copie"], "n": 143},
-        "A_qr_hors_copie": {"taux": r["A_qr_hors_copie"], "n": 32},
-        "B_qr": {"taux": r["B_qr"], "n": 119},
-        "refus": {"taux": r["refus"], "n": 4},
-        "tete_seule": {"taux": r["tete_seule"], "n": 143},
+        "effectifs": {
+            "source": "lignes de oracle-qr.json, recoupees avec juge.json",
+            "n": n,
+        },
+        "A_qr_copie": {"taux": r["A_qr_copie"], "n": n["A_qr_copie"]},
+        "A_qr_hors_copie": {"taux": r["A_qr_hors_copie"], "n": n["A_qr_hors_copie"]},
+        "B_qr": {"taux": r["B_qr"], "n": n["B_qr"]},
+        "refus": {"taux": r["refus"], "n": n["refus"]},
+        "tete_seule": {"taux": r["tete_seule"], "n": n["A_qr_copie"]},
         "oracle": {
             "modele": (oracle or {}).get("modele"), "mode": (oracle or {}).get("mode"),
             "concordance": (oracle or {}).get("concordance"),
@@ -94,16 +141,21 @@ def main() -> None:
         "",
         "| zone | n | exact (reponse du professeur) | tache |",
         "|---|---|---|---|",
-        "| A-qr, question exacte (copie) | 143 | **%.1f %%** | `%s` |"
-        % (100 * r["A_qr_copie"], etat["A_qr_copie"]["tache"]),
-        "| A-qr, entite tenue (hors copie) | 32 | **%.1f %%** de refus correct | `%s` |"
-        % (100 * r["A_qr_hors_copie"], etat["A_qr_hors_copie"]["tache"]),
-        "| B-qr, reformulation jamais vue | 119 | **%.1f %%** | `%s` |"
-        % (100 * r["B_qr"], etat["B_qr"]["tache"]),
-        "| refus, mot hors couverture | 4 | **%.1f %%** | `%s` |"
-        % (100 * r["refus"], etat["refus"]["tache"]),
-        "| tete seule (sans copie ni regle) | 143 | %.1f %% | `%s` |"
-        % (100 * r["tete_seule"], etat["tete_seule"]["tache"]),
+        f"| A-qr, question exacte (copie) | {n['A_qr_copie']} | "
+        f"**{100 * r['A_qr_copie']:.1f} %** | `{etat['A_qr_copie']['tache']}` |",
+        f"| A-qr, entite tenue (hors copie) | {n['A_qr_hors_copie']} | "
+        f"**{100 * r['A_qr_hors_copie']:.1f} %** de refus correct | "
+        f"`{etat['A_qr_hors_copie']['tache']}` |",
+        f"| B-qr, reformulation jamais vue | {n['B_qr']} | "
+        f"**{100 * r['B_qr']:.1f} %** | `{etat['B_qr']['tache']}` |",
+        f"| refus, mot hors couverture | {n['refus']} | "
+        f"**{100 * r['refus']:.1f} %** | `{etat['refus']['tache']}` |",
+        f"| tete seule (sans copie ni regle) | {n['A_qr_copie']} | "
+        f"{100 * r['tete_seule']:.1f} % | `{etat['tete_seule']['tache']}` |",
+        "",
+        f"_Effectifs lus dans `oracle-qr.json` et recoupes avec `juge.json` : "
+        f"{n['A_qr_copie']} + {n['A_qr_hors_copie']} + {n['B_qr']} + {n['refus']} "
+        f"= {sum(n.values())} questions. Un desaccord entre les deux fichiers leve._",
         "",
         "## Le professeur",
         "",

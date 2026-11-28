@@ -18,6 +18,8 @@ Les deux lignes ci-dessous ne s'additionnent pas et ne se remplacent pas.
 | refus, mot hors couverture | 4 | **100.0 %** | `conversation (hors couverture : refus correct)` |
 | tete seule (sans copie ni regle) | 143 | 11.0 % | `conversation (tete seule, sans copie ni regle)` |
 
+_Effectifs lus dans `oracle-qr.json` et recoupes avec `juge.json` : 143 + 32 + 119 + 4 = 298 questions. Un desaccord entre les deux fichiers leve._
+
 ## Le professeur
 
 | | valeur |

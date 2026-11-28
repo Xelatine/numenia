@@ -1,63 +1,201 @@
 {
-  "schema": "numenia.s23.chat/1",
-  "seed": 1,
-  "tours": [
+  "schema": "numenia.s23.chat/2",
+  "messages": [
+    "salut",
+    "où est le chat ?",
+    "et il lit où ?",
+    "sept et huit ?",
+    "où est la licorne ?"
+  ],
+  "traductions": [
     {
-      "message": "salut",
-      "question_effective": "salut ?",
-      "reprise": null,
-      "reponse": "salut comment va le chat.",
-      "route": "copie",
-      "detail": null,
-      "inconnus": [],
-      "raison": null,
-      "ms": 0.02
+      "seed": 1,
+      "fichier": "cerveau_qr_seed1.pt",
+      "tours": [
+        {
+          "message": "salut",
+          "question_effective": "salut ?",
+          "reprise": null,
+          "reponse": "salut comment va le chat.",
+          "route": "copie",
+          "detail": null,
+          "inconnus": [],
+          "raison": null,
+          "ms": 0.02
+        },
+        {
+          "message": "où est le chat ?",
+          "question_effective": "où est le chat ?",
+          "reprise": null,
+          "reponse": "dans la chambre.",
+          "route": "copie",
+          "detail": null,
+          "inconnus": [],
+          "raison": null,
+          "ms": 0.01
+        },
+        {
+          "message": "et il lit où ?",
+          "question_effective": "le chat lit où ?",
+          "reprise": "le chat",
+          "reponse": "dans la chambre.",
+          "route": "regle",
+          "detail": "lieu_verbe(le chat)",
+          "inconnus": [],
+          "raison": null,
+          "ms": 0.02
+        },
+        {
+          "message": "sept et huit ?",
+          "question_effective": "sept et huit ?",
+          "reprise": null,
+          "reponse": "quinze",
+          "route": "copie",
+          "detail": null,
+          "inconnus": [],
+          "raison": null,
+          "ms": 0.01
+        },
+        {
+          "message": "où est la licorne ?",
+          "question_effective": "où est la licorne ?",
+          "reprise": null,
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "detail": null,
+          "inconnus": [
+            "licorne"
+          ],
+          "raison": "mot(s) hors vocabulaire : licorne ; regions muettes",
+          "ms": 0.01
+        }
+      ]
     },
     {
-      "message": "où est le chat ?",
-      "question_effective": "où est le chat ?",
-      "reprise": null,
-      "reponse": "dans la chambre.",
-      "route": "copie",
-      "detail": null,
-      "inconnus": [],
-      "raison": null,
-      "ms": 0.01
+      "seed": 2,
+      "fichier": "cerveau_qr_seed2.pt",
+      "tours": [
+        {
+          "message": "salut",
+          "question_effective": "salut ?",
+          "reprise": null,
+          "reponse": "salut comment va le chat.",
+          "route": "copie",
+          "detail": null,
+          "inconnus": [],
+          "raison": null,
+          "ms": 0.01
+        },
+        {
+          "message": "où est le chat ?",
+          "question_effective": "où est le chat ?",
+          "reprise": null,
+          "reponse": "dans la chambre.",
+          "route": "copie",
+          "detail": null,
+          "inconnus": [],
+          "raison": null,
+          "ms": 0.01
+        },
+        {
+          "message": "et il lit où ?",
+          "question_effective": "le chat lit où ?",
+          "reprise": "le chat",
+          "reponse": "dans la chambre.",
+          "route": "regle",
+          "detail": "lieu_verbe(le chat)",
+          "inconnus": [],
+          "raison": null,
+          "ms": 0.02
+        },
+        {
+          "message": "sept et huit ?",
+          "question_effective": "sept et huit ?",
+          "reprise": null,
+          "reponse": "quinze",
+          "route": "copie",
+          "detail": null,
+          "inconnus": [],
+          "raison": null,
+          "ms": 0.01
+        },
+        {
+          "message": "où est la licorne ?",
+          "question_effective": "où est la licorne ?",
+          "reprise": null,
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "detail": null,
+          "inconnus": [
+            "licorne"
+          ],
+          "raison": "mot(s) hors vocabulaire : licorne ; regions muettes",
+          "ms": 0.01
+        }
+      ]
     },
     {
-      "message": "et il lit où ?",
-      "question_effective": "le chat lit où ?",
-      "reprise": "le chat",
-      "reponse": "dans la chambre.",
-      "route": "regle",
-      "detail": "lieu_verbe(le chat)",
-      "inconnus": [],
-      "raison": null,
-      "ms": 0.02
-    },
-    {
-      "message": "sept et huit ?",
-      "question_effective": "sept et huit ?",
-      "reprise": null,
-      "reponse": "quinze",
-      "route": "copie",
-      "detail": null,
-      "inconnus": [],
-      "raison": null,
-      "ms": 0.01
-    },
-    {
-      "message": "où est la licorne ?",
-      "question_effective": "où est la licorne ?",
-      "reprise": null,
-      "reponse": "je ne sais pas",
-      "route": "refus",
-      "detail": null,
-      "inconnus": [
-        "licorne"
-      ],
-      "raison": "mot(s) hors vocabulaire : licorne ; regions muettes",
-      "ms": 0.01
+      "seed": 3,
+      "fichier": "cerveau_qr_seed3.pt",
+      "tours": [
+        {
+          "message": "salut",
+          "question_effective": "salut ?",
+          "reprise": null,
+          "reponse": "salut comment va le chat.",
+          "route": "copie",
+          "detail": null,
+          "inconnus": [],
+          "raison": null,
+          "ms": 0.01
+        },
+        {
+          "message": "où est le chat ?",
+          "question_effective": "où est le chat ?",
+          "reprise": null,
+          "reponse": "dans la chambre.",
+          "route": "copie",
+          "detail": null,
+          "inconnus": [],
+          "raison": null,
+          "ms": 0.01
+        },
+        {
+          "message": "et il lit où ?",
+          "question_effective": "le chat lit où ?",
+          "reprise": "le chat",
+          "reponse": "dans la chambre.",
+          "route": "regle",
+          "detail": "lieu_verbe(le chat)",
+          "inconnus": [],
+          "raison": null,
+          "ms": 0.02
+        },
+        {
+          "message": "sept et huit ?",
+          "question_effective": "sept et huit ?",
+          "reprise": null,
+          "reponse": "quinze",
+          "route": "copie",
+          "detail": null,
+          "inconnus": [],
+          "raison": null,
+          "ms": 0.01
+        },
+        {
+          "message": "où est la licorne ?",
+          "question_effective": "où est la licorne ?",
+          "reprise": null,
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "detail": null,
+          "inconnus": [
+            "licorne"
+          ],
+          "raison": "mot(s) hors vocabulaire : licorne ; regions muettes",
+          "ms": 0.01
+        }
+      ]
     }
   ]
 }

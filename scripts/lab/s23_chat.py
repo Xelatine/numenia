@@ -13,10 +13,13 @@ Et le cinquieme tour, celui qui fait la difference avec une table : « et il dor
 ou ? » -- la question ne nomme plus l'entite, elle reprend celle du tour
 precedent. La regle de coreference est enoncee (loi S16), pas apprese.
 
-La page est generee par une vraie session : chaque token affiche sa route
-(copie / regle / tete / refus) et son temps. Aucune reponse n'est ecrite a la main.
+La page porte les TROIS traductions de S23 (une semence = une traduction) : les
+meme cinq tours y sont rendus cote a cote, avec la route de chaque reponse. Le
+pied ne publie que les chiffres de S23 ; le compteur de continuation (S22) vit
+au comptoir, ou il est nomme, et il ne mesure pas cette conversation (loi 9).
 
-    python scripts/lab/s23_chat.py --seed 1
+    python scripts/lab/s23_chat.py                 # les trois traductions
+    python scripts/lab/s23_chat.py --seed 1        # une seule
 """
 from __future__ import annotations
 
@@ -36,6 +39,7 @@ from lab_common import write_json                                  # noqa: E402
 from repaired_mycelia import load_brain                            # noqa: E402
 from s23_cerveau import (BanqueReponses, CerveauQR, TableMonde,    # noqa: E402
                          charger)
+from s23_comptoir import effectifs                                 # noqa: E402
 
 LAB = ROOT / "data" / "lab"
 S23 = LAB / "s23"
@@ -109,26 +113,31 @@ PAGE = """<!doctype html>
  .tour{border:1px solid var(--ligne);border-radius:10px;margin:0 0 16px;overflow:hidden}
  .q{background:#111823;padding:11px 16px;border-bottom:1px solid var(--ligne)}
  .q b{color:var(--dim);font-weight:400;margin-right:10px}
- .a{padding:13px 16px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+ .a{padding:11px 16px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+ .a + .a{border-top:1px dashed var(--ligne)}
  .mot{font-size:15px}
  .etiquette{font-size:10.5px;border:1px solid var(--ligne);border-radius:20px;
             padding:1px 8px;color:var(--dim)}
+ .seed{min-width:64px;text-align:center;border-color:#233043}
  .copie{color:var(--copie);border-color:#1d3a26}
  .regle{color:var(--regle);border-color:#3d3115}
  .tete{color:var(--tete);border-color:#17304d}
  .refus{color:var(--refus);border-color:#3d1515}
  .nm{color:var(--dim);font-size:11.5px;margin-left:auto}
- .note{color:var(--dim);font-size:11.5px;padding:0 16px 12px}
+ .note{color:var(--dim);font-size:11.5px;padding:9px 16px 12px;
+       border-top:1px solid var(--ligne)}
  .pied{color:var(--dim);font-size:11.5px;border-top:1px solid var(--ligne);
-       margin-top:22px;padding-top:12px}
- table{border-collapse:collapse;font-size:12px;margin-top:8px}
+       margin-top:22px;padding-top:12px;line-height:1.7}
+ .pied b{color:var(--fg);font-weight:400}
+ table{border-collapse:collapse;font-size:12px;margin:8px 0}
  td,th{border:1px solid var(--ligne);padding:4px 9px;text-align:left}
  th{color:var(--dim);font-weight:400}
+ td.n{text-align:right}
 </style></head><body>
 <header>
  <h1>NUMENIA <span>· S23 · le correspondant</span></h1>
  <div class="sous">format [Q] ... [R] ... · la reponse du professeur, pas une continuation
-  · seed __SEED__ · __DATE__</div>
+  · __TRADUCTIONS__ · __DATE__</div>
 </header>
 <main>
 __TOURS__
@@ -139,73 +148,154 @@ __TOURS__
 """
 
 
-def rendre(session: dict, seed: int, fichier: Path, juge: dict | None) -> None:
-    tours = []
-    for t in session["tours"]:
-        route = t["route"]
-        note = t["detail"] or t.get("raison") or ""
-        if t["inconnus"]:
-            note = (note + " · mots hors couverture : " + ", ".join(t["inconnus"])).strip(" ·")
-        reprise = (" · reprend « %s »" % t["reprise"]) if t["reprise"] else ""
-        tours.append(
-            '<div class="tour"><div class="q"><b>vous</b>%s</div>'
-            '<div class="a"><span class="mot">%s</span>'
-            '<span class="etiquette %s">%s</span>'
-            '<span class="nm">%.1f ms%s</span></div>'
+def _cell(bloc: dict) -> str:
+    """Un taux du juge avec son effectif, sans recalculer de pourcentage a la main."""
+    return "%.1f %% (%d/%d)" % (100 * bloc["exact_oracle"],
+                                round(bloc["exact_oracle"] * bloc["n"]), bloc["n"])
+
+
+def _note(tours: list[dict]) -> str:
+    """La note d'un tour, prise sur la premiere traduction, sans doublon."""
+    t = tours[0]
+    detail = t["detail"] or t.get("raison") or ""
+    bouts = [detail]
+    # le detail peut deja nommer les mots inconnus : on ne les redit pas
+    if t["inconnus"] and not all(mot in detail for mot in t["inconnus"]):
+        bouts.append("mots hors couverture : " + ", ".join(t["inconnus"]))
+    if t["reprise"]:
+        bouts.append("reprend « %s »" % t["reprise"])
+    return " · ".join(b for b in bouts if b)
+
+
+def rendre(session: dict, fichier: Path, juge: dict | None,
+           n: dict[str, int] | None) -> None:
+    traductions = session["traductions"]
+    blocs = []
+    for i, message in enumerate(session["messages"]):
+        lignes = []
+        for trad in traductions:
+            t = trad["tours"][i]
+            lignes.append(
+                '<div class="a"><span class="etiquette seed">seed %d</span>'
+                '<span class="mot">%s</span>'
+                '<span class="etiquette %s">%s</span>'
+                '<span class="nm">%.1f ms</span></div>'
+                % (trad["seed"], H.escape(t["reponse"]), t["route"], t["route"],
+                   t["ms"]))
+        reponses = {t["tours"][i]["reponse"] for t in traductions}
+        if len(traductions) > 1:
+            accord = ("les %d traductions repondent la meme chose"
+                      % len(traductions)) if len(reponses) == 1 else \
+                     ("reponses differentes entre traductions : %d formes"
+                      % len(reponses))
+        else:
+            accord = ""
+        note = _note([t["tours"][i] for t in traductions])
+        blocs.append(
+            '<div class="tour"><div class="q"><b>vous</b>%s</div>%s'
             '<div class="note">%s</div></div>'
-            % (H.escape(t["message"]), H.escape(t["reponse"]), route, route,
-               t["ms"], H.escape(reprise), H.escape(note)))
+            % (H.escape(message), "".join(lignes),
+               H.escape(" · ".join(b for b in (note, accord) if b))))
+
     compteurs = ""
     if juge:
-        r = juge.get("resume", {})
-        compteurs = (
-            "<b>Deux compteurs, jamais confondus.</b>"
-            "<table><tr><th>tache</th><th>chiffre</th><th>ce que c'est</th></tr>"
-            "<tr><td>continuation (S22)</td><td>16 357 / 16 357</td>"
-            "<td>decisions de continuation transcrites, argmax + logits</td></tr>"
-            "<tr><td>conversation (S23)</td><td>A-qr %.1f %% · B-qr %.1f %% · refus %.1f %%</td>"
-            "<td>paires tenues a part : copie exacte, reformulation, refus honnete</td></tr>"
-            "</table><div style='margin-top:8px'>Tete seule sur A-qr : %.1f %%. "
-            "Le 100 %% de continuation ne dit rien de la conversation, et ce chiffre-ci "
-            "ne dit rien de la continuation.</div>"
-            % (100 * r.get("A_qr_copie", 0), 100 * r.get("B_qr", 0),
-               100 * r.get("refus", 0), 100 * r.get("tete_seule", 0)))
+        seeds = juge.get("seeds") or []
+        total = sum(n.values()) if n else 298
+        lignes = [
+            "<b>Ce que chaque traduction rend, mesure sur les %d paires (S23).</b>"
+            % total,
+            "<table><tr><th>traduction</th><th>A-qr copie</th>"
+            "<th>A-qr hors copie</th><th>B-qr</th><th>refus</th>"
+            "<th>tete seule</th></tr>",
+        ]
+        for s in seeds:
+            lignes.append(
+                "<tr><td>seed %d</td><td class='n'>%s</td><td class='n'>%s</td>"
+                "<td class='n'>%s</td><td class='n'>%s</td>"
+                "<td class='n'>%.1f %%</td></tr>"
+                % (s["seed"], _cell(s["A_qr_copie"]),
+                   _cell(s["A_qr_hors_copie"]), _cell(s["B_qr"]),
+                   _cell(s["refus"]), 100 * s["tete_seule"]["exact_oracle"]))
+        lignes.append("</table>")
+        tete = [100 * s["tete_seule"]["exact_oracle"] for s in seeds]
+        if tete:
+            lignes.append(
+                "<div>La <b>tete seule</b> — sans copie ni regle — va de %.1f %% "
+                "a %.1f %% selon la traduction : c'est elle qui montre que les "
+                "poids n'ont pas appris a repondre, et que ce sont la table et "
+                "les regles qui repondent.</div>" % (min(tete), max(tete)))
+        if n:
+            lignes.append(
+                "<div>Effectifs lus dans <code>oracle-qr.json</code> et recoupes "
+                "avec <code>juge.json</code> : %d + %d + %d + %d = %d questions.</div>"
+                % (n["A_qr_copie"], n["A_qr_hors_copie"], n["B_qr"], n["refus"],
+                   sum(n.values())))
+        lignes.append(
+            "<div>Le compteur de <b>continuation</b> (S22, 16 357/16 357) reste au "
+            "comptoir, nomme : il ne mesure pas cette conversation (loi 9).</div>")
+        compteurs = "".join(lignes)
+
     fichier.write_text(
-        PAGE.replace("__TOURS__", "\n".join(tours)).replace("__SEED__", str(seed))
+        PAGE.replace("__TOURS__", "\n".join(blocs))
+            .replace("__TRADUCTIONS__", "%d traduction%s"
+                     % (len(traductions), "s" if len(traductions) > 1 else ""))
             .replace("__DATE__", time.strftime("%d/%m/%Y %H:%M"))
             .replace("__COMPTEURS__", compteurs), encoding="utf-8")
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="S23 : la conversation complete")
-    ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--seed", type=int, default=None,
+                    help="une seule traduction (defaut : toutes celles presentes)")
     ap.add_argument("messages", nargs="*", default=None)
     a = ap.parse_args()
     torch.set_num_threads(1)
 
-    paires, oracle, vocab, monde_ = charger()
+    paires, oracle_qr, vocab, monde_ = charger()
     monde = TableMonde(monde_, vocab)
     chat_ = monde.par_nom.get(("le", "chat"))
     reprise = ("et il %s où ?" % chat_["verbe"]) if chat_ else "et il lit où ?"
     messages = a.messages or [reprise if m is None else m for m in TOURS]
-    banque = BanqueReponses(paires, oracle, monde.stoi)
-    cerveau = load_brain(S23 / ("cerveau_qr_seed%d.pt" % a.seed))
-    cq = CerveauQR(cerveau, banque, monde, vocab)
-    chat = ConversationQR(cq, vocab)
-    for message in messages:
-        t = chat.dire(message)
-        print("> %s" % message)
-        print("< %s   [%s]%s" % (t["reponse"], t["route"],
-                                 ("  <- %s" % (t["detail"] or t.get("raison") or "")).rstrip()))
-        print()
+    banque = BanqueReponses(paires, oracle_qr, monde.stoi)
 
-    session = {"schema": "numenia.s23.chat/1", "seed": a.seed, "tours": chat.tours}
+    if a.seed is not None:
+        seeds = [a.seed]
+    else:
+        seeds = sorted(int(p.stem.rsplit("seed", 1)[1])
+                       for p in S23.glob("cerveau_qr_seed*.pt"))
+    if not seeds:
+        raise SystemExit("aucun cerveau_qr_seed*.pt : lancer s23_cerveau.py d'abord")
+
+    traductions = []
+    for seed in seeds:
+        chemin = S23 / ("cerveau_qr_seed%d.pt" % seed)
+        if not chemin.exists():
+            raise SystemExit("checkpoint absent : %s" % chemin)
+        cerveau = load_brain(chemin)
+        chat = ConversationQR(CerveauQR(cerveau, banque, monde, vocab), vocab)
+        print("[S23] traduction seed %d" % seed)
+        for message in messages:
+            t = chat.dire(message)
+            print("> %s" % message)
+            print("< %s   [%s]%s" % (t["reponse"], t["route"],
+                                     ("  <- %s" % (t["detail"] or t.get("raison") or "")).rstrip()))
+        print()
+        traductions.append({"seed": seed, "fichier": chemin.name, "tours": chat.tours})
+
+    session = {"schema": "numenia.s23.chat/2", "messages": messages,
+               "traductions": traductions}
     write_json(S23 / "chat_session.json", session)
+
     juge = None
     if (S23 / "juge.json").exists():
         juge = json.loads((S23 / "juge.json").read_text(encoding="utf-8"))
-    rendre(session, a.seed, S23 / "chat.html", juge)
-    print("[S23] ecrit data/lab/s23/chat.html et chat_session.json")
+    n = None
+    oracle_brut = S23 / "oracle-qr.json"
+    if juge and oracle_brut.exists():
+        n = effectifs(juge, json.loads(oracle_brut.read_text(encoding="utf-8")))
+    rendre(session, S23 / "chat.html", juge, n)
+    print("[S23] ecrit data/lab/s23/chat.html et chat_session.json (%d traduction%s)"
+          % (len(traductions), "s" if len(traductions) > 1 else ""))
 
 
 if __name__ == "__main__":

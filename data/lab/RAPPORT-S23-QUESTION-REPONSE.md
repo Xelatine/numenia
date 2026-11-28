@@ -125,7 +125,8 @@ publiés, parce qu'ils ne mesurent pas la même chose.
 
 ## 4. La conversation complète (phase 4)
 
-`scripts/lab/s23_chat.py --seed 1` — cinq tours, quatre types, capture
+`scripts/lab/s23_chat.py` — cinq tours, quatre types, rendus par **les trois
+traductions** de S23 (une semence = une traduction), capture
 `data/lab/s23/capture-chat.png` :
 
 | tour | question | réponse | route |
@@ -142,6 +143,14 @@ coréférence est énoncée (loi S16), pas apprise — et le tour de reprise est
 construit depuis le **verbe réel** de l'entité (« et il lit où ? » : le chat de
 ce monde lit, il ne dort pas ; lui demander « et il dort où ? » serait une
 présupposition fausse).
+
+Les trois traductions rendent ces cinq tours **à l'identique** : la table copiée
+et les règles énoncées ne dépendent pas de la graine. Ce qui varie d'une
+traduction à l'autre est la **tête seule** (10,5 % · 9,1 % · 13,3 %), c'est-à-dire
+la partie qui n'a pas appris la tâche. La page ne publie plus que les chiffres de
+S23, effectifs (143/32/119/4) lus dans `oracle-qr.json` et recoupés avec
+`juge.json` ; le compteur de continuation reste au comptoir, où il est nommé
+(loi 9).
 
 ---
 
