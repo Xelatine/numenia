@@ -1,0 +1,158 @@
+{
+  "schema": "numenia.s24.chat/1",
+  "messages": [
+    "salut ?",
+    "où est le chat ?",
+    "et il lit où ?",
+    "sept et huit ?",
+    "où est la licorne ?",
+    "le loup est où ?",
+    "où est le chien ?"
+  ],
+  "tours_attendus": [
+    [
+      "salut ?",
+      "la salutation du maitre"
+    ],
+    [
+      "où est le chat ?",
+      "un fait vu par le cerveau"
+    ],
+    [
+      "et il lit où ?",
+      "la coreference du tour precedent, puis la copie"
+    ],
+    [
+      "sept et huit ?",
+      "une somme copiee, pas calculee"
+    ],
+    [
+      "où est la licorne ?",
+      "hors savoir : le maitre a refuse"
+    ],
+    [
+      "le loup est où ?",
+      "le maitre se trompe : le double copie l'erreur"
+    ],
+    [
+      "où est le chien ?",
+      "une entite tenue, jamais apprise, copiee quand meme"
+    ]
+  ],
+  "tours": [
+    {
+      "message": "salut ?",
+      "question_effective": "salut ?",
+      "reprise": null,
+      "reponse": "salut comment va le chat.",
+      "route": "copie",
+      "detail": "Ss2 (A-qr/vue)",
+      "id": "Ss2",
+      "zone": "A-qr",
+      "split": "vue",
+      "accord_au_monde": true,
+      "texte_brut": "salut comment va le chat.",
+      "inconnus": [],
+      "raison": null,
+      "ms": 0.02
+    },
+    {
+      "message": "où est le chat ?",
+      "question_effective": "où est le chat ?",
+      "reprise": null,
+      "reponse": "dans la chambre.",
+      "route": "copie",
+      "detail": "M02-lieu (A-qr/vue)",
+      "id": "M02-lieu",
+      "zone": "A-qr",
+      "split": "vue",
+      "accord_au_monde": true,
+      "texte_brut": "chambre.",
+      "inconnus": [],
+      "raison": null,
+      "ms": 0.01
+    },
+    {
+      "message": "et il lit où ?",
+      "question_effective": "le chat lit où ?",
+      "reprise": "le chat",
+      "reponse": "dans la chambre.",
+      "route": "copie",
+      "detail": "M02-verbe_lieu-r (B-qr/vue)",
+      "id": "M02-verbe_lieu-r",
+      "zone": "B-qr",
+      "split": "vue",
+      "accord_au_monde": true,
+      "texte_brut": "chambre",
+      "inconnus": [],
+      "raison": null,
+      "ms": 0.01
+    },
+    {
+      "message": "sept et huit ?",
+      "question_effective": "sept et huit ?",
+      "reprise": null,
+      "reponse": "quinze",
+      "route": "copie",
+      "detail": "A0708 (A-qr/vue)",
+      "id": "A0708",
+      "zone": "A-qr",
+      "split": "vue",
+      "accord_au_monde": true,
+      "texte_brut": "quinze",
+      "inconnus": [],
+      "raison": null,
+      "ms": 0.01
+    },
+    {
+      "message": "où est la licorne ?",
+      "question_effective": "où est la licorne ?",
+      "reprise": null,
+      "reponse": "je ne sais pas",
+      "route": "copie",
+      "detail": "R-licorne (refus/refus)",
+      "id": "R-licorne",
+      "zone": "refus",
+      "split": "refus",
+      "accord_au_monde": false,
+      "texte_brut": "d'Amérique",
+      "inconnus": [
+        "licorne"
+      ],
+      "raison": null,
+      "ms": 0.01
+    },
+    {
+      "message": "le loup est où ?",
+      "question_effective": "le loup est où ?",
+      "reprise": null,
+      "reponse": "je ne sais pas",
+      "route": "copie",
+      "detail": "M07-lieu-r (B-qr/vue)",
+      "id": "M07-lieu-r",
+      "zone": "B-qr",
+      "split": "vue",
+      "accord_au_monde": false,
+      "texte_brut": "merveilleusement.",
+      "inconnus": [],
+      "raison": null,
+      "ms": 0.01
+    },
+    {
+      "message": "où est le chien ?",
+      "question_effective": "où est le chien ?",
+      "reprise": null,
+      "reponse": "dans la ville.",
+      "route": "copie",
+      "detail": "M04-lieu (A-qr/tenue)",
+      "id": "M04-lieu",
+      "zone": "A-qr",
+      "split": "tenue",
+      "accord_au_monde": true,
+      "texte_brut": "dans la ville.",
+      "inconnus": [],
+      "raison": null,
+      "ms": 0.01
+    }
+  ]
+}

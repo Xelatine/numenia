@@ -1,0 +1,137 @@
+{
+  "schema": "numenia.s24.comptoir/1",
+  "session": "S24",
+  "identite": {
+    "n": 298,
+    "identiques": 298,
+    "taux": 1.0,
+    "verdict": "livre",
+    "empreinte": "dce8d88402371d1920b3284f6c6bfa7b92ab267bd4b65b3b16ec612097625203",
+    "definition": "identite stricte mot-a-mot avec l'oracle (binaire par question)",
+    "tache": "identite stricte (double, copie de l'oracle, 298 questions)"
+  },
+  "copie_gelee": {
+    "questions": 298,
+    "reponses_distinctes": 59,
+    "par_zone": {
+      "A-qr/tenue": 32,
+      "A-qr/vue": 143,
+      "B-qr/vue": 119,
+      "refus/refus": 4
+    },
+    "ecarts_au_monde": 29,
+    "routes": {
+      "copie": 298
+    }
+  },
+  "vivant": {
+    "pas_de_vie": [
+      0,
+      100,
+      300,
+      600,
+      900
+    ],
+    "n": 298,
+    "maitre_erreurs": 25,
+    "points": [
+      {
+        "pas": 0,
+        "n": 894,
+        "identique": 59,
+        "corrige": 0,
+        "faux": 835,
+        "maitre_corriges": 0,
+        "maitre_occasions": 75,
+        "maitre_par_semence": {
+          "1": 0,
+          "2": 0,
+          "3": 0
+        }
+      },
+      {
+        "pas": 100,
+        "n": 894,
+        "identique": 91,
+        "corrige": 0,
+        "faux": 803,
+        "maitre_corriges": 0,
+        "maitre_occasions": 75,
+        "maitre_par_semence": {
+          "1": 0,
+          "2": 0,
+          "3": 0
+        }
+      },
+      {
+        "pas": 300,
+        "n": 894,
+        "identique": 133,
+        "corrige": 4,
+        "faux": 757,
+        "maitre_corriges": 4,
+        "maitre_occasions": 75,
+        "maitre_par_semence": {
+          "1": 2,
+          "2": 1,
+          "3": 1
+        }
+      },
+      {
+        "pas": 600,
+        "n": 894,
+        "identique": 191,
+        "corrige": 8,
+        "faux": 695,
+        "maitre_corriges": 8,
+        "maitre_occasions": 75,
+        "maitre_par_semence": {
+          "1": 4,
+          "2": 1,
+          "3": 3
+        }
+      },
+      {
+        "pas": 900,
+        "n": 894,
+        "identique": 199,
+        "corrige": 14,
+        "faux": 681,
+        "maitre_corriges": 14,
+        "maitre_occasions": 75,
+        "maitre_par_semence": {
+          "1": 6,
+          "2": 4,
+          "3": 4
+        }
+      }
+    ],
+    "double_complet": "le double avec sa copie redit le point zero a chaque pas"
+  },
+  "rollback": {
+    "seeds": [
+      "1",
+      "2",
+      "3"
+    ],
+    "bit_exact": true,
+    "empreintes": {
+      "1": "24ea8828d3e2b89b",
+      "2": "0b5af0321020a0cc",
+      "3": "4df285eaddcf0d84"
+    }
+  },
+  "continuation_s22": {
+    "reproduites": 16357,
+    "total": 16357,
+    "tache": "continuation (S22, decisions argmax + logits)",
+    "source": "data/lab/s23/comptoir.json (inchange)"
+  },
+  "conversation_s23": {
+    "A_qr_copie": 1.0,
+    "B_qr": 0.9076,
+    "refus": 1.0,
+    "tache": "conversation S23, rappelee sans etre remplacee (loi 9)",
+    "source": "data/lab/s23/comptoir.json (inchange)"
+  }
+}

@@ -48,6 +48,10 @@ TACHES = {
     "tete_seule": "conversation (tete seule, sans copie ni regle)",
     "oracle": "professeur de reponses (accord avec le monde, 298 questions)",
     "temoin_B_seed1": "temoin B/seed1, cerveau de meme taille sans la tache",
+    # -- S24 : l'identite stricte, la derive, le retour --------------------
+    "identite": "identite stricte (double, copie de l'oracle, 298 questions)",
+    "vivant": "derive du vivant contre le point zero (tete seule, 298 questions)",
+    "conversation_s23": "conversation S23, rappelee sans etre remplacee (loi 9)",
 }
 
 

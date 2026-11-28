@@ -335,3 +335,76 @@ est une règle qui divergera.
 
 **Ce que la loi interdit.** Remplacer un compteur par un autre. Publier « 100 % »
 sans dire de quelle tâche. Retirer un chiffre antérieur devenu moins flatteur.
+
+---
+
+## Loi 10 — le double copie le maître y compris ses erreurs ; le vivant les corrige
+
+**Énoncé.** Une version qui doit être **fidèle** copie son maître mot pour mot,
+y compris quand le maître se trompe. Une version qui doit être **juste** s'en
+écarte et corrige. Les deux rôles ne se mélangent jamais dans une même version :
+mélangés, ils produisent un système dont on ne sait plus s'il reproduit ou s'il
+juge — et dont aucun chiffre n'est interprétable.
+
+**Preuve — S24, les deux versions séparées.** Le point zéro copie les **25**
+réponses du maître qui s'écartent du monde (12 A-qr vues, 11 B-qr, 2 tenues) et
+obtient **298 / 298** mot-à-mot, routes `{"copie": 298}`. La version vivante,
+qui n'a plus la copie, corrige **14** de ces 25 erreurs sur 75 occasions
+(3 semences × 25), aux pas 300 / 600 / 900 — et se trompe le reste du temps
+(76,2 % de réponses ni copie ni vérité). Les deux chiffres sont vrais en même
+temps, dans deux versions distinctes.
+
+**Le code.** `scripts/lab/s24_double.py` (l'ordre `copie → refus → règle →
+tête`, la correction interdite) ; `scripts/lab/s24_vie.py` (la vie sur la
+copie, la catégorie « changé et exact au monde »).
+
+**Ce que la loi interdit.** Corriger le maître dans la version gelée. Appeler
+« amélioration » un écart au maître sans dire de quel côté on veut être fidèle.
+Présenter un système hybride comme s'il était l'un ou l'autre.
+
+---
+
+## Loi 11 — un point zéro gelé transforme la dérive en mesure
+
+**Énoncé.** Sans référence gelée, le changement d'une version vivante n'est
+qu'une perte ou un progrès raconté. Avec un point zéro **bit-exact et
+rappelable**, chaque pas devient une mesure à trois issues : identique au point
+zéro, changé et juste, changé et faux. La dérive cesse d'être subie ; elle est
+publiée.
+
+**Preuve — S24.** Les 298 questions sont reposées à la version vivante aux pas
+0 / 100 / 300 / 600 / 900 : 6,6 % → 22,3 % identiques, 0,0 % → 1,6 % changés et
+justes, 93,4 % → 76,2 % changés et faux. Le retour au point zéro redonne les
+**298 réponses identiques une à une** et la même empreinte sha256
+(`24ea8828…`, `0b5af032…`, `4df285ea…`) : la référence est réelle, pas
+déclarative.
+
+**Le code.** `data/lab/s24/point-zero/etat.json` (+ `--rappeler`),
+`scripts/lab/s24_vie.py` (`classer`, `empreinte_reponses`).
+
+**Ce que la loi interdit.** Comparer une version vivante à « avant » sans état
+gelé. Publier une courbe de dérive dont le zéro a bougé. Appeler « progrès » un
+changement que rien ne mesure.
+
+---
+
+## Loi 12 — la fidélité au pas zéro est binaire
+
+**Énoncé.** Sur un corpus fini et défini, la fidélité n'est pas une moyenne :
+c'est **298 / 298 ou rien**. Un écart n'est pas un pourcentage, c'est une ligne
+à retravailler. Les moyennes (92,0 %, 90,8 %) décrivent une **généralisation**
+— une autre question, une autre tâche — jamais une identité.
+
+**Preuve — S23 contre S24, même matériau.** S23 publiait 92,0 % d'accord avec le
+professeur et 90,8 % en B-qr : c'est une mesure de généralisation, utile pour un
+correspondant. S24 publie **298 / 298**, routes `{"copie": 298}`, liste d'écarts
+vide — et refuse de livrer dans le cas contraire (`SystemExit` avec la liste des
+écarts). Les deux chiffres ne mesurent pas la même chose et ne se remplacent
+pas (loi 9).
+
+**Le code.** `scripts/lab/s24_double.py` (`juger`, verdict `livre` /
+`refus de livraison`).
+
+**Ce que la loi interdit.** Appeler « identique » un accord sémantique. Livrer
+une version gelée avec des écarts connus. Remplacer la liste des écarts par un
+taux.
