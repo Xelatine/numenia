@@ -1,8 +1,10 @@
 # S23 — DU LIVRE AU CORRESPONDANT
 
 **Date** : 28 novembre 2026
-**Statut** : mission **définie, non lancée**. Aucun chiffre de conversation n'est
-publié par ce document ; il fixe la tâche, le matériau et les critères.
+**Statut** : mission **exécutée** le 28 novembre 2026. Résultats et limites :
+`data/lab/RAPPORT-S23-QUESTION-REPONSE.md` ; compteurs :
+`data/lab/s23/COMPTOIR-S23.md`. Ce document reste la fiche de mission (tâche,
+matériau, critères) et n'est pas réécrit après coup.
 **Ce qu'elle répare** : S22 a livré un cerveau qui reproduit 16 357 / 16 357
 décisions de **continuation** — et il fait exactement ce pour quoi il a été
 construit. Personne n'avait défini la tâche « répondre ». Ce n'est pas une

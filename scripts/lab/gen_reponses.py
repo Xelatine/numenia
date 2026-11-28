@@ -410,6 +410,148 @@ def generer(args) -> None:
     )
 
 
+# ---------------------------------------------------------------------------
+# 5. LE MODE REPONSE (S23) -- le professeur repond, il ne continue plus
+# ---------------------------------------------------------------------------
+SYSTEME_REPONSE = (
+    "Tu es un professeur. On te donne des CONNAISSANCES sous la forme "
+    "« question -> reponse », puis une question. Reponds uniquement par la "
+    "reponse associee a la question, en recopiant son groupe de mots, preposition "
+    "et point final compris. Aucune phrase, aucun commentaire. Si la question "
+    "n'est pas dans les connaissances, dis que tu ne sais pas."
+)
+# Le template de chat de Qwen2.5, ecrit ici pour ne pas dependre de jinja2 :
+# c'est la seule chose qui distingue une REPONSE d'une CONTINUATION.
+TEMPLATE_REPONSE = (
+    "<|im_start|>system\n{systeme}<|im_end|>\n"
+    "<|im_start|>user\n{user}<|im_end|>\n"
+    "<|im_start|>assistant\n"
+)
+
+
+class Repondeur:
+    """Qwen interroge en mode reponse : logits complets, generation dans le vocabulaire.
+
+    La difference avec ``QwenBackend`` n'est pas technique, elle est de tache :
+    l'entree est un template de chat qui pose une QUESTION, la sortie est generee
+    pas a pas dans les V symboles du receveur. Chaque pas publie son top-k BRUT,
+    son entropie et sa masse couverte -- jamais une distribution renormalisee.
+    """
+
+    def __init__(self, gguf: str, vocab: list[str], threads: int = 1,
+                 ctx: int = 512, systeme: str = SYSTEME_REPONSE) -> None:
+        from llama_cpp import Llama  # import paresseux
+
+        self.llm = Llama(model_path=str(gguf), n_ctx=int(ctx), n_threads=int(threads),
+                         logits_all=True, verbose=False)
+        self.vocab = list(vocab)
+        self.projection = Projection(self.vocab, self._tokenize)
+        self.ctx = int(ctx)
+        self.systeme = str(systeme)
+        self.nom = Path(gguf).name
+
+    def _tokenize(self, text: str) -> list[int]:
+        return list(self.llm.tokenize(text.encode("utf-8"), add_bos=False, special=True))
+
+    def prompt(self, monde: str, question: str,
+               faits: list[dict] | None = None) -> str:
+        """Les faits sont une CONNAISSANCE, pas un dialogue : pas de continuation.
+
+        Forme « question -> reponse » : mesure faite, un fait ecrit « Q ? A . »
+        etait recopie comme une question par le petit modele, et le texte rendu
+        pouvait contenir le mot attendu par simple echo. La forme explicite
+        supprime l'echo.
+        """
+        lignes = ["- « %s » -> « %s »" % (f.get("q", ""), f.get("r", ""))
+                  for f in (faits or []) if f.get("q")]
+        if not lignes and monde.strip():
+            lignes = ["- " + l.strip() for l in monde.split("\n") if l.strip()]
+        contexte = ("Connaissances (les seuls faits que tu connais) :\n%s\n\n" % "\n".join(lignes)
+                    if lignes else "Connaissances : aucune.\n\n")
+        return contexte + "Question : %s\nReponse :" % question.strip()
+
+    def _messages(self, monde: str, question: str,
+                  faits: list[dict] | None = None) -> list[dict]:
+        return [{"role": "system", "content": self.systeme},
+                {"role": "user", "content": self.prompt(monde, question, faits)}]
+
+    def repondre(self, monde: str, question: str, max_tokens: int = 16,
+                 faits: list[dict] | None = None) -> dict:
+        """Le professeur REPOND (chat completion), puis on MESURE sa distribution.
+
+        Deux etages separes, comme en S9 : la generation est celle du modele
+        (arret a la ligne, temperature 0), la projection est notre lecture.
+        Generer directement dans les V symboles forcait le modele a continuer
+        le dialogue des qu'un mot n'avait pas son point -- mesure faite, et
+        refusee : on ne deforme pas la reponse pour la rendre mesurable.
+        """
+        sortie = self.llm.create_chat_completion(
+            messages=self._messages(monde, question, faits), max_tokens=int(max_tokens),
+            temperature=0.0, top_k=1, stop=["\n"])
+        texte = str(sortie["choices"][0]["message"]["content"] or "").strip()
+        brut = self.llm.tokenize(texte.encode("utf-8"), add_bos=False, special=False)
+        prompt_ids = self._tokenize(TEMPLATE_REPONSE.format(
+            systeme=self.systeme, user=self.prompt(monde, question, faits)))
+        if len(prompt_ids) + len(brut) >= self.ctx:
+            prompt_ids = prompt_ids[-(self.ctx - len(brut) - 1):]
+        self.llm.reset()
+        self.llm.eval(prompt_ids + brut)
+        steps, entropies, masses, symboles = [], [], [], []
+        for i in range(len(brut)):
+            row = np.asarray(self.llm.scores[len(prompt_ids) + i - 1], dtype=np.float64)
+            probs, coverage = self.projection.projeter(row)
+            steps.append(top_k_steps(probs))
+            entropies.append(entropie(probs))
+            masses.append(round(float(coverage), 4))
+            symboles.append(self.vocab[int(np.argmax(probs))])
+        return {"texte": texte, "tokens_modele": len(brut),
+                "lecture_vocab": symboles,
+                "steps": steps, "entropie": entropies, "masse_couverte": masses}
+
+
+def repondre(args) -> None:
+    """questions -> oracle de reponses (schéma ``numenia.s23.oracle/1``)."""
+    blob = json.loads(Path(args.questions).read_text(encoding="utf-8"))
+    vocab = list(blob["vocab"] if "vocab" in blob else blob["symboles"])
+    items = blob.get("paires") or blob.get("questions") or []
+    if args.limit:
+        items = items[: int(args.limit)]
+    modele = Repondeur(args.gguf, vocab, threads=args.threads, ctx=args.ctx,
+                       systeme=args.system)
+    sorties, coverages = [], []
+    for index, item in enumerate(items):
+        r = modele.repondre(item.get("monde", ""), item.get("question_texte")
+                            or item.get("question", ""), args.max_tokens,
+                            faits=item.get("faits"))
+        coverages.extend(r["masse_couverte"])
+        sorties.append({"id": item.get("id"), "question": item.get("question_texte"),
+                        "monde": item.get("monde", ""), **r})
+        if (index + 1) % 25 == 0:
+            print("  [%d/%d] reponses" % (index + 1, len(items)), flush=True)
+    payload = {
+        "schema": "numenia.s23.oracle/1",
+        "modele": args.label or "Qwen2.5-0.5B-Instruct Q8_0 (GGUF, llama.cpp)",
+        "mode": "reponse",
+        "role": "professeur de reponses (la question est une consigne, pas un prefixe)",
+        "canal": "fichier de reponses : top-k brut + entropie + masse couverte",
+        "template": TEMPLATE_REPONSE, "systeme": args.system,
+        "vocab": len(vocab), "k": TOP_K, "max_tokens": int(args.max_tokens),
+        "entree": "monde + question",
+        "projection": modele.projection.describe(coverages),
+        "source_questions": str(args.questions),
+        "entropie_moyenne": round(float(np.mean(
+            [e for s in sorties for e in s["entropie"]] or [0.0])), 4),
+        "reponses": sorties,
+    }
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+    print("[repondre] %s | %d questions | entropie %.4f | masse couverte %.4f | %.0f Ko -> %s"
+          % (payload["modele"], len(sorties), payload["entropie_moyenne"],
+             payload["projection"]["masse_couverte_moyenne"],
+             out.stat().st_size / 1024, out))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="generateur portable de reponses")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -434,8 +576,20 @@ def main() -> None:
     g.add_argument("--ctx", type=int, default=128)
     g.add_argument("--limit", type=int, default=0)
 
+    r = sub.add_parser("repondre", help="questions Q&R -> reponses en mode reponse")
+    r.add_argument("--questions", required=True)
+    r.add_argument("--gguf", required=True)
+    r.add_argument("--out", required=True)
+    r.add_argument("--threads", type=int, default=1)
+    r.add_argument("--ctx", type=int, default=512)
+    r.add_argument("--max-tokens", type=int, default=16)
+    r.add_argument("--system", default=SYSTEME_REPONSE)
+    r.add_argument("--label", default="")
+    r.add_argument("--limit", type=int, default=0)
+
     args = parser.parse_args()
-    {"questions": ecrire_questions, "generate": generer}[args.cmd](args)
+    {"questions": ecrire_questions, "generate": generer,
+     "repondre": repondre}[args.cmd](args)
 
 
 if __name__ == "__main__":

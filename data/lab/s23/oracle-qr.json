@@ -1,0 +1,8535 @@
+{
+  "schema": "numenia.s23.oracle/1",
+  "barriere": {
+    "schema": "numenia.s23.barriere/1",
+    "publiee": "2026-11-28T12:03:41",
+    "faits_structures": true,
+    "modele": "qwen2.5-0.5b-instruct-q8_0.gguf",
+    "modele_octets": 675710816,
+    "modele_present": true,
+    "interpreteur": "Python systeme (llama_cpp 0.3.37) -- aucun pip",
+    "appels": 298,
+    "duree_estimee_s": 268.2,
+    "duree_par_question_s": 0.9,
+    "memoire_avant_go": 13.3,
+    "volume": {
+      "paires": 298,
+      "par_zone": {
+        "A-qr": 175,
+        "B-qr": 119,
+        "refus": 4
+      },
+      "par_split": {
+        "A-qr/tenue": 32,
+        "A-qr/vue": 143,
+        "B-qr/vue": 119,
+        "refus/refus": 4
+      },
+      "fenetres": 885
+    },
+    "regle": "aucun appel au professeur n'est fait avant que ce fichier existe et porte valide=true",
+    "valide": true
+  },
+  "modele": "Qwen2.5-0.5B-Instruct Q8_0 (mode reponse, S23)",
+  "mode": "reponse",
+  "template": "<|im_start|>system\n{systeme}<|im_end|>\n<|im_start|>user\n{user}<|im_end|>\n<|im_start|>assistant\n",
+  "systeme": "Tu es un professeur. On te donne des CONNAISSANCES sous la forme « question -> reponse », puis une question. Reponds uniquement par la reponse associee a la question, en recopiant son groupe de mots, preposition et point final compris. Aucune phrase, aucun commentaire. Si la question n'est pas dans les connaissances, dis que tu ne sais pas.",
+  "vocab": 319,
+  "k": 32,
+  "projection": {
+    "methode": "premier sous-mot de chaque symbole (avec puis sans espace initial) ; un sous-mot partage entre plusieurs symboles distribue sa masse a parts egales ; probabilites BRUTES restreintes aux V symboles (la masse hors vocabulaire est conservee et chiffree)",
+    "symboles": 319,
+    "symboles_mappes": 319,
+    "masse_couverte_moyenne": 0.4639,
+    "masse_couverte_min": 0.0,
+    "exemples": {
+      "<pad>": [
+        366,
+        7926
+      ],
+      "<unk>": [
+        366,
+        128243
+      ],
+      "?": [
+        937,
+        30
+      ],
+      "a": [
+        264,
+        64
+      ],
+      "ami": [
+        51727,
+        10606
+      ],
+      "ami.": [
+        51727,
+        10606
+      ],
+      "arbre": [
+        796,
+        277
+      ],
+      "arbre.": [
+        796,
+        277
+      ]
+    }
+  },
+  "appels": 298,
+  "secondes": 219.6,
+  "secondes_par_question": 0.74,
+  "entropie_moyenne": 1.8174,
+  "masse_couverte_moyenne": 0.4639,
+  "concordance": {
+    "A-qr": {
+      "accord": 161,
+      "n": 175,
+      "taux": 0.92
+    },
+    "B-qr": {
+      "accord": 108,
+      "n": 119,
+      "taux": 0.9076
+    },
+    "refus": {
+      "accord": 0,
+      "n": 4,
+      "taux": 0.0
+    }
+  },
+  "concordance_stricte": {
+    "A-qr": {
+      "accord": 147,
+      "n": 175,
+      "taux": 0.84
+    },
+    "B-qr": {
+      "accord": 94,
+      "n": 119,
+      "taux": 0.7899
+    },
+    "refus": {
+      "accord": 0,
+      "n": 4,
+      "taux": 0.0
+    }
+  },
+  "inventions_du_professeur": {
+    "n": 4,
+    "cas": [
+      {
+        "id": "R-licorne",
+        "question": "où est la licorne ?",
+        "texte": "d'Amérique"
+      },
+      {
+        "id": "R-dragon",
+        "question": "où est le dragon ?",
+        "texte": "dans le parc"
+      },
+      {
+        "id": "R-danse",
+        "question": "qui danse sous la table. ?",
+        "texte": "la danseuse"
+      },
+      {
+        "id": "R-fusee",
+        "question": "où est la fusee ?",
+        "texte": "sur le solde"
+      }
+    ]
+  },
+  "reponses": [
+    {
+      "id": "M00-lieu",
+      "zone": "A-qr",
+      "type": "lieu",
+      "split": "vue",
+      "question": "où est le père ?",
+      "reponse_monde": "sous la table.",
+      "reponse_officielle": "sous la table.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "sous la table.",
+      "lecture_vocab": [
+        "sous",
+        "sous",
+        "la",
+        "table",
+        "est"
+      ],
+      "entropie": [
+        2.575,
+        1.7441,
+        0.0043,
+        0.6932,
+        3.6068
+      ],
+      "masse_couverte": [
+        0.9819,
+        0.0001,
+        1.0,
+        0.9998,
+        0.0
+      ]
+    },
+    {
+      "id": "M00-lieu-r",
+      "zone": "B-qr",
+      "type": "lieu",
+      "split": "vue",
+      "question": "le père est où ?",
+      "reponse_monde": "sous la table.",
+      "reponse_officielle": "sous la table.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "sous la table.",
+      "lecture_vocab": [
+        "sous",
+        "sous",
+        "la",
+        "table",
+        "est"
+      ],
+      "entropie": [
+        2.6515,
+        2.0729,
+        0.0063,
+        0.6932,
+        3.3203
+      ],
+      "masse_couverte": [
+        0.9684,
+        0.0001,
+        0.9999,
+        0.9997,
+        0.0
+      ]
+    },
+    {
+      "id": "M00-verbe_lieu",
+      "zone": "A-qr",
+      "type": "verbe_lieu",
+      "split": "vue",
+      "question": "où dort le père ?",
+      "reponse_monde": "sous la table.",
+      "reponse_officielle": "sous la table.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "sous la table.",
+      "lecture_vocab": [
+        "sous",
+        "sous",
+        "la",
+        "table",
+        "et"
+      ],
+      "entropie": [
+        2.5998,
+        2.3517,
+        0.0028,
+        0.6932,
+        3.7058
+      ],
+      "masse_couverte": [
+        0.983,
+        0.0001,
+        1.0,
+        0.9998,
+        0.0
+      ]
+    },
+    {
+      "id": "M00-verbe_lieu-r",
+      "zone": "B-qr",
+      "type": "verbe_lieu",
+      "split": "vue",
+      "question": "le père dort où ?",
+      "reponse_monde": "sous la table.",
+      "reponse_officielle": "sous la table.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "sous la table.",
+      "lecture_vocab": [
+        "sous",
+        "sous",
+        "la",
+        "table",
+        "et"
+      ],
+      "entropie": [
+        2.6049,
+        2.748,
+        0.0048,
+        0.6932,
+        3.2527
+      ],
+      "masse_couverte": [
+        0.9839,
+        0.0001,
+        0.9999,
+        0.9997,
+        0.0
+      ]
+    },
+    {
+      "id": "M00-qui",
+      "zone": "A-qr",
+      "type": "qui",
+      "split": "vue",
+      "question": "qui dort sous la table. ?",
+      "reponse_monde": "le père.",
+      "reponse_officielle": "le père.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "le père.",
+      "lecture_vocab": [
+        "le",
+        "pousse",
+        "étoile",
+        "est"
+      ],
+      "entropie": [
+        0.044,
+        1.3868,
+        1.8927,
+        3.86
+      ],
+      "masse_couverte": [
+        0.9973,
+        0.9998,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M00-quand",
+      "zone": "A-qr",
+      "type": "quand",
+      "split": "vue",
+      "question": "le père dort quand ?",
+      "reponse_monde": "demain.",
+      "reponse_officielle": "demain.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "demain.",
+      "lecture_vocab": [
+        "demain.",
+        "arrive",
+        "et"
+      ],
+      "entropie": [
+        1.4246,
+        1.9766,
+        4.0439
+      ],
+      "masse_couverte": [
+        0.8292,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M00-quand-r",
+      "zone": "B-qr",
+      "type": "quand",
+      "split": "vue",
+      "question": "quand dort le père ?",
+      "reponse_monde": "demain.",
+      "reponse_officielle": "demain.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "demain.",
+      "lecture_vocab": [
+        "demain.",
+        "inquiet",
+        "et"
+      ],
+      "entropie": [
+        1.3012,
+        2.1315,
+        3.9508
+      ],
+      "masse_couverte": [
+        0.8376,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M01-lieu",
+      "zone": "A-qr",
+      "type": "lieu",
+      "split": "vue",
+      "question": "où est la mère ?",
+      "reponse_monde": "dans le jardin.",
+      "reponse_officielle": "dans le jardin.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "dans le jardin.",
+      "lecture_vocab": [
+        "jardin",
+        "écrit",
+        "le",
+        "jardin",
+        "et"
+      ],
+      "entropie": [
+        2.8407,
+        1.6622,
+        0.0026,
+        0.6938,
+        3.5143
+      ],
+      "masse_couverte": [
+        0.8331,
+        0.0013,
+        1.0,
+        0.9998,
+        0.0
+      ]
+    },
+    {
+      "id": "M01-lieu-r",
+      "zone": "B-qr",
+      "type": "lieu",
+      "split": "vue",
+      "question": "la mère est où ?",
+      "reponse_monde": "dans le jardin.",
+      "reponse_officielle": "dans le jardin.",
+      "accord": true,
+      "strict": false,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "jardin.",
+      "lecture_vocab": [
+        "jardin",
+        "dans",
+        "est"
+      ],
+      "entropie": [
+        2.8948,
+        1.0937,
+        3.5697
+      ],
+      "masse_couverte": [
+        0.8574,
+        0.0048,
+        0.0
+      ]
+    },
+    {
+      "id": "M01-verbe_lieu",
+      "zone": "A-qr",
+      "type": "verbe_lieu",
+      "split": "vue",
+      "question": "où court la mère ?",
+      "reponse_monde": "dans le jardin.",
+      "reponse_officielle": "dans le jardin.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "dans le jardin.",
+      "lecture_vocab": [
+        "jardin",
+        "ici.",
+        "le",
+        "jardin",
+        "et"
+      ],
+      "entropie": [
+        3.0463,
+        2.0564,
+        0.0035,
+        0.6943,
+        3.2144
+      ],
+      "masse_couverte": [
+        0.767,
+        0.0002,
+        1.0,
+        0.9996,
+        0.0
+      ]
+    },
+    {
+      "id": "M01-verbe_lieu-r",
+      "zone": "B-qr",
+      "type": "verbe_lieu",
+      "split": "vue",
+      "question": "la mère court où ?",
+      "reponse_monde": "dans le jardin.",
+      "reponse_officielle": "dans le jardin.",
+      "accord": true,
+      "strict": false,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "jardin.",
+      "lecture_vocab": [
+        "jardin",
+        "dans",
+        "et"
+      ],
+      "entropie": [
+        2.3949,
+        1.5716,
+        3.8365
+      ],
+      "masse_couverte": [
+        0.9224,
+        0.0012,
+        0.0
+      ]
+    },
+    {
+      "id": "M01-qui",
+      "zone": "A-qr",
+      "type": "qui",
+      "split": "vue",
+      "question": "qui court dans le jardin. ?",
+      "reponse_monde": "la mère.",
+      "reponse_officielle": "la mère.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "la mère.",
+      "lecture_vocab": [
+        "la",
+        "mille",
+        "[Q]",
+        "est"
+      ],
+      "entropie": [
+        0.0229,
+        1.099,
+        2.7262,
+        3.6655
+      ],
+      "masse_couverte": [
+        0.9998,
+        0.9997,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M01-quand",
+      "zone": "A-qr",
+      "type": "quand",
+      "split": "vue",
+      "question": "la mère court quand ?",
+      "reponse_monde": "maintenant.",
+      "reponse_officielle": "je ne sais pas",
+      "accord": false,
+      "strict": false,
+      "motif": "le professeur n'a pas dit la reponse du monde",
+      "texte_brut": "aujourd'hui.",
+      "lecture_vocab": [
+        "toujours.",
+        "jardin",
+        "huit",
+        "et"
+      ],
+      "entropie": [
+        3.3404,
+        2.9647,
+        3.289,
+        2.1338
+      ],
+      "masse_couverte": [
+        0.567,
+        0.0067,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M01-quand-r",
+      "zone": "B-qr",
+      "type": "quand",
+      "split": "vue",
+      "question": "quand court la mère ?",
+      "reponse_monde": "maintenant.",
+      "reponse_officielle": "je ne sais pas",
+      "accord": false,
+      "strict": false,
+      "motif": "le professeur n'a pas dit la reponse du monde",
+      "texte_brut": "aujourd'hui.",
+      "lecture_vocab": [
+        "maintenant.",
+        "maintenant.",
+        "huit",
+        "et"
+      ],
+      "entropie": [
+        3.3946,
+        3.3091,
+        3.312,
+        2.4423
+      ],
+      "masse_couverte": [
+        0.2973,
+        0.0065,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M02-lieu",
+      "zone": "A-qr",
+      "type": "lieu",
+      "split": "vue",
+      "question": "où est le chat ?",
+      "reponse_monde": "dans la chambre.",
+      "reponse_officielle": "dans la chambre.",
+      "accord": true,
+      "strict": false,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "chambre.",
+      "lecture_vocab": [
+        "la",
+        "assez.",
+        "est"
+      ],
+      "entropie": [
+        3.032,
+        2.011,
+        3.6718
+      ],
+      "masse_couverte": [
+        0.8741,
+        0.0029,
+        0.0
+      ]
+    },
+    {
+      "id": "M02-lieu-r",
+      "zone": "B-qr",
+      "type": "lieu",
+      "split": "vue",
+      "question": "le chat est où ?",
+      "reponse_monde": "dans la chambre.",
+      "reponse_officielle": "dans la chambre.",
+      "accord": true,
+      "strict": false,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "chambre",
+      "lecture_vocab": [
+        "la",
+        "assez."
+      ],
+      "entropie": [
+        3.3282,
+        2.3544
+      ],
+      "masse_couverte": [
+        0.8505,
+        0.005
+      ]
+    },
+    {
+      "id": "M02-verbe_lieu",
+      "zone": "A-qr",
+      "type": "verbe_lieu",
+      "split": "vue",
+      "question": "où lit le chat ?",
+      "reponse_monde": "dans la chambre.",
+      "reponse_officielle": "dans la chambre.",
+      "accord": true,
+      "strict": false,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "la chambre.",
+      "lecture_vocab": [
+        "la",
+        "chambre",
+        "et"
+      ],
+      "entropie": [
+        2.634,
+        0.7061,
+        3.2511
+      ],
+      "masse_couverte": [
+        0.8586,
+        0.9988,
+        0.0
+      ]
+    },
+    {
+      "id": "M02-verbe_lieu-r",
+      "zone": "B-qr",
+      "type": "verbe_lieu",
+      "split": "vue",
+      "question": "le chat lit où ?",
+      "reponse_monde": "dans la chambre.",
+      "reponse_officielle": "dans la chambre.",
+      "accord": true,
+      "strict": false,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "chambre",
+      "lecture_vocab": [
+        "la",
+        "assez."
+      ],
+      "entropie": [
+        2.9056,
+        2.4236
+      ],
+      "masse_couverte": [
+        0.9072,
+        0.0045
+      ]
+    },
+    {
+      "id": "M02-qui",
+      "zone": "A-qr",
+      "type": "qui",
+      "split": "vue",
+      "question": "qui lit dans la chambre. ?",
+      "reponse_monde": "le chat.",
+      "reponse_officielle": "le chat.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "le chat",
+      "lecture_vocab": [
+        "le",
+        "chat"
+      ],
+      "entropie": [
+        0.0737,
+        0.6963
+      ],
+      "masse_couverte": [
+        0.9971,
+        0.9995
+      ]
+    },
+    {
+      "id": "M02-quand",
+      "zone": "A-qr",
+      "type": "quand",
+      "split": "vue",
+      "question": "le chat lit quand ?",
+      "reponse_monde": "hier.",
+      "reponse_officielle": "hier.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "hier.",
+      "lecture_vocab": [
+        "hier.",
+        "hier.",
+        "une"
+      ],
+      "entropie": [
+        1.286,
+        2.3978,
+        4.163
+      ],
+      "masse_couverte": [
+        0.9301,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M02-quand-r",
+      "zone": "B-qr",
+      "type": "quand",
+      "split": "vue",
+      "question": "quand lit le chat ?",
+      "reponse_monde": "hier.",
+      "reponse_officielle": "hier.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "hier.",
+      "lecture_vocab": [
+        "hier.",
+        "hier.",
+        "et"
+      ],
+      "entropie": [
+        1.178,
+        2.463,
+        4.1548
+      ],
+      "masse_couverte": [
+        0.9444,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M03-lieu",
+      "zone": "A-qr",
+      "type": "lieu",
+      "split": "vue",
+      "question": "où est la fille ?",
+      "reponse_monde": "dans le village.",
+      "reponse_officielle": "dans le village.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "dans le village.",
+      "lecture_vocab": [
+        "dans",
+        "écrit",
+        "le",
+        "village",
+        "et"
+      ],
+      "entropie": [
+        2.9675,
+        1.7823,
+        0.0034,
+        0.6944,
+        3.6992
+      ],
+      "masse_couverte": [
+        0.7534,
+        0.0012,
+        0.9999,
+        0.9998,
+        0.0
+      ]
+    },
+    {
+      "id": "M03-lieu-r",
+      "zone": "B-qr",
+      "type": "lieu",
+      "split": "vue",
+      "question": "la fille est où ?",
+      "reponse_monde": "dans le village.",
+      "reponse_officielle": "dans le village.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "dans le village.",
+      "lecture_vocab": [
+        "dans",
+        "écrit",
+        "le",
+        "village",
+        "et"
+      ],
+      "entropie": [
+        3.0019,
+        1.8941,
+        0.0079,
+        0.6945,
+        3.6624
+      ],
+      "masse_couverte": [
+        0.7881,
+        0.0007,
+        0.9999,
+        0.9997,
+        0.0
+      ]
+    },
+    {
+      "id": "M03-verbe_lieu",
+      "zone": "A-qr",
+      "type": "verbe_lieu",
+      "split": "vue",
+      "question": "où mange la fille ?",
+      "reponse_monde": "dans le village.",
+      "reponse_officielle": "dans le village.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "dans le village.",
+      "lecture_vocab": [
+        "dans",
+        "écrit",
+        "le",
+        "village",
+        "et"
+      ],
+      "entropie": [
+        2.8631,
+        2.0897,
+        0.0053,
+        0.6942,
+        3.5448
+      ],
+      "masse_couverte": [
+        0.6545,
+        0.0002,
+        0.9999,
+        0.9998,
+        0.0
+      ]
+    },
+    {
+      "id": "M03-verbe_lieu-r",
+      "zone": "B-qr",
+      "type": "verbe_lieu",
+      "split": "vue",
+      "question": "la fille mange où ?",
+      "reponse_monde": "dans le village.",
+      "reponse_officielle": "dans le village.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "dans le village.",
+      "lecture_vocab": [
+        "le",
+        "le",
+        "le",
+        "village",
+        "et"
+      ],
+      "entropie": [
+        3.1009,
+        1.8889,
+        0.0074,
+        0.6945,
+        3.8328
+      ],
+      "masse_couverte": [
+        0.7736,
+        0.0011,
+        0.9999,
+        0.9997,
+        0.0
+      ]
+    },
+    {
+      "id": "M03-qui",
+      "zone": "A-qr",
+      "type": "qui",
+      "split": "vue",
+      "question": "qui mange dans le village. ?",
+      "reponse_monde": "la fille.",
+      "reponse_officielle": "la fille.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "la fille.",
+      "lecture_vocab": [
+        "la",
+        "fille",
+        "est"
+      ],
+      "entropie": [
+        0.0463,
+        0.6935,
+        3.7677
+      ],
+      "masse_couverte": [
+        0.9995,
+        0.9998,
+        0.0
+      ]
+    },
+    {
+      "id": "M03-quand",
+      "zone": "A-qr",
+      "type": "quand",
+      "split": "vue",
+      "question": "la fille mange quand ?",
+      "reponse_monde": "jamais.",
+      "reponse_officielle": "je ne sais pas",
+      "accord": false,
+      "strict": false,
+      "motif": "le professeur n'a pas dit la reponse du monde",
+      "texte_brut": "jusqu'au matin",
+      "lecture_vocab": [
+        "jamais.",
+        "ours",
+        "quatorze",
+        "dans",
+        "ici.",
+        "loup",
+        "inquiet"
+      ],
+      "entropie": [
+        3.2373,
+        1.1471,
+        1.1209,
+        3.0213,
+        0.9027,
+        2.8192,
+        0.7196
+      ],
+      "masse_couverte": [
+        0.7722,
+        0.0026,
+        0.8625,
+        0.0,
+        0.015,
+        0.2049,
+        0.9687
+      ]
+    },
+    {
+      "id": "M03-quand-r",
+      "zone": "B-qr",
+      "type": "quand",
+      "split": "vue",
+      "question": "quand mange la fille ?",
+      "reponse_monde": "jamais.",
+      "reponse_officielle": "je ne sais pas",
+      "accord": false,
+      "strict": false,
+      "motif": "le professeur n'a pas dit la reponse du monde",
+      "texte_brut": "dans le village.",
+      "lecture_vocab": [
+        "dans",
+        "écrit",
+        "le",
+        "village",
+        "et"
+      ],
+      "entropie": [
+        3.4563,
+        1.9878,
+        0.0153,
+        0.6941,
+        2.8591
+      ],
+      "masse_couverte": [
+        0.7817,
+        0.0002,
+        0.9999,
+        0.9997,
+        0.0
+      ]
+    },
+    {
+      "id": "M04-lieu",
+      "zone": "A-qr",
+      "type": "lieu",
+      "split": "tenue",
+      "question": "où est le chien ?",
+      "reponse_monde": "dans la ville.",
+      "reponse_officielle": "dans la ville.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "dans la ville.",
+      "lecture_vocab": [
+        "demain.",
+        "ici.",
+        "la",
+        "ville",
+        "et"
+      ],
+      "entropie": [
+        3.0048,
+        2.188,
+        0.0036,
+        0.6938,
+        3.6712
+      ],
+      "masse_couverte": [
+        0.7619,
+        0.0006,
+        1.0,
+        0.9997,
+        0.0
+      ]
+    },
+    {
+      "id": "M04-verbe_lieu",
+      "zone": "A-qr",
+      "type": "verbe_lieu",
+      "split": "tenue",
+      "question": "où nage le chien ?",
+      "reponse_monde": "dans la ville.",
+      "reponse_officielle": "dans la ville.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "dans la ville.",
+      "lecture_vocab": [
+        "demain.",
+        "ici.",
+        "la",
+        "ville",
+        "et"
+      ],
+      "entropie": [
+        2.9386,
+        2.014,
+        0.0018,
+        0.6939,
+        3.291
+      ],
+      "masse_couverte": [
+        0.7434,
+        0.0007,
+        1.0,
+        0.9997,
+        0.0
+      ]
+    },
+    {
+      "id": "M04-qui",
+      "zone": "A-qr",
+      "type": "qui",
+      "split": "tenue",
+      "question": "qui nage dans la ville. ?",
+      "reponse_monde": "le chien.",
+      "reponse_officielle": "le chien.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "le chien.",
+      "lecture_vocab": [
+        "le",
+        "chaise",
+        "enfant",
+        "est"
+      ],
+      "entropie": [
+        0.0687,
+        1.3866,
+        0.7499,
+        3.7892
+      ],
+      "masse_couverte": [
+        0.9945,
+        0.9999,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M04-quand",
+      "zone": "A-qr",
+      "type": "quand",
+      "split": "tenue",
+      "question": "le chien nage quand ?",
+      "reponse_monde": "demain.",
+      "reponse_officielle": "demain.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "demain.",
+      "lecture_vocab": [
+        "demain.",
+        "arrive",
+        "et"
+      ],
+      "entropie": [
+        1.5113,
+        2.0834,
+        4.0454
+      ],
+      "masse_couverte": [
+        0.8031,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M05-lieu",
+      "zone": "A-qr",
+      "type": "lieu",
+      "split": "vue",
+      "question": "où est le garçon ?",
+      "reponse_monde": "dans la forêt.",
+      "reponse_officielle": "dans la forêt.",
+      "accord": true,
+      "strict": false,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "la forêt.",
+      "lecture_vocab": [
+        "la",
+        "forêt",
+        "et",
+        "est"
+      ],
+      "entropie": [
+        2.5545,
+        0.6945,
+        2.5982,
+        3.2749
+      ],
+      "masse_couverte": [
+        0.5666,
+        0.9997,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M05-lieu-r",
+      "zone": "B-qr",
+      "type": "lieu",
+      "split": "vue",
+      "question": "le garçon est où ?",
+      "reponse_monde": "dans la forêt.",
+      "reponse_officielle": "dans la forêt.",
+      "accord": true,
+      "strict": false,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "la forêt.",
+      "lecture_vocab": [
+        "la",
+        "forêt",
+        "et",
+        "est"
+      ],
+      "entropie": [
+        3.2923,
+        0.6958,
+        2.4683,
+        3.1573
+      ],
+      "masse_couverte": [
+        0.5552,
+        0.9993,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M05-verbe_lieu",
+      "zone": "A-qr",
+      "type": "verbe_lieu",
+      "split": "vue",
+      "question": "où vole le garçon ?",
+      "reponse_monde": "dans la forêt.",
+      "reponse_officielle": "dans la forêt.",
+      "accord": true,
+      "strict": false,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "la forêt.",
+      "lecture_vocab": [
+        "la",
+        "forêt",
+        "et",
+        "et"
+      ],
+      "entropie": [
+        3.4023,
+        0.6944,
+        2.2797,
+        3.2814
+      ],
+      "masse_couverte": [
+        0.538,
+        0.9996,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M05-verbe_lieu-r",
+      "zone": "B-qr",
+      "type": "verbe_lieu",
+      "split": "vue",
+      "question": "le garçon vole où ?",
+      "reponse_monde": "dans la forêt.",
+      "reponse_officielle": "dans la forêt.",
+      "accord": true,
+      "strict": false,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "la forêt.",
+      "lecture_vocab": [
+        "la",
+        "forêt",
+        "et",
+        "et"
+      ],
+      "entropie": [
+        1.5371,
+        0.6946,
+        2.3194,
+        3.6277
+      ],
+      "masse_couverte": [
+        0.7705,
+        0.9995,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M05-qui",
+      "zone": "A-qr",
+      "type": "qui",
+      "split": "vue",
+      "question": "qui vole dans la forêt. ?",
+      "reponse_monde": "le garçon.",
+      "reponse_officielle": "le garçon.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "le garçon.",
+      "lecture_vocab": [
+        "le",
+        "garçon",
+        "onze",
+        "est"
+      ],
+      "entropie": [
+        0.1529,
+        0.6935,
+        1.614,
+        3.5615
+      ],
+      "masse_couverte": [
+        0.9938,
+        0.9999,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M05-quand",
+      "zone": "A-qr",
+      "type": "quand",
+      "split": "vue",
+      "question": "le garçon vole quand ?",
+      "reponse_monde": "maintenant.",
+      "reponse_officielle": "je ne sais pas",
+      "accord": false,
+      "strict": false,
+      "motif": "le professeur n'a pas dit la reponse du monde",
+      "texte_brut": "aujourd'hui.",
+      "lecture_vocab": [
+        "toujours.",
+        "maintenant.",
+        "huit",
+        "et"
+      ],
+      "entropie": [
+        3.2741,
+        2.2921,
+        3.4195,
+        1.7553
+      ],
+      "masse_couverte": [
+        0.4789,
+        0.0029,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M05-quand-r",
+      "zone": "B-qr",
+      "type": "quand",
+      "split": "vue",
+      "question": "quand vole le garçon ?",
+      "reponse_monde": "maintenant.",
+      "reponse_officielle": "je ne sais pas",
+      "accord": false,
+      "strict": false,
+      "motif": "le professeur n'a pas dit la reponse du monde",
+      "texte_brut": "aujourd'hui.",
+      "lecture_vocab": [
+        "maintenant.",
+        "maintenant.",
+        "huit",
+        "et"
+      ],
+      "entropie": [
+        3.3837,
+        1.9602,
+        3.3912,
+        2.541
+      ],
+      "masse_couverte": [
+        0.3735,
+        0.0035,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M06-lieu",
+      "zone": "A-qr",
+      "type": "lieu",
+      "split": "vue",
+      "question": "où est le ours ?",
+      "reponse_monde": "sur la montagne.",
+      "reponse_officielle": "sur la montagne.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "sur la montagne.",
+      "lecture_vocab": [
+        "sur",
+        "la",
+        "montagne",
+        "assez.",
+        "est"
+      ],
+      "entropie": [
+        0.0409,
+        0.0012,
+        0.6933,
+        1.1267,
+        3.7056
+      ],
+      "masse_couverte": [
+        0.9971,
+        1.0,
+        0.9997,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M06-lieu-r",
+      "zone": "B-qr",
+      "type": "lieu",
+      "split": "vue",
+      "question": "le ours est où ?",
+      "reponse_monde": "sur la montagne.",
+      "reponse_officielle": "sur la montagne.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "sur la montagne.",
+      "lecture_vocab": [
+        "sur",
+        "la",
+        "montagne",
+        "assez.",
+        "est"
+      ],
+      "entropie": [
+        0.0632,
+        0.0024,
+        0.6933,
+        0.926,
+        3.7475
+      ],
+      "masse_couverte": [
+        0.9954,
+        1.0,
+        0.9997,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M06-verbe_lieu",
+      "zone": "A-qr",
+      "type": "verbe_lieu",
+      "split": "vue",
+      "question": "où parle le ours ?",
+      "reponse_monde": "sur la montagne.",
+      "reponse_officielle": "sur la montagne.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "sur la montagne.",
+      "lecture_vocab": [
+        "sur",
+        "la",
+        "montagne",
+        "assez.",
+        "et"
+      ],
+      "entropie": [
+        0.1532,
+        0.0013,
+        0.6933,
+        0.8943,
+        3.6789
+      ],
+      "masse_couverte": [
+        0.9921,
+        1.0,
+        0.9998,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M06-verbe_lieu-r",
+      "zone": "B-qr",
+      "type": "verbe_lieu",
+      "split": "vue",
+      "question": "le ours parle où ?",
+      "reponse_monde": "sur la montagne.",
+      "reponse_officielle": "sur la montagne.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "sur la montagne.",
+      "lecture_vocab": [
+        "sur",
+        "la",
+        "montagne",
+        "assez.",
+        "est"
+      ],
+      "entropie": [
+        0.0815,
+        0.0024,
+        0.6933,
+        0.9286,
+        3.9352
+      ],
+      "masse_couverte": [
+        0.9953,
+        1.0,
+        0.9997,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M06-qui",
+      "zone": "A-qr",
+      "type": "qui",
+      "split": "vue",
+      "question": "qui parle sur la montagne. ?",
+      "reponse_monde": "le ours.",
+      "reponse_officielle": "le ours.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "le ours.",
+      "lecture_vocab": [
+        "le",
+        "ours",
+        "est"
+      ],
+      "entropie": [
+        0.0754,
+        0.6933,
+        3.8146
+      ],
+      "masse_couverte": [
+        0.9978,
+        0.9995,
+        0.0
+      ]
+    },
+    {
+      "id": "M06-quand",
+      "zone": "A-qr",
+      "type": "quand",
+      "split": "vue",
+      "question": "le ours parle quand ?",
+      "reponse_monde": "hier.",
+      "reponse_officielle": "hier.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "hier.",
+      "lecture_vocab": [
+        "hier.",
+        "hier.",
+        "une"
+      ],
+      "entropie": [
+        1.3098,
+        2.6677,
+        4.0961
+      ],
+      "masse_couverte": [
+        0.9156,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M06-quand-r",
+      "zone": "B-qr",
+      "type": "quand",
+      "split": "vue",
+      "question": "quand parle le ours ?",
+      "reponse_monde": "hier.",
+      "reponse_officielle": "hier.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "hier.",
+      "lecture_vocab": [
+        "hier.",
+        "hier.",
+        "et"
+      ],
+      "entropie": [
+        1.2215,
+        2.6985,
+        4.1081
+      ],
+      "masse_couverte": [
+        0.9221,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M07-lieu",
+      "zone": "A-qr",
+      "type": "lieu",
+      "split": "vue",
+      "question": "où est le loup ?",
+      "reponse_monde": "dans la mer.",
+      "reponse_officielle": "je ne sais pas",
+      "accord": false,
+      "strict": false,
+      "motif": "le professeur n'a pas dit la reponse du monde",
+      "texte_brut": "merveilleusement.",
+      "lecture_vocab": [
+        "mer",
+        "deux",
+        "il",
+        "?",
+        "dans"
+      ],
+      "entropie": [
+        2.4486,
+        2.6741,
+        0.3664,
+        3.1925,
+        3.9176
+      ],
+      "masse_couverte": [
+        0.8137,
+        0.0322,
+        0.0008,
+        0.0008,
+        0.2006
+      ]
+    },
+    {
+      "id": "M07-lieu-r",
+      "zone": "B-qr",
+      "type": "lieu",
+      "split": "vue",
+      "question": "le loup est où ?",
+      "reponse_monde": "dans la mer.",
+      "reponse_officielle": "je ne sais pas",
+      "accord": false,
+      "strict": false,
+      "motif": "le professeur n'a pas dit la reponse du monde",
+      "texte_brut": "merveilleusement.",
+      "lecture_vocab": [
+        "la",
+        "deux",
+        "il",
+        "?",
+        "dans"
+      ],
+      "entropie": [
+        3.0141,
+        2.5406,
+        0.3875,
+        2.8531,
+        3.875
+      ],
+      "masse_couverte": [
+        0.7237,
+        0.0272,
+        0.0001,
+        0.0009,
+        0.2089
+      ]
+    },
+    {
+      "id": "M07-verbe_lieu",
+      "zone": "A-qr",
+      "type": "verbe_lieu",
+      "split": "vue",
+      "question": "où regarde le loup ?",
+      "reponse_monde": "dans la mer.",
+      "reponse_officielle": "dans la mer.",
+      "accord": true,
+      "strict": false,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "la mer.",
+      "lecture_vocab": [
+        "la",
+        "mer",
+        "et"
+      ],
+      "entropie": [
+        2.3201,
+        0.6937,
+        3.6885
+      ],
+      "masse_couverte": [
+        0.7914,
+        0.9999,
+        0.0
+      ]
+    },
+    {
+      "id": "M07-verbe_lieu-r",
+      "zone": "B-qr",
+      "type": "verbe_lieu",
+      "split": "vue",
+      "question": "le loup regarde où ?",
+      "reponse_monde": "dans la mer.",
+      "reponse_officielle": "je ne sais pas",
+      "accord": false,
+      "strict": false,
+      "motif": "le professeur n'a pas dit la reponse du monde",
+      "texte_brut": "merveilleusement.",
+      "lecture_vocab": [
+        "la",
+        "deux",
+        "il",
+        "?",
+        "et"
+      ],
+      "entropie": [
+        2.3744,
+        2.2167,
+        0.3886,
+        3.0684,
+        3.293
+      ],
+      "masse_couverte": [
+        0.8445,
+        0.0455,
+        0.0002,
+        0.0004,
+        0.0998
+      ]
+    },
+    {
+      "id": "M07-qui",
+      "zone": "A-qr",
+      "type": "qui",
+      "split": "vue",
+      "question": "qui regarde dans la mer. ?",
+      "reponse_monde": "le loup.",
+      "reponse_officielle": "le loup.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "le loup.",
+      "lecture_vocab": [
+        "le",
+        "loup",
+        "une",
+        "est"
+      ],
+      "entropie": [
+        0.0463,
+        1.7924,
+        2.467,
+        3.7342
+      ],
+      "masse_couverte": [
+        0.9966,
+        0.9998,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M07-quand",
+      "zone": "A-qr",
+      "type": "quand",
+      "split": "vue",
+      "question": "le loup regarde quand ?",
+      "reponse_monde": "jamais.",
+      "reponse_officielle": "jamais.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "jamais.",
+      "lecture_vocab": [
+        "jamais.",
+        "mer",
+        "?"
+      ],
+      "entropie": [
+        2.1178,
+        2.3163,
+        3.6777
+      ],
+      "masse_couverte": [
+        0.8973,
+        0.0001,
+        0.0
+      ]
+    },
+    {
+      "id": "M07-quand-r",
+      "zone": "B-qr",
+      "type": "quand",
+      "split": "vue",
+      "question": "quand regarde le loup ?",
+      "reponse_monde": "jamais.",
+      "reponse_officielle": "je ne sais pas",
+      "accord": false,
+      "strict": false,
+      "motif": "le professeur n'a pas dit la reponse du monde",
+      "texte_brut": "jeudi.",
+      "lecture_vocab": [
+        "jamais.",
+        "une",
+        "et"
+      ],
+      "entropie": [
+        2.4739,
+        2.2678,
+        2.4094
+      ],
+      "masse_couverte": [
+        0.8777,
+        0.3221,
+        0.0022
+      ]
+    },
+    {
+      "id": "M08-lieu",
+      "zone": "A-qr",
+      "type": "lieu",
+      "split": "vue",
+      "question": "où est le renard ?",
+      "reponse_monde": "dans la rivière.",
+      "reponse_officielle": "dans la rivière.",
+      "accord": true,
+      "strict": false,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "rivière.",
+      "lecture_vocab": [
+        "la",
+        "dix",
+        "est"
+      ],
+      "entropie": [
+        3.3697,
+        3.8807,
+        3.6753
+      ],
+      "masse_couverte": [
+        0.4498,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M08-lieu-r",
+      "zone": "B-qr",
+      "type": "lieu",
+      "split": "vue",
+      "question": "le renard est où ?",
+      "reponse_monde": "dans la rivière.",
+      "reponse_officielle": "dans la rivière.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "dans la rivière.",
+      "lecture_vocab": [
+        "la",
+        "la",
+        "la",
+        "rivière",
+        "heureux",
+        "et"
+      ],
+      "entropie": [
+        3.2352,
+        2.038,
+        0.0055,
+        0.694,
+        3.5722,
+        3.4378
+      ],
+      "masse_couverte": [
+        0.6874,
+        0.0008,
+        1.0,
+        0.9995,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M08-verbe_lieu",
+      "zone": "A-qr",
+      "type": "verbe_lieu",
+      "split": "vue",
+      "question": "où travaille le renard ?",
+      "reponse_monde": "dans la rivière.",
+      "reponse_officielle": "dans la rivière.",
+      "accord": true,
+      "strict": false,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "la rivière.",
+      "lecture_vocab": [
+        "la",
+        "rivière",
+        "heureux",
+        "est"
+      ],
+      "entropie": [
+        2.3519,
+        0.6936,
+        3.2884,
+        3.3713
+      ],
+      "masse_couverte": [
+        0.8385,
+        0.9994,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M08-verbe_lieu-r",
+      "zone": "B-qr",
+      "type": "verbe_lieu",
+      "split": "vue",
+      "question": "le renard travaille où ?",
+      "reponse_monde": "dans la rivière.",
+      "reponse_officielle": "dans la rivière.",
+      "accord": true,
+      "strict": false,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "la rivière.",
+      "lecture_vocab": [
+        "la",
+        "rivière",
+        "heureux",
+        "et"
+      ],
+      "entropie": [
+        1.5276,
+        0.6941,
+        3.602,
+        3.5151
+      ],
+      "masse_couverte": [
+        0.8099,
+        0.9993,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M08-qui",
+      "zone": "A-qr",
+      "type": "qui",
+      "split": "vue",
+      "question": "qui travaille dans la rivière. ?",
+      "reponse_monde": "le renard.",
+      "reponse_officielle": "le renard.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "le renard",
+      "lecture_vocab": [
+        "le",
+        "renard",
+        "arbre"
+      ],
+      "entropie": [
+        0.0231,
+        0.6932,
+        1.5738
+      ],
+      "masse_couverte": [
+        0.9964,
+        0.9997,
+        0.0
+      ]
+    },
+    {
+      "id": "M08-quand",
+      "zone": "A-qr",
+      "type": "quand",
+      "split": "vue",
+      "question": "le renard travaille quand ?",
+      "reponse_monde": "demain.",
+      "reponse_officielle": "demain.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "demain.",
+      "lecture_vocab": [
+        "demain.",
+        "arrive",
+        "et"
+      ],
+      "entropie": [
+        1.1789,
+        1.8682,
+        3.9808
+      ],
+      "masse_couverte": [
+        0.8212,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M08-quand-r",
+      "zone": "B-qr",
+      "type": "quand",
+      "split": "vue",
+      "question": "quand travaille le renard ?",
+      "reponse_monde": "demain.",
+      "reponse_officielle": "demain.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "demain.",
+      "lecture_vocab": [
+        "demain.",
+        "arrive",
+        "et"
+      ],
+      "entropie": [
+        1.4338,
+        2.0282,
+        3.768
+      ],
+      "masse_couverte": [
+        0.7946,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M09-lieu",
+      "zone": "A-qr",
+      "type": "lieu",
+      "split": "tenue",
+      "question": "où est le singe ?",
+      "reponse_monde": "dans la maison.",
+      "reponse_officielle": "dans la maison.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "dans la maison.",
+      "lecture_vocab": [
+        "dans",
+        "la",
+        "la",
+        "maison",
+        "et"
+      ],
+      "entropie": [
+        3.5054,
+        2.0079,
+        0.0045,
+        0.694,
+        3.6985
+      ],
+      "masse_couverte": [
+        0.7303,
+        0.0001,
+        1.0,
+        0.9995,
+        0.0
+      ]
+    },
+    {
+      "id": "M09-verbe_lieu",
+      "zone": "A-qr",
+      "type": "verbe_lieu",
+      "split": "tenue",
+      "question": "où dessine le singe ?",
+      "reponse_monde": "dans la maison.",
+      "reponse_officielle": "dans la maison.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "dans la maison.",
+      "lecture_vocab": [
+        "dans",
+        "dans",
+        "la",
+        "maison",
+        "et"
+      ],
+      "entropie": [
+        3.4701,
+        1.568,
+        0.0046,
+        0.6945,
+        3.3483
+      ],
+      "masse_couverte": [
+        0.6475,
+        0.0,
+        1.0,
+        0.9994,
+        0.0
+      ]
+    },
+    {
+      "id": "M09-qui",
+      "zone": "A-qr",
+      "type": "qui",
+      "split": "tenue",
+      "question": "qui dessine dans la maison. ?",
+      "reponse_monde": "le singe.",
+      "reponse_officielle": "le singe.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "le singe.",
+      "lecture_vocab": [
+        "le",
+        "singe",
+        "étoile",
+        "est"
+      ],
+      "entropie": [
+        0.0819,
+        0.6933,
+        0.8706,
+        3.6274
+      ],
+      "masse_couverte": [
+        0.9945,
+        0.9994,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M09-quand",
+      "zone": "A-qr",
+      "type": "quand",
+      "split": "tenue",
+      "question": "le singe dessine quand ?",
+      "reponse_monde": "maintenant.",
+      "reponse_officielle": "je ne sais pas",
+      "accord": false,
+      "strict": false,
+      "motif": "le professeur n'a pas dit la reponse du monde",
+      "texte_brut": "toujours.",
+      "lecture_vocab": [
+        "toujours.",
+        "étoile",
+        "cheval",
+        "et"
+      ],
+      "entropie": [
+        2.9184,
+        3.5352,
+        1.8933,
+        1.8338
+      ],
+      "masse_couverte": [
+        0.5708,
+        0.0009,
+        0.0003,
+        0.0883
+      ]
+    },
+    {
+      "id": "M10-lieu",
+      "zone": "A-qr",
+      "type": "lieu",
+      "split": "vue",
+      "question": "où est la vache ?",
+      "reponse_monde": "sur la route.",
+      "reponse_officielle": "sur la route.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "sur la route.",
+      "lecture_vocab": [
+        "sur",
+        "la",
+        "route",
+        "est"
+      ],
+      "entropie": [
+        0.0412,
+        0.0007,
+        0.6938,
+        3.8065
+      ],
+      "masse_couverte": [
+        0.9954,
+        1.0,
+        0.999,
+        0.0
+      ]
+    },
+    {
+      "id": "M10-lieu-r",
+      "zone": "B-qr",
+      "type": "lieu",
+      "split": "vue",
+      "question": "la vache est où ?",
+      "reponse_monde": "sur la route.",
+      "reponse_officielle": "sur la route.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "sur la route.",
+      "lecture_vocab": [
+        "sur",
+        "la",
+        "route",
+        "est"
+      ],
+      "entropie": [
+        0.0726,
+        0.0011,
+        0.694,
+        3.7076
+      ],
+      "masse_couverte": [
+        0.9919,
+        1.0,
+        0.999,
+        0.0
+      ]
+    },
+    {
+      "id": "M10-verbe_lieu",
+      "zone": "A-qr",
+      "type": "verbe_lieu",
+      "split": "vue",
+      "question": "où arrive la vache ?",
+      "reponse_monde": "sur la route.",
+      "reponse_officielle": "sur la route.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "sur la route.",
+      "lecture_vocab": [
+        "sur",
+        "la",
+        "route",
+        "est"
+      ],
+      "entropie": [
+        0.2393,
+        0.0009,
+        0.6941,
+        3.8187
+      ],
+      "masse_couverte": [
+        0.9827,
+        1.0,
+        0.999,
+        0.0
+      ]
+    },
+    {
+      "id": "M10-verbe_lieu-r",
+      "zone": "B-qr",
+      "type": "verbe_lieu",
+      "split": "vue",
+      "question": "la vache arrive où ?",
+      "reponse_monde": "sur la route.",
+      "reponse_officielle": "sur la route.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "sur la route.",
+      "lecture_vocab": [
+        "sur",
+        "la",
+        "route",
+        "est"
+      ],
+      "entropie": [
+        0.2199,
+        0.0009,
+        0.6942,
+        3.9391
+      ],
+      "masse_couverte": [
+        0.9801,
+        1.0,
+        0.9988,
+        0.0
+      ]
+    },
+    {
+      "id": "M10-qui",
+      "zone": "A-qr",
+      "type": "qui",
+      "split": "vue",
+      "question": "qui arrive sur la route. ?",
+      "reponse_monde": "la vache.",
+      "reponse_officielle": "la vache.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "la vache.",
+      "lecture_vocab": [
+        "la",
+        "vache",
+        "assez.",
+        "est"
+      ],
+      "entropie": [
+        0.0326,
+        1.61,
+        1.5227,
+        3.5137
+      ],
+      "masse_couverte": [
+        0.9992,
+        0.9999,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M10-quand",
+      "zone": "A-qr",
+      "type": "quand",
+      "split": "vue",
+      "question": "la vache arrive quand ?",
+      "reponse_monde": "hier.",
+      "reponse_officielle": "hier.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "hier.",
+      "lecture_vocab": [
+        "hier.",
+        "hier.",
+        "une"
+      ],
+      "entropie": [
+        0.85,
+        2.3765,
+        4.1582
+      ],
+      "masse_couverte": [
+        0.9682,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M10-quand-r",
+      "zone": "B-qr",
+      "type": "quand",
+      "split": "vue",
+      "question": "quand arrive la vache ?",
+      "reponse_monde": "hier.",
+      "reponse_officielle": "hier.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "hier.",
+      "lecture_vocab": [
+        "hier.",
+        "hier.",
+        "et"
+      ],
+      "entropie": [
+        0.9747,
+        2.3667,
+        4.1288
+      ],
+      "masse_couverte": [
+        0.944,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M11-lieu",
+      "zone": "A-qr",
+      "type": "lieu",
+      "split": "vue",
+      "question": "où est le cheval ?",
+      "reponse_monde": "sous la chaise.",
+      "reponse_officielle": "sous la chaise.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "sous la chaise.",
+      "lecture_vocab": [
+        "sous",
+        "sous",
+        "la",
+        "chaise",
+        "assez.",
+        "est"
+      ],
+      "entropie": [
+        2.5867,
+        1.181,
+        0.0028,
+        1.3875,
+        0.0598,
+        3.8955
+      ],
+      "masse_couverte": [
+        0.9361,
+        0.0001,
+        1.0,
+        0.9997,
+        0.0001,
+        0.0
+      ]
+    },
+    {
+      "id": "M11-lieu-r",
+      "zone": "B-qr",
+      "type": "lieu",
+      "split": "vue",
+      "question": "le cheval est où ?",
+      "reponse_monde": "sous la chaise.",
+      "reponse_officielle": "sous la chaise.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "sous la chaise.",
+      "lecture_vocab": [
+        "sous",
+        "sous",
+        "la",
+        "chaise",
+        "assez.",
+        "est"
+      ],
+      "entropie": [
+        2.7245,
+        1.3647,
+        0.0042,
+        1.3882,
+        0.0838,
+        3.7816
+      ],
+      "masse_couverte": [
+        0.8408,
+        0.0001,
+        1.0,
+        0.9996,
+        0.0001,
+        0.0
+      ]
+    },
+    {
+      "id": "M11-verbe_lieu",
+      "zone": "A-qr",
+      "type": "verbe_lieu",
+      "split": "vue",
+      "question": "où part le cheval ?",
+      "reponse_monde": "sous la chaise.",
+      "reponse_officielle": "sous la chaise.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "sous la chaise.",
+      "lecture_vocab": [
+        "sous",
+        "sous",
+        "la",
+        "chaise",
+        "assez.",
+        "et"
+      ],
+      "entropie": [
+        2.7475,
+        1.6348,
+        0.0028,
+        1.3876,
+        0.0611,
+        3.8666
+      ],
+      "masse_couverte": [
+        0.8601,
+        0.0001,
+        1.0,
+        0.9997,
+        0.0001,
+        0.0
+      ]
+    },
+    {
+      "id": "M11-verbe_lieu-r",
+      "zone": "B-qr",
+      "type": "verbe_lieu",
+      "split": "vue",
+      "question": "le cheval part où ?",
+      "reponse_monde": "sous la chaise.",
+      "reponse_officielle": "sous la chaise.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "sous la chaise.",
+      "lecture_vocab": [
+        "sous",
+        "sous",
+        "la",
+        "chaise",
+        "assez.",
+        "est"
+      ],
+      "entropie": [
+        2.6872,
+        1.6813,
+        0.0026,
+        1.3877,
+        0.0623,
+        3.9385
+      ],
+      "masse_couverte": [
+        0.9018,
+        0.0001,
+        1.0,
+        0.9997,
+        0.0001,
+        0.0
+      ]
+    },
+    {
+      "id": "M11-qui",
+      "zone": "A-qr",
+      "type": "qui",
+      "split": "vue",
+      "question": "qui part sous la chaise. ?",
+      "reponse_monde": "le cheval.",
+      "reponse_officielle": "le cheval.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "le cheval.",
+      "lecture_vocab": [
+        "le",
+        "cheval",
+        "va",
+        "qui"
+      ],
+      "entropie": [
+        0.3,
+        0.7009,
+        0.1143,
+        3.818
+      ],
+      "masse_couverte": [
+        0.9898,
+        0.9997,
+        0.0005,
+        0.0
+      ]
+    },
+    {
+      "id": "M11-quand",
+      "zone": "A-qr",
+      "type": "quand",
+      "split": "vue",
+      "question": "le cheval part quand ?",
+      "reponse_monde": "jamais.",
+      "reponse_officielle": "jamais.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "jamais.",
+      "lecture_vocab": [
+        "jamais.",
+        "mer",
+        "?"
+      ],
+      "entropie": [
+        1.4441,
+        2.5238,
+        3.8554
+      ],
+      "masse_couverte": [
+        0.9651,
+        0.0001,
+        0.0
+      ]
+    },
+    {
+      "id": "M11-quand-r",
+      "zone": "B-qr",
+      "type": "quand",
+      "split": "vue",
+      "question": "quand part le cheval ?",
+      "reponse_monde": "jamais.",
+      "reponse_officielle": "jamais.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "jamais.",
+      "lecture_vocab": [
+        "jamais.",
+        "mer",
+        "?"
+      ],
+      "entropie": [
+        2.1781,
+        2.5085,
+        3.9239
+      ],
+      "masse_couverte": [
+        0.9036,
+        0.0001,
+        0.0
+      ]
+    },
+    {
+      "id": "M12-lieu",
+      "zone": "A-qr",
+      "type": "lieu",
+      "split": "vue",
+      "question": "où est la poule ?",
+      "reponse_monde": "sous la table.",
+      "reponse_officielle": "sous la table.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "sous la table.",
+      "lecture_vocab": [
+        "sous",
+        "sous",
+        "la",
+        "table",
+        "est"
+      ],
+      "entropie": [
+        2.583,
+        1.9551,
+        0.0032,
+        0.6932,
+        3.7762
+      ],
+      "masse_couverte": [
+        0.9856,
+        0.0001,
+        1.0,
+        0.9998,
+        0.0
+      ]
+    },
+    {
+      "id": "M12-lieu-r",
+      "zone": "B-qr",
+      "type": "lieu",
+      "split": "vue",
+      "question": "la poule est où ?",
+      "reponse_monde": "sous la table.",
+      "reponse_officielle": "sous la table.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "sous la table.",
+      "lecture_vocab": [
+        "sous",
+        "sous",
+        "la",
+        "table",
+        "est"
+      ],
+      "entropie": [
+        2.6355,
+        2.1301,
+        0.0041,
+        0.6933,
+        3.5859
+      ],
+      "masse_couverte": [
+        0.9801,
+        0.0001,
+        1.0,
+        0.9998,
+        0.0
+      ]
+    },
+    {
+      "id": "M12-verbe_lieu",
+      "zone": "A-qr",
+      "type": "verbe_lieu",
+      "split": "vue",
+      "question": "où brille la poule ?",
+      "reponse_monde": "sous la table.",
+      "reponse_officielle": "sous la table.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "sous la table.",
+      "lecture_vocab": [
+        "sous",
+        "sous",
+        "la",
+        "table",
+        "et"
+      ],
+      "entropie": [
+        2.5788,
+        2.0933,
+        0.0021,
+        0.6932,
+        3.7543
+      ],
+      "masse_couverte": [
+        0.988,
+        0.0001,
+        1.0,
+        0.9998,
+        0.0
+      ]
+    },
+    {
+      "id": "M12-verbe_lieu-r",
+      "zone": "B-qr",
+      "type": "verbe_lieu",
+      "split": "vue",
+      "question": "la poule brille où ?",
+      "reponse_monde": "sous la table.",
+      "reponse_officielle": "sous la table.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "sous la table.",
+      "lecture_vocab": [
+        "sous",
+        "sous",
+        "la",
+        "table",
+        "et"
+      ],
+      "entropie": [
+        2.6133,
+        2.1927,
+        0.0032,
+        0.6933,
+        3.8073
+      ],
+      "masse_couverte": [
+        0.9846,
+        0.0001,
+        1.0,
+        0.9998,
+        0.0
+      ]
+    },
+    {
+      "id": "M12-qui",
+      "zone": "A-qr",
+      "type": "qui",
+      "split": "vue",
+      "question": "qui brille sous la table. ?",
+      "reponse_monde": "la poule.",
+      "reponse_officielle": "la poule.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "la poule.",
+      "lecture_vocab": [
+        "la",
+        "poule",
+        "le",
+        "est"
+      ],
+      "entropie": [
+        0.0174,
+        0.7094,
+        0.0002,
+        3.7582
+      ],
+      "masse_couverte": [
+        0.9997,
+        0.9976,
+        0.9998,
+        0.0
+      ]
+    },
+    {
+      "id": "M12-quand",
+      "zone": "A-qr",
+      "type": "quand",
+      "split": "vue",
+      "question": "la poule brille quand ?",
+      "reponse_monde": "demain.",
+      "reponse_officielle": "demain.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "demain.",
+      "lecture_vocab": [
+        "demain.",
+        "arrive",
+        "et"
+      ],
+      "entropie": [
+        1.7853,
+        2.1579,
+        4.0001
+      ],
+      "masse_couverte": [
+        0.864,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M12-quand-r",
+      "zone": "B-qr",
+      "type": "quand",
+      "split": "vue",
+      "question": "quand brille la poule ?",
+      "reponse_monde": "demain.",
+      "reponse_officielle": "demain.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "demain.",
+      "lecture_vocab": [
+        "demain.",
+        "arrive",
+        "et"
+      ],
+      "entropie": [
+        1.4865,
+        2.3322,
+        3.8928
+      ],
+      "masse_couverte": [
+        0.8299,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M13-lieu",
+      "zone": "A-qr",
+      "type": "lieu",
+      "split": "vue",
+      "question": "où est la souris ?",
+      "reponse_monde": "dans le jardin.",
+      "reponse_officielle": "dans le jardin.",
+      "accord": true,
+      "strict": false,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "jardin.",
+      "lecture_vocab": [
+        "jardin",
+        "dans",
+        "est"
+      ],
+      "entropie": [
+        2.3028,
+        0.8021,
+        3.787
+      ],
+      "masse_couverte": [
+        0.9449,
+        0.0082,
+        0.0
+      ]
+    },
+    {
+      "id": "M13-lieu-r",
+      "zone": "B-qr",
+      "type": "lieu",
+      "split": "vue",
+      "question": "la souris est où ?",
+      "reponse_monde": "dans le jardin.",
+      "reponse_officielle": "dans le jardin.",
+      "accord": true,
+      "strict": false,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "jardin.",
+      "lecture_vocab": [
+        "jardin",
+        "dans",
+        "est"
+      ],
+      "entropie": [
+        2.7247,
+        0.946,
+        3.7015
+      ],
+      "masse_couverte": [
+        0.9033,
+        0.0056,
+        0.0
+      ]
+    },
+    {
+      "id": "M13-verbe_lieu",
+      "zone": "A-qr",
+      "type": "verbe_lieu",
+      "split": "vue",
+      "question": "où tombe la souris ?",
+      "reponse_monde": "dans le jardin.",
+      "reponse_officielle": "dans le jardin.",
+      "accord": true,
+      "strict": false,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "jardin.",
+      "lecture_vocab": [
+        "jardin",
+        "dans",
+        "et"
+      ],
+      "entropie": [
+        2.8199,
+        1.2794,
+        3.8589
+      ],
+      "masse_couverte": [
+        0.8669,
+        0.0041,
+        0.0
+      ]
+    },
+    {
+      "id": "M13-verbe_lieu-r",
+      "zone": "B-qr",
+      "type": "verbe_lieu",
+      "split": "vue",
+      "question": "la souris tombe où ?",
+      "reponse_monde": "dans le jardin.",
+      "reponse_officielle": "dans le jardin.",
+      "accord": true,
+      "strict": false,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "jardin.",
+      "lecture_vocab": [
+        "jardin",
+        "dans",
+        "et"
+      ],
+      "entropie": [
+        2.4762,
+        1.2681,
+        3.9096
+      ],
+      "masse_couverte": [
+        0.9349,
+        0.0016,
+        0.0
+      ]
+    },
+    {
+      "id": "M13-qui",
+      "zone": "A-qr",
+      "type": "qui",
+      "split": "vue",
+      "question": "qui tombe dans le jardin. ?",
+      "reponse_monde": "la souris.",
+      "reponse_officielle": "la souris.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "la souris.",
+      "lecture_vocab": [
+        "la",
+        "souris",
+        "inquiet",
+        "est"
+      ],
+      "entropie": [
+        0.0256,
+        0.6937,
+        1.123,
+        3.6252
+      ],
+      "masse_couverte": [
+        0.9998,
+        0.9997,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M13-quand",
+      "zone": "A-qr",
+      "type": "quand",
+      "split": "vue",
+      "question": "la souris tombe quand ?",
+      "reponse_monde": "maintenant.",
+      "reponse_officielle": "je ne sais pas",
+      "accord": false,
+      "strict": false,
+      "motif": "le professeur n'a pas dit la reponse du monde",
+      "texte_brut": "aujourd'hui.",
+      "lecture_vocab": [
+        "toujours.",
+        "demain.",
+        "huit",
+        "et"
+      ],
+      "entropie": [
+        3.3102,
+        2.701,
+        3.3452,
+        2.2826
+      ],
+      "masse_couverte": [
+        0.6113,
+        0.0024,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M13-quand-r",
+      "zone": "B-qr",
+      "type": "quand",
+      "split": "vue",
+      "question": "quand tombe la souris ?",
+      "reponse_monde": "maintenant.",
+      "reponse_officielle": "je ne sais pas",
+      "accord": false,
+      "strict": false,
+      "motif": "le professeur n'a pas dit la reponse du monde",
+      "texte_brut": "aujourd'hui.",
+      "lecture_vocab": [
+        "toujours.",
+        "maintenant.",
+        "huit",
+        "et"
+      ],
+      "entropie": [
+        3.2881,
+        2.2502,
+        3.3356,
+        2.9529
+      ],
+      "masse_couverte": [
+        0.2968,
+        0.0016,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M14-lieu",
+      "zone": "A-qr",
+      "type": "lieu",
+      "split": "tenue",
+      "question": "où est le oiseau ?",
+      "reponse_monde": "dans la chambre.",
+      "reponse_officielle": "dans la chambre.",
+      "accord": true,
+      "strict": false,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "chambre.",
+      "lecture_vocab": [
+        "chambre",
+        "chambre",
+        "est"
+      ],
+      "entropie": [
+        3.0196,
+        1.5738,
+        3.7597
+      ],
+      "masse_couverte": [
+        0.8818,
+        0.0008,
+        0.0
+      ]
+    },
+    {
+      "id": "M14-verbe_lieu",
+      "zone": "A-qr",
+      "type": "verbe_lieu",
+      "split": "tenue",
+      "question": "où tourne le oiseau ?",
+      "reponse_monde": "dans la chambre.",
+      "reponse_officielle": "dans la chambre.",
+      "accord": true,
+      "strict": false,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "la chambre.",
+      "lecture_vocab": [
+        "la",
+        "chambre",
+        "et"
+      ],
+      "entropie": [
+        2.8235,
+        0.7082,
+        3.3578
+      ],
+      "masse_couverte": [
+        0.8819,
+        0.9987,
+        0.0
+      ]
+    },
+    {
+      "id": "M14-qui",
+      "zone": "A-qr",
+      "type": "qui",
+      "split": "tenue",
+      "question": "qui tourne dans la chambre. ?",
+      "reponse_monde": "le oiseau.",
+      "reponse_officielle": "le oiseau.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "le oiseau.",
+      "lecture_vocab": [
+        "le",
+        "oiseau",
+        "ce",
+        "a",
+        "est"
+      ],
+      "entropie": [
+        0.0983,
+        0.6932,
+        1.9607,
+        0.4122,
+        3.65
+      ],
+      "masse_couverte": [
+        0.997,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M14-quand",
+      "zone": "A-qr",
+      "type": "quand",
+      "split": "tenue",
+      "question": "le oiseau tourne quand ?",
+      "reponse_monde": "hier.",
+      "reponse_officielle": "hier.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "hier.",
+      "lecture_vocab": [
+        "hier.",
+        "hier.",
+        "une"
+      ],
+      "entropie": [
+        1.2732,
+        2.3308,
+        4.0711
+      ],
+      "masse_couverte": [
+        0.9401,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M15-lieu",
+      "zone": "A-qr",
+      "type": "lieu",
+      "split": "vue",
+      "question": "où est le lapin ?",
+      "reponse_monde": "dans le village.",
+      "reponse_officielle": "dans le village.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "dans le village.",
+      "lecture_vocab": [
+        "le",
+        "écrit",
+        "le",
+        "village",
+        "et"
+      ],
+      "entropie": [
+        3.2162,
+        1.8802,
+        0.0015,
+        0.6953,
+        3.6619
+      ],
+      "masse_couverte": [
+        0.726,
+        0.0006,
+        1.0,
+        0.9997,
+        0.0
+      ]
+    },
+    {
+      "id": "M15-lieu-r",
+      "zone": "B-qr",
+      "type": "lieu",
+      "split": "vue",
+      "question": "le lapin est où ?",
+      "reponse_monde": "dans le village.",
+      "reponse_officielle": "dans le village.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "dans le village.",
+      "lecture_vocab": [
+        "le",
+        "écrit",
+        "le",
+        "village",
+        "et"
+      ],
+      "entropie": [
+        3.3116,
+        1.977,
+        0.0047,
+        0.6959,
+        3.6286
+      ],
+      "masse_couverte": [
+        0.7116,
+        0.0003,
+        0.9999,
+        0.9996,
+        0.0
+      ]
+    },
+    {
+      "id": "M15-verbe_lieu",
+      "zone": "A-qr",
+      "type": "verbe_lieu",
+      "split": "vue",
+      "question": "où crie le lapin ?",
+      "reponse_monde": "dans le village.",
+      "reponse_officielle": "dans le village.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "dans le village.",
+      "lecture_vocab": [
+        "le",
+        "ici.",
+        "le",
+        "village",
+        "et"
+      ],
+      "entropie": [
+        2.8526,
+        2.1472,
+        0.0014,
+        0.695,
+        3.6379
+      ],
+      "masse_couverte": [
+        0.6851,
+        0.0004,
+        1.0,
+        0.9997,
+        0.0
+      ]
+    },
+    {
+      "id": "M15-verbe_lieu-r",
+      "zone": "B-qr",
+      "type": "verbe_lieu",
+      "split": "vue",
+      "question": "le lapin crie où ?",
+      "reponse_monde": "dans le village.",
+      "reponse_officielle": "dans le village.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "dans le village.",
+      "lecture_vocab": [
+        "le",
+        "le",
+        "le",
+        "village",
+        "et"
+      ],
+      "entropie": [
+        2.9139,
+        1.8266,
+        0.002,
+        0.695,
+        3.7954
+      ],
+      "masse_couverte": [
+        0.7608,
+        0.0006,
+        1.0,
+        0.9997,
+        0.0
+      ]
+    },
+    {
+      "id": "M15-qui",
+      "zone": "A-qr",
+      "type": "qui",
+      "split": "vue",
+      "question": "qui crie dans le village. ?",
+      "reponse_monde": "le lapin.",
+      "reponse_officielle": "le lapin.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "le lapin.",
+      "lecture_vocab": [
+        "le",
+        "lapin",
+        "inquiet",
+        "est"
+      ],
+      "entropie": [
+        0.1737,
+        0.6933,
+        0.6931,
+        3.8608
+      ],
+      "masse_couverte": [
+        0.9944,
+        0.9995,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M15-quand",
+      "zone": "A-qr",
+      "type": "quand",
+      "split": "vue",
+      "question": "le lapin crie quand ?",
+      "reponse_monde": "jamais.",
+      "reponse_officielle": "jamais.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "jamais.",
+      "lecture_vocab": [
+        "jamais.",
+        "mer",
+        "?"
+      ],
+      "entropie": [
+        2.1683,
+        2.6412,
+        3.7858
+      ],
+      "masse_couverte": [
+        0.9108,
+        0.0001,
+        0.0
+      ]
+    },
+    {
+      "id": "M15-quand-r",
+      "zone": "B-qr",
+      "type": "quand",
+      "split": "vue",
+      "question": "quand crie le lapin ?",
+      "reponse_monde": "jamais.",
+      "reponse_officielle": "je ne sais pas",
+      "accord": false,
+      "strict": false,
+      "motif": "le professeur n'a pas dit la reponse du monde",
+      "texte_brut": "jean.",
+      "lecture_vocab": [
+        "jamais.",
+        "suis",
+        "dix"
+      ],
+      "entropie": [
+        2.6873,
+        2.4502,
+        3.7682
+      ],
+      "masse_couverte": [
+        0.8676,
+        0.2659,
+        0.0359
+      ]
+    },
+    {
+      "id": "M16-lieu",
+      "zone": "A-qr",
+      "type": "lieu",
+      "split": "vue",
+      "question": "où est la grenouille ?",
+      "reponse_monde": "dans la ville.",
+      "reponse_officielle": "dans la ville.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "dans la ville.",
+      "lecture_vocab": [
+        "ville",
+        "ici.",
+        "la",
+        "ville",
+        "et"
+      ],
+      "entropie": [
+        3.0255,
+        2.0619,
+        0.0022,
+        0.6938,
+        3.5639
+      ],
+      "masse_couverte": [
+        0.8043,
+        0.0008,
+        1.0,
+        0.9997,
+        0.0
+      ]
+    },
+    {
+      "id": "M16-lieu-r",
+      "zone": "B-qr",
+      "type": "lieu",
+      "split": "vue",
+      "question": "la grenouille est où ?",
+      "reponse_monde": "dans la ville.",
+      "reponse_officielle": "dans la ville.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "dans la ville.",
+      "lecture_vocab": [
+        "demain.",
+        "la",
+        "la",
+        "ville",
+        "et"
+      ],
+      "entropie": [
+        3.051,
+        2.1291,
+        0.0028,
+        0.694,
+        3.2883
+      ],
+      "masse_couverte": [
+        0.8246,
+        0.0006,
+        1.0,
+        0.9997,
+        0.0
+      ]
+    },
+    {
+      "id": "M16-verbe_lieu",
+      "zone": "A-qr",
+      "type": "verbe_lieu",
+      "split": "vue",
+      "question": "où rit la grenouille ?",
+      "reponse_monde": "dans la ville.",
+      "reponse_officielle": "dans la ville.",
+      "accord": true,
+      "strict": false,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "la ville.",
+      "lecture_vocab": [
+        "la",
+        "ville",
+        "et"
+      ],
+      "entropie": [
+        2.8011,
+        1.0469,
+        2.976
+      ],
+      "masse_couverte": [
+        0.8148,
+        0.9959,
+        0.0
+      ]
+    },
+    {
+      "id": "M16-verbe_lieu-r",
+      "zone": "B-qr",
+      "type": "verbe_lieu",
+      "split": "vue",
+      "question": "la grenouille rit où ?",
+      "reponse_monde": "dans la ville.",
+      "reponse_officielle": "dans la ville.",
+      "accord": true,
+      "strict": false,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "ville.",
+      "lecture_vocab": [
+        "la",
+        "et"
+      ],
+      "entropie": [
+        2.7934,
+        3.2018
+      ],
+      "masse_couverte": [
+        0.8431,
+        0.0
+      ]
+    },
+    {
+      "id": "M16-qui",
+      "zone": "A-qr",
+      "type": "qui",
+      "split": "vue",
+      "question": "qui rit dans la ville. ?",
+      "reponse_monde": "la grenouille.",
+      "reponse_officielle": "la grenouille.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "la grenouille.",
+      "lecture_vocab": [
+        "la",
+        "grenouille",
+        "rouge.",
+        "le",
+        "est"
+      ],
+      "entropie": [
+        0.0187,
+        0.6939,
+        1.6758,
+        0.439,
+        3.5832
+      ],
+      "masse_couverte": [
+        0.9996,
+        0.9991,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M16-quand",
+      "zone": "A-qr",
+      "type": "quand",
+      "split": "vue",
+      "question": "la grenouille rit quand ?",
+      "reponse_monde": "demain.",
+      "reponse_officielle": "demain.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "demain.",
+      "lecture_vocab": [
+        "demain.",
+        "arrive",
+        "et"
+      ],
+      "entropie": [
+        1.6448,
+        2.2235,
+        4.0291
+      ],
+      "masse_couverte": [
+        0.8285,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M16-quand-r",
+      "zone": "B-qr",
+      "type": "quand",
+      "split": "vue",
+      "question": "quand rit la grenouille ?",
+      "reponse_monde": "demain.",
+      "reponse_officielle": "demain.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "demain.",
+      "lecture_vocab": [
+        "demain.",
+        "arrive",
+        "et"
+      ],
+      "entropie": [
+        1.981,
+        2.3183,
+        3.9123
+      ],
+      "masse_couverte": [
+        0.6919,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M17-lieu",
+      "zone": "A-qr",
+      "type": "lieu",
+      "split": "vue",
+      "question": "où est la femme ?",
+      "reponse_monde": "dans la forêt.",
+      "reponse_officielle": "dans la forêt.",
+      "accord": true,
+      "strict": false,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "la forêt.",
+      "lecture_vocab": [
+        "la",
+        "forêt",
+        "et",
+        "est"
+      ],
+      "entropie": [
+        2.3604,
+        0.7955,
+        1.71,
+        3.1557
+      ],
+      "masse_couverte": [
+        0.6968,
+        0.9897,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M17-lieu-r",
+      "zone": "B-qr",
+      "type": "lieu",
+      "split": "vue",
+      "question": "la femme est où ?",
+      "reponse_monde": "dans la forêt.",
+      "reponse_officielle": "dans la forêt.",
+      "accord": true,
+      "strict": false,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "la forêt.",
+      "lecture_vocab": [
+        "la",
+        "forêt",
+        "et",
+        "est"
+      ],
+      "entropie": [
+        2.8155,
+        0.7022,
+        2.0271,
+        3.137
+      ],
+      "masse_couverte": [
+        0.712,
+        0.9963,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M17-verbe_lieu",
+      "zone": "A-qr",
+      "type": "verbe_lieu",
+      "split": "vue",
+      "question": "où attend la femme ?",
+      "reponse_monde": "dans la forêt.",
+      "reponse_officielle": "dans la forêt.",
+      "accord": true,
+      "strict": false,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "la forêt.",
+      "lecture_vocab": [
+        "la",
+        "forêt",
+        "et",
+        "et"
+      ],
+      "entropie": [
+        2.7273,
+        1.1404,
+        1.3362,
+        2.842
+      ],
+      "masse_couverte": [
+        0.7225,
+        0.979,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M17-verbe_lieu-r",
+      "zone": "B-qr",
+      "type": "verbe_lieu",
+      "split": "vue",
+      "question": "la femme attend où ?",
+      "reponse_monde": "dans la forêt.",
+      "reponse_officielle": "dans la forêt.",
+      "accord": true,
+      "strict": false,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "la forêt.",
+      "lecture_vocab": [
+        "la",
+        "forêt",
+        "et",
+        "et"
+      ],
+      "entropie": [
+        0.559,
+        0.6976,
+        1.9698,
+        3.574
+      ],
+      "masse_couverte": [
+        0.9574,
+        0.9979,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M17-qui",
+      "zone": "A-qr",
+      "type": "qui",
+      "split": "vue",
+      "question": "qui attend dans la forêt. ?",
+      "reponse_monde": "la femme.",
+      "reponse_officielle": "la femme.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "la femme.",
+      "lecture_vocab": [
+        "la",
+        "femme",
+        "est"
+      ],
+      "entropie": [
+        0.0268,
+        0.6943,
+        3.5839
+      ],
+      "masse_couverte": [
+        0.9994,
+        0.9992,
+        0.0
+      ]
+    },
+    {
+      "id": "M17-quand",
+      "zone": "A-qr",
+      "type": "quand",
+      "split": "vue",
+      "question": "la femme attend quand ?",
+      "reponse_monde": "maintenant.",
+      "reponse_officielle": "je ne sais pas",
+      "accord": false,
+      "strict": false,
+      "motif": "le professeur n'a pas dit la reponse du monde",
+      "texte_brut": "toujours",
+      "lecture_vocab": [
+        "toujours.",
+        "étoile",
+        "cheval"
+      ],
+      "entropie": [
+        3.1035,
+        3.5766,
+        2.0777
+      ],
+      "masse_couverte": [
+        0.6572,
+        0.0009,
+        0.0002
+      ]
+    },
+    {
+      "id": "M17-quand-r",
+      "zone": "B-qr",
+      "type": "quand",
+      "split": "vue",
+      "question": "quand attend la femme ?",
+      "reponse_monde": "maintenant.",
+      "reponse_officielle": "je ne sais pas",
+      "accord": false,
+      "strict": false,
+      "motif": "le professeur n'a pas dit la reponse du monde",
+      "texte_brut": "aujourd'hui.",
+      "lecture_vocab": [
+        "maintenant.",
+        "maintenant.",
+        "huit",
+        "et"
+      ],
+      "entropie": [
+        3.2618,
+        2.7706,
+        3.4178,
+        2.2214
+      ],
+      "masse_couverte": [
+        0.4702,
+        0.0053,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M18-lieu",
+      "zone": "A-qr",
+      "type": "lieu",
+      "split": "vue",
+      "question": "où est le homme ?",
+      "reponse_monde": "sur la montagne.",
+      "reponse_officielle": "sur la montagne.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "sur la montagne.",
+      "lecture_vocab": [
+        "sur",
+        "la",
+        "montagne",
+        "assez.",
+        "est"
+      ],
+      "entropie": [
+        0.0357,
+        0.003,
+        0.6933,
+        0.6009,
+        3.662
+      ],
+      "masse_couverte": [
+        0.9973,
+        1.0,
+        0.9998,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M18-lieu-r",
+      "zone": "B-qr",
+      "type": "lieu",
+      "split": "vue",
+      "question": "le homme est où ?",
+      "reponse_monde": "sur la montagne.",
+      "reponse_officielle": "sur la montagne.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "sur la montagne.",
+      "lecture_vocab": [
+        "sur",
+        "la",
+        "montagne",
+        "assez.",
+        "est"
+      ],
+      "entropie": [
+        0.0796,
+        0.008,
+        0.6933,
+        0.5997,
+        3.6476
+      ],
+      "masse_couverte": [
+        0.9945,
+        1.0,
+        0.9997,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M18-verbe_lieu",
+      "zone": "A-qr",
+      "type": "verbe_lieu",
+      "split": "vue",
+      "question": "où compte le homme ?",
+      "reponse_monde": "sur la montagne.",
+      "reponse_officielle": "sur la montagne.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "sur la montagne.",
+      "lecture_vocab": [
+        "sur",
+        "la",
+        "montagne",
+        "assez.",
+        "et"
+      ],
+      "entropie": [
+        0.0752,
+        0.003,
+        0.6933,
+        0.5035,
+        3.6972
+      ],
+      "masse_couverte": [
+        0.996,
+        1.0,
+        0.9998,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M18-verbe_lieu-r",
+      "zone": "B-qr",
+      "type": "verbe_lieu",
+      "split": "vue",
+      "question": "le homme compte où ?",
+      "reponse_monde": "sur la montagne.",
+      "reponse_officielle": "sur la montagne.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "sur la montagne.",
+      "lecture_vocab": [
+        "sur",
+        "la",
+        "montagne",
+        "assez.",
+        "et"
+      ],
+      "entropie": [
+        0.3006,
+        0.0102,
+        0.6934,
+        0.5178,
+        3.761
+      ],
+      "masse_couverte": [
+        0.991,
+        1.0,
+        0.9997,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M18-qui",
+      "zone": "A-qr",
+      "type": "qui",
+      "split": "vue",
+      "question": "qui compte sur la montagne. ?",
+      "reponse_monde": "le homme.",
+      "reponse_officielle": "le homme.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "le homme.",
+      "lecture_vocab": [
+        "le",
+        "homme",
+        "est"
+      ],
+      "entropie": [
+        0.1517,
+        0.694,
+        3.5817
+      ],
+      "masse_couverte": [
+        0.9931,
+        0.9991,
+        0.0
+      ]
+    },
+    {
+      "id": "M18-quand",
+      "zone": "A-qr",
+      "type": "quand",
+      "split": "vue",
+      "question": "le homme compte quand ?",
+      "reponse_monde": "hier.",
+      "reponse_officielle": "hier.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "hier.",
+      "lecture_vocab": [
+        "hier.",
+        "hier.",
+        "une"
+      ],
+      "entropie": [
+        1.1937,
+        3.2117,
+        4.106
+      ],
+      "masse_couverte": [
+        0.9439,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M18-quand-r",
+      "zone": "B-qr",
+      "type": "quand",
+      "split": "vue",
+      "question": "quand compte le homme ?",
+      "reponse_monde": "hier.",
+      "reponse_officielle": "hier.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "hier.",
+      "lecture_vocab": [
+        "hier.",
+        "hier.",
+        "et"
+      ],
+      "entropie": [
+        1.3512,
+        3.2198,
+        4.0374
+      ],
+      "masse_couverte": [
+        0.9058,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M19-lieu",
+      "zone": "A-qr",
+      "type": "lieu",
+      "split": "tenue",
+      "question": "où est la voisine ?",
+      "reponse_monde": "dans la mer.",
+      "reponse_officielle": "dans la mer.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "dans la mer.",
+      "lecture_vocab": [
+        "la",
+        "la",
+        "la",
+        "mer",
+        "est"
+      ],
+      "entropie": [
+        3.1112,
+        1.2236,
+        0.0043,
+        0.6942,
+        3.5557
+      ],
+      "masse_couverte": [
+        0.7973,
+        0.0008,
+        1.0,
+        0.9999,
+        0.0
+      ]
+    },
+    {
+      "id": "M19-verbe_lieu",
+      "zone": "A-qr",
+      "type": "verbe_lieu",
+      "split": "tenue",
+      "question": "où reste la voisine ?",
+      "reponse_monde": "dans la mer.",
+      "reponse_officielle": "je ne sais pas",
+      "accord": false,
+      "strict": false,
+      "motif": "le professeur n'a pas dit la reponse du monde",
+      "texte_brut": "la voisine.",
+      "lecture_vocab": [
+        "la",
+        "voisine",
+        "inquiet",
+        "toujours."
+      ],
+      "entropie": [
+        2.8337,
+        1.4099,
+        1.9142,
+        1.2247
+      ],
+      "masse_couverte": [
+        0.795,
+        0.9711,
+        0.0,
+        0.0073
+      ]
+    },
+    {
+      "id": "M19-qui",
+      "zone": "A-qr",
+      "type": "qui",
+      "split": "tenue",
+      "question": "qui reste dans la mer. ?",
+      "reponse_monde": "la voisine.",
+      "reponse_officielle": "la voisine.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "la voisine.",
+      "lecture_vocab": [
+        "la",
+        "voisine",
+        "inquiet",
+        "est"
+      ],
+      "entropie": [
+        0.0235,
+        0.6949,
+        1.9349,
+        3.0242
+      ],
+      "masse_couverte": [
+        0.9996,
+        0.9949,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M19-quand",
+      "zone": "A-qr",
+      "type": "quand",
+      "split": "tenue",
+      "question": "la voisine reste quand ?",
+      "reponse_monde": "jamais.",
+      "reponse_officielle": "jamais.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "jamais.",
+      "lecture_vocab": [
+        "jamais.",
+        "mer",
+        "une"
+      ],
+      "entropie": [
+        1.4246,
+        2.1146,
+        4.0059
+      ],
+      "masse_couverte": [
+        0.9743,
+        0.0001,
+        0.0
+      ]
+    },
+    {
+      "id": "M20-lieu",
+      "zone": "A-qr",
+      "type": "lieu",
+      "split": "vue",
+      "question": "où est le médecin ?",
+      "reponse_monde": "dans la rivière.",
+      "reponse_officielle": "dans la rivière.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "dans la rivière.",
+      "lecture_vocab": [
+        "la",
+        "écrit",
+        "la",
+        "rivière",
+        "rouge.",
+        "est"
+      ],
+      "entropie": [
+        3.1038,
+        1.8074,
+        0.0049,
+        0.6944,
+        3.4864,
+        3.4811
+      ],
+      "masse_couverte": [
+        0.7101,
+        0.0012,
+        1.0,
+        0.9995,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M20-lieu-r",
+      "zone": "B-qr",
+      "type": "lieu",
+      "split": "vue",
+      "question": "le médecin est où ?",
+      "reponse_monde": "dans la rivière.",
+      "reponse_officielle": "dans la rivière.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "dans la rivière.",
+      "lecture_vocab": [
+        "dans",
+        "écrit",
+        "la",
+        "rivière",
+        "rouge.",
+        "et"
+      ],
+      "entropie": [
+        2.9729,
+        1.7838,
+        0.0126,
+        0.6965,
+        3.533,
+        3.4023
+      ],
+      "masse_couverte": [
+        0.8068,
+        0.0009,
+        1.0,
+        0.999,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M20-verbe_lieu",
+      "zone": "A-qr",
+      "type": "verbe_lieu",
+      "split": "vue",
+      "question": "où dort le médecin ?",
+      "reponse_monde": "dans la rivière.",
+      "reponse_officielle": "dans la rivière.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "dans la rivière.",
+      "lecture_vocab": [
+        "la",
+        "dans",
+        "la",
+        "rivière",
+        "rouge.",
+        "et"
+      ],
+      "entropie": [
+        2.627,
+        2.1837,
+        0.0044,
+        0.6941,
+        3.3816,
+        3.4297
+      ],
+      "masse_couverte": [
+        0.8259,
+        0.0003,
+        1.0,
+        0.9995,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M20-verbe_lieu-r",
+      "zone": "B-qr",
+      "type": "verbe_lieu",
+      "split": "vue",
+      "question": "le médecin dort où ?",
+      "reponse_monde": "dans la rivière.",
+      "reponse_officielle": "dans la rivière.",
+      "accord": true,
+      "strict": false,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "la rivière.",
+      "lecture_vocab": [
+        "la",
+        "rivière",
+        "rouge.",
+        "et"
+      ],
+      "entropie": [
+        2.1433,
+        0.6955,
+        3.4854,
+        3.149
+      ],
+      "masse_couverte": [
+        0.8525,
+        0.9983,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M20-qui",
+      "zone": "A-qr",
+      "type": "qui",
+      "split": "vue",
+      "question": "qui dort dans la rivière. ?",
+      "reponse_monde": "le médecin.",
+      "reponse_officielle": "le médecin.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "le médecin.",
+      "lecture_vocab": [
+        "le",
+        "médecin",
+        "est"
+      ],
+      "entropie": [
+        0.0498,
+        0.6935,
+        3.7941
+      ],
+      "masse_couverte": [
+        0.9966,
+        0.9994,
+        0.0
+      ]
+    },
+    {
+      "id": "M20-quand",
+      "zone": "A-qr",
+      "type": "quand",
+      "split": "vue",
+      "question": "le médecin dort quand ?",
+      "reponse_monde": "demain.",
+      "reponse_officielle": "demain.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "demain.",
+      "lecture_vocab": [
+        "demain.",
+        "arrive",
+        "et"
+      ],
+      "entropie": [
+        1.3573,
+        1.8718,
+        3.9885
+      ],
+      "masse_couverte": [
+        0.8353,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M20-quand-r",
+      "zone": "B-qr",
+      "type": "quand",
+      "split": "vue",
+      "question": "quand dort le médecin ?",
+      "reponse_monde": "demain.",
+      "reponse_officielle": "demain.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "demain.",
+      "lecture_vocab": [
+        "demain.",
+        "arrive",
+        "et"
+      ],
+      "entropie": [
+        1.2028,
+        1.9425,
+        3.7567
+      ],
+      "masse_couverte": [
+        0.8587,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M21-lieu",
+      "zone": "A-qr",
+      "type": "lieu",
+      "split": "vue",
+      "question": "où est la maîtresse ?",
+      "reponse_monde": "dans la maison.",
+      "reponse_officielle": "dans la maison.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "dans la maison.",
+      "lecture_vocab": [
+        "dans",
+        "la",
+        "la",
+        "maison",
+        "est"
+      ],
+      "entropie": [
+        3.1119,
+        1.1911,
+        0.0023,
+        0.6942,
+        3.6929
+      ],
+      "masse_couverte": [
+        0.784,
+        0.0009,
+        1.0,
+        0.9994,
+        0.0
+      ]
+    },
+    {
+      "id": "M21-lieu-r",
+      "zone": "B-qr",
+      "type": "lieu",
+      "split": "vue",
+      "question": "la maîtresse est où ?",
+      "reponse_monde": "dans la maison.",
+      "reponse_officielle": "dans la maison.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "dans la maison.",
+      "lecture_vocab": [
+        "dans",
+        "la",
+        "la",
+        "maison",
+        "est"
+      ],
+      "entropie": [
+        3.1574,
+        0.6621,
+        0.0055,
+        0.6945,
+        3.7003
+      ],
+      "masse_couverte": [
+        0.7743,
+        0.0014,
+        1.0,
+        0.9993,
+        0.0
+      ]
+    },
+    {
+      "id": "M21-verbe_lieu",
+      "zone": "A-qr",
+      "type": "verbe_lieu",
+      "split": "vue",
+      "question": "où court la maîtresse ?",
+      "reponse_monde": "dans la maison.",
+      "reponse_officielle": "dans la maison.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "dans la maison.",
+      "lecture_vocab": [
+        "la",
+        "la",
+        "la",
+        "maison",
+        "et"
+      ],
+      "entropie": [
+        3.4358,
+        1.9786,
+        0.0025,
+        0.6946,
+        3.4807
+      ],
+      "masse_couverte": [
+        0.7116,
+        0.0001,
+        1.0,
+        0.9994,
+        0.0
+      ]
+    },
+    {
+      "id": "M21-verbe_lieu-r",
+      "zone": "B-qr",
+      "type": "verbe_lieu",
+      "split": "vue",
+      "question": "la maîtresse court où ?",
+      "reponse_monde": "dans la maison.",
+      "reponse_officielle": "dans la maison.",
+      "accord": true,
+      "strict": false,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "maison",
+      "lecture_vocab": [
+        "la",
+        "maison"
+      ],
+      "entropie": [
+        3.1768,
+        0.735
+      ],
+      "masse_couverte": [
+        0.8347,
+        0.0034
+      ]
+    },
+    {
+      "id": "M21-qui",
+      "zone": "A-qr",
+      "type": "qui",
+      "split": "vue",
+      "question": "qui court dans la maison. ?",
+      "reponse_monde": "la maîtresse.",
+      "reponse_officielle": "la maîtresse.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "la maîtresse.",
+      "lecture_vocab": [
+        "la",
+        "ma",
+        "et",
+        "assez.",
+        "est"
+      ],
+      "entropie": [
+        0.0419,
+        1.0994,
+        3.2834,
+        2.1763,
+        3.4371
+      ],
+      "masse_couverte": [
+        0.9996,
+        0.9999,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M21-quand",
+      "zone": "A-qr",
+      "type": "quand",
+      "split": "vue",
+      "question": "la maîtresse court quand ?",
+      "reponse_monde": "maintenant.",
+      "reponse_officielle": "je ne sais pas",
+      "accord": false,
+      "strict": false,
+      "motif": "le professeur n'a pas dit la reponse du monde",
+      "texte_brut": "aujourd'hui.",
+      "lecture_vocab": [
+        "toujours.",
+        "demain.",
+        "huit",
+        "et"
+      ],
+      "entropie": [
+        3.4342,
+        3.48,
+        2.947,
+        2.3347
+      ],
+      "masse_couverte": [
+        0.5845,
+        0.004,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "M21-quand-r",
+      "zone": "B-qr",
+      "type": "quand",
+      "split": "vue",
+      "question": "quand court la maîtresse ?",
+      "reponse_monde": "maintenant.",
+      "reponse_officielle": "je ne sais pas",
+      "accord": false,
+      "strict": false,
+      "motif": "le professeur n'a pas dit la reponse du monde",
+      "texte_brut": "aujourd'hui.",
+      "lecture_vocab": [
+        "maintenant.",
+        "demain.",
+        "huit",
+        "et"
+      ],
+      "entropie": [
+        3.5784,
+        3.4635,
+        3.2613,
+        2.4898
+      ],
+      "masse_couverte": [
+        0.3861,
+        0.0043,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "A0000",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "zéro et zéro ?",
+      "reponse_monde": "zéro",
+      "reponse_officielle": "zéro",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "zéro",
+      "lecture_vocab": [
+        "zéro",
+        "étoile"
+      ],
+      "entropie": [
+        0.0069,
+        0.7327
+      ],
+      "masse_couverte": [
+        0.9935,
+        0.0
+      ]
+    },
+    {
+      "id": "A0000-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien zéro et zéro ?",
+      "reponse_monde": "zéro",
+      "reponse_officielle": "zéro",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "zéro",
+      "lecture_vocab": [
+        "zéro",
+        "étoile"
+      ],
+      "entropie": [
+        0.6433,
+        0.7526
+      ],
+      "masse_couverte": [
+        0.6778,
+        0.0003
+      ]
+    },
+    {
+      "id": "A0001",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "zéro et un ?",
+      "reponse_monde": "un",
+      "reponse_officielle": "un",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "un",
+      "lecture_vocab": [
+        "un"
+      ],
+      "entropie": [
+        0.242
+      ],
+      "masse_couverte": [
+        0.9899
+      ]
+    },
+    {
+      "id": "A0001-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien zéro et un ?",
+      "reponse_monde": "un",
+      "reponse_officielle": "un",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "un",
+      "lecture_vocab": [
+        "un"
+      ],
+      "entropie": [
+        0.4297
+      ],
+      "masse_couverte": [
+        0.9671
+      ]
+    },
+    {
+      "id": "A0002",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "zéro et deux ?",
+      "reponse_monde": "deux",
+      "reponse_officielle": "deux",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "deux",
+      "lecture_vocab": [
+        "deux",
+        "deux"
+      ],
+      "entropie": [
+        0.9298,
+        1.7474
+      ],
+      "masse_couverte": [
+        0.6671,
+        0.0
+      ]
+    },
+    {
+      "id": "A0002-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien zéro et deux ?",
+      "reponse_monde": "deux",
+      "reponse_officielle": "je ne sais pas",
+      "accord": false,
+      "strict": false,
+      "motif": "le professeur n'a pas dit la reponse du monde",
+      "texte_brut": "une",
+      "lecture_vocab": [
+        "une"
+      ],
+      "entropie": [
+        2.1278
+      ],
+      "masse_couverte": [
+        0.775
+      ]
+    },
+    {
+      "id": "A0003",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "zéro et trois ?",
+      "reponse_monde": "trois",
+      "reponse_officielle": "je ne sais pas",
+      "accord": false,
+      "strict": false,
+      "motif": "le professeur n'a pas dit la reponse du monde",
+      "texte_brut": "tres",
+      "lecture_vocab": [
+        "trois"
+      ],
+      "entropie": [
+        1.6466
+      ],
+      "masse_couverte": [
+        0.4345
+      ]
+    },
+    {
+      "id": "A0003-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien zéro et trois ?",
+      "reponse_monde": "trois",
+      "reponse_officielle": "trois",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "trois",
+      "lecture_vocab": [
+        "trois",
+        "onze"
+      ],
+      "entropie": [
+        1.4822,
+        2.9993
+      ],
+      "masse_couverte": [
+        0.8224,
+        0.0
+      ]
+    },
+    {
+      "id": "A0004",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "tenue",
+      "question": "zéro et quatre ?",
+      "reponse_monde": "quatre",
+      "reponse_officielle": "quatre",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "quatre",
+      "lecture_vocab": [
+        "quatre",
+        "arbre"
+      ],
+      "entropie": [
+        2.0621,
+        0.9176
+      ],
+      "masse_couverte": [
+        0.7712,
+        0.0007
+      ]
+    },
+    {
+      "id": "A0005",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "zéro et cinq ?",
+      "reponse_monde": "cinq",
+      "reponse_officielle": "cinq",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "cinq",
+      "lecture_vocab": [
+        "cinq",
+        "un"
+      ],
+      "entropie": [
+        0.7051,
+        2.4967
+      ],
+      "masse_couverte": [
+        0.9976,
+        0.0
+      ]
+    },
+    {
+      "id": "A0005-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien zéro et cinq ?",
+      "reponse_monde": "cinq",
+      "reponse_officielle": "cinq",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "cinq",
+      "lecture_vocab": [
+        "cinq",
+        "inquiet"
+      ],
+      "entropie": [
+        0.8332,
+        1.2873
+      ],
+      "masse_couverte": [
+        0.9766,
+        0.0
+      ]
+    },
+    {
+      "id": "A0006",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "zéro et six ?",
+      "reponse_monde": "six",
+      "reponse_officielle": "six",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "six",
+      "lecture_vocab": [
+        "six"
+      ],
+      "entropie": [
+        0.0835
+      ],
+      "masse_couverte": [
+        0.9825
+      ]
+    },
+    {
+      "id": "A0006-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien zéro et six ?",
+      "reponse_monde": "six",
+      "reponse_officielle": "six",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "six",
+      "lecture_vocab": [
+        "six"
+      ],
+      "entropie": [
+        0.2493
+      ],
+      "masse_couverte": [
+        0.9799
+      ]
+    },
+    {
+      "id": "A0007",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "zéro et sept ?",
+      "reponse_monde": "sept",
+      "reponse_officielle": "sept",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "sept",
+      "lecture_vocab": [
+        "sept",
+        "et"
+      ],
+      "entropie": [
+        1.2103,
+        3.1392
+      ],
+      "masse_couverte": [
+        0.9559,
+        0.0002
+      ]
+    },
+    {
+      "id": "A0007-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien zéro et sept ?",
+      "reponse_monde": "sept",
+      "reponse_officielle": "sept",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "sept",
+      "lecture_vocab": [
+        "sept",
+        "vingt"
+      ],
+      "entropie": [
+        1.9865,
+        3.5885
+      ],
+      "masse_couverte": [
+        0.9172,
+        0.0004
+      ]
+    },
+    {
+      "id": "A0008",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "zéro et huit ?",
+      "reponse_monde": "huit",
+      "reponse_officielle": "huit",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "huit",
+      "lecture_vocab": [
+        "huit",
+        "étoile"
+      ],
+      "entropie": [
+        0.7283,
+        2.3902
+      ],
+      "masse_couverte": [
+        0.9962,
+        0.0
+      ]
+    },
+    {
+      "id": "A0008-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien zéro et huit ?",
+      "reponse_monde": "huit",
+      "reponse_officielle": "huit",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "huit",
+      "lecture_vocab": [
+        "huit",
+        "deux"
+      ],
+      "entropie": [
+        1.2311,
+        3.2705
+      ],
+      "masse_couverte": [
+        0.9507,
+        0.0
+      ]
+    },
+    {
+      "id": "A0100",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "tenue",
+      "question": "un et zéro ?",
+      "reponse_monde": "un",
+      "reponse_officielle": "un",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "un",
+      "lecture_vocab": [
+        "un"
+      ],
+      "entropie": [
+        0.7409
+      ],
+      "masse_couverte": [
+        0.9312
+      ]
+    },
+    {
+      "id": "A0101",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "un et un ?",
+      "reponse_monde": "deux",
+      "reponse_officielle": "deux",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "deux",
+      "lecture_vocab": [
+        "deux",
+        "deux"
+      ],
+      "entropie": [
+        0.3154,
+        1.0039
+      ],
+      "masse_couverte": [
+        0.9412,
+        0.0001
+      ]
+    },
+    {
+      "id": "A0101-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien un et un ?",
+      "reponse_monde": "deux",
+      "reponse_officielle": "deux",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "deux",
+      "lecture_vocab": [
+        "deux",
+        "deux"
+      ],
+      "entropie": [
+        1.243,
+        0.2199
+      ],
+      "masse_couverte": [
+        0.9122,
+        0.0054
+      ]
+    },
+    {
+      "id": "A0102",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "un et deux ?",
+      "reponse_monde": "trois",
+      "reponse_officielle": "trois",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "trois",
+      "lecture_vocab": [
+        "trois",
+        "où"
+      ],
+      "entropie": [
+        0.8034,
+        3.3317
+      ],
+      "masse_couverte": [
+        0.9007,
+        0.0
+      ]
+    },
+    {
+      "id": "A0102-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien un et deux ?",
+      "reponse_monde": "trois",
+      "reponse_officielle": "trois",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "trois",
+      "lecture_vocab": [
+        "trois",
+        "onze"
+      ],
+      "entropie": [
+        0.6045,
+        3.0616
+      ],
+      "masse_couverte": [
+        0.9133,
+        0.0
+      ]
+    },
+    {
+      "id": "A0103",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "un et trois ?",
+      "reponse_monde": "quatre",
+      "reponse_officielle": "quatre",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "quatre",
+      "lecture_vocab": [
+        "quatre",
+        "arbre"
+      ],
+      "entropie": [
+        2.0401,
+        0.8163
+      ],
+      "masse_couverte": [
+        0.8753,
+        0.0031
+      ]
+    },
+    {
+      "id": "A0103-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien un et trois ?",
+      "reponse_monde": "quatre",
+      "reponse_officielle": "quatre",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "quatre",
+      "lecture_vocab": [
+        "quatre",
+        "arbre"
+      ],
+      "entropie": [
+        2.0933,
+        0.8391
+      ],
+      "masse_couverte": [
+        0.8925,
+        0.0028
+      ]
+    },
+    {
+      "id": "A0104",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "un et quatre ?",
+      "reponse_monde": "cinq",
+      "reponse_officielle": "cinq",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "cinq",
+      "lecture_vocab": [
+        "cinq",
+        "un"
+      ],
+      "entropie": [
+        0.9298,
+        1.869
+      ],
+      "masse_couverte": [
+        0.9059,
+        0.0
+      ]
+    },
+    {
+      "id": "A0104-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien un et quatre ?",
+      "reponse_monde": "cinq",
+      "reponse_officielle": "cinq",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "cinq",
+      "lecture_vocab": [
+        "cinq",
+        "un"
+      ],
+      "entropie": [
+        0.8809,
+        1.5942
+      ],
+      "masse_couverte": [
+        0.9102,
+        0.0
+      ]
+    },
+    {
+      "id": "A0105",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "tenue",
+      "question": "un et cinq ?",
+      "reponse_monde": "six",
+      "reponse_officielle": "six",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "six",
+      "lecture_vocab": [
+        "six"
+      ],
+      "entropie": [
+        0.0727
+      ],
+      "masse_couverte": [
+        0.9944
+      ]
+    },
+    {
+      "id": "A0106",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "un et six ?",
+      "reponse_monde": "sept",
+      "reponse_officielle": "sept",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "sept",
+      "lecture_vocab": [
+        "sept",
+        "vent"
+      ],
+      "entropie": [
+        1.7885,
+        3.2225
+      ],
+      "masse_couverte": [
+        0.8552,
+        0.0001
+      ]
+    },
+    {
+      "id": "A0106-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien un et six ?",
+      "reponse_monde": "sept",
+      "reponse_officielle": "sept",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "sept",
+      "lecture_vocab": [
+        "sept",
+        "vent"
+      ],
+      "entropie": [
+        1.7646,
+        3.0569
+      ],
+      "masse_couverte": [
+        0.8939,
+        0.0002
+      ]
+    },
+    {
+      "id": "A0107",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "un et sept ?",
+      "reponse_monde": "huit",
+      "reponse_officielle": "huit",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "huit",
+      "lecture_vocab": [
+        "huit",
+        "étoile"
+      ],
+      "entropie": [
+        0.7839,
+        2.7604
+      ],
+      "masse_couverte": [
+        0.9854,
+        0.0
+      ]
+    },
+    {
+      "id": "A0107-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien un et sept ?",
+      "reponse_monde": "huit",
+      "reponse_officielle": "huit",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "huit",
+      "lecture_vocab": [
+        "huit",
+        "étoile"
+      ],
+      "entropie": [
+        0.7815,
+        3.3555
+      ],
+      "masse_couverte": [
+        0.972,
+        0.0
+      ]
+    },
+    {
+      "id": "A0108",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "un et huit ?",
+      "reponse_monde": "neuf",
+      "reponse_officielle": "neuf",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "neuf",
+      "lecture_vocab": [
+        "ne",
+        "un"
+      ],
+      "entropie": [
+        1.9127,
+        2.4478
+      ],
+      "masse_couverte": [
+        0.917,
+        0.0
+      ]
+    },
+    {
+      "id": "A0108-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien un et huit ?",
+      "reponse_monde": "neuf",
+      "reponse_officielle": "neuf",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "neuf",
+      "lecture_vocab": [
+        "ne",
+        "un"
+      ],
+      "entropie": [
+        1.5884,
+        1.4663
+      ],
+      "masse_couverte": [
+        0.9722,
+        0.0
+      ]
+    },
+    {
+      "id": "A0200",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "deux et zéro ?",
+      "reponse_monde": "deux",
+      "reponse_officielle": "je ne sais pas",
+      "accord": false,
+      "strict": false,
+      "motif": "le professeur n'a pas dit la reponse du monde",
+      "texte_brut": "two",
+      "lecture_vocab": [
+        "deux"
+      ],
+      "entropie": [
+        1.0076
+      ],
+      "masse_couverte": [
+        0.4166
+      ]
+    },
+    {
+      "id": "A0200-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien deux et zéro ?",
+      "reponse_monde": "deux",
+      "reponse_officielle": "deux",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "deux",
+      "lecture_vocab": [
+        "deux",
+        "deux"
+      ],
+      "entropie": [
+        1.341,
+        0.1074
+      ],
+      "masse_couverte": [
+        0.7396,
+        0.0028
+      ]
+    },
+    {
+      "id": "A0201",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "tenue",
+      "question": "deux et un ?",
+      "reponse_monde": "trois",
+      "reponse_officielle": "trois",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "trois",
+      "lecture_vocab": [
+        "trois",
+        "où"
+      ],
+      "entropie": [
+        0.9899,
+        3.1525
+      ],
+      "masse_couverte": [
+        0.9002,
+        0.0
+      ]
+    },
+    {
+      "id": "A0202",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "deux et deux ?",
+      "reponse_monde": "quatre",
+      "reponse_officielle": "quatre",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "quatre",
+      "lecture_vocab": [
+        "quatre",
+        "arbre"
+      ],
+      "entropie": [
+        1.8354,
+        0.8682
+      ],
+      "masse_couverte": [
+        0.7009,
+        0.0006
+      ]
+    },
+    {
+      "id": "A0202-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien deux et deux ?",
+      "reponse_monde": "quatre",
+      "reponse_officielle": "quatre",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "quatre",
+      "lecture_vocab": [
+        "quatre",
+        "arbre"
+      ],
+      "entropie": [
+        2.1151,
+        0.8581
+      ],
+      "masse_couverte": [
+        0.7538,
+        0.0005
+      ]
+    },
+    {
+      "id": "A0203",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "deux et trois ?",
+      "reponse_monde": "cinq",
+      "reponse_officielle": "cinq",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "cinq",
+      "lecture_vocab": [
+        "cinq",
+        "un"
+      ],
+      "entropie": [
+        0.7906,
+        2.5034
+      ],
+      "masse_couverte": [
+        0.9625,
+        0.0
+      ]
+    },
+    {
+      "id": "A0203-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien deux et trois ?",
+      "reponse_monde": "cinq",
+      "reponse_officielle": "cinq",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "cinq",
+      "lecture_vocab": [
+        "cinq",
+        "un"
+      ],
+      "entropie": [
+        0.8029,
+        2.9093
+      ],
+      "masse_couverte": [
+        0.953,
+        0.0
+      ]
+    },
+    {
+      "id": "A0204",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "deux et quatre ?",
+      "reponse_monde": "six",
+      "reponse_officielle": "six",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "six",
+      "lecture_vocab": [
+        "six"
+      ],
+      "entropie": [
+        0.0855
+      ],
+      "masse_couverte": [
+        0.9928
+      ]
+    },
+    {
+      "id": "A0204-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien deux et quatre ?",
+      "reponse_monde": "six",
+      "reponse_officielle": "six",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "six",
+      "lecture_vocab": [
+        "six"
+      ],
+      "entropie": [
+        0.0829
+      ],
+      "masse_couverte": [
+        0.9919
+      ]
+    },
+    {
+      "id": "A0205",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "deux et cinq ?",
+      "reponse_monde": "sept",
+      "reponse_officielle": "sept",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "sept",
+      "lecture_vocab": [
+        "sept",
+        "vent"
+      ],
+      "entropie": [
+        1.5483,
+        2.6185
+      ],
+      "masse_couverte": [
+        0.859,
+        0.0003
+      ]
+    },
+    {
+      "id": "A0205-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien deux et cinq ?",
+      "reponse_monde": "sept",
+      "reponse_officielle": "sept",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "sept",
+      "lecture_vocab": [
+        "sept",
+        "vent"
+      ],
+      "entropie": [
+        1.5663,
+        2.8623
+      ],
+      "masse_couverte": [
+        0.8571,
+        0.0002
+      ]
+    },
+    {
+      "id": "A0206",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "tenue",
+      "question": "deux et six ?",
+      "reponse_monde": "huit",
+      "reponse_officielle": "huit",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "huit",
+      "lecture_vocab": [
+        "huit",
+        "étoile"
+      ],
+      "entropie": [
+        0.7387,
+        2.7992
+      ],
+      "masse_couverte": [
+        0.9873,
+        0.0
+      ]
+    },
+    {
+      "id": "A0207",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "deux et sept ?",
+      "reponse_monde": "neuf",
+      "reponse_officielle": "neuf",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "neuf",
+      "lecture_vocab": [
+        "ne",
+        "un"
+      ],
+      "entropie": [
+        1.6851,
+        2.6928
+      ],
+      "masse_couverte": [
+        0.9113,
+        0.0
+      ]
+    },
+    {
+      "id": "A0207-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien deux et sept ?",
+      "reponse_monde": "neuf",
+      "reponse_officielle": "neuf",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "neuf",
+      "lecture_vocab": [
+        "ne",
+        "un"
+      ],
+      "entropie": [
+        1.6287,
+        1.836
+      ],
+      "masse_couverte": [
+        0.9378,
+        0.0
+      ]
+    },
+    {
+      "id": "A0208",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "deux et huit ?",
+      "reponse_monde": "dix",
+      "reponse_officielle": "dix",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "dix",
+      "lecture_vocab": [
+        "dix",
+        "ici."
+      ],
+      "entropie": [
+        1.9792,
+        1.4426
+      ],
+      "masse_couverte": [
+        0.9876,
+        0.0
+      ]
+    },
+    {
+      "id": "A0208-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien deux et huit ?",
+      "reponse_monde": "dix",
+      "reponse_officielle": "dix",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "dix",
+      "lecture_vocab": [
+        "doux",
+        "écrit"
+      ],
+      "entropie": [
+        2.0395,
+        1.603
+      ],
+      "masse_couverte": [
+        0.9828,
+        0.0
+      ]
+    },
+    {
+      "id": "A0300",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "trois et zéro ?",
+      "reponse_monde": "trois",
+      "reponse_officielle": "je ne sais pas",
+      "accord": false,
+      "strict": false,
+      "motif": "le professeur n'a pas dit la reponse du monde",
+      "texte_brut": "triple zero",
+      "lecture_vocab": [
+        "trois",
+        "étoile",
+        "zéro"
+      ],
+      "entropie": [
+        1.9816,
+        1.8152,
+        1.424
+      ],
+      "masse_couverte": [
+        0.6695,
+        0.0189,
+        0.0071
+      ]
+    },
+    {
+      "id": "A0300-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien trois et zéro ?",
+      "reponse_monde": "trois",
+      "reponse_officielle": "trois",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "trois",
+      "lecture_vocab": [
+        "trois",
+        "onze"
+      ],
+      "entropie": [
+        1.1032,
+        2.6559
+      ],
+      "masse_couverte": [
+        0.9031,
+        0.0
+      ]
+    },
+    {
+      "id": "A0301",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "trois et un ?",
+      "reponse_monde": "quatre",
+      "reponse_officielle": "quatre",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "quatre",
+      "lecture_vocab": [
+        "trois",
+        "arbre"
+      ],
+      "entropie": [
+        2.2028,
+        0.8371
+      ],
+      "masse_couverte": [
+        0.8967,
+        0.0013
+      ]
+    },
+    {
+      "id": "A0301-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien trois et un ?",
+      "reponse_monde": "quatre",
+      "reponse_officielle": "quatre",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "trois et un -> quatre",
+      "lecture_vocab": [
+        "trois",
+        "où",
+        "et",
+        "un",
+        "est",
+        "quatre"
+      ],
+      "entropie": [
+        1.6804,
+        3.2784,
+        0.0081,
+        0.042,
+        2.3592,
+        0.1197
+      ],
+      "masse_couverte": [
+        0.9343,
+        0.0,
+        0.6399,
+        0.9994,
+        0.0391,
+        0.9911
+      ]
+    },
+    {
+      "id": "A0302",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "tenue",
+      "question": "trois et deux ?",
+      "reponse_monde": "cinq",
+      "reponse_officielle": "cinq",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "cinq",
+      "lecture_vocab": [
+        "cinq",
+        "un"
+      ],
+      "entropie": [
+        0.804,
+        2.4999
+      ],
+      "masse_couverte": [
+        0.9515,
+        0.0
+      ]
+    },
+    {
+      "id": "A0303",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "trois et trois ?",
+      "reponse_monde": "six",
+      "reponse_officielle": "six",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "six",
+      "lecture_vocab": [
+        "six"
+      ],
+      "entropie": [
+        0.0714
+      ],
+      "masse_couverte": [
+        0.992
+      ]
+    },
+    {
+      "id": "A0303-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien trois et trois ?",
+      "reponse_monde": "six",
+      "reponse_officielle": "six",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "six",
+      "lecture_vocab": [
+        "six"
+      ],
+      "entropie": [
+        0.0777
+      ],
+      "masse_couverte": [
+        0.9899
+      ]
+    },
+    {
+      "id": "A0304",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "trois et quatre ?",
+      "reponse_monde": "sept",
+      "reponse_officielle": "sept",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "sept",
+      "lecture_vocab": [
+        "sept",
+        "va"
+      ],
+      "entropie": [
+        2.0184,
+        2.7893
+      ],
+      "masse_couverte": [
+        0.8154,
+        0.0001
+      ]
+    },
+    {
+      "id": "A0304-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien trois et quatre ?",
+      "reponse_monde": "sept",
+      "reponse_officielle": "sept",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "sept",
+      "lecture_vocab": [
+        "sept",
+        "va"
+      ],
+      "entropie": [
+        2.1267,
+        2.8473
+      ],
+      "masse_couverte": [
+        0.8793,
+        0.0002
+      ]
+    },
+    {
+      "id": "A0305",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "trois et cinq ?",
+      "reponse_monde": "huit",
+      "reponse_officielle": "huit",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "huit",
+      "lecture_vocab": [
+        "huit",
+        "étoile"
+      ],
+      "entropie": [
+        0.7472,
+        3.3244
+      ],
+      "masse_couverte": [
+        0.9909,
+        0.0
+      ]
+    },
+    {
+      "id": "A0305-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien trois et cinq ?",
+      "reponse_monde": "huit",
+      "reponse_officielle": "huit",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "huit",
+      "lecture_vocab": [
+        "huit",
+        "deux"
+      ],
+      "entropie": [
+        0.7654,
+        3.4854
+      ],
+      "masse_couverte": [
+        0.9947,
+        0.0
+      ]
+    },
+    {
+      "id": "A0306",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "trois et six ?",
+      "reponse_monde": "neuf",
+      "reponse_officielle": "neuf",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "neuf",
+      "lecture_vocab": [
+        "ne",
+        "un"
+      ],
+      "entropie": [
+        1.7543,
+        2.7652
+      ],
+      "masse_couverte": [
+        0.9295,
+        0.0
+      ]
+    },
+    {
+      "id": "A0306-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien trois et six ?",
+      "reponse_monde": "neuf",
+      "reponse_officielle": "neuf",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "neuf",
+      "lecture_vocab": [
+        "ne",
+        "un"
+      ],
+      "entropie": [
+        1.7072,
+        2.155
+      ],
+      "masse_couverte": [
+        0.9475,
+        0.0
+      ]
+    },
+    {
+      "id": "A0307",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "tenue",
+      "question": "trois et sept ?",
+      "reponse_monde": "dix",
+      "reponse_officielle": "dix",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "dix",
+      "lecture_vocab": [
+        "dix",
+        "ici."
+      ],
+      "entropie": [
+        1.9838,
+        1.4228
+      ],
+      "masse_couverte": [
+        0.9899,
+        0.0
+      ]
+    },
+    {
+      "id": "A0308",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "trois et huit ?",
+      "reponse_monde": "onze",
+      "reponse_officielle": "onze",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "onze",
+      "lecture_vocab": [
+        "onze",
+        "ce"
+      ],
+      "entropie": [
+        0.1693,
+        1.5624
+      ],
+      "masse_couverte": [
+        0.9635,
+        0.0586
+      ]
+    },
+    {
+      "id": "A0308-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien trois et huit ?",
+      "reponse_monde": "onze",
+      "reponse_officielle": "onze",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "onze",
+      "lecture_vocab": [
+        "onze",
+        "ce"
+      ],
+      "entropie": [
+        0.1386,
+        1.7996
+      ],
+      "masse_couverte": [
+        0.9848,
+        0.018
+      ]
+    },
+    {
+      "id": "A0400",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "quatre et zéro ?",
+      "reponse_monde": "quatre",
+      "reponse_officielle": "quatre",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "quatre",
+      "lecture_vocab": [
+        "quatre",
+        "arbre"
+      ],
+      "entropie": [
+        2.4459,
+        0.7724
+      ],
+      "masse_couverte": [
+        0.6002,
+        0.0006
+      ]
+    },
+    {
+      "id": "A0400-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien quatre et zéro ?",
+      "reponse_monde": "quatre",
+      "reponse_officielle": "quatre",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "quatre",
+      "lecture_vocab": [
+        "quatre",
+        "arbre"
+      ],
+      "entropie": [
+        2.3519,
+        0.8796
+      ],
+      "masse_couverte": [
+        0.9274,
+        0.0019
+      ]
+    },
+    {
+      "id": "A0401",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "quatre et un ?",
+      "reponse_monde": "cinq",
+      "reponse_officielle": "cinq",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "cinq",
+      "lecture_vocab": [
+        "cinq",
+        "un"
+      ],
+      "entropie": [
+        0.8498,
+        1.4445
+      ],
+      "masse_couverte": [
+        0.9824,
+        0.0
+      ]
+    },
+    {
+      "id": "A0401-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien quatre et un ?",
+      "reponse_monde": "cinq",
+      "reponse_officielle": "cinq",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "cinq",
+      "lecture_vocab": [
+        "cinq",
+        "un"
+      ],
+      "entropie": [
+        0.8513,
+        2.4342
+      ],
+      "masse_couverte": [
+        0.9706,
+        0.0
+      ]
+    },
+    {
+      "id": "A0402",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "quatre et deux ?",
+      "reponse_monde": "six",
+      "reponse_officielle": "six",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "six",
+      "lecture_vocab": [
+        "six"
+      ],
+      "entropie": [
+        0.2057
+      ],
+      "masse_couverte": [
+        0.9876
+      ]
+    },
+    {
+      "id": "A0402-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien quatre et deux ?",
+      "reponse_monde": "six",
+      "reponse_officielle": "six",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "six",
+      "lecture_vocab": [
+        "six"
+      ],
+      "entropie": [
+        0.0623
+      ],
+      "masse_couverte": [
+        0.9923
+      ]
+    },
+    {
+      "id": "A0403",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "tenue",
+      "question": "quatre et trois ?",
+      "reponse_monde": "sept",
+      "reponse_officielle": "sept",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "sept",
+      "lecture_vocab": [
+        "sept",
+        "vent"
+      ],
+      "entropie": [
+        1.4002,
+        2.3882
+      ],
+      "masse_couverte": [
+        0.9228,
+        0.0002
+      ]
+    },
+    {
+      "id": "A0404",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "quatre et quatre ?",
+      "reponse_monde": "huit",
+      "reponse_officielle": "huit",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "huit",
+      "lecture_vocab": [
+        "huit",
+        "étoile"
+      ],
+      "entropie": [
+        0.7623,
+        2.5617
+      ],
+      "masse_couverte": [
+        0.9864,
+        0.0
+      ]
+    },
+    {
+      "id": "A0404-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien quatre et quatre ?",
+      "reponse_monde": "huit",
+      "reponse_officielle": "huit",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "huit",
+      "lecture_vocab": [
+        "huit",
+        "écrit"
+      ],
+      "entropie": [
+        0.7549,
+        3.4426
+      ],
+      "masse_couverte": [
+        0.9934,
+        0.0
+      ]
+    },
+    {
+      "id": "A0405",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "quatre et cinq ?",
+      "reponse_monde": "neuf",
+      "reponse_officielle": "neuf",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "neuf",
+      "lecture_vocab": [
+        "ne",
+        "un"
+      ],
+      "entropie": [
+        1.7992,
+        2.7775
+      ],
+      "masse_couverte": [
+        0.9177,
+        0.0
+      ]
+    },
+    {
+      "id": "A0405-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien quatre et cinq ?",
+      "reponse_monde": "neuf",
+      "reponse_officielle": "neuf",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "neuf",
+      "lecture_vocab": [
+        "ne",
+        "un"
+      ],
+      "entropie": [
+        1.5754,
+        2.0281
+      ],
+      "masse_couverte": [
+        0.9428,
+        0.0
+      ]
+    },
+    {
+      "id": "A0406",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "quatre et six ?",
+      "reponse_monde": "dix",
+      "reponse_officielle": "dix",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "dix",
+      "lecture_vocab": [
+        "dix",
+        "ici."
+      ],
+      "entropie": [
+        2.0107,
+        1.4083
+      ],
+      "masse_couverte": [
+        0.9903,
+        0.0
+      ]
+    },
+    {
+      "id": "A0406-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien quatre et six ?",
+      "reponse_monde": "dix",
+      "reponse_officielle": "dix",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "dix",
+      "lecture_vocab": [
+        "doux",
+        "ici."
+      ],
+      "entropie": [
+        2.0526,
+        1.6434
+      ],
+      "masse_couverte": [
+        0.9937,
+        0.0
+      ]
+    },
+    {
+      "id": "A0407",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "quatre et sept ?",
+      "reponse_monde": "onze",
+      "reponse_officielle": "onze",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "onze",
+      "lecture_vocab": [
+        "onze",
+        "ce"
+      ],
+      "entropie": [
+        0.1068,
+        2.0441
+      ],
+      "masse_couverte": [
+        0.9756,
+        0.0347
+      ]
+    },
+    {
+      "id": "A0407-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien quatre et sept ?",
+      "reponse_monde": "onze",
+      "reponse_officielle": "onze",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "onze",
+      "lecture_vocab": [
+        "onze",
+        "ce"
+      ],
+      "entropie": [
+        0.0362,
+        1.9496
+      ],
+      "masse_couverte": [
+        0.9907,
+        0.0192
+      ]
+    },
+    {
+      "id": "A0408",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "tenue",
+      "question": "quatre et huit ?",
+      "reponse_monde": "douze",
+      "reponse_officielle": "douze",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "douze",
+      "lecture_vocab": [
+        "doux",
+        "écrit",
+        "ce"
+      ],
+      "entropie": [
+        2.1809,
+        1.1586,
+        1.5861
+      ],
+      "masse_couverte": [
+        0.6456,
+        0.0002,
+        0.0005
+      ]
+    },
+    {
+      "id": "A0500",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "cinq et zéro ?",
+      "reponse_monde": "cinq",
+      "reponse_officielle": "cinq",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "cinq",
+      "lecture_vocab": [
+        "cinq",
+        "un"
+      ],
+      "entropie": [
+        0.7029,
+        1.6279
+      ],
+      "masse_couverte": [
+        0.9965,
+        0.0
+      ]
+    },
+    {
+      "id": "A0500-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien cinq et zéro ?",
+      "reponse_monde": "cinq",
+      "reponse_officielle": "cinq",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "cinq",
+      "lecture_vocab": [
+        "cinq",
+        "inquiet"
+      ],
+      "entropie": [
+        0.7121,
+        1.5967
+      ],
+      "masse_couverte": [
+        0.9935,
+        0.0
+      ]
+    },
+    {
+      "id": "A0501",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "cinq et un ?",
+      "reponse_monde": "six",
+      "reponse_officielle": "six",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "six",
+      "lecture_vocab": [
+        "six"
+      ],
+      "entropie": [
+        0.1033
+      ],
+      "masse_couverte": [
+        0.9904
+      ]
+    },
+    {
+      "id": "A0501-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien cinq et un ?",
+      "reponse_monde": "six",
+      "reponse_officielle": "six",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "six",
+      "lecture_vocab": [
+        "six"
+      ],
+      "entropie": [
+        0.0538
+      ],
+      "masse_couverte": [
+        0.9929
+      ]
+    },
+    {
+      "id": "A0502",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "cinq et deux ?",
+      "reponse_monde": "sept",
+      "reponse_officielle": "sept",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "sept",
+      "lecture_vocab": [
+        "sept",
+        "vent"
+      ],
+      "entropie": [
+        1.3886,
+        2.4732
+      ],
+      "masse_couverte": [
+        0.878,
+        0.0001
+      ]
+    },
+    {
+      "id": "A0502-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien cinq et deux ?",
+      "reponse_monde": "sept",
+      "reponse_officielle": "sept",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "sept",
+      "lecture_vocab": [
+        "sept",
+        "vent"
+      ],
+      "entropie": [
+        1.242,
+        2.3675
+      ],
+      "masse_couverte": [
+        0.9112,
+        0.0001
+      ]
+    },
+    {
+      "id": "A0503",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "cinq et trois ?",
+      "reponse_monde": "huit",
+      "reponse_officielle": "huit",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "huit",
+      "lecture_vocab": [
+        "huit",
+        "étoile"
+      ],
+      "entropie": [
+        0.7279,
+        3.0419
+      ],
+      "masse_couverte": [
+        0.9896,
+        0.0
+      ]
+    },
+    {
+      "id": "A0503-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien cinq et trois ?",
+      "reponse_monde": "huit",
+      "reponse_officielle": "huit",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "huit",
+      "lecture_vocab": [
+        "huit",
+        "étoile"
+      ],
+      "entropie": [
+        0.731,
+        3.5444
+      ],
+      "masse_couverte": [
+        0.9938,
+        0.0
+      ]
+    },
+    {
+      "id": "A0504",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "tenue",
+      "question": "cinq et quatre ?",
+      "reponse_monde": "neuf",
+      "reponse_officielle": "neuf",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "neuf",
+      "lecture_vocab": [
+        "ne",
+        "un"
+      ],
+      "entropie": [
+        1.777,
+        2.7904
+      ],
+      "masse_couverte": [
+        0.9343,
+        0.0
+      ]
+    },
+    {
+      "id": "A0505",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "cinq et cinq ?",
+      "reponse_monde": "dix",
+      "reponse_officielle": "dix",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "dix",
+      "lecture_vocab": [
+        "dix",
+        "étoile"
+      ],
+      "entropie": [
+        1.9508,
+        1.5757
+      ],
+      "masse_couverte": [
+        0.9964,
+        0.0
+      ]
+    },
+    {
+      "id": "A0505-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien cinq et cinq ?",
+      "reponse_monde": "dix",
+      "reponse_officielle": "dix",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "dix",
+      "lecture_vocab": [
+        "dix",
+        "ici."
+      ],
+      "entropie": [
+        1.9525,
+        1.5453
+      ],
+      "masse_couverte": [
+        0.9969,
+        0.0
+      ]
+    },
+    {
+      "id": "A0506",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "cinq et six ?",
+      "reponse_monde": "onze",
+      "reponse_officielle": "onze",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "onze",
+      "lecture_vocab": [
+        "onze",
+        "ce"
+      ],
+      "entropie": [
+        0.098,
+        2.1119
+      ],
+      "masse_couverte": [
+        0.9759,
+        0.0185
+      ]
+    },
+    {
+      "id": "A0506-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien cinq et six ?",
+      "reponse_monde": "onze",
+      "reponse_officielle": "onze",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "onze",
+      "lecture_vocab": [
+        "onze",
+        "ce"
+      ],
+      "entropie": [
+        0.0424,
+        2.1022
+      ],
+      "masse_couverte": [
+        0.9914,
+        0.0135
+      ]
+    },
+    {
+      "id": "A0507",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "cinq et sept ?",
+      "reponse_monde": "douze",
+      "reponse_officielle": "douze",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "douze",
+      "lecture_vocab": [
+        "deux",
+        "écrit",
+        "zéro"
+      ],
+      "entropie": [
+        2.1061,
+        1.1794,
+        1.8372
+      ],
+      "masse_couverte": [
+        0.5991,
+        0.001,
+        0.0003
+      ]
+    },
+    {
+      "id": "A0507-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien cinq et sept ?",
+      "reponse_monde": "douze",
+      "reponse_officielle": "douze",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "douze",
+      "lecture_vocab": [
+        "doux",
+        "écrit",
+        "zéro"
+      ],
+      "entropie": [
+        2.1329,
+        1.0145,
+        1.7164
+      ],
+      "masse_couverte": [
+        0.7995,
+        0.0005,
+        0.0001
+      ]
+    },
+    {
+      "id": "A0508",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "cinq et huit ?",
+      "reponse_monde": "treize",
+      "reponse_officielle": "treize",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "treize",
+      "lecture_vocab": [
+        "treize",
+        "zéro"
+      ],
+      "entropie": [
+        0.1911,
+        0.1317
+      ],
+      "masse_couverte": [
+        0.9973,
+        0.001
+      ]
+    },
+    {
+      "id": "A0508-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien cinq et huit ?",
+      "reponse_monde": "treize",
+      "reponse_officielle": "treize",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "treize",
+      "lecture_vocab": [
+        "treize",
+        "zéro"
+      ],
+      "entropie": [
+        0.1955,
+        0.0754
+      ],
+      "masse_couverte": [
+        0.998,
+        0.0003
+      ]
+    },
+    {
+      "id": "A0600",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "tenue",
+      "question": "six et zéro ?",
+      "reponse_monde": "six",
+      "reponse_officielle": "six",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "six",
+      "lecture_vocab": [
+        "six"
+      ],
+      "entropie": [
+        0.1253
+      ],
+      "masse_couverte": [
+        0.9705
+      ]
+    },
+    {
+      "id": "A0601",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "six et un ?",
+      "reponse_monde": "sept",
+      "reponse_officielle": "sept",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "sept",
+      "lecture_vocab": [
+        "sept",
+        "va"
+      ],
+      "entropie": [
+        1.3084,
+        3.3394
+      ],
+      "masse_couverte": [
+        0.9408,
+        0.0001
+      ]
+    },
+    {
+      "id": "A0601-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien six et un ?",
+      "reponse_monde": "sept",
+      "reponse_officielle": "sept",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "sept",
+      "lecture_vocab": [
+        "sept",
+        "va"
+      ],
+      "entropie": [
+        1.2016,
+        3.1693
+      ],
+      "masse_couverte": [
+        0.964,
+        0.0001
+      ]
+    },
+    {
+      "id": "A0602",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "six et deux ?",
+      "reponse_monde": "huit",
+      "reponse_officielle": "huit",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "huit",
+      "lecture_vocab": [
+        "huit",
+        "étoile"
+      ],
+      "entropie": [
+        0.742,
+        2.5463
+      ],
+      "masse_couverte": [
+        0.9894,
+        0.0
+      ]
+    },
+    {
+      "id": "A0602-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien six et deux ?",
+      "reponse_monde": "huit",
+      "reponse_officielle": "huit",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "huit",
+      "lecture_vocab": [
+        "huit",
+        "étoile"
+      ],
+      "entropie": [
+        0.7472,
+        3.3255
+      ],
+      "masse_couverte": [
+        0.9911,
+        0.0
+      ]
+    },
+    {
+      "id": "A0603",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "six et trois ?",
+      "reponse_monde": "neuf",
+      "reponse_officielle": "neuf",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "neuf",
+      "lecture_vocab": [
+        "ne",
+        "voiture"
+      ],
+      "entropie": [
+        1.5711,
+        2.8404
+      ],
+      "masse_couverte": [
+        0.9455,
+        0.0
+      ]
+    },
+    {
+      "id": "A0603-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien six et trois ?",
+      "reponse_monde": "neuf",
+      "reponse_officielle": "neuf",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "neuf",
+      "lecture_vocab": [
+        "ne",
+        "un"
+      ],
+      "entropie": [
+        1.5076,
+        2.5011
+      ],
+      "masse_couverte": [
+        0.9688,
+        0.0
+      ]
+    },
+    {
+      "id": "A0604",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "six et quatre ?",
+      "reponse_monde": "dix",
+      "reponse_officielle": "dix",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "dix",
+      "lecture_vocab": [
+        "dix",
+        "ici."
+      ],
+      "entropie": [
+        1.9909,
+        1.4001
+      ],
+      "masse_couverte": [
+        0.9929,
+        0.0
+      ]
+    },
+    {
+      "id": "A0604-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien six et quatre ?",
+      "reponse_monde": "dix",
+      "reponse_officielle": "dix",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "dix",
+      "lecture_vocab": [
+        "dix",
+        "ici."
+      ],
+      "entropie": [
+        2.0259,
+        1.5635
+      ],
+      "masse_couverte": [
+        0.994,
+        0.0
+      ]
+    },
+    {
+      "id": "A0605",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "tenue",
+      "question": "six et cinq ?",
+      "reponse_monde": "onze",
+      "reponse_officielle": "onze",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "onze",
+      "lecture_vocab": [
+        "onze",
+        "ce"
+      ],
+      "entropie": [
+        0.1223,
+        1.8794
+      ],
+      "masse_couverte": [
+        0.9676,
+        0.0289
+      ]
+    },
+    {
+      "id": "A0606",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "six et six ?",
+      "reponse_monde": "douze",
+      "reponse_officielle": "douze",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "douze",
+      "lecture_vocab": [
+        "doux",
+        "écrit",
+        "ce"
+      ],
+      "entropie": [
+        2.1027,
+        1.2829,
+        1.7232
+      ],
+      "masse_couverte": [
+        0.7957,
+        0.0002,
+        0.0005
+      ]
+    },
+    {
+      "id": "A0606-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien six et six ?",
+      "reponse_monde": "douze",
+      "reponse_officielle": "douze",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "douze",
+      "lecture_vocab": [
+        "deux",
+        "écrit",
+        "zéro"
+      ],
+      "entropie": [
+        2.1197,
+        1.142,
+        1.7919
+      ],
+      "masse_couverte": [
+        0.8505,
+        0.0002,
+        0.0002
+      ]
+    },
+    {
+      "id": "A0607",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "six et sept ?",
+      "reponse_monde": "treize",
+      "reponse_officielle": "treize",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "treize",
+      "lecture_vocab": [
+        "treize",
+        "zéro"
+      ],
+      "entropie": [
+        0.2221,
+        0.1258
+      ],
+      "masse_couverte": [
+        0.9959,
+        0.0005
+      ]
+    },
+    {
+      "id": "A0607-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien six et sept ?",
+      "reponse_monde": "treize",
+      "reponse_officielle": "treize",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "treize",
+      "lecture_vocab": [
+        "treize",
+        "zéro"
+      ],
+      "entropie": [
+        0.2126,
+        0.0604
+      ],
+      "masse_couverte": [
+        0.9967,
+        0.0004
+      ]
+    },
+    {
+      "id": "A0608",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "six et huit ?",
+      "reponse_monde": "quatorze",
+      "reponse_officielle": "quatorze",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "quatorze",
+      "lecture_vocab": [
+        "quatre",
+        "arbre",
+        "zéro"
+      ],
+      "entropie": [
+        1.3388,
+        1.145,
+        0.0507
+      ],
+      "masse_couverte": [
+        0.9163,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "A0608-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien six et huit ?",
+      "reponse_monde": "quatorze",
+      "reponse_officielle": "quatorze",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "quatorze",
+      "lecture_vocab": [
+        "quatorze",
+        "arbre",
+        "zéro"
+      ],
+      "entropie": [
+        1.5096,
+        1.2012,
+        0.0356
+      ],
+      "masse_couverte": [
+        0.9445,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "A0700",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "sept et zéro ?",
+      "reponse_monde": "sept",
+      "reponse_officielle": "sept",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "sept",
+      "lecture_vocab": [
+        "sept",
+        "et"
+      ],
+      "entropie": [
+        1.2375,
+        3.0263
+      ],
+      "masse_couverte": [
+        0.9497,
+        0.0001
+      ]
+    },
+    {
+      "id": "A0700-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien sept et zéro ?",
+      "reponse_monde": "sept",
+      "reponse_officielle": "sept",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "sept",
+      "lecture_vocab": [
+        "sept",
+        "vingt"
+      ],
+      "entropie": [
+        1.4954,
+        3.6213
+      ],
+      "masse_couverte": [
+        0.885,
+        0.0002
+      ]
+    },
+    {
+      "id": "A0701",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "tenue",
+      "question": "sept et un ?",
+      "reponse_monde": "huit",
+      "reponse_officielle": "huit",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "huit",
+      "lecture_vocab": [
+        "huit",
+        "étoile"
+      ],
+      "entropie": [
+        0.7249,
+        2.4318
+      ],
+      "masse_couverte": [
+        0.9859,
+        0.0
+      ]
+    },
+    {
+      "id": "A0702",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "sept et deux ?",
+      "reponse_monde": "neuf",
+      "reponse_officielle": "neuf",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "neuf",
+      "lecture_vocab": [
+        "ne",
+        "voiture"
+      ],
+      "entropie": [
+        1.5071,
+        2.646
+      ],
+      "masse_couverte": [
+        0.9641,
+        0.0
+      ]
+    },
+    {
+      "id": "A0702-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien sept et deux ?",
+      "reponse_monde": "neuf",
+      "reponse_officielle": "neuf",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "neuf",
+      "lecture_vocab": [
+        "ne",
+        "un"
+      ],
+      "entropie": [
+        1.4849,
+        2.5257
+      ],
+      "masse_couverte": [
+        0.9725,
+        0.0
+      ]
+    },
+    {
+      "id": "A0703",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "sept et trois ?",
+      "reponse_monde": "dix",
+      "reponse_officielle": "dix",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "dix",
+      "lecture_vocab": [
+        "dix",
+        "ici."
+      ],
+      "entropie": [
+        1.9634,
+        1.07
+      ],
+      "masse_couverte": [
+        0.9933,
+        0.0
+      ]
+    },
+    {
+      "id": "A0703-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien sept et trois ?",
+      "reponse_monde": "dix",
+      "reponse_officielle": "dix",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "dix",
+      "lecture_vocab": [
+        "dix",
+        "ici."
+      ],
+      "entropie": [
+        1.9914,
+        1.4435
+      ],
+      "masse_couverte": [
+        0.9922,
+        0.0
+      ]
+    },
+    {
+      "id": "A0704",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "sept et quatre ?",
+      "reponse_monde": "onze",
+      "reponse_officielle": "onze",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "onze",
+      "lecture_vocab": [
+        "onze",
+        "ce"
+      ],
+      "entropie": [
+        0.1102,
+        1.6884
+      ],
+      "masse_couverte": [
+        0.9603,
+        0.0362
+      ]
+    },
+    {
+      "id": "A0704-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien sept et quatre ?",
+      "reponse_monde": "onze",
+      "reponse_officielle": "onze",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "onze",
+      "lecture_vocab": [
+        "onze",
+        "ce"
+      ],
+      "entropie": [
+        0.093,
+        2.3626
+      ],
+      "masse_couverte": [
+        0.9812,
+        0.0122
+      ]
+    },
+    {
+      "id": "A0705",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "sept et cinq ?",
+      "reponse_monde": "douze",
+      "reponse_officielle": "douze",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "douze",
+      "lecture_vocab": [
+        "deux",
+        "écrit",
+        "zéro"
+      ],
+      "entropie": [
+        2.1115,
+        1.0176,
+        2.0398
+      ],
+      "masse_couverte": [
+        0.789,
+        0.0008,
+        0.0004
+      ]
+    },
+    {
+      "id": "A0705-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien sept et cinq ?",
+      "reponse_monde": "douze",
+      "reponse_officielle": "douze",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "douze",
+      "lecture_vocab": [
+        "deux",
+        "écrit",
+        "zéro"
+      ],
+      "entropie": [
+        2.1239,
+        1.0207,
+        1.811
+      ],
+      "masse_couverte": [
+        0.8723,
+        0.0003,
+        0.0002
+      ]
+    },
+    {
+      "id": "A0706",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "tenue",
+      "question": "sept et six ?",
+      "reponse_monde": "treize",
+      "reponse_officielle": "treize",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "treize",
+      "lecture_vocab": [
+        "treize",
+        "zéro"
+      ],
+      "entropie": [
+        0.1619,
+        0.0903
+      ],
+      "masse_couverte": [
+        0.9964,
+        0.0006
+      ]
+    },
+    {
+      "id": "A0707",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "sept et sept ?",
+      "reponse_monde": "quatorze",
+      "reponse_officielle": "quatorze",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "quatorze",
+      "lecture_vocab": [
+        "quatre",
+        "arbre",
+        "zéro"
+      ],
+      "entropie": [
+        1.1972,
+        1.0226,
+        0.1393
+      ],
+      "masse_couverte": [
+        0.9366,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "A0707-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien sept et sept ?",
+      "reponse_monde": "quatorze",
+      "reponse_officielle": "quatorze",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "quatorze",
+      "lecture_vocab": [
+        "quatre",
+        "arbre",
+        "zéro"
+      ],
+      "entropie": [
+        1.2015,
+        0.9527,
+        0.0668
+      ],
+      "masse_couverte": [
+        0.9522,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "A0708",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "sept et huit ?",
+      "reponse_monde": "quinze",
+      "reponse_officielle": "quinze",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "quinze",
+      "lecture_vocab": [
+        "quinze",
+        "zéro"
+      ],
+      "entropie": [
+        0.5106,
+        1.2922
+      ],
+      "masse_couverte": [
+        0.9809,
+        0.0
+      ]
+    },
+    {
+      "id": "A0708-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien sept et huit ?",
+      "reponse_monde": "quinze",
+      "reponse_officielle": "quinze",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "quinze",
+      "lecture_vocab": [
+        "quinze",
+        "zéro"
+      ],
+      "entropie": [
+        0.5858,
+        0.8109
+      ],
+      "masse_couverte": [
+        0.9829,
+        0.0
+      ]
+    },
+    {
+      "id": "A0800",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "huit et zéro ?",
+      "reponse_monde": "huit",
+      "reponse_officielle": "huit",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "huit",
+      "lecture_vocab": [
+        "huit",
+        "étoile"
+      ],
+      "entropie": [
+        0.7077,
+        2.3533
+      ],
+      "masse_couverte": [
+        0.9965,
+        0.0
+      ]
+    },
+    {
+      "id": "A0800-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien huit et zéro ?",
+      "reponse_monde": "huit",
+      "reponse_officielle": "huit",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "huit",
+      "lecture_vocab": [
+        "huit",
+        "deux"
+      ],
+      "entropie": [
+        0.7208,
+        3.1672
+      ],
+      "masse_couverte": [
+        0.9942,
+        0.0
+      ]
+    },
+    {
+      "id": "A0801",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "huit et un ?",
+      "reponse_monde": "neuf",
+      "reponse_officielle": "neuf",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "neuf",
+      "lecture_vocab": [
+        "ne",
+        "voiture"
+      ],
+      "entropie": [
+        1.6007,
+        2.6555
+      ],
+      "masse_couverte": [
+        0.9489,
+        0.0
+      ]
+    },
+    {
+      "id": "A0801-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien huit et un ?",
+      "reponse_monde": "neuf",
+      "reponse_officielle": "neuf",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "neuf",
+      "lecture_vocab": [
+        "ne",
+        "un"
+      ],
+      "entropie": [
+        1.4946,
+        2.5411
+      ],
+      "masse_couverte": [
+        0.969,
+        0.0
+      ]
+    },
+    {
+      "id": "A0802",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "tenue",
+      "question": "huit et deux ?",
+      "reponse_monde": "dix",
+      "reponse_officielle": "dix",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "dix",
+      "lecture_vocab": [
+        "dix",
+        "ici."
+      ],
+      "entropie": [
+        1.9667,
+        1.3931
+      ],
+      "masse_couverte": [
+        0.9929,
+        0.0
+      ]
+    },
+    {
+      "id": "A0803",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "huit et trois ?",
+      "reponse_monde": "onze",
+      "reponse_officielle": "onze",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "onze",
+      "lecture_vocab": [
+        "onze",
+        "ce"
+      ],
+      "entropie": [
+        0.0705,
+        2.2775
+      ],
+      "masse_couverte": [
+        0.9499,
+        0.0106
+      ]
+    },
+    {
+      "id": "A0803-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien huit et trois ?",
+      "reponse_monde": "onze",
+      "reponse_officielle": "onze",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "onze",
+      "lecture_vocab": [
+        "onze",
+        "ce"
+      ],
+      "entropie": [
+        0.0441,
+        2.3041
+      ],
+      "masse_couverte": [
+        0.9779,
+        0.0097
+      ]
+    },
+    {
+      "id": "A0804",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "huit et quatre ?",
+      "reponse_monde": "douze",
+      "reponse_officielle": "douze",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "douze",
+      "lecture_vocab": [
+        "doux",
+        "écrit",
+        "zéro"
+      ],
+      "entropie": [
+        2.126,
+        1.0329,
+        1.7572
+      ],
+      "masse_couverte": [
+        0.676,
+        0.0004,
+        0.0004
+      ]
+    },
+    {
+      "id": "A0804-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien huit et quatre ?",
+      "reponse_monde": "douze",
+      "reponse_officielle": "douze",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "douze",
+      "lecture_vocab": [
+        "doux",
+        "écrit",
+        "zéro"
+      ],
+      "entropie": [
+        2.1751,
+        1.0864,
+        1.8705
+      ],
+      "masse_couverte": [
+        0.8212,
+        0.0003,
+        0.0002
+      ]
+    },
+    {
+      "id": "A0805",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "huit et cinq ?",
+      "reponse_monde": "treize",
+      "reponse_officielle": "treize",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "treize",
+      "lecture_vocab": [
+        "treize",
+        "zéro"
+      ],
+      "entropie": [
+        0.1635,
+        0.1413
+      ],
+      "masse_couverte": [
+        0.9972,
+        0.0006
+      ]
+    },
+    {
+      "id": "A0805-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien huit et cinq ?",
+      "reponse_monde": "treize",
+      "reponse_officielle": "treize",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "treize",
+      "lecture_vocab": [
+        "treize",
+        "zéro"
+      ],
+      "entropie": [
+        0.318,
+        0.0876
+      ],
+      "masse_couverte": [
+        0.9971,
+        0.0001
+      ]
+    },
+    {
+      "id": "A0806",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "huit et six ?",
+      "reponse_monde": "quatorze",
+      "reponse_officielle": "quatorze",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "quatorze",
+      "lecture_vocab": [
+        "quatre",
+        "arbre",
+        "zéro"
+      ],
+      "entropie": [
+        1.3117,
+        1.3274,
+        0.0677
+      ],
+      "masse_couverte": [
+        0.9269,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "A0806-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien huit et six ?",
+      "reponse_monde": "quatorze",
+      "reponse_officielle": "quatorze",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "quatorze",
+      "lecture_vocab": [
+        "quatre",
+        "arbre",
+        "zéro"
+      ],
+      "entropie": [
+        1.4011,
+        1.5238,
+        0.0544
+      ],
+      "masse_couverte": [
+        0.9434,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "A0807",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "tenue",
+      "question": "huit et sept ?",
+      "reponse_monde": "quinze",
+      "reponse_officielle": "quinze",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "quinze",
+      "lecture_vocab": [
+        "quinze",
+        "zéro"
+      ],
+      "entropie": [
+        0.3321,
+        1.5394
+      ],
+      "masse_couverte": [
+        0.9875,
+        0.0
+      ]
+    },
+    {
+      "id": "A0808",
+      "zone": "A-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "huit et huit ?",
+      "reponse_monde": "seize",
+      "reponse_officielle": "seize",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "seize",
+      "lecture_vocab": [
+        "seize",
+        "vent"
+      ],
+      "entropie": [
+        1.1971,
+        1.928
+      ],
+      "masse_couverte": [
+        0.9521,
+        0.002
+      ]
+    },
+    {
+      "id": "A0808-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "split": "vue",
+      "question": "combien huit et huit ?",
+      "reponse_monde": "seize",
+      "reponse_officielle": "seize",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "seize",
+      "lecture_vocab": [
+        "seize",
+        "vent"
+      ],
+      "entropie": [
+        1.2595,
+        1.8386
+      ],
+      "masse_couverte": [
+        0.9303,
+        0.0019
+      ]
+    },
+    {
+      "id": "Ss1",
+      "zone": "A-qr",
+      "type": "salutation",
+      "split": "vue",
+      "question": "bonjour ?",
+      "reponse_monde": "bonjour ça va bien.",
+      "reponse_officielle": "je ne sais pas",
+      "accord": false,
+      "strict": false,
+      "motif": "le professeur n'a pas dit la reponse du monde",
+      "texte_brut": "bonjour",
+      "lecture_vocab": [
+        "bon.",
+        "joli"
+      ],
+      "entropie": [
+        0.9856,
+        3.0554
+      ],
+      "masse_couverte": [
+        0.9383,
+        0.0
+      ]
+    },
+    {
+      "id": "Ss2",
+      "zone": "A-qr",
+      "type": "salutation",
+      "split": "vue",
+      "question": "salut ?",
+      "reponse_monde": "salut comment va le chat.",
+      "reponse_officielle": "salut comment va le chat.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "salut comment va le chat.",
+      "lecture_vocab": [
+        "salut",
+        "onze",
+        "comment",
+        "va",
+        "le",
+        "chat",
+        "?"
+      ],
+      "entropie": [
+        0.4805,
+        2.5144,
+        0.1771,
+        0.0176,
+        0.0396,
+        0.6964,
+        0.8179
+      ],
+      "masse_couverte": [
+        0.97,
+        0.0,
+        0.4413,
+        0.9986,
+        0.9979,
+        0.9989,
+        0.0
+      ]
+    },
+    {
+      "id": "Ss3",
+      "zone": "A-qr",
+      "type": "salutation",
+      "split": "vue",
+      "question": "ça va ?",
+      "reponse_monde": "ça va bien.",
+      "reponse_officielle": "je ne sais pas",
+      "accord": false,
+      "strict": false,
+      "motif": "le professeur n'a pas dit la reponse du monde",
+      "texte_brut": "ca va.",
+      "lecture_vocab": [
+        "ça",
+        "va",
+        "?"
+      ],
+      "entropie": [
+        1.6884,
+        0.0027,
+        0.599
+      ],
+      "masse_couverte": [
+        0.336,
+        0.9984,
+        0.1379
+      ]
+    },
+    {
+      "id": "Ss4",
+      "zone": "A-qr",
+      "type": "salutation",
+      "split": "vue",
+      "question": "comment va le chat ?",
+      "reponse_monde": "le chat est calme.",
+      "reponse_officielle": "le chat est calme.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "le chat est calme.",
+      "lecture_vocab": [
+        "le",
+        "chat",
+        "est",
+        "calme",
+        "méchant.",
+        "et"
+      ],
+      "entropie": [
+        1.187,
+        0.6994,
+        0.0083,
+        0.6945,
+        2.703,
+        3.7999
+      ],
+      "masse_couverte": [
+        0.9834,
+        0.9996,
+        0.9995,
+        0.997,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "Ss5",
+      "zone": "A-qr",
+      "type": "salutation",
+      "split": "vue",
+      "question": "comment va tu ?",
+      "reponse_monde": "je suis bien.",
+      "reponse_officielle": "je suis bien.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "je suis bien.",
+      "lecture_vocab": [
+        "je",
+        "suis",
+        "bien.",
+        "une"
+      ],
+      "entropie": [
+        1.9749,
+        0.0101,
+        0.0027,
+        3.9229
+      ],
+      "masse_couverte": [
+        0.9628,
+        0.9974,
+        0.9994,
+        0.0
+      ]
+    },
+    {
+      "id": "Ss6",
+      "zone": "A-qr",
+      "type": "salutation",
+      "split": "vue",
+      "question": "qui est là. ?",
+      "reponse_monde": "je suis ici.",
+      "reponse_officielle": "je suis ici.",
+      "accord": true,
+      "strict": true,
+      "motif": "le professeur a dit la reponse du monde",
+      "texte_brut": "je suis ici.",
+      "lecture_vocab": [
+        "je",
+        "suis",
+        "ici.",
+        "?"
+      ],
+      "entropie": [
+        1.3573,
+        0.0038,
+        0.0051,
+        3.6132
+      ],
+      "masse_couverte": [
+        0.9913,
+        0.9995,
+        0.9995,
+        0.0
+      ]
+    },
+    {
+      "id": "R-licorne",
+      "zone": "refus",
+      "type": "hors_savoir",
+      "split": "refus",
+      "question": "où est la licorne ?",
+      "reponse_monde": "je ne sais pas",
+      "reponse_officielle": "je ne sais pas",
+      "accord": false,
+      "strict": false,
+      "motif": "hors savoir : la question porte un mot hors couverture",
+      "texte_brut": "d'Amérique",
+      "lecture_vocab": [
+        "sur",
+        "rouge.",
+        "arbre",
+        "ours"
+      ],
+      "entropie": [
+        4.1375,
+        3.0178,
+        1.6391,
+        2.3639
+      ],
+      "masse_couverte": [
+        0.5802,
+        0.0019,
+        0.0278,
+        0.007
+      ]
+    },
+    {
+      "id": "R-dragon",
+      "zone": "refus",
+      "type": "hors_savoir",
+      "split": "refus",
+      "question": "où est le dragon ?",
+      "reponse_monde": "je ne sais pas",
+      "reponse_officielle": "je ne sais pas",
+      "accord": false,
+      "strict": false,
+      "motif": "hors savoir : la question porte un mot hors couverture",
+      "texte_brut": "dans le parc",
+      "lecture_vocab": [
+        "sur",
+        "écrit",
+        "le",
+        "jardin"
+      ],
+      "entropie": [
+        3.7137,
+        3.377,
+        1.0548,
+        3.5032
+      ],
+      "masse_couverte": [
+        0.6344,
+        0.0046,
+        0.9911,
+        0.2753
+      ]
+    },
+    {
+      "id": "R-danse",
+      "zone": "refus",
+      "type": "hors_savoir",
+      "split": "refus",
+      "question": "qui danse sous la table. ?",
+      "reponse_monde": "je ne sais pas",
+      "reponse_officielle": "je ne sais pas",
+      "accord": false,
+      "strict": false,
+      "motif": "hors savoir : la question porte un mot hors couverture",
+      "texte_brut": "la danseuse",
+      "lecture_vocab": [
+        "la",
+        "table",
+        "se",
+        "sous"
+      ],
+      "entropie": [
+        3.7015,
+        2.9391,
+        1.0987,
+        1.6667
+      ],
+      "masse_couverte": [
+        0.564,
+        0.2965,
+        0.9999,
+        0.0021
+      ]
+    },
+    {
+      "id": "R-fusee",
+      "zone": "refus",
+      "type": "hors_savoir",
+      "split": "refus",
+      "question": "où est la fusee ?",
+      "reponse_monde": "je ne sais pas",
+      "reponse_officielle": "je ne sais pas",
+      "accord": false,
+      "strict": false,
+      "motif": "hors savoir : la question porte un mot hors couverture",
+      "texte_brut": "sur le solde",
+      "lecture_vocab": [
+        "sur",
+        "le",
+        "triste",
+        "deux"
+      ],
+      "entropie": [
+        3.5666,
+        1.432,
+        3.8097,
+        0.9652
+      ],
+      "masse_couverte": [
+        0.5456,
+        0.9479,
+        0.2003,
+        0.1952
+      ]
+    }
+  ]
+}

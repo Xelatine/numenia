@@ -1,0 +1,5886 @@
+{
+  "schema": "numenia.questions/1",
+  "usage": "S23 : repondre (mode reponse), pas generer (continuation)",
+  "vocab": [
+    "<pad>",
+    "<unk>",
+    "?",
+    "a",
+    "ami",
+    "ami.",
+    "arbre",
+    "arbre.",
+    "arrive",
+    "arrive.",
+    "assez.",
+    "attend",
+    "attend.",
+    "aussi.",
+    "avec",
+    "ballon",
+    "ballon.",
+    "beau",
+    "beau.",
+    "beaucoup.",
+    "bien.",
+    "blanc.",
+    "bon.",
+    "boulanger",
+    "boulanger.",
+    "brille",
+    "brille.",
+    "calme",
+    "calme.",
+    "canard",
+    "canard.",
+    "ce",
+    "cent",
+    "cette",
+    "chaise",
+    "chaise.",
+    "chambre",
+    "chambre.",
+    "chat",
+    "chat.",
+    "chaud",
+    "chaud.",
+    "cheval",
+    "cheval.",
+    "chez",
+    "chien",
+    "chien.",
+    "cinq",
+    "combien",
+    "comment",
+    "compte",
+    "compte.",
+    "content.",
+    "coule",
+    "coule.",
+    "court",
+    "court.",
+    "crie",
+    "crie.",
+    "curieux",
+    "curieux.",
+    "dans",
+    "demain.",
+    "dessine",
+    "dessine.",
+    "deux",
+    "dix",
+    "dort",
+    "dort.",
+    "doux",
+    "doux.",
+    "douze",
+    "encore.",
+    "enfant",
+    "enfant.",
+    "ensemble.",
+    "est",
+    "et",
+    "facteur",
+    "facteur.",
+    "fatigué",
+    "fatigué.",
+    "femme",
+    "femme.",
+    "fenêtre",
+    "fenêtre.",
+    "ferme",
+    "ferme.",
+    "fille",
+    "fille.",
+    "fleur",
+    "fleur.",
+    "fort",
+    "fort.",
+    "forêt",
+    "forêt.",
+    "froid",
+    "froid.",
+    "frère",
+    "frère.",
+    "garçon",
+    "garçon.",
+    "gentil",
+    "gentil.",
+    "grand",
+    "grand.",
+    "grenouille",
+    "grenouille.",
+    "gâteau",
+    "gâteau.",
+    "heureux",
+    "heureux.",
+    "hier.",
+    "homme",
+    "homme.",
+    "huit",
+    "ici.",
+    "il",
+    "inquiet",
+    "inquiet.",
+    "jamais.",
+    "jardin",
+    "jardin.",
+    "jaune.",
+    "je",
+    "jeune",
+    "jeune.",
+    "joli",
+    "joli.",
+    "la",
+    "lapin",
+    "lapin.",
+    "le",
+    "lent",
+    "lent.",
+    "lentement.",
+    "les",
+    "lit",
+    "lit.",
+    "livre",
+    "livre.",
+    "loup",
+    "loup.",
+    "lourd",
+    "lourd.",
+    "lune",
+    "lune.",
+    "là.",
+    "léger",
+    "léger.",
+    "ma",
+    "maintenant.",
+    "maison",
+    "maison.",
+    "mal.",
+    "mange",
+    "mange.",
+    "maîtresse",
+    "maîtresse.",
+    "mer",
+    "mer.",
+    "mille",
+    "mon",
+    "montagne",
+    "montagne.",
+    "mère",
+    "mère.",
+    "méchant.",
+    "médecin",
+    "médecin.",
+    "nage",
+    "nage.",
+    "ne",
+    "neige",
+    "neige.",
+    "neuf",
+    "oiseau",
+    "oiseau.",
+    "onze",
+    "ours",
+    "ours.",
+    "où",
+    "pain",
+    "pain.",
+    "parle",
+    "parle.",
+    "part",
+    "part.",
+    "pas",
+    "pas.",
+    "petit",
+    "petit.",
+    "peu.",
+    "plein.",
+    "pluie",
+    "pluie.",
+    "poisson",
+    "poisson.",
+    "pomme",
+    "pomme.",
+    "porte",
+    "porte.",
+    "poule",
+    "poule.",
+    "pour",
+    "pourquoi",
+    "pousse",
+    "pousse.",
+    "presque.",
+    "propre",
+    "propre.",
+    "près",
+    "père",
+    "père.",
+    "quand",
+    "quatorze",
+    "quatre",
+    "quel",
+    "quelle",
+    "qui",
+    "quinze",
+    "rapide",
+    "rapide.",
+    "regarde",
+    "regarde.",
+    "renard",
+    "renard.",
+    "reste",
+    "reste.",
+    "rit",
+    "rit.",
+    "rivière",
+    "rivière.",
+    "rouge.",
+    "route",
+    "route.",
+    "s'ouvre",
+    "s'ouvre.",
+    "sa",
+    "sale",
+    "sale.",
+    "sans",
+    "saute",
+    "saute.",
+    "se",
+    "seize",
+    "sept",
+    "singe",
+    "singe.",
+    "six",
+    "soleil",
+    "soleil.",
+    "son",
+    "souris",
+    "souris.",
+    "sous",
+    "souvent.",
+    "suis",
+    "sur",
+    "sœur",
+    "sœur.",
+    "table",
+    "table.",
+    "tombe",
+    "tombe.",
+    "toujours.",
+    "tourne",
+    "tourne.",
+    "travaille",
+    "travaille.",
+    "treize",
+    "trente",
+    "triste",
+    "triste.",
+    "trois",
+    "trop.",
+    "tu",
+    "un",
+    "une",
+    "vache",
+    "vache.",
+    "vent",
+    "vent.",
+    "vers",
+    "vert.",
+    "vide.",
+    "vieux",
+    "vieux.",
+    "village",
+    "village.",
+    "ville",
+    "ville.",
+    "vingt",
+    "vite.",
+    "voisine",
+    "voisine.",
+    "voiture",
+    "voiture.",
+    "vole",
+    "vole.",
+    "vélo",
+    "vélo.",
+    "y",
+    "zéro",
+    "école",
+    "école.",
+    "écoute",
+    "écoute.",
+    "écrit",
+    "écrit.",
+    "étoile",
+    "étoile.",
+    "bonjour",
+    "salut",
+    "ça",
+    "va",
+    "[Q]",
+    "[R]",
+    "sais"
+  ],
+  "seq_len": 12,
+  "paires": [
+    {
+      "id": "M00-lieu",
+      "zone": "A-qr",
+      "type": "lieu",
+      "question_texte": "où est le père ?",
+      "monde": "où est le père ? sous la table. et il dort où ? sous la table. qui dort sous la table. ? le père. le père dort quand ? demain.",
+      "faits": [
+        {
+          "q": "où est le père ?",
+          "r": "sous la table."
+        },
+        {
+          "q": "où dort le père ?",
+          "r": "sous la table."
+        },
+        {
+          "q": "qui dort sous la table. ?",
+          "r": "le père."
+        },
+        {
+          "q": "le père dort quand ?",
+          "r": "demain."
+        }
+      ]
+    },
+    {
+      "id": "M00-lieu-r",
+      "zone": "B-qr",
+      "type": "lieu",
+      "question_texte": "le père est où ?",
+      "monde": "où est le père ? sous la table. et il dort où ? sous la table. qui dort sous la table. ? le père. le père dort quand ? demain.",
+      "faits": [
+        {
+          "q": "où est le père ?",
+          "r": "sous la table."
+        },
+        {
+          "q": "où dort le père ?",
+          "r": "sous la table."
+        },
+        {
+          "q": "qui dort sous la table. ?",
+          "r": "le père."
+        },
+        {
+          "q": "le père dort quand ?",
+          "r": "demain."
+        }
+      ]
+    },
+    {
+      "id": "M00-verbe_lieu",
+      "zone": "A-qr",
+      "type": "verbe_lieu",
+      "question_texte": "où dort le père ?",
+      "monde": "où est le père ? sous la table. et il dort où ? sous la table. qui dort sous la table. ? le père. le père dort quand ? demain.",
+      "faits": [
+        {
+          "q": "où est le père ?",
+          "r": "sous la table."
+        },
+        {
+          "q": "où dort le père ?",
+          "r": "sous la table."
+        },
+        {
+          "q": "qui dort sous la table. ?",
+          "r": "le père."
+        },
+        {
+          "q": "le père dort quand ?",
+          "r": "demain."
+        }
+      ]
+    },
+    {
+      "id": "M00-verbe_lieu-r",
+      "zone": "B-qr",
+      "type": "verbe_lieu",
+      "question_texte": "le père dort où ?",
+      "monde": "où est le père ? sous la table. et il dort où ? sous la table. qui dort sous la table. ? le père. le père dort quand ? demain.",
+      "faits": [
+        {
+          "q": "où est le père ?",
+          "r": "sous la table."
+        },
+        {
+          "q": "où dort le père ?",
+          "r": "sous la table."
+        },
+        {
+          "q": "qui dort sous la table. ?",
+          "r": "le père."
+        },
+        {
+          "q": "le père dort quand ?",
+          "r": "demain."
+        }
+      ]
+    },
+    {
+      "id": "M00-qui",
+      "zone": "A-qr",
+      "type": "qui",
+      "question_texte": "qui dort sous la table. ?",
+      "monde": "où est le père ? sous la table. et il dort où ? sous la table. qui dort sous la table. ? le père. le père dort quand ? demain.",
+      "faits": [
+        {
+          "q": "où est le père ?",
+          "r": "sous la table."
+        },
+        {
+          "q": "où dort le père ?",
+          "r": "sous la table."
+        },
+        {
+          "q": "qui dort sous la table. ?",
+          "r": "le père."
+        },
+        {
+          "q": "le père dort quand ?",
+          "r": "demain."
+        }
+      ]
+    },
+    {
+      "id": "M00-quand",
+      "zone": "A-qr",
+      "type": "quand",
+      "question_texte": "le père dort quand ?",
+      "monde": "où est le père ? sous la table. et il dort où ? sous la table. qui dort sous la table. ? le père. le père dort quand ? demain.",
+      "faits": [
+        {
+          "q": "où est le père ?",
+          "r": "sous la table."
+        },
+        {
+          "q": "où dort le père ?",
+          "r": "sous la table."
+        },
+        {
+          "q": "qui dort sous la table. ?",
+          "r": "le père."
+        },
+        {
+          "q": "le père dort quand ?",
+          "r": "demain."
+        }
+      ]
+    },
+    {
+      "id": "M00-quand-r",
+      "zone": "B-qr",
+      "type": "quand",
+      "question_texte": "quand dort le père ?",
+      "monde": "où est le père ? sous la table. et il dort où ? sous la table. qui dort sous la table. ? le père. le père dort quand ? demain.",
+      "faits": [
+        {
+          "q": "où est le père ?",
+          "r": "sous la table."
+        },
+        {
+          "q": "où dort le père ?",
+          "r": "sous la table."
+        },
+        {
+          "q": "qui dort sous la table. ?",
+          "r": "le père."
+        },
+        {
+          "q": "le père dort quand ?",
+          "r": "demain."
+        }
+      ]
+    },
+    {
+      "id": "M01-lieu",
+      "zone": "A-qr",
+      "type": "lieu",
+      "question_texte": "où est la mère ?",
+      "monde": "où est la mère ? dans le jardin. et il court où ? dans le jardin. qui court dans le jardin. ? la mère. la mère court quand ? maintenant.",
+      "faits": [
+        {
+          "q": "où est la mère ?",
+          "r": "dans le jardin."
+        },
+        {
+          "q": "où court la mère ?",
+          "r": "dans le jardin."
+        },
+        {
+          "q": "qui court dans le jardin. ?",
+          "r": "la mère."
+        },
+        {
+          "q": "la mère court quand ?",
+          "r": "maintenant."
+        }
+      ]
+    },
+    {
+      "id": "M01-lieu-r",
+      "zone": "B-qr",
+      "type": "lieu",
+      "question_texte": "la mère est où ?",
+      "monde": "où est la mère ? dans le jardin. et il court où ? dans le jardin. qui court dans le jardin. ? la mère. la mère court quand ? maintenant.",
+      "faits": [
+        {
+          "q": "où est la mère ?",
+          "r": "dans le jardin."
+        },
+        {
+          "q": "où court la mère ?",
+          "r": "dans le jardin."
+        },
+        {
+          "q": "qui court dans le jardin. ?",
+          "r": "la mère."
+        },
+        {
+          "q": "la mère court quand ?",
+          "r": "maintenant."
+        }
+      ]
+    },
+    {
+      "id": "M01-verbe_lieu",
+      "zone": "A-qr",
+      "type": "verbe_lieu",
+      "question_texte": "où court la mère ?",
+      "monde": "où est la mère ? dans le jardin. et il court où ? dans le jardin. qui court dans le jardin. ? la mère. la mère court quand ? maintenant.",
+      "faits": [
+        {
+          "q": "où est la mère ?",
+          "r": "dans le jardin."
+        },
+        {
+          "q": "où court la mère ?",
+          "r": "dans le jardin."
+        },
+        {
+          "q": "qui court dans le jardin. ?",
+          "r": "la mère."
+        },
+        {
+          "q": "la mère court quand ?",
+          "r": "maintenant."
+        }
+      ]
+    },
+    {
+      "id": "M01-verbe_lieu-r",
+      "zone": "B-qr",
+      "type": "verbe_lieu",
+      "question_texte": "la mère court où ?",
+      "monde": "où est la mère ? dans le jardin. et il court où ? dans le jardin. qui court dans le jardin. ? la mère. la mère court quand ? maintenant.",
+      "faits": [
+        {
+          "q": "où est la mère ?",
+          "r": "dans le jardin."
+        },
+        {
+          "q": "où court la mère ?",
+          "r": "dans le jardin."
+        },
+        {
+          "q": "qui court dans le jardin. ?",
+          "r": "la mère."
+        },
+        {
+          "q": "la mère court quand ?",
+          "r": "maintenant."
+        }
+      ]
+    },
+    {
+      "id": "M01-qui",
+      "zone": "A-qr",
+      "type": "qui",
+      "question_texte": "qui court dans le jardin. ?",
+      "monde": "où est la mère ? dans le jardin. et il court où ? dans le jardin. qui court dans le jardin. ? la mère. la mère court quand ? maintenant.",
+      "faits": [
+        {
+          "q": "où est la mère ?",
+          "r": "dans le jardin."
+        },
+        {
+          "q": "où court la mère ?",
+          "r": "dans le jardin."
+        },
+        {
+          "q": "qui court dans le jardin. ?",
+          "r": "la mère."
+        },
+        {
+          "q": "la mère court quand ?",
+          "r": "maintenant."
+        }
+      ]
+    },
+    {
+      "id": "M01-quand",
+      "zone": "A-qr",
+      "type": "quand",
+      "question_texte": "la mère court quand ?",
+      "monde": "où est la mère ? dans le jardin. et il court où ? dans le jardin. qui court dans le jardin. ? la mère. la mère court quand ? maintenant.",
+      "faits": [
+        {
+          "q": "où est la mère ?",
+          "r": "dans le jardin."
+        },
+        {
+          "q": "où court la mère ?",
+          "r": "dans le jardin."
+        },
+        {
+          "q": "qui court dans le jardin. ?",
+          "r": "la mère."
+        },
+        {
+          "q": "la mère court quand ?",
+          "r": "maintenant."
+        }
+      ]
+    },
+    {
+      "id": "M01-quand-r",
+      "zone": "B-qr",
+      "type": "quand",
+      "question_texte": "quand court la mère ?",
+      "monde": "où est la mère ? dans le jardin. et il court où ? dans le jardin. qui court dans le jardin. ? la mère. la mère court quand ? maintenant.",
+      "faits": [
+        {
+          "q": "où est la mère ?",
+          "r": "dans le jardin."
+        },
+        {
+          "q": "où court la mère ?",
+          "r": "dans le jardin."
+        },
+        {
+          "q": "qui court dans le jardin. ?",
+          "r": "la mère."
+        },
+        {
+          "q": "la mère court quand ?",
+          "r": "maintenant."
+        }
+      ]
+    },
+    {
+      "id": "M02-lieu",
+      "zone": "A-qr",
+      "type": "lieu",
+      "question_texte": "où est le chat ?",
+      "monde": "où est le chat ? dans la chambre. et il lit où ? dans la chambre. qui lit dans la chambre. ? le chat. le chat lit quand ? hier.",
+      "faits": [
+        {
+          "q": "où est le chat ?",
+          "r": "dans la chambre."
+        },
+        {
+          "q": "où lit le chat ?",
+          "r": "dans la chambre."
+        },
+        {
+          "q": "qui lit dans la chambre. ?",
+          "r": "le chat."
+        },
+        {
+          "q": "le chat lit quand ?",
+          "r": "hier."
+        }
+      ]
+    },
+    {
+      "id": "M02-lieu-r",
+      "zone": "B-qr",
+      "type": "lieu",
+      "question_texte": "le chat est où ?",
+      "monde": "où est le chat ? dans la chambre. et il lit où ? dans la chambre. qui lit dans la chambre. ? le chat. le chat lit quand ? hier.",
+      "faits": [
+        {
+          "q": "où est le chat ?",
+          "r": "dans la chambre."
+        },
+        {
+          "q": "où lit le chat ?",
+          "r": "dans la chambre."
+        },
+        {
+          "q": "qui lit dans la chambre. ?",
+          "r": "le chat."
+        },
+        {
+          "q": "le chat lit quand ?",
+          "r": "hier."
+        }
+      ]
+    },
+    {
+      "id": "M02-verbe_lieu",
+      "zone": "A-qr",
+      "type": "verbe_lieu",
+      "question_texte": "où lit le chat ?",
+      "monde": "où est le chat ? dans la chambre. et il lit où ? dans la chambre. qui lit dans la chambre. ? le chat. le chat lit quand ? hier.",
+      "faits": [
+        {
+          "q": "où est le chat ?",
+          "r": "dans la chambre."
+        },
+        {
+          "q": "où lit le chat ?",
+          "r": "dans la chambre."
+        },
+        {
+          "q": "qui lit dans la chambre. ?",
+          "r": "le chat."
+        },
+        {
+          "q": "le chat lit quand ?",
+          "r": "hier."
+        }
+      ]
+    },
+    {
+      "id": "M02-verbe_lieu-r",
+      "zone": "B-qr",
+      "type": "verbe_lieu",
+      "question_texte": "le chat lit où ?",
+      "monde": "où est le chat ? dans la chambre. et il lit où ? dans la chambre. qui lit dans la chambre. ? le chat. le chat lit quand ? hier.",
+      "faits": [
+        {
+          "q": "où est le chat ?",
+          "r": "dans la chambre."
+        },
+        {
+          "q": "où lit le chat ?",
+          "r": "dans la chambre."
+        },
+        {
+          "q": "qui lit dans la chambre. ?",
+          "r": "le chat."
+        },
+        {
+          "q": "le chat lit quand ?",
+          "r": "hier."
+        }
+      ]
+    },
+    {
+      "id": "M02-qui",
+      "zone": "A-qr",
+      "type": "qui",
+      "question_texte": "qui lit dans la chambre. ?",
+      "monde": "où est le chat ? dans la chambre. et il lit où ? dans la chambre. qui lit dans la chambre. ? le chat. le chat lit quand ? hier.",
+      "faits": [
+        {
+          "q": "où est le chat ?",
+          "r": "dans la chambre."
+        },
+        {
+          "q": "où lit le chat ?",
+          "r": "dans la chambre."
+        },
+        {
+          "q": "qui lit dans la chambre. ?",
+          "r": "le chat."
+        },
+        {
+          "q": "le chat lit quand ?",
+          "r": "hier."
+        }
+      ]
+    },
+    {
+      "id": "M02-quand",
+      "zone": "A-qr",
+      "type": "quand",
+      "question_texte": "le chat lit quand ?",
+      "monde": "où est le chat ? dans la chambre. et il lit où ? dans la chambre. qui lit dans la chambre. ? le chat. le chat lit quand ? hier.",
+      "faits": [
+        {
+          "q": "où est le chat ?",
+          "r": "dans la chambre."
+        },
+        {
+          "q": "où lit le chat ?",
+          "r": "dans la chambre."
+        },
+        {
+          "q": "qui lit dans la chambre. ?",
+          "r": "le chat."
+        },
+        {
+          "q": "le chat lit quand ?",
+          "r": "hier."
+        }
+      ]
+    },
+    {
+      "id": "M02-quand-r",
+      "zone": "B-qr",
+      "type": "quand",
+      "question_texte": "quand lit le chat ?",
+      "monde": "où est le chat ? dans la chambre. et il lit où ? dans la chambre. qui lit dans la chambre. ? le chat. le chat lit quand ? hier.",
+      "faits": [
+        {
+          "q": "où est le chat ?",
+          "r": "dans la chambre."
+        },
+        {
+          "q": "où lit le chat ?",
+          "r": "dans la chambre."
+        },
+        {
+          "q": "qui lit dans la chambre. ?",
+          "r": "le chat."
+        },
+        {
+          "q": "le chat lit quand ?",
+          "r": "hier."
+        }
+      ]
+    },
+    {
+      "id": "M03-lieu",
+      "zone": "A-qr",
+      "type": "lieu",
+      "question_texte": "où est la fille ?",
+      "monde": "où est la fille ? dans le village. et il mange où ? dans le village. qui mange dans le village. ? la fille. la fille mange quand ? jamais.",
+      "faits": [
+        {
+          "q": "où est la fille ?",
+          "r": "dans le village."
+        },
+        {
+          "q": "où mange la fille ?",
+          "r": "dans le village."
+        },
+        {
+          "q": "qui mange dans le village. ?",
+          "r": "la fille."
+        },
+        {
+          "q": "la fille mange quand ?",
+          "r": "jamais."
+        }
+      ]
+    },
+    {
+      "id": "M03-lieu-r",
+      "zone": "B-qr",
+      "type": "lieu",
+      "question_texte": "la fille est où ?",
+      "monde": "où est la fille ? dans le village. et il mange où ? dans le village. qui mange dans le village. ? la fille. la fille mange quand ? jamais.",
+      "faits": [
+        {
+          "q": "où est la fille ?",
+          "r": "dans le village."
+        },
+        {
+          "q": "où mange la fille ?",
+          "r": "dans le village."
+        },
+        {
+          "q": "qui mange dans le village. ?",
+          "r": "la fille."
+        },
+        {
+          "q": "la fille mange quand ?",
+          "r": "jamais."
+        }
+      ]
+    },
+    {
+      "id": "M03-verbe_lieu",
+      "zone": "A-qr",
+      "type": "verbe_lieu",
+      "question_texte": "où mange la fille ?",
+      "monde": "où est la fille ? dans le village. et il mange où ? dans le village. qui mange dans le village. ? la fille. la fille mange quand ? jamais.",
+      "faits": [
+        {
+          "q": "où est la fille ?",
+          "r": "dans le village."
+        },
+        {
+          "q": "où mange la fille ?",
+          "r": "dans le village."
+        },
+        {
+          "q": "qui mange dans le village. ?",
+          "r": "la fille."
+        },
+        {
+          "q": "la fille mange quand ?",
+          "r": "jamais."
+        }
+      ]
+    },
+    {
+      "id": "M03-verbe_lieu-r",
+      "zone": "B-qr",
+      "type": "verbe_lieu",
+      "question_texte": "la fille mange où ?",
+      "monde": "où est la fille ? dans le village. et il mange où ? dans le village. qui mange dans le village. ? la fille. la fille mange quand ? jamais.",
+      "faits": [
+        {
+          "q": "où est la fille ?",
+          "r": "dans le village."
+        },
+        {
+          "q": "où mange la fille ?",
+          "r": "dans le village."
+        },
+        {
+          "q": "qui mange dans le village. ?",
+          "r": "la fille."
+        },
+        {
+          "q": "la fille mange quand ?",
+          "r": "jamais."
+        }
+      ]
+    },
+    {
+      "id": "M03-qui",
+      "zone": "A-qr",
+      "type": "qui",
+      "question_texte": "qui mange dans le village. ?",
+      "monde": "où est la fille ? dans le village. et il mange où ? dans le village. qui mange dans le village. ? la fille. la fille mange quand ? jamais.",
+      "faits": [
+        {
+          "q": "où est la fille ?",
+          "r": "dans le village."
+        },
+        {
+          "q": "où mange la fille ?",
+          "r": "dans le village."
+        },
+        {
+          "q": "qui mange dans le village. ?",
+          "r": "la fille."
+        },
+        {
+          "q": "la fille mange quand ?",
+          "r": "jamais."
+        }
+      ]
+    },
+    {
+      "id": "M03-quand",
+      "zone": "A-qr",
+      "type": "quand",
+      "question_texte": "la fille mange quand ?",
+      "monde": "où est la fille ? dans le village. et il mange où ? dans le village. qui mange dans le village. ? la fille. la fille mange quand ? jamais.",
+      "faits": [
+        {
+          "q": "où est la fille ?",
+          "r": "dans le village."
+        },
+        {
+          "q": "où mange la fille ?",
+          "r": "dans le village."
+        },
+        {
+          "q": "qui mange dans le village. ?",
+          "r": "la fille."
+        },
+        {
+          "q": "la fille mange quand ?",
+          "r": "jamais."
+        }
+      ]
+    },
+    {
+      "id": "M03-quand-r",
+      "zone": "B-qr",
+      "type": "quand",
+      "question_texte": "quand mange la fille ?",
+      "monde": "où est la fille ? dans le village. et il mange où ? dans le village. qui mange dans le village. ? la fille. la fille mange quand ? jamais.",
+      "faits": [
+        {
+          "q": "où est la fille ?",
+          "r": "dans le village."
+        },
+        {
+          "q": "où mange la fille ?",
+          "r": "dans le village."
+        },
+        {
+          "q": "qui mange dans le village. ?",
+          "r": "la fille."
+        },
+        {
+          "q": "la fille mange quand ?",
+          "r": "jamais."
+        }
+      ]
+    },
+    {
+      "id": "M04-lieu",
+      "zone": "A-qr",
+      "type": "lieu",
+      "question_texte": "où est le chien ?",
+      "monde": "où est le chien ? dans la ville. et il nage où ? dans la ville. qui nage dans la ville. ? le chien. le chien nage quand ? demain.",
+      "faits": [
+        {
+          "q": "où est le chien ?",
+          "r": "dans la ville."
+        },
+        {
+          "q": "où nage le chien ?",
+          "r": "dans la ville."
+        },
+        {
+          "q": "qui nage dans la ville. ?",
+          "r": "le chien."
+        },
+        {
+          "q": "le chien nage quand ?",
+          "r": "demain."
+        }
+      ]
+    },
+    {
+      "id": "M04-verbe_lieu",
+      "zone": "A-qr",
+      "type": "verbe_lieu",
+      "question_texte": "où nage le chien ?",
+      "monde": "où est le chien ? dans la ville. et il nage où ? dans la ville. qui nage dans la ville. ? le chien. le chien nage quand ? demain.",
+      "faits": [
+        {
+          "q": "où est le chien ?",
+          "r": "dans la ville."
+        },
+        {
+          "q": "où nage le chien ?",
+          "r": "dans la ville."
+        },
+        {
+          "q": "qui nage dans la ville. ?",
+          "r": "le chien."
+        },
+        {
+          "q": "le chien nage quand ?",
+          "r": "demain."
+        }
+      ]
+    },
+    {
+      "id": "M04-qui",
+      "zone": "A-qr",
+      "type": "qui",
+      "question_texte": "qui nage dans la ville. ?",
+      "monde": "où est le chien ? dans la ville. et il nage où ? dans la ville. qui nage dans la ville. ? le chien. le chien nage quand ? demain.",
+      "faits": [
+        {
+          "q": "où est le chien ?",
+          "r": "dans la ville."
+        },
+        {
+          "q": "où nage le chien ?",
+          "r": "dans la ville."
+        },
+        {
+          "q": "qui nage dans la ville. ?",
+          "r": "le chien."
+        },
+        {
+          "q": "le chien nage quand ?",
+          "r": "demain."
+        }
+      ]
+    },
+    {
+      "id": "M04-quand",
+      "zone": "A-qr",
+      "type": "quand",
+      "question_texte": "le chien nage quand ?",
+      "monde": "où est le chien ? dans la ville. et il nage où ? dans la ville. qui nage dans la ville. ? le chien. le chien nage quand ? demain.",
+      "faits": [
+        {
+          "q": "où est le chien ?",
+          "r": "dans la ville."
+        },
+        {
+          "q": "où nage le chien ?",
+          "r": "dans la ville."
+        },
+        {
+          "q": "qui nage dans la ville. ?",
+          "r": "le chien."
+        },
+        {
+          "q": "le chien nage quand ?",
+          "r": "demain."
+        }
+      ]
+    },
+    {
+      "id": "M05-lieu",
+      "zone": "A-qr",
+      "type": "lieu",
+      "question_texte": "où est le garçon ?",
+      "monde": "où est le garçon ? dans la forêt. et il vole où ? dans la forêt. qui vole dans la forêt. ? le garçon. le garçon vole quand ? maintenant.",
+      "faits": [
+        {
+          "q": "où est le garçon ?",
+          "r": "dans la forêt."
+        },
+        {
+          "q": "où vole le garçon ?",
+          "r": "dans la forêt."
+        },
+        {
+          "q": "qui vole dans la forêt. ?",
+          "r": "le garçon."
+        },
+        {
+          "q": "le garçon vole quand ?",
+          "r": "maintenant."
+        }
+      ]
+    },
+    {
+      "id": "M05-lieu-r",
+      "zone": "B-qr",
+      "type": "lieu",
+      "question_texte": "le garçon est où ?",
+      "monde": "où est le garçon ? dans la forêt. et il vole où ? dans la forêt. qui vole dans la forêt. ? le garçon. le garçon vole quand ? maintenant.",
+      "faits": [
+        {
+          "q": "où est le garçon ?",
+          "r": "dans la forêt."
+        },
+        {
+          "q": "où vole le garçon ?",
+          "r": "dans la forêt."
+        },
+        {
+          "q": "qui vole dans la forêt. ?",
+          "r": "le garçon."
+        },
+        {
+          "q": "le garçon vole quand ?",
+          "r": "maintenant."
+        }
+      ]
+    },
+    {
+      "id": "M05-verbe_lieu",
+      "zone": "A-qr",
+      "type": "verbe_lieu",
+      "question_texte": "où vole le garçon ?",
+      "monde": "où est le garçon ? dans la forêt. et il vole où ? dans la forêt. qui vole dans la forêt. ? le garçon. le garçon vole quand ? maintenant.",
+      "faits": [
+        {
+          "q": "où est le garçon ?",
+          "r": "dans la forêt."
+        },
+        {
+          "q": "où vole le garçon ?",
+          "r": "dans la forêt."
+        },
+        {
+          "q": "qui vole dans la forêt. ?",
+          "r": "le garçon."
+        },
+        {
+          "q": "le garçon vole quand ?",
+          "r": "maintenant."
+        }
+      ]
+    },
+    {
+      "id": "M05-verbe_lieu-r",
+      "zone": "B-qr",
+      "type": "verbe_lieu",
+      "question_texte": "le garçon vole où ?",
+      "monde": "où est le garçon ? dans la forêt. et il vole où ? dans la forêt. qui vole dans la forêt. ? le garçon. le garçon vole quand ? maintenant.",
+      "faits": [
+        {
+          "q": "où est le garçon ?",
+          "r": "dans la forêt."
+        },
+        {
+          "q": "où vole le garçon ?",
+          "r": "dans la forêt."
+        },
+        {
+          "q": "qui vole dans la forêt. ?",
+          "r": "le garçon."
+        },
+        {
+          "q": "le garçon vole quand ?",
+          "r": "maintenant."
+        }
+      ]
+    },
+    {
+      "id": "M05-qui",
+      "zone": "A-qr",
+      "type": "qui",
+      "question_texte": "qui vole dans la forêt. ?",
+      "monde": "où est le garçon ? dans la forêt. et il vole où ? dans la forêt. qui vole dans la forêt. ? le garçon. le garçon vole quand ? maintenant.",
+      "faits": [
+        {
+          "q": "où est le garçon ?",
+          "r": "dans la forêt."
+        },
+        {
+          "q": "où vole le garçon ?",
+          "r": "dans la forêt."
+        },
+        {
+          "q": "qui vole dans la forêt. ?",
+          "r": "le garçon."
+        },
+        {
+          "q": "le garçon vole quand ?",
+          "r": "maintenant."
+        }
+      ]
+    },
+    {
+      "id": "M05-quand",
+      "zone": "A-qr",
+      "type": "quand",
+      "question_texte": "le garçon vole quand ?",
+      "monde": "où est le garçon ? dans la forêt. et il vole où ? dans la forêt. qui vole dans la forêt. ? le garçon. le garçon vole quand ? maintenant.",
+      "faits": [
+        {
+          "q": "où est le garçon ?",
+          "r": "dans la forêt."
+        },
+        {
+          "q": "où vole le garçon ?",
+          "r": "dans la forêt."
+        },
+        {
+          "q": "qui vole dans la forêt. ?",
+          "r": "le garçon."
+        },
+        {
+          "q": "le garçon vole quand ?",
+          "r": "maintenant."
+        }
+      ]
+    },
+    {
+      "id": "M05-quand-r",
+      "zone": "B-qr",
+      "type": "quand",
+      "question_texte": "quand vole le garçon ?",
+      "monde": "où est le garçon ? dans la forêt. et il vole où ? dans la forêt. qui vole dans la forêt. ? le garçon. le garçon vole quand ? maintenant.",
+      "faits": [
+        {
+          "q": "où est le garçon ?",
+          "r": "dans la forêt."
+        },
+        {
+          "q": "où vole le garçon ?",
+          "r": "dans la forêt."
+        },
+        {
+          "q": "qui vole dans la forêt. ?",
+          "r": "le garçon."
+        },
+        {
+          "q": "le garçon vole quand ?",
+          "r": "maintenant."
+        }
+      ]
+    },
+    {
+      "id": "M06-lieu",
+      "zone": "A-qr",
+      "type": "lieu",
+      "question_texte": "où est le ours ?",
+      "monde": "où est le ours ? sur la montagne. et il parle où ? sur la montagne. qui parle sur la montagne. ? le ours. le ours parle quand ? hier.",
+      "faits": [
+        {
+          "q": "où est le ours ?",
+          "r": "sur la montagne."
+        },
+        {
+          "q": "où parle le ours ?",
+          "r": "sur la montagne."
+        },
+        {
+          "q": "qui parle sur la montagne. ?",
+          "r": "le ours."
+        },
+        {
+          "q": "le ours parle quand ?",
+          "r": "hier."
+        }
+      ]
+    },
+    {
+      "id": "M06-lieu-r",
+      "zone": "B-qr",
+      "type": "lieu",
+      "question_texte": "le ours est où ?",
+      "monde": "où est le ours ? sur la montagne. et il parle où ? sur la montagne. qui parle sur la montagne. ? le ours. le ours parle quand ? hier.",
+      "faits": [
+        {
+          "q": "où est le ours ?",
+          "r": "sur la montagne."
+        },
+        {
+          "q": "où parle le ours ?",
+          "r": "sur la montagne."
+        },
+        {
+          "q": "qui parle sur la montagne. ?",
+          "r": "le ours."
+        },
+        {
+          "q": "le ours parle quand ?",
+          "r": "hier."
+        }
+      ]
+    },
+    {
+      "id": "M06-verbe_lieu",
+      "zone": "A-qr",
+      "type": "verbe_lieu",
+      "question_texte": "où parle le ours ?",
+      "monde": "où est le ours ? sur la montagne. et il parle où ? sur la montagne. qui parle sur la montagne. ? le ours. le ours parle quand ? hier.",
+      "faits": [
+        {
+          "q": "où est le ours ?",
+          "r": "sur la montagne."
+        },
+        {
+          "q": "où parle le ours ?",
+          "r": "sur la montagne."
+        },
+        {
+          "q": "qui parle sur la montagne. ?",
+          "r": "le ours."
+        },
+        {
+          "q": "le ours parle quand ?",
+          "r": "hier."
+        }
+      ]
+    },
+    {
+      "id": "M06-verbe_lieu-r",
+      "zone": "B-qr",
+      "type": "verbe_lieu",
+      "question_texte": "le ours parle où ?",
+      "monde": "où est le ours ? sur la montagne. et il parle où ? sur la montagne. qui parle sur la montagne. ? le ours. le ours parle quand ? hier.",
+      "faits": [
+        {
+          "q": "où est le ours ?",
+          "r": "sur la montagne."
+        },
+        {
+          "q": "où parle le ours ?",
+          "r": "sur la montagne."
+        },
+        {
+          "q": "qui parle sur la montagne. ?",
+          "r": "le ours."
+        },
+        {
+          "q": "le ours parle quand ?",
+          "r": "hier."
+        }
+      ]
+    },
+    {
+      "id": "M06-qui",
+      "zone": "A-qr",
+      "type": "qui",
+      "question_texte": "qui parle sur la montagne. ?",
+      "monde": "où est le ours ? sur la montagne. et il parle où ? sur la montagne. qui parle sur la montagne. ? le ours. le ours parle quand ? hier.",
+      "faits": [
+        {
+          "q": "où est le ours ?",
+          "r": "sur la montagne."
+        },
+        {
+          "q": "où parle le ours ?",
+          "r": "sur la montagne."
+        },
+        {
+          "q": "qui parle sur la montagne. ?",
+          "r": "le ours."
+        },
+        {
+          "q": "le ours parle quand ?",
+          "r": "hier."
+        }
+      ]
+    },
+    {
+      "id": "M06-quand",
+      "zone": "A-qr",
+      "type": "quand",
+      "question_texte": "le ours parle quand ?",
+      "monde": "où est le ours ? sur la montagne. et il parle où ? sur la montagne. qui parle sur la montagne. ? le ours. le ours parle quand ? hier.",
+      "faits": [
+        {
+          "q": "où est le ours ?",
+          "r": "sur la montagne."
+        },
+        {
+          "q": "où parle le ours ?",
+          "r": "sur la montagne."
+        },
+        {
+          "q": "qui parle sur la montagne. ?",
+          "r": "le ours."
+        },
+        {
+          "q": "le ours parle quand ?",
+          "r": "hier."
+        }
+      ]
+    },
+    {
+      "id": "M06-quand-r",
+      "zone": "B-qr",
+      "type": "quand",
+      "question_texte": "quand parle le ours ?",
+      "monde": "où est le ours ? sur la montagne. et il parle où ? sur la montagne. qui parle sur la montagne. ? le ours. le ours parle quand ? hier.",
+      "faits": [
+        {
+          "q": "où est le ours ?",
+          "r": "sur la montagne."
+        },
+        {
+          "q": "où parle le ours ?",
+          "r": "sur la montagne."
+        },
+        {
+          "q": "qui parle sur la montagne. ?",
+          "r": "le ours."
+        },
+        {
+          "q": "le ours parle quand ?",
+          "r": "hier."
+        }
+      ]
+    },
+    {
+      "id": "M07-lieu",
+      "zone": "A-qr",
+      "type": "lieu",
+      "question_texte": "où est le loup ?",
+      "monde": "où est le loup ? dans la mer. et il regarde où ? dans la mer. qui regarde dans la mer. ? le loup. le loup regarde quand ? jamais.",
+      "faits": [
+        {
+          "q": "où est le loup ?",
+          "r": "dans la mer."
+        },
+        {
+          "q": "où regarde le loup ?",
+          "r": "dans la mer."
+        },
+        {
+          "q": "qui regarde dans la mer. ?",
+          "r": "le loup."
+        },
+        {
+          "q": "le loup regarde quand ?",
+          "r": "jamais."
+        }
+      ]
+    },
+    {
+      "id": "M07-lieu-r",
+      "zone": "B-qr",
+      "type": "lieu",
+      "question_texte": "le loup est où ?",
+      "monde": "où est le loup ? dans la mer. et il regarde où ? dans la mer. qui regarde dans la mer. ? le loup. le loup regarde quand ? jamais.",
+      "faits": [
+        {
+          "q": "où est le loup ?",
+          "r": "dans la mer."
+        },
+        {
+          "q": "où regarde le loup ?",
+          "r": "dans la mer."
+        },
+        {
+          "q": "qui regarde dans la mer. ?",
+          "r": "le loup."
+        },
+        {
+          "q": "le loup regarde quand ?",
+          "r": "jamais."
+        }
+      ]
+    },
+    {
+      "id": "M07-verbe_lieu",
+      "zone": "A-qr",
+      "type": "verbe_lieu",
+      "question_texte": "où regarde le loup ?",
+      "monde": "où est le loup ? dans la mer. et il regarde où ? dans la mer. qui regarde dans la mer. ? le loup. le loup regarde quand ? jamais.",
+      "faits": [
+        {
+          "q": "où est le loup ?",
+          "r": "dans la mer."
+        },
+        {
+          "q": "où regarde le loup ?",
+          "r": "dans la mer."
+        },
+        {
+          "q": "qui regarde dans la mer. ?",
+          "r": "le loup."
+        },
+        {
+          "q": "le loup regarde quand ?",
+          "r": "jamais."
+        }
+      ]
+    },
+    {
+      "id": "M07-verbe_lieu-r",
+      "zone": "B-qr",
+      "type": "verbe_lieu",
+      "question_texte": "le loup regarde où ?",
+      "monde": "où est le loup ? dans la mer. et il regarde où ? dans la mer. qui regarde dans la mer. ? le loup. le loup regarde quand ? jamais.",
+      "faits": [
+        {
+          "q": "où est le loup ?",
+          "r": "dans la mer."
+        },
+        {
+          "q": "où regarde le loup ?",
+          "r": "dans la mer."
+        },
+        {
+          "q": "qui regarde dans la mer. ?",
+          "r": "le loup."
+        },
+        {
+          "q": "le loup regarde quand ?",
+          "r": "jamais."
+        }
+      ]
+    },
+    {
+      "id": "M07-qui",
+      "zone": "A-qr",
+      "type": "qui",
+      "question_texte": "qui regarde dans la mer. ?",
+      "monde": "où est le loup ? dans la mer. et il regarde où ? dans la mer. qui regarde dans la mer. ? le loup. le loup regarde quand ? jamais.",
+      "faits": [
+        {
+          "q": "où est le loup ?",
+          "r": "dans la mer."
+        },
+        {
+          "q": "où regarde le loup ?",
+          "r": "dans la mer."
+        },
+        {
+          "q": "qui regarde dans la mer. ?",
+          "r": "le loup."
+        },
+        {
+          "q": "le loup regarde quand ?",
+          "r": "jamais."
+        }
+      ]
+    },
+    {
+      "id": "M07-quand",
+      "zone": "A-qr",
+      "type": "quand",
+      "question_texte": "le loup regarde quand ?",
+      "monde": "où est le loup ? dans la mer. et il regarde où ? dans la mer. qui regarde dans la mer. ? le loup. le loup regarde quand ? jamais.",
+      "faits": [
+        {
+          "q": "où est le loup ?",
+          "r": "dans la mer."
+        },
+        {
+          "q": "où regarde le loup ?",
+          "r": "dans la mer."
+        },
+        {
+          "q": "qui regarde dans la mer. ?",
+          "r": "le loup."
+        },
+        {
+          "q": "le loup regarde quand ?",
+          "r": "jamais."
+        }
+      ]
+    },
+    {
+      "id": "M07-quand-r",
+      "zone": "B-qr",
+      "type": "quand",
+      "question_texte": "quand regarde le loup ?",
+      "monde": "où est le loup ? dans la mer. et il regarde où ? dans la mer. qui regarde dans la mer. ? le loup. le loup regarde quand ? jamais.",
+      "faits": [
+        {
+          "q": "où est le loup ?",
+          "r": "dans la mer."
+        },
+        {
+          "q": "où regarde le loup ?",
+          "r": "dans la mer."
+        },
+        {
+          "q": "qui regarde dans la mer. ?",
+          "r": "le loup."
+        },
+        {
+          "q": "le loup regarde quand ?",
+          "r": "jamais."
+        }
+      ]
+    },
+    {
+      "id": "M08-lieu",
+      "zone": "A-qr",
+      "type": "lieu",
+      "question_texte": "où est le renard ?",
+      "monde": "où est le renard ? dans la rivière. et il travaille où ? dans la rivière. qui travaille dans la rivière. ? le renard. le renard travaille quand ? demain.",
+      "faits": [
+        {
+          "q": "où est le renard ?",
+          "r": "dans la rivière."
+        },
+        {
+          "q": "où travaille le renard ?",
+          "r": "dans la rivière."
+        },
+        {
+          "q": "qui travaille dans la rivière. ?",
+          "r": "le renard."
+        },
+        {
+          "q": "le renard travaille quand ?",
+          "r": "demain."
+        }
+      ]
+    },
+    {
+      "id": "M08-lieu-r",
+      "zone": "B-qr",
+      "type": "lieu",
+      "question_texte": "le renard est où ?",
+      "monde": "où est le renard ? dans la rivière. et il travaille où ? dans la rivière. qui travaille dans la rivière. ? le renard. le renard travaille quand ? demain.",
+      "faits": [
+        {
+          "q": "où est le renard ?",
+          "r": "dans la rivière."
+        },
+        {
+          "q": "où travaille le renard ?",
+          "r": "dans la rivière."
+        },
+        {
+          "q": "qui travaille dans la rivière. ?",
+          "r": "le renard."
+        },
+        {
+          "q": "le renard travaille quand ?",
+          "r": "demain."
+        }
+      ]
+    },
+    {
+      "id": "M08-verbe_lieu",
+      "zone": "A-qr",
+      "type": "verbe_lieu",
+      "question_texte": "où travaille le renard ?",
+      "monde": "où est le renard ? dans la rivière. et il travaille où ? dans la rivière. qui travaille dans la rivière. ? le renard. le renard travaille quand ? demain.",
+      "faits": [
+        {
+          "q": "où est le renard ?",
+          "r": "dans la rivière."
+        },
+        {
+          "q": "où travaille le renard ?",
+          "r": "dans la rivière."
+        },
+        {
+          "q": "qui travaille dans la rivière. ?",
+          "r": "le renard."
+        },
+        {
+          "q": "le renard travaille quand ?",
+          "r": "demain."
+        }
+      ]
+    },
+    {
+      "id": "M08-verbe_lieu-r",
+      "zone": "B-qr",
+      "type": "verbe_lieu",
+      "question_texte": "le renard travaille où ?",
+      "monde": "où est le renard ? dans la rivière. et il travaille où ? dans la rivière. qui travaille dans la rivière. ? le renard. le renard travaille quand ? demain.",
+      "faits": [
+        {
+          "q": "où est le renard ?",
+          "r": "dans la rivière."
+        },
+        {
+          "q": "où travaille le renard ?",
+          "r": "dans la rivière."
+        },
+        {
+          "q": "qui travaille dans la rivière. ?",
+          "r": "le renard."
+        },
+        {
+          "q": "le renard travaille quand ?",
+          "r": "demain."
+        }
+      ]
+    },
+    {
+      "id": "M08-qui",
+      "zone": "A-qr",
+      "type": "qui",
+      "question_texte": "qui travaille dans la rivière. ?",
+      "monde": "où est le renard ? dans la rivière. et il travaille où ? dans la rivière. qui travaille dans la rivière. ? le renard. le renard travaille quand ? demain.",
+      "faits": [
+        {
+          "q": "où est le renard ?",
+          "r": "dans la rivière."
+        },
+        {
+          "q": "où travaille le renard ?",
+          "r": "dans la rivière."
+        },
+        {
+          "q": "qui travaille dans la rivière. ?",
+          "r": "le renard."
+        },
+        {
+          "q": "le renard travaille quand ?",
+          "r": "demain."
+        }
+      ]
+    },
+    {
+      "id": "M08-quand",
+      "zone": "A-qr",
+      "type": "quand",
+      "question_texte": "le renard travaille quand ?",
+      "monde": "où est le renard ? dans la rivière. et il travaille où ? dans la rivière. qui travaille dans la rivière. ? le renard. le renard travaille quand ? demain.",
+      "faits": [
+        {
+          "q": "où est le renard ?",
+          "r": "dans la rivière."
+        },
+        {
+          "q": "où travaille le renard ?",
+          "r": "dans la rivière."
+        },
+        {
+          "q": "qui travaille dans la rivière. ?",
+          "r": "le renard."
+        },
+        {
+          "q": "le renard travaille quand ?",
+          "r": "demain."
+        }
+      ]
+    },
+    {
+      "id": "M08-quand-r",
+      "zone": "B-qr",
+      "type": "quand",
+      "question_texte": "quand travaille le renard ?",
+      "monde": "où est le renard ? dans la rivière. et il travaille où ? dans la rivière. qui travaille dans la rivière. ? le renard. le renard travaille quand ? demain.",
+      "faits": [
+        {
+          "q": "où est le renard ?",
+          "r": "dans la rivière."
+        },
+        {
+          "q": "où travaille le renard ?",
+          "r": "dans la rivière."
+        },
+        {
+          "q": "qui travaille dans la rivière. ?",
+          "r": "le renard."
+        },
+        {
+          "q": "le renard travaille quand ?",
+          "r": "demain."
+        }
+      ]
+    },
+    {
+      "id": "M09-lieu",
+      "zone": "A-qr",
+      "type": "lieu",
+      "question_texte": "où est le singe ?",
+      "monde": "où est le singe ? dans la maison. et il dessine où ? dans la maison. qui dessine dans la maison. ? le singe. le singe dessine quand ? maintenant.",
+      "faits": [
+        {
+          "q": "où est le singe ?",
+          "r": "dans la maison."
+        },
+        {
+          "q": "où dessine le singe ?",
+          "r": "dans la maison."
+        },
+        {
+          "q": "qui dessine dans la maison. ?",
+          "r": "le singe."
+        },
+        {
+          "q": "le singe dessine quand ?",
+          "r": "maintenant."
+        }
+      ]
+    },
+    {
+      "id": "M09-verbe_lieu",
+      "zone": "A-qr",
+      "type": "verbe_lieu",
+      "question_texte": "où dessine le singe ?",
+      "monde": "où est le singe ? dans la maison. et il dessine où ? dans la maison. qui dessine dans la maison. ? le singe. le singe dessine quand ? maintenant.",
+      "faits": [
+        {
+          "q": "où est le singe ?",
+          "r": "dans la maison."
+        },
+        {
+          "q": "où dessine le singe ?",
+          "r": "dans la maison."
+        },
+        {
+          "q": "qui dessine dans la maison. ?",
+          "r": "le singe."
+        },
+        {
+          "q": "le singe dessine quand ?",
+          "r": "maintenant."
+        }
+      ]
+    },
+    {
+      "id": "M09-qui",
+      "zone": "A-qr",
+      "type": "qui",
+      "question_texte": "qui dessine dans la maison. ?",
+      "monde": "où est le singe ? dans la maison. et il dessine où ? dans la maison. qui dessine dans la maison. ? le singe. le singe dessine quand ? maintenant.",
+      "faits": [
+        {
+          "q": "où est le singe ?",
+          "r": "dans la maison."
+        },
+        {
+          "q": "où dessine le singe ?",
+          "r": "dans la maison."
+        },
+        {
+          "q": "qui dessine dans la maison. ?",
+          "r": "le singe."
+        },
+        {
+          "q": "le singe dessine quand ?",
+          "r": "maintenant."
+        }
+      ]
+    },
+    {
+      "id": "M09-quand",
+      "zone": "A-qr",
+      "type": "quand",
+      "question_texte": "le singe dessine quand ?",
+      "monde": "où est le singe ? dans la maison. et il dessine où ? dans la maison. qui dessine dans la maison. ? le singe. le singe dessine quand ? maintenant.",
+      "faits": [
+        {
+          "q": "où est le singe ?",
+          "r": "dans la maison."
+        },
+        {
+          "q": "où dessine le singe ?",
+          "r": "dans la maison."
+        },
+        {
+          "q": "qui dessine dans la maison. ?",
+          "r": "le singe."
+        },
+        {
+          "q": "le singe dessine quand ?",
+          "r": "maintenant."
+        }
+      ]
+    },
+    {
+      "id": "M10-lieu",
+      "zone": "A-qr",
+      "type": "lieu",
+      "question_texte": "où est la vache ?",
+      "monde": "où est la vache ? sur la route. et il arrive où ? sur la route. qui arrive sur la route. ? la vache. la vache arrive quand ? hier.",
+      "faits": [
+        {
+          "q": "où est la vache ?",
+          "r": "sur la route."
+        },
+        {
+          "q": "où arrive la vache ?",
+          "r": "sur la route."
+        },
+        {
+          "q": "qui arrive sur la route. ?",
+          "r": "la vache."
+        },
+        {
+          "q": "la vache arrive quand ?",
+          "r": "hier."
+        }
+      ]
+    },
+    {
+      "id": "M10-lieu-r",
+      "zone": "B-qr",
+      "type": "lieu",
+      "question_texte": "la vache est où ?",
+      "monde": "où est la vache ? sur la route. et il arrive où ? sur la route. qui arrive sur la route. ? la vache. la vache arrive quand ? hier.",
+      "faits": [
+        {
+          "q": "où est la vache ?",
+          "r": "sur la route."
+        },
+        {
+          "q": "où arrive la vache ?",
+          "r": "sur la route."
+        },
+        {
+          "q": "qui arrive sur la route. ?",
+          "r": "la vache."
+        },
+        {
+          "q": "la vache arrive quand ?",
+          "r": "hier."
+        }
+      ]
+    },
+    {
+      "id": "M10-verbe_lieu",
+      "zone": "A-qr",
+      "type": "verbe_lieu",
+      "question_texte": "où arrive la vache ?",
+      "monde": "où est la vache ? sur la route. et il arrive où ? sur la route. qui arrive sur la route. ? la vache. la vache arrive quand ? hier.",
+      "faits": [
+        {
+          "q": "où est la vache ?",
+          "r": "sur la route."
+        },
+        {
+          "q": "où arrive la vache ?",
+          "r": "sur la route."
+        },
+        {
+          "q": "qui arrive sur la route. ?",
+          "r": "la vache."
+        },
+        {
+          "q": "la vache arrive quand ?",
+          "r": "hier."
+        }
+      ]
+    },
+    {
+      "id": "M10-verbe_lieu-r",
+      "zone": "B-qr",
+      "type": "verbe_lieu",
+      "question_texte": "la vache arrive où ?",
+      "monde": "où est la vache ? sur la route. et il arrive où ? sur la route. qui arrive sur la route. ? la vache. la vache arrive quand ? hier.",
+      "faits": [
+        {
+          "q": "où est la vache ?",
+          "r": "sur la route."
+        },
+        {
+          "q": "où arrive la vache ?",
+          "r": "sur la route."
+        },
+        {
+          "q": "qui arrive sur la route. ?",
+          "r": "la vache."
+        },
+        {
+          "q": "la vache arrive quand ?",
+          "r": "hier."
+        }
+      ]
+    },
+    {
+      "id": "M10-qui",
+      "zone": "A-qr",
+      "type": "qui",
+      "question_texte": "qui arrive sur la route. ?",
+      "monde": "où est la vache ? sur la route. et il arrive où ? sur la route. qui arrive sur la route. ? la vache. la vache arrive quand ? hier.",
+      "faits": [
+        {
+          "q": "où est la vache ?",
+          "r": "sur la route."
+        },
+        {
+          "q": "où arrive la vache ?",
+          "r": "sur la route."
+        },
+        {
+          "q": "qui arrive sur la route. ?",
+          "r": "la vache."
+        },
+        {
+          "q": "la vache arrive quand ?",
+          "r": "hier."
+        }
+      ]
+    },
+    {
+      "id": "M10-quand",
+      "zone": "A-qr",
+      "type": "quand",
+      "question_texte": "la vache arrive quand ?",
+      "monde": "où est la vache ? sur la route. et il arrive où ? sur la route. qui arrive sur la route. ? la vache. la vache arrive quand ? hier.",
+      "faits": [
+        {
+          "q": "où est la vache ?",
+          "r": "sur la route."
+        },
+        {
+          "q": "où arrive la vache ?",
+          "r": "sur la route."
+        },
+        {
+          "q": "qui arrive sur la route. ?",
+          "r": "la vache."
+        },
+        {
+          "q": "la vache arrive quand ?",
+          "r": "hier."
+        }
+      ]
+    },
+    {
+      "id": "M10-quand-r",
+      "zone": "B-qr",
+      "type": "quand",
+      "question_texte": "quand arrive la vache ?",
+      "monde": "où est la vache ? sur la route. et il arrive où ? sur la route. qui arrive sur la route. ? la vache. la vache arrive quand ? hier.",
+      "faits": [
+        {
+          "q": "où est la vache ?",
+          "r": "sur la route."
+        },
+        {
+          "q": "où arrive la vache ?",
+          "r": "sur la route."
+        },
+        {
+          "q": "qui arrive sur la route. ?",
+          "r": "la vache."
+        },
+        {
+          "q": "la vache arrive quand ?",
+          "r": "hier."
+        }
+      ]
+    },
+    {
+      "id": "M11-lieu",
+      "zone": "A-qr",
+      "type": "lieu",
+      "question_texte": "où est le cheval ?",
+      "monde": "où est le cheval ? sous la chaise. et il part où ? sous la chaise. qui part sous la chaise. ? le cheval. le cheval part quand ? jamais.",
+      "faits": [
+        {
+          "q": "où est le cheval ?",
+          "r": "sous la chaise."
+        },
+        {
+          "q": "où part le cheval ?",
+          "r": "sous la chaise."
+        },
+        {
+          "q": "qui part sous la chaise. ?",
+          "r": "le cheval."
+        },
+        {
+          "q": "le cheval part quand ?",
+          "r": "jamais."
+        }
+      ]
+    },
+    {
+      "id": "M11-lieu-r",
+      "zone": "B-qr",
+      "type": "lieu",
+      "question_texte": "le cheval est où ?",
+      "monde": "où est le cheval ? sous la chaise. et il part où ? sous la chaise. qui part sous la chaise. ? le cheval. le cheval part quand ? jamais.",
+      "faits": [
+        {
+          "q": "où est le cheval ?",
+          "r": "sous la chaise."
+        },
+        {
+          "q": "où part le cheval ?",
+          "r": "sous la chaise."
+        },
+        {
+          "q": "qui part sous la chaise. ?",
+          "r": "le cheval."
+        },
+        {
+          "q": "le cheval part quand ?",
+          "r": "jamais."
+        }
+      ]
+    },
+    {
+      "id": "M11-verbe_lieu",
+      "zone": "A-qr",
+      "type": "verbe_lieu",
+      "question_texte": "où part le cheval ?",
+      "monde": "où est le cheval ? sous la chaise. et il part où ? sous la chaise. qui part sous la chaise. ? le cheval. le cheval part quand ? jamais.",
+      "faits": [
+        {
+          "q": "où est le cheval ?",
+          "r": "sous la chaise."
+        },
+        {
+          "q": "où part le cheval ?",
+          "r": "sous la chaise."
+        },
+        {
+          "q": "qui part sous la chaise. ?",
+          "r": "le cheval."
+        },
+        {
+          "q": "le cheval part quand ?",
+          "r": "jamais."
+        }
+      ]
+    },
+    {
+      "id": "M11-verbe_lieu-r",
+      "zone": "B-qr",
+      "type": "verbe_lieu",
+      "question_texte": "le cheval part où ?",
+      "monde": "où est le cheval ? sous la chaise. et il part où ? sous la chaise. qui part sous la chaise. ? le cheval. le cheval part quand ? jamais.",
+      "faits": [
+        {
+          "q": "où est le cheval ?",
+          "r": "sous la chaise."
+        },
+        {
+          "q": "où part le cheval ?",
+          "r": "sous la chaise."
+        },
+        {
+          "q": "qui part sous la chaise. ?",
+          "r": "le cheval."
+        },
+        {
+          "q": "le cheval part quand ?",
+          "r": "jamais."
+        }
+      ]
+    },
+    {
+      "id": "M11-qui",
+      "zone": "A-qr",
+      "type": "qui",
+      "question_texte": "qui part sous la chaise. ?",
+      "monde": "où est le cheval ? sous la chaise. et il part où ? sous la chaise. qui part sous la chaise. ? le cheval. le cheval part quand ? jamais.",
+      "faits": [
+        {
+          "q": "où est le cheval ?",
+          "r": "sous la chaise."
+        },
+        {
+          "q": "où part le cheval ?",
+          "r": "sous la chaise."
+        },
+        {
+          "q": "qui part sous la chaise. ?",
+          "r": "le cheval."
+        },
+        {
+          "q": "le cheval part quand ?",
+          "r": "jamais."
+        }
+      ]
+    },
+    {
+      "id": "M11-quand",
+      "zone": "A-qr",
+      "type": "quand",
+      "question_texte": "le cheval part quand ?",
+      "monde": "où est le cheval ? sous la chaise. et il part où ? sous la chaise. qui part sous la chaise. ? le cheval. le cheval part quand ? jamais.",
+      "faits": [
+        {
+          "q": "où est le cheval ?",
+          "r": "sous la chaise."
+        },
+        {
+          "q": "où part le cheval ?",
+          "r": "sous la chaise."
+        },
+        {
+          "q": "qui part sous la chaise. ?",
+          "r": "le cheval."
+        },
+        {
+          "q": "le cheval part quand ?",
+          "r": "jamais."
+        }
+      ]
+    },
+    {
+      "id": "M11-quand-r",
+      "zone": "B-qr",
+      "type": "quand",
+      "question_texte": "quand part le cheval ?",
+      "monde": "où est le cheval ? sous la chaise. et il part où ? sous la chaise. qui part sous la chaise. ? le cheval. le cheval part quand ? jamais.",
+      "faits": [
+        {
+          "q": "où est le cheval ?",
+          "r": "sous la chaise."
+        },
+        {
+          "q": "où part le cheval ?",
+          "r": "sous la chaise."
+        },
+        {
+          "q": "qui part sous la chaise. ?",
+          "r": "le cheval."
+        },
+        {
+          "q": "le cheval part quand ?",
+          "r": "jamais."
+        }
+      ]
+    },
+    {
+      "id": "M12-lieu",
+      "zone": "A-qr",
+      "type": "lieu",
+      "question_texte": "où est la poule ?",
+      "monde": "où est la poule ? sous la table. et il brille où ? sous la table. qui brille sous la table. ? la poule. la poule brille quand ? demain.",
+      "faits": [
+        {
+          "q": "où est la poule ?",
+          "r": "sous la table."
+        },
+        {
+          "q": "où brille la poule ?",
+          "r": "sous la table."
+        },
+        {
+          "q": "qui brille sous la table. ?",
+          "r": "la poule."
+        },
+        {
+          "q": "la poule brille quand ?",
+          "r": "demain."
+        }
+      ]
+    },
+    {
+      "id": "M12-lieu-r",
+      "zone": "B-qr",
+      "type": "lieu",
+      "question_texte": "la poule est où ?",
+      "monde": "où est la poule ? sous la table. et il brille où ? sous la table. qui brille sous la table. ? la poule. la poule brille quand ? demain.",
+      "faits": [
+        {
+          "q": "où est la poule ?",
+          "r": "sous la table."
+        },
+        {
+          "q": "où brille la poule ?",
+          "r": "sous la table."
+        },
+        {
+          "q": "qui brille sous la table. ?",
+          "r": "la poule."
+        },
+        {
+          "q": "la poule brille quand ?",
+          "r": "demain."
+        }
+      ]
+    },
+    {
+      "id": "M12-verbe_lieu",
+      "zone": "A-qr",
+      "type": "verbe_lieu",
+      "question_texte": "où brille la poule ?",
+      "monde": "où est la poule ? sous la table. et il brille où ? sous la table. qui brille sous la table. ? la poule. la poule brille quand ? demain.",
+      "faits": [
+        {
+          "q": "où est la poule ?",
+          "r": "sous la table."
+        },
+        {
+          "q": "où brille la poule ?",
+          "r": "sous la table."
+        },
+        {
+          "q": "qui brille sous la table. ?",
+          "r": "la poule."
+        },
+        {
+          "q": "la poule brille quand ?",
+          "r": "demain."
+        }
+      ]
+    },
+    {
+      "id": "M12-verbe_lieu-r",
+      "zone": "B-qr",
+      "type": "verbe_lieu",
+      "question_texte": "la poule brille où ?",
+      "monde": "où est la poule ? sous la table. et il brille où ? sous la table. qui brille sous la table. ? la poule. la poule brille quand ? demain.",
+      "faits": [
+        {
+          "q": "où est la poule ?",
+          "r": "sous la table."
+        },
+        {
+          "q": "où brille la poule ?",
+          "r": "sous la table."
+        },
+        {
+          "q": "qui brille sous la table. ?",
+          "r": "la poule."
+        },
+        {
+          "q": "la poule brille quand ?",
+          "r": "demain."
+        }
+      ]
+    },
+    {
+      "id": "M12-qui",
+      "zone": "A-qr",
+      "type": "qui",
+      "question_texte": "qui brille sous la table. ?",
+      "monde": "où est la poule ? sous la table. et il brille où ? sous la table. qui brille sous la table. ? la poule. la poule brille quand ? demain.",
+      "faits": [
+        {
+          "q": "où est la poule ?",
+          "r": "sous la table."
+        },
+        {
+          "q": "où brille la poule ?",
+          "r": "sous la table."
+        },
+        {
+          "q": "qui brille sous la table. ?",
+          "r": "la poule."
+        },
+        {
+          "q": "la poule brille quand ?",
+          "r": "demain."
+        }
+      ]
+    },
+    {
+      "id": "M12-quand",
+      "zone": "A-qr",
+      "type": "quand",
+      "question_texte": "la poule brille quand ?",
+      "monde": "où est la poule ? sous la table. et il brille où ? sous la table. qui brille sous la table. ? la poule. la poule brille quand ? demain.",
+      "faits": [
+        {
+          "q": "où est la poule ?",
+          "r": "sous la table."
+        },
+        {
+          "q": "où brille la poule ?",
+          "r": "sous la table."
+        },
+        {
+          "q": "qui brille sous la table. ?",
+          "r": "la poule."
+        },
+        {
+          "q": "la poule brille quand ?",
+          "r": "demain."
+        }
+      ]
+    },
+    {
+      "id": "M12-quand-r",
+      "zone": "B-qr",
+      "type": "quand",
+      "question_texte": "quand brille la poule ?",
+      "monde": "où est la poule ? sous la table. et il brille où ? sous la table. qui brille sous la table. ? la poule. la poule brille quand ? demain.",
+      "faits": [
+        {
+          "q": "où est la poule ?",
+          "r": "sous la table."
+        },
+        {
+          "q": "où brille la poule ?",
+          "r": "sous la table."
+        },
+        {
+          "q": "qui brille sous la table. ?",
+          "r": "la poule."
+        },
+        {
+          "q": "la poule brille quand ?",
+          "r": "demain."
+        }
+      ]
+    },
+    {
+      "id": "M13-lieu",
+      "zone": "A-qr",
+      "type": "lieu",
+      "question_texte": "où est la souris ?",
+      "monde": "où est la souris ? dans le jardin. et il tombe où ? dans le jardin. qui tombe dans le jardin. ? la souris. la souris tombe quand ? maintenant.",
+      "faits": [
+        {
+          "q": "où est la souris ?",
+          "r": "dans le jardin."
+        },
+        {
+          "q": "où tombe la souris ?",
+          "r": "dans le jardin."
+        },
+        {
+          "q": "qui tombe dans le jardin. ?",
+          "r": "la souris."
+        },
+        {
+          "q": "la souris tombe quand ?",
+          "r": "maintenant."
+        }
+      ]
+    },
+    {
+      "id": "M13-lieu-r",
+      "zone": "B-qr",
+      "type": "lieu",
+      "question_texte": "la souris est où ?",
+      "monde": "où est la souris ? dans le jardin. et il tombe où ? dans le jardin. qui tombe dans le jardin. ? la souris. la souris tombe quand ? maintenant.",
+      "faits": [
+        {
+          "q": "où est la souris ?",
+          "r": "dans le jardin."
+        },
+        {
+          "q": "où tombe la souris ?",
+          "r": "dans le jardin."
+        },
+        {
+          "q": "qui tombe dans le jardin. ?",
+          "r": "la souris."
+        },
+        {
+          "q": "la souris tombe quand ?",
+          "r": "maintenant."
+        }
+      ]
+    },
+    {
+      "id": "M13-verbe_lieu",
+      "zone": "A-qr",
+      "type": "verbe_lieu",
+      "question_texte": "où tombe la souris ?",
+      "monde": "où est la souris ? dans le jardin. et il tombe où ? dans le jardin. qui tombe dans le jardin. ? la souris. la souris tombe quand ? maintenant.",
+      "faits": [
+        {
+          "q": "où est la souris ?",
+          "r": "dans le jardin."
+        },
+        {
+          "q": "où tombe la souris ?",
+          "r": "dans le jardin."
+        },
+        {
+          "q": "qui tombe dans le jardin. ?",
+          "r": "la souris."
+        },
+        {
+          "q": "la souris tombe quand ?",
+          "r": "maintenant."
+        }
+      ]
+    },
+    {
+      "id": "M13-verbe_lieu-r",
+      "zone": "B-qr",
+      "type": "verbe_lieu",
+      "question_texte": "la souris tombe où ?",
+      "monde": "où est la souris ? dans le jardin. et il tombe où ? dans le jardin. qui tombe dans le jardin. ? la souris. la souris tombe quand ? maintenant.",
+      "faits": [
+        {
+          "q": "où est la souris ?",
+          "r": "dans le jardin."
+        },
+        {
+          "q": "où tombe la souris ?",
+          "r": "dans le jardin."
+        },
+        {
+          "q": "qui tombe dans le jardin. ?",
+          "r": "la souris."
+        },
+        {
+          "q": "la souris tombe quand ?",
+          "r": "maintenant."
+        }
+      ]
+    },
+    {
+      "id": "M13-qui",
+      "zone": "A-qr",
+      "type": "qui",
+      "question_texte": "qui tombe dans le jardin. ?",
+      "monde": "où est la souris ? dans le jardin. et il tombe où ? dans le jardin. qui tombe dans le jardin. ? la souris. la souris tombe quand ? maintenant.",
+      "faits": [
+        {
+          "q": "où est la souris ?",
+          "r": "dans le jardin."
+        },
+        {
+          "q": "où tombe la souris ?",
+          "r": "dans le jardin."
+        },
+        {
+          "q": "qui tombe dans le jardin. ?",
+          "r": "la souris."
+        },
+        {
+          "q": "la souris tombe quand ?",
+          "r": "maintenant."
+        }
+      ]
+    },
+    {
+      "id": "M13-quand",
+      "zone": "A-qr",
+      "type": "quand",
+      "question_texte": "la souris tombe quand ?",
+      "monde": "où est la souris ? dans le jardin. et il tombe où ? dans le jardin. qui tombe dans le jardin. ? la souris. la souris tombe quand ? maintenant.",
+      "faits": [
+        {
+          "q": "où est la souris ?",
+          "r": "dans le jardin."
+        },
+        {
+          "q": "où tombe la souris ?",
+          "r": "dans le jardin."
+        },
+        {
+          "q": "qui tombe dans le jardin. ?",
+          "r": "la souris."
+        },
+        {
+          "q": "la souris tombe quand ?",
+          "r": "maintenant."
+        }
+      ]
+    },
+    {
+      "id": "M13-quand-r",
+      "zone": "B-qr",
+      "type": "quand",
+      "question_texte": "quand tombe la souris ?",
+      "monde": "où est la souris ? dans le jardin. et il tombe où ? dans le jardin. qui tombe dans le jardin. ? la souris. la souris tombe quand ? maintenant.",
+      "faits": [
+        {
+          "q": "où est la souris ?",
+          "r": "dans le jardin."
+        },
+        {
+          "q": "où tombe la souris ?",
+          "r": "dans le jardin."
+        },
+        {
+          "q": "qui tombe dans le jardin. ?",
+          "r": "la souris."
+        },
+        {
+          "q": "la souris tombe quand ?",
+          "r": "maintenant."
+        }
+      ]
+    },
+    {
+      "id": "M14-lieu",
+      "zone": "A-qr",
+      "type": "lieu",
+      "question_texte": "où est le oiseau ?",
+      "monde": "où est le oiseau ? dans la chambre. et il tourne où ? dans la chambre. qui tourne dans la chambre. ? le oiseau. le oiseau tourne quand ? hier.",
+      "faits": [
+        {
+          "q": "où est le oiseau ?",
+          "r": "dans la chambre."
+        },
+        {
+          "q": "où tourne le oiseau ?",
+          "r": "dans la chambre."
+        },
+        {
+          "q": "qui tourne dans la chambre. ?",
+          "r": "le oiseau."
+        },
+        {
+          "q": "le oiseau tourne quand ?",
+          "r": "hier."
+        }
+      ]
+    },
+    {
+      "id": "M14-verbe_lieu",
+      "zone": "A-qr",
+      "type": "verbe_lieu",
+      "question_texte": "où tourne le oiseau ?",
+      "monde": "où est le oiseau ? dans la chambre. et il tourne où ? dans la chambre. qui tourne dans la chambre. ? le oiseau. le oiseau tourne quand ? hier.",
+      "faits": [
+        {
+          "q": "où est le oiseau ?",
+          "r": "dans la chambre."
+        },
+        {
+          "q": "où tourne le oiseau ?",
+          "r": "dans la chambre."
+        },
+        {
+          "q": "qui tourne dans la chambre. ?",
+          "r": "le oiseau."
+        },
+        {
+          "q": "le oiseau tourne quand ?",
+          "r": "hier."
+        }
+      ]
+    },
+    {
+      "id": "M14-qui",
+      "zone": "A-qr",
+      "type": "qui",
+      "question_texte": "qui tourne dans la chambre. ?",
+      "monde": "où est le oiseau ? dans la chambre. et il tourne où ? dans la chambre. qui tourne dans la chambre. ? le oiseau. le oiseau tourne quand ? hier.",
+      "faits": [
+        {
+          "q": "où est le oiseau ?",
+          "r": "dans la chambre."
+        },
+        {
+          "q": "où tourne le oiseau ?",
+          "r": "dans la chambre."
+        },
+        {
+          "q": "qui tourne dans la chambre. ?",
+          "r": "le oiseau."
+        },
+        {
+          "q": "le oiseau tourne quand ?",
+          "r": "hier."
+        }
+      ]
+    },
+    {
+      "id": "M14-quand",
+      "zone": "A-qr",
+      "type": "quand",
+      "question_texte": "le oiseau tourne quand ?",
+      "monde": "où est le oiseau ? dans la chambre. et il tourne où ? dans la chambre. qui tourne dans la chambre. ? le oiseau. le oiseau tourne quand ? hier.",
+      "faits": [
+        {
+          "q": "où est le oiseau ?",
+          "r": "dans la chambre."
+        },
+        {
+          "q": "où tourne le oiseau ?",
+          "r": "dans la chambre."
+        },
+        {
+          "q": "qui tourne dans la chambre. ?",
+          "r": "le oiseau."
+        },
+        {
+          "q": "le oiseau tourne quand ?",
+          "r": "hier."
+        }
+      ]
+    },
+    {
+      "id": "M15-lieu",
+      "zone": "A-qr",
+      "type": "lieu",
+      "question_texte": "où est le lapin ?",
+      "monde": "où est le lapin ? dans le village. et il crie où ? dans le village. qui crie dans le village. ? le lapin. le lapin crie quand ? jamais.",
+      "faits": [
+        {
+          "q": "où est le lapin ?",
+          "r": "dans le village."
+        },
+        {
+          "q": "où crie le lapin ?",
+          "r": "dans le village."
+        },
+        {
+          "q": "qui crie dans le village. ?",
+          "r": "le lapin."
+        },
+        {
+          "q": "le lapin crie quand ?",
+          "r": "jamais."
+        }
+      ]
+    },
+    {
+      "id": "M15-lieu-r",
+      "zone": "B-qr",
+      "type": "lieu",
+      "question_texte": "le lapin est où ?",
+      "monde": "où est le lapin ? dans le village. et il crie où ? dans le village. qui crie dans le village. ? le lapin. le lapin crie quand ? jamais.",
+      "faits": [
+        {
+          "q": "où est le lapin ?",
+          "r": "dans le village."
+        },
+        {
+          "q": "où crie le lapin ?",
+          "r": "dans le village."
+        },
+        {
+          "q": "qui crie dans le village. ?",
+          "r": "le lapin."
+        },
+        {
+          "q": "le lapin crie quand ?",
+          "r": "jamais."
+        }
+      ]
+    },
+    {
+      "id": "M15-verbe_lieu",
+      "zone": "A-qr",
+      "type": "verbe_lieu",
+      "question_texte": "où crie le lapin ?",
+      "monde": "où est le lapin ? dans le village. et il crie où ? dans le village. qui crie dans le village. ? le lapin. le lapin crie quand ? jamais.",
+      "faits": [
+        {
+          "q": "où est le lapin ?",
+          "r": "dans le village."
+        },
+        {
+          "q": "où crie le lapin ?",
+          "r": "dans le village."
+        },
+        {
+          "q": "qui crie dans le village. ?",
+          "r": "le lapin."
+        },
+        {
+          "q": "le lapin crie quand ?",
+          "r": "jamais."
+        }
+      ]
+    },
+    {
+      "id": "M15-verbe_lieu-r",
+      "zone": "B-qr",
+      "type": "verbe_lieu",
+      "question_texte": "le lapin crie où ?",
+      "monde": "où est le lapin ? dans le village. et il crie où ? dans le village. qui crie dans le village. ? le lapin. le lapin crie quand ? jamais.",
+      "faits": [
+        {
+          "q": "où est le lapin ?",
+          "r": "dans le village."
+        },
+        {
+          "q": "où crie le lapin ?",
+          "r": "dans le village."
+        },
+        {
+          "q": "qui crie dans le village. ?",
+          "r": "le lapin."
+        },
+        {
+          "q": "le lapin crie quand ?",
+          "r": "jamais."
+        }
+      ]
+    },
+    {
+      "id": "M15-qui",
+      "zone": "A-qr",
+      "type": "qui",
+      "question_texte": "qui crie dans le village. ?",
+      "monde": "où est le lapin ? dans le village. et il crie où ? dans le village. qui crie dans le village. ? le lapin. le lapin crie quand ? jamais.",
+      "faits": [
+        {
+          "q": "où est le lapin ?",
+          "r": "dans le village."
+        },
+        {
+          "q": "où crie le lapin ?",
+          "r": "dans le village."
+        },
+        {
+          "q": "qui crie dans le village. ?",
+          "r": "le lapin."
+        },
+        {
+          "q": "le lapin crie quand ?",
+          "r": "jamais."
+        }
+      ]
+    },
+    {
+      "id": "M15-quand",
+      "zone": "A-qr",
+      "type": "quand",
+      "question_texte": "le lapin crie quand ?",
+      "monde": "où est le lapin ? dans le village. et il crie où ? dans le village. qui crie dans le village. ? le lapin. le lapin crie quand ? jamais.",
+      "faits": [
+        {
+          "q": "où est le lapin ?",
+          "r": "dans le village."
+        },
+        {
+          "q": "où crie le lapin ?",
+          "r": "dans le village."
+        },
+        {
+          "q": "qui crie dans le village. ?",
+          "r": "le lapin."
+        },
+        {
+          "q": "le lapin crie quand ?",
+          "r": "jamais."
+        }
+      ]
+    },
+    {
+      "id": "M15-quand-r",
+      "zone": "B-qr",
+      "type": "quand",
+      "question_texte": "quand crie le lapin ?",
+      "monde": "où est le lapin ? dans le village. et il crie où ? dans le village. qui crie dans le village. ? le lapin. le lapin crie quand ? jamais.",
+      "faits": [
+        {
+          "q": "où est le lapin ?",
+          "r": "dans le village."
+        },
+        {
+          "q": "où crie le lapin ?",
+          "r": "dans le village."
+        },
+        {
+          "q": "qui crie dans le village. ?",
+          "r": "le lapin."
+        },
+        {
+          "q": "le lapin crie quand ?",
+          "r": "jamais."
+        }
+      ]
+    },
+    {
+      "id": "M16-lieu",
+      "zone": "A-qr",
+      "type": "lieu",
+      "question_texte": "où est la grenouille ?",
+      "monde": "où est la grenouille ? dans la ville. et il rit où ? dans la ville. qui rit dans la ville. ? la grenouille. la grenouille rit quand ? demain.",
+      "faits": [
+        {
+          "q": "où est la grenouille ?",
+          "r": "dans la ville."
+        },
+        {
+          "q": "où rit la grenouille ?",
+          "r": "dans la ville."
+        },
+        {
+          "q": "qui rit dans la ville. ?",
+          "r": "la grenouille."
+        },
+        {
+          "q": "la grenouille rit quand ?",
+          "r": "demain."
+        }
+      ]
+    },
+    {
+      "id": "M16-lieu-r",
+      "zone": "B-qr",
+      "type": "lieu",
+      "question_texte": "la grenouille est où ?",
+      "monde": "où est la grenouille ? dans la ville. et il rit où ? dans la ville. qui rit dans la ville. ? la grenouille. la grenouille rit quand ? demain.",
+      "faits": [
+        {
+          "q": "où est la grenouille ?",
+          "r": "dans la ville."
+        },
+        {
+          "q": "où rit la grenouille ?",
+          "r": "dans la ville."
+        },
+        {
+          "q": "qui rit dans la ville. ?",
+          "r": "la grenouille."
+        },
+        {
+          "q": "la grenouille rit quand ?",
+          "r": "demain."
+        }
+      ]
+    },
+    {
+      "id": "M16-verbe_lieu",
+      "zone": "A-qr",
+      "type": "verbe_lieu",
+      "question_texte": "où rit la grenouille ?",
+      "monde": "où est la grenouille ? dans la ville. et il rit où ? dans la ville. qui rit dans la ville. ? la grenouille. la grenouille rit quand ? demain.",
+      "faits": [
+        {
+          "q": "où est la grenouille ?",
+          "r": "dans la ville."
+        },
+        {
+          "q": "où rit la grenouille ?",
+          "r": "dans la ville."
+        },
+        {
+          "q": "qui rit dans la ville. ?",
+          "r": "la grenouille."
+        },
+        {
+          "q": "la grenouille rit quand ?",
+          "r": "demain."
+        }
+      ]
+    },
+    {
+      "id": "M16-verbe_lieu-r",
+      "zone": "B-qr",
+      "type": "verbe_lieu",
+      "question_texte": "la grenouille rit où ?",
+      "monde": "où est la grenouille ? dans la ville. et il rit où ? dans la ville. qui rit dans la ville. ? la grenouille. la grenouille rit quand ? demain.",
+      "faits": [
+        {
+          "q": "où est la grenouille ?",
+          "r": "dans la ville."
+        },
+        {
+          "q": "où rit la grenouille ?",
+          "r": "dans la ville."
+        },
+        {
+          "q": "qui rit dans la ville. ?",
+          "r": "la grenouille."
+        },
+        {
+          "q": "la grenouille rit quand ?",
+          "r": "demain."
+        }
+      ]
+    },
+    {
+      "id": "M16-qui",
+      "zone": "A-qr",
+      "type": "qui",
+      "question_texte": "qui rit dans la ville. ?",
+      "monde": "où est la grenouille ? dans la ville. et il rit où ? dans la ville. qui rit dans la ville. ? la grenouille. la grenouille rit quand ? demain.",
+      "faits": [
+        {
+          "q": "où est la grenouille ?",
+          "r": "dans la ville."
+        },
+        {
+          "q": "où rit la grenouille ?",
+          "r": "dans la ville."
+        },
+        {
+          "q": "qui rit dans la ville. ?",
+          "r": "la grenouille."
+        },
+        {
+          "q": "la grenouille rit quand ?",
+          "r": "demain."
+        }
+      ]
+    },
+    {
+      "id": "M16-quand",
+      "zone": "A-qr",
+      "type": "quand",
+      "question_texte": "la grenouille rit quand ?",
+      "monde": "où est la grenouille ? dans la ville. et il rit où ? dans la ville. qui rit dans la ville. ? la grenouille. la grenouille rit quand ? demain.",
+      "faits": [
+        {
+          "q": "où est la grenouille ?",
+          "r": "dans la ville."
+        },
+        {
+          "q": "où rit la grenouille ?",
+          "r": "dans la ville."
+        },
+        {
+          "q": "qui rit dans la ville. ?",
+          "r": "la grenouille."
+        },
+        {
+          "q": "la grenouille rit quand ?",
+          "r": "demain."
+        }
+      ]
+    },
+    {
+      "id": "M16-quand-r",
+      "zone": "B-qr",
+      "type": "quand",
+      "question_texte": "quand rit la grenouille ?",
+      "monde": "où est la grenouille ? dans la ville. et il rit où ? dans la ville. qui rit dans la ville. ? la grenouille. la grenouille rit quand ? demain.",
+      "faits": [
+        {
+          "q": "où est la grenouille ?",
+          "r": "dans la ville."
+        },
+        {
+          "q": "où rit la grenouille ?",
+          "r": "dans la ville."
+        },
+        {
+          "q": "qui rit dans la ville. ?",
+          "r": "la grenouille."
+        },
+        {
+          "q": "la grenouille rit quand ?",
+          "r": "demain."
+        }
+      ]
+    },
+    {
+      "id": "M17-lieu",
+      "zone": "A-qr",
+      "type": "lieu",
+      "question_texte": "où est la femme ?",
+      "monde": "où est la femme ? dans la forêt. et il attend où ? dans la forêt. qui attend dans la forêt. ? la femme. la femme attend quand ? maintenant.",
+      "faits": [
+        {
+          "q": "où est la femme ?",
+          "r": "dans la forêt."
+        },
+        {
+          "q": "où attend la femme ?",
+          "r": "dans la forêt."
+        },
+        {
+          "q": "qui attend dans la forêt. ?",
+          "r": "la femme."
+        },
+        {
+          "q": "la femme attend quand ?",
+          "r": "maintenant."
+        }
+      ]
+    },
+    {
+      "id": "M17-lieu-r",
+      "zone": "B-qr",
+      "type": "lieu",
+      "question_texte": "la femme est où ?",
+      "monde": "où est la femme ? dans la forêt. et il attend où ? dans la forêt. qui attend dans la forêt. ? la femme. la femme attend quand ? maintenant.",
+      "faits": [
+        {
+          "q": "où est la femme ?",
+          "r": "dans la forêt."
+        },
+        {
+          "q": "où attend la femme ?",
+          "r": "dans la forêt."
+        },
+        {
+          "q": "qui attend dans la forêt. ?",
+          "r": "la femme."
+        },
+        {
+          "q": "la femme attend quand ?",
+          "r": "maintenant."
+        }
+      ]
+    },
+    {
+      "id": "M17-verbe_lieu",
+      "zone": "A-qr",
+      "type": "verbe_lieu",
+      "question_texte": "où attend la femme ?",
+      "monde": "où est la femme ? dans la forêt. et il attend où ? dans la forêt. qui attend dans la forêt. ? la femme. la femme attend quand ? maintenant.",
+      "faits": [
+        {
+          "q": "où est la femme ?",
+          "r": "dans la forêt."
+        },
+        {
+          "q": "où attend la femme ?",
+          "r": "dans la forêt."
+        },
+        {
+          "q": "qui attend dans la forêt. ?",
+          "r": "la femme."
+        },
+        {
+          "q": "la femme attend quand ?",
+          "r": "maintenant."
+        }
+      ]
+    },
+    {
+      "id": "M17-verbe_lieu-r",
+      "zone": "B-qr",
+      "type": "verbe_lieu",
+      "question_texte": "la femme attend où ?",
+      "monde": "où est la femme ? dans la forêt. et il attend où ? dans la forêt. qui attend dans la forêt. ? la femme. la femme attend quand ? maintenant.",
+      "faits": [
+        {
+          "q": "où est la femme ?",
+          "r": "dans la forêt."
+        },
+        {
+          "q": "où attend la femme ?",
+          "r": "dans la forêt."
+        },
+        {
+          "q": "qui attend dans la forêt. ?",
+          "r": "la femme."
+        },
+        {
+          "q": "la femme attend quand ?",
+          "r": "maintenant."
+        }
+      ]
+    },
+    {
+      "id": "M17-qui",
+      "zone": "A-qr",
+      "type": "qui",
+      "question_texte": "qui attend dans la forêt. ?",
+      "monde": "où est la femme ? dans la forêt. et il attend où ? dans la forêt. qui attend dans la forêt. ? la femme. la femme attend quand ? maintenant.",
+      "faits": [
+        {
+          "q": "où est la femme ?",
+          "r": "dans la forêt."
+        },
+        {
+          "q": "où attend la femme ?",
+          "r": "dans la forêt."
+        },
+        {
+          "q": "qui attend dans la forêt. ?",
+          "r": "la femme."
+        },
+        {
+          "q": "la femme attend quand ?",
+          "r": "maintenant."
+        }
+      ]
+    },
+    {
+      "id": "M17-quand",
+      "zone": "A-qr",
+      "type": "quand",
+      "question_texte": "la femme attend quand ?",
+      "monde": "où est la femme ? dans la forêt. et il attend où ? dans la forêt. qui attend dans la forêt. ? la femme. la femme attend quand ? maintenant.",
+      "faits": [
+        {
+          "q": "où est la femme ?",
+          "r": "dans la forêt."
+        },
+        {
+          "q": "où attend la femme ?",
+          "r": "dans la forêt."
+        },
+        {
+          "q": "qui attend dans la forêt. ?",
+          "r": "la femme."
+        },
+        {
+          "q": "la femme attend quand ?",
+          "r": "maintenant."
+        }
+      ]
+    },
+    {
+      "id": "M17-quand-r",
+      "zone": "B-qr",
+      "type": "quand",
+      "question_texte": "quand attend la femme ?",
+      "monde": "où est la femme ? dans la forêt. et il attend où ? dans la forêt. qui attend dans la forêt. ? la femme. la femme attend quand ? maintenant.",
+      "faits": [
+        {
+          "q": "où est la femme ?",
+          "r": "dans la forêt."
+        },
+        {
+          "q": "où attend la femme ?",
+          "r": "dans la forêt."
+        },
+        {
+          "q": "qui attend dans la forêt. ?",
+          "r": "la femme."
+        },
+        {
+          "q": "la femme attend quand ?",
+          "r": "maintenant."
+        }
+      ]
+    },
+    {
+      "id": "M18-lieu",
+      "zone": "A-qr",
+      "type": "lieu",
+      "question_texte": "où est le homme ?",
+      "monde": "où est le homme ? sur la montagne. et il compte où ? sur la montagne. qui compte sur la montagne. ? le homme. le homme compte quand ? hier.",
+      "faits": [
+        {
+          "q": "où est le homme ?",
+          "r": "sur la montagne."
+        },
+        {
+          "q": "où compte le homme ?",
+          "r": "sur la montagne."
+        },
+        {
+          "q": "qui compte sur la montagne. ?",
+          "r": "le homme."
+        },
+        {
+          "q": "le homme compte quand ?",
+          "r": "hier."
+        }
+      ]
+    },
+    {
+      "id": "M18-lieu-r",
+      "zone": "B-qr",
+      "type": "lieu",
+      "question_texte": "le homme est où ?",
+      "monde": "où est le homme ? sur la montagne. et il compte où ? sur la montagne. qui compte sur la montagne. ? le homme. le homme compte quand ? hier.",
+      "faits": [
+        {
+          "q": "où est le homme ?",
+          "r": "sur la montagne."
+        },
+        {
+          "q": "où compte le homme ?",
+          "r": "sur la montagne."
+        },
+        {
+          "q": "qui compte sur la montagne. ?",
+          "r": "le homme."
+        },
+        {
+          "q": "le homme compte quand ?",
+          "r": "hier."
+        }
+      ]
+    },
+    {
+      "id": "M18-verbe_lieu",
+      "zone": "A-qr",
+      "type": "verbe_lieu",
+      "question_texte": "où compte le homme ?",
+      "monde": "où est le homme ? sur la montagne. et il compte où ? sur la montagne. qui compte sur la montagne. ? le homme. le homme compte quand ? hier.",
+      "faits": [
+        {
+          "q": "où est le homme ?",
+          "r": "sur la montagne."
+        },
+        {
+          "q": "où compte le homme ?",
+          "r": "sur la montagne."
+        },
+        {
+          "q": "qui compte sur la montagne. ?",
+          "r": "le homme."
+        },
+        {
+          "q": "le homme compte quand ?",
+          "r": "hier."
+        }
+      ]
+    },
+    {
+      "id": "M18-verbe_lieu-r",
+      "zone": "B-qr",
+      "type": "verbe_lieu",
+      "question_texte": "le homme compte où ?",
+      "monde": "où est le homme ? sur la montagne. et il compte où ? sur la montagne. qui compte sur la montagne. ? le homme. le homme compte quand ? hier.",
+      "faits": [
+        {
+          "q": "où est le homme ?",
+          "r": "sur la montagne."
+        },
+        {
+          "q": "où compte le homme ?",
+          "r": "sur la montagne."
+        },
+        {
+          "q": "qui compte sur la montagne. ?",
+          "r": "le homme."
+        },
+        {
+          "q": "le homme compte quand ?",
+          "r": "hier."
+        }
+      ]
+    },
+    {
+      "id": "M18-qui",
+      "zone": "A-qr",
+      "type": "qui",
+      "question_texte": "qui compte sur la montagne. ?",
+      "monde": "où est le homme ? sur la montagne. et il compte où ? sur la montagne. qui compte sur la montagne. ? le homme. le homme compte quand ? hier.",
+      "faits": [
+        {
+          "q": "où est le homme ?",
+          "r": "sur la montagne."
+        },
+        {
+          "q": "où compte le homme ?",
+          "r": "sur la montagne."
+        },
+        {
+          "q": "qui compte sur la montagne. ?",
+          "r": "le homme."
+        },
+        {
+          "q": "le homme compte quand ?",
+          "r": "hier."
+        }
+      ]
+    },
+    {
+      "id": "M18-quand",
+      "zone": "A-qr",
+      "type": "quand",
+      "question_texte": "le homme compte quand ?",
+      "monde": "où est le homme ? sur la montagne. et il compte où ? sur la montagne. qui compte sur la montagne. ? le homme. le homme compte quand ? hier.",
+      "faits": [
+        {
+          "q": "où est le homme ?",
+          "r": "sur la montagne."
+        },
+        {
+          "q": "où compte le homme ?",
+          "r": "sur la montagne."
+        },
+        {
+          "q": "qui compte sur la montagne. ?",
+          "r": "le homme."
+        },
+        {
+          "q": "le homme compte quand ?",
+          "r": "hier."
+        }
+      ]
+    },
+    {
+      "id": "M18-quand-r",
+      "zone": "B-qr",
+      "type": "quand",
+      "question_texte": "quand compte le homme ?",
+      "monde": "où est le homme ? sur la montagne. et il compte où ? sur la montagne. qui compte sur la montagne. ? le homme. le homme compte quand ? hier.",
+      "faits": [
+        {
+          "q": "où est le homme ?",
+          "r": "sur la montagne."
+        },
+        {
+          "q": "où compte le homme ?",
+          "r": "sur la montagne."
+        },
+        {
+          "q": "qui compte sur la montagne. ?",
+          "r": "le homme."
+        },
+        {
+          "q": "le homme compte quand ?",
+          "r": "hier."
+        }
+      ]
+    },
+    {
+      "id": "M19-lieu",
+      "zone": "A-qr",
+      "type": "lieu",
+      "question_texte": "où est la voisine ?",
+      "monde": "où est la voisine ? dans la mer. et il reste où ? dans la mer. qui reste dans la mer. ? la voisine. la voisine reste quand ? jamais.",
+      "faits": [
+        {
+          "q": "où est la voisine ?",
+          "r": "dans la mer."
+        },
+        {
+          "q": "où reste la voisine ?",
+          "r": "dans la mer."
+        },
+        {
+          "q": "qui reste dans la mer. ?",
+          "r": "la voisine."
+        },
+        {
+          "q": "la voisine reste quand ?",
+          "r": "jamais."
+        }
+      ]
+    },
+    {
+      "id": "M19-verbe_lieu",
+      "zone": "A-qr",
+      "type": "verbe_lieu",
+      "question_texte": "où reste la voisine ?",
+      "monde": "où est la voisine ? dans la mer. et il reste où ? dans la mer. qui reste dans la mer. ? la voisine. la voisine reste quand ? jamais.",
+      "faits": [
+        {
+          "q": "où est la voisine ?",
+          "r": "dans la mer."
+        },
+        {
+          "q": "où reste la voisine ?",
+          "r": "dans la mer."
+        },
+        {
+          "q": "qui reste dans la mer. ?",
+          "r": "la voisine."
+        },
+        {
+          "q": "la voisine reste quand ?",
+          "r": "jamais."
+        }
+      ]
+    },
+    {
+      "id": "M19-qui",
+      "zone": "A-qr",
+      "type": "qui",
+      "question_texte": "qui reste dans la mer. ?",
+      "monde": "où est la voisine ? dans la mer. et il reste où ? dans la mer. qui reste dans la mer. ? la voisine. la voisine reste quand ? jamais.",
+      "faits": [
+        {
+          "q": "où est la voisine ?",
+          "r": "dans la mer."
+        },
+        {
+          "q": "où reste la voisine ?",
+          "r": "dans la mer."
+        },
+        {
+          "q": "qui reste dans la mer. ?",
+          "r": "la voisine."
+        },
+        {
+          "q": "la voisine reste quand ?",
+          "r": "jamais."
+        }
+      ]
+    },
+    {
+      "id": "M19-quand",
+      "zone": "A-qr",
+      "type": "quand",
+      "question_texte": "la voisine reste quand ?",
+      "monde": "où est la voisine ? dans la mer. et il reste où ? dans la mer. qui reste dans la mer. ? la voisine. la voisine reste quand ? jamais.",
+      "faits": [
+        {
+          "q": "où est la voisine ?",
+          "r": "dans la mer."
+        },
+        {
+          "q": "où reste la voisine ?",
+          "r": "dans la mer."
+        },
+        {
+          "q": "qui reste dans la mer. ?",
+          "r": "la voisine."
+        },
+        {
+          "q": "la voisine reste quand ?",
+          "r": "jamais."
+        }
+      ]
+    },
+    {
+      "id": "M20-lieu",
+      "zone": "A-qr",
+      "type": "lieu",
+      "question_texte": "où est le médecin ?",
+      "monde": "où est le médecin ? dans la rivière. et il dort où ? dans la rivière. qui dort dans la rivière. ? le médecin. le médecin dort quand ? demain.",
+      "faits": [
+        {
+          "q": "où est le médecin ?",
+          "r": "dans la rivière."
+        },
+        {
+          "q": "où dort le médecin ?",
+          "r": "dans la rivière."
+        },
+        {
+          "q": "qui dort dans la rivière. ?",
+          "r": "le médecin."
+        },
+        {
+          "q": "le médecin dort quand ?",
+          "r": "demain."
+        }
+      ]
+    },
+    {
+      "id": "M20-lieu-r",
+      "zone": "B-qr",
+      "type": "lieu",
+      "question_texte": "le médecin est où ?",
+      "monde": "où est le médecin ? dans la rivière. et il dort où ? dans la rivière. qui dort dans la rivière. ? le médecin. le médecin dort quand ? demain.",
+      "faits": [
+        {
+          "q": "où est le médecin ?",
+          "r": "dans la rivière."
+        },
+        {
+          "q": "où dort le médecin ?",
+          "r": "dans la rivière."
+        },
+        {
+          "q": "qui dort dans la rivière. ?",
+          "r": "le médecin."
+        },
+        {
+          "q": "le médecin dort quand ?",
+          "r": "demain."
+        }
+      ]
+    },
+    {
+      "id": "M20-verbe_lieu",
+      "zone": "A-qr",
+      "type": "verbe_lieu",
+      "question_texte": "où dort le médecin ?",
+      "monde": "où est le médecin ? dans la rivière. et il dort où ? dans la rivière. qui dort dans la rivière. ? le médecin. le médecin dort quand ? demain.",
+      "faits": [
+        {
+          "q": "où est le médecin ?",
+          "r": "dans la rivière."
+        },
+        {
+          "q": "où dort le médecin ?",
+          "r": "dans la rivière."
+        },
+        {
+          "q": "qui dort dans la rivière. ?",
+          "r": "le médecin."
+        },
+        {
+          "q": "le médecin dort quand ?",
+          "r": "demain."
+        }
+      ]
+    },
+    {
+      "id": "M20-verbe_lieu-r",
+      "zone": "B-qr",
+      "type": "verbe_lieu",
+      "question_texte": "le médecin dort où ?",
+      "monde": "où est le médecin ? dans la rivière. et il dort où ? dans la rivière. qui dort dans la rivière. ? le médecin. le médecin dort quand ? demain.",
+      "faits": [
+        {
+          "q": "où est le médecin ?",
+          "r": "dans la rivière."
+        },
+        {
+          "q": "où dort le médecin ?",
+          "r": "dans la rivière."
+        },
+        {
+          "q": "qui dort dans la rivière. ?",
+          "r": "le médecin."
+        },
+        {
+          "q": "le médecin dort quand ?",
+          "r": "demain."
+        }
+      ]
+    },
+    {
+      "id": "M20-qui",
+      "zone": "A-qr",
+      "type": "qui",
+      "question_texte": "qui dort dans la rivière. ?",
+      "monde": "où est le médecin ? dans la rivière. et il dort où ? dans la rivière. qui dort dans la rivière. ? le médecin. le médecin dort quand ? demain.",
+      "faits": [
+        {
+          "q": "où est le médecin ?",
+          "r": "dans la rivière."
+        },
+        {
+          "q": "où dort le médecin ?",
+          "r": "dans la rivière."
+        },
+        {
+          "q": "qui dort dans la rivière. ?",
+          "r": "le médecin."
+        },
+        {
+          "q": "le médecin dort quand ?",
+          "r": "demain."
+        }
+      ]
+    },
+    {
+      "id": "M20-quand",
+      "zone": "A-qr",
+      "type": "quand",
+      "question_texte": "le médecin dort quand ?",
+      "monde": "où est le médecin ? dans la rivière. et il dort où ? dans la rivière. qui dort dans la rivière. ? le médecin. le médecin dort quand ? demain.",
+      "faits": [
+        {
+          "q": "où est le médecin ?",
+          "r": "dans la rivière."
+        },
+        {
+          "q": "où dort le médecin ?",
+          "r": "dans la rivière."
+        },
+        {
+          "q": "qui dort dans la rivière. ?",
+          "r": "le médecin."
+        },
+        {
+          "q": "le médecin dort quand ?",
+          "r": "demain."
+        }
+      ]
+    },
+    {
+      "id": "M20-quand-r",
+      "zone": "B-qr",
+      "type": "quand",
+      "question_texte": "quand dort le médecin ?",
+      "monde": "où est le médecin ? dans la rivière. et il dort où ? dans la rivière. qui dort dans la rivière. ? le médecin. le médecin dort quand ? demain.",
+      "faits": [
+        {
+          "q": "où est le médecin ?",
+          "r": "dans la rivière."
+        },
+        {
+          "q": "où dort le médecin ?",
+          "r": "dans la rivière."
+        },
+        {
+          "q": "qui dort dans la rivière. ?",
+          "r": "le médecin."
+        },
+        {
+          "q": "le médecin dort quand ?",
+          "r": "demain."
+        }
+      ]
+    },
+    {
+      "id": "M21-lieu",
+      "zone": "A-qr",
+      "type": "lieu",
+      "question_texte": "où est la maîtresse ?",
+      "monde": "où est la maîtresse ? dans la maison. et il court où ? dans la maison. qui court dans la maison. ? la maîtresse. la maîtresse court quand ? maintenant.",
+      "faits": [
+        {
+          "q": "où est la maîtresse ?",
+          "r": "dans la maison."
+        },
+        {
+          "q": "où court la maîtresse ?",
+          "r": "dans la maison."
+        },
+        {
+          "q": "qui court dans la maison. ?",
+          "r": "la maîtresse."
+        },
+        {
+          "q": "la maîtresse court quand ?",
+          "r": "maintenant."
+        }
+      ]
+    },
+    {
+      "id": "M21-lieu-r",
+      "zone": "B-qr",
+      "type": "lieu",
+      "question_texte": "la maîtresse est où ?",
+      "monde": "où est la maîtresse ? dans la maison. et il court où ? dans la maison. qui court dans la maison. ? la maîtresse. la maîtresse court quand ? maintenant.",
+      "faits": [
+        {
+          "q": "où est la maîtresse ?",
+          "r": "dans la maison."
+        },
+        {
+          "q": "où court la maîtresse ?",
+          "r": "dans la maison."
+        },
+        {
+          "q": "qui court dans la maison. ?",
+          "r": "la maîtresse."
+        },
+        {
+          "q": "la maîtresse court quand ?",
+          "r": "maintenant."
+        }
+      ]
+    },
+    {
+      "id": "M21-verbe_lieu",
+      "zone": "A-qr",
+      "type": "verbe_lieu",
+      "question_texte": "où court la maîtresse ?",
+      "monde": "où est la maîtresse ? dans la maison. et il court où ? dans la maison. qui court dans la maison. ? la maîtresse. la maîtresse court quand ? maintenant.",
+      "faits": [
+        {
+          "q": "où est la maîtresse ?",
+          "r": "dans la maison."
+        },
+        {
+          "q": "où court la maîtresse ?",
+          "r": "dans la maison."
+        },
+        {
+          "q": "qui court dans la maison. ?",
+          "r": "la maîtresse."
+        },
+        {
+          "q": "la maîtresse court quand ?",
+          "r": "maintenant."
+        }
+      ]
+    },
+    {
+      "id": "M21-verbe_lieu-r",
+      "zone": "B-qr",
+      "type": "verbe_lieu",
+      "question_texte": "la maîtresse court où ?",
+      "monde": "où est la maîtresse ? dans la maison. et il court où ? dans la maison. qui court dans la maison. ? la maîtresse. la maîtresse court quand ? maintenant.",
+      "faits": [
+        {
+          "q": "où est la maîtresse ?",
+          "r": "dans la maison."
+        },
+        {
+          "q": "où court la maîtresse ?",
+          "r": "dans la maison."
+        },
+        {
+          "q": "qui court dans la maison. ?",
+          "r": "la maîtresse."
+        },
+        {
+          "q": "la maîtresse court quand ?",
+          "r": "maintenant."
+        }
+      ]
+    },
+    {
+      "id": "M21-qui",
+      "zone": "A-qr",
+      "type": "qui",
+      "question_texte": "qui court dans la maison. ?",
+      "monde": "où est la maîtresse ? dans la maison. et il court où ? dans la maison. qui court dans la maison. ? la maîtresse. la maîtresse court quand ? maintenant.",
+      "faits": [
+        {
+          "q": "où est la maîtresse ?",
+          "r": "dans la maison."
+        },
+        {
+          "q": "où court la maîtresse ?",
+          "r": "dans la maison."
+        },
+        {
+          "q": "qui court dans la maison. ?",
+          "r": "la maîtresse."
+        },
+        {
+          "q": "la maîtresse court quand ?",
+          "r": "maintenant."
+        }
+      ]
+    },
+    {
+      "id": "M21-quand",
+      "zone": "A-qr",
+      "type": "quand",
+      "question_texte": "la maîtresse court quand ?",
+      "monde": "où est la maîtresse ? dans la maison. et il court où ? dans la maison. qui court dans la maison. ? la maîtresse. la maîtresse court quand ? maintenant.",
+      "faits": [
+        {
+          "q": "où est la maîtresse ?",
+          "r": "dans la maison."
+        },
+        {
+          "q": "où court la maîtresse ?",
+          "r": "dans la maison."
+        },
+        {
+          "q": "qui court dans la maison. ?",
+          "r": "la maîtresse."
+        },
+        {
+          "q": "la maîtresse court quand ?",
+          "r": "maintenant."
+        }
+      ]
+    },
+    {
+      "id": "M21-quand-r",
+      "zone": "B-qr",
+      "type": "quand",
+      "question_texte": "quand court la maîtresse ?",
+      "monde": "où est la maîtresse ? dans la maison. et il court où ? dans la maison. qui court dans la maison. ? la maîtresse. la maîtresse court quand ? maintenant.",
+      "faits": [
+        {
+          "q": "où est la maîtresse ?",
+          "r": "dans la maison."
+        },
+        {
+          "q": "où court la maîtresse ?",
+          "r": "dans la maison."
+        },
+        {
+          "q": "qui court dans la maison. ?",
+          "r": "la maîtresse."
+        },
+        {
+          "q": "la maîtresse court quand ?",
+          "r": "maintenant."
+        }
+      ]
+    },
+    {
+      "id": "A0000",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "zéro et zéro ?",
+      "monde": "zéro et zéro ? zéro .",
+      "faits": [
+        {
+          "q": "zéro et zéro ?",
+          "r": "zéro"
+        }
+      ]
+    },
+    {
+      "id": "A0000-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien zéro et zéro ?",
+      "monde": "zéro et zéro ? zéro .",
+      "faits": [
+        {
+          "q": "zéro et zéro ?",
+          "r": "zéro"
+        }
+      ]
+    },
+    {
+      "id": "A0001",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "zéro et un ?",
+      "monde": "zéro et un ? un .",
+      "faits": [
+        {
+          "q": "zéro et un ?",
+          "r": "un"
+        }
+      ]
+    },
+    {
+      "id": "A0001-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien zéro et un ?",
+      "monde": "zéro et un ? un .",
+      "faits": [
+        {
+          "q": "zéro et un ?",
+          "r": "un"
+        }
+      ]
+    },
+    {
+      "id": "A0002",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "zéro et deux ?",
+      "monde": "zéro et deux ? deux .",
+      "faits": [
+        {
+          "q": "zéro et deux ?",
+          "r": "deux"
+        }
+      ]
+    },
+    {
+      "id": "A0002-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien zéro et deux ?",
+      "monde": "zéro et deux ? deux .",
+      "faits": [
+        {
+          "q": "zéro et deux ?",
+          "r": "deux"
+        }
+      ]
+    },
+    {
+      "id": "A0003",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "zéro et trois ?",
+      "monde": "zéro et trois ? trois .",
+      "faits": [
+        {
+          "q": "zéro et trois ?",
+          "r": "trois"
+        }
+      ]
+    },
+    {
+      "id": "A0003-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien zéro et trois ?",
+      "monde": "zéro et trois ? trois .",
+      "faits": [
+        {
+          "q": "zéro et trois ?",
+          "r": "trois"
+        }
+      ]
+    },
+    {
+      "id": "A0004",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "zéro et quatre ?",
+      "monde": "zéro et quatre ? quatre .",
+      "faits": [
+        {
+          "q": "zéro et quatre ?",
+          "r": "quatre"
+        }
+      ]
+    },
+    {
+      "id": "A0005",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "zéro et cinq ?",
+      "monde": "zéro et cinq ? cinq .",
+      "faits": [
+        {
+          "q": "zéro et cinq ?",
+          "r": "cinq"
+        }
+      ]
+    },
+    {
+      "id": "A0005-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien zéro et cinq ?",
+      "monde": "zéro et cinq ? cinq .",
+      "faits": [
+        {
+          "q": "zéro et cinq ?",
+          "r": "cinq"
+        }
+      ]
+    },
+    {
+      "id": "A0006",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "zéro et six ?",
+      "monde": "zéro et six ? six .",
+      "faits": [
+        {
+          "q": "zéro et six ?",
+          "r": "six"
+        }
+      ]
+    },
+    {
+      "id": "A0006-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien zéro et six ?",
+      "monde": "zéro et six ? six .",
+      "faits": [
+        {
+          "q": "zéro et six ?",
+          "r": "six"
+        }
+      ]
+    },
+    {
+      "id": "A0007",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "zéro et sept ?",
+      "monde": "zéro et sept ? sept .",
+      "faits": [
+        {
+          "q": "zéro et sept ?",
+          "r": "sept"
+        }
+      ]
+    },
+    {
+      "id": "A0007-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien zéro et sept ?",
+      "monde": "zéro et sept ? sept .",
+      "faits": [
+        {
+          "q": "zéro et sept ?",
+          "r": "sept"
+        }
+      ]
+    },
+    {
+      "id": "A0008",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "zéro et huit ?",
+      "monde": "zéro et huit ? huit .",
+      "faits": [
+        {
+          "q": "zéro et huit ?",
+          "r": "huit"
+        }
+      ]
+    },
+    {
+      "id": "A0008-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien zéro et huit ?",
+      "monde": "zéro et huit ? huit .",
+      "faits": [
+        {
+          "q": "zéro et huit ?",
+          "r": "huit"
+        }
+      ]
+    },
+    {
+      "id": "A0100",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "un et zéro ?",
+      "monde": "un et zéro ? un .",
+      "faits": [
+        {
+          "q": "un et zéro ?",
+          "r": "un"
+        }
+      ]
+    },
+    {
+      "id": "A0101",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "un et un ?",
+      "monde": "un et un ? deux .",
+      "faits": [
+        {
+          "q": "un et un ?",
+          "r": "deux"
+        }
+      ]
+    },
+    {
+      "id": "A0101-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien un et un ?",
+      "monde": "un et un ? deux .",
+      "faits": [
+        {
+          "q": "un et un ?",
+          "r": "deux"
+        }
+      ]
+    },
+    {
+      "id": "A0102",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "un et deux ?",
+      "monde": "un et deux ? trois .",
+      "faits": [
+        {
+          "q": "un et deux ?",
+          "r": "trois"
+        }
+      ]
+    },
+    {
+      "id": "A0102-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien un et deux ?",
+      "monde": "un et deux ? trois .",
+      "faits": [
+        {
+          "q": "un et deux ?",
+          "r": "trois"
+        }
+      ]
+    },
+    {
+      "id": "A0103",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "un et trois ?",
+      "monde": "un et trois ? quatre .",
+      "faits": [
+        {
+          "q": "un et trois ?",
+          "r": "quatre"
+        }
+      ]
+    },
+    {
+      "id": "A0103-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien un et trois ?",
+      "monde": "un et trois ? quatre .",
+      "faits": [
+        {
+          "q": "un et trois ?",
+          "r": "quatre"
+        }
+      ]
+    },
+    {
+      "id": "A0104",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "un et quatre ?",
+      "monde": "un et quatre ? cinq .",
+      "faits": [
+        {
+          "q": "un et quatre ?",
+          "r": "cinq"
+        }
+      ]
+    },
+    {
+      "id": "A0104-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien un et quatre ?",
+      "monde": "un et quatre ? cinq .",
+      "faits": [
+        {
+          "q": "un et quatre ?",
+          "r": "cinq"
+        }
+      ]
+    },
+    {
+      "id": "A0105",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "un et cinq ?",
+      "monde": "un et cinq ? six .",
+      "faits": [
+        {
+          "q": "un et cinq ?",
+          "r": "six"
+        }
+      ]
+    },
+    {
+      "id": "A0106",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "un et six ?",
+      "monde": "un et six ? sept .",
+      "faits": [
+        {
+          "q": "un et six ?",
+          "r": "sept"
+        }
+      ]
+    },
+    {
+      "id": "A0106-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien un et six ?",
+      "monde": "un et six ? sept .",
+      "faits": [
+        {
+          "q": "un et six ?",
+          "r": "sept"
+        }
+      ]
+    },
+    {
+      "id": "A0107",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "un et sept ?",
+      "monde": "un et sept ? huit .",
+      "faits": [
+        {
+          "q": "un et sept ?",
+          "r": "huit"
+        }
+      ]
+    },
+    {
+      "id": "A0107-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien un et sept ?",
+      "monde": "un et sept ? huit .",
+      "faits": [
+        {
+          "q": "un et sept ?",
+          "r": "huit"
+        }
+      ]
+    },
+    {
+      "id": "A0108",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "un et huit ?",
+      "monde": "un et huit ? neuf .",
+      "faits": [
+        {
+          "q": "un et huit ?",
+          "r": "neuf"
+        }
+      ]
+    },
+    {
+      "id": "A0108-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien un et huit ?",
+      "monde": "un et huit ? neuf .",
+      "faits": [
+        {
+          "q": "un et huit ?",
+          "r": "neuf"
+        }
+      ]
+    },
+    {
+      "id": "A0200",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "deux et zéro ?",
+      "monde": "deux et zéro ? deux .",
+      "faits": [
+        {
+          "q": "deux et zéro ?",
+          "r": "deux"
+        }
+      ]
+    },
+    {
+      "id": "A0200-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien deux et zéro ?",
+      "monde": "deux et zéro ? deux .",
+      "faits": [
+        {
+          "q": "deux et zéro ?",
+          "r": "deux"
+        }
+      ]
+    },
+    {
+      "id": "A0201",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "deux et un ?",
+      "monde": "deux et un ? trois .",
+      "faits": [
+        {
+          "q": "deux et un ?",
+          "r": "trois"
+        }
+      ]
+    },
+    {
+      "id": "A0202",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "deux et deux ?",
+      "monde": "deux et deux ? quatre .",
+      "faits": [
+        {
+          "q": "deux et deux ?",
+          "r": "quatre"
+        }
+      ]
+    },
+    {
+      "id": "A0202-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien deux et deux ?",
+      "monde": "deux et deux ? quatre .",
+      "faits": [
+        {
+          "q": "deux et deux ?",
+          "r": "quatre"
+        }
+      ]
+    },
+    {
+      "id": "A0203",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "deux et trois ?",
+      "monde": "deux et trois ? cinq .",
+      "faits": [
+        {
+          "q": "deux et trois ?",
+          "r": "cinq"
+        }
+      ]
+    },
+    {
+      "id": "A0203-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien deux et trois ?",
+      "monde": "deux et trois ? cinq .",
+      "faits": [
+        {
+          "q": "deux et trois ?",
+          "r": "cinq"
+        }
+      ]
+    },
+    {
+      "id": "A0204",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "deux et quatre ?",
+      "monde": "deux et quatre ? six .",
+      "faits": [
+        {
+          "q": "deux et quatre ?",
+          "r": "six"
+        }
+      ]
+    },
+    {
+      "id": "A0204-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien deux et quatre ?",
+      "monde": "deux et quatre ? six .",
+      "faits": [
+        {
+          "q": "deux et quatre ?",
+          "r": "six"
+        }
+      ]
+    },
+    {
+      "id": "A0205",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "deux et cinq ?",
+      "monde": "deux et cinq ? sept .",
+      "faits": [
+        {
+          "q": "deux et cinq ?",
+          "r": "sept"
+        }
+      ]
+    },
+    {
+      "id": "A0205-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien deux et cinq ?",
+      "monde": "deux et cinq ? sept .",
+      "faits": [
+        {
+          "q": "deux et cinq ?",
+          "r": "sept"
+        }
+      ]
+    },
+    {
+      "id": "A0206",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "deux et six ?",
+      "monde": "deux et six ? huit .",
+      "faits": [
+        {
+          "q": "deux et six ?",
+          "r": "huit"
+        }
+      ]
+    },
+    {
+      "id": "A0207",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "deux et sept ?",
+      "monde": "deux et sept ? neuf .",
+      "faits": [
+        {
+          "q": "deux et sept ?",
+          "r": "neuf"
+        }
+      ]
+    },
+    {
+      "id": "A0207-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien deux et sept ?",
+      "monde": "deux et sept ? neuf .",
+      "faits": [
+        {
+          "q": "deux et sept ?",
+          "r": "neuf"
+        }
+      ]
+    },
+    {
+      "id": "A0208",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "deux et huit ?",
+      "monde": "deux et huit ? dix .",
+      "faits": [
+        {
+          "q": "deux et huit ?",
+          "r": "dix"
+        }
+      ]
+    },
+    {
+      "id": "A0208-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien deux et huit ?",
+      "monde": "deux et huit ? dix .",
+      "faits": [
+        {
+          "q": "deux et huit ?",
+          "r": "dix"
+        }
+      ]
+    },
+    {
+      "id": "A0300",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "trois et zéro ?",
+      "monde": "trois et zéro ? trois .",
+      "faits": [
+        {
+          "q": "trois et zéro ?",
+          "r": "trois"
+        }
+      ]
+    },
+    {
+      "id": "A0300-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien trois et zéro ?",
+      "monde": "trois et zéro ? trois .",
+      "faits": [
+        {
+          "q": "trois et zéro ?",
+          "r": "trois"
+        }
+      ]
+    },
+    {
+      "id": "A0301",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "trois et un ?",
+      "monde": "trois et un ? quatre .",
+      "faits": [
+        {
+          "q": "trois et un ?",
+          "r": "quatre"
+        }
+      ]
+    },
+    {
+      "id": "A0301-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien trois et un ?",
+      "monde": "trois et un ? quatre .",
+      "faits": [
+        {
+          "q": "trois et un ?",
+          "r": "quatre"
+        }
+      ]
+    },
+    {
+      "id": "A0302",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "trois et deux ?",
+      "monde": "trois et deux ? cinq .",
+      "faits": [
+        {
+          "q": "trois et deux ?",
+          "r": "cinq"
+        }
+      ]
+    },
+    {
+      "id": "A0303",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "trois et trois ?",
+      "monde": "trois et trois ? six .",
+      "faits": [
+        {
+          "q": "trois et trois ?",
+          "r": "six"
+        }
+      ]
+    },
+    {
+      "id": "A0303-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien trois et trois ?",
+      "monde": "trois et trois ? six .",
+      "faits": [
+        {
+          "q": "trois et trois ?",
+          "r": "six"
+        }
+      ]
+    },
+    {
+      "id": "A0304",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "trois et quatre ?",
+      "monde": "trois et quatre ? sept .",
+      "faits": [
+        {
+          "q": "trois et quatre ?",
+          "r": "sept"
+        }
+      ]
+    },
+    {
+      "id": "A0304-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien trois et quatre ?",
+      "monde": "trois et quatre ? sept .",
+      "faits": [
+        {
+          "q": "trois et quatre ?",
+          "r": "sept"
+        }
+      ]
+    },
+    {
+      "id": "A0305",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "trois et cinq ?",
+      "monde": "trois et cinq ? huit .",
+      "faits": [
+        {
+          "q": "trois et cinq ?",
+          "r": "huit"
+        }
+      ]
+    },
+    {
+      "id": "A0305-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien trois et cinq ?",
+      "monde": "trois et cinq ? huit .",
+      "faits": [
+        {
+          "q": "trois et cinq ?",
+          "r": "huit"
+        }
+      ]
+    },
+    {
+      "id": "A0306",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "trois et six ?",
+      "monde": "trois et six ? neuf .",
+      "faits": [
+        {
+          "q": "trois et six ?",
+          "r": "neuf"
+        }
+      ]
+    },
+    {
+      "id": "A0306-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien trois et six ?",
+      "monde": "trois et six ? neuf .",
+      "faits": [
+        {
+          "q": "trois et six ?",
+          "r": "neuf"
+        }
+      ]
+    },
+    {
+      "id": "A0307",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "trois et sept ?",
+      "monde": "trois et sept ? dix .",
+      "faits": [
+        {
+          "q": "trois et sept ?",
+          "r": "dix"
+        }
+      ]
+    },
+    {
+      "id": "A0308",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "trois et huit ?",
+      "monde": "trois et huit ? onze .",
+      "faits": [
+        {
+          "q": "trois et huit ?",
+          "r": "onze"
+        }
+      ]
+    },
+    {
+      "id": "A0308-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien trois et huit ?",
+      "monde": "trois et huit ? onze .",
+      "faits": [
+        {
+          "q": "trois et huit ?",
+          "r": "onze"
+        }
+      ]
+    },
+    {
+      "id": "A0400",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "quatre et zéro ?",
+      "monde": "quatre et zéro ? quatre .",
+      "faits": [
+        {
+          "q": "quatre et zéro ?",
+          "r": "quatre"
+        }
+      ]
+    },
+    {
+      "id": "A0400-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien quatre et zéro ?",
+      "monde": "quatre et zéro ? quatre .",
+      "faits": [
+        {
+          "q": "quatre et zéro ?",
+          "r": "quatre"
+        }
+      ]
+    },
+    {
+      "id": "A0401",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "quatre et un ?",
+      "monde": "quatre et un ? cinq .",
+      "faits": [
+        {
+          "q": "quatre et un ?",
+          "r": "cinq"
+        }
+      ]
+    },
+    {
+      "id": "A0401-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien quatre et un ?",
+      "monde": "quatre et un ? cinq .",
+      "faits": [
+        {
+          "q": "quatre et un ?",
+          "r": "cinq"
+        }
+      ]
+    },
+    {
+      "id": "A0402",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "quatre et deux ?",
+      "monde": "quatre et deux ? six .",
+      "faits": [
+        {
+          "q": "quatre et deux ?",
+          "r": "six"
+        }
+      ]
+    },
+    {
+      "id": "A0402-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien quatre et deux ?",
+      "monde": "quatre et deux ? six .",
+      "faits": [
+        {
+          "q": "quatre et deux ?",
+          "r": "six"
+        }
+      ]
+    },
+    {
+      "id": "A0403",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "quatre et trois ?",
+      "monde": "quatre et trois ? sept .",
+      "faits": [
+        {
+          "q": "quatre et trois ?",
+          "r": "sept"
+        }
+      ]
+    },
+    {
+      "id": "A0404",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "quatre et quatre ?",
+      "monde": "quatre et quatre ? huit .",
+      "faits": [
+        {
+          "q": "quatre et quatre ?",
+          "r": "huit"
+        }
+      ]
+    },
+    {
+      "id": "A0404-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien quatre et quatre ?",
+      "monde": "quatre et quatre ? huit .",
+      "faits": [
+        {
+          "q": "quatre et quatre ?",
+          "r": "huit"
+        }
+      ]
+    },
+    {
+      "id": "A0405",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "quatre et cinq ?",
+      "monde": "quatre et cinq ? neuf .",
+      "faits": [
+        {
+          "q": "quatre et cinq ?",
+          "r": "neuf"
+        }
+      ]
+    },
+    {
+      "id": "A0405-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien quatre et cinq ?",
+      "monde": "quatre et cinq ? neuf .",
+      "faits": [
+        {
+          "q": "quatre et cinq ?",
+          "r": "neuf"
+        }
+      ]
+    },
+    {
+      "id": "A0406",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "quatre et six ?",
+      "monde": "quatre et six ? dix .",
+      "faits": [
+        {
+          "q": "quatre et six ?",
+          "r": "dix"
+        }
+      ]
+    },
+    {
+      "id": "A0406-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien quatre et six ?",
+      "monde": "quatre et six ? dix .",
+      "faits": [
+        {
+          "q": "quatre et six ?",
+          "r": "dix"
+        }
+      ]
+    },
+    {
+      "id": "A0407",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "quatre et sept ?",
+      "monde": "quatre et sept ? onze .",
+      "faits": [
+        {
+          "q": "quatre et sept ?",
+          "r": "onze"
+        }
+      ]
+    },
+    {
+      "id": "A0407-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien quatre et sept ?",
+      "monde": "quatre et sept ? onze .",
+      "faits": [
+        {
+          "q": "quatre et sept ?",
+          "r": "onze"
+        }
+      ]
+    },
+    {
+      "id": "A0408",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "quatre et huit ?",
+      "monde": "quatre et huit ? douze .",
+      "faits": [
+        {
+          "q": "quatre et huit ?",
+          "r": "douze"
+        }
+      ]
+    },
+    {
+      "id": "A0500",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "cinq et zéro ?",
+      "monde": "cinq et zéro ? cinq .",
+      "faits": [
+        {
+          "q": "cinq et zéro ?",
+          "r": "cinq"
+        }
+      ]
+    },
+    {
+      "id": "A0500-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien cinq et zéro ?",
+      "monde": "cinq et zéro ? cinq .",
+      "faits": [
+        {
+          "q": "cinq et zéro ?",
+          "r": "cinq"
+        }
+      ]
+    },
+    {
+      "id": "A0501",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "cinq et un ?",
+      "monde": "cinq et un ? six .",
+      "faits": [
+        {
+          "q": "cinq et un ?",
+          "r": "six"
+        }
+      ]
+    },
+    {
+      "id": "A0501-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien cinq et un ?",
+      "monde": "cinq et un ? six .",
+      "faits": [
+        {
+          "q": "cinq et un ?",
+          "r": "six"
+        }
+      ]
+    },
+    {
+      "id": "A0502",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "cinq et deux ?",
+      "monde": "cinq et deux ? sept .",
+      "faits": [
+        {
+          "q": "cinq et deux ?",
+          "r": "sept"
+        }
+      ]
+    },
+    {
+      "id": "A0502-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien cinq et deux ?",
+      "monde": "cinq et deux ? sept .",
+      "faits": [
+        {
+          "q": "cinq et deux ?",
+          "r": "sept"
+        }
+      ]
+    },
+    {
+      "id": "A0503",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "cinq et trois ?",
+      "monde": "cinq et trois ? huit .",
+      "faits": [
+        {
+          "q": "cinq et trois ?",
+          "r": "huit"
+        }
+      ]
+    },
+    {
+      "id": "A0503-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien cinq et trois ?",
+      "monde": "cinq et trois ? huit .",
+      "faits": [
+        {
+          "q": "cinq et trois ?",
+          "r": "huit"
+        }
+      ]
+    },
+    {
+      "id": "A0504",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "cinq et quatre ?",
+      "monde": "cinq et quatre ? neuf .",
+      "faits": [
+        {
+          "q": "cinq et quatre ?",
+          "r": "neuf"
+        }
+      ]
+    },
+    {
+      "id": "A0505",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "cinq et cinq ?",
+      "monde": "cinq et cinq ? dix .",
+      "faits": [
+        {
+          "q": "cinq et cinq ?",
+          "r": "dix"
+        }
+      ]
+    },
+    {
+      "id": "A0505-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien cinq et cinq ?",
+      "monde": "cinq et cinq ? dix .",
+      "faits": [
+        {
+          "q": "cinq et cinq ?",
+          "r": "dix"
+        }
+      ]
+    },
+    {
+      "id": "A0506",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "cinq et six ?",
+      "monde": "cinq et six ? onze .",
+      "faits": [
+        {
+          "q": "cinq et six ?",
+          "r": "onze"
+        }
+      ]
+    },
+    {
+      "id": "A0506-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien cinq et six ?",
+      "monde": "cinq et six ? onze .",
+      "faits": [
+        {
+          "q": "cinq et six ?",
+          "r": "onze"
+        }
+      ]
+    },
+    {
+      "id": "A0507",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "cinq et sept ?",
+      "monde": "cinq et sept ? douze .",
+      "faits": [
+        {
+          "q": "cinq et sept ?",
+          "r": "douze"
+        }
+      ]
+    },
+    {
+      "id": "A0507-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien cinq et sept ?",
+      "monde": "cinq et sept ? douze .",
+      "faits": [
+        {
+          "q": "cinq et sept ?",
+          "r": "douze"
+        }
+      ]
+    },
+    {
+      "id": "A0508",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "cinq et huit ?",
+      "monde": "cinq et huit ? treize .",
+      "faits": [
+        {
+          "q": "cinq et huit ?",
+          "r": "treize"
+        }
+      ]
+    },
+    {
+      "id": "A0508-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien cinq et huit ?",
+      "monde": "cinq et huit ? treize .",
+      "faits": [
+        {
+          "q": "cinq et huit ?",
+          "r": "treize"
+        }
+      ]
+    },
+    {
+      "id": "A0600",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "six et zéro ?",
+      "monde": "six et zéro ? six .",
+      "faits": [
+        {
+          "q": "six et zéro ?",
+          "r": "six"
+        }
+      ]
+    },
+    {
+      "id": "A0601",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "six et un ?",
+      "monde": "six et un ? sept .",
+      "faits": [
+        {
+          "q": "six et un ?",
+          "r": "sept"
+        }
+      ]
+    },
+    {
+      "id": "A0601-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien six et un ?",
+      "monde": "six et un ? sept .",
+      "faits": [
+        {
+          "q": "six et un ?",
+          "r": "sept"
+        }
+      ]
+    },
+    {
+      "id": "A0602",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "six et deux ?",
+      "monde": "six et deux ? huit .",
+      "faits": [
+        {
+          "q": "six et deux ?",
+          "r": "huit"
+        }
+      ]
+    },
+    {
+      "id": "A0602-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien six et deux ?",
+      "monde": "six et deux ? huit .",
+      "faits": [
+        {
+          "q": "six et deux ?",
+          "r": "huit"
+        }
+      ]
+    },
+    {
+      "id": "A0603",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "six et trois ?",
+      "monde": "six et trois ? neuf .",
+      "faits": [
+        {
+          "q": "six et trois ?",
+          "r": "neuf"
+        }
+      ]
+    },
+    {
+      "id": "A0603-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien six et trois ?",
+      "monde": "six et trois ? neuf .",
+      "faits": [
+        {
+          "q": "six et trois ?",
+          "r": "neuf"
+        }
+      ]
+    },
+    {
+      "id": "A0604",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "six et quatre ?",
+      "monde": "six et quatre ? dix .",
+      "faits": [
+        {
+          "q": "six et quatre ?",
+          "r": "dix"
+        }
+      ]
+    },
+    {
+      "id": "A0604-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien six et quatre ?",
+      "monde": "six et quatre ? dix .",
+      "faits": [
+        {
+          "q": "six et quatre ?",
+          "r": "dix"
+        }
+      ]
+    },
+    {
+      "id": "A0605",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "six et cinq ?",
+      "monde": "six et cinq ? onze .",
+      "faits": [
+        {
+          "q": "six et cinq ?",
+          "r": "onze"
+        }
+      ]
+    },
+    {
+      "id": "A0606",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "six et six ?",
+      "monde": "six et six ? douze .",
+      "faits": [
+        {
+          "q": "six et six ?",
+          "r": "douze"
+        }
+      ]
+    },
+    {
+      "id": "A0606-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien six et six ?",
+      "monde": "six et six ? douze .",
+      "faits": [
+        {
+          "q": "six et six ?",
+          "r": "douze"
+        }
+      ]
+    },
+    {
+      "id": "A0607",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "six et sept ?",
+      "monde": "six et sept ? treize .",
+      "faits": [
+        {
+          "q": "six et sept ?",
+          "r": "treize"
+        }
+      ]
+    },
+    {
+      "id": "A0607-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien six et sept ?",
+      "monde": "six et sept ? treize .",
+      "faits": [
+        {
+          "q": "six et sept ?",
+          "r": "treize"
+        }
+      ]
+    },
+    {
+      "id": "A0608",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "six et huit ?",
+      "monde": "six et huit ? quatorze .",
+      "faits": [
+        {
+          "q": "six et huit ?",
+          "r": "quatorze"
+        }
+      ]
+    },
+    {
+      "id": "A0608-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien six et huit ?",
+      "monde": "six et huit ? quatorze .",
+      "faits": [
+        {
+          "q": "six et huit ?",
+          "r": "quatorze"
+        }
+      ]
+    },
+    {
+      "id": "A0700",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "sept et zéro ?",
+      "monde": "sept et zéro ? sept .",
+      "faits": [
+        {
+          "q": "sept et zéro ?",
+          "r": "sept"
+        }
+      ]
+    },
+    {
+      "id": "A0700-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien sept et zéro ?",
+      "monde": "sept et zéro ? sept .",
+      "faits": [
+        {
+          "q": "sept et zéro ?",
+          "r": "sept"
+        }
+      ]
+    },
+    {
+      "id": "A0701",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "sept et un ?",
+      "monde": "sept et un ? huit .",
+      "faits": [
+        {
+          "q": "sept et un ?",
+          "r": "huit"
+        }
+      ]
+    },
+    {
+      "id": "A0702",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "sept et deux ?",
+      "monde": "sept et deux ? neuf .",
+      "faits": [
+        {
+          "q": "sept et deux ?",
+          "r": "neuf"
+        }
+      ]
+    },
+    {
+      "id": "A0702-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien sept et deux ?",
+      "monde": "sept et deux ? neuf .",
+      "faits": [
+        {
+          "q": "sept et deux ?",
+          "r": "neuf"
+        }
+      ]
+    },
+    {
+      "id": "A0703",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "sept et trois ?",
+      "monde": "sept et trois ? dix .",
+      "faits": [
+        {
+          "q": "sept et trois ?",
+          "r": "dix"
+        }
+      ]
+    },
+    {
+      "id": "A0703-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien sept et trois ?",
+      "monde": "sept et trois ? dix .",
+      "faits": [
+        {
+          "q": "sept et trois ?",
+          "r": "dix"
+        }
+      ]
+    },
+    {
+      "id": "A0704",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "sept et quatre ?",
+      "monde": "sept et quatre ? onze .",
+      "faits": [
+        {
+          "q": "sept et quatre ?",
+          "r": "onze"
+        }
+      ]
+    },
+    {
+      "id": "A0704-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien sept et quatre ?",
+      "monde": "sept et quatre ? onze .",
+      "faits": [
+        {
+          "q": "sept et quatre ?",
+          "r": "onze"
+        }
+      ]
+    },
+    {
+      "id": "A0705",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "sept et cinq ?",
+      "monde": "sept et cinq ? douze .",
+      "faits": [
+        {
+          "q": "sept et cinq ?",
+          "r": "douze"
+        }
+      ]
+    },
+    {
+      "id": "A0705-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien sept et cinq ?",
+      "monde": "sept et cinq ? douze .",
+      "faits": [
+        {
+          "q": "sept et cinq ?",
+          "r": "douze"
+        }
+      ]
+    },
+    {
+      "id": "A0706",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "sept et six ?",
+      "monde": "sept et six ? treize .",
+      "faits": [
+        {
+          "q": "sept et six ?",
+          "r": "treize"
+        }
+      ]
+    },
+    {
+      "id": "A0707",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "sept et sept ?",
+      "monde": "sept et sept ? quatorze .",
+      "faits": [
+        {
+          "q": "sept et sept ?",
+          "r": "quatorze"
+        }
+      ]
+    },
+    {
+      "id": "A0707-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien sept et sept ?",
+      "monde": "sept et sept ? quatorze .",
+      "faits": [
+        {
+          "q": "sept et sept ?",
+          "r": "quatorze"
+        }
+      ]
+    },
+    {
+      "id": "A0708",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "sept et huit ?",
+      "monde": "sept et huit ? quinze .",
+      "faits": [
+        {
+          "q": "sept et huit ?",
+          "r": "quinze"
+        }
+      ]
+    },
+    {
+      "id": "A0708-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien sept et huit ?",
+      "monde": "sept et huit ? quinze .",
+      "faits": [
+        {
+          "q": "sept et huit ?",
+          "r": "quinze"
+        }
+      ]
+    },
+    {
+      "id": "A0800",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "huit et zéro ?",
+      "monde": "huit et zéro ? huit .",
+      "faits": [
+        {
+          "q": "huit et zéro ?",
+          "r": "huit"
+        }
+      ]
+    },
+    {
+      "id": "A0800-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien huit et zéro ?",
+      "monde": "huit et zéro ? huit .",
+      "faits": [
+        {
+          "q": "huit et zéro ?",
+          "r": "huit"
+        }
+      ]
+    },
+    {
+      "id": "A0801",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "huit et un ?",
+      "monde": "huit et un ? neuf .",
+      "faits": [
+        {
+          "q": "huit et un ?",
+          "r": "neuf"
+        }
+      ]
+    },
+    {
+      "id": "A0801-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien huit et un ?",
+      "monde": "huit et un ? neuf .",
+      "faits": [
+        {
+          "q": "huit et un ?",
+          "r": "neuf"
+        }
+      ]
+    },
+    {
+      "id": "A0802",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "huit et deux ?",
+      "monde": "huit et deux ? dix .",
+      "faits": [
+        {
+          "q": "huit et deux ?",
+          "r": "dix"
+        }
+      ]
+    },
+    {
+      "id": "A0803",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "huit et trois ?",
+      "monde": "huit et trois ? onze .",
+      "faits": [
+        {
+          "q": "huit et trois ?",
+          "r": "onze"
+        }
+      ]
+    },
+    {
+      "id": "A0803-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien huit et trois ?",
+      "monde": "huit et trois ? onze .",
+      "faits": [
+        {
+          "q": "huit et trois ?",
+          "r": "onze"
+        }
+      ]
+    },
+    {
+      "id": "A0804",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "huit et quatre ?",
+      "monde": "huit et quatre ? douze .",
+      "faits": [
+        {
+          "q": "huit et quatre ?",
+          "r": "douze"
+        }
+      ]
+    },
+    {
+      "id": "A0804-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien huit et quatre ?",
+      "monde": "huit et quatre ? douze .",
+      "faits": [
+        {
+          "q": "huit et quatre ?",
+          "r": "douze"
+        }
+      ]
+    },
+    {
+      "id": "A0805",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "huit et cinq ?",
+      "monde": "huit et cinq ? treize .",
+      "faits": [
+        {
+          "q": "huit et cinq ?",
+          "r": "treize"
+        }
+      ]
+    },
+    {
+      "id": "A0805-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien huit et cinq ?",
+      "monde": "huit et cinq ? treize .",
+      "faits": [
+        {
+          "q": "huit et cinq ?",
+          "r": "treize"
+        }
+      ]
+    },
+    {
+      "id": "A0806",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "huit et six ?",
+      "monde": "huit et six ? quatorze .",
+      "faits": [
+        {
+          "q": "huit et six ?",
+          "r": "quatorze"
+        }
+      ]
+    },
+    {
+      "id": "A0806-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien huit et six ?",
+      "monde": "huit et six ? quatorze .",
+      "faits": [
+        {
+          "q": "huit et six ?",
+          "r": "quatorze"
+        }
+      ]
+    },
+    {
+      "id": "A0807",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "huit et sept ?",
+      "monde": "huit et sept ? quinze .",
+      "faits": [
+        {
+          "q": "huit et sept ?",
+          "r": "quinze"
+        }
+      ]
+    },
+    {
+      "id": "A0808",
+      "zone": "A-qr",
+      "type": "somme",
+      "question_texte": "huit et huit ?",
+      "monde": "huit et huit ? seize .",
+      "faits": [
+        {
+          "q": "huit et huit ?",
+          "r": "seize"
+        }
+      ]
+    },
+    {
+      "id": "A0808-r",
+      "zone": "B-qr",
+      "type": "somme",
+      "question_texte": "combien huit et huit ?",
+      "monde": "huit et huit ? seize .",
+      "faits": [
+        {
+          "q": "huit et huit ?",
+          "r": "seize"
+        }
+      ]
+    },
+    {
+      "id": "Ss1",
+      "zone": "A-qr",
+      "type": "salutation",
+      "question_texte": "bonjour ?",
+      "monde": "bonjour ? bonjour ça va bien.",
+      "faits": [
+        {
+          "q": "bonjour ?",
+          "r": "bonjour ça va bien."
+        }
+      ]
+    },
+    {
+      "id": "Ss2",
+      "zone": "A-qr",
+      "type": "salutation",
+      "question_texte": "salut ?",
+      "monde": "salut ? salut comment va le chat.",
+      "faits": [
+        {
+          "q": "salut ?",
+          "r": "salut comment va le chat."
+        }
+      ]
+    },
+    {
+      "id": "Ss3",
+      "zone": "A-qr",
+      "type": "salutation",
+      "question_texte": "ça va ?",
+      "monde": "ça va ? ça va bien.",
+      "faits": [
+        {
+          "q": "ça va ?",
+          "r": "ça va bien."
+        }
+      ]
+    },
+    {
+      "id": "Ss4",
+      "zone": "A-qr",
+      "type": "salutation",
+      "question_texte": "comment va le chat ?",
+      "monde": "comment va le chat ? le chat est calme.",
+      "faits": [
+        {
+          "q": "comment va le chat ?",
+          "r": "le chat est calme."
+        }
+      ]
+    },
+    {
+      "id": "Ss5",
+      "zone": "A-qr",
+      "type": "salutation",
+      "question_texte": "comment va tu ?",
+      "monde": "comment va tu ? je suis bien.",
+      "faits": [
+        {
+          "q": "comment va tu ?",
+          "r": "je suis bien."
+        }
+      ]
+    },
+    {
+      "id": "Ss6",
+      "zone": "A-qr",
+      "type": "salutation",
+      "question_texte": "qui est là. ?",
+      "monde": "qui est là. ? je suis ici.",
+      "faits": [
+        {
+          "q": "qui est là. ?",
+          "r": "je suis ici."
+        }
+      ]
+    },
+    {
+      "id": "R-licorne",
+      "zone": "refus",
+      "type": "hors_savoir",
+      "question_texte": "où est la licorne ?",
+      "monde": "",
+      "faits": []
+    },
+    {
+      "id": "R-dragon",
+      "zone": "refus",
+      "type": "hors_savoir",
+      "question_texte": "où est le dragon ?",
+      "monde": "",
+      "faits": []
+    },
+    {
+      "id": "R-danse",
+      "zone": "refus",
+      "type": "hors_savoir",
+      "question_texte": "qui danse sous la table. ?",
+      "monde": "",
+      "faits": []
+    },
+    {
+      "id": "R-fusee",
+      "zone": "refus",
+      "type": "hors_savoir",
+      "question_texte": "où est la fusee ?",
+      "monde": "",
+      "faits": []
+    }
+  ]
+}

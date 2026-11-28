@@ -38,6 +38,16 @@ TACHES = {
     "moteur": "arithmetique de regle (jamais vue / hybride)",
     "retention": "retention du pose sous vie (900 pas)",
     "rejeu_varie": "retention du pose sous vie (rejeu varie contre identique)",
+    # -- S23 : le compteur de conversation, et lui seul -------------------
+    "continuation": "continuation (S22, decisions argmax + logits)",
+    "conversation": "conversation (question -> reponse, paires tenues a part)",
+    "A_qr_copie": "conversation (A-qr, question exacte copiee)",
+    "A_qr_hors_copie": "conversation (A-qr, entite tenue : refus attendu)",
+    "B_qr": "conversation (B-qr, reformulation jamais vue)",
+    "refus": "conversation (hors couverture : refus correct)",
+    "tete_seule": "conversation (tete seule, sans copie ni regle)",
+    "oracle": "professeur de reponses (accord avec le monde, 298 questions)",
+    "temoin_B_seed1": "temoin B/seed1, cerveau de meme taille sans la tache",
 }
 
 

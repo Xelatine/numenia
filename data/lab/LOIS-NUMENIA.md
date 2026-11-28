@@ -276,3 +276,62 @@ registre — les deux ne peuvent pas diverger.
 compteur de continuation à un compteur de conversation. Déclarer une régression
 parce qu'un chiffre d'une autre tâche est plus bas. Retirer un chiffre d'une
 tâche parce qu'un autre chiffre, plus flatteur, existe.
+
+---
+
+## Loi 8 — un savoir transmis ne devient une compétence que si la tâche a été vécue
+
+**Énoncé.** Posséder les faits ne suffit pas à savoir s'en servir : une
+compétence n'apparaît que si la **tâche elle-même** a été vécue, avec sa forme
+d'entrée, sa forme de sortie et son juge. Transmettre un savoir sans transmettre
+la tâche produit un système qui fait autre chose — et qui le fait très bien.
+
+**Preuve — S22 contre S23, même cerveau, même matériau, deux tâches.**
+
+| | S22 (continuation) | S23 (conversation) |
+|---|---|---|
+| ce qui est donné | un préfixe à continuer | une question étiquetée `[Q] ... [R]` |
+| ce qui est mesuré | 16 357 décisions argmax + logits | paires question → réponse, par zone |
+| résultat | **100 %** (copie exacte) | A-qr 100 % (copie) · B-qr 90,8 % · refus 100 % |
+| tête seule (les poids) | — | **11,0 %** en A-qr, **3,4 %** en B-qr |
+
+Le cerveau de S22 savait tout du corpus et ne savait pas répondre : personne ne
+lui avait donné la tâche. En S23, la tâche est vécue (flux `[Q]/[R]`) et la
+réponse est néanmoins portée par la table copiée et les règles énoncées, pas par
+les poids — la loi ne dit donc pas « il suffit de vivre la tâche », elle dit
+qu'on ne peut pas s'en passer.
+
+**Le code.** `scripts/lab/s23_corpus.py` (le flux `[Q]/[R]`),
+`scripts/lab/s23_cerveau.py` (`mesurer`, `juger` : chaque zone son chiffre, la
+route de chaque tour publiée).
+
+**Ce que la loi interdit.** Lire un 100 % de continuation comme « il sait
+répondre ». Croire qu'un savoir transmis est une compétence disponible.
+Attribuer à l'apprentissage ce qu'une règle énoncée a fait.
+
+---
+
+## Loi 9 — deux tâches, deux compteurs, jamais un chiffre unique
+
+**Énoncé.** Un projet qui change de tâche publie **un compteur par tâche**, en
+permanence, côte à côte. Aucun compteur n'est retiré parce qu'un autre est plus
+flatteur, et aucun n'est présenté comme mesurant l'autre. La loi 7 interdisait le
+chiffre sans tâche ; celle-ci interdit le **chiffre unique** qui résume des
+tâches différentes.
+
+**Preuve.** `data/lab/s23/COMPTOIR-S23.md` publie les deux lignes :
+
+| tâche | chiffre |
+|---|---|
+| continuation (S22) | 16 357 / 16 357 |
+| conversation (S23) | A-qr 100 % · B-qr 90,8 % · refus 100 % |
+
+Les deux sont vrais en même temps. Le second n'annule pas le premier ; le
+premier ne dispense pas du second.
+
+**Le code.** `scripts/lab/s23_comptoir.py`, qui **réutilise**
+`s22_comptoir.nommer_taches` au lieu de recopier la règle : une règle recopiée
+est une règle qui divergera.
+
+**Ce que la loi interdit.** Remplacer un compteur par un autre. Publier « 100 % »
+sans dire de quelle tâche. Retirer un chiffre antérieur devenu moins flatteur.

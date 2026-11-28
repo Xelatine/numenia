@@ -1,0 +1,81 @@
+{
+  "schema": "numenia.s23.comptoir/1",
+  "session": "S23",
+  "continuation": {
+    "reproduites": 16357,
+    "total": 16357,
+    "taux": 1.0,
+    "source": "S22 (data/lab/s22/moteur.json), inchange",
+    "tache": "continuation (S22, decisions argmax + logits)"
+  },
+  "conversation": {
+    "A_qr_copie": 1.0,
+    "A_qr_hors_copie": 1.0,
+    "B_qr": 0.9076,
+    "refus": 1.0,
+    "paires_tenues_a_part": 119,
+    "tache": "conversation (question -> reponse, paires tenues a part)"
+  },
+  "A_qr_copie": {
+    "taux": 1.0,
+    "n": 143,
+    "tache": "conversation (A-qr, question exacte copiee)"
+  },
+  "A_qr_hors_copie": {
+    "taux": 1.0,
+    "n": 32,
+    "tache": "conversation (A-qr, entite tenue : refus attendu)"
+  },
+  "B_qr": {
+    "taux": 0.9076,
+    "n": 119,
+    "tache": "conversation (B-qr, reformulation jamais vue)"
+  },
+  "refus": {
+    "taux": 1.0,
+    "n": 4,
+    "tache": "conversation (hors couverture : refus correct)"
+  },
+  "tete_seule": {
+    "taux": 0.1096,
+    "n": 143,
+    "tache": "conversation (tete seule, sans copie ni regle)"
+  },
+  "oracle": {
+    "modele": "Qwen2.5-0.5B-Instruct Q8_0 (mode reponse, S23)",
+    "mode": "reponse",
+    "concordance": {
+      "A-qr": {
+        "accord": 161,
+        "n": 175,
+        "taux": 0.92
+      },
+      "B-qr": {
+        "accord": 108,
+        "n": 119,
+        "taux": 0.9076
+      },
+      "refus": {
+        "accord": 0,
+        "n": 4,
+        "taux": 0.0
+      }
+    },
+    "entropie_moyenne": 1.8174,
+    "masse_couverte_moyenne": 0.4639,
+    "tache": "professeur de reponses (accord avec le monde, 298 questions)"
+  },
+  "professeur": {
+    "poids": 0,
+    "nature": "oracle de reponses : Qwen interroge, table figee"
+  },
+  "temoin_B_seed1": {
+    "disponible": true,
+    "fichier": "recipient_B_seed1.pt",
+    "n": 143,
+    "vocabulaire_temoin": 312,
+    "hors_vocabulaire": 0,
+    "exact": 0.0,
+    "tache": "temoin B/seed1, cerveau de meme taille sans la tache"
+  }
+}

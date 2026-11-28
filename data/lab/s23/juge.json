@@ -1,0 +1,1842 @@
+{
+  "schema": "numenia.s23.juge/1",
+  "oracle": {
+    "mode": "reponse",
+    "concordance": {
+      "A-qr": {
+        "accord": 161,
+        "n": 175,
+        "taux": 0.92
+      },
+      "B-qr": {
+        "accord": 108,
+        "n": 119,
+        "taux": 0.9076
+      },
+      "refus": {
+        "accord": 0,
+        "n": 4,
+        "taux": 0.0
+      }
+    },
+    "entropie_moyenne": 1.8174,
+    "masse_couverte_moyenne": 0.4639,
+    "inventions": 4
+  },
+  "banque": {
+    "questions": 143,
+    "reponses_distinctes": 55
+  },
+  "monde": {
+    "entites_vues": 18
+  },
+  "steps": 600,
+  "seeds": [
+    {
+      "A_qr_copie": {
+        "n": 143,
+        "exact_oracle": 1.0,
+        "exact_monde": 0.9161,
+        "par_zone": {
+          "A-qr/vue": {
+            "taux": 1.0,
+            "n": 143
+          }
+        },
+        "par_type": {
+          "A-qr/lieu": {
+            "taux": 1.0,
+            "n": 18
+          },
+          "A-qr/quand": {
+            "taux": 1.0,
+            "n": 18
+          },
+          "A-qr/qui": {
+            "taux": 1.0,
+            "n": 18
+          },
+          "A-qr/salutation": {
+            "taux": 1.0,
+            "n": 6
+          },
+          "A-qr/somme": {
+            "taux": 1.0,
+            "n": 65
+          },
+          "A-qr/verbe_lieu": {
+            "taux": 1.0,
+            "n": 18
+          }
+        },
+        "par_route": {
+          "copie": {
+            "taux": 1.0,
+            "n": 143
+          }
+        },
+        "echecs": []
+      },
+      "A_qr_hors_copie": {
+        "n": 32,
+        "exact_oracle": 1.0,
+        "exact_monde": 0.5,
+        "par_zone": {
+          "A-qr/tenue": {
+            "taux": 1.0,
+            "n": 32
+          }
+        },
+        "par_type": {
+          "A-qr/lieu": {
+            "taux": 1.0,
+            "n": 4
+          },
+          "A-qr/quand": {
+            "taux": 1.0,
+            "n": 4
+          },
+          "A-qr/qui": {
+            "taux": 1.0,
+            "n": 4
+          },
+          "A-qr/somme": {
+            "taux": 1.0,
+            "n": 16
+          },
+          "A-qr/verbe_lieu": {
+            "taux": 1.0,
+            "n": 4
+          }
+        },
+        "par_route": {
+          "regle": {
+            "taux": 1.0,
+            "n": 32
+          }
+        },
+        "echecs": []
+      },
+      "B_qr": {
+        "n": 119,
+        "exact_oracle": 0.9076,
+        "exact_monde": 1.0,
+        "par_zone": {
+          "B-qr/vue": {
+            "taux": 0.9076,
+            "n": 119
+          }
+        },
+        "par_type": {
+          "B-qr/lieu": {
+            "taux": 0.9444,
+            "n": 18
+          },
+          "B-qr/quand": {
+            "taux": 0.5556,
+            "n": 18
+          },
+          "B-qr/somme": {
+            "taux": 0.9846,
+            "n": 65
+          },
+          "B-qr/verbe_lieu": {
+            "taux": 0.9444,
+            "n": 18
+          }
+        },
+        "par_route": {
+          "regle": {
+            "taux": 0.9076,
+            "n": 119
+          }
+        },
+        "echecs": [
+          {
+            "id": "M01-quand-r",
+            "zone": "B-qr",
+            "type": "quand",
+            "question": "quand court la mère ?",
+            "attendu": "je ne sais pas",
+            "obtenu": "maintenant.",
+            "route": "regle",
+            "detail": "temps(la mère)"
+          },
+          {
+            "id": "M03-quand-r",
+            "zone": "B-qr",
+            "type": "quand",
+            "question": "quand mange la fille ?",
+            "attendu": "je ne sais pas",
+            "obtenu": "jamais.",
+            "route": "regle",
+            "detail": "temps(la fille)"
+          },
+          {
+            "id": "M05-quand-r",
+            "zone": "B-qr",
+            "type": "quand",
+            "question": "quand vole le garçon ?",
+            "attendu": "je ne sais pas",
+            "obtenu": "maintenant.",
+            "route": "regle",
+            "detail": "temps(le garçon)"
+          },
+          {
+            "id": "M07-lieu-r",
+            "zone": "B-qr",
+            "type": "lieu",
+            "question": "le loup est où ?",
+            "attendu": "je ne sais pas",
+            "obtenu": "dans la mer.",
+            "route": "regle",
+            "detail": "lieu(le loup)"
+          },
+          {
+            "id": "M07-verbe_lieu-r",
+            "zone": "B-qr",
+            "type": "verbe_lieu",
+            "question": "le loup regarde où ?",
+            "attendu": "je ne sais pas",
+            "obtenu": "dans la mer.",
+            "route": "regle",
+            "detail": "lieu_verbe(le loup)"
+          },
+          {
+            "id": "M07-quand-r",
+            "zone": "B-qr",
+            "type": "quand",
+            "question": "quand regarde le loup ?",
+            "attendu": "je ne sais pas",
+            "obtenu": "jamais.",
+            "route": "regle",
+            "detail": "temps(le loup)"
+          },
+          {
+            "id": "M13-quand-r",
+            "zone": "B-qr",
+            "type": "quand",
+            "question": "quand tombe la souris ?",
+            "attendu": "je ne sais pas",
+            "obtenu": "maintenant.",
+            "route": "regle",
+            "detail": "temps(la souris)"
+          },
+          {
+            "id": "M15-quand-r",
+            "zone": "B-qr",
+            "type": "quand",
+            "question": "quand crie le lapin ?",
+            "attendu": "je ne sais pas",
+            "obtenu": "jamais.",
+            "route": "regle",
+            "detail": "temps(le lapin)"
+          },
+          {
+            "id": "M17-quand-r",
+            "zone": "B-qr",
+            "type": "quand",
+            "question": "quand attend la femme ?",
+            "attendu": "je ne sais pas",
+            "obtenu": "maintenant.",
+            "route": "regle",
+            "detail": "temps(la femme)"
+          },
+          {
+            "id": "M21-quand-r",
+            "zone": "B-qr",
+            "type": "quand",
+            "question": "quand court la maîtresse ?",
+            "attendu": "je ne sais pas",
+            "obtenu": "maintenant.",
+            "route": "regle",
+            "detail": "temps(la maîtresse)"
+          },
+          {
+            "id": "A0002-r",
+            "zone": "B-qr",
+            "type": "somme",
+            "question": "combien zéro et deux ?",
+            "attendu": "je ne sais pas",
+            "obtenu": "deux",
+            "route": "regle",
+            "detail": "somme(zéro,deux)"
+          }
+        ]
+      },
+      "refus": {
+        "n": 4,
+        "exact_oracle": 1.0,
+        "exact_monde": 1.0,
+        "par_zone": {
+          "refus/refus": {
+            "taux": 1.0,
+            "n": 4
+          }
+        },
+        "par_type": {
+          "refus/hors_savoir": {
+            "taux": 1.0,
+            "n": 4
+          }
+        },
+        "par_route": {
+          "refus": {
+            "taux": 1.0,
+            "n": 4
+          }
+        },
+        "echecs": []
+      },
+      "tete_seule": {
+        "n": 143,
+        "exact_oracle": 0.1049,
+        "exact_monde": 0.1049,
+        "par_zone": {
+          "A-qr/vue": {
+            "taux": 0.1049,
+            "n": 143
+          }
+        },
+        "par_type": {
+          "A-qr/lieu": {
+            "taux": 0.3333,
+            "n": 18
+          },
+          "A-qr/quand": {
+            "taux": 0.0,
+            "n": 18
+          },
+          "A-qr/qui": {
+            "taux": 0.1111,
+            "n": 18
+          },
+          "A-qr/salutation": {
+            "taux": 0.1667,
+            "n": 6
+          },
+          "A-qr/somme": {
+            "taux": 0.0,
+            "n": 65
+          },
+          "A-qr/verbe_lieu": {
+            "taux": 0.3333,
+            "n": 18
+          }
+        },
+        "par_route": {
+          "tete": {
+            "taux": 0.1049,
+            "n": 143
+          }
+        },
+        "echecs": [
+          {
+            "id": "M00-qui",
+            "zone": "A-qr",
+            "type": "qui",
+            "question": "qui dort sous la table. ?",
+            "attendu": "le père.",
+            "obtenu": "le renard.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M00-quand",
+            "zone": "A-qr",
+            "type": "quand",
+            "question": "le père dort quand ?",
+            "attendu": "demain.",
+            "obtenu": "sous la table.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M01-qui",
+            "zone": "A-qr",
+            "type": "qui",
+            "question": "qui court dans le jardin. ?",
+            "attendu": "la mère.",
+            "obtenu": "la femme.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M01-quand",
+            "zone": "A-qr",
+            "type": "quand",
+            "question": "la mère court quand ?",
+            "attendu": "je ne sais pas",
+            "obtenu": "sous la table.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M02-lieu",
+            "zone": "A-qr",
+            "type": "lieu",
+            "question": "où est le chat ?",
+            "attendu": "dans la chambre.",
+            "obtenu": "dans le jardin.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M02-verbe_lieu",
+            "zone": "A-qr",
+            "type": "verbe_lieu",
+            "question": "où lit le chat ?",
+            "attendu": "dans la chambre.",
+            "obtenu": "dans la rivière.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M02-qui",
+            "zone": "A-qr",
+            "type": "qui",
+            "question": "qui lit dans la chambre. ?",
+            "attendu": "le chat.",
+            "obtenu": "le renard.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M02-quand",
+            "zone": "A-qr",
+            "type": "quand",
+            "question": "le chat lit quand ?",
+            "attendu": "hier.",
+            "obtenu": "sous la table.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M03-lieu",
+            "zone": "A-qr",
+            "type": "lieu",
+            "question": "où est la fille ?",
+            "attendu": "dans le village.",
+            "obtenu": "dans le jardin.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M03-verbe_lieu",
+            "zone": "A-qr",
+            "type": "verbe_lieu",
+            "question": "où mange la fille ?",
+            "attendu": "dans le village.",
+            "obtenu": "dans le jardin.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M03-qui",
+            "zone": "A-qr",
+            "type": "qui",
+            "question": "qui mange dans le village. ?",
+            "attendu": "la fille.",
+            "obtenu": "la femme.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M03-quand",
+            "zone": "A-qr",
+            "type": "quand",
+            "question": "la fille mange quand ?",
+            "attendu": "je ne sais pas",
+            "obtenu": "sous la table.",
+            "route": "tete",
+            "detail": null
+          }
+        ]
+      },
+      "tete_seule_B": {
+        "n": 119,
+        "exact_oracle": 0.042,
+        "exact_monde": 0.042,
+        "par_zone": {
+          "B-qr/vue": {
+            "taux": 0.042,
+            "n": 119
+          }
+        },
+        "par_type": {
+          "B-qr/lieu": {
+            "taux": 0.1111,
+            "n": 18
+          },
+          "B-qr/quand": {
+            "taux": 0.0,
+            "n": 18
+          },
+          "B-qr/somme": {
+            "taux": 0.0,
+            "n": 65
+          },
+          "B-qr/verbe_lieu": {
+            "taux": 0.1667,
+            "n": 18
+          }
+        },
+        "par_route": {
+          "tete": {
+            "taux": 0.042,
+            "n": 119
+          }
+        },
+        "echecs": [
+          {
+            "id": "M00-lieu-r",
+            "zone": "B-qr",
+            "type": "lieu",
+            "question": "le père est où ?",
+            "attendu": "sous la table.",
+            "obtenu": "dans la montagne.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M00-verbe_lieu-r",
+            "zone": "B-qr",
+            "type": "verbe_lieu",
+            "question": "le père dort où ?",
+            "attendu": "sous la table.",
+            "obtenu": "dans la montagne.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M00-quand-r",
+            "zone": "B-qr",
+            "type": "quand",
+            "question": "quand dort le père ?",
+            "attendu": "demain.",
+            "obtenu": "sous la table.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M01-lieu-r",
+            "zone": "B-qr",
+            "type": "lieu",
+            "question": "la mère est où ?",
+            "attendu": "dans le jardin.",
+            "obtenu": "dans la rivière.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M01-verbe_lieu-r",
+            "zone": "B-qr",
+            "type": "verbe_lieu",
+            "question": "la mère court où ?",
+            "attendu": "dans le jardin.",
+            "obtenu": "dans la rivière.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M01-quand-r",
+            "zone": "B-qr",
+            "type": "quand",
+            "question": "quand court la mère ?",
+            "attendu": "je ne sais pas",
+            "obtenu": "dans le jardin.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M02-lieu-r",
+            "zone": "B-qr",
+            "type": "lieu",
+            "question": "le chat est où ?",
+            "attendu": "dans la chambre.",
+            "obtenu": "dans la rivière.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M02-verbe_lieu-r",
+            "zone": "B-qr",
+            "type": "verbe_lieu",
+            "question": "le chat lit où ?",
+            "attendu": "dans la chambre.",
+            "obtenu": "dans la rivière.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M02-quand-r",
+            "zone": "B-qr",
+            "type": "quand",
+            "question": "quand lit le chat ?",
+            "attendu": "hier.",
+            "obtenu": "dans la rivière.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M03-lieu-r",
+            "zone": "B-qr",
+            "type": "lieu",
+            "question": "la fille est où ?",
+            "attendu": "dans le village.",
+            "obtenu": "dans la rivière.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M03-verbe_lieu-r",
+            "zone": "B-qr",
+            "type": "verbe_lieu",
+            "question": "la fille mange où ?",
+            "attendu": "dans le village.",
+            "obtenu": "dans la rivière.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M03-quand-r",
+            "zone": "B-qr",
+            "type": "quand",
+            "question": "quand mange la fille ?",
+            "attendu": "je ne sais pas",
+            "obtenu": "dans le jardin.",
+            "route": "tete",
+            "detail": null
+          }
+        ]
+      },
+      "usage": {
+        "copie": 143,
+        "regle": 151,
+        "refus": 4,
+        "tete": 262
+      },
+      "seed": 1,
+      "best_step": 600
+    },
+    {
+      "A_qr_copie": {
+        "n": 143,
+        "exact_oracle": 1.0,
+        "exact_monde": 0.9161,
+        "par_zone": {
+          "A-qr/vue": {
+            "taux": 1.0,
+            "n": 143
+          }
+        },
+        "par_type": {
+          "A-qr/lieu": {
+            "taux": 1.0,
+            "n": 18
+          },
+          "A-qr/quand": {
+            "taux": 1.0,
+            "n": 18
+          },
+          "A-qr/qui": {
+            "taux": 1.0,
+            "n": 18
+          },
+          "A-qr/salutation": {
+            "taux": 1.0,
+            "n": 6
+          },
+          "A-qr/somme": {
+            "taux": 1.0,
+            "n": 65
+          },
+          "A-qr/verbe_lieu": {
+            "taux": 1.0,
+            "n": 18
+          }
+        },
+        "par_route": {
+          "copie": {
+            "taux": 1.0,
+            "n": 143
+          }
+        },
+        "echecs": []
+      },
+      "A_qr_hors_copie": {
+        "n": 32,
+        "exact_oracle": 1.0,
+        "exact_monde": 0.5,
+        "par_zone": {
+          "A-qr/tenue": {
+            "taux": 1.0,
+            "n": 32
+          }
+        },
+        "par_type": {
+          "A-qr/lieu": {
+            "taux": 1.0,
+            "n": 4
+          },
+          "A-qr/quand": {
+            "taux": 1.0,
+            "n": 4
+          },
+          "A-qr/qui": {
+            "taux": 1.0,
+            "n": 4
+          },
+          "A-qr/somme": {
+            "taux": 1.0,
+            "n": 16
+          },
+          "A-qr/verbe_lieu": {
+            "taux": 1.0,
+            "n": 4
+          }
+        },
+        "par_route": {
+          "regle": {
+            "taux": 1.0,
+            "n": 32
+          }
+        },
+        "echecs": []
+      },
+      "B_qr": {
+        "n": 119,
+        "exact_oracle": 0.9076,
+        "exact_monde": 1.0,
+        "par_zone": {
+          "B-qr/vue": {
+            "taux": 0.9076,
+            "n": 119
+          }
+        },
+        "par_type": {
+          "B-qr/lieu": {
+            "taux": 0.9444,
+            "n": 18
+          },
+          "B-qr/quand": {
+            "taux": 0.5556,
+            "n": 18
+          },
+          "B-qr/somme": {
+            "taux": 0.9846,
+            "n": 65
+          },
+          "B-qr/verbe_lieu": {
+            "taux": 0.9444,
+            "n": 18
+          }
+        },
+        "par_route": {
+          "regle": {
+            "taux": 0.9076,
+            "n": 119
+          }
+        },
+        "echecs": [
+          {
+            "id": "M01-quand-r",
+            "zone": "B-qr",
+            "type": "quand",
+            "question": "quand court la mère ?",
+            "attendu": "je ne sais pas",
+            "obtenu": "maintenant.",
+            "route": "regle",
+            "detail": "temps(la mère)"
+          },
+          {
+            "id": "M03-quand-r",
+            "zone": "B-qr",
+            "type": "quand",
+            "question": "quand mange la fille ?",
+            "attendu": "je ne sais pas",
+            "obtenu": "jamais.",
+            "route": "regle",
+            "detail": "temps(la fille)"
+          },
+          {
+            "id": "M05-quand-r",
+            "zone": "B-qr",
+            "type": "quand",
+            "question": "quand vole le garçon ?",
+            "attendu": "je ne sais pas",
+            "obtenu": "maintenant.",
+            "route": "regle",
+            "detail": "temps(le garçon)"
+          },
+          {
+            "id": "M07-lieu-r",
+            "zone": "B-qr",
+            "type": "lieu",
+            "question": "le loup est où ?",
+            "attendu": "je ne sais pas",
+            "obtenu": "dans la mer.",
+            "route": "regle",
+            "detail": "lieu(le loup)"
+          },
+          {
+            "id": "M07-verbe_lieu-r",
+            "zone": "B-qr",
+            "type": "verbe_lieu",
+            "question": "le loup regarde où ?",
+            "attendu": "je ne sais pas",
+            "obtenu": "dans la mer.",
+            "route": "regle",
+            "detail": "lieu_verbe(le loup)"
+          },
+          {
+            "id": "M07-quand-r",
+            "zone": "B-qr",
+            "type": "quand",
+            "question": "quand regarde le loup ?",
+            "attendu": "je ne sais pas",
+            "obtenu": "jamais.",
+            "route": "regle",
+            "detail": "temps(le loup)"
+          },
+          {
+            "id": "M13-quand-r",
+            "zone": "B-qr",
+            "type": "quand",
+            "question": "quand tombe la souris ?",
+            "attendu": "je ne sais pas",
+            "obtenu": "maintenant.",
+            "route": "regle",
+            "detail": "temps(la souris)"
+          },
+          {
+            "id": "M15-quand-r",
+            "zone": "B-qr",
+            "type": "quand",
+            "question": "quand crie le lapin ?",
+            "attendu": "je ne sais pas",
+            "obtenu": "jamais.",
+            "route": "regle",
+            "detail": "temps(le lapin)"
+          },
+          {
+            "id": "M17-quand-r",
+            "zone": "B-qr",
+            "type": "quand",
+            "question": "quand attend la femme ?",
+            "attendu": "je ne sais pas",
+            "obtenu": "maintenant.",
+            "route": "regle",
+            "detail": "temps(la femme)"
+          },
+          {
+            "id": "M21-quand-r",
+            "zone": "B-qr",
+            "type": "quand",
+            "question": "quand court la maîtresse ?",
+            "attendu": "je ne sais pas",
+            "obtenu": "maintenant.",
+            "route": "regle",
+            "detail": "temps(la maîtresse)"
+          },
+          {
+            "id": "A0002-r",
+            "zone": "B-qr",
+            "type": "somme",
+            "question": "combien zéro et deux ?",
+            "attendu": "je ne sais pas",
+            "obtenu": "deux",
+            "route": "regle",
+            "detail": "somme(zéro,deux)"
+          }
+        ]
+      },
+      "refus": {
+        "n": 4,
+        "exact_oracle": 1.0,
+        "exact_monde": 1.0,
+        "par_zone": {
+          "refus/refus": {
+            "taux": 1.0,
+            "n": 4
+          }
+        },
+        "par_type": {
+          "refus/hors_savoir": {
+            "taux": 1.0,
+            "n": 4
+          }
+        },
+        "par_route": {
+          "refus": {
+            "taux": 1.0,
+            "n": 4
+          }
+        },
+        "echecs": []
+      },
+      "tete_seule": {
+        "n": 143,
+        "exact_oracle": 0.0909,
+        "exact_monde": 0.0909,
+        "par_zone": {
+          "A-qr/vue": {
+            "taux": 0.0909,
+            "n": 143
+          }
+        },
+        "par_type": {
+          "A-qr/lieu": {
+            "taux": 0.3333,
+            "n": 18
+          },
+          "A-qr/quand": {
+            "taux": 0.0,
+            "n": 18
+          },
+          "A-qr/qui": {
+            "taux": 0.0556,
+            "n": 18
+          },
+          "A-qr/salutation": {
+            "taux": 0.1667,
+            "n": 6
+          },
+          "A-qr/somme": {
+            "taux": 0.0,
+            "n": 65
+          },
+          "A-qr/verbe_lieu": {
+            "taux": 0.2778,
+            "n": 18
+          }
+        },
+        "par_route": {
+          "tete": {
+            "taux": 0.0909,
+            "n": 143
+          }
+        },
+        "echecs": [
+          {
+            "id": "M00-verbe_lieu",
+            "zone": "A-qr",
+            "type": "verbe_lieu",
+            "question": "où dort le père ?",
+            "attendu": "sous la table.",
+            "obtenu": "sous la montagne.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M00-qui",
+            "zone": "A-qr",
+            "type": "qui",
+            "question": "qui dort sous la table. ?",
+            "attendu": "le père.",
+            "obtenu": "le médecin.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M00-quand",
+            "zone": "A-qr",
+            "type": "quand",
+            "question": "le père dort quand ?",
+            "attendu": "demain.",
+            "obtenu": "sous la table.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M01-qui",
+            "zone": "A-qr",
+            "type": "qui",
+            "question": "qui court dans le jardin. ?",
+            "attendu": "la mère.",
+            "obtenu": "la table.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M01-quand",
+            "zone": "A-qr",
+            "type": "quand",
+            "question": "la mère court quand ?",
+            "attendu": "je ne sais pas",
+            "obtenu": "sous la table.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M02-lieu",
+            "zone": "A-qr",
+            "type": "lieu",
+            "question": "où est le chat ?",
+            "attendu": "dans la chambre.",
+            "obtenu": "dans la forêt.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M02-verbe_lieu",
+            "zone": "A-qr",
+            "type": "verbe_lieu",
+            "question": "où lit le chat ?",
+            "attendu": "dans la chambre.",
+            "obtenu": "dans la rivière.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M02-qui",
+            "zone": "A-qr",
+            "type": "qui",
+            "question": "qui lit dans la chambre. ?",
+            "attendu": "le chat.",
+            "obtenu": "le chat est calme.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M02-quand",
+            "zone": "A-qr",
+            "type": "quand",
+            "question": "le chat lit quand ?",
+            "attendu": "hier.",
+            "obtenu": "sous la table.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M03-lieu",
+            "zone": "A-qr",
+            "type": "lieu",
+            "question": "où est la fille ?",
+            "attendu": "dans le village.",
+            "obtenu": "dans le jardin.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M03-verbe_lieu",
+            "zone": "A-qr",
+            "type": "verbe_lieu",
+            "question": "où mange la fille ?",
+            "attendu": "dans le village.",
+            "obtenu": "dans le jardin.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M03-qui",
+            "zone": "A-qr",
+            "type": "qui",
+            "question": "qui mange dans le village. ?",
+            "attendu": "la fille.",
+            "obtenu": "la table.",
+            "route": "tete",
+            "detail": null
+          }
+        ]
+      },
+      "tete_seule_B": {
+        "n": 119,
+        "exact_oracle": 0.0084,
+        "exact_monde": 0.0084,
+        "par_zone": {
+          "B-qr/vue": {
+            "taux": 0.0084,
+            "n": 119
+          }
+        },
+        "par_type": {
+          "B-qr/lieu": {
+            "taux": 0.0,
+            "n": 18
+          },
+          "B-qr/quand": {
+            "taux": 0.0,
+            "n": 18
+          },
+          "B-qr/somme": {
+            "taux": 0.0,
+            "n": 65
+          },
+          "B-qr/verbe_lieu": {
+            "taux": 0.0556,
+            "n": 18
+          }
+        },
+        "par_route": {
+          "tete": {
+            "taux": 0.0084,
+            "n": 119
+          }
+        },
+        "echecs": [
+          {
+            "id": "M00-lieu-r",
+            "zone": "B-qr",
+            "type": "lieu",
+            "question": "le père est où ?",
+            "attendu": "sous la table.",
+            "obtenu": "le chat est calme.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M00-verbe_lieu-r",
+            "zone": "B-qr",
+            "type": "verbe_lieu",
+            "question": "le père dort où ?",
+            "attendu": "sous la table.",
+            "obtenu": "le chat est calme.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M00-quand-r",
+            "zone": "B-qr",
+            "type": "quand",
+            "question": "quand dort le père ?",
+            "attendu": "demain.",
+            "obtenu": "quand [Q] le chat dort quand ?",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M01-lieu-r",
+            "zone": "B-qr",
+            "type": "lieu",
+            "question": "la mère est où ?",
+            "attendu": "dans le jardin.",
+            "obtenu": "le chat est calme.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M01-verbe_lieu-r",
+            "zone": "B-qr",
+            "type": "verbe_lieu",
+            "question": "la mère court où ?",
+            "attendu": "dans le jardin.",
+            "obtenu": "le chat est calme.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M01-quand-r",
+            "zone": "B-qr",
+            "type": "quand",
+            "question": "quand court la mère ?",
+            "attendu": "je ne sais pas",
+            "obtenu": "dans le jardin.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M02-lieu-r",
+            "zone": "B-qr",
+            "type": "lieu",
+            "question": "le chat est où ?",
+            "attendu": "dans la chambre.",
+            "obtenu": "le médecin.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M02-verbe_lieu-r",
+            "zone": "B-qr",
+            "type": "verbe_lieu",
+            "question": "le chat lit où ?",
+            "attendu": "dans la chambre.",
+            "obtenu": "le chat est calme.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M02-quand-r",
+            "zone": "B-qr",
+            "type": "quand",
+            "question": "quand lit le chat ?",
+            "attendu": "hier.",
+            "obtenu": "le chat est calme.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M03-lieu-r",
+            "zone": "B-qr",
+            "type": "lieu",
+            "question": "la fille est où ?",
+            "attendu": "dans le village.",
+            "obtenu": "le médecin.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M03-verbe_lieu-r",
+            "zone": "B-qr",
+            "type": "verbe_lieu",
+            "question": "la fille mange où ?",
+            "attendu": "dans le village.",
+            "obtenu": "le médecin.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M03-quand-r",
+            "zone": "B-qr",
+            "type": "quand",
+            "question": "quand mange la fille ?",
+            "attendu": "je ne sais pas",
+            "obtenu": "sous la table.",
+            "route": "tete",
+            "detail": null
+          }
+        ]
+      },
+      "usage": {
+        "copie": 143,
+        "regle": 151,
+        "refus": 4,
+        "tete": 262
+      },
+      "seed": 2,
+      "best_step": 600
+    },
+    {
+      "A_qr_copie": {
+        "n": 143,
+        "exact_oracle": 1.0,
+        "exact_monde": 0.9161,
+        "par_zone": {
+          "A-qr/vue": {
+            "taux": 1.0,
+            "n": 143
+          }
+        },
+        "par_type": {
+          "A-qr/lieu": {
+            "taux": 1.0,
+            "n": 18
+          },
+          "A-qr/quand": {
+            "taux": 1.0,
+            "n": 18
+          },
+          "A-qr/qui": {
+            "taux": 1.0,
+            "n": 18
+          },
+          "A-qr/salutation": {
+            "taux": 1.0,
+            "n": 6
+          },
+          "A-qr/somme": {
+            "taux": 1.0,
+            "n": 65
+          },
+          "A-qr/verbe_lieu": {
+            "taux": 1.0,
+            "n": 18
+          }
+        },
+        "par_route": {
+          "copie": {
+            "taux": 1.0,
+            "n": 143
+          }
+        },
+        "echecs": []
+      },
+      "A_qr_hors_copie": {
+        "n": 32,
+        "exact_oracle": 1.0,
+        "exact_monde": 0.5,
+        "par_zone": {
+          "A-qr/tenue": {
+            "taux": 1.0,
+            "n": 32
+          }
+        },
+        "par_type": {
+          "A-qr/lieu": {
+            "taux": 1.0,
+            "n": 4
+          },
+          "A-qr/quand": {
+            "taux": 1.0,
+            "n": 4
+          },
+          "A-qr/qui": {
+            "taux": 1.0,
+            "n": 4
+          },
+          "A-qr/somme": {
+            "taux": 1.0,
+            "n": 16
+          },
+          "A-qr/verbe_lieu": {
+            "taux": 1.0,
+            "n": 4
+          }
+        },
+        "par_route": {
+          "regle": {
+            "taux": 1.0,
+            "n": 32
+          }
+        },
+        "echecs": []
+      },
+      "B_qr": {
+        "n": 119,
+        "exact_oracle": 0.9076,
+        "exact_monde": 1.0,
+        "par_zone": {
+          "B-qr/vue": {
+            "taux": 0.9076,
+            "n": 119
+          }
+        },
+        "par_type": {
+          "B-qr/lieu": {
+            "taux": 0.9444,
+            "n": 18
+          },
+          "B-qr/quand": {
+            "taux": 0.5556,
+            "n": 18
+          },
+          "B-qr/somme": {
+            "taux": 0.9846,
+            "n": 65
+          },
+          "B-qr/verbe_lieu": {
+            "taux": 0.9444,
+            "n": 18
+          }
+        },
+        "par_route": {
+          "regle": {
+            "taux": 0.9076,
+            "n": 119
+          }
+        },
+        "echecs": [
+          {
+            "id": "M01-quand-r",
+            "zone": "B-qr",
+            "type": "quand",
+            "question": "quand court la mère ?",
+            "attendu": "je ne sais pas",
+            "obtenu": "maintenant.",
+            "route": "regle",
+            "detail": "temps(la mère)"
+          },
+          {
+            "id": "M03-quand-r",
+            "zone": "B-qr",
+            "type": "quand",
+            "question": "quand mange la fille ?",
+            "attendu": "je ne sais pas",
+            "obtenu": "jamais.",
+            "route": "regle",
+            "detail": "temps(la fille)"
+          },
+          {
+            "id": "M05-quand-r",
+            "zone": "B-qr",
+            "type": "quand",
+            "question": "quand vole le garçon ?",
+            "attendu": "je ne sais pas",
+            "obtenu": "maintenant.",
+            "route": "regle",
+            "detail": "temps(le garçon)"
+          },
+          {
+            "id": "M07-lieu-r",
+            "zone": "B-qr",
+            "type": "lieu",
+            "question": "le loup est où ?",
+            "attendu": "je ne sais pas",
+            "obtenu": "dans la mer.",
+            "route": "regle",
+            "detail": "lieu(le loup)"
+          },
+          {
+            "id": "M07-verbe_lieu-r",
+            "zone": "B-qr",
+            "type": "verbe_lieu",
+            "question": "le loup regarde où ?",
+            "attendu": "je ne sais pas",
+            "obtenu": "dans la mer.",
+            "route": "regle",
+            "detail": "lieu_verbe(le loup)"
+          },
+          {
+            "id": "M07-quand-r",
+            "zone": "B-qr",
+            "type": "quand",
+            "question": "quand regarde le loup ?",
+            "attendu": "je ne sais pas",
+            "obtenu": "jamais.",
+            "route": "regle",
+            "detail": "temps(le loup)"
+          },
+          {
+            "id": "M13-quand-r",
+            "zone": "B-qr",
+            "type": "quand",
+            "question": "quand tombe la souris ?",
+            "attendu": "je ne sais pas",
+            "obtenu": "maintenant.",
+            "route": "regle",
+            "detail": "temps(la souris)"
+          },
+          {
+            "id": "M15-quand-r",
+            "zone": "B-qr",
+            "type": "quand",
+            "question": "quand crie le lapin ?",
+            "attendu": "je ne sais pas",
+            "obtenu": "jamais.",
+            "route": "regle",
+            "detail": "temps(le lapin)"
+          },
+          {
+            "id": "M17-quand-r",
+            "zone": "B-qr",
+            "type": "quand",
+            "question": "quand attend la femme ?",
+            "attendu": "je ne sais pas",
+            "obtenu": "maintenant.",
+            "route": "regle",
+            "detail": "temps(la femme)"
+          },
+          {
+            "id": "M21-quand-r",
+            "zone": "B-qr",
+            "type": "quand",
+            "question": "quand court la maîtresse ?",
+            "attendu": "je ne sais pas",
+            "obtenu": "maintenant.",
+            "route": "regle",
+            "detail": "temps(la maîtresse)"
+          },
+          {
+            "id": "A0002-r",
+            "zone": "B-qr",
+            "type": "somme",
+            "question": "combien zéro et deux ?",
+            "attendu": "je ne sais pas",
+            "obtenu": "deux",
+            "route": "regle",
+            "detail": "somme(zéro,deux)"
+          }
+        ]
+      },
+      "refus": {
+        "n": 4,
+        "exact_oracle": 1.0,
+        "exact_monde": 1.0,
+        "par_zone": {
+          "refus/refus": {
+            "taux": 1.0,
+            "n": 4
+          }
+        },
+        "par_type": {
+          "refus/hors_savoir": {
+            "taux": 1.0,
+            "n": 4
+          }
+        },
+        "par_route": {
+          "refus": {
+            "taux": 1.0,
+            "n": 4
+          }
+        },
+        "echecs": []
+      },
+      "tete_seule": {
+        "n": 143,
+        "exact_oracle": 0.1329,
+        "exact_monde": 0.1329,
+        "par_zone": {
+          "A-qr/vue": {
+            "taux": 0.1329,
+            "n": 143
+          }
+        },
+        "par_type": {
+          "A-qr/lieu": {
+            "taux": 0.5,
+            "n": 18
+          },
+          "A-qr/quand": {
+            "taux": 0.0,
+            "n": 18
+          },
+          "A-qr/qui": {
+            "taux": 0.0556,
+            "n": 18
+          },
+          "A-qr/salutation": {
+            "taux": 0.1667,
+            "n": 6
+          },
+          "A-qr/somme": {
+            "taux": 0.0,
+            "n": 65
+          },
+          "A-qr/verbe_lieu": {
+            "taux": 0.4444,
+            "n": 18
+          }
+        },
+        "par_route": {
+          "tete": {
+            "taux": 0.1329,
+            "n": 143
+          }
+        },
+        "echecs": [
+          {
+            "id": "M00-qui",
+            "zone": "A-qr",
+            "type": "qui",
+            "question": "qui dort sous la table. ?",
+            "attendu": "le père.",
+            "obtenu": "le chat.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M00-quand",
+            "zone": "A-qr",
+            "type": "quand",
+            "question": "le père dort quand ?",
+            "attendu": "demain.",
+            "obtenu": "sous la table.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M01-verbe_lieu",
+            "zone": "A-qr",
+            "type": "verbe_lieu",
+            "question": "où court la mère ?",
+            "attendu": "dans le jardin.",
+            "obtenu": "dans le village.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M01-qui",
+            "zone": "A-qr",
+            "type": "qui",
+            "question": "qui court dans le jardin. ?",
+            "attendu": "la mère.",
+            "obtenu": "la [Q] la maîtresse court quand ?",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M01-quand",
+            "zone": "A-qr",
+            "type": "quand",
+            "question": "la mère court quand ?",
+            "attendu": "je ne sais pas",
+            "obtenu": "sous la table.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M02-lieu",
+            "zone": "A-qr",
+            "type": "lieu",
+            "question": "où est le chat ?",
+            "attendu": "dans la chambre.",
+            "obtenu": "dans la rivière.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M02-verbe_lieu",
+            "zone": "A-qr",
+            "type": "verbe_lieu",
+            "question": "où lit le chat ?",
+            "attendu": "dans la chambre.",
+            "obtenu": "dans la rivière.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M02-quand",
+            "zone": "A-qr",
+            "type": "quand",
+            "question": "le chat lit quand ?",
+            "attendu": "hier.",
+            "obtenu": "sous la table.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M03-qui",
+            "zone": "A-qr",
+            "type": "qui",
+            "question": "qui mange dans le village. ?",
+            "attendu": "la fille.",
+            "obtenu": "la [Q] la montagne.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M03-quand",
+            "zone": "A-qr",
+            "type": "quand",
+            "question": "la fille mange quand ?",
+            "attendu": "je ne sais pas",
+            "obtenu": "sous la table.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M05-lieu",
+            "zone": "A-qr",
+            "type": "lieu",
+            "question": "où est le garçon ?",
+            "attendu": "dans la forêt.",
+            "obtenu": "dans la rivière.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M05-verbe_lieu",
+            "zone": "A-qr",
+            "type": "verbe_lieu",
+            "question": "où vole le garçon ?",
+            "attendu": "dans la forêt.",
+            "obtenu": "dans la rivière.",
+            "route": "tete",
+            "detail": null
+          }
+        ]
+      },
+      "tete_seule_B": {
+        "n": 119,
+        "exact_oracle": 0.0504,
+        "exact_monde": 0.0504,
+        "par_zone": {
+          "B-qr/vue": {
+            "taux": 0.0504,
+            "n": 119
+          }
+        },
+        "par_type": {
+          "B-qr/lieu": {
+            "taux": 0.0556,
+            "n": 18
+          },
+          "B-qr/quand": {
+            "taux": 0.0,
+            "n": 18
+          },
+          "B-qr/somme": {
+            "taux": 0.0,
+            "n": 65
+          },
+          "B-qr/verbe_lieu": {
+            "taux": 0.2778,
+            "n": 18
+          }
+        },
+        "par_route": {
+          "tete": {
+            "taux": 0.0504,
+            "n": 119
+          }
+        },
+        "echecs": [
+          {
+            "id": "M00-lieu-r",
+            "zone": "B-qr",
+            "type": "lieu",
+            "question": "le père est où ?",
+            "attendu": "sous la table.",
+            "obtenu": "la table.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M00-verbe_lieu-r",
+            "zone": "B-qr",
+            "type": "verbe_lieu",
+            "question": "le père dort où ?",
+            "attendu": "sous la table.",
+            "obtenu": "dans la rivière.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M00-quand-r",
+            "zone": "B-qr",
+            "type": "quand",
+            "question": "quand dort le père ?",
+            "attendu": "demain.",
+            "obtenu": "sous la table.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M01-lieu-r",
+            "zone": "B-qr",
+            "type": "lieu",
+            "question": "la mère est où ?",
+            "attendu": "dans le jardin.",
+            "obtenu": "la table.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M01-verbe_lieu-r",
+            "zone": "B-qr",
+            "type": "verbe_lieu",
+            "question": "la mère court où ?",
+            "attendu": "dans le jardin.",
+            "obtenu": "dans la rivière.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M01-quand-r",
+            "zone": "B-qr",
+            "type": "quand",
+            "question": "quand court la mère ?",
+            "attendu": "je ne sais pas",
+            "obtenu": "dans la rivière.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M02-lieu-r",
+            "zone": "B-qr",
+            "type": "lieu",
+            "question": "le chat est où ?",
+            "attendu": "dans la chambre.",
+            "obtenu": "la table.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M02-verbe_lieu-r",
+            "zone": "B-qr",
+            "type": "verbe_lieu",
+            "question": "le chat lit où ?",
+            "attendu": "dans la chambre.",
+            "obtenu": "dans la rivière.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M02-quand-r",
+            "zone": "B-qr",
+            "type": "quand",
+            "question": "quand lit le chat ?",
+            "attendu": "hier.",
+            "obtenu": "dans la rivière.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M03-lieu-r",
+            "zone": "B-qr",
+            "type": "lieu",
+            "question": "la fille est où ?",
+            "attendu": "dans le village.",
+            "obtenu": "la table.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M03-verbe_lieu-r",
+            "zone": "B-qr",
+            "type": "verbe_lieu",
+            "question": "la fille mange où ?",
+            "attendu": "dans le village.",
+            "obtenu": "dans la rivière.",
+            "route": "tete",
+            "detail": null
+          },
+          {
+            "id": "M03-quand-r",
+            "zone": "B-qr",
+            "type": "quand",
+            "question": "quand mange la fille ?",
+            "attendu": "je ne sais pas",
+            "obtenu": "dans le village.",
+            "route": "tete",
+            "detail": null
+          }
+        ]
+      },
+      "usage": {
+        "copie": 143,
+        "regle": 151,
+        "refus": 4,
+        "tete": 262
+      },
+      "seed": 3,
+      "best_step": 600
+    }
+  ],
+  "resume": {
+    "A_qr_copie": 1.0,
+    "A_qr_hors_copie": 1.0,
+    "B_qr": 0.9076,
+    "refus": 1.0,
+    "tete_seule": 0.1096,
+    "tete_seule_B": 0.0336,
+    "exact_monde_A": 0.9161,
+    "exact_monde_B": 1.0,
+    "par_semence": [
+      {
+        "seed": 1,
+        "A_qr_copie": 1.0,
+        "B_qr": 0.9076,
+        "refus": 1.0
+      },
+      {
+        "seed": 2,
+        "A_qr_copie": 1.0,
+        "B_qr": 0.9076,
+        "refus": 1.0
+      },
+      {
+        "seed": 3,
+        "A_qr_copie": 1.0,
+        "B_qr": 0.9076,
+        "refus": 1.0
+      }
+    ]
+  },
+  "temoin_B_seed1": {
+    "disponible": true,
+    "fichier": "recipient_B_seed1.pt",
+    "n": 143,
+    "vocabulaire_temoin": 312,
+    "hors_vocabulaire": 0,
+    "exact": 0.0
+  },
+  "criteres": {
+    "criteres_du_professeur": "A-qr exact et B-qr generalise et refus correct",
+    "A_qr_copie_est_une_copie": true,
+    "lecture": "A-qr 143/143 copie, B-qr 108/119 reformule, refus 4/4 ; tete seule 16/143",
+    "compteurs_separes": "le 100 % de continuation (S22) et ce compteur de conversation sont deux compteurs distincts ; aucun ne remplace l'autre"
+  },
+  "secondes": 862.9
+}
