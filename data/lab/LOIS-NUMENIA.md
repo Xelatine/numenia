@@ -240,3 +240,39 @@ est vrai pour un matériau.
 
 **Le code.** `scripts/lab/s15_vie.py::entrainer` (paramètre `arret`),
 `chantier_arret` (les deux bras, trois semences).
+
+---
+
+## Loi 7 — un pourcentage porte le nom de sa tâche
+
+**Énoncé.** Aucun taux publié dans ce dépôt ne sort sans le nom de la tâche
+qu'il mesure. Deux compteurs qui ne mesurent pas la même tâche ne se comparent
+pas, ne se somment pas et ne se remplacent pas : un chiffre excellent sur une
+tâche ne prouve rien sur une autre, et **un chiffre sans tâche est un chiffre
+qui ment par omission**.
+
+**Preuve — trois compteurs, trois tâches, aucune contradiction.**
+
+| Chiffre | Tâche | Ce qu'il mesure exactement |
+|---|---|---|
+| **16 357 / 16 357** (S22) | **continuation** | 16 357 décisions argmax + logits sur le flux du corpus S18 (9 649 tokens) : « quel token suit ce préfixe ? » |
+| **53,7 %** (S15) | **conversation** | top-1 sur les 41 paires question → réponse du matériau S15 (14 tenues à part), H 1,33 |
+| **40,4 %** (S11) | **prédiction de continuations** sur cible Qwen | top-3 sur 100 fenêtres de validation, cible = distribution de Qwen2.5-0.5B |
+| **73,2 %** (S22, K3) | **rétention du posé sous vie** | 900 pas de vie après consolidation, sonde de 792 décisions |
+
+Le 100 % de S22 et le 53,7 % de S15 ne se contredisent pas : le premier cerveau
+n'a jamais eu à répondre à une question (aucune réponse n'était dans son
+matériau), le second n'a jamais eu à reproduire 16 357 décisions. L'erreur que
+cette loi interdit est exactement celle qui a coûté S22 : lire « 100 % » comme
+« il sait répondre ».
+
+**Le code qui la garde.** `scripts/lab/s22_comptoir.py::TACHES` est le registre ;
+`nommer_taches` parcourt le comptoir avant écriture et lève `SystemExit` dès qu'un
+bloc publie un taux (`pourcent`, `taux`, ou un flottant dans [0, 1]) sans tâche
+déclarée. Le comptoir markdown publie la table des tâches, générée du même
+registre — les deux ne peuvent pas diverger.
+
+**Ce que la loi interdit.** Écrire « 100 % » sans dire 100 % de quoi. Comparer un
+compteur de continuation à un compteur de conversation. Déclarer une régression
+parce qu'un chiffre d'une autre tâche est plus bas. Retirer un chiffre d'une
+tâche parce qu'un autre chiffre, plus flatteur, existe.

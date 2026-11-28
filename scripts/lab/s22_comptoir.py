@@ -29,6 +29,44 @@ def lire(chemin: Path):
     return json.loads(chemin.read_text(encoding="utf-8")) if chemin.exists() else None
 
 
+# Loi 7 -- aucun chiffre ne sort sans le nom de sa tache. Le registre est ici, et
+# `nommer_taches` refuse d'ecrire un compteur qui publie un taux sans tache.
+TACHES = {
+    "lecture": "transcription (parametres lus)",
+    "decisions": "continuation (argmax et logits)",
+    "faits": "faits tenus (sonde A/B/C, tete et hybride)",
+    "moteur": "arithmetique de regle (jamais vue / hybride)",
+    "retention": "retention du pose sous vie (900 pas)",
+    "rejeu_varie": "retention du pose sous vie (rejeu varie contre identique)",
+}
+
+
+def _porte_un_taux(bloc) -> bool:
+    """Vrai si le bloc publie un taux : cle `pourcent`/`taux` ou flottant dans [0, 1]."""
+    if not isinstance(bloc, dict):
+        return False
+    for cle, val in bloc.items():
+        if cle in ("pourcent", "taux") or cle.endswith("_pct"):
+            return True
+        if isinstance(val, float) and 0.0 <= val <= 1.0:
+            return True
+        if isinstance(val, dict) and _porte_un_taux(val):
+            return True
+    return False
+
+
+def nommer_taches(etat: dict) -> dict:
+    """Loi 7 : un pourcentage sans tache est un chiffre qui ment par omission."""
+    for cle, bloc in etat.items():
+        if not _porte_un_taux(bloc):
+            continue
+        tache = TACHES.get(cle)
+        if not tache:
+            raise SystemExit("loi 7 : le bloc '%s' publie un taux sans tache" % cle)
+        bloc["tache"] = tache
+    return etat
+
+
 def main() -> None:
     trace = lire(S22 / "trace.json")
     moteur = lire(S22 / "moteur.json")
@@ -101,6 +139,7 @@ def main() -> None:
         "limite_3b": "0 % cartographie, hors memoire (inchange depuis S18)",
         "capture": "data/lab/s22/capture-chat.png",
     }
+    etat = nommer_taches(etat)
     write_json(S22 / "comptoir.json", etat)
 
     f = etat["faits"]
@@ -146,6 +185,12 @@ def main() -> None:
            n(etat["rejeu_varie"]["paires"] or 0), etat["rejeu_varie"]["signe_p"] or 0),
         "| poids du transcrit | **468 952** paramètres (2 795,6 faits/Mpoids) |",
         "| capture d'écran | `data/lab/s22/capture-chat.png` |",
+        "",
+        "**Chaque chiffre porte sa tache (loi 7).**",
+        "",
+        "| bloc | tache |",
+        "|---|---|",
+    ] + ["| `%s` | %s |" % (cle, tache) for cle, tache in TACHES.items()] + [
         "",
         "> %s" % etat["retention"]["verdict"],
         "",

@@ -9,7 +9,8 @@
   "lecture": {
     "parametres_lus": 49742,
     "parametres_total": 49742,
-    "pourcent": 100.0
+    "pourcent": 100.0,
+    "tache": "transcription (parametres lus)"
   },
   "ecriture": {
     "connexions_placees": 876,
@@ -31,7 +32,8 @@
     "taux": 1.0,
     "logits_exacts": 16357.0,
     "erreur_logits_max": 0.0,
-    "role_du_trace": "le trace rejoue : chaque distribution se recompte depuis son support, terme a terme"
+    "role_du_trace": "le trace rejoue : chaque distribution se recompte depuis son support, terme a terme",
+    "tache": "continuation (argmax et logits)"
   },
   "faits": {
     "tete": {
@@ -48,7 +50,8 @@
       "A": 0.775,
       "B": 0.7025,
       "C": 0.7925
-    }
+    },
+    "tache": "faits tenus (sonde A/B/C, tete et hybride)"
   },
   "moteur": {
     "regles": 1,
@@ -56,7 +59,8 @@
     "arithmetique_jamais_vue": {
       "tete": 0.0,
       "hybride": 1.0
-    }
+    },
+    "tache": "arithmetique de regle (jamais vue / hybride)"
   },
   "retention": {
     "nu": {
@@ -94,7 +98,8 @@
       }
     },
     "critere": ">= 95 % a 900 pas",
-    "verdict": "la consolidation ne suffit pas : 73.2 % retenu (protection de 600 pas, relachement jusqu'a 900)"
+    "verdict": "la consolidation ne suffit pas : 73.2 % retenu (protection de 600 pas, relachement jusqu'a 900)",
+    "tache": "retention du pose sous vie (900 pas)"
   },
   "rejeu_varie": {
     "paires": 16,
@@ -147,7 +152,8 @@
     ],
     "signe_p": 0.0042,
     "verdict": "copie",
-    "phrase": "le rejeu identique (copie) retient plus que le rejeu varie (gabarit) : -2.16 pt [-3.92, -0.41]."
+    "phrase": "le rejeu identique (copie) retient plus que le rejeu varie (gabarit) : -2.16 pt [-3.92, -0.41].",
+    "tache": "retention du pose sous vie (rejeu varie contre identique)"
   },
   "poids": {
     "parametres_transcrit": 468952,

@@ -19,4 +19,15 @@
 | poids du transcrit | **468 952** paramètres (2 795,6 faits/Mpoids) |
 | capture d'écran | `data/lab/s22/capture-chat.png` |
 
+**Chaque chiffre porte sa tache (loi 7).**
+
+| bloc | tache |
+|---|---|
+| `lecture` | transcription (parametres lus) |
+| `decisions` | continuation (argmax et logits) |
+| `faits` | faits tenus (sonde A/B/C, tete et hybride) |
+| `moteur` | arithmetique de regle (jamais vue / hybride) |
+| `retention` | retention du pose sous vie (900 pas) |
+| `rejeu_varie` | retention du pose sous vie (rejeu varie contre identique) |
+
 > la consolidation ne suffit pas : 73.2 % retenu (protection de 600 pas, relachement jusqu'a 900)

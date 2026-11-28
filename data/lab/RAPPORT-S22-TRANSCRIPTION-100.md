@@ -5,6 +5,11 @@
 83,08 %) par la voie chirurgicale annoncée — tracer les chemins de calcul du
 professeur, copier les circuits, brancher un moteur de règles calculatoires,
 juger sur les logits — puis mesurer si le 100 % survit à la vie.
+**Compteur publié — tâche : *continuation*.** 16 357 / 16 357 décisions (argmax
+et logits) sur le flux du corpus S18. Ce chiffre ne mesure pas la conversation et
+ne la remplace pas : ce cerveau n'a jamais eu à répondre à une question, et aucun
+compteur de conversation n'existe pour lui (loi 7, `LOIS-NUMENIA.md` ; mission S23).
+
 **Verdict en une phrase** : **16 357 / 16 357 est atteint, argmax ET logits, mais
 la session a dû publier avant de le fêter que le professeur n'a aucun poids : la
 « transcription des circuits » est une copie de table, compressée 3,29×, et le
