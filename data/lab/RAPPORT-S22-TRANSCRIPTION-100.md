@@ -27,7 +27,7 @@ seul organe qui calcule réellement dans le receveur est la règle arithmétique
 | K1 problème mesuré | **fait** (courbe) |
 | K2 consolidation biologique | **fait** — arêtes portantes protégées 600 pas, relâchement |
 | K3 test de résistance 900 pas | **fait**, 3 semences, critère **non atteint** (§6) |
-| K4 rejeu varié, verdict définitif | **non fait** — budget de calcul passé à K3 (6 runs) |
+| K4 rejeu varié, verdict définitif | **fait** — 16 paires appariées, verdict « copie » (§6) |
 | F1 comptoir | **fait** (§8) |
 | F2 chat complet + **capture d'écran** | **fait** — `data/lab/s22/capture-chat.png` |
 | plancher de règle dans `motor.rs` | **non porté** (inchangé) |
@@ -305,12 +305,57 @@ transcription est un instantané » — se retourne : *un instantané ne fond qu
 s'il est porté par la plasticité*. Ce qui est copié survit ; ce qui est
 reconstruit dérive.
 
-### K4 — non fait
+### K4 — le rejeu varié : verdict « copie », 16 paires appariées
 
-Le rejeu varié (garde-fou du gabarit, D3 vs D4 de S21) n'a pas reçu les semences
-supplémentaires qui devaient trancher : les 8 runs ci-dessus ont consommé le
-budget de calcul. Il reste ouvert, avec son signe instable (+5,8 / +1,2 / −3,5)
-toujours non conclu.
+S21 avait mesuré le rejeu varié sur trois semences et publié un signe instable
+(B : +5,8 / +1,2 / −3,5). Trois paires ne tranchent rien — et la mesure portait
+un défaut qu'il fallait réparer d'abord : **les runs n'étaient pas
+reproductibles**. Deux exécutions identiques (même semence, mêmes réglages,
+8 threads) donnaient des pertes différentes — 2,4533 et 2,6328. La cause n'est
+pas la vie, c'est la machine : les réductions flottantes parallèles ne sont pas
+associatives. À 1 thread et graines globales semées, deux runs identiques
+donnent le même flottant au bit près.
+
+Le protocole de K4 (`scripts/lab/s22_rejeu.py`) en découle : 1 thread par
+processus, graines semées, plan **apparié** sur 16 semences (les transcriptions
+4 à 16 ont dû être écrites pour cela, 80,0–83,5 % d'identité), une seule
+variable (`varier`), et la dérive de D4 tire sur un flux de hasard séparé pour
+que D3 et D4 rejouent exactement les mêmes fenêtres.
+
+| | D3 (copie) | D4 (gabarit) | D4 − D3 | IC95 apparié | signe p |
+|---|---|---|---|---|---|
+| rétention du posé (792 décisions) | 73,41 % | 71,25 % | **−2,16 pt** | [−3,92 ; −0,41] | **0,004** |
+| faits tête A | — | — | −0,84 pt | [−2,02 ; +0,35] | 0,455 |
+| faits tête B | — | — | −0,64 pt | [−2,37 ; +1,08] | 0,804 |
+| faits tête C | — | — | −0,38 pt | [−2,42 ; +1,67] | 0,804 |
+
+Contrôles de validité de la comparaison :
+
+* **départ bit-identique** : les 16 paires partent de la même empreinte de
+  paramètres (`34f366ca51c40ebe`) — la seule différence est la variable ;
+* **la perturbation a bien eu lieu** : 3 600 fenêtres dérivées par run de D4
+  (4 par pas × 900), 0 en D3 ;
+* **déterminisme vérifié à 900 pas** : deux runs de contrôle indépendants
+  donnent la même empreinte finale (`c5108a605c9dcd70`), la même perte
+  (1,0605) et la même rétention (68,31 %) — et le run du lot, exécuté avec six
+  processus en parallèle, donne exactement ces valeurs ;
+* **le 100 % tient** : le juge E3 relancé à 900 pas donne 16 357 / 16 357 dans
+  les 32 runs (16 par bras).
+
+**Verdict : copie.** Rejouer l'épisode tel quel retient mieux le posé que le
+rejouer varié : **−2,16 pt** [−3,92 ; −0,41], 14 paires négatives sur 16
+(p = 0,004), intervalle bootstrap [−3,72 ; −0,58]. Le signe est stable et
+négatif. Et le gabarit ne rend rien en échange : aucune zone de faits ne bouge
+(A, B, C, toutes dans un intervalle qui contient zéro).
+
+Ce que cela dit en une phrase : **le posé est une table, pas une règle.**
+Rejouer des variantes d'une table donne à la tête une cible qui bouge ; rejouer
+l'épisode exact la garde alignée. Le +1,2 pt de B publié par S21 était le bruit
+de trois paires non reproductibles ; à 16 paires appariées il ne réapparaît pas,
+le signe s'inverse et se tient. La règle, elle, n'est jamais venue du rejeu :
+elle vient du moteur énoncé (E2), qui fait passer l'arithmétique jamais vue de
+0 à 100 %. « Rejouer la règle plutôt que l'épisode » n'achète donc rien ici —
+ce n'est pas en variant les épisodes qu'on extrait une règle d'une table.
 
 ---
 
@@ -380,7 +425,8 @@ s'affiche « non mesuré ».
 | md5 `data/genome.pt` | `ffa53e100c1d4f642a0290517d99f856` (intact) |
 | `mycelia/brain.py` | non modifié (`git status` propre sur le fichier) |
 | `strict=False` | **0** occurrence |
-| semences | 3 sur le juge E3, 3 sur chaque bras de K |
+| semences | 3 sur le juge E3, 3 sur chaque bras de K, **16 paires sur K4** |
+| reproductibilité | deux runs identiques au bit près (900 pas, empreinte `c5108a605c9dcd70`) |
 | mémoire avant chargement | 12,64 Go libres (33,55 Go, 62 % chargé) |
 | témoin B / seed 1 | zone B 60,0 % (tête) / 66,2 % (circuits) / 70,2 % (hybride) |
 | 3B | 0 %, non chargé |
@@ -403,8 +449,9 @@ s'affiche « non mesuré ».
 
 ### Ce que S22 laisse ouvert
 
-* **K4** — le rejeu varié (gabarit/copie) n'a pas eu ses semences
-  supplémentaires : le budget de calcul est passé dans les 6 runs de K3.
+* **K4** — tranché (verdict « copie », −2,16 pt de rétention à 16 paires) ; ce
+  qui reste ouvert n'est pas le signe mais l'ampleur : 2,2 pt est petit, et le
+  rejeu varié reste à tester sur une anatomie où le posé serait plus plastique.
 * **K2/K3** — la consolidation n'a pas atteint son critère ; la question
   « comment fixer un instantané reconstruit » reste ouverte, avec une réponse
   partielle nommée (ce qui n'est pas plastique ne fond pas).

@@ -15,6 +15,7 @@
 | faits tenus — tête seule | A 66.8 % / B 60.5 % / C 69.7 % |
 | faits tenus — hybride | A **77.5 %** / B **70.2 %** / C **79.2 %** |
 | rétention à 900 pas (cerveau plastique) | **73.2 %** |
+| rejeu varié (gabarit) contre rejeu identique (copie), 900 pas | **copie** : -2.16 pt d'IC95 [-3.92, -0.41], 16 paires, signe p = 0.004 |
 | poids du transcrit | **468 952** paramètres (2 795,6 faits/Mpoids) |
 | capture d'écran | `data/lab/s22/capture-chat.png` |
 

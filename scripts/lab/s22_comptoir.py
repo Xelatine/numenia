@@ -36,6 +36,7 @@ def main() -> None:
     transcription = lire(S21 / "transcription_seed1.json")
     nu = lire(S22 / "consolid_nu.json")
     protege = lire(S22 / "consolid_protege.json")
+    rejeu = lire(S22 / "rejeu_verdict.json")
 
     faits = moteur["resume"]["faits"] if moteur else None
     etat = {
@@ -86,6 +87,15 @@ def main() -> None:
             "critere": ">= 95 % a 900 pas",
             "verdict": (protege["K3"]["verdict"] if protege else "non mesure"),
         },
+        "rejeu_varie": {
+            "paires": rejeu["paires"] if rejeu else None,
+            "retenu": rejeu["retenu"] if rejeu else None,
+            "delta_retention": (rejeu["delta_retention"]["moyenne"] if rejeu else None),
+            "ic95": rejeu["delta_retention"]["ic95"] if rejeu else None,
+            "signe_p": rejeu["delta_retention"]["signe_p"] if rejeu else None,
+            "verdict": rejeu["verdict"] if rejeu else "non mesure",
+            "phrase": rejeu["phrase"] if rejeu else None,
+        },
         "poids": {"parametres_transcrit": 468_952,
                   "faits_par_million_de_poids": 2_795.6},
         "limite_3b": "0 % cartographie, hors memoire (inchange depuis S18)",
@@ -130,6 +140,10 @@ def main() -> None:
         "| rétention à 900 pas (cerveau plastique) | **%s** |"
         % (("%.1f %%" % (100 * etat["retention"]["protege"]["plastique_fin"]))
            if etat["retention"]["protege"] else "non mesuré"),
+        "| rejeu varié (gabarit) contre rejeu identique (copie), 900 pas | **%s** : %+.2f pt d'IC95 [%+.2f, %+.2f], %s paires, signe p = %.3f |"
+        % (etat["rejeu_varie"]["verdict"], etat["rejeu_varie"]["delta_retention"] or 0,
+           (etat["rejeu_varie"]["ic95"] or [0, 0])[0], (etat["rejeu_varie"]["ic95"] or [0, 0])[1],
+           n(etat["rejeu_varie"]["paires"] or 0), etat["rejeu_varie"]["signe_p"] or 0),
         "| poids du transcrit | **468 952** paramètres (2 795,6 faits/Mpoids) |",
         "| capture d'écran | `data/lab/s22/capture-chat.png` |",
         "",

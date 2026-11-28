@@ -712,6 +712,7 @@ positions du corpus qui l'ont votée. Ce support est reconstruit et rejoué :
 | faits tenus — tête seule / hybride | 66,8 · 60,5 · 69,7 → **77,5 · 70,2 · 79,2** |
 | rétention à 900 pas de vie (cerveau plastique) | **71,7 % nu / 73,2 % protégé** (critère 95 % : non atteint) |
 | **le 100 % à 900 pas** | **16 357 / 16 357**, sur 3 semences, dans les deux bras |
+| rejeu varié (gabarit) contre rejeu identique (copie), 16 paires appariées | **copie** : −2,16 pt de rétention [−3,92 ; −0,41], zone B inchangée |
 
 Trois choses que ce tableau dit, et qu'il ne dit pas :
 
@@ -738,6 +739,8 @@ Six tours réels (`data/lab/s22/chat_session.json`) : `où est le père ?` →
 `dans la chambre.` (3 circuits), `sept et huit ?` → `quinze` (règle, p = 1,00),
 `où est la licorne ?` → `je ne sais pas` (muet en lente **et** rapide).
 
-**Ce qui reste ouvert** : la consolidation (95 % non atteint), le rejeu varié
-K4 (non fait), le 3B (0 %, hors mémoire), le plancher de règle dans `motor.rs`
-et le contrat de tolérance Rust — inchangés.
+**Ce qui reste ouvert** : la consolidation (95 % non atteint — et le rejeu
+varié tranche désormais *contre* le gabarit : rejouer des variantes coûte
+2,2 points de rétention sans rien rendre en zone B, parce que le posé est une
+table, pas une règle), le 3B (0 %, hors mémoire), le plancher de règle dans
+`motor.rs` et le contrat de tolérance Rust — inchangés.
