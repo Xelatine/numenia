@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>NUMENIA S25 — qui parle</title>
+<style>
+ :root{--bg:#0b0f14;--fg:#e6edf3;--dim:#8b98a5;--ligne:#1e2936;--copie:#3fb950;
+       --regle:#d29922;--tete:#58a6ff;--refus:#f85149;--archive:#a371f7}
+ *{box-sizing:border-box}
+ body{margin:0;background:var(--bg);color:var(--fg);
+      font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+ header{border-bottom:1px solid var(--ligne);padding:32px 28px 14px}
+ h1{margin:0;font-size:17px;letter-spacing:.14em;text-transform:uppercase}
+ h1 span{color:var(--dim);letter-spacing:0}
+ .sous{color:var(--dim);font-size:12px;margin-top:6px}
+ main{padding:20px 28px;max-width:1060px}
+ h2{font-size:12px;letter-spacing:.12em;color:var(--dim);text-transform:uppercase;
+    font-weight:400;margin:26px 0 8px}
+ table{border-collapse:collapse;font-size:12px;margin:6px 0;width:100%}
+ td,th{border:1px solid var(--ligne);padding:5px 9px;text-align:left;vertical-align:top}
+ th{color:var(--dim);font-weight:400}
+ td.n{text-align:right;white-space:nowrap}
+ .tour{border:1px solid var(--ligne);border-radius:10px;margin:0 0 14px;overflow:hidden}
+ .q{background:#111823;padding:10px 16px;border-bottom:1px solid var(--ligne)}
+ .q b{color:var(--dim);font-weight:400;margin-right:10px}
+ .q i{color:var(--dim);font-style:normal;font-size:11.5px;display:block;margin-top:3px}
+ .rep{display:flex;gap:10px;align-items:baseline;padding:7px 16px;
+      border-bottom:1px solid #131c26;flex-wrap:wrap}
+ .rep:last-child{border-bottom:0}
+ .qui{min-width:128px;color:var(--fg)}
+ .prof{color:var(--dim);font-size:11px}
+ .mot{flex:1;min-width:180px}
+ .et{font-size:10.5px;border:1px solid var(--ligne);border-radius:20px;padding:1px 8px;
+     color:var(--dim)}
+ .copie{color:var(--copie);border-color:#1d3a26}
+ .regle{color:var(--regle);border-color:#3d3115}
+ .tete{color:var(--tete);border-color:#17304d}
+ .refus{color:var(--refus);border-color:#3d1515}
+ .archive{color:var(--archive);border-color:#2d1d47}
+ .aucune{color:var(--dim)}
+ .pied{color:var(--dim);font-size:11.5px;border-top:1px solid var(--ligne);
+       margin-top:24px;padding-top:12px;line-height:1.7}
+ .pied b{color:var(--fg);font-weight:400}
+</style></head><body>
+<header>
+ <h1>NUMENIA <span>· S25 · le nouveau maître</span></h1>
+ <div class="sous">PROF Qwen2.5-7B-Instruct · double 473/473 mot-à-mot · point zéro 11184b7f7a92098f
+  · 29/11/2026 19:24</div>
+</header>
+<main>
+ <h2>Le menu : qui parle, et de qui il a appris</h2>
+ <table><tr><th>nom</th><th>ce qu'il est</th><th>appris de</th><th>organe</th><th>ancien code</th></tr><tr><td><b>PROF</b></td><td>le professeur embauché : la source du nouveau double</td><td>lui-même</td><td>modèle local</td><td class='prof'>P · C1 · C2</td></tr><tr><td><b>DOUBLE</b></td><td>le double S25 : copie du maître élu, puis règles</td><td>PROF</td><td>copie + règles</td><td class='prof'>D</td></tr><tr><td><b>VIVANT-1</b></td><td>cerveau vivant S24, semence 1 (v319)</td><td>Qwen-0.5 (S23)</td><td>tête seule</td><td class='prof'>V1 · seed1</td></tr><tr><td><b>VIVANT-2</b></td><td>cerveau vivant S24, semence 2 (v319)</td><td>Qwen-0.5 (S23)</td><td>tête seule</td><td class='prof'>V2 · seed2</td></tr><tr><td><b>VIVANT-3</b></td><td>cerveau vivant S24, semence 3 (v319)</td><td>Qwen-0.5 (S23)</td><td>tête seule</td><td class='prof'>V3 · seed3</td></tr><tr><td><b>TEMOIN</b></td><td>témoin B/seed1 : même taille, jamais la tâche</td><td>aucun</td><td>tête seule</td><td class='prof'>B · seed1</td></tr><tr><td><b>ANCIEN</b></td><td>le double S24 : copie de Qwen-0.5</td><td>Qwen-0.5</td><td>copie + règles</td><td class='prof'>A · S24</td></tr><tr><td><b>QWEN-0.5</b></td><td>le maître sortant</td><td>lui-même</td><td>modèle local</td><td class='prof'>Q0 · Qwen</td></tr></table>
+ <h2>La conversation : quatre voix par question</h2>
+ <div class='tour'><div class='q'><b>vous</b>où est le chat ?<i>un fait que l&#x27;ancien monde connaissait — le monde répond : dans la chambre.</i></div><div class='rep'><span class='qui'>DOUBLE</span><span class='prof'>appris de Qwen2.5-7B-Instruct</span><span class='mot'>dans la chambre.</span><span class='et copie'>copie</span></div><div class='rep'><span class='qui'>ANCIEN</span><span class='prof'>appris de Qwen2.5-0.5B-Instruct</span><span class='mot'>dans la chambre.</span><span class='et copie'>copie</span></div><div class='rep'><span class='qui'>VIVANT-1</span><span class='prof'>appris de Qwen2.5-0.5B-Instruct</span><span class='mot'>dans le jardin.</span><span class='et tete'>tete</span></div><div class='rep'><span class='qui'>PROF</span><span class='prof'>appris de Qwen2.5-7B-Instruct (lui-même)</span><span class='mot'>dans la chambre.</span><span class='et archive'>archive</span></div></div><div class='tour'><div class='q'><b>vous</b>que porte le facteur ?<i>la relation neuve (`porte`) et une entité neuve — le monde répond : le foulard.</i></div><div class='rep'><span class='qui'>DOUBLE</span><span class='prof'>appris de Qwen2.5-7B-Instruct</span><span class='mot'>le foulard</span><span class='et copie'>copie</span></div><div class='rep'><span class='qui'>ANCIEN</span><span class='prof'>appris de Qwen2.5-0.5B-Instruct</span><span class='mot'>je ne sais pas</span><span class='et refus'>refus</span></div><div class='rep'><span class='qui'>VIVANT-1</span><span class='prof'>appris de Qwen2.5-0.5B-Instruct</span><span class='mot'>—</span><span class='et tete'>tete</span></div><div class='rep'><span class='qui'>PROF</span><span class='prof'>appris de Qwen2.5-7B-Instruct (lui-même)</span><span class='mot'>le foulard</span><span class='et archive'>archive</span></div></div><div class='tour'><div class='q'><b>vous</b>qui nage là où est le père ?<i>deux faits enchaînés : le lieu du père, puis qui y nage — le monde répond : le jardinier.</i></div><div class='rep'><span class='qui'>DOUBLE</span><span class='prof'>appris de Qwen2.5-7B-Instruct</span><span class='mot'>le jardinier.</span><span class='et regle'>regle</span></div><div class='rep'><span class='qui'>ANCIEN</span><span class='prof'>appris de Qwen2.5-0.5B-Instruct</span><span class='mot'>je ne sais pas</span><span class='et refus'>refus</span></div><div class='rep'><span class='qui'>VIVANT-1</span><span class='prof'>appris de Qwen2.5-0.5B-Instruct</span><span class='mot'>—</span><span class='et tete'>tete</span></div><div class='rep'><span class='qui'>PROF</span><span class='prof'>appris de Qwen2.5-7B-Instruct (lui-même)</span><span class='mot'>— hors archive</span><span class='et non interrogé'>non interrogé</span></div></div><div class='tour'><div class='q'><b>vous</b>le loup et le renard sont-ils au même endroit ?<i>comparer deux entités — le monde répond : non.</i></div><div class='rep'><span class='qui'>DOUBLE</span><span class='prof'>appris de Qwen2.5-7B-Instruct</span><span class='mot'>non.</span><span class='et regle'>regle</span></div><div class='rep'><span class='qui'>ANCIEN</span><span class='prof'>appris de Qwen2.5-0.5B-Instruct</span><span class='mot'>je ne sais pas</span><span class='et refus'>refus</span></div><div class='rep'><span class='qui'>VIVANT-1</span><span class='prof'>appris de Qwen2.5-0.5B-Instruct</span><span class='mot'>—</span><span class='et tete'>tete</span></div><div class='rep'><span class='qui'>PROF</span><span class='prof'>appris de Qwen2.5-7B-Instruct (lui-même)</span><span class='mot'>— hors archive</span><span class='et non interrogé'>non interrogé</span></div></div><div class='tour'><div class='q'><b>vous</b>pourquoi est-ce que le père est sous la table ?<i>justifier un fait — le monde répond : parce que le père dort sous la table.</i></div><div class='rep'><span class='qui'>DOUBLE</span><span class='prof'>appris de Qwen2.5-7B-Instruct</span><span class='mot'>parce que le père dort sous la table.</span><span class='et regle'>regle</span></div><div class='rep'><span class='qui'>ANCIEN</span><span class='prof'>appris de Qwen2.5-0.5B-Instruct</span><span class='mot'>je ne sais pas</span><span class='et refus'>refus</span></div><div class='rep'><span class='qui'>VIVANT-1</span><span class='prof'>appris de Qwen2.5-0.5B-Instruct</span><span class='mot'>—</span><span class='et tete'>tete</span></div><div class='rep'><span class='qui'>PROF</span><span class='prof'>appris de Qwen2.5-7B-Instruct (lui-même)</span><span class='mot'>— hors archive</span><span class='et non interrogé'>non interrogé</span></div></div><div class='tour'><div class='q'><b>vous</b>où est la licorne ?<i>hors savoir : refus honnête — le monde répond : je ne sais pas</i></div><div class='rep'><span class='qui'>DOUBLE</span><span class='prof'>appris de Qwen2.5-7B-Instruct</span><span class='mot'>je ne sais pas</span><span class='et copie'>copie</span></div><div class='rep'><span class='qui'>ANCIEN</span><span class='prof'>appris de Qwen2.5-0.5B-Instruct</span><span class='mot'>je ne sais pas</span><span class='et copie'>copie</span></div><div class='rep'><span class='qui'>VIVANT-1</span><span class='prof'>appris de Qwen2.5-0.5B-Instruct</span><span class='mot'>—</span><span class='et tete'>tete</span></div><div class='rep'><span class='qui'>PROF</span><span class='prof'>appris de Qwen2.5-7B-Instruct (lui-même)</span><span class='mot'>je ne sais pas</span><span class='et archive'>archive</span></div></div><div class='tour'><div class='q'><b>vous</b>le boulanger est où ?<i>une entité que le monde S23 n&#x27;avait pas — le monde répond : sur la route.</i></div><div class='rep'><span class='qui'>DOUBLE</span><span class='prof'>appris de Qwen2.5-7B-Instruct</span><span class='mot'>sur la route.</span><span class='et copie'>copie</span></div><div class='rep'><span class='qui'>ANCIEN</span><span class='prof'>appris de Qwen2.5-0.5B-Instruct</span><span class='mot'>je ne sais pas</span><span class='et regle'>regle</span></div><div class='rep'><span class='qui'>VIVANT-1</span><span class='prof'>appris de Qwen2.5-0.5B-Instruct</span><span class='mot'>dans la rivière.</span><span class='et tete'>tete</span></div><div class='rep'><span class='qui'>PROF</span><span class='prof'>appris de Qwen2.5-7B-Instruct (lui-même)</span><span class='mot'>sur la route</span><span class='et archive'>archive</span></div></div>
+ <div class="pied">
+  <h2>Le comptoir à deux professeurs</h2>
+  <table><tr><th>compteur</th><th>professeur</th><th>chiffre</th><th>source</th></tr><tr><td><b>DOUBLE/Qwen-0.5</b></td><td>Qwen2.5-0.5B-Instruct</td><td class='n'>298/298</td><td class='prof'>S24 (data/lab/s24/juge_point_zero.json)</td></tr><tr><td><b>DOUBLE/PROF</b></td><td>Qwen2.5-7B-Instruct</td><td class='n'>473/473</td><td class='prof'>S25 (data/lab/s25/juge_point_zero.json)</td></tr><tr><td><b>PROF/C1 (examen)</b></td><td>Qwen2.5-7B-Instruct</td><td class='n'>289/298 exact au monde</td><td class='prof'>S25 examen d&#x27;embauche (0 inventions, 100 % refus)</td></tr><tr><td><b>PROF/C2 (examen)</b></td><td>Llama-3.1-8B-Instruct</td><td class='n'>298/298 exact au monde</td><td class='prof'>S25 examen d&#x27;embauche (14 inventions, 86 % refus)</td></tr></table>
+  <div>Chaque réponse ci-dessus porte ses trois étiquettes : le nom simple, la
+   version du professeur, la route. Le double ne répond jamais sans dire de qui
+   il tient sa réponse.</div>
+ </div>
+</main></body></html>

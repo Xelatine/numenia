@@ -1,0 +1,173 @@
+{
+  "schema": "numenia.s25.barriere/1",
+  "publiee": "2026-11-29T18:26:07",
+  "nature": "S25 : le plafond du projet est le MAITRE. Tout appel a un professeur est chiffre ici, publie ici, et refuse sans cette autorisation (barriere avant depense).",
+  "machine": {
+    "memoire": {
+      "libre_go": 15.17,
+      "total_go": 33.55,
+      "charge_pct": 54
+    },
+    "ollama": "http://127.0.0.1:11434",
+    "parc_modeles": 29
+  },
+  "maitre_sortant": {
+    "nom": "Qwen2.5-0.5B-Instruct",
+    "code": "Q0",
+    "parametres": "0,5 B",
+    "quant": "Q8_0",
+    "poids_go": 0.68,
+    "mesure": "S23 : 273/298 exact au monde (91,6 %), 4 inventions hors savoir, 220 s pour 298 appels",
+    "role": "le maitre sortant : c'est lui que le nouveau doit battre"
+  },
+  "candidats": [
+    {
+      "nom": "Qwen2.5-7B-Instruct",
+      "code": "C1",
+      "tag": "qwen2.5:7b",
+      "famille": "Qwen2.5",
+      "parametres": "7,6 B",
+      "quant": "Q4_K_M",
+      "poids_go": 4.7,
+      "ram_go": 6.0,
+      "present": true,
+      "provenance": "deja sur la machine (G:/ia/models, ollama)",
+      "telechargement_go": 0.0,
+      "poids_go_reel": 4.68,
+      "ram_requise_go": 6.38,
+      "chargeable": true,
+      "verdict_memoire": "chargeable : 6.38 Go requis, 15.17 Go libres",
+      "cout_estime": {
+        "calibration_appels": 2,
+        "examen_appels": 448,
+        "appels_total": 450,
+        "tokens_generes_estimes": 10800,
+        "secondes_estimees_a_priori": 1350.0,
+        "lecture_poids_go": 9.4,
+        "secondes_estimees_mesurees": 4604.0,
+        "threads_retenus": 8
+      }
+    },
+    {
+      "nom": "Llama-3.1-8B-Instruct",
+      "code": "C2",
+      "tag": "llama3.1:8b",
+      "famille": "Llama",
+      "parametres": "8,0 B",
+      "quant": "Q4_0",
+      "poids_go": 4.9,
+      "ram_go": 6.3,
+      "present": true,
+      "provenance": "ollama pull (telechargement 4,9 Go sur G:)",
+      "telechargement_go": 4.9,
+      "poids_go_reel": 4.92,
+      "ram_requise_go": 6.62,
+      "chargeable": true,
+      "verdict_memoire": "chargeable : 6.62 Go requis, 15.17 Go libres",
+      "cout_estime": {
+        "calibration_appels": 2,
+        "examen_appels": 448,
+        "appels_total": 450,
+        "tokens_generes_estimes": 10800,
+        "secondes_estimees_a_priori": 1350.0,
+        "lecture_poids_go": 14.7,
+        "secondes_estimees_mesurees": 5508.0,
+        "threads_retenus": 8
+      }
+    }
+  ],
+  "repli_api": {
+    "statut": "non retenu pour l'examen",
+    "raison": "la memoire suffit (4,7-4,9 Go de poids pour 15,1 Go libres) et aucune cle d'API de professeur n'est presente dans l'environnement ; un professeur d'API aurait coute un compte externe et un appel sortant non archive",
+    "aurait_coute": "~448 appels par candidat, factures a l'appel, texte non gouverne par nous"
+  },
+  "budget": {
+    "calibration": {
+      "appels": 4,
+      "consomme": 4,
+      "definition": "2 appels par candidat (1 thread puis 8 threads) sur une question type"
+    },
+    "examen": {
+      "appels": 896,
+      "consomme": 0,
+      "definition": "448 questions x 2 candidats (R2 : 298 corpus + 100 pieges + 50 raisonnement)"
+    },
+    "regeneration": {
+      "appels": 472,
+      "consomme": 0,
+      "definition": "N1/N2 : une reponse du professeur elu par paire du nouveau corpus"
+    }
+  },
+  "autorisations": {
+    "calibration": false,
+    "examen": false,
+    "regeneration": false
+  },
+  "calibration": {
+    "C1": {
+      "appele": true,
+      "tag": "qwen2.5:7b",
+      "mesures": [
+        {
+          "threads": 1,
+          "secondes": 48.26,
+          "prompt_tokens": 190,
+          "tokens_generes": 6,
+          "tokens_par_seconde": 3.03,
+          "texte": "dans le jardin."
+        },
+        {
+          "threads": 8,
+          "secondes": 10.23,
+          "prompt_tokens": 190,
+          "tokens_generes": 6,
+          "tokens_par_seconde": 10.13,
+          "texte": "dans le jardin."
+        }
+      ]
+    },
+    "C2": {
+      "appele": true,
+      "tag": "llama3.1:8b",
+      "mesures": [
+        {
+          "threads": 1,
+          "secondes": 51.06,
+          "prompt_tokens": 189,
+          "tokens_generes": 6,
+          "tokens_par_seconde": 2.86,
+          "texte": "dans le jardin."
+        },
+        {
+          "threads": 8,
+          "secondes": 12.24,
+          "prompt_tokens": 189,
+          "tokens_generes": 6,
+          "tokens_par_seconde": 8.11,
+          "texte": "dans le jardin."
+        }
+      ]
+    }
+  },
+  "consommation": {
+    "appels": 4,
+    "tokens_generes": 24,
+    "tokens_prompt": 758,
+    "secondes": 121.79,
+    "par_candidat": {}
+  },
+  "regle": "aucun appel au professeur avant que ce fichier existe, nomme le candidat et son cout, et porte l'autorisation de la phase",
+  "debit_mesure": {
+    "C1": {
+      "secondes_par_question": 10.23,
+      "threads": 8,
+      "tokens_par_seconde": 10.13
+    },
+    "C2": {
+      "secondes_par_question": 12.24,
+      "threads": 8,
+      "tokens_par_seconde": 8.11
+    }
+  },
+  "cout_total_estime_s": 10112.0
+}

@@ -1,0 +1,43 @@
+{
+  "schema": "numenia.s25.gel-oracle/1",
+  "date": "2026-11-29T19:21:03",
+  "fichier": "data/lab/s25/oracle-s25.json",
+  "sha256": "4f7db5595d195ea437a275e3ab7319d56a77860d5143d34e3fb7283a499f2898",
+  "octets": 178327,
+  "paires": 408,
+  "professeur": {
+    "nom": "Qwen2.5-7B-Instruct",
+    "tag": "qwen2.5:7b",
+    "candidat": "C1",
+    "elu_le": "data/lab/s25/examen/C1.json"
+  },
+  "protocole": {
+    "systeme": "Tu es un professeur de francais. On te donne des CONNAISSANCES sous la forme « question -> reponse », puis une question. Reponds uniquement avec le groupe de mots des connaissances qui repond a la question, sans phrase et sans commentaire. Si les connaissances ne contiennent pas la reponse, tu reponds exactement : je ne sais pas.",
+    "max_tokens": 24,
+    "temperature": 0.0,
+    "seed": 42,
+    "top_k": 1,
+    "forme": "faits « q -> r » puis la question",
+    "ordre": "par bloc de faits (cache de prefixe du serveur)"
+  },
+  "regle": "R4 : le double copie ce texte-la. Le service qui l'a produit n'est pas la reference ; le fichier scelle l'est.",
+  "recall": "`python scripts/lab/s25_double.py --rappeler` verifie l'empreinte et rejoue le juge sur ce fichier seul",
+  "sommes_refaites": {
+    "n": 91,
+    "raison": "le monde enonce ses sommes (premier passage : 3 exemples, consigne sans calcul)"
+  },
+  "refaits": {
+    "raisonnement": {
+      "n": 24,
+      "phase": "raisonnement_corpus",
+      "systeme": "Tu es un professeur. On te donne des CONNAISSANCES sous la forme « question -> reponse », puis une question qui demande ",
+      "raison": "consigne qui autorise la phrase (premier passage : consigne S23)"
+    },
+    "chaine": {
+      "n": 3,
+      "phase": "chaine_corpus_fin",
+      "systeme": "Tu es un professeur. On te donne des CONNAISSANCES sous la forme « question -> reponse », puis une question qui demande ",
+      "raison": "consigne qui autorise la phrase (premier passage : consigne S23)"
+    }
+  }
+}

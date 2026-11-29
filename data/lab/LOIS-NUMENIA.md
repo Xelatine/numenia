@@ -408,3 +408,51 @@ pas (loi 9).
 **Ce que la loi interdit.** Appeler « identique » un accord sémantique. Livrer
 une version gelée avec des écarts connus. Remplacer la liste des écarts par un
 taux.
+
+---
+
+## Loi 13 — on change la SOURCE avant de perfectionner la COPIE
+
+**Énoncé.** Quand la copie plafonne, le défaut est presque toujours dans ce
+qu'elle copie. Avant d'ajouter une couche au double, on change le maître (S25),
+le corpus (N1) ou l'oracle (N2) — et on le mesure sur les mêmes questions.
+
+**Preuve — S24 contre S25, mêmes questions.** Le double S24 était parfait sur
+son oracle (298/298) et pourtant faible sur le monde : 273/298, 25 silences,
+0/50 en raisonnement. Le corriger n'aurait rien donné : son oracle ne
+contenait ni pièges ni raisonnement. En changeant la source — un maître 14×
+plus gros, un corpus de 408 paires, un oracle régénéré — le même double sans
+tête passe à 290/298, 1 silence, 47/50. Le gain vient de l'amont : +74 faits
+de couverture, +94 points de raisonnement, **sans une ligne de copie en plus**.
+
+**Le code.** `scripts/lab/s25_barriere.py` (l'embauche), `s25_corpus.py` (la
+source), `s25_oracle.py` (le texte), `s25_double.py` (la copie).
+
+**Ce que la loi interdit.** Perfectionner la copie d'un texte pauvre. Croire
+qu'un 100 % d'identité prouve quelque chose sur le monde. Appeler « progrès »
+un gain obtenu en changeant les questions.
+
+---
+
+## Loi 14 — un refus peut venir de la consigne, pas de l'élève
+
+**Énoncé.** Avant de compter un échec comme une ignorance, on relit la consigne
+qu'on a donnée. Une consigne qui interdit la forme de la réponse interdit la
+réponse.
+
+**Preuve — S25, deux fois.** La consigne S23 disait « sans phrase » : le maître
+a refusé 12/12 des « pourquoi » et 9/12 des croisements — non par ignorance,
+parce qu'une justification est une phrase. Reposés sous une consigne qui
+l'autorise, les mêmes paires donnent 9/12 et 8/12. Même cause sur les sommes :
+trois exemples au lieu de la table, 36 refus sur 91 ; table complète, 89/91. Et
+un troisième défaut du même genre, côté mesure : « sont-ils » compté comme un
+mot inconnu refusait 8 questions de raisonnement — le trait d'union sépare deux
+mots.
+
+**Le code.** `scripts/lab/s25_examen.py` (`SYSTEME_RAISONNEMENT`),
+`s25_oracle.py` (`refaire`), `s25_double.py` / `s25_chat.py` (trait d'union).
+
+**Ce que la loi interdit.** Publier un taux de refus comme un taux d'ignorance
+sans avoir relu la consigne. Corriger la consigne en silence : chaque
+repassage est publié, facturé dans sa propre phase, et l'oracle est re-scellé
+avec les deux passages au dossier.

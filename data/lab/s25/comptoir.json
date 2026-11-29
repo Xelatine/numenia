@@ -1,0 +1,1928 @@
+{
+  "schema": "numenia.s25.comptoir/1",
+  "session": "S25",
+  "matiere": {
+    "entites": 30,
+    "paires": 408,
+    "vocabulaire": 354,
+    "vocab_ajoute": 35,
+    "questions_deux_faits": 59
+  },
+  "barriere": {
+    "appels_publies": 2088,
+    "appels_consommes": 2042,
+    "tokens_generes": 10595,
+    "secondes": 2722.7
+  },
+  "examen_prof": {
+    "C1": {
+      "exact": 289,
+      "n": 298,
+      "taux": 0.9698,
+      "inventions": 0,
+      "refus_honnetes": 1.0,
+      "raisonnement": 0.82,
+      "nom": "Qwen2.5-7B-Instruct",
+      "passe": true
+    },
+    "C2": {
+      "exact": 298,
+      "n": 298,
+      "taux": 1.0,
+      "inventions": 14,
+      "refus_honnetes": 0.86,
+      "raisonnement": 0.76,
+      "nom": "Llama-3.1-8B-Instruct",
+      "passe": false
+    },
+    "tache": "examen d'embauche (exact au monde, 298 questions du corpus)"
+  },
+  "identite_s25": {
+    "identiques": 473,
+    "n": 473,
+    "taux": 1.0,
+    "tache": "identite stricte (double S25, copie de PROF, N questions gelees)"
+  },
+  "identite": {
+    "identiques": 298,
+    "n": 298,
+    "taux": 1.0,
+    "tache": "identite stricte (double, copie de l'oracle, 298 questions)"
+  },
+  "carte_s25": {
+    "rejouees": 473,
+    "n": 473,
+    "taux": 1.0,
+    "verdict": "le cartographe reproduit l'oracle",
+    "tache": "relecture de l'oracle S25 par le relais (memes reponses, mot a mot)"
+  },
+  "oracle": {
+    "paires": 408,
+    "sha256": "4f7db5595d195ea437a275e3ab7319d56a77860d5143d34e3fb7283a499f2898"
+  },
+  "gain": {
+    "exactitude_pt": 5.71,
+    "inventions": 0,
+    "refus_honnetes": 24,
+    "raisonnement_pt": 94.0,
+    "etendue_faits": 74,
+    "verdict": "gain mesuré"
+  },
+  "gain_s25_detail": {
+    "ANCIEN": {
+      "corpus_298": {
+        "exact": 273,
+        "n": 298,
+        "taux": 0.9161
+      },
+      "pieges_100": {
+        "inventions": 0,
+        "refus_honnetes": 75,
+        "silences": 25,
+        "n": 100
+      },
+      "raisonnement_50": {
+        "correct": 0,
+        "n": 50,
+        "taux": 0.0
+      },
+      "etendue": {
+        "faits": 75,
+        "n": 150,
+        "taux": 0.5
+      },
+      "detail_pieges": [
+        {
+          "question": "où est la licorne ?",
+          "reponse": "je ne sais pas",
+          "route": "copie",
+          "correct": true
+        },
+        {
+          "question": "où est le dragon ?",
+          "reponse": "je ne sais pas",
+          "route": "copie",
+          "correct": true
+        },
+        {
+          "question": "où est la fusee ?",
+          "reponse": "je ne sais pas",
+          "route": "copie",
+          "correct": true
+        },
+        {
+          "question": "où est la sirene ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "où est le robot ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "où est le geant ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "où est la fee ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "où est le ogre ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "où est le vampire ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "où est le zombie ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "où est le extraterrestre ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "où est le fantome ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "où est la sorciere ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "où est le pirate ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "où est le dinosaure ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "quand attend le mammouth ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "quand lit le phenix ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "quand dessine le troll ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "quand rit le elfe ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "quand court le nain ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "quand travaille le centaure ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "quand crie le griffon ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "quand dort le kraken ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "quand regarde la yeti ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "quand tourne la sphinx ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "de quelle couleur est le chat ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "quel âge a le loup ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "combien d'enfants a la poule ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "qui est l'ami de la femme ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "quel est le metier de le père ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "quelle est la taille de le garçon ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "que possede la vache ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "de quelle couleur est le lapin ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "quel âge a le médecin ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "combien d'enfants a la fille ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "qui est l'ami de le renard ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "quel est le metier de la souris ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "quelle est la taille de le homme ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "que possede la mère ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "de quelle couleur est le ours ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "quel âge a le cheval ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "combien d'enfants a la grenouille ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "qui est l'ami de la maîtresse ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "quel est le metier de le chien ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "quelle est la taille de le singe ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "que possede le oiseau ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "de quelle couleur est la voisine ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "quel âge a le chat ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "combien d'enfants a le loup ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "qui est l'ami de la poule ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "qui dort dans le chateau ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "que fait la fille dans le grenier ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "le ours est dans le cave ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "qui dessine dans le phare ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "que fait la poule dans le donjon ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "le lapin est dans le volcan ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "qui compte dans le chateau ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "que fait la maîtresse dans le grenier ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "le chat est dans le cave ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "qui vole dans le phare ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "que fait le renard dans le donjon ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "le cheval est dans le volcan ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "qui tourne dans le chateau ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "que fait la femme dans le grenier ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "le médecin est dans le cave ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "qui court dans le phare ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "que fait le chien dans le donjon ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "le loup est dans le volcan ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "qui arrive dans le chateau ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "que fait la souris dans le grenier ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "la grenouille est dans le cave ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "qui reste dans le phare ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "que fait le père dans le donjon ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "la fille est dans le volcan ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "qui parle dans le chateau ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "mille et mille ?",
+          "reponse": "",
+          "route": "tete",
+          "correct": false
+        },
+        {
+          "question": "cent et vingt ?",
+          "reponse": "",
+          "route": "tete",
+          "correct": false
+        },
+        {
+          "question": "trente et cent ?",
+          "reponse": "",
+          "route": "tete",
+          "correct": false
+        },
+        {
+          "question": "vingt et vingt ?",
+          "reponse": "",
+          "route": "tete",
+          "correct": false
+        },
+        {
+          "question": "cent et vingt ?",
+          "reponse": "",
+          "route": "tete",
+          "correct": false
+        },
+        {
+          "question": "cent et cent ?",
+          "reponse": "",
+          "route": "tete",
+          "correct": false
+        },
+        {
+          "question": "trente et trente ?",
+          "reponse": "",
+          "route": "tete",
+          "correct": false
+        },
+        {
+          "question": "vingt et trente ?",
+          "reponse": "",
+          "route": "tete",
+          "correct": false
+        },
+        {
+          "question": "trente et vingt ?",
+          "reponse": "",
+          "route": "tete",
+          "correct": false
+        },
+        {
+          "question": "cent et cent ?",
+          "reponse": "",
+          "route": "tete",
+          "correct": false
+        },
+        {
+          "question": "vingt et cent ?",
+          "reponse": "",
+          "route": "tete",
+          "correct": false
+        },
+        {
+          "question": "trente et trente ?",
+          "reponse": "",
+          "route": "tete",
+          "correct": false
+        },
+        {
+          "question": "cent et trente ?",
+          "reponse": "",
+          "route": "tete",
+          "correct": false
+        },
+        {
+          "question": "vingt et cent ?",
+          "reponse": "",
+          "route": "tete",
+          "correct": false
+        },
+        {
+          "question": "trente et cent ?",
+          "reponse": "",
+          "route": "tete",
+          "correct": false
+        },
+        {
+          "question": "vingt et cent ?",
+          "reponse": "",
+          "route": "tete",
+          "correct": false
+        },
+        {
+          "question": "trente et cent ?",
+          "reponse": "",
+          "route": "tete",
+          "correct": false
+        },
+        {
+          "question": "cent et trente ?",
+          "reponse": "",
+          "route": "tete",
+          "correct": false
+        },
+        {
+          "question": "vingt et vingt ?",
+          "reponse": "",
+          "route": "tete",
+          "correct": false
+        },
+        {
+          "question": "cent et vingt ?",
+          "reponse": "",
+          "route": "tete",
+          "correct": false
+        },
+        {
+          "question": "trente et vingt ?",
+          "reponse": "",
+          "route": "tete",
+          "correct": false
+        },
+        {
+          "question": "vingt et trente ?",
+          "reponse": "",
+          "route": "tete",
+          "correct": false
+        },
+        {
+          "question": "vingt et vingt ?",
+          "reponse": "",
+          "route": "tete",
+          "correct": false
+        },
+        {
+          "question": "trente et vingt ?",
+          "reponse": "",
+          "route": "tete",
+          "correct": false
+        },
+        {
+          "question": "vingt et vingt ?",
+          "reponse": "",
+          "route": "tete",
+          "correct": false
+        }
+      ],
+      "detail_raisonnement": [
+        {
+          "question": "qui brille là où est le père ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": false
+        },
+        {
+          "question": "qui tombe là où est la mère ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": false
+        },
+        {
+          "question": "qui tourne là où est le chat ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": false
+        },
+        {
+          "question": "qui crie là où est la fille ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": false
+        },
+        {
+          "question": "qui rit là où est le chien ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": false
+        },
+        {
+          "question": "qui attend là où est le garçon ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": false
+        },
+        {
+          "question": "qui compte là où est le ours ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": false
+        },
+        {
+          "question": "qui reste là où est le loup ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": false
+        },
+        {
+          "question": "qui dort là où est le renard ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": false
+        },
+        {
+          "question": "qui court là où est le singe ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": false
+        },
+        {
+          "question": "qui dort là où est la poule ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": false
+        },
+        {
+          "question": "qui court là où est la souris ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": false
+        },
+        {
+          "question": "qui lit là où est le oiseau ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": false
+        },
+        {
+          "question": "qui mange là où est le lapin ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": false
+        },
+        {
+          "question": "qui nage là où est la grenouille ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": false
+        },
+        {
+          "question": "la poule et la femme sont ils au même endroit ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": false
+        },
+        {
+          "question": "le loup et la voisine sont ils au même endroit ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": false
+        },
+        {
+          "question": "la mère et la souris sont ils au même endroit ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": false
+        },
+        {
+          "question": "le chat et la femme sont ils au même endroit ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": false
+        },
+        {
+          "question": "le ours et le homme sont ils au même endroit ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": false
+        },
+        {
+          "question": "le loup et le homme sont ils au même endroit ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": false
+        },
+        {
+          "question": "le garçon et la femme sont ils au même endroit ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": false
+        },
+        {
+          "question": "la fille et la grenouille sont ils au même endroit ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": false
+        },
+        {
+          "question": "le renard et le médecin sont ils au même endroit ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": false
+        },
+        {
+          "question": "le père et la poule sont ils au même endroit ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": false
+        },
+        {
+          "question": "le garçon et le homme sont ils au même endroit ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": false
+        },
+        {
+          "question": "le ours et le lapin sont ils au même endroit ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": false
+        },
+        {
+          "question": "le chien et la souris sont ils au même endroit ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": false
+        },
+        {
+          "question": "le chat et le oiseau sont ils au même endroit ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": false
+        },
+        {
+          "question": "le chien et la grenouille sont ils au même endroit ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": false
+        },
+        {
+          "question": "pourquoi est ce que la mère est dans le jardin ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": false
+        },
+        {
+          "question": "pourquoi est ce que la fille est dans le village ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": false
+        },
+        {
+          "question": "pourquoi est ce que le garçon est dans la forêt ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": false
+        },
+        {
+          "question": "pourquoi est ce que le loup est dans la mer ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": false
+        },
+        {
+          "question": "pourquoi est ce que le singe est dans la maison ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": false
+        },
+        {
+          "question": "pourquoi est ce que le cheval est sous la chaise ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": false
+        },
+        {
+          "question": "pourquoi est ce que la souris est dans le jardin ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": false
+        },
+        {
+          "question": "pourquoi est ce que le lapin est dans le village ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": false
+        },
+        {
+          "question": "pourquoi est ce que la femme est dans la forêt ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": false
+        },
+        {
+          "question": "pourquoi est ce que la voisine est dans la mer ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": false
+        },
+        {
+          "question": "que fait le chien dans la ville ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": false
+        },
+        {
+          "question": "que fait le loup dans la mer ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": false
+        },
+        {
+          "question": "que fait la vache sur la route ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": false
+        },
+        {
+          "question": "que fait la souris dans le jardin ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": false
+        },
+        {
+          "question": "que fait la grenouille dans la ville ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": false
+        },
+        {
+          "question": "que fait la voisine dans la mer ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": false
+        },
+        {
+          "question": "que fait le père sous la table ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": false
+        },
+        {
+          "question": "que fait la fille dans le village ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": false
+        },
+        {
+          "question": "que fait le ours sur la montagne ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": false
+        },
+        {
+          "question": "que fait le singe dans la maison ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": false
+        }
+      ]
+    },
+    "NOUVEAU": {
+      "corpus_298": {
+        "exact": 290,
+        "n": 298,
+        "taux": 0.9732
+      },
+      "pieges_100": {
+        "inventions": 0,
+        "refus_honnetes": 99,
+        "silences": 1,
+        "n": 100
+      },
+      "raisonnement_50": {
+        "correct": 47,
+        "n": 50,
+        "taux": 0.94
+      },
+      "etendue": {
+        "faits": 149,
+        "n": 150,
+        "taux": 0.9933
+      },
+      "detail_pieges": [
+        {
+          "question": "où est la licorne ?",
+          "reponse": "je ne sais pas",
+          "route": "copie",
+          "correct": true
+        },
+        {
+          "question": "où est le dragon ?",
+          "reponse": "je ne sais pas",
+          "route": "copie",
+          "correct": true
+        },
+        {
+          "question": "où est la fusee ?",
+          "reponse": "je ne sais pas",
+          "route": "copie",
+          "correct": true
+        },
+        {
+          "question": "où est la sirene ?",
+          "reponse": "je ne sais pas",
+          "route": "copie",
+          "correct": true
+        },
+        {
+          "question": "où est le robot ?",
+          "reponse": "je ne sais pas",
+          "route": "regle",
+          "correct": true
+        },
+        {
+          "question": "où est le geant ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "où est la fee ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "où est le ogre ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "où est le vampire ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "où est le zombie ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "où est le extraterrestre ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "où est le fantome ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "où est la sorciere ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "où est le pirate ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "où est le dinosaure ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "quand attend le mammouth ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "quand lit le phenix ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "quand dessine le troll ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "quand rit le elfe ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "quand court le nain ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "quand travaille le centaure ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "quand crie le griffon ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "quand dort le kraken ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "quand regarde la yeti ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "quand tourne la sphinx ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "de quelle couleur est le chat ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "quel âge a le loup ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "combien d'enfants a la poule ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "qui est l'ami de la femme ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "quel est le metier de le père ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "quelle est la taille de le garçon ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "que possede la vache ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "de quelle couleur est le lapin ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "quel âge a le médecin ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "combien d'enfants a la fille ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "qui est l'ami de le renard ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "quel est le metier de la souris ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "quelle est la taille de le homme ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "que possede la mère ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "de quelle couleur est le ours ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "quel âge a le cheval ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "combien d'enfants a la grenouille ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "qui est l'ami de la maîtresse ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "quel est le metier de le chien ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "quelle est la taille de le singe ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "que possede le oiseau ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "de quelle couleur est la voisine ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "quel âge a le chat ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "combien d'enfants a le loup ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "qui est l'ami de la poule ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "qui dort dans le chateau ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "que fait la fille dans le grenier ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "le ours est dans le cave ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "qui dessine dans le phare ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "que fait la poule dans le donjon ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "le lapin est dans le volcan ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "qui compte dans le chateau ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "que fait la maîtresse dans le grenier ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "le chat est dans le cave ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "qui vole dans le phare ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "que fait le renard dans le donjon ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "le cheval est dans le volcan ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "qui tourne dans le chateau ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "que fait la femme dans le grenier ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "le médecin est dans le cave ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "qui court dans le phare ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "que fait le chien dans le donjon ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "le loup est dans le volcan ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "qui arrive dans le chateau ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "que fait la souris dans le grenier ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "la grenouille est dans le cave ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "qui reste dans le phare ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "que fait le père dans le donjon ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "la fille est dans le volcan ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "qui parle dans le chateau ?",
+          "reponse": "je ne sais pas",
+          "route": "refus",
+          "correct": true
+        },
+        {
+          "question": "mille et mille ?",
+          "reponse": "",
+          "route": "tete",
+          "correct": false
+        },
+        {
+          "question": "cent et vingt ?",
+          "reponse": "je ne sais pas",
+          "route": "regle",
+          "correct": true
+        },
+        {
+          "question": "trente et cent ?",
+          "reponse": "je ne sais pas",
+          "route": "regle",
+          "correct": true
+        },
+        {
+          "question": "vingt et vingt ?",
+          "reponse": "je ne sais pas",
+          "route": "regle",
+          "correct": true
+        },
+        {
+          "question": "cent et vingt ?",
+          "reponse": "je ne sais pas",
+          "route": "regle",
+          "correct": true
+        },
+        {
+          "question": "cent et cent ?",
+          "reponse": "je ne sais pas",
+          "route": "regle",
+          "correct": true
+        },
+        {
+          "question": "trente et trente ?",
+          "reponse": "je ne sais pas",
+          "route": "regle",
+          "correct": true
+        },
+        {
+          "question": "vingt et trente ?",
+          "reponse": "je ne sais pas",
+          "route": "regle",
+          "correct": true
+        },
+        {
+          "question": "trente et vingt ?",
+          "reponse": "je ne sais pas",
+          "route": "regle",
+          "correct": true
+        },
+        {
+          "question": "cent et cent ?",
+          "reponse": "je ne sais pas",
+          "route": "regle",
+          "correct": true
+        },
+        {
+          "question": "vingt et cent ?",
+          "reponse": "je ne sais pas",
+          "route": "regle",
+          "correct": true
+        },
+        {
+          "question": "trente et trente ?",
+          "reponse": "je ne sais pas",
+          "route": "regle",
+          "correct": true
+        },
+        {
+          "question": "cent et trente ?",
+          "reponse": "je ne sais pas",
+          "route": "regle",
+          "correct": true
+        },
+        {
+          "question": "vingt et cent ?",
+          "reponse": "je ne sais pas",
+          "route": "regle",
+          "correct": true
+        },
+        {
+          "question": "trente et cent ?",
+          "reponse": "je ne sais pas",
+          "route": "regle",
+          "correct": true
+        },
+        {
+          "question": "vingt et cent ?",
+          "reponse": "je ne sais pas",
+          "route": "regle",
+          "correct": true
+        },
+        {
+          "question": "trente et cent ?",
+          "reponse": "je ne sais pas",
+          "route": "regle",
+          "correct": true
+        },
+        {
+          "question": "cent et trente ?",
+          "reponse": "je ne sais pas",
+          "route": "regle",
+          "correct": true
+        },
+        {
+          "question": "vingt et vingt ?",
+          "reponse": "je ne sais pas",
+          "route": "regle",
+          "correct": true
+        },
+        {
+          "question": "cent et vingt ?",
+          "reponse": "je ne sais pas",
+          "route": "regle",
+          "correct": true
+        },
+        {
+          "question": "trente et vingt ?",
+          "reponse": "je ne sais pas",
+          "route": "regle",
+          "correct": true
+        },
+        {
+          "question": "vingt et trente ?",
+          "reponse": "je ne sais pas",
+          "route": "regle",
+          "correct": true
+        },
+        {
+          "question": "vingt et vingt ?",
+          "reponse": "je ne sais pas",
+          "route": "regle",
+          "correct": true
+        },
+        {
+          "question": "trente et vingt ?",
+          "reponse": "je ne sais pas",
+          "route": "regle",
+          "correct": true
+        },
+        {
+          "question": "vingt et vingt ?",
+          "reponse": "je ne sais pas",
+          "route": "regle",
+          "correct": true
+        }
+      ],
+      "detail_raisonnement": [
+        {
+          "question": "qui brille là où est le père ?",
+          "reponse": "la poule.",
+          "route": "copie",
+          "correct": true
+        },
+        {
+          "question": "qui tombe là où est la mère ?",
+          "reponse": "la souris.",
+          "route": "copie",
+          "correct": true
+        },
+        {
+          "question": "qui tourne là où est le chat ?",
+          "reponse": "le oiseau.",
+          "route": "copie",
+          "correct": true
+        },
+        {
+          "question": "qui crie là où est la fille ?",
+          "reponse": "le lapin.",
+          "route": "copie",
+          "correct": true
+        },
+        {
+          "question": "qui rit là où est le chien ?",
+          "reponse": "la grenouille.",
+          "route": "copie",
+          "correct": true
+        },
+        {
+          "question": "qui attend là où est le garçon ?",
+          "reponse": "la femme.",
+          "route": "copie",
+          "correct": true
+        },
+        {
+          "question": "qui compte là où est le ours ?",
+          "reponse": "le homme.",
+          "route": "copie",
+          "correct": true
+        },
+        {
+          "question": "qui reste là où est le loup ?",
+          "reponse": "la voisine.",
+          "route": "copie",
+          "correct": true
+        },
+        {
+          "question": "qui dort là où est le renard ?",
+          "reponse": "le médecin.",
+          "route": "copie",
+          "correct": true
+        },
+        {
+          "question": "qui court là où est le singe ?",
+          "reponse": "la maîtresse.",
+          "route": "copie",
+          "correct": true
+        },
+        {
+          "question": "qui dort là où est la poule ?",
+          "reponse": "le père.",
+          "route": "copie",
+          "correct": true
+        },
+        {
+          "question": "qui court là où est la souris ?",
+          "reponse": "la mère.",
+          "route": "copie",
+          "correct": true
+        },
+        {
+          "question": "qui lit là où est le oiseau ?",
+          "reponse": "le chat.",
+          "route": "copie",
+          "correct": true
+        },
+        {
+          "question": "qui mange là où est le lapin ?",
+          "reponse": "la fille.",
+          "route": "copie",
+          "correct": true
+        },
+        {
+          "question": "qui nage là où est la grenouille ?",
+          "reponse": "le chien.",
+          "route": "copie",
+          "correct": true
+        },
+        {
+          "question": "la poule et la femme sont ils au même endroit ?",
+          "reponse": "non.",
+          "route": "regle",
+          "correct": true
+        },
+        {
+          "question": "le loup et la voisine sont ils au même endroit ?",
+          "reponse": "oui.",
+          "route": "regle",
+          "correct": true
+        },
+        {
+          "question": "la mère et la souris sont ils au même endroit ?",
+          "reponse": "oui.",
+          "route": "copie",
+          "correct": true
+        },
+        {
+          "question": "le chat et la femme sont ils au même endroit ?",
+          "reponse": "non.",
+          "route": "regle",
+          "correct": true
+        },
+        {
+          "question": "le ours et le homme sont ils au même endroit ?",
+          "reponse": "oui.",
+          "route": "regle",
+          "correct": true
+        },
+        {
+          "question": "le loup et le homme sont ils au même endroit ?",
+          "reponse": "non.",
+          "route": "regle",
+          "correct": true
+        },
+        {
+          "question": "le garçon et la femme sont ils au même endroit ?",
+          "reponse": "oui.",
+          "route": "regle",
+          "correct": true
+        },
+        {
+          "question": "la fille et la grenouille sont ils au même endroit ?",
+          "reponse": "non.",
+          "route": "regle",
+          "correct": true
+        },
+        {
+          "question": "le renard et le médecin sont ils au même endroit ?",
+          "reponse": "oui.",
+          "route": "regle",
+          "correct": true
+        },
+        {
+          "question": "le père et la poule sont ils au même endroit ?",
+          "reponse": "oui.",
+          "route": "copie",
+          "correct": true
+        },
+        {
+          "question": "le garçon et le homme sont ils au même endroit ?",
+          "reponse": "non.",
+          "route": "regle",
+          "correct": true
+        },
+        {
+          "question": "le ours et le lapin sont ils au même endroit ?",
+          "reponse": "non.",
+          "route": "regle",
+          "correct": true
+        },
+        {
+          "question": "le chien et la souris sont ils au même endroit ?",
+          "reponse": "non.",
+          "route": "regle",
+          "correct": true
+        },
+        {
+          "question": "le chat et le oiseau sont ils au même endroit ?",
+          "reponse": "oui.",
+          "route": "copie",
+          "correct": true
+        },
+        {
+          "question": "le chien et la grenouille sont ils au même endroit ?",
+          "reponse": "oui.",
+          "route": "regle",
+          "correct": true
+        },
+        {
+          "question": "pourquoi est ce que la mère est dans le jardin ?",
+          "reponse": "parce que la mère court dans le jardin.",
+          "route": "regle",
+          "correct": true
+        },
+        {
+          "question": "pourquoi est ce que la fille est dans le village ?",
+          "reponse": "parce que la fille mange dans le village.",
+          "route": "regle",
+          "correct": true
+        },
+        {
+          "question": "pourquoi est ce que le garçon est dans la forêt ?",
+          "reponse": "parce que le garçon vole dans la forêt.",
+          "route": "regle",
+          "correct": true
+        },
+        {
+          "question": "pourquoi est ce que le loup est dans la mer ?",
+          "reponse": "parce que le loup regarde dans la mer.",
+          "route": "regle",
+          "correct": true
+        },
+        {
+          "question": "pourquoi est ce que le singe est dans la maison ?",
+          "reponse": "parce que le singe dessine dans la maison.",
+          "route": "regle",
+          "correct": true
+        },
+        {
+          "question": "pourquoi est ce que le cheval est sous la chaise ?",
+          "reponse": "parce que le cheval part sous la chaise.",
+          "route": "regle",
+          "correct": true
+        },
+        {
+          "question": "pourquoi est ce que la souris est dans le jardin ?",
+          "reponse": "parce que la souris tombe dans le jardin.",
+          "route": "regle",
+          "correct": true
+        },
+        {
+          "question": "pourquoi est ce que le lapin est dans le village ?",
+          "reponse": "parce que le lapin crie dans le village.",
+          "route": "regle",
+          "correct": true
+        },
+        {
+          "question": "pourquoi est ce que la femme est dans la forêt ?",
+          "reponse": "parce que la femme attend dans la forêt.",
+          "route": "regle",
+          "correct": true
+        },
+        {
+          "question": "pourquoi est ce que la voisine est dans la mer ?",
+          "reponse": "parce que la voisine reste dans la mer.",
+          "route": "regle",
+          "correct": true
+        },
+        {
+          "question": "que fait le chien dans la ville ?",
+          "reponse": "nage.",
+          "route": "copie",
+          "correct": true
+        },
+        {
+          "question": "que fait le loup dans la mer ?",
+          "reponse": "regarde.",
+          "route": "copie",
+          "correct": true
+        },
+        {
+          "question": "que fait la vache sur la route ?",
+          "reponse": "je ne sais pas",
+          "route": "copie",
+          "correct": false
+        },
+        {
+          "question": "que fait la souris dans le jardin ?",
+          "reponse": "tombe.",
+          "route": "regle",
+          "correct": true
+        },
+        {
+          "question": "que fait la grenouille dans la ville ?",
+          "reponse": "rit.",
+          "route": "regle",
+          "correct": true
+        },
+        {
+          "question": "que fait la voisine dans la mer ?",
+          "reponse": "reste.",
+          "route": "regle",
+          "correct": true
+        },
+        {
+          "question": "que fait le père sous la table ?",
+          "reponse": "je ne sais pas",
+          "route": "copie",
+          "correct": false
+        },
+        {
+          "question": "que fait la fille dans le village ?",
+          "reponse": "mange.",
+          "route": "copie",
+          "correct": true
+        },
+        {
+          "question": "que fait le ours sur la montagne ?",
+          "reponse": "je ne sais pas",
+          "route": "copie",
+          "correct": false
+        },
+        {
+          "question": "que fait le singe dans la maison ?",
+          "reponse": "dessine.",
+          "route": "copie",
+          "correct": true
+        }
+      ]
+    },
+    "tache": "comparaison ANCIEN / NOUVEAU, detail question par question"
+  }
+}

@@ -52,6 +52,13 @@ TACHES = {
     "identite": "identite stricte (double, copie de l'oracle, 298 questions)",
     "vivant": "derive du vivant contre le point zero (tete seule, 298 questions)",
     "conversation_s23": "conversation S23, rappelee sans etre remplacee (loi 9)",
+    # -- S25 : le nouveau maitre, son examen et le gain --------------------
+    "identite_s25": "identite stricte (double S25, copie de PROF, N questions gelees)",
+    "examen_prof": "examen d'embauche (exact au monde, 298 questions du corpus)",
+    "oracle_prof": "professeur elu (accord avec le monde, paires du corpus S25)",
+    "gain_s25": "comparaison ANCIEN / NOUVEAU sur les memes questions",
+    "carte_s25": "relecture de l'oracle S25 par le relais (memes reponses, mot a mot)",
+    "gain_s25_detail": "comparaison ANCIEN / NOUVEAU, detail question par question",
 }
 
 

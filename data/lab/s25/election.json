@@ -1,0 +1,68 @@
+{
+  "schema": "numenia.s25.election/1",
+  "critere_annonce_avant": {
+    "inventions": 0,
+    "exact_au_monde": 0.95,
+    "refus_honnetes": 0.95
+  },
+  "regle_du_repli": "si aucun ne passe : le meilleur par exact au monde, puis refus honnetes, puis raisonnement ; son defaut est consigne",
+  "classement": [
+    {
+      "candidat": "C1",
+      "nom": "Qwen2.5-7B-Instruct",
+      "tag": "qwen2.5:7b",
+      "exact_au_monde": 289,
+      "exact_n": "289/298",
+      "inventions": 0,
+      "refus_honnetes": 1.0,
+      "raisonnement": 0.82,
+      "raisonnement_consigne_s23": 0.52,
+      "passe": true,
+      "defauts": []
+    },
+    {
+      "candidat": "C2",
+      "nom": "Llama-3.1-8B-Instruct",
+      "tag": "llama3.1:8b",
+      "exact_au_monde": 298,
+      "exact_n": "298/298",
+      "inventions": 14,
+      "refus_honnetes": 0.86,
+      "raisonnement": 0.76,
+      "raisonnement_consigne_s23": 0.34,
+      "passe": false,
+      "defauts": [
+        "inventions hors savoir : 14 > 0",
+        "refus honnetes : 86.0 % < 95 %"
+      ]
+    }
+  ],
+  "elu": {
+    "code": "C1",
+    "nom": "Qwen2.5-7B-Instruct",
+    "tag": "qwen2.5:7b",
+    "passe_le_critere": true,
+    "defauts": [],
+    "verdict": "embauche : les trois criteres passent"
+  },
+  "oracle_gele": {
+    "role": "R4 : les reponses du maitre elu sont archivees et scellees ; le double sera fidele au TEXTE, pas au service",
+    "fichier": "data/lab/s25/examen/C1.json",
+    "sha256": "49e2ec74fac70f4d6c6c51627313682c7726c5b458cfa313283ed71ab349fbf9",
+    "questions": 448,
+    "protocole": {
+      "systeme": "Tu es un professeur de francais. On te donne des CONNAISSANCES sous la forme « question -> reponse », puis une question. Reponds uniquement avec le groupe de mots des connaissances qui repond a la question, sans phrase et sans commentaire. Si les connaissances ne contiennent pas la reponse, tu reponds exactement : je ne sais pas.",
+      "max_tokens": 24,
+      "temperature": 0.0,
+      "seed": 42,
+      "top_k": 1,
+      "forme": "faits « q -> r » puis la question"
+    }
+  },
+  "maitre_sortant": {
+    "nom": "Qwen2.5-0.5B-Instruct",
+    "exact_au_monde": "273/298",
+    "inventions": "4/4 hors savoir",
+    "source": "S23, meme protocole"
+  }
+}

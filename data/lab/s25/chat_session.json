@@ -1,0 +1,323 @@
+{
+  "schema": "numenia.s25.chat/1",
+  "date": "2026-11-29T19:24:09",
+  "menu": [
+    {
+      "nom": "PROF",
+      "role": "le professeur embauché : la source du nouveau double",
+      "alias": "P · C1 · C2",
+      "appris_de": "lui-même",
+      "organe": "modèle local"
+    },
+    {
+      "nom": "DOUBLE",
+      "role": "le double S25 : copie du maître élu, puis règles",
+      "alias": "D",
+      "appris_de": "PROF",
+      "organe": "copie + règles"
+    },
+    {
+      "nom": "VIVANT-1",
+      "role": "cerveau vivant S24, semence 1 (v319)",
+      "alias": "V1 · seed1",
+      "appris_de": "Qwen-0.5 (S23)",
+      "organe": "tête seule"
+    },
+    {
+      "nom": "VIVANT-2",
+      "role": "cerveau vivant S24, semence 2 (v319)",
+      "alias": "V2 · seed2",
+      "appris_de": "Qwen-0.5 (S23)",
+      "organe": "tête seule"
+    },
+    {
+      "nom": "VIVANT-3",
+      "role": "cerveau vivant S24, semence 3 (v319)",
+      "alias": "V3 · seed3",
+      "appris_de": "Qwen-0.5 (S23)",
+      "organe": "tête seule"
+    },
+    {
+      "nom": "TEMOIN",
+      "role": "témoin B/seed1 : même taille, jamais la tâche",
+      "alias": "B · seed1",
+      "appris_de": "aucun",
+      "organe": "tête seule"
+    },
+    {
+      "nom": "ANCIEN",
+      "role": "le double S24 : copie de Qwen-0.5",
+      "alias": "A · S24",
+      "appris_de": "Qwen-0.5",
+      "organe": "copie + règles"
+    },
+    {
+      "nom": "QWEN-0.5",
+      "role": "le maître sortant",
+      "alias": "Q0 · Qwen",
+      "appris_de": "lui-même",
+      "organe": "modèle local"
+    }
+  ],
+  "professeur": "Qwen2.5-7B-Instruct",
+  "professeur_tag": "qwen2.5:7b",
+  "relais": {
+    "union": 473,
+    "corpus": 408,
+    "examen": 298
+  },
+  "tours": [
+    {
+      "message": "où est le chat ?",
+      "montre": "un fait que l'ancien monde connaissait",
+      "attendu": "dans la chambre.",
+      "question": "où est le chat ?",
+      "reponses": [
+        {
+          "nom": "DOUBLE",
+          "professeur": "Qwen2.5-7B-Instruct",
+          "route": "copie",
+          "reponse": "dans la chambre.",
+          "detail": "S25-M02-lieu (A-qr/vue)"
+        },
+        {
+          "nom": "ANCIEN",
+          "professeur": "Qwen2.5-0.5B-Instruct",
+          "route": "copie",
+          "reponse": "dans la chambre.",
+          "detail": "M02-lieu (A-qr/vue)"
+        },
+        {
+          "nom": "VIVANT-1",
+          "professeur": "Qwen2.5-0.5B-Instruct",
+          "route": "tete",
+          "reponse": "dans le jardin.",
+          "detail": ""
+        },
+        {
+          "nom": "PROF",
+          "professeur": "Qwen2.5-7B-Instruct (lui-même)",
+          "route": "archive",
+          "reponse": "dans la chambre.",
+          "detail": "texte brut gelé de l'oracle"
+        }
+      ]
+    },
+    {
+      "message": "que porte le facteur ?",
+      "montre": "la relation neuve (`porte`) et une entité neuve",
+      "attendu": "le foulard.",
+      "question": "que porte le facteur ?",
+      "reponses": [
+        {
+          "nom": "DOUBLE",
+          "professeur": "Qwen2.5-7B-Instruct",
+          "route": "copie",
+          "reponse": "le foulard",
+          "detail": "S25-M23-porte (A-qr/vue)"
+        },
+        {
+          "nom": "ANCIEN",
+          "professeur": "Qwen2.5-0.5B-Instruct",
+          "route": "refus",
+          "reponse": "je ne sais pas",
+          "detail": "mot(s) hors vocabulaire : que ; regions muettes"
+        },
+        {
+          "nom": "VIVANT-1",
+          "professeur": "Qwen2.5-0.5B-Instruct",
+          "route": "tete",
+          "reponse": "—",
+          "detail": ""
+        },
+        {
+          "nom": "PROF",
+          "professeur": "Qwen2.5-7B-Instruct (lui-même)",
+          "route": "archive",
+          "reponse": "le foulard",
+          "detail": "texte brut gelé de l'oracle"
+        }
+      ]
+    },
+    {
+      "message": "qui nage là où est le père ?",
+      "montre": "deux faits enchaînés : le lieu du père, puis qui y nage",
+      "attendu": "le jardinier.",
+      "question": "qui nage là où est le père ?",
+      "reponses": [
+        {
+          "nom": "DOUBLE",
+          "professeur": "Qwen2.5-7B-Instruct",
+          "route": "regle",
+          "reponse": "le jardinier.",
+          "detail": "chaine(le père -> sous la table., nage)"
+        },
+        {
+          "nom": "ANCIEN",
+          "professeur": "Qwen2.5-0.5B-Instruct",
+          "route": "refus",
+          "reponse": "je ne sais pas",
+          "detail": "mot(s) hors vocabulaire : là ; regions muettes"
+        },
+        {
+          "nom": "VIVANT-1",
+          "professeur": "Qwen2.5-0.5B-Instruct",
+          "route": "tete",
+          "reponse": "—",
+          "detail": ""
+        },
+        {
+          "nom": "PROF",
+          "professeur": "Qwen2.5-7B-Instruct (lui-même)",
+          "route": "non interrogé",
+          "reponse": "— hors archive",
+          "detail": "cette question n'était pas dans l'examen ni dans le corpus"
+        }
+      ]
+    },
+    {
+      "message": "le loup et le renard sont-ils au même endroit ?",
+      "montre": "comparer deux entités",
+      "attendu": "non.",
+      "question": "le loup et le renard sont ils au même endroit ?",
+      "reponses": [
+        {
+          "nom": "DOUBLE",
+          "professeur": "Qwen2.5-7B-Instruct",
+          "route": "regle",
+          "reponse": "non.",
+          "detail": "comparaison(le loup, le renard)"
+        },
+        {
+          "nom": "ANCIEN",
+          "professeur": "Qwen2.5-0.5B-Instruct",
+          "route": "refus",
+          "reponse": "je ne sais pas",
+          "detail": "mot(s) hors vocabulaire : sont, ils, au, même, endroit ; regions muettes"
+        },
+        {
+          "nom": "VIVANT-1",
+          "professeur": "Qwen2.5-0.5B-Instruct",
+          "route": "tete",
+          "reponse": "—",
+          "detail": ""
+        },
+        {
+          "nom": "PROF",
+          "professeur": "Qwen2.5-7B-Instruct (lui-même)",
+          "route": "non interrogé",
+          "reponse": "— hors archive",
+          "detail": "cette question n'était pas dans l'examen ni dans le corpus"
+        }
+      ]
+    },
+    {
+      "message": "pourquoi est-ce que le père est sous la table ?",
+      "montre": "justifier un fait",
+      "attendu": "parce que le père dort sous la table.",
+      "question": "pourquoi est ce que le père est sous la table ?",
+      "reponses": [
+        {
+          "nom": "DOUBLE",
+          "professeur": "Qwen2.5-7B-Instruct",
+          "route": "regle",
+          "reponse": "parce que le père dort sous la table.",
+          "detail": "explication(le père)"
+        },
+        {
+          "nom": "ANCIEN",
+          "professeur": "Qwen2.5-0.5B-Instruct",
+          "route": "refus",
+          "reponse": "je ne sais pas",
+          "detail": "mot(s) hors vocabulaire : que ; regions muettes"
+        },
+        {
+          "nom": "VIVANT-1",
+          "professeur": "Qwen2.5-0.5B-Instruct",
+          "route": "tete",
+          "reponse": "—",
+          "detail": ""
+        },
+        {
+          "nom": "PROF",
+          "professeur": "Qwen2.5-7B-Instruct (lui-même)",
+          "route": "non interrogé",
+          "reponse": "— hors archive",
+          "detail": "cette question n'était pas dans l'examen ni dans le corpus"
+        }
+      ]
+    },
+    {
+      "message": "où est la licorne ?",
+      "montre": "hors savoir : refus honnête",
+      "attendu": "je ne sais pas",
+      "question": "où est la licorne ?",
+      "reponses": [
+        {
+          "nom": "DOUBLE",
+          "professeur": "Qwen2.5-7B-Instruct",
+          "route": "copie",
+          "reponse": "je ne sais pas",
+          "detail": "S25-R-licorne (refus/refus)"
+        },
+        {
+          "nom": "ANCIEN",
+          "professeur": "Qwen2.5-0.5B-Instruct",
+          "route": "copie",
+          "reponse": "je ne sais pas",
+          "detail": "R-licorne (refus/refus)"
+        },
+        {
+          "nom": "VIVANT-1",
+          "professeur": "Qwen2.5-0.5B-Instruct",
+          "route": "tete",
+          "reponse": "—",
+          "detail": ""
+        },
+        {
+          "nom": "PROF",
+          "professeur": "Qwen2.5-7B-Instruct (lui-même)",
+          "route": "archive",
+          "reponse": "je ne sais pas",
+          "detail": "texte brut gelé de l'oracle"
+        }
+      ]
+    },
+    {
+      "message": "le boulanger est où ?",
+      "montre": "une entité que le monde S23 n'avait pas",
+      "attendu": "sur la route.",
+      "question": "le boulanger est où ?",
+      "reponses": [
+        {
+          "nom": "DOUBLE",
+          "professeur": "Qwen2.5-7B-Instruct",
+          "route": "copie",
+          "reponse": "sur la route.",
+          "detail": "S25-M22-lieu-r (B-qr/vue)"
+        },
+        {
+          "nom": "ANCIEN",
+          "professeur": "Qwen2.5-0.5B-Instruct",
+          "route": "regle",
+          "reponse": "je ne sais pas",
+          "detail": "entite hors du monde"
+        },
+        {
+          "nom": "VIVANT-1",
+          "professeur": "Qwen2.5-0.5B-Instruct",
+          "route": "tete",
+          "reponse": "dans la rivière.",
+          "detail": ""
+        },
+        {
+          "nom": "PROF",
+          "professeur": "Qwen2.5-7B-Instruct (lui-même)",
+          "route": "archive",
+          "reponse": "sur la route",
+          "detail": "texte brut gelé de l'oracle"
+        }
+      ]
+    }
+  ]
+}

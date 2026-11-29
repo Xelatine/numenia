@@ -1,0 +1,400 @@
+{
+  "schema": "numenia.s25.barriere/1",
+  "publiee": "2026-11-29T18:29:58",
+  "nature": "S25 : le plafond du projet est le MAITRE. Tout appel a un professeur est chiffre ici, publie ici, et refuse sans cette autorisation (barriere avant depense).",
+  "machine": {
+    "memoire": {
+      "libre_go": 15.48,
+      "total_go": 33.55,
+      "charge_pct": 53
+    },
+    "ollama": "http://127.0.0.1:11434",
+    "parc_modeles": 29
+  },
+  "maitre_sortant": {
+    "nom": "Qwen2.5-0.5B-Instruct",
+    "code": "Q0",
+    "parametres": "0,5 B",
+    "quant": "Q8_0",
+    "poids_go": 0.68,
+    "mesure": "S23 : 273/298 exact au monde (91,6 %), 4 inventions hors savoir, 220 s pour 298 appels",
+    "role": "le maitre sortant : c'est lui que le nouveau doit battre"
+  },
+  "candidats": [
+    {
+      "nom": "Qwen2.5-7B-Instruct",
+      "code": "C1",
+      "tag": "qwen2.5:7b",
+      "famille": "Qwen2.5",
+      "parametres": "7,6 B",
+      "quant": "Q4_K_M",
+      "poids_go": 4.7,
+      "ram_go": 6.0,
+      "present": true,
+      "provenance": "deja sur la machine (G:/ia/models, ollama)",
+      "telechargement_go": 0.0,
+      "poids_go_reel": 4.68,
+      "ram_requise_go": 6.38,
+      "chargeable": true,
+      "verdict_memoire": "chargeable : 6.38 Go requis, 15.48 Go libres",
+      "cout_estime": {
+        "calibration_appels": 2,
+        "examen_appels": 448,
+        "appels_total": 450,
+        "tokens_generes_estimes": 10800,
+        "secondes_estimees_a_priori": 1350.0,
+        "lecture_poids_go": 9.4,
+        "secondes_estimees_mesurees": 4113.0,
+        "threads_retenus": 16
+      }
+    },
+    {
+      "nom": "Llama-3.1-8B-Instruct",
+      "code": "C2",
+      "tag": "llama3.1:8b",
+      "famille": "Llama",
+      "parametres": "8,0 B",
+      "quant": "Q4_0",
+      "poids_go": 4.9,
+      "ram_go": 6.3,
+      "present": true,
+      "provenance": "ollama pull (telechargement 4,9 Go sur G:)",
+      "telechargement_go": 4.9,
+      "poids_go_reel": 4.92,
+      "ram_requise_go": 6.62,
+      "chargeable": true,
+      "verdict_memoire": "chargeable : 6.62 Go requis, 15.48 Go libres",
+      "cout_estime": {
+        "calibration_appels": 2,
+        "examen_appels": 448,
+        "appels_total": 450,
+        "tokens_generes_estimes": 10800,
+        "secondes_estimees_a_priori": 1350.0,
+        "lecture_poids_go": 14.7,
+        "secondes_estimees_mesurees": 4316.0,
+        "threads_retenus": 16
+      }
+    }
+  ],
+  "repli_api": {
+    "statut": "non retenu pour l'examen",
+    "raison": "la memoire suffit (4,7-4,9 Go de poids pour 15,1 Go libres) et aucune cle d'API de professeur n'est presente dans l'environnement ; un professeur d'API aurait coute un compte externe et un appel sortant non archive",
+    "aurait_coute": "~448 appels par candidat, factures a l'appel, texte non gouverne par nous"
+  },
+  "budget": {
+    "calibration": {
+      "appels": 4,
+      "consomme": 4,
+      "definition": "2 appels par candidat (8 threads puis 16 threads) sur une question type"
+    },
+    "examen": {
+      "appels": 896,
+      "consomme": 896,
+      "definition": "448 questions x 2 candidats (R2 : 298 corpus + 100 pieges + 50 raisonnement)"
+    },
+    "regeneration": {
+      "appels": 472,
+      "consomme": 426,
+      "definition": "N1/N2 : une reponse du professeur elu par paire du nouveau corpus"
+    },
+    "examen_c2": {
+      "appels": 448,
+      "consomme": 448,
+      "definition": "reprise publiee : le premier passage C2 a paye 448 appels mais le fichier de resultat a ete perdu avec le redemarrage du runner (les reponses vivaient en memoire). Memes 448 questions, meme protocole, meme candidat."
+    },
+    "raisonnement": {
+      "appels": 100,
+      "consomme": 100,
+      "definition": "mesure corrigee : le bloc C de l'examen (50 questions de raisonnement) a ete pose sous la consigne S23, qui interdit la phrase et donc la forme d'une justification ; Qwen2.5-7B a refuse les 10 questions pourquoi non par ignorance mais par consigne. Les 50 questions sont reposees aux 2 candidats sous une consigne qui autorise une phrase courte (et impose parce que pour une justification), meme juge mecanique. Le premier chiffre reste au dossier."
+    },
+    "examen_c2_fin": {
+      "appels": 48,
+      "consomme": 48,
+      "definition": "fin de la reprise C2 : la barriere a ferme a 448/448 sur le dernier appel, et la sauvegarde partielle s'arretait a 400 ; les 48 questions restantes sont reposees, memes protocole et candidat."
+    },
+    "sommes": {
+      "appels": 91,
+      "consomme": 91,
+      "definition": "correction de protocole publiee : le premier oracle a donne TROIS exemples de somme au maitre, dont la consigne interdit de calculer ; il a refuse 36 sommes sur 91 (0 invention). Le monde enonce ses sommes : la table entiere (45 paires + 10 triples) lui est maintenant donnee, et les 91 sommes sont reposees. Le premier passage reste au dossier."
+    },
+    "raisonnement_corpus": {
+      "appels": 24,
+      "consomme": 24,
+      "definition": "meme defaut que le bloc C de l examen, dans le corpus : les 12 pourquoi et les 12 que-fait ont ete refuses par la consigne S23 (phrase interdite), donc le double copiait des refus. Les 24 paires sont reposees sous la consigne qui autorise une phrase."
+    },
+    "chaine_corpus": {
+      "appels": 2,
+      "consomme": 2,
+      "definition": "les 2 chaines du corpus que le maitre n a pas su suivre sont reposees sous la meme consigne de raisonnement."
+    },
+    "chaine_corpus_fin": {
+      "appels": 3,
+      "consomme": 3,
+      "definition": "les 2 appels de chaine_corpus ont ete payes mais l ecriture a ete perdue (arret du poste) ; 3 chaines/comparaisons restent en echec, elles sont reposees une par une."
+    }
+  },
+  "autorisations": {
+    "calibration": false,
+    "examen": true,
+    "regeneration": true,
+    "examen_c2": true,
+    "raisonnement": true,
+    "examen_c2_fin": true,
+    "sommes": true,
+    "raisonnement_corpus": true,
+    "chaine_corpus": true,
+    "chaine_corpus_fin": true
+  },
+  "calibration": {
+    "C1": {
+      "appele": true,
+      "tag": "qwen2.5:7b",
+      "mesures": [
+        {
+          "threads": 8,
+          "secondes": 10.03,
+          "prompt_tokens": 190,
+          "tokens_generes": 6,
+          "tokens_par_seconde": 8.97,
+          "texte": "dans le jardin."
+        },
+        {
+          "threads": 16,
+          "secondes": 9.14,
+          "prompt_tokens": 190,
+          "tokens_generes": 6,
+          "tokens_par_seconde": 9.7,
+          "texte": "dans le jardin."
+        }
+      ]
+    },
+    "C2": {
+      "appele": true,
+      "tag": "llama3.1:8b",
+      "mesures": [
+        {
+          "threads": 8,
+          "secondes": 11.91,
+          "prompt_tokens": 189,
+          "tokens_generes": 6,
+          "tokens_par_seconde": 9.12,
+          "texte": "dans le jardin."
+        },
+        {
+          "threads": 16,
+          "secondes": 9.59,
+          "prompt_tokens": 189,
+          "tokens_generes": 6,
+          "tokens_par_seconde": 9.39,
+          "texte": "dans le jardin."
+        }
+      ]
+    }
+  },
+  "consommation": {
+    "appels": 2042,
+    "tokens_generes": 10595,
+    "tokens_prompt": 443200,
+    "secondes": 2722.7,
+    "par_candidat": {
+      "C1": {
+        "appels": 1091,
+        "tokens_generes": 5878,
+        "secondes": 1680.53
+      },
+      "C2": {
+        "appels": 947,
+        "tokens_generes": 4693,
+        "secondes": 1001.5
+      }
+    }
+  },
+  "regle": "aucun appel au professeur avant que ce fichier existe, nomme le candidat et son cout, et porte l'autorisation de la phase",
+  "debit_mesure": {
+    "C1": {
+      "secondes_par_question": 9.14,
+      "threads": 16,
+      "tokens_par_seconde": 9.7
+    },
+    "C2": {
+      "secondes_par_question": 9.59,
+      "threads": 16,
+      "tokens_par_seconde": 9.39
+    }
+  },
+  "cout_total_estime_s": 8428.0,
+  "autorise_le": {
+    "examen": "2026-11-29T18:32:32",
+    "regeneration": "2026-11-29T19:05:25"
+  },
+  "ajouts": [
+    {
+      "phase": "examen_c2",
+      "appels": 448,
+      "pourquoi": "reprise publiee : le premier passage C2 a paye 448 appels mais le fichier de resultat a ete perdu avec le redemarrage du runner (les reponses vivaient en memoire). Memes 448 questions, meme protocole, meme candidat.",
+      "quand": "2026-11-29T18:51:28",
+      "consommation_au_moment_de_l_ajout": {
+        "appels": 900,
+        "tokens_generes": 4266,
+        "tokens_prompt": 159694,
+        "secondes": 1405.01,
+        "par_candidat": {
+          "C1": {
+            "appels": 495,
+            "tokens_generes": 2300,
+            "secondes": 947.0
+          },
+          "C2": {
+            "appels": 401,
+            "tokens_generes": 1942,
+            "secondes": 417.34
+          }
+        }
+      }
+    },
+    {
+      "phase": "raisonnement",
+      "appels": 100,
+      "pourquoi": "mesure corrigee : le bloc C de l'examen (50 questions de raisonnement) a ete pose sous la consigne S23, qui interdit la phrase et donc la forme d'une justification ; Qwen2.5-7B a refuse les 10 questions pourquoi non par ignorance mais par consigne. Les 50 questions sont reposees aux 2 candidats sous une consigne qui autorise une phrase courte (et impose parce que pour une justification), meme juge mecanique. Le premier chiffre reste au dossier.",
+      "quand": "2026-11-29T18:51:53",
+      "consommation_au_moment_de_l_ajout": {
+        "appels": 920,
+        "tokens_generes": 4335,
+        "tokens_prompt": 162415,
+        "secondes": 1420.21,
+        "par_candidat": {
+          "C1": {
+            "appels": 495,
+            "tokens_generes": 2300,
+            "secondes": 947.0
+          },
+          "C2": {
+            "appels": 421,
+            "tokens_generes": 2011,
+            "secondes": 432.54
+          }
+        }
+      }
+    },
+    {
+      "phase": "examen_c2_fin",
+      "appels": 48,
+      "pourquoi": "fin de la reprise C2 : la barriere a ferme a 448/448 sur le dernier appel, et la sauvegarde partielle s'arretait a 400 ; les 48 questions restantes sont reposees, memes protocole et candidat.",
+      "quand": "2026-11-29T18:59:55",
+      "consommation_au_moment_de_l_ajout": {
+        "appels": 1348,
+        "tokens_generes": 6342,
+        "tokens_prompt": 237929,
+        "secondes": 1834.03,
+        "par_candidat": {
+          "C1": {
+            "appels": 495,
+            "tokens_generes": 2300,
+            "secondes": 947.0
+          },
+          "C2": {
+            "appels": 849,
+            "tokens_generes": 4018,
+            "secondes": 846.36
+          }
+        }
+      }
+    },
+    {
+      "phase": "sommes",
+      "appels": 91,
+      "pourquoi": "correction de protocole publiee : le premier oracle a donne TROIS exemples de somme au maitre, dont la consigne interdit de calculer ; il a refuse 36 sommes sur 91 (0 invention). Le monde enonce ses sommes : la table entiere (45 paires + 10 triples) lui est maintenant donnee, et les 91 sommes sont reposees. Le premier passage reste au dossier.",
+      "quand": "2026-11-29T19:15:02",
+      "consommation_au_moment_de_l_ajout": {
+        "appels": 1922,
+        "tokens_generes": 9804,
+        "tokens_prompt": 354050,
+        "secondes": 2559.98,
+        "par_candidat": {
+          "C1": {
+            "appels": 971,
+            "tokens_generes": 5087,
+            "secondes": 1517.81
+          },
+          "C2": {
+            "appels": 947,
+            "tokens_generes": 4693,
+            "secondes": 1001.5
+          }
+        }
+      }
+    },
+    {
+      "phase": "raisonnement_corpus",
+      "appels": 24,
+      "pourquoi": "meme defaut que le bloc C de l examen, dans le corpus : les 12 pourquoi et les 12 que-fait ont ete refuses par la consigne S23 (phrase interdite), donc le double copiait des refus. Les 24 paires sont reposees sous la consigne qui autorise une phrase.",
+      "quand": "2026-11-29T19:17:30",
+      "consommation_au_moment_de_l_ajout": {
+        "appels": 2013,
+        "tokens_generes": 10153,
+        "tokens_prompt": 436368,
+        "secondes": 2641.35,
+        "par_candidat": {
+          "C1": {
+            "appels": 1062,
+            "tokens_generes": 5436,
+            "secondes": 1599.18
+          },
+          "C2": {
+            "appels": 947,
+            "tokens_generes": 4693,
+            "secondes": 1001.5
+          }
+        }
+      }
+    },
+    {
+      "phase": "chaine_corpus",
+      "appels": 2,
+      "pourquoi": "les 2 chaines du corpus que le maitre n a pas su suivre sont reposees sous la meme consigne de raisonnement.",
+      "quand": "2026-11-29T19:17:34",
+      "consommation_au_moment_de_l_ajout": {
+        "appels": 2013,
+        "tokens_generes": 10153,
+        "tokens_prompt": 436368,
+        "secondes": 2641.35,
+        "par_candidat": {
+          "C1": {
+            "appels": 1062,
+            "tokens_generes": 5436,
+            "secondes": 1599.18
+          },
+          "C2": {
+            "appels": 947,
+            "tokens_generes": 4693,
+            "secondes": 1001.5
+          }
+        }
+      }
+    },
+    {
+      "phase": "chaine_corpus_fin",
+      "appels": 3,
+      "pourquoi": "les 2 appels de chaine_corpus ont ete payes mais l ecriture a ete perdue (arret du poste) ; 3 chaines/comparaisons restent en echec, elles sont reposees une par une.",
+      "quand": "2026-11-29T19:20:45",
+      "consommation_au_moment_de_l_ajout": {
+        "appels": 2039,
+        "tokens_generes": 10545,
+        "tokens_prompt": 442275,
+        "secondes": 2713.92,
+        "par_candidat": {
+          "C1": {
+            "appels": 1088,
+            "tokens_generes": 5828,
+            "secondes": 1671.75
+          },
+          "C2": {
+            "appels": 947,
+            "tokens_generes": 4693,
+            "secondes": 1001.5
+          }
+        }
+      }
+    }
+  ]
+}
