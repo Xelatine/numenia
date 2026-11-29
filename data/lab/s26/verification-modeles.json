@@ -1,0 +1,93 @@
+{
+ "schema": "numenia.s26.verification-modeles/1",
+ "date": "2026-11-29T23:01:07",
+ "question": "Les reponses de PROF et de QWEN-0.5 sont-elles la meme machine ?",
+ "modeles": {
+  "C1/PROF": {
+   "tag": "qwen2.5:7b",
+   "nom": "Qwen2.5-7B-Instruct",
+   "taille_octets_ollama": "4.7 GB"
+  },
+  "Q0/QWEN-0.5": {
+   "tag": "qwen2.5:0.5b",
+   "nom": "Qwen2.5-0.5B-Instruct",
+   "taille_octets_ollama": "397 MB"
+  },
+  "note": "memes famille et tokenizer (Qwen2.5), tailles differentes : les tournures identiques sont attendues, les nombres faux divergent"
+ },
+ "identite_textuelle_prof_vs_qwen": {
+  "E1_SYS": {
+   "identiques": 92,
+   "comparables": 200,
+   "pct": 46.0
+  },
+  "E1_TETE": {
+   "identiques": 4,
+   "comparables": 300,
+   "pct": 1.3
+  },
+  "E2": {
+   "identiques": 49,
+   "comparables": 100,
+   "pct": 49.0
+  },
+  "E4_SYS": {
+   "identiques": 23,
+   "comparables": 33,
+   "pct": 69.7
+  },
+  "E4_TETE": {
+   "identiques": 0,
+   "comparables": 33,
+   "pct": 0.0
+  },
+  "E5": {
+   "identiques": 0,
+   "comparables": 149,
+   "pct": 0.0
+  },
+  "E3": {
+   "identiques": 0,
+   "comparables": 30,
+   "pct": 0.0
+  }
+ },
+ "rejeu_direct": {
+  "methode": "meme SYSTEME_LIBRE et meme prompt que s26_passation, appels via s25_barriere.Prof (phases s26_prof_tete / s26_qwen_tete, 4 appels chacune)",
+  "items": {
+   "M000": {
+    "attendu": 998,
+    "PROF_stocke": "Le résultat de l'addition de 774 et 224 est 998.",
+    "PROF_direct": "Le résultat de l'addition de 774 et 224 est 998.",
+    "QWEN_stocke": "Le résultat de l'addition de 774 et 224 est 898.",
+    "QWEN_direct": "Le résultat de l'addition de 774 et 224 est 898.",
+    "verdict": "reproduit a l identique par modele, et divergent entre modeles"
+   },
+   "M004": {
+    "attendu": 81,
+    "PROF": "81 reproduit",
+    "QWEN": "81 reproduit",
+    "verdict": "identique (les deux justes)"
+   },
+   "M010": {
+    "attendu": 1007,
+    "PROF": "1007 reproduit",
+    "QWEN": "1007 reproduit",
+    "verdict": "identique (les deux justes)"
+   },
+   "M016": {
+    "attendu": 609,
+    "PROF": "609 reproduit",
+    "QWEN": "609 reproduit",
+    "verdict": "identique (les deux justes)"
+   }
+  },
+  "conclusion": "chaque reponse enregistree se reproduit depuis le modele declare ; aucune reponse de PROF n a ete rejouee sous l etiquette QWEN"
+ },
+ "voies": {
+  "E1 SYSTEME": "modele + FICHE des faits declares (route modele, pas un organe)",
+  "E4 SYSTEME": "modele + PASSAGE fourni (route modele)",
+  "E1/E4 TETE": "modele seul, sans fiche ni passage",
+  "E2/E3/E5": "une seule voie possible (aucun organe de calcul/execution/table chez le maitre)"
+ }
+}

@@ -142,3 +142,37 @@ Réussite = le verdict de l'épreuve ; **refus compté à part** (frontière vis
 - `data/lab/s26/reponses/*.json` — chaque réponse, chaque route
 - `data/lab/s26/etancheite.json` — la preuve d'étanchéité
 - `data/lab/s26/volume.json` — le chiffre publié avant le premier appel
+
+## Contrôle de provenance (post-session) — « les mêmes réponses ? »
+
+Les deux références sont de la **même famille** : PROF = `qwen2.5:7b`
+(Qwen2.5-7B-Instruct, 4,7 Go) et QWEN-0.5 = `qwen2.5:0.5b` (397 Mo). Même
+tokenizer, même style d'instruction : des tournures identiques sont attendues
+partout où les deux tombent juste, ce n'est pas une copie. Le taux d'identité
+mot pour mot (`data/lab/s26/verification-modeles.json`) :
+
+| cellule | identiques | comparables | % |
+|---|---|---|---|
+| E1 TÊTE (génération libre) | 4 | 300 | 1,3 % |
+| E1 SYSTÈME (même fiche) | 92 | 200 | 46 % |
+| E2 maths | 49 | 100 | 49 % |
+| E3 code | 0 | 30 | 0 % |
+| E4 SYSTÈME (même passage) | 23 | 33 | 70 % |
+| E4 TÊTE | 0 | 33 | 0 % |
+| E5 libre | 0 | 149 | 0 % |
+
+L'identité ne se concentre que là où le monde fournit la même matière (fiche,
+passage) ou là où les deux modèles trouvent le même nombre ; dès que la réponse
+est générée, elle disparaît (1,3 %, 0 %, 0 %).
+
+**Rejeu direct** (mêmes prompts que la passation, 8 appels : `s26_prof_tete`
+286/290 et `s26_qwen_tete` 716/720) : M000 → PROF « … est 998. », QWEN
+« … est 898. » — enregistré et rejoué à l'identique pour chacun ; M004, M010,
+M016 reproduits par les deux. Chaque réponse enregistrée vient donc bien du
+modèle déclaré.
+
+**Précision d'étiquetage** : pour E1 et E4, la voie SYSTÈME du maître est le
+modèle *avec* la fiche / le passage dans le contexte (route `modele`) ; la voie
+TÊTE est le même modèle sans contexte. Ce sont deux conditions de contexte, pas
+un organe déterministe — pour le DOUBLE, le VIVANT et le TÉMOIN, la même
+colonne mesure au contraire le relais et les règles.

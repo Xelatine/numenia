@@ -2,7 +2,7 @@
 
 ## E1 — conversation longue (200 tours de faits juges)
 
-| candidat | voie SYSTEME | voie TÊTE |
+| candidat | voie SYSTEME (fiche fournie) | voie TÊTE (sans fiche) |
 |---|---|---|
 | DOUBLE | 0/200 = 0 % (refus 200) | — (aucune tete entrainee : le double S25 est copie + regles) |
 | VIVANT-1 | 0/200 = 0 % (refus 200) | 0/200 = 0 % (refus 200) |
@@ -38,7 +38,7 @@
 
 ## E4 — recherche dans un texte (40 passages)
 
-| candidat | voie SYSTEME | voie TÊTE |
+| candidat | voie SYSTEME (passage fourni) | voie TÊTE (sans le passage) |
 |---|---|---|
 | DOUBLE | 0/33 = 0 % (refus 33) | — (aucune tete entrainee : le double S25 est copie + regles) |
 | VIVANT-1 | 0/33 = 0 % (refus 33) | 0/33 = 0 % (refus 33) |
