@@ -131,6 +131,11 @@
       "appels": 3,
       "consomme": 3,
       "definition": "les 2 appels de chaine_corpus ont ete payes mais l ecriture a ete perdue (arret du poste) ; 3 chaines/comparaisons restent en echec, elles sont reposees une par une."
+    },
+    "essais_libres": {
+      "appels": 20,
+      "consomme": 20,
+      "definition": "phase 4 demandee par l'utilisateur : 8 questions sociales, 6 questions de code, 6 tours d'une suite suivie, sous consigne libre ; les cerveaux du projet repondent hors-ligne au meme banc, sans appel"
     }
   },
   "autorisations": {
@@ -143,7 +148,8 @@
     "sommes": true,
     "raisonnement_corpus": true,
     "chaine_corpus": true,
-    "chaine_corpus_fin": true
+    "chaine_corpus_fin": true,
+    "essais_libres": true
   },
   "calibration": {
     "C1": {
@@ -192,15 +198,15 @@
     }
   },
   "consommation": {
-    "appels": 2042,
-    "tokens_generes": 10595,
-    "tokens_prompt": 443200,
-    "secondes": 2722.7,
+    "appels": 2062,
+    "tokens_generes": 11359,
+    "tokens_prompt": 445061,
+    "secondes": 2837.73,
     "par_candidat": {
       "C1": {
-        "appels": 1091,
-        "tokens_generes": 5878,
-        "secondes": 1680.53
+        "appels": 1111,
+        "tokens_generes": 6642,
+        "secondes": 1795.56
       },
       "C2": {
         "appels": 947,
@@ -387,6 +393,30 @@
             "appels": 1088,
             "tokens_generes": 5828,
             "secondes": 1671.75
+          },
+          "C2": {
+            "appels": 947,
+            "tokens_generes": 4693,
+            "secondes": 1001.5
+          }
+        }
+      }
+    },
+    {
+      "phase": "essais_libres",
+      "appels": 20,
+      "pourquoi": "phase 4 demandee par l'utilisateur : 8 questions sociales, 6 questions de code, 6 tours d'une suite suivie, sous consigne libre ; les cerveaux du projet repondent hors-ligne au meme banc, sans appel",
+      "quand": "2026-11-29T20:17:10",
+      "consommation_au_moment_de_l_ajout": {
+        "appels": 2042,
+        "tokens_generes": 10595,
+        "tokens_prompt": 443200,
+        "secondes": 2722.7,
+        "par_candidat": {
+          "C1": {
+            "appels": 1091,
+            "tokens_generes": 5878,
+            "secondes": 1680.53
           },
           "C2": {
             "appels": 947,

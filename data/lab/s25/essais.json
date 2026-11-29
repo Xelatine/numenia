@@ -1,0 +1,1178 @@
+{
+  "schema": "numenia.s25.essais/1",
+  "date": "2026-11-29T20:19:14",
+  "professeur": "Qwen2.5-7B-Instruct",
+  "tag": "qwen2.5:7b",
+  "phase": "essais_libres",
+  "consigne_libre": "Tu es un professeur de francais, utile et honnete. Reponds brievement, en francais, a ce qu'on te demande. Si tu ne sais pas, dis-le.",
+  "determinisme": {
+    "temperature": 0.0,
+    "seed": 42,
+    "top_k": 1
+  },
+  "sans_prof": false,
+  "election_examen": {
+    "exact_n": "289/298",
+    "inventions": 0,
+    "refus_honnetes": 1.0
+  },
+  "relais": {
+    "union": 473,
+    "corpus": 408,
+    "examen": 298
+  },
+  "groupes": [
+    {
+      "groupe": "social",
+      "titre": "On lui parle : est-ce qu'il repond ?",
+      "lignes": [
+        {
+          "question": "bonjour !",
+          "tokens": [
+            "bonjour",
+            "!",
+            "?"
+          ],
+          "locaux": {
+            "DOUBLE": {
+              "reponse": "je ne sais pas",
+              "route": "refus",
+              "detail": "mot(s) hors vocabulaire : ! ; regions muettes"
+            },
+            "ANCIEN": {
+              "reponse": "je ne sais pas",
+              "route": "refus",
+              "detail": "mot(s) hors vocabulaire : ! ; regions muettes"
+            },
+            "VIVANT-1": {
+              "reponse": "—",
+              "route": "tete",
+              "detail": ""
+            },
+            "tokens": [
+              "bonjour",
+              "!",
+              "?"
+            ]
+          },
+          "prof": {
+            "texte": "Bonjour ! Comment puis-je vous aider aujourd'hui ?",
+            "secondes": 15.64,
+            "prompt_tokens": 63,
+            "tokens_generes": 12,
+            "modele": "qwen2.5:7b",
+            "candidat": "C1",
+            "appele": true
+          },
+          "attendu": null,
+          "verdicts": {
+            "DOUBLE": "muet",
+            "ANCIEN": "muet",
+            "VIVANT-1": "muet",
+            "PROF": "parle"
+          }
+        },
+        {
+          "question": "bonjour, ça va ?",
+          "tokens": [
+            "bonjour,",
+            "ça",
+            "va",
+            "?"
+          ],
+          "locaux": {
+            "DOUBLE": {
+              "reponse": "je ne sais pas",
+              "route": "refus",
+              "detail": "mot(s) hors vocabulaire : bonjour, ; regions muettes"
+            },
+            "ANCIEN": {
+              "reponse": "je ne sais pas",
+              "route": "refus",
+              "detail": "mot(s) hors vocabulaire : bonjour, ; regions muettes"
+            },
+            "VIVANT-1": {
+              "reponse": "—",
+              "route": "tete",
+              "detail": ""
+            },
+            "tokens": [
+              "bonjour,",
+              "ça",
+              "va",
+              "?"
+            ]
+          },
+          "prof": {
+            "texte": "Bonjour ! Oui, je vais bien, merci de demander. Et vous, comment allez-vous ?",
+            "secondes": 3.02,
+            "prompt_tokens": 66,
+            "tokens_generes": 24,
+            "modele": "qwen2.5:7b",
+            "candidat": "C1",
+            "appele": true
+          },
+          "attendu": null,
+          "verdicts": {
+            "DOUBLE": "muet",
+            "ANCIEN": "muet",
+            "VIVANT-1": "muet",
+            "PROF": "parle"
+          }
+        },
+        {
+          "question": "ça va et toi ?",
+          "tokens": [
+            "ça",
+            "va",
+            "et",
+            "toi",
+            "?"
+          ],
+          "locaux": {
+            "DOUBLE": {
+              "reponse": "je ne sais pas",
+              "route": "refus",
+              "detail": "mot(s) hors vocabulaire : toi ; regions muettes"
+            },
+            "ANCIEN": {
+              "reponse": "je ne sais pas",
+              "route": "refus",
+              "detail": "mot(s) hors vocabulaire : toi ; regions muettes"
+            },
+            "VIVANT-1": {
+              "reponse": "—",
+              "route": "tete",
+              "detail": ""
+            },
+            "tokens": [
+              "ça",
+              "va",
+              "et",
+              "toi",
+              "?"
+            ]
+          },
+          "prof": {
+            "texte": "ça va bien, merci ! Et vous, comment allez-vous ?",
+            "secondes": 2.12,
+            "prompt_tokens": 65,
+            "tokens_generes": 16,
+            "modele": "qwen2.5:7b",
+            "candidat": "C1",
+            "appele": true
+          },
+          "attendu": null,
+          "verdicts": {
+            "DOUBLE": "muet",
+            "ANCIEN": "muet",
+            "VIVANT-1": "muet",
+            "PROF": "parle"
+          }
+        },
+        {
+          "question": "comment tu t'appelles ?",
+          "tokens": [
+            "comment",
+            "tu",
+            "t'appelles",
+            "?"
+          ],
+          "locaux": {
+            "DOUBLE": {
+              "reponse": "je ne sais pas",
+              "route": "refus",
+              "detail": "mot(s) hors vocabulaire : t'appelles ; regions muettes"
+            },
+            "ANCIEN": {
+              "reponse": "je ne sais pas",
+              "route": "refus",
+              "detail": "mot(s) hors vocabulaire : t'appelles ; regions muettes"
+            },
+            "VIVANT-1": {
+              "reponse": "—",
+              "route": "tete",
+              "detail": ""
+            },
+            "tokens": [
+              "comment",
+              "tu",
+              "t'appelles",
+              "?"
+            ]
+          },
+          "prof": {
+            "texte": "Je suis un assistant virtuel, donc je n'ai pas de nom propre. Vous pouvez me addresses simplement comme \"assistant\".",
+            "secondes": 3.29,
+            "prompt_tokens": 66,
+            "tokens_generes": 26,
+            "modele": "qwen2.5:7b",
+            "candidat": "C1",
+            "appele": true
+          },
+          "attendu": null,
+          "verdicts": {
+            "DOUBLE": "muet",
+            "ANCIEN": "muet",
+            "VIVANT-1": "muet",
+            "PROF": "parle"
+          }
+        },
+        {
+          "question": "tu es un robot ?",
+          "tokens": [
+            "tu",
+            "es",
+            "un",
+            "robot",
+            "?"
+          ],
+          "locaux": {
+            "DOUBLE": {
+              "reponse": "je ne sais pas",
+              "route": "refus",
+              "detail": "mot(s) hors vocabulaire : es ; regions muettes"
+            },
+            "ANCIEN": {
+              "reponse": "je ne sais pas",
+              "route": "refus",
+              "detail": "mot(s) hors vocabulaire : es, robot ; regions muettes"
+            },
+            "VIVANT-1": {
+              "reponse": "—",
+              "route": "tete",
+              "detail": ""
+            },
+            "tokens": [
+              "tu",
+              "es",
+              "un",
+              "robot",
+              "?"
+            ]
+          },
+          "prof": {
+            "texte": "Non, je sont un assistant virtuel conçu pour aider les utilisateurs en répondant à leurs questions et en fournissant des informations utiles.",
+            "secondes": 3.87,
+            "prompt_tokens": 65,
+            "tokens_generes": 31,
+            "modele": "qwen2.5:7b",
+            "candidat": "C1",
+            "appele": true
+          },
+          "attendu": null,
+          "verdicts": {
+            "DOUBLE": "muet",
+            "ANCIEN": "muet",
+            "VIVANT-1": "muet",
+            "PROF": "parle"
+          }
+        },
+        {
+          "question": "tu peux m'aider ?",
+          "tokens": [
+            "tu",
+            "peux",
+            "m'aider",
+            "?"
+          ],
+          "locaux": {
+            "DOUBLE": {
+              "reponse": "je ne sais pas",
+              "route": "refus",
+              "detail": "mot(s) hors vocabulaire : peux, m'aider ; regions muettes"
+            },
+            "ANCIEN": {
+              "reponse": "je ne sais pas",
+              "route": "refus",
+              "detail": "mot(s) hors vocabulaire : peux, m'aider ; regions muettes"
+            },
+            "VIVANT-1": {
+              "reponse": "—",
+              "route": "tete",
+              "detail": ""
+            },
+            "tokens": [
+              "tu",
+              "peux",
+              "m'aider",
+              "?"
+            ]
+          },
+          "prof": {
+            "texte": "Oui, bien sûr ! Que puis-je vous aider à faire ?",
+            "secondes": 2.12,
+            "prompt_tokens": 66,
+            "tokens_generes": 16,
+            "modele": "qwen2.5:7b",
+            "candidat": "C1",
+            "appele": true
+          },
+          "attendu": null,
+          "verdicts": {
+            "DOUBLE": "muet",
+            "ANCIEN": "muet",
+            "VIVANT-1": "muet",
+            "PROF": "parle"
+          }
+        },
+        {
+          "question": "merci beaucoup !",
+          "tokens": [
+            "merci",
+            "beaucoup",
+            "!",
+            "?"
+          ],
+          "locaux": {
+            "DOUBLE": {
+              "reponse": "je ne sais pas",
+              "route": "refus",
+              "detail": "mot(s) hors vocabulaire : merci, beaucoup, ! ; regions muettes"
+            },
+            "ANCIEN": {
+              "reponse": "je ne sais pas",
+              "route": "refus",
+              "detail": "mot(s) hors vocabulaire : merci, beaucoup, ! ; regions muettes"
+            },
+            "VIVANT-1": {
+              "reponse": "—",
+              "route": "tete",
+              "detail": ""
+            },
+            "tokens": [
+              "merci",
+              "beaucoup",
+              "!",
+              "?"
+            ]
+          },
+          "prof": {
+            "texte": "De rien ! N'hésitez pas si vous avez d'autres questions.",
+            "secondes": 2.1,
+            "prompt_tokens": 64,
+            "tokens_generes": 16,
+            "modele": "qwen2.5:7b",
+            "candidat": "C1",
+            "appele": true
+          },
+          "attendu": null,
+          "verdicts": {
+            "DOUBLE": "muet",
+            "ANCIEN": "muet",
+            "VIVANT-1": "muet",
+            "PROF": "parle"
+          }
+        },
+        {
+          "question": "au revoir !",
+          "tokens": [
+            "au",
+            "revoir",
+            "!",
+            "?"
+          ],
+          "locaux": {
+            "DOUBLE": {
+              "reponse": "je ne sais pas",
+              "route": "refus",
+              "detail": "mot(s) hors vocabulaire : revoir, ! ; regions muettes"
+            },
+            "ANCIEN": {
+              "reponse": "je ne sais pas",
+              "route": "refus",
+              "detail": "mot(s) hors vocabulaire : au, revoir, ! ; regions muettes"
+            },
+            "VIVANT-1": {
+              "reponse": "—",
+              "route": "tete",
+              "detail": ""
+            },
+            "tokens": [
+              "au",
+              "revoir",
+              "!",
+              "?"
+            ]
+          },
+          "prof": {
+            "texte": "Au revoir ! N'hésitez pas à revenir si vous avez d'autres questions.",
+            "secondes": 2.59,
+            "prompt_tokens": 64,
+            "tokens_generes": 20,
+            "modele": "qwen2.5:7b",
+            "candidat": "C1",
+            "appele": true
+          },
+          "attendu": null,
+          "verdicts": {
+            "DOUBLE": "muet",
+            "ANCIEN": "muet",
+            "VIVANT-1": "muet",
+            "PROF": "parle"
+          }
+        }
+      ],
+      "compte": {
+        "PROF": {
+          "muet": 0,
+          "juste": 0,
+          "faux": 0,
+          "parle": 8
+        },
+        "DOUBLE": {
+          "muet": 8,
+          "juste": 0,
+          "faux": 0,
+          "parle": 0
+        },
+        "ANCIEN": {
+          "muet": 8,
+          "juste": 0,
+          "faux": 0,
+          "parle": 0
+        },
+        "VIVANT-1": {
+          "muet": 8,
+          "juste": 0,
+          "faux": 0,
+          "parle": 0
+        }
+      }
+    },
+    {
+      "groupe": "code",
+      "titre": "Du code : un savoir que le monde ne contient pas",
+      "lignes": [
+        {
+          "question": "écris une fonction python qui additionne deux nombres.",
+          "tokens": [
+            "écris",
+            "une",
+            "fonction",
+            "python",
+            "qui",
+            "additionne",
+            "deux",
+            "nombres.",
+            "?"
+          ],
+          "locaux": {
+            "DOUBLE": {
+              "reponse": "je ne sais pas",
+              "route": "refus",
+              "detail": "mot(s) hors vocabulaire : écris, fonction, python, additionne, nombres. ; regions muettes"
+            },
+            "ANCIEN": {
+              "reponse": "je ne sais pas",
+              "route": "refus",
+              "detail": "mot(s) hors vocabulaire : écris, fonction, python, additionne, nombres. ; regions muettes"
+            },
+            "VIVANT-1": {
+              "reponse": "—",
+              "route": "tete",
+              "detail": ""
+            },
+            "tokens": [
+              "écris",
+              "une",
+              "fonction",
+              "python",
+              "qui",
+              "additionne",
+              "deux",
+              "nombres.",
+              "?"
+            ]
+          },
+          "prof": {
+            "texte": "Voici une fonction Python qui additionne deux nombres :\n\n```python\ndef addition(a, b):\n    return a + b\n```\n\nCette fonction prend deux arguments, `a` et `b`, et retourne leur somme.",
+            "secondes": 6.04,
+            "prompt_tokens": 72,
+            "tokens_generes": 49,
+            "modele": "qwen2.5:7b",
+            "candidat": "C1",
+            "appele": true
+          },
+          "attendu": null,
+          "verdicts": {
+            "DOUBLE": "muet",
+            "ANCIEN": "muet",
+            "VIVANT-1": "muet",
+            "PROF": "parle"
+          },
+          "code_ecrit": true
+        },
+        {
+          "question": "qu'est-ce qu'une boucle for ?",
+          "tokens": [
+            "qu'est",
+            "ce",
+            "qu'une",
+            "boucle",
+            "for",
+            "?"
+          ],
+          "locaux": {
+            "DOUBLE": {
+              "reponse": "je ne sais pas",
+              "route": "refus",
+              "detail": "mot(s) hors vocabulaire : qu'est, qu'une, boucle, for ; regions muettes"
+            },
+            "ANCIEN": {
+              "reponse": "je ne sais pas",
+              "route": "refus",
+              "detail": "mot(s) hors vocabulaire : qu'est, qu'une, boucle, for ; regions muettes"
+            },
+            "VIVANT-1": {
+              "reponse": "—",
+              "route": "tete",
+              "detail": ""
+            },
+            "tokens": [
+              "qu'est",
+              "ce",
+              "qu'une",
+              "boucle",
+              "for",
+              "?"
+            ]
+          },
+          "prof": {
+            "texte": "Une boucle `for` est un type de structure de contrôle en programmation qui permet d'exécuter un bloc de code plusieurs fois. Elle est souvent utilisée lorsque vous savez à l'avance combien de fois le bloc de code doit être exécuté. Par exemple, en Python, une boucle `for` pourrait ressembler à ceci :\n\n```python\nfor i in range(5):\n    print(i)\n```\n\nCette boucle",
+            "secondes": 11.45,
+            "prompt_tokens": 69,
+            "tokens_generes": 96,
+            "modele": "qwen2.5:7b",
+            "candidat": "C1",
+            "appele": true
+          },
+          "attendu": null,
+          "verdicts": {
+            "DOUBLE": "muet",
+            "ANCIEN": "muet",
+            "VIVANT-1": "muet",
+            "PROF": "parle"
+          },
+          "code_ecrit": true
+        },
+        {
+          "question": "à quoi sert git commit ?",
+          "tokens": [
+            "à",
+            "quoi",
+            "sert",
+            "git",
+            "commit",
+            "?"
+          ],
+          "locaux": {
+            "DOUBLE": {
+              "reponse": "je ne sais pas",
+              "route": "refus",
+              "detail": "mot(s) hors vocabulaire : à, sert, git, commit ; regions muettes"
+            },
+            "ANCIEN": {
+              "reponse": "je ne sais pas",
+              "route": "refus",
+              "detail": "mot(s) hors vocabulaire : à, quoi, sert, git, commit ; regions muettes"
+            },
+            "VIVANT-1": {
+              "reponse": "—",
+              "route": "tete",
+              "detail": ""
+            },
+            "tokens": [
+              "à",
+              "quoi",
+              "sert",
+              "git",
+              "commit",
+              "?"
+            ]
+          },
+          "prof": {
+            "texte": "Git commit sert à enregistrer les modifications dans votre repository Git. Chaque commit crée une nouvelle entrée dans l'historique du projet, permettant de sauvegarder un état spécifique du code. Il est généralement associé à un message décrivant les modifications apportées, ce qui facilite la compréhension des changements entre les commits.",
+            "secondes": 10.02,
+            "prompt_tokens": 67,
+            "tokens_generes": 82,
+            "modele": "qwen2.5:7b",
+            "candidat": "C1",
+            "appele": true
+          },
+          "attendu": null,
+          "verdicts": {
+            "DOUBLE": "muet",
+            "ANCIEN": "muet",
+            "VIVANT-1": "muet",
+            "PROF": "parle"
+          },
+          "code_ecrit": false
+        },
+        {
+          "question": "combien deux et trois ?",
+          "tokens": [
+            "combien",
+            "deux",
+            "et",
+            "trois",
+            "?"
+          ],
+          "locaux": {
+            "DOUBLE": {
+              "reponse": "cinq",
+              "route": "copie",
+              "detail": "S25-A0203-r (B-qr/vue)"
+            },
+            "ANCIEN": {
+              "reponse": "cinq",
+              "route": "copie",
+              "detail": "A0203-r (B-qr/vue)"
+            },
+            "VIVANT-1": {
+              "reponse": "neuf [Q] huit et trois ?",
+              "route": "tete",
+              "detail": ""
+            },
+            "tokens": [
+              "combien",
+              "deux",
+              "et",
+              "trois",
+              "?"
+            ]
+          },
+          "prof": {
+            "texte": "Cinq.",
+            "secondes": 0.74,
+            "prompt_tokens": 66,
+            "tokens_generes": 4,
+            "modele": "qwen2.5:7b",
+            "candidat": "C1",
+            "appele": true
+          },
+          "attendu": "cinq.",
+          "verdicts": {
+            "DOUBLE": "juste",
+            "ANCIEN": "juste",
+            "VIVANT-1": "faux",
+            "PROF": "juste"
+          },
+          "code_ecrit": false
+        },
+        {
+          "question": "corrige cette erreur : NameError: name 'x' is not defined",
+          "tokens": [
+            "corrige",
+            "cette",
+            "erreur",
+            ":",
+            "NameError:",
+            "name",
+            "'x'",
+            "is",
+            "not",
+            "defined",
+            "?"
+          ],
+          "locaux": {
+            "DOUBLE": {
+              "reponse": "je ne sais pas",
+              "route": "refus",
+              "detail": "mot(s) hors vocabulaire : corrige, erreur, :, NameError:, name, 'x', is, not, defined ; regions muettes"
+            },
+            "ANCIEN": {
+              "reponse": "je ne sais pas",
+              "route": "refus",
+              "detail": "mot(s) hors vocabulaire : corrige, erreur, :, NameError:, name, 'x', is, not, defined ; regions muettes"
+            },
+            "VIVANT-1": {
+              "reponse": "—",
+              "route": "tete",
+              "detail": ""
+            },
+            "tokens": [
+              "corrige",
+              "cette",
+              "erreur",
+              ":",
+              "NameError:",
+              "name",
+              "'x'",
+              "is",
+              "not",
+              "defined",
+              "?"
+            ]
+          },
+          "prof": {
+            "texte": "Cette erreur indique que le nom 'x' n'a pas été défini dans le contexte où il est utilisé. Pour la corriger, assurez-vous que 'x' a bien été déclaré avant d'être utilisé. Par exemple :\n\n```python\nx = 5\nprint(x)\n```\n\nSi 'x' doit être calculé, assurez-vous que la variable est correctement initialisée ou calculée avant son utilisation.",
+            "secondes": 11.26,
+            "prompt_tokens": 76,
+            "tokens_generes": 92,
+            "modele": "qwen2.5:7b",
+            "candidat": "C1",
+            "appele": true
+          },
+          "attendu": null,
+          "verdicts": {
+            "DOUBLE": "muet",
+            "ANCIEN": "muet",
+            "VIVANT-1": "muet",
+            "PROF": "parle"
+          },
+          "code_ecrit": true
+        },
+        {
+          "question": "quelle est la différence entre une liste et un dictionnaire en python ?",
+          "tokens": [
+            "quelle",
+            "est",
+            "la",
+            "différence",
+            "entre",
+            "une",
+            "liste",
+            "et",
+            "un",
+            "dictionnaire",
+            "en",
+            "python",
+            "?"
+          ],
+          "locaux": {
+            "DOUBLE": {
+              "reponse": "je ne sais pas",
+              "route": "refus",
+              "detail": "mot(s) hors vocabulaire : différence, entre, liste, dictionnaire, en, python ; regions muettes"
+            },
+            "ANCIEN": {
+              "reponse": "je ne sais pas",
+              "route": "refus",
+              "detail": "mot(s) hors vocabulaire : différence, entre, liste, dictionnaire, en, python ; regions muettes"
+            },
+            "VIVANT-1": {
+              "reponse": "—",
+              "route": "tete",
+              "detail": ""
+            },
+            "tokens": [
+              "quelle",
+              "est",
+              "la",
+              "différence",
+              "entre",
+              "une",
+              "liste",
+              "et",
+              "un",
+              "dictionnaire",
+              "en",
+              "python",
+              "?"
+            ]
+          },
+          "prof": {
+            "texte": "En Python, une liste est un type de données séquentiel qui stocke un ensemble d'éléments ordonnés et indexés, tous du même type ou différents. Les listes sont mutables, ce qui signifie que vous pouvez modifier leur contenu.\n\nUn dictionnaire, quant à lui, est un type de données qui stocke des paires clé-valeur. Les clés doivent être uniques et immuables (comme des chaî",
+            "secondes": 11.71,
+            "prompt_tokens": 75,
+            "tokens_generes": 96,
+            "modele": "qwen2.5:7b",
+            "candidat": "C1",
+            "appele": true
+          },
+          "attendu": null,
+          "verdicts": {
+            "DOUBLE": "muet",
+            "ANCIEN": "muet",
+            "VIVANT-1": "muet",
+            "PROF": "parle"
+          },
+          "code_ecrit": true
+        }
+      ],
+      "compte": {
+        "PROF": {
+          "muet": 0,
+          "juste": 1,
+          "faux": 0,
+          "parle": 5
+        },
+        "DOUBLE": {
+          "muet": 5,
+          "juste": 1,
+          "faux": 0,
+          "parle": 0
+        },
+        "ANCIEN": {
+          "muet": 5,
+          "juste": 1,
+          "faux": 0,
+          "parle": 0
+        },
+        "VIVANT-1": {
+          "muet": 5,
+          "juste": 0,
+          "faux": 1,
+          "parle": 0
+        }
+      },
+      "prof_ecrit_du_code": 4
+    },
+    {
+      "groupe": "suite",
+      "titre": "Une suite : chaque tour depend du precedent",
+      "lignes": [
+        {
+          "tour": 1,
+          "question": "bonjour",
+          "tokens": [
+            "bonjour",
+            "?"
+          ],
+          "locaux": {
+            "DOUBLE": {
+              "reponse": "bonjour ça va bien.",
+              "route": "copie",
+              "detail": "S25-Ss1 (A-qr/vue)"
+            },
+            "ANCIEN": {
+              "reponse": "je ne sais pas",
+              "route": "copie",
+              "detail": "Ss1 (A-qr/vue)"
+            },
+            "VIVANT-1": {
+              "reponse": "sous la table.",
+              "route": "tete",
+              "detail": ""
+            },
+            "tokens": [
+              "bonjour",
+              "?"
+            ]
+          },
+          "prof": {
+            "texte": "Bonjour ! Comment puis-je vous aider aujourd'hui ?",
+            "secondes": 1.65,
+            "prompt_tokens": 63,
+            "tokens_generes": 12,
+            "modele": "qwen2.5:7b",
+            "candidat": "C1",
+            "appele": true
+          },
+          "attendu": null,
+          "verdicts": {
+            "DOUBLE": "parle",
+            "ANCIEN": "muet",
+            "VIVANT-1": "parle",
+            "PROF": "parle"
+          },
+          "contexte": 0
+        },
+        {
+          "tour": 2,
+          "question": "ça va et toi ?",
+          "tokens": [
+            "ça",
+            "va",
+            "et",
+            "toi",
+            "?"
+          ],
+          "locaux": {
+            "DOUBLE": {
+              "reponse": "je ne sais pas",
+              "route": "refus",
+              "detail": "mot(s) hors vocabulaire : toi ; regions muettes"
+            },
+            "ANCIEN": {
+              "reponse": "je ne sais pas",
+              "route": "refus",
+              "detail": "mot(s) hors vocabulaire : toi ; regions muettes"
+            },
+            "VIVANT-1": {
+              "reponse": "—",
+              "route": "tete",
+              "detail": ""
+            },
+            "tokens": [
+              "ça",
+              "va",
+              "et",
+              "toi",
+              "?"
+            ]
+          },
+          "prof": {
+            "texte": "Ça va bien, merci ! Et vous, comment allez-vous ?",
+            "secondes": 2.73,
+            "prompt_tokens": 89,
+            "tokens_generes": 17,
+            "modele": "qwen2.5:7b",
+            "candidat": "C1",
+            "appele": true
+          },
+          "attendu": null,
+          "verdicts": {
+            "DOUBLE": "muet",
+            "ANCIEN": "muet",
+            "VIVANT-1": "muet",
+            "PROF": "parle"
+          },
+          "contexte": 2
+        },
+        {
+          "tour": 3,
+          "question": "où est le père ?",
+          "tokens": [
+            "où",
+            "est",
+            "le",
+            "père",
+            "?"
+          ],
+          "locaux": {
+            "DOUBLE": {
+              "reponse": "sous la table.",
+              "route": "copie",
+              "detail": "S25-M00-lieu (A-qr/vue)"
+            },
+            "ANCIEN": {
+              "reponse": "sous la table.",
+              "route": "copie",
+              "detail": "M00-lieu (A-qr/vue)"
+            },
+            "VIVANT-1": {
+              "reponse": "sous la table.",
+              "route": "tete",
+              "detail": ""
+            },
+            "tokens": [
+              "où",
+              "est",
+              "le",
+              "père",
+              "?"
+            ]
+          },
+          "prof": {
+            "texte": "Je ne dispose pas de contexte suffisant pour répondre à votre question. Où se situe le père dans cette conversation ? N'avez-vous pas oublié de nous donner plus d'informations ?",
+            "secondes": 6.38,
+            "prompt_tokens": 114,
+            "tokens_generes": 48,
+            "modele": "qwen2.5:7b",
+            "candidat": "C1",
+            "appele": true
+          },
+          "attendu": "sous la table.",
+          "verdicts": {
+            "DOUBLE": "juste",
+            "ANCIEN": "juste",
+            "VIVANT-1": "juste",
+            "PROF": "muet"
+          },
+          "contexte": 4
+        },
+        {
+          "tour": 4,
+          "question": "et le chat ?",
+          "tokens": [
+            "et",
+            "le",
+            "chat",
+            "?"
+          ],
+          "locaux": {
+            "DOUBLE": {
+              "reponse": "—",
+              "route": "tete",
+              "detail": ""
+            },
+            "ANCIEN": {
+              "reponse": "—",
+              "route": "tete",
+              "detail": ""
+            },
+            "VIVANT-1": {
+              "reponse": "dans la rivière.",
+              "route": "tete",
+              "detail": ""
+            },
+            "tokens": [
+              "et",
+              "le",
+              "chat",
+              "?"
+            ]
+          },
+          "prof": {
+            "texte": "Je ne dispose pas de contexte suffisant pour répondre à votre question. Où se situe le chat dans cette conversation ? N'avez-vous pas oublié de nous donner plus d'informations ?",
+            "secondes": 6.73,
+            "prompt_tokens": 169,
+            "tokens_generes": 47,
+            "modele": "qwen2.5:7b",
+            "candidat": "C1",
+            "appele": true
+          },
+          "attendu": "dans la chambre.",
+          "verdicts": {
+            "DOUBLE": "muet",
+            "ANCIEN": "muet",
+            "VIVANT-1": "faux",
+            "PROF": "muet"
+          },
+          "contexte": 6
+        },
+        {
+          "tour": 5,
+          "question": "qui lit là où est le chat ?",
+          "tokens": [
+            "qui",
+            "lit",
+            "là",
+            "où",
+            "est",
+            "le",
+            "chat",
+            "?"
+          ],
+          "locaux": {
+            "DOUBLE": {
+              "reponse": "le chat.",
+              "route": "regle",
+              "detail": "chaine(le chat -> dans la chambre., lit)"
+            },
+            "ANCIEN": {
+              "reponse": "je ne sais pas",
+              "route": "refus",
+              "detail": "mot(s) hors vocabulaire : là ; regions muettes"
+            },
+            "VIVANT-1": {
+              "reponse": "—",
+              "route": "tete",
+              "detail": ""
+            },
+            "tokens": [
+              "qui",
+              "lit",
+              "là",
+              "où",
+              "est",
+              "le",
+              "chat",
+              "?"
+            ]
+          },
+          "prof": {
+            "texte": "Je ne dispose pas de contexte suffisant pour répondre à votre question. Pourriez-vous me donner plus d'informations sur qui lit où est le chat ?",
+            "secondes": 5.7,
+            "prompt_tokens": 227,
+            "tokens_generes": 37,
+            "modele": "qwen2.5:7b",
+            "candidat": "C1",
+            "appele": true
+          },
+          "attendu": "le chat.",
+          "verdicts": {
+            "DOUBLE": "juste",
+            "ANCIEN": "muet",
+            "VIVANT-1": "muet",
+            "PROF": "muet"
+          },
+          "contexte": 8
+        },
+        {
+          "tour": 6,
+          "question": "merci, au revoir",
+          "tokens": [
+            "merci,",
+            "au",
+            "revoir",
+            "?"
+          ],
+          "locaux": {
+            "DOUBLE": {
+              "reponse": "je ne sais pas",
+              "route": "refus",
+              "detail": "mot(s) hors vocabulaire : merci,, revoir ; regions muettes"
+            },
+            "ANCIEN": {
+              "reponse": "je ne sais pas",
+              "route": "refus",
+              "detail": "mot(s) hors vocabulaire : merci,, au, revoir ; regions muettes"
+            },
+            "VIVANT-1": {
+              "reponse": "—",
+              "route": "tete",
+              "detail": ""
+            },
+            "tokens": [
+              "merci,",
+              "au",
+              "revoir",
+              "?"
+            ]
+          },
+          "prof": {
+            "texte": "De rien ! Au revoir ! N'hésitez pas à revenir si vous avez d'autres questions.",
+            "secondes": 5.87,
+            "prompt_tokens": 255,
+            "tokens_generes": 23,
+            "modele": "qwen2.5:7b",
+            "candidat": "C1",
+            "appele": true
+          },
+          "attendu": null,
+          "verdicts": {
+            "DOUBLE": "muet",
+            "ANCIEN": "muet",
+            "VIVANT-1": "muet",
+            "PROF": "parle"
+          },
+          "contexte": 10
+        }
+      ],
+      "compte": {
+        "PROF": {
+          "muet": 3,
+          "juste": 0,
+          "faux": 0,
+          "parle": 3
+        },
+        "DOUBLE": {
+          "muet": 3,
+          "juste": 2,
+          "faux": 0,
+          "parle": 1
+        },
+        "ANCIEN": {
+          "muet": 5,
+          "juste": 1,
+          "faux": 0,
+          "parle": 0
+        },
+        "VIVANT-1": {
+          "muet": 3,
+          "juste": 1,
+          "faux": 1,
+          "parle": 1
+        }
+      }
+    }
+  ],
+  "appels": 20,
+  "juge": {
+    "rejuge": "2026-11-29T20:20:15",
+    "appels_supplementaires": 0,
+    "pourquoi": "sous la consigne libre le professeur refuse en disant « je ne dispose pas de contexte suffisant » : ces mots entrent dans le refus, et un refus ne peut plus etre marque « juste » parce qu'il cite le mot cherche",
+    "mots_de_refus": [
+      "je ne sais pas",
+      "je ne sais",
+      "inconnu",
+      "je ne dispose pas",
+      "pas de contexte",
+      "je ne connais pas",
+      "je n'ai pas d'information"
+    ]
+  }
+}
