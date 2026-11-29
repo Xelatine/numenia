@@ -456,3 +456,57 @@ mots.
 sans avoir relu la consigne. Corriger la consigne en silence : chaque
 repassage est publié, facturé dans sa propre phase, et l'oracle est re-scellé
 avec les deux passages au dossier.
+
+---
+
+## Loi 15 — Un examen étanche mesure ce qui n'a jamais été vu
+
+**Énoncé.** Une question dont la réponse a été copiée ne mesure pas le savoir :
+elle mesure la copie. Un examen ne vaut que si chacune de ses questions est
+absente du corpus d'entraînement et du relais du double.
+
+**Preuve — S26.** 314 questions de l'examen comparées au savoir copié (473
+lignes du relais S25, 5-grammes normalisés) : 0 collision. Et le résultat suit :
+le DOUBLE, qui répond 473/473 sur son monde, fait 0/200, 0/91, 0/30, 0/33 et
+0/149 sur l'examen. S'il avait récité, il aurait scoré ; il refuse.
+
+**Le code.** `scripts/lab/s26_examen.py` (`etancheite`), `data/lab/s26/etancheite.json`.
+
+**Ce que la loi interdit.** Compter un score élevé sur un corpus déjà vu comme
+une compétence. Publier un examen sans la liste des collisions vérifiées.
+
+---
+
+## Loi 16 — Chaque score porte le nom de ce qui l'a gagné
+
+**Énoncé.** Une réponse vient d'un organe : une table (copie, règle, calcul,
+span) ou des poids (tête entraînée, modèle en consigne libre). Additionner les
+deux dans un seul chiffre efface la seule information qui compte : qui a gagné.
+
+**Preuve — S26.** Les mêmes candidats, le même examen, deux voies : PROF fait
+70 % en conversation quand la fiche est fournie et 60 % sans ; 82 % en recherche
+de texte avec le passage et 0 % sans ; QWEN-0.5 81 % contre 66 %, 55 % contre
+0 %. Un chiffre unique aurait dit « 65 % » et n'aurait rien appris.
+
+**Le code.** `scripts/lab/s26_juge.py` (`organes`, `cellule`), `tableau.md`.
+
+**Ce que la loi interdit.** Remplir une case « — » par la performance de l'autre
+voie. Publier un total sans la ventilation système/tête.
+
+---
+
+## Loi 17 — Le refus honnête n'est pas un échec, il est la frontière rendue visible
+
+**Énoncé.** Un candidat qui dit « je ne sais pas » ne se trompe pas : il déclare
+l'étendue de son savoir. Le compter comme une erreur, c'est préférer un
+menteur confiant à un ignorant exact.
+
+**Preuve — S26, E5.** Sur 149 questions sans contexte, PROF refuse 98 fois et
+ne réussit que 5 (3 %) ; QWEN-0.5 refuse une fois et réussit 10 (7 %). Le petit
+modèle « gagne » 5 points de plus en inventant, le gros perd en se taisant. Le
+tableau publie les deux colonnes : réussites et refus.
+
+**Le code.** `scripts/lab/s26_juge.py` (verdict `refus`, compté séparément).
+
+**Ce que la loi interdit.** Additionner refus et erreurs dans un seul « échec ».
+Classer un candidat sur le seul taux de réussite sans publier son taux de refus.

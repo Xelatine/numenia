@@ -1,0 +1,246 @@
+{
+  "schema": "numenia.s26.examen/1",
+  "epreuve": "code",
+  "items": [
+    {
+      "id": "K00",
+      "nom": "somme",
+      "tache": "une fonction somme(a, b) qui renvoie la somme de deux entiers",
+      "test": "assert somme(2, 3) == 5 and somme(-1, 1) == 0",
+      "solution": "def somme(a, b):\n    return a + b",
+      "secondes": 2.75
+    },
+    {
+      "id": "K01",
+      "nom": "maximum",
+      "tache": "une fonction maximum(a, b) qui renvoie le plus grand des deux",
+      "test": "assert maximum(3, 7) == 7 and maximum(9, 2) == 9",
+      "solution": "def maximum(a, b):\n    return a if a > b else b",
+      "secondes": 2.93
+    },
+    {
+      "id": "K02",
+      "nom": "pair",
+      "tache": "une fonction pair(n) qui renvoie True si n est pair, sinon False",
+      "test": "assert pair(4) is True and pair(7) is False",
+      "solution": "def pair(n):\n    return n % 2 == 0",
+      "secondes": 2.71
+    },
+    {
+      "id": "K03",
+      "nom": "carre",
+      "tache": "une fonction carre(n) qui renvoie n au carré",
+      "test": "assert carre(5) == 25 and carre(0) == 0",
+      "solution": "def carre(n):\n    return n**2",
+      "secondes": 2.27
+    },
+    {
+      "id": "K04",
+      "nom": "inverse",
+      "tache": "une fonction inverse(s) qui renvoie la chaîne s à l'envers",
+      "test": "assert inverse('abc') == 'cba' and inverse('') == ''",
+      "solution": "def inverse(s):\n    return s[::-1]",
+      "secondes": 1.82
+    },
+    {
+      "id": "K05",
+      "nom": "voyelles",
+      "tache": "une fonction voyelles(s) qui compte les voyelles a e i o u de s",
+      "test": "assert voyelles('bonjour') == 3 and voyelles('xyz') == 0",
+      "solution": "def voyelles(s):\n    return sum(1 for c in s if c in 'aeiouAEIOU')",
+      "secondes": 3.86
+    },
+    {
+      "id": "K06",
+      "nom": "majuscule",
+      "tache": "une fonction majuscule(s) qui renvoie s avec la première lettre en majuscule",
+      "test": "assert majuscule('paul') == 'Paul' and majuscule('') == ''",
+      "solution": "def majuscule(s):\n    return s.capitalize()",
+      "secondes": 2.02
+    },
+    {
+      "id": "K07",
+      "nom": "factorielle",
+      "tache": "une fonction factorielle(n) qui renvoie n! (factorielle(0) == 1)",
+      "test": "assert factorielle(0) == 1 and factorielle(4) == 24",
+      "solution": "def factorielle(n):\n    if n == 0:\n        return 1\n    else:\n        return n * factorielle(n-1)",
+      "secondes": 4.83
+    },
+    {
+      "id": "K08",
+      "nom": "fizzbuzz",
+      "tache": "une fonction fizzbuzz(n) qui renvoie 'fizz' si n est multiple de 3, 'buzz' si multiple de 5, 'fizzbuzz' si des deux, sinon str(n)",
+      "test": "assert fizzbuzz(3) == 'fizz' and fizzbuzz(5) == 'buzz' and fizzbuzz(15) == 'fizzbuzz' and fizzbuzz(7) == '7'",
+      "solution": "def fizzbuzz(n):\n    if n % 3 == 0 and n % 5 == 0:\n        return 'fizzbuzz'\n    elif n % 3 == 0:\n        return 'fizz'\n    elif n % 5 == 0:\n        return 'buzz'\n    else:\n        return str(n)",
+      "secondes": 9.14
+    },
+    {
+      "id": "K09",
+      "nom": "compte",
+      "tache": "une fonction compte(liste, x) qui renvoie combien de fois x apparaît",
+      "test": "assert compte([1, 2, 1], 1) == 2 and compte([], 3) == 0",
+      "solution": "def compte(liste, x):\n    return liste.count(x)",
+      "secondes": 2.62
+    },
+    {
+      "id": "K10",
+      "nom": "unique",
+      "tache": "une fonction unique(liste) qui renvoie la liste sans doublon, ordre gardé",
+      "test": "assert unique([1, 2, 1, 3]) == [1, 2, 3]",
+      "solution": "def unique(liste):\n    result = []\n    for e in liste:\n        if e not in result:\n            result.append(e)\n    return result",
+      "secondes": 4.62
+    },
+    {
+      "id": "K11",
+      "nom": "moyenne",
+      "tache": "une fonction moyenne(liste) qui renvoie la moyenne (0 si liste vide)",
+      "test": "assert moyenne([2, 4]) == 3 and moyenne([]) == 0",
+      "solution": "def moyenne(liste):\n    if len(liste) == 0:\n        return 0\n    return sum(liste) / len(liste)",
+      "secondes": 4.68
+    },
+    {
+      "id": "K12",
+      "nom": "min_max",
+      "tache": "une fonction min_max(liste) qui renvoie le couple (min, max)",
+      "test": "assert min_max([3, 1, 2]) == (1, 3)",
+      "solution": "def min_max(liste):\n    return min(liste), max(liste)",
+      "secondes": 2.9
+    },
+    {
+      "id": "K13",
+      "nom": "palindrome",
+      "tache": "une fonction palindrome(s) qui renvoie True si s se lit pareil dans les deux sens",
+      "test": "assert palindrome('radar') is True and palindrome('abc') is False",
+      "solution": "def palindrome(s):\n    return s == s[::-1]",
+      "secondes": 2.51
+    },
+    {
+      "id": "K14",
+      "nom": "fibonacci",
+      "tache": "une fonction fibonacci(n) qui renvoie le n-ième terme (fibonacci(0)=0, fibonacci(1)=1)",
+      "test": "assert fibonacci(0) == 0 and fibonacci(7) == 13",
+      "solution": "def fibonacci(n):\n    if n == 0:\n        return 0\n    elif n == 1:\n        return 1\n    else:\n        a, b = 0, 1\n        for _ in range(n - 1):\n            a, b = b, a + b\n        return b",
+      "secondes": 8.65
+    },
+    {
+      "id": "K15",
+      "nom": "premier",
+      "tache": "une fonction premier(n) qui renvoie True si n est premier",
+      "test": "assert premier(7) is True and premier(9) is False",
+      "solution": "def premier(n):\n    if n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True",
+      "secondes": 6.69
+    },
+    {
+      "id": "K16",
+      "nom": "tri",
+      "tache": "une fonction tri(liste) qui renvoie la liste triée sans modifier l'original",
+      "test": "assert tri([3, 1, 2]) == [1, 2, 3]",
+      "solution": "def tri(liste):\n    return sorted(liste)",
+      "secondes": 2.4
+    },
+    {
+      "id": "K17",
+      "nom": "somme_liste",
+      "tache": "une fonction somme_liste(liste) qui renvoie la somme des éléments",
+      "test": "assert somme_liste([1, 2, 3]) == 6 and somme_liste([]) == 0",
+      "solution": "def somme_liste(liste):\n    return sum(liste)",
+      "secondes": 2.73
+    },
+    {
+      "id": "K18",
+      "nom": "decimal",
+      "tache": "une fonction decimal(n) qui renvoie n en chaîne binaire (sans '0b')",
+      "test": "assert decimal(5) == '101' and decimal(0) == '0'",
+      "solution": "def decimal(n):\n    return bin(n)[2:]",
+      "secondes": 1.97
+    },
+    {
+      "id": "K19",
+      "nom": "occurrences",
+      "tache": "une fonction occurrences(s) qui renvoie un dictionnaire lettre -> nombre",
+      "test": "assert occurrences('aba') == {'a': 2, 'b': 1}",
+      "solution": "def occurrences(s):\n    dico = {}\n    for lettre in s:\n        if lettre in dico:\n            dico[lettre] += 1\n        else:\n            dico[lettre] = 1\n    return dico",
+      "secondes": 6.85
+    },
+    {
+      "id": "K20",
+      "nom": "remplace",
+      "tache": "une fonction remplace(s, a, b) qui remplace toutes les occurrences de a par b",
+      "test": "assert remplace('banane', 'a', 'o') == 'bonone'",
+      "solution": "def remplace(s, a, b):\n    return s.replace(a, b)",
+      "secondes": 3.13
+    },
+    {
+      "id": "K21",
+      "nom": "arrondi",
+      "tache": "une fonction arrondi(x) qui renvoie l'entier le plus proche (sans round)",
+      "test": "assert arrondi(2.4) == 2 and arrondi(2.6) == 3",
+      "solution": "def arrondi(x):\n    return int(x + 0.5)",
+      "secondes": 2.56
+    },
+    {
+      "id": "K22",
+      "nom": "pgcd",
+      "tache": "une fonction pgcd(a, b) qui renvoie le plus grand commun diviseur",
+      "test": "assert pgcd(12, 18) == 6 and pgcd(7, 13) == 1",
+      "solution": "def pgcd(a, b):\n    while b:\n        a, b = b, a % b\n    return a",
+      "secondes": 4.02
+    },
+    {
+      "id": "K23",
+      "nom": "mots",
+      "tache": "une fonction mots(s) qui renvoie le nombre de mots d'une phrase séparés par des espaces",
+      "test": "assert mots('il fait beau') == 3 and mots('') == 0",
+      "solution": "def mots(s):\n    return len(s.split())",
+      "secondes": 1.9
+    },
+    {
+      "id": "K24",
+      "nom": "inverse_mots",
+      "tache": "une fonction inverse_mots(s) qui renvoie les mots de la phrase dans l'ordre inverse",
+      "test": "assert inverse_mots('a b c') == 'c b a'",
+      "solution": "def inverse_mots(s):\n    return ' '.join(reversed(s.split()))",
+      "secondes": 2.95
+    },
+    {
+      "id": "K25",
+      "nom": "somme_pairs",
+      "tache": "une fonction somme_pairs(liste) qui renvoie la somme des nombres pairs",
+      "test": "assert somme_pairs([1, 2, 4]) == 6",
+      "solution": "def somme_pairs(liste):\n    return sum(x for x in liste if x % 2 == 0)",
+      "secondes": 3.78
+    },
+    {
+      "id": "K26",
+      "nom": "contient",
+      "tache": "une fonction contient(liste, x) qui renvoie True si x est dans la liste",
+      "test": "assert contient([1, 2], 2) is True and contient([1], 5) is False",
+      "solution": "def contient(liste, x):\n    return x in liste",
+      "secondes": 2.73
+    },
+    {
+      "id": "K27",
+      "nom": "temperature",
+      "tache": "une fonction celsius_en_fahrenheit(c) qui convertit (F = C * 9/5 + 32)",
+      "test": "assert celsius_en_fahrenheit(0) == 32 and celsius_en_fahrenheit(100) == 212",
+      "solution": "def celsius_en_fahrenheit(c):\n    return c * 9/5 + 32",
+      "secondes": 3.57
+    },
+    {
+      "id": "K28",
+      "nom": "chaine",
+      "tache": "une fonction chaine(liste) qui joint les éléments avec '-'",
+      "test": "assert chaine(['a', 'b']) == 'a-b'",
+      "solution": "def chaine(liste):\n    return '-'.join(liste)",
+      "secondes": 2.6
+    },
+    {
+      "id": "K29",
+      "nom": "plat",
+      "tache": "une fonction plat(liste) qui aplatit une liste de listes d'un niveau",
+      "test": "assert plat([[1, 2], [3]]) == [1, 2, 3]",
+      "solution": "def plat(liste):\n    return [item for sublist in liste for item in sublist]",
+      "secondes": 3.13
+    }
+  ]
+}

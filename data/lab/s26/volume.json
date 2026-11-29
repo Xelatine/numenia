@@ -1,0 +1,98 @@
+{
+  "schema": "numenia.s26.volume/1",
+  "publiee": "2026-11-29T20:25:26",
+  "nature": "S26 : le volume complet de l'examen est chiffre et bloque AVANT le premier appel. Le total publie ne se reecrit pas ; une reprise se paie dans la marge nommee de sa phase.",
+  "epreuves": {
+    "E1_conversation": {
+      "items": 400,
+      "forme": "20 conversations x 20 tours",
+      "verite": "le script (faits declares dans le dialogue)"
+    },
+    "E2_maths": {
+      "items": 100,
+      "forme": "10 types x 10 calculs",
+      "verite": "la regle de calcul (Python), jamais le modele"
+    },
+    "E3_code": {
+      "items": 30,
+      "forme": "30 taches, tests caches",
+      "verite": "l'execution"
+    },
+    "E4_textes": {
+      "items": 40,
+      "forme": "40 passages + question",
+      "verite": "le span du passage"
+    },
+    "E5_libre": {
+      "items": 150,
+      "forme": "50 faits x 3 reformulations",
+      "verite": "la valeur du fait"
+    }
+  },
+  "phases": [
+    {
+      "phase": "s26_maths",
+      "appels": 120,
+      "definition": "100 calculs a habiller + 20 reprises si la phrase rate la regle"
+    },
+    {
+      "phase": "s26_textes",
+      "appels": 48,
+      "definition": "40 passages + 8 reprises si un fait n'est pas derivable"
+    },
+    {
+      "phase": "s26_reformulations",
+      "appels": 60,
+      "definition": "50 appels qui rendent 3 reformulations chacun = 150 items"
+    },
+    {
+      "phase": "s26_conversations",
+      "appels": 400,
+      "definition": "20 conversations x 20 tours, la reponse du professeur"
+    },
+    {
+      "phase": "s26_code",
+      "appels": 30,
+      "definition": "30 solutions ecrites par le professeur, executees par le monde"
+    },
+    {
+      "phase": "s26_prof_tete",
+      "appels": 290,
+      "definition": "PROF, consigne libre : 100 maths + 40 textes + 150 reformulations"
+    },
+    {
+      "phase": "s26_prof_systeme",
+      "appels": 440,
+      "definition": "PROF, monde fourni : 400 tours de conversation + 40 textes"
+    },
+    {
+      "phase": "s26_qwen_tete",
+      "appels": 720,
+      "definition": "QWEN-0.5, consigne libre : les 720 items du meme examen"
+    },
+    {
+      "phase": "s26_qwen_systeme",
+      "appels": 440,
+      "definition": "QWEN-0.5, monde fourni : 400 tours + 40 textes"
+    }
+  ],
+  "total_appels": 2548,
+  "candidats": [
+    {
+      "code": "C1",
+      "nom": "Qwen2.5-7B-Instruct",
+      "tag": "qwen2.5:7b"
+    },
+    {
+      "code": "C2",
+      "nom": "Llama-3.1-8B-Instruct",
+      "tag": "llama3.1:8b"
+    },
+    {
+      "code": "Q0",
+      "nom": "Qwen2.5-0.5B-Instruct",
+      "tag": "qwen2.5:0.5b"
+    }
+  ],
+  "regle": "aucun appel avant que ce fichier existe et que la phase soit publiee"
+}

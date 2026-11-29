@@ -74,6 +74,19 @@
         "secondes_estimees_mesurees": 4316.0,
         "threads_retenus": 16
       }
+    },
+    {
+      "nom": "Qwen2.5-0.5B-Instruct",
+      "code": "Q0",
+      "tag": "qwen2.5:0.5b",
+      "famille": "Qwen2.5",
+      "parametres": "0,5 B",
+      "quant": "Q4_K_M",
+      "poids_go": 0.4,
+      "ram_go": 2.1,
+      "present": true,
+      "provenance": "ollama pull qwen2.5:0.5b (reference de l'avant, S23/S24)",
+      "telechargement_go": 0.4
     }
   ],
   "repli_api": {
@@ -136,6 +149,51 @@
       "appels": 20,
       "consomme": 20,
       "definition": "phase 4 demandee par l'utilisateur : 8 questions sociales, 6 questions de code, 6 tours d'une suite suivie, sous consigne libre ; les cerveaux du projet repondent hors-ligne au meme banc, sans appel"
+    },
+    "s26_maths": {
+      "appels": 120,
+      "consomme": 118,
+      "definition": "S26 100 calculs a habiller + 20 reprises si la phrase rate la regle"
+    },
+    "s26_textes": {
+      "appels": 48,
+      "consomme": 48,
+      "definition": "S26 40 passages + 8 reprises si un fait n'est pas derivable"
+    },
+    "s26_reformulations": {
+      "appels": 60,
+      "consomme": 53,
+      "definition": "S26 50 appels qui rendent 3 reformulations chacun = 150 items"
+    },
+    "s26_conversations": {
+      "appels": 400,
+      "consomme": 400,
+      "definition": "S26 20 conversations x 20 tours, la reponse du professeur"
+    },
+    "s26_code": {
+      "appels": 30,
+      "consomme": 30,
+      "definition": "S26 30 solutions ecrites par le professeur, executees par le monde"
+    },
+    "s26_prof_tete": {
+      "appels": 290,
+      "consomme": 282,
+      "definition": "S26 PROF, consigne libre : 100 maths + 40 textes + 150 reformulations"
+    },
+    "s26_prof_systeme": {
+      "appels": 440,
+      "consomme": 233,
+      "definition": "S26 PROF, monde fourni : 400 tours de conversation + 40 textes"
+    },
+    "s26_qwen_tete": {
+      "appels": 720,
+      "consomme": 712,
+      "definition": "S26 QWEN-0.5, consigne libre : les 720 items du meme examen"
+    },
+    "s26_qwen_systeme": {
+      "appels": 440,
+      "consomme": 233,
+      "definition": "S26 QWEN-0.5, monde fourni : 400 tours + 40 textes"
     }
   },
   "autorisations": {
@@ -149,7 +207,16 @@
     "raisonnement_corpus": true,
     "chaine_corpus": true,
     "chaine_corpus_fin": true,
-    "essais_libres": true
+    "essais_libres": true,
+    "s26_maths": true,
+    "s26_textes": true,
+    "s26_reformulations": true,
+    "s26_conversations": true,
+    "s26_code": true,
+    "s26_prof_tete": true,
+    "s26_prof_systeme": true,
+    "s26_qwen_tete": true,
+    "s26_qwen_systeme": true
   },
   "calibration": {
     "C1": {
@@ -198,20 +265,25 @@
     }
   },
   "consommation": {
-    "appels": 2062,
-    "tokens_generes": 11359,
-    "tokens_prompt": 445061,
-    "secondes": 2837.73,
+    "appels": 4171,
+    "tokens_generes": 50431,
+    "tokens_prompt": 750977,
+    "secondes": 9338.92,
     "par_candidat": {
       "C1": {
-        "appels": 1111,
-        "tokens_generes": 6642,
-        "secondes": 1795.56
+        "appels": 2275,
+        "tokens_generes": 32625,
+        "secondes": 6579.78
       },
       "C2": {
         "appels": 947,
         "tokens_generes": 4693,
         "secondes": 1001.5
+      },
+      "Q0": {
+        "appels": 945,
+        "tokens_generes": 13089,
+        "secondes": 1716.97
       }
     }
   },
@@ -417,6 +489,222 @@
             "appels": 1091,
             "tokens_generes": 5878,
             "secondes": 1680.53
+          },
+          "C2": {
+            "appels": 947,
+            "tokens_generes": 4693,
+            "secondes": 1001.5
+          }
+        }
+      }
+    },
+    {
+      "phase": "s26_maths",
+      "appels": 120,
+      "pourquoi": "S26 100 calculs a habiller + 20 reprises si la phrase rate la regle",
+      "quand": "2026-11-29T20:25:26",
+      "consommation_au_moment_de_l_ajout": {
+        "appels": 2062,
+        "tokens_generes": 11359,
+        "tokens_prompt": 445061,
+        "secondes": 2837.73,
+        "par_candidat": {
+          "C1": {
+            "appels": 1111,
+            "tokens_generes": 6642,
+            "secondes": 1795.56
+          },
+          "C2": {
+            "appels": 947,
+            "tokens_generes": 4693,
+            "secondes": 1001.5
+          }
+        }
+      }
+    },
+    {
+      "phase": "s26_textes",
+      "appels": 48,
+      "pourquoi": "S26 40 passages + 8 reprises si un fait n'est pas derivable",
+      "quand": "2026-11-29T20:25:26",
+      "consommation_au_moment_de_l_ajout": {
+        "appels": 2062,
+        "tokens_generes": 11359,
+        "tokens_prompt": 445061,
+        "secondes": 2837.73,
+        "par_candidat": {
+          "C1": {
+            "appels": 1111,
+            "tokens_generes": 6642,
+            "secondes": 1795.56
+          },
+          "C2": {
+            "appels": 947,
+            "tokens_generes": 4693,
+            "secondes": 1001.5
+          }
+        }
+      }
+    },
+    {
+      "phase": "s26_reformulations",
+      "appels": 60,
+      "pourquoi": "S26 50 appels qui rendent 3 reformulations chacun = 150 items",
+      "quand": "2026-11-29T20:25:26",
+      "consommation_au_moment_de_l_ajout": {
+        "appels": 2062,
+        "tokens_generes": 11359,
+        "tokens_prompt": 445061,
+        "secondes": 2837.73,
+        "par_candidat": {
+          "C1": {
+            "appels": 1111,
+            "tokens_generes": 6642,
+            "secondes": 1795.56
+          },
+          "C2": {
+            "appels": 947,
+            "tokens_generes": 4693,
+            "secondes": 1001.5
+          }
+        }
+      }
+    },
+    {
+      "phase": "s26_conversations",
+      "appels": 400,
+      "pourquoi": "S26 20 conversations x 20 tours, la reponse du professeur",
+      "quand": "2026-11-29T20:25:26",
+      "consommation_au_moment_de_l_ajout": {
+        "appels": 2062,
+        "tokens_generes": 11359,
+        "tokens_prompt": 445061,
+        "secondes": 2837.73,
+        "par_candidat": {
+          "C1": {
+            "appels": 1111,
+            "tokens_generes": 6642,
+            "secondes": 1795.56
+          },
+          "C2": {
+            "appels": 947,
+            "tokens_generes": 4693,
+            "secondes": 1001.5
+          }
+        }
+      }
+    },
+    {
+      "phase": "s26_code",
+      "appels": 30,
+      "pourquoi": "S26 30 solutions ecrites par le professeur, executees par le monde",
+      "quand": "2026-11-29T20:25:26",
+      "consommation_au_moment_de_l_ajout": {
+        "appels": 2062,
+        "tokens_generes": 11359,
+        "tokens_prompt": 445061,
+        "secondes": 2837.73,
+        "par_candidat": {
+          "C1": {
+            "appels": 1111,
+            "tokens_generes": 6642,
+            "secondes": 1795.56
+          },
+          "C2": {
+            "appels": 947,
+            "tokens_generes": 4693,
+            "secondes": 1001.5
+          }
+        }
+      }
+    },
+    {
+      "phase": "s26_prof_tete",
+      "appels": 290,
+      "pourquoi": "S26 PROF, consigne libre : 100 maths + 40 textes + 150 reformulations",
+      "quand": "2026-11-29T20:25:26",
+      "consommation_au_moment_de_l_ajout": {
+        "appels": 2062,
+        "tokens_generes": 11359,
+        "tokens_prompt": 445061,
+        "secondes": 2837.73,
+        "par_candidat": {
+          "C1": {
+            "appels": 1111,
+            "tokens_generes": 6642,
+            "secondes": 1795.56
+          },
+          "C2": {
+            "appels": 947,
+            "tokens_generes": 4693,
+            "secondes": 1001.5
+          }
+        }
+      }
+    },
+    {
+      "phase": "s26_prof_systeme",
+      "appels": 440,
+      "pourquoi": "S26 PROF, monde fourni : 400 tours de conversation + 40 textes",
+      "quand": "2026-11-29T20:25:26",
+      "consommation_au_moment_de_l_ajout": {
+        "appels": 2062,
+        "tokens_generes": 11359,
+        "tokens_prompt": 445061,
+        "secondes": 2837.73,
+        "par_candidat": {
+          "C1": {
+            "appels": 1111,
+            "tokens_generes": 6642,
+            "secondes": 1795.56
+          },
+          "C2": {
+            "appels": 947,
+            "tokens_generes": 4693,
+            "secondes": 1001.5
+          }
+        }
+      }
+    },
+    {
+      "phase": "s26_qwen_tete",
+      "appels": 720,
+      "pourquoi": "S26 QWEN-0.5, consigne libre : les 720 items du meme examen",
+      "quand": "2026-11-29T20:25:26",
+      "consommation_au_moment_de_l_ajout": {
+        "appels": 2062,
+        "tokens_generes": 11359,
+        "tokens_prompt": 445061,
+        "secondes": 2837.73,
+        "par_candidat": {
+          "C1": {
+            "appels": 1111,
+            "tokens_generes": 6642,
+            "secondes": 1795.56
+          },
+          "C2": {
+            "appels": 947,
+            "tokens_generes": 4693,
+            "secondes": 1001.5
+          }
+        }
+      }
+    },
+    {
+      "phase": "s26_qwen_systeme",
+      "appels": 440,
+      "pourquoi": "S26 QWEN-0.5, monde fourni : 400 tours + 40 textes",
+      "quand": "2026-11-29T20:25:26",
+      "consommation_au_moment_de_l_ajout": {
+        "appels": 2062,
+        "tokens_generes": 11359,
+        "tokens_prompt": 445061,
+        "secondes": 2837.73,
+        "par_candidat": {
+          "C1": {
+            "appels": 1111,
+            "tokens_generes": 6642,
+            "secondes": 1795.56
           },
           "C2": {
             "appels": 947,
