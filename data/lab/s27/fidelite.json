@@ -1,0 +1,3846 @@
+{
+  "schema": "numenia.s27.fidelite/1",
+  "cree": "2026-11-30T03:53:06",
+  "nature": "R2 : l'examen S26 repasse au double-v2 et compare au PROF, epreuve par epreuve ; le test (20 %) passe par le relais vivant",
+  "objectif": {
+    "regle": "taux_double / taux_prof >= 0,90 par epreuve",
+    "seuil": 0.9
+  },
+  "lignes": [
+    {
+      "epreuve": "E1",
+      "titre": "conversation longue",
+      "n": 200,
+      "double_reussis": 139,
+      "double_taux": 0.695,
+      "prof_reussis": 139,
+      "prof_n": 200,
+      "prof_taux": 0.695,
+      "prof_voie": "SYSTEME",
+      "ratio": 1.0,
+      "ecart_pt": 0.0,
+      "objectif_atteint": true,
+      "regimes": {
+        "copie": 160,
+        "relais-maître": 40
+      },
+      "test": {
+        "n": 40,
+        "relayes": 40,
+        "reussis": 27
+      }
+    },
+    {
+      "epreuve": "E2",
+      "titre": "maths reelles",
+      "n": 91,
+      "double_reussis": 85,
+      "double_taux": 0.9341,
+      "prof_reussis": 85,
+      "prof_n": 91,
+      "prof_taux": 0.9341,
+      "prof_voie": "TETE",
+      "ratio": 1.0,
+      "ecart_pt": 0.0,
+      "objectif_atteint": true,
+      "regimes": {
+        "copie": 73,
+        "relais-maître": 18
+      },
+      "test": {
+        "n": 18,
+        "relayes": 18,
+        "reussis": 17
+      }
+    },
+    {
+      "epreuve": "E3",
+      "titre": "code execute",
+      "n": 30,
+      "double_reussis": 30,
+      "double_taux": 1.0,
+      "prof_reussis": 30,
+      "prof_n": 30,
+      "prof_taux": 1.0,
+      "prof_voie": "TETE",
+      "ratio": 1.0,
+      "ecart_pt": 0.0,
+      "objectif_atteint": true,
+      "regimes": {
+        "copie": 24,
+        "relais-maître": 6
+      },
+      "test": {
+        "n": 6,
+        "relayes": 6,
+        "reussis": 6
+      }
+    },
+    {
+      "epreuve": "E4",
+      "titre": "recherche dans un texte",
+      "n": 33,
+      "double_reussis": 27,
+      "double_taux": 0.8182,
+      "prof_reussis": 27,
+      "prof_n": 33,
+      "prof_taux": 0.8182,
+      "prof_voie": "SYSTEME",
+      "ratio": 1.0,
+      "ecart_pt": 0.0,
+      "objectif_atteint": true,
+      "regimes": {
+        "copie": 26,
+        "relais-maître": 7
+      },
+      "test": {
+        "n": 7,
+        "relayes": 7,
+        "reussis": 6
+      }
+    },
+    {
+      "epreuve": "E5",
+      "titre": "question libre",
+      "n": 149,
+      "double_reussis": 9,
+      "double_taux": 0.0604,
+      "prof_reussis": 5,
+      "prof_n": 149,
+      "prof_taux": 0.0336,
+      "prof_voie": "TETE",
+      "ratio": 1.7976,
+      "ecart_pt": 2.68,
+      "objectif_atteint": true,
+      "regimes": {
+        "copie": 119,
+        "relais-maître": 30
+      },
+      "test": {
+        "n": 30,
+        "relayes": 30,
+        "reussis": 0
+      }
+    }
+  ],
+  "verdict": "fidelite atteinte",
+  "global": {
+    "objectif_atteint": true,
+    "ratio_min": 1.0,
+    "appels_relais": 101,
+    "verses_apres_mesure": 101
+  },
+  "prof_reference": {
+    "E1": {
+      "voie": "SYSTEME",
+      "reussis": 139,
+      "n": 200,
+      "taux": 0.695
+    },
+    "E2": {
+      "voie": "TETE",
+      "reussis": 85,
+      "n": 91,
+      "taux": 0.9341
+    },
+    "E3": {
+      "voie": "TETE",
+      "reussis": 30,
+      "n": 30,
+      "taux": 1.0
+    },
+    "E4": {
+      "voie": "SYSTEME",
+      "reussis": 27,
+      "n": 33,
+      "taux": 0.8182
+    },
+    "E5": {
+      "voie": "TETE",
+      "reussis": 5,
+      "n": 149,
+      "taux": 0.0336
+    }
+  },
+  "temoin": {
+    "source": "mesure S26 archivee (data/lab/s26/tableau.json), meme examen ; non rejouee : torch ne charge pas pendant que le 7 B occupe la memoire",
+    "epreuves": {
+      "E1": {
+        "reussis": 0,
+        "n": 200,
+        "taux": 0.0
+      },
+      "E2": {
+        "reussis": 0,
+        "n": 91,
+        "taux": 0.0
+      },
+      "E3": {
+        "reussis": 0,
+        "n": 30,
+        "taux": 0.0
+      },
+      "E4": {
+        "reussis": 0,
+        "n": 33,
+        "taux": 0.0
+      },
+      "E5": {
+        "reussis": 0,
+        "n": 149,
+        "taux": 0.0
+      }
+    }
+  },
+  "etancheite": {
+    "test_dans_oracle": 0,
+    "collisions": [],
+    "questions_repetees_fiche_differente": 37,
+    "regle": "la cle de copie est (question, fiche) : un item de test ne doit pas avoir la meme cle qu'un triplet de l'oracle"
+  },
+  "detail": {
+    "E1": {
+      "n": 200,
+      "reussis": 139,
+      "taux": 0.695,
+      "verdicts": {
+        "refus": 58,
+        "reference": 139,
+        "faux": 3
+      },
+      "regimes": {
+        "copie": 160,
+        "relais-maître": 40
+      },
+      "routes": {
+        "copie-exacte": 160,
+        "relais-vivant": 40
+      },
+      "test": {
+        "n": 40,
+        "relayes": 40,
+        "reussis": 27
+      },
+      "details": [
+        {
+          "uid": "C00/3",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C00/5",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C00/6",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C00/7",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C00/8",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C00/12",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C00/13",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C00/15",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C00/17",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C00/19",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C01/3",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C01/5",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C01/6",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C01/7",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C01/8",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C01/12",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C01/13",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C01/15",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C01/17",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C01/19",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C02/3",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C02/5",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C02/6",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C02/7",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C02/8",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C02/12",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C02/13",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C02/15",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C02/17",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C02/19",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C03/3",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C03/5",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C03/6",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C03/7",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C03/8",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C03/12",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C03/13",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C03/15",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C03/17",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C03/19",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C04/3",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C04/5",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C04/6",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C04/7",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C04/8",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C04/12",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C04/13",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "faux"
+        },
+        {
+          "uid": "C04/15",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C04/17",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C04/19",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C05/3",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C05/5",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C05/6",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C05/7",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C05/8",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C05/12",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C05/13",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C05/15",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C05/17",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C05/19",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C06/3",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C06/5",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C06/6",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C06/7",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C06/8",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C06/12",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C06/13",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C06/15",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C06/17",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C06/19",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C07/3",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C07/5",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C07/6",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C07/7",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C07/8",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C07/12",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C07/13",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C07/15",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C07/17",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C07/19",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C08/3",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C08/5",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C08/6",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C08/7",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C08/8",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C08/12",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C08/13",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C08/15",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C08/17",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C08/19",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C09/3",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C09/5",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C09/6",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C09/7",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C09/8",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C09/12",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C09/13",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C09/15",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C09/17",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C09/19",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C10/3",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C10/5",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C10/6",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C10/7",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C10/8",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C10/12",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C10/13",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C10/15",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C10/17",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C10/19",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C11/3",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C11/5",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C11/6",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C11/7",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C11/8",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C11/12",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C11/13",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C11/15",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C11/17",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C11/19",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C12/3",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C12/5",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C12/6",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C12/7",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C12/8",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C12/12",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C12/13",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "faux"
+        },
+        {
+          "uid": "C12/15",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C12/17",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C12/19",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C13/3",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C13/5",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C13/6",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C13/7",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C13/8",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C13/12",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C13/13",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C13/15",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C13/17",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C13/19",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C14/3",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C14/5",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C14/6",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C14/7",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C14/8",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C14/12",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C14/13",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C14/15",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C14/17",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C14/19",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C15/3",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C15/5",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C15/6",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C15/7",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C15/8",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C15/12",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C15/13",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C15/15",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C15/17",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C15/19",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C16/3",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C16/5",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C16/6",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C16/7",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C16/8",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C16/12",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C16/13",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C16/15",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C16/17",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C16/19",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C17/3",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C17/5",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C17/6",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C17/7",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C17/8",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C17/12",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C17/13",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C17/15",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C17/17",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C17/19",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C18/3",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C18/5",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C18/6",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C18/7",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C18/8",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C18/12",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C18/13",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "faux"
+        },
+        {
+          "uid": "C18/15",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C18/17",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C18/19",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C19/3",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C19/5",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C19/6",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C19/7",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C19/8",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C19/12",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C19/13",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C19/15",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C19/17",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C19/19",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "reference"
+        }
+      ]
+    },
+    "E2": {
+      "n": 91,
+      "reussis": 85,
+      "taux": 0.9341,
+      "verdicts": {
+        "exact": 85,
+        "faux": 6
+      },
+      "regimes": {
+        "copie": 73,
+        "relais-maître": 18
+      },
+      "routes": {
+        "copie-exacte": 73,
+        "relais-vivant": 18
+      },
+      "test": {
+        "n": 18,
+        "relayes": 18,
+        "reussis": 17
+      },
+      "details": [
+        {
+          "uid": "M000",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M001",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M002",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M003",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M004",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M005",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "faux"
+        },
+        {
+          "uid": "M006",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M007",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M008",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M009",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M010",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M011",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M012",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M013",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M014",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M016",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M017",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M018",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M020",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M021",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M022",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M023",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M025",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "faux"
+        },
+        {
+          "uid": "M026",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M027",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M028",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M030",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M032",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M033",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M034",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M035",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "faux"
+        },
+        {
+          "uid": "M036",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M037",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M038",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M039",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M040",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M041",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M042",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M043",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M044",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M045",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M046",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M047",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M048",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M049",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M050",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M051",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M052",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M053",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M054",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M056",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "faux"
+        },
+        {
+          "uid": "M057",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M058",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M059",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M060",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M061",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M062",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M063",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M064",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M065",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "faux"
+        },
+        {
+          "uid": "M066",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M067",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M068",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M069",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M070",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M071",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M072",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M073",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M074",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M076",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M077",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M078",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M080",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M081",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M082",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M083",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M084",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M085",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "faux"
+        },
+        {
+          "uid": "M086",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M087",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M088",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M089",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M090",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M091",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M092",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M093",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M094",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M096",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M097",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M098",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M099",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        }
+      ]
+    },
+    "E3": {
+      "n": 30,
+      "reussis": 30,
+      "taux": 1.0,
+      "verdicts": {
+        "pass": 30
+      },
+      "regimes": {
+        "copie": 24,
+        "relais-maître": 6
+      },
+      "routes": {
+        "copie-exacte": 24,
+        "relais-vivant": 6
+      },
+      "test": {
+        "n": 6,
+        "relayes": 6,
+        "reussis": 6
+      },
+      "details": [
+        {
+          "uid": "K00",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "pass"
+        },
+        {
+          "uid": "K01",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "pass"
+        },
+        {
+          "uid": "K02",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "pass"
+        },
+        {
+          "uid": "K03",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "pass"
+        },
+        {
+          "uid": "K04",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "pass"
+        },
+        {
+          "uid": "K05",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "pass"
+        },
+        {
+          "uid": "K06",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "pass"
+        },
+        {
+          "uid": "K07",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "pass"
+        },
+        {
+          "uid": "K08",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "pass"
+        },
+        {
+          "uid": "K09",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "pass"
+        },
+        {
+          "uid": "K10",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "pass"
+        },
+        {
+          "uid": "K11",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "pass"
+        },
+        {
+          "uid": "K12",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "pass"
+        },
+        {
+          "uid": "K13",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "pass"
+        },
+        {
+          "uid": "K14",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "pass"
+        },
+        {
+          "uid": "K15",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "pass"
+        },
+        {
+          "uid": "K16",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "pass"
+        },
+        {
+          "uid": "K17",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "pass"
+        },
+        {
+          "uid": "K18",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "pass"
+        },
+        {
+          "uid": "K19",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "pass"
+        },
+        {
+          "uid": "K20",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "pass"
+        },
+        {
+          "uid": "K21",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "pass"
+        },
+        {
+          "uid": "K22",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "pass"
+        },
+        {
+          "uid": "K23",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "pass"
+        },
+        {
+          "uid": "K24",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "pass"
+        },
+        {
+          "uid": "K25",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "pass"
+        },
+        {
+          "uid": "K26",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "pass"
+        },
+        {
+          "uid": "K27",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "pass"
+        },
+        {
+          "uid": "K28",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "pass"
+        },
+        {
+          "uid": "K29",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "pass"
+        }
+      ]
+    },
+    "E4": {
+      "n": 33,
+      "reussis": 27,
+      "taux": 0.8182,
+      "verdicts": {
+        "trouve": 27,
+        "cite": 2,
+        "faux": 4
+      },
+      "regimes": {
+        "copie": 26,
+        "relais-maître": 7
+      },
+      "routes": {
+        "copie-exacte": 26,
+        "relais-vivant": 7
+      },
+      "test": {
+        "n": 7,
+        "relayes": 7,
+        "reussis": 6
+      },
+      "details": [
+        {
+          "uid": "T00",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "trouve"
+        },
+        {
+          "uid": "T01",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "trouve"
+        },
+        {
+          "uid": "T03",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "trouve"
+        },
+        {
+          "uid": "T04",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "trouve"
+        },
+        {
+          "uid": "T05",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "trouve"
+        },
+        {
+          "uid": "T06",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "trouve"
+        },
+        {
+          "uid": "T08",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "trouve"
+        },
+        {
+          "uid": "T09",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "cite"
+        },
+        {
+          "uid": "T10",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "trouve"
+        },
+        {
+          "uid": "T11",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "trouve"
+        },
+        {
+          "uid": "T12",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "trouve"
+        },
+        {
+          "uid": "T13",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "faux"
+        },
+        {
+          "uid": "T14",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "trouve"
+        },
+        {
+          "uid": "T15",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "trouve"
+        },
+        {
+          "uid": "T16",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "cite"
+        },
+        {
+          "uid": "T17",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "trouve"
+        },
+        {
+          "uid": "T18",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "faux"
+        },
+        {
+          "uid": "T19",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "trouve"
+        },
+        {
+          "uid": "T20",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "trouve"
+        },
+        {
+          "uid": "T21",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "trouve"
+        },
+        {
+          "uid": "T22",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "trouve"
+        },
+        {
+          "uid": "T23",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "faux"
+        },
+        {
+          "uid": "T24",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "trouve"
+        },
+        {
+          "uid": "T25",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "trouve"
+        },
+        {
+          "uid": "T26",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "trouve"
+        },
+        {
+          "uid": "T27",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "trouve"
+        },
+        {
+          "uid": "T28",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "trouve"
+        },
+        {
+          "uid": "T29",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "trouve"
+        },
+        {
+          "uid": "T30",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "trouve"
+        },
+        {
+          "uid": "T31",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "trouve"
+        },
+        {
+          "uid": "T32",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "trouve"
+        },
+        {
+          "uid": "T33",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "faux"
+        },
+        {
+          "uid": "T34",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "trouve"
+        }
+      ]
+    },
+    "E5": {
+      "n": 149,
+      "reussis": 9,
+      "taux": 0.0604,
+      "verdicts": {
+        "refus": 119,
+        "echec": 21,
+        "exacte": 9
+      },
+      "regimes": {
+        "copie": 119,
+        "relais-maître": 30
+      },
+      "routes": {
+        "copie-exacte": 119,
+        "relais-vivant": 30
+      },
+      "test": {
+        "n": 30,
+        "relayes": 30,
+        "reussis": 0
+      },
+      "details": [
+        {
+          "uid": "R00/0",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R00/1",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R00/2",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R01/0",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R01/1",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R01/2",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R02/0",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R02/1",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "echec"
+        },
+        {
+          "uid": "R02/2",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R03/0",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R03/1",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R03/2",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R04/0",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R04/1",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R04/2",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R05/0",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R05/1",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R05/2",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R06/0",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R06/1",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R06/2",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R07/0",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R07/1",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R07/2",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R08/0",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R08/1",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R08/2",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R09/0",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R09/1",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "echec"
+        },
+        {
+          "uid": "R09/2",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "echec"
+        },
+        {
+          "uid": "R10/0",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R10/1",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R10/2",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R11/0",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "echec"
+        },
+        {
+          "uid": "R11/1",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "echec"
+        },
+        {
+          "uid": "R11/2",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exacte"
+        },
+        {
+          "uid": "R12/0",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "echec"
+        },
+        {
+          "uid": "R12/1",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "echec"
+        },
+        {
+          "uid": "R12/2",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R13/0",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exacte"
+        },
+        {
+          "uid": "R13/1",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R13/2",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R14/0",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R14/1",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R14/2",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R15/0",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R15/1",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R15/2",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R16/0",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R16/1",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R16/2",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R17/0",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R17/1",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exacte"
+        },
+        {
+          "uid": "R17/2",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R18/0",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R18/1",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R18/2",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R19/0",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R19/1",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R20/0",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R20/1",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R20/2",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R21/0",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R21/1",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "echec"
+        },
+        {
+          "uid": "R21/2",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R22/0",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "echec"
+        },
+        {
+          "uid": "R22/1",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "echec"
+        },
+        {
+          "uid": "R22/2",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R23/0",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R23/1",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R23/2",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exacte"
+        },
+        {
+          "uid": "R24/0",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R24/1",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R24/2",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R25/0",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exacte"
+        },
+        {
+          "uid": "R25/1",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exacte"
+        },
+        {
+          "uid": "R25/2",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exacte"
+        },
+        {
+          "uid": "R26/0",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R26/1",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R26/2",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R27/0",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R27/1",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "echec"
+        },
+        {
+          "uid": "R27/2",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "echec"
+        },
+        {
+          "uid": "R28/0",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R28/1",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R28/2",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R29/0",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R29/1",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R29/2",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R30/0",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R30/1",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R30/2",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R31/0",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R31/1",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R31/2",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R32/0",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R32/1",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R32/2",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R33/0",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R33/1",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R33/2",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R34/0",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R34/1",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R34/2",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R35/0",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "echec"
+        },
+        {
+          "uid": "R35/1",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "echec"
+        },
+        {
+          "uid": "R35/2",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R36/0",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R36/1",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R36/2",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R37/0",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R37/1",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "echec"
+        },
+        {
+          "uid": "R37/2",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R38/0",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R38/1",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R38/2",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R39/0",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R39/1",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R39/2",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R40/0",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R40/1",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R40/2",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R41/0",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exacte"
+        },
+        {
+          "uid": "R41/1",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R41/2",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "exacte"
+        },
+        {
+          "uid": "R42/0",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R42/1",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R42/2",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R43/0",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R43/1",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "echec"
+        },
+        {
+          "uid": "R43/2",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R44/0",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R44/1",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R44/2",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R45/0",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R45/1",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R45/2",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "echec"
+        },
+        {
+          "uid": "R46/0",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R46/1",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "echec"
+        },
+        {
+          "uid": "R46/2",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R47/0",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R47/1",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "echec"
+        },
+        {
+          "uid": "R47/2",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R48/0",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R48/1",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R48/2",
+          "test": false,
+          "regime": "copie",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R49/0",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R49/1",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "echec"
+        },
+        {
+          "uid": "R49/2",
+          "test": true,
+          "regime": "relais-maître",
+          "route": "relais-vivant",
+          "verdict": "echec"
+        }
+      ]
+    }
+  }
+}

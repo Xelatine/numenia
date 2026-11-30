@@ -1,0 +1,59 @@
+{
+  "schema": "numenia.s27.volume/1",
+  "publiee": "2026-11-30T03:11:18",
+  "nature": "S27 : le volume de l'oracle etendu est chiffre et bloque AVANT le premier appel ; le total publie ne se reecrit pas.",
+  "objectif": {
+    "triplets": "~1 500",
+    "retrouvaille_reformulations": ">= 95 %",
+    "fidelite": ">= 90 % de la performance PROF par epreuve de S26"
+  },
+  "phases": [
+    {
+      "phase": "s27_maths",
+      "appels": 300,
+      "definition": "300 calculs neufs, une question courte, une reponse du professeur"
+    },
+    {
+      "phase": "s27_textes",
+      "appels": 30,
+      "definition": "10 pays neufs x 3 attributs : le monde ecrit le passage, le professeur repond"
+    },
+    {
+      "phase": "s27_reformulations",
+      "appels": 90,
+      "definition": "90 faits neufs, 3 reformulations chacun = 270 triplets"
+    },
+    {
+      "phase": "s27_code",
+      "appels": 20,
+      "definition": "20 taches de code neuves, ecrites puis executees"
+    },
+    {
+      "phase": "s27_relais",
+      "appels": 102,
+      "definition": "fidelite R2 : 102 items de test (E1 40, E2 19, E3 6, E4 7, E5 30) relayes au professeur vivant"
+    },
+    {
+      "phase": "s27_croissance",
+      "appels": 30,
+      "definition": "R3 : 3 sessions x 10 questions inconnues reveles, archivees"
+    },
+    {
+      "phase": "s27_chat",
+      "appels": 20,
+      "definition": "C1 : 20 questions libres du chat, relayees puis archivees"
+    }
+  ],
+  "total_appels": 592,
+  "gratuit": {
+    "monde_s25": 408,
+    "conversations": 200,
+    "maths": 91,
+    "textes": 33,
+    "reformulations": 149,
+    "code": 30,
+    "note": "reemploi d'archives deja payees : 0 appel"
+  },
+  "split": "80/20 par empreinte deterministe, calcule AVANT la construction ; les 20 % de test sont exclus de l'oracle",
+  "regle": "aucun appel avant que ce fichier existe et que la phase soit publiee"
+}

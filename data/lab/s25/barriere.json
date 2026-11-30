@@ -194,6 +194,46 @@
       "appels": 440,
       "consomme": 233,
       "definition": "S26 QWEN-0.5, monde fourni : 400 tours + 40 textes"
+    },
+    "s27_maths": {
+      "appels": 300,
+      "consomme": 300,
+      "definition": "S27 300 calculs neufs, une question courte, une reponse du professeur"
+    },
+    "s27_textes": {
+      "appels": 30,
+      "consomme": 30,
+      "definition": "S27 10 pays neufs x 3 attributs : le monde ecrit le passage, le professeur repond"
+    },
+    "s27_reformulations": {
+      "appels": 90,
+      "consomme": 90,
+      "definition": "S27 90 faits neufs, 3 reformulations chacun = 270 triplets"
+    },
+    "s27_code": {
+      "appels": 20,
+      "consomme": 20,
+      "definition": "S27 20 taches de code neuves, ecrites puis executees"
+    },
+    "s27_relais": {
+      "appels": 102,
+      "consomme": 101,
+      "definition": "S27 fidelite R2 : 102 items de test (E1 40, E2 19, E3 6, E4 7, E5 30) relayes au professeur vivant"
+    },
+    "s27_croissance": {
+      "appels": 30,
+      "consomme": 30,
+      "definition": "S27 R3 : 3 sessions x 10 questions inconnues reveles, archivees"
+    },
+    "s27_chat": {
+      "appels": 20,
+      "consomme": 2,
+      "definition": "S27 C1 : 20 questions libres du chat, relayees puis archivees"
+    },
+    "s27_croissance_bis": {
+      "appels": 30,
+      "consomme": 30,
+      "definition": "defaut d'instrument : une entite absente de la table recevait le fait d'une autre (26 copies a zero copie apprise) ; regle corrigee, re-mesure publiee AVANT les 30 appels"
     }
   },
   "autorisations": {
@@ -216,7 +256,15 @@
     "s26_prof_tete": true,
     "s26_prof_systeme": true,
     "s26_qwen_tete": true,
-    "s26_qwen_systeme": true
+    "s26_qwen_systeme": true,
+    "s27_maths": true,
+    "s27_textes": true,
+    "s27_reformulations": true,
+    "s27_code": true,
+    "s27_relais": true,
+    "s27_croissance": true,
+    "s27_chat": true,
+    "s27_croissance_bis": true
   },
   "calibration": {
     "C1": {
@@ -265,15 +313,15 @@
     }
   },
   "consommation": {
-    "appels": 4179,
-    "tokens_generes": 50615,
-    "tokens_prompt": 751617,
-    "secondes": 9401.99,
+    "appels": 4782,
+    "tokens_generes": 68905,
+    "tokens_prompt": 806393,
+    "secondes": 11643.59,
     "par_candidat": {
       "C1": {
-        "appels": 2279,
-        "tokens_generes": 32717,
-        "secondes": 6627.51
+        "appels": 2882,
+        "tokens_generes": 51007,
+        "secondes": 8869.11
       },
       "C2": {
         "appels": 947,
@@ -710,6 +758,238 @@
             "appels": 947,
             "tokens_generes": 4693,
             "secondes": 1001.5
+          }
+        }
+      }
+    },
+    {
+      "phase": "s27_maths",
+      "appels": 300,
+      "pourquoi": "S27 300 calculs neufs, une question courte, une reponse du professeur",
+      "quand": "2026-11-30T03:11:18",
+      "consommation_au_moment_de_l_ajout": {
+        "appels": 4179,
+        "tokens_generes": 50615,
+        "tokens_prompt": 751617,
+        "secondes": 9401.99,
+        "par_candidat": {
+          "C1": {
+            "appels": 2279,
+            "tokens_generes": 32717,
+            "secondes": 6627.51
+          },
+          "C2": {
+            "appels": 947,
+            "tokens_generes": 4693,
+            "secondes": 1001.5
+          },
+          "Q0": {
+            "appels": 949,
+            "tokens_generes": 13181,
+            "secondes": 1732.31
+          }
+        }
+      }
+    },
+    {
+      "phase": "s27_textes",
+      "appels": 30,
+      "pourquoi": "S27 10 pays neufs x 3 attributs : le monde ecrit le passage, le professeur repond",
+      "quand": "2026-11-30T03:11:18",
+      "consommation_au_moment_de_l_ajout": {
+        "appels": 4179,
+        "tokens_generes": 50615,
+        "tokens_prompt": 751617,
+        "secondes": 9401.99,
+        "par_candidat": {
+          "C1": {
+            "appels": 2279,
+            "tokens_generes": 32717,
+            "secondes": 6627.51
+          },
+          "C2": {
+            "appels": 947,
+            "tokens_generes": 4693,
+            "secondes": 1001.5
+          },
+          "Q0": {
+            "appels": 949,
+            "tokens_generes": 13181,
+            "secondes": 1732.31
+          }
+        }
+      }
+    },
+    {
+      "phase": "s27_reformulations",
+      "appels": 90,
+      "pourquoi": "S27 90 faits neufs, 3 reformulations chacun = 270 triplets",
+      "quand": "2026-11-30T03:11:18",
+      "consommation_au_moment_de_l_ajout": {
+        "appels": 4179,
+        "tokens_generes": 50615,
+        "tokens_prompt": 751617,
+        "secondes": 9401.99,
+        "par_candidat": {
+          "C1": {
+            "appels": 2279,
+            "tokens_generes": 32717,
+            "secondes": 6627.51
+          },
+          "C2": {
+            "appels": 947,
+            "tokens_generes": 4693,
+            "secondes": 1001.5
+          },
+          "Q0": {
+            "appels": 949,
+            "tokens_generes": 13181,
+            "secondes": 1732.31
+          }
+        }
+      }
+    },
+    {
+      "phase": "s27_code",
+      "appels": 20,
+      "pourquoi": "S27 20 taches de code neuves, ecrites puis executees",
+      "quand": "2026-11-30T03:11:18",
+      "consommation_au_moment_de_l_ajout": {
+        "appels": 4179,
+        "tokens_generes": 50615,
+        "tokens_prompt": 751617,
+        "secondes": 9401.99,
+        "par_candidat": {
+          "C1": {
+            "appels": 2279,
+            "tokens_generes": 32717,
+            "secondes": 6627.51
+          },
+          "C2": {
+            "appels": 947,
+            "tokens_generes": 4693,
+            "secondes": 1001.5
+          },
+          "Q0": {
+            "appels": 949,
+            "tokens_generes": 13181,
+            "secondes": 1732.31
+          }
+        }
+      }
+    },
+    {
+      "phase": "s27_relais",
+      "appels": 102,
+      "pourquoi": "S27 fidelite R2 : 102 items de test (E1 40, E2 19, E3 6, E4 7, E5 30) relayes au professeur vivant",
+      "quand": "2026-11-30T03:11:18",
+      "consommation_au_moment_de_l_ajout": {
+        "appels": 4179,
+        "tokens_generes": 50615,
+        "tokens_prompt": 751617,
+        "secondes": 9401.99,
+        "par_candidat": {
+          "C1": {
+            "appels": 2279,
+            "tokens_generes": 32717,
+            "secondes": 6627.51
+          },
+          "C2": {
+            "appels": 947,
+            "tokens_generes": 4693,
+            "secondes": 1001.5
+          },
+          "Q0": {
+            "appels": 949,
+            "tokens_generes": 13181,
+            "secondes": 1732.31
+          }
+        }
+      }
+    },
+    {
+      "phase": "s27_croissance",
+      "appels": 30,
+      "pourquoi": "S27 R3 : 3 sessions x 10 questions inconnues reveles, archivees",
+      "quand": "2026-11-30T03:11:18",
+      "consommation_au_moment_de_l_ajout": {
+        "appels": 4179,
+        "tokens_generes": 50615,
+        "tokens_prompt": 751617,
+        "secondes": 9401.99,
+        "par_candidat": {
+          "C1": {
+            "appels": 2279,
+            "tokens_generes": 32717,
+            "secondes": 6627.51
+          },
+          "C2": {
+            "appels": 947,
+            "tokens_generes": 4693,
+            "secondes": 1001.5
+          },
+          "Q0": {
+            "appels": 949,
+            "tokens_generes": 13181,
+            "secondes": 1732.31
+          }
+        }
+      }
+    },
+    {
+      "phase": "s27_chat",
+      "appels": 20,
+      "pourquoi": "S27 C1 : 20 questions libres du chat, relayees puis archivees",
+      "quand": "2026-11-30T03:11:18",
+      "consommation_au_moment_de_l_ajout": {
+        "appels": 4179,
+        "tokens_generes": 50615,
+        "tokens_prompt": 751617,
+        "secondes": 9401.99,
+        "par_candidat": {
+          "C1": {
+            "appels": 2279,
+            "tokens_generes": 32717,
+            "secondes": 6627.51
+          },
+          "C2": {
+            "appels": 947,
+            "tokens_generes": 4693,
+            "secondes": 1001.5
+          },
+          "Q0": {
+            "appels": 949,
+            "tokens_generes": 13181,
+            "secondes": 1732.31
+          }
+        }
+      }
+    },
+    {
+      "phase": "s27_croissance_bis",
+      "appels": 30,
+      "pourquoi": "defaut d'instrument : une entite absente de la table recevait le fait d'une autre (26 copies a zero copie apprise) ; regle corrigee, re-mesure publiee AVANT les 30 appels",
+      "quand": "2026-11-30T03:58:36",
+      "consommation_au_moment_de_l_ajout": {
+        "appels": 4750,
+        "tokens_generes": 67313,
+        "tokens_prompt": 804068,
+        "secondes": 11462.23,
+        "par_candidat": {
+          "C1": {
+            "appels": 2850,
+            "tokens_generes": 49415,
+            "secondes": 8687.75
+          },
+          "C2": {
+            "appels": 947,
+            "tokens_generes": 4693,
+            "secondes": 1001.5
+          },
+          "Q0": {
+            "appels": 949,
+            "tokens_generes": 13181,
+            "secondes": 1732.31
           }
         }
       }

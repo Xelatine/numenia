@@ -510,3 +510,81 @@ tableau publie les deux colonnes : réussites et refus.
 
 **Ce que la loi interdit.** Additionner refus et erreurs dans un seul « échec ».
 Classer un candidat sur le seul taux de réussite sans publier son taux de refus.
+
+---
+
+## Loi 18 — Le traducteur fidèle copie le maître AVEC sa bibliothèque : la paire ne suffit pas, le triplet fait la fidélité
+
+**Énoncé.** Une réponse n'est pas un couple (question, réponse) : c'est un
+triplet (question, fiche, réponse). Le même professeur, posé la même question,
+répond « Vintra » quand la fiche du monde lui est fournie et « je ne sais pas »
+quand elle ne l'est pas. Archiver la réponse sans la fiche, c'est croire que le
+maître parle hors du monde — et rendre le double infidèle au moment précis où il
+croit l'être le plus.
+
+**Preuve — S27.** 1 418 triplets gelés, chacun avec la fiche réellement fournie :
+la liste des connaissances pour le monde, la fiche des faits déclarés pour une
+conversation, le passage pour une recherche de texte, **vide** pour les maths et
+les questions libres. Sur l'examen S26, le double atteint le taux du professeur
+sur les cinq épreuves (139/200, 85/91, 30/30, 27/33, 9/149) parce qu'il copie le
+texte canonisé **avec** la fiche qui l'a produit. Et 20 % des items, exclus de
+l'oracle par un split écrit avant la construction, ne peuvent être copiés : ils
+sont relayés, comptés à part, versés après la mesure.
+
+**Le code.** `scripts/lab/s27_oracle.py` (`libres`, `canoniser`, `pas_zero`),
+`data/lab/s27/oracle_v2.json`, `data/lab/s27/gel-oracle-v2.json`.
+
+**Ce que la loi interdit.** Archiver une réponse sans le contexte qui l'a
+produite. Comparer deux réponses venues de fiches différentes. Compter comme
+« su » ce qui n'a été obtenu qu'en fournissant le monde au modèle.
+
+---
+
+## Loi 19 — Un double qui grandit grandit par copie archivée, jamais par invention
+
+**Énoncé.** La croissance d'un double se mesure en copies apprises, pas en
+réponses générées. Une question inconnue ne reçoit pas une réponse inventée :
+elle reçoit un appel au maître, dont la réponse est archivée avec son drapeau.
+La courbe doit monter par la copie et reculer par le relais, sans que le refus
+bouge.
+
+**Preuve — S27.** Batterie fixe de 30 questions inconnues + 3 illisibles, quatre
+mesures : 0 copie / 31 relais / 2 refus → 10 copies / 21 relais / 2 refus →
+20 copies / 11 relais / 2 refus → 30 copies / 1 relais / 2 refus. La copie gagne
+exactement les 10 questions révélées par session. Une première passe donnait
+26 copies à zéro copie apprise : une entité absente de la table recevait le fait
+d'une autre. La règle « pas d'entité nommée dans la table → pas de copie par le
+sens » a été écrite, et 30 appels de re-mesure publiés **avant** d'être faits.
+
+**Le code.** `scripts/lab/s27_double.py` (`croissance`),
+`data/lab/s27/croissance.json`, `croissance-defaut-instrument.json`.
+
+**Ce que la loi interdit.** Compter la réponse d'une autre entité comme une
+copie. Grandir par génération et appeler cela un apprentissage. Cacher une
+mesure fausse : elle reste au dossier, avec le défaut qui l'a produite.
+
+---
+
+## Loi 20 — Chaque réponse avoue son régime : copie ou relais-maître
+
+**Énoncé.** Une réponse vient d'une bibliothèque gelée ou d'un appel au maître
+vivant. Additionner les deux dans un même score efface la seule information qui
+compte : qui a répondu, et à quel prix. Chaque réponse affiche donc son organe,
+son régime et sa route ; une réponse qui coûte un appel le dit.
+
+**Preuve — S27.** Le chat affiche trois étiquettes : `DOUBLE · copie ·
+copie-exacte` pour un fait de l'oracle, `PROF-RELAIS · relais-maître ·
+relais-vivant` pour une question inconnue, avec « 1 appel(s) au professeur pour
+cette session ». La question complexe posée au chat a reçu une réponse du maître
+qui **invente** (« Grayor est un personnage de fiction des Mondes de Poldark ») :
+le chat ne la corrige pas, il affiche le régime — la phrase vient du maître, pas
+de la bibliothèque. Sur l'examen, les cinq épreuves publient leurs régimes
+(160/40, 73/18, 24/6, 26/7, 119/30) et les 101 items de test sont marqués
+`apres_mesure`.
+
+**Le code.** `scripts/lab/s27_chat.py`, `data/lab/s27/relais.json`,
+`data/lab/s27/fidelite.json`, `mycelia/data/lab/s27/capture-chat-relais.png`.
+
+**Ce que la loi interdit.** Afficher une réponse sans dire si elle a coûté un
+appel. Mélanger copie et relais dans un chiffre unique. Faire passer une
+invention du maître pour une connaissance du double.
