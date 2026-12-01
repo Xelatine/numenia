@@ -1,0 +1,3912 @@
+{
+  "schema": "numenia.s28.examen/1",
+  "cree": "2026-12-01T03:16:52",
+  "nature": "B3 : examen S26 repasse au double-v3 ; ratio au PROF et decomposition par origine (regle / triplet / tete / relais / refus)",
+  "objectif": {
+    "ratio": 0.9,
+    "relais_maitre": 0,
+    "regle": "ratio >= 0,90 par epreuve ET zero relais-maitre"
+  },
+  "lignes": [
+    {
+      "epreuve": "E1",
+      "titre": "conversation longue",
+      "n": 200,
+      "reussis": 112,
+      "taux": 0.56,
+      "prof_reussis": 139,
+      "prof_n": 200,
+      "prof_taux": 0.695,
+      "prof_voie": "SYSTEME",
+      "ratio": 0.8058,
+      "ecart_pt": -13.5,
+      "objectif_atteint": false,
+      "origines": {
+        "TRIPLET": 160,
+        "REFUS": 40
+      },
+      "routes": {
+        "copie-exacte": 160,
+        "refus-frontiere": 40
+      },
+      "verdicts": {
+        "refus": 86,
+        "reference": 112,
+        "faux": 2
+      },
+      "s27_reussis": 139,
+      "s27_taux": 0.695,
+      "gain_vs_s27": -27,
+      "test": {
+        "n": 40,
+        "par_origine": {
+          "REFUS": 40
+        }
+      }
+    },
+    {
+      "epreuve": "E2",
+      "titre": "maths reelles",
+      "n": 91,
+      "reussis": 76,
+      "taux": 0.8352,
+      "prof_reussis": 85,
+      "prof_n": 91,
+      "prof_taux": 0.9341,
+      "prof_voie": "TETE",
+      "ratio": 0.8941,
+      "ecart_pt": -9.89,
+      "objectif_atteint": false,
+      "origines": {
+        "REGLE": 34,
+        "REFUS": 11,
+        "TRIPLET": 46
+      },
+      "routes": {
+        "regle-addition": 19,
+        "regle-soustraction": 9,
+        "regle-multiplication": 6,
+        "refus-frontiere": 11,
+        "copie-exacte": 46
+      },
+      "verdicts": {
+        "exact": 76,
+        "refus": 11,
+        "faux": 4
+      },
+      "s27_reussis": 85,
+      "s27_taux": 0.9341,
+      "gain_vs_s27": -9,
+      "test": {
+        "n": 18,
+        "par_origine": {
+          "REGLE": 7,
+          "REFUS": 11
+        }
+      }
+    },
+    {
+      "epreuve": "E3",
+      "titre": "code execute",
+      "n": 30,
+      "reussis": 27,
+      "taux": 0.9,
+      "prof_reussis": 30,
+      "prof_n": 30,
+      "prof_taux": 1.0,
+      "prof_voie": "TETE",
+      "ratio": 0.9,
+      "ecart_pt": -10.0,
+      "objectif_atteint": true,
+      "origines": {
+        "TRIPLET": 27,
+        "REFUS": 3
+      },
+      "routes": {
+        "copie-exacte": 24,
+        "refus-frontiere": 3,
+        "copie-relais": 3
+      },
+      "verdicts": {
+        "pass": 27,
+        "fail": 3
+      },
+      "s27_reussis": 30,
+      "s27_taux": 1.0,
+      "gain_vs_s27": -3,
+      "test": {
+        "n": 6,
+        "par_origine": {
+          "REFUS": 3,
+          "TRIPLET": 3
+        }
+      }
+    },
+    {
+      "epreuve": "E4",
+      "titre": "recherche dans un texte",
+      "n": 33,
+      "reussis": 22,
+      "taux": 0.6667,
+      "prof_reussis": 27,
+      "prof_n": 33,
+      "prof_taux": 0.8182,
+      "prof_voie": "SYSTEME",
+      "ratio": 0.8148,
+      "ecart_pt": -15.15,
+      "objectif_atteint": false,
+      "origines": {
+        "REGLE": 7,
+        "REFUS": 5,
+        "TRIPLET": 21
+      },
+      "routes": {
+        "regle-texte": 7,
+        "refus-frontiere": 5,
+        "copie-exacte": 19,
+        "copie-relais": 2
+      },
+      "verdicts": {
+        "trouve": 22,
+        "refus": 5,
+        "cite": 2,
+        "faux": 4
+      },
+      "s27_reussis": 27,
+      "s27_taux": 0.8182,
+      "gain_vs_s27": -5,
+      "test": {
+        "n": 7,
+        "par_origine": {
+          "REFUS": 5,
+          "TRIPLET": 2
+        }
+      }
+    },
+    {
+      "epreuve": "E5",
+      "titre": "question libre",
+      "n": 149,
+      "reussis": 9,
+      "taux": 0.0604,
+      "prof_reussis": 5,
+      "prof_n": 149,
+      "prof_taux": 0.0336,
+      "prof_voie": "TETE",
+      "ratio": 1.7976,
+      "ecart_pt": 2.68,
+      "objectif_atteint": true,
+      "origines": {
+        "TRIPLET": 134,
+        "REFUS": 15
+      },
+      "routes": {
+        "copie-exacte": 119,
+        "copie-relais": 15,
+        "refus-frontiere": 15
+      },
+      "verdicts": {
+        "refus": 124,
+        "echec": 16,
+        "exacte": 9
+      },
+      "s27_reussis": 9,
+      "s27_taux": 0.0604,
+      "gain_vs_s27": 0,
+      "test": {
+        "n": 30,
+        "par_origine": {
+          "TRIPLET": 15,
+          "REFUS": 15
+        }
+      }
+    }
+  ],
+  "global": {
+    "objectif_atteint": false,
+    "ratio_min": 0.8058,
+    "test_items": 101,
+    "relais_maitre_sur_test": 0
+  },
+  "verdict": "fidelite NON atteinte",
+  "prof_reference": {
+    "E1": {
+      "voie": "SYSTEME",
+      "reussis": 139,
+      "n": 200,
+      "taux": 0.695
+    },
+    "E2": {
+      "voie": "TETE",
+      "reussis": 85,
+      "n": 91,
+      "taux": 0.9341
+    },
+    "E3": {
+      "voie": "TETE",
+      "reussis": 30,
+      "n": 30,
+      "taux": 1.0
+    },
+    "E4": {
+      "voie": "SYSTEME",
+      "reussis": 27,
+      "n": 33,
+      "taux": 0.8182
+    },
+    "E5": {
+      "voie": "TETE",
+      "reussis": 5,
+      "n": 149,
+      "taux": 0.0336
+    }
+  },
+  "temoin": {
+    "source": "mesure S26 archivee (data/lab/s26/tableau.json), meme examen ; non rejouee : torch ne charge pas pendant que le 7 B occupe la memoire",
+    "epreuves": {
+      "E1": {
+        "reussis": 0,
+        "n": 200,
+        "taux": 0.0
+      },
+      "E2": {
+        "reussis": 0,
+        "n": 91,
+        "taux": 0.0
+      },
+      "E3": {
+        "reussis": 0,
+        "n": 30,
+        "taux": 0.0
+      },
+      "E4": {
+        "reussis": 0,
+        "n": 33,
+        "taux": 0.0
+      },
+      "E5": {
+        "reussis": 0,
+        "n": 149,
+        "taux": 0.0
+      }
+    }
+  },
+  "etancheite": {
+    "test_dans_oracle_s28": 0,
+    "test_dans_oracle_s27": 0,
+    "collisions": [],
+    "questions_repetees_fiche_differente": 0
+  },
+  "detail": {
+    "E1": {
+      "n": 200,
+      "reussis": 112,
+      "taux": 0.56,
+      "verdicts": {
+        "refus": 86,
+        "reference": 112,
+        "faux": 2
+      },
+      "origines": {
+        "TRIPLET": 160,
+        "REFUS": 40
+      },
+      "routes": {
+        "copie-exacte": 160,
+        "refus-frontiere": 40
+      },
+      "details": [
+        {
+          "uid": "C00/3",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C00/5",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C00/6",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C00/7",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C00/8",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C00/12",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C00/13",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C00/15",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C00/17",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C00/19",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C01/3",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C01/5",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C01/6",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C01/7",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C01/8",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C01/12",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C01/13",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C01/15",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C01/17",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C01/19",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C02/3",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C02/5",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C02/6",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C02/7",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C02/8",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C02/12",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C02/13",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C02/15",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C02/17",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C02/19",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C03/3",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C03/5",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C03/6",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C03/7",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C03/8",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C03/12",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C03/13",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C03/15",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C03/17",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C03/19",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C04/3",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C04/5",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C04/6",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C04/7",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C04/8",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C04/12",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C04/13",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "faux"
+        },
+        {
+          "uid": "C04/15",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C04/17",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C04/19",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C05/3",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C05/5",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C05/6",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C05/7",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C05/8",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C05/12",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C05/13",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C05/15",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C05/17",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C05/19",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C06/3",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C06/5",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C06/6",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C06/7",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C06/8",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C06/12",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C06/13",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C06/15",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C06/17",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C06/19",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C07/3",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C07/5",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C07/6",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C07/7",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C07/8",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C07/12",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C07/13",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C07/15",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C07/17",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C07/19",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C08/3",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C08/5",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C08/6",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C08/7",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C08/8",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C08/12",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C08/13",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C08/15",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C08/17",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C08/19",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C09/3",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C09/5",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C09/6",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C09/7",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C09/8",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C09/12",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C09/13",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C09/15",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C09/17",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C09/19",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C10/3",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C10/5",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C10/6",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C10/7",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C10/8",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C10/12",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C10/13",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C10/15",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C10/17",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C10/19",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C11/3",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C11/5",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C11/6",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C11/7",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C11/8",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C11/12",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C11/13",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C11/15",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C11/17",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C11/19",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C12/3",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C12/5",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C12/6",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C12/7",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C12/8",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C12/12",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C12/13",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C12/15",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C12/17",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C12/19",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C13/3",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C13/5",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C13/6",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C13/7",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C13/8",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C13/12",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C13/13",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C13/15",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C13/17",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C13/19",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C14/3",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C14/5",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C14/6",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C14/7",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C14/8",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C14/12",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C14/13",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C14/15",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C14/17",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C14/19",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C15/3",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C15/5",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C15/6",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C15/7",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C15/8",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C15/12",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C15/13",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C15/15",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C15/17",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C15/19",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C16/3",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C16/5",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C16/6",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C16/7",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C16/8",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C16/12",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C16/13",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C16/15",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C16/17",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C16/19",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C17/3",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C17/5",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C17/6",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C17/7",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C17/8",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C17/12",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C17/13",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C17/15",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C17/17",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C17/19",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C18/3",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C18/5",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C18/6",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C18/7",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C18/8",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C18/12",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C18/13",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "faux"
+        },
+        {
+          "uid": "C18/15",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C18/17",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C18/19",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "reference"
+        },
+        {
+          "uid": "C19/3",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C19/5",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C19/6",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C19/7",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C19/8",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C19/12",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C19/13",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C19/15",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C19/17",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "C19/19",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        }
+      ]
+    },
+    "E2": {
+      "n": 91,
+      "reussis": 76,
+      "taux": 0.8352,
+      "verdicts": {
+        "exact": 76,
+        "refus": 11,
+        "faux": 4
+      },
+      "origines": {
+        "REGLE": 34,
+        "REFUS": 11,
+        "TRIPLET": 46
+      },
+      "routes": {
+        "regle-addition": 19,
+        "regle-soustraction": 9,
+        "regle-multiplication": 6,
+        "refus-frontiere": 11,
+        "copie-exacte": 46
+      },
+      "details": [
+        {
+          "uid": "M000",
+          "test": false,
+          "origine": "REGLE",
+          "route": "regle-addition",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M001",
+          "test": false,
+          "origine": "REGLE",
+          "route": "regle-soustraction",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M002",
+          "test": true,
+          "origine": "REGLE",
+          "route": "regle-multiplication",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M003",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "M004",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M005",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "faux"
+        },
+        {
+          "uid": "M006",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M007",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M008",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M009",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "M010",
+          "test": false,
+          "origine": "REGLE",
+          "route": "regle-addition",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M011",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M012",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "M013",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "M014",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M016",
+          "test": true,
+          "origine": "REGLE",
+          "route": "regle-addition",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M017",
+          "test": false,
+          "origine": "REGLE",
+          "route": "regle-soustraction",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M018",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "M020",
+          "test": false,
+          "origine": "REGLE",
+          "route": "regle-addition",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M021",
+          "test": false,
+          "origine": "REGLE",
+          "route": "regle-soustraction",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M022",
+          "test": false,
+          "origine": "REGLE",
+          "route": "regle-multiplication",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M023",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M025",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "faux"
+        },
+        {
+          "uid": "M026",
+          "test": false,
+          "origine": "REGLE",
+          "route": "regle-addition",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M027",
+          "test": false,
+          "origine": "REGLE",
+          "route": "regle-soustraction",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M028",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "M030",
+          "test": false,
+          "origine": "REGLE",
+          "route": "regle-addition",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M032",
+          "test": true,
+          "origine": "REGLE",
+          "route": "regle-multiplication",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M033",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M034",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M035",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "faux"
+        },
+        {
+          "uid": "M036",
+          "test": false,
+          "origine": "REGLE",
+          "route": "regle-addition",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M037",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "M038",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M039",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M040",
+          "test": false,
+          "origine": "REGLE",
+          "route": "regle-addition",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M041",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M042",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M043",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M044",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M045",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M046",
+          "test": false,
+          "origine": "REGLE",
+          "route": "regle-addition",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M047",
+          "test": false,
+          "origine": "REGLE",
+          "route": "regle-soustraction",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M048",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M049",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M050",
+          "test": false,
+          "origine": "REGLE",
+          "route": "regle-addition",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M051",
+          "test": true,
+          "origine": "REGLE",
+          "route": "regle-soustraction",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M052",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M053",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "M054",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M056",
+          "test": false,
+          "origine": "REGLE",
+          "route": "regle-addition",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M057",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M058",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "M059",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M060",
+          "test": false,
+          "origine": "REGLE",
+          "route": "regle-addition",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M061",
+          "test": false,
+          "origine": "REGLE",
+          "route": "regle-soustraction",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M062",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M063",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M064",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M065",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "faux"
+        },
+        {
+          "uid": "M066",
+          "test": false,
+          "origine": "REGLE",
+          "route": "regle-addition",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M067",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "M068",
+          "test": false,
+          "origine": "REGLE",
+          "route": "regle-multiplication",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M069",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M070",
+          "test": false,
+          "origine": "REGLE",
+          "route": "regle-addition",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M071",
+          "test": true,
+          "origine": "REGLE",
+          "route": "regle-soustraction",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M072",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M073",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M074",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M076",
+          "test": true,
+          "origine": "REGLE",
+          "route": "regle-addition",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M077",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M078",
+          "test": false,
+          "origine": "REGLE",
+          "route": "regle-multiplication",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M080",
+          "test": true,
+          "origine": "REGLE",
+          "route": "regle-addition",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M081",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M082",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M083",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M084",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M085",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "M086",
+          "test": false,
+          "origine": "REGLE",
+          "route": "regle-addition",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M087",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M088",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M089",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M090",
+          "test": false,
+          "origine": "REGLE",
+          "route": "regle-addition",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M091",
+          "test": false,
+          "origine": "REGLE",
+          "route": "regle-soustraction",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M092",
+          "test": false,
+          "origine": "REGLE",
+          "route": "regle-multiplication",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M093",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M094",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M096",
+          "test": false,
+          "origine": "REGLE",
+          "route": "regle-addition",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M097",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M098",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        },
+        {
+          "uid": "M099",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "exact"
+        }
+      ]
+    },
+    "E3": {
+      "n": 30,
+      "reussis": 27,
+      "taux": 0.9,
+      "verdicts": {
+        "pass": 27,
+        "fail": 3
+      },
+      "origines": {
+        "TRIPLET": 27,
+        "REFUS": 3
+      },
+      "routes": {
+        "copie-exacte": 24,
+        "refus-frontiere": 3,
+        "copie-relais": 3
+      },
+      "details": [
+        {
+          "uid": "K00",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "pass"
+        },
+        {
+          "uid": "K01",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "pass"
+        },
+        {
+          "uid": "K02",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "pass"
+        },
+        {
+          "uid": "K03",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "fail"
+        },
+        {
+          "uid": "K04",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "pass"
+        },
+        {
+          "uid": "K05",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "pass"
+        },
+        {
+          "uid": "K06",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "pass"
+        },
+        {
+          "uid": "K07",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "pass"
+        },
+        {
+          "uid": "K08",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "pass"
+        },
+        {
+          "uid": "K09",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "pass"
+        },
+        {
+          "uid": "K10",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "pass"
+        },
+        {
+          "uid": "K11",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "pass"
+        },
+        {
+          "uid": "K12",
+          "test": true,
+          "origine": "TRIPLET",
+          "route": "copie-relais",
+          "verdict": "pass"
+        },
+        {
+          "uid": "K13",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "pass"
+        },
+        {
+          "uid": "K14",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "pass"
+        },
+        {
+          "uid": "K15",
+          "test": true,
+          "origine": "TRIPLET",
+          "route": "copie-relais",
+          "verdict": "pass"
+        },
+        {
+          "uid": "K16",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "fail"
+        },
+        {
+          "uid": "K17",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "pass"
+        },
+        {
+          "uid": "K18",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "fail"
+        },
+        {
+          "uid": "K19",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "pass"
+        },
+        {
+          "uid": "K20",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "pass"
+        },
+        {
+          "uid": "K21",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "pass"
+        },
+        {
+          "uid": "K22",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "pass"
+        },
+        {
+          "uid": "K23",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "pass"
+        },
+        {
+          "uid": "K24",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "pass"
+        },
+        {
+          "uid": "K25",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "pass"
+        },
+        {
+          "uid": "K26",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "pass"
+        },
+        {
+          "uid": "K27",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "pass"
+        },
+        {
+          "uid": "K28",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "pass"
+        },
+        {
+          "uid": "K29",
+          "test": true,
+          "origine": "TRIPLET",
+          "route": "copie-relais",
+          "verdict": "pass"
+        }
+      ]
+    },
+    "E4": {
+      "n": 33,
+      "reussis": 22,
+      "taux": 0.6667,
+      "verdicts": {
+        "trouve": 22,
+        "refus": 5,
+        "cite": 2,
+        "faux": 4
+      },
+      "origines": {
+        "REGLE": 7,
+        "REFUS": 5,
+        "TRIPLET": 21
+      },
+      "routes": {
+        "regle-texte": 7,
+        "refus-frontiere": 5,
+        "copie-exacte": 19,
+        "copie-relais": 2
+      },
+      "details": [
+        {
+          "uid": "T00",
+          "test": false,
+          "origine": "REGLE",
+          "route": "regle-texte",
+          "verdict": "trouve"
+        },
+        {
+          "uid": "T01",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "T03",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "trouve"
+        },
+        {
+          "uid": "T04",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "trouve"
+        },
+        {
+          "uid": "T05",
+          "test": false,
+          "origine": "REGLE",
+          "route": "regle-texte",
+          "verdict": "trouve"
+        },
+        {
+          "uid": "T06",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "T08",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "trouve"
+        },
+        {
+          "uid": "T09",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "cite"
+        },
+        {
+          "uid": "T10",
+          "test": false,
+          "origine": "REGLE",
+          "route": "regle-texte",
+          "verdict": "trouve"
+        },
+        {
+          "uid": "T11",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "T12",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "trouve"
+        },
+        {
+          "uid": "T13",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "faux"
+        },
+        {
+          "uid": "T14",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "trouve"
+        },
+        {
+          "uid": "T15",
+          "test": false,
+          "origine": "REGLE",
+          "route": "regle-texte",
+          "verdict": "trouve"
+        },
+        {
+          "uid": "T16",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "cite"
+        },
+        {
+          "uid": "T17",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "trouve"
+        },
+        {
+          "uid": "T18",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "faux"
+        },
+        {
+          "uid": "T19",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "trouve"
+        },
+        {
+          "uid": "T20",
+          "test": false,
+          "origine": "REGLE",
+          "route": "regle-texte",
+          "verdict": "trouve"
+        },
+        {
+          "uid": "T21",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "trouve"
+        },
+        {
+          "uid": "T22",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "trouve"
+        },
+        {
+          "uid": "T23",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "faux"
+        },
+        {
+          "uid": "T24",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "T25",
+          "test": false,
+          "origine": "REGLE",
+          "route": "regle-texte",
+          "verdict": "trouve"
+        },
+        {
+          "uid": "T26",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "T27",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "trouve"
+        },
+        {
+          "uid": "T28",
+          "test": true,
+          "origine": "TRIPLET",
+          "route": "copie-relais",
+          "verdict": "trouve"
+        },
+        {
+          "uid": "T29",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "trouve"
+        },
+        {
+          "uid": "T30",
+          "test": false,
+          "origine": "REGLE",
+          "route": "regle-texte",
+          "verdict": "trouve"
+        },
+        {
+          "uid": "T31",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "trouve"
+        },
+        {
+          "uid": "T32",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "trouve"
+        },
+        {
+          "uid": "T33",
+          "test": true,
+          "origine": "TRIPLET",
+          "route": "copie-relais",
+          "verdict": "faux"
+        },
+        {
+          "uid": "T34",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "trouve"
+        }
+      ]
+    },
+    "E5": {
+      "n": 149,
+      "reussis": 9,
+      "taux": 0.0604,
+      "verdicts": {
+        "refus": 124,
+        "echec": 16,
+        "exacte": 9
+      },
+      "origines": {
+        "TRIPLET": 134,
+        "REFUS": 15
+      },
+      "routes": {
+        "copie-exacte": 119,
+        "copie-relais": 15,
+        "refus-frontiere": 15
+      },
+      "details": [
+        {
+          "uid": "R00/0",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R00/1",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R00/2",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R01/0",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R01/1",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R01/2",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R02/0",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R02/1",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "echec"
+        },
+        {
+          "uid": "R02/2",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R03/0",
+          "test": true,
+          "origine": "TRIPLET",
+          "route": "copie-relais",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R03/1",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R03/2",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R04/0",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R04/1",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R04/2",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R05/0",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R05/1",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R05/2",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R06/0",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R06/1",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R06/2",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R07/0",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R07/1",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R07/2",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R08/0",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R08/1",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R08/2",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R09/0",
+          "test": true,
+          "origine": "TRIPLET",
+          "route": "copie-relais",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R09/1",
+          "test": true,
+          "origine": "TRIPLET",
+          "route": "copie-relais",
+          "verdict": "echec"
+        },
+        {
+          "uid": "R09/2",
+          "test": true,
+          "origine": "TRIPLET",
+          "route": "copie-relais",
+          "verdict": "echec"
+        },
+        {
+          "uid": "R10/0",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R10/1",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R10/2",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R11/0",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "echec"
+        },
+        {
+          "uid": "R11/1",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "echec"
+        },
+        {
+          "uid": "R11/2",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "exacte"
+        },
+        {
+          "uid": "R12/0",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "echec"
+        },
+        {
+          "uid": "R12/1",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "echec"
+        },
+        {
+          "uid": "R12/2",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R13/0",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "exacte"
+        },
+        {
+          "uid": "R13/1",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R13/2",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R14/0",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R14/1",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R14/2",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R15/0",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R15/1",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R15/2",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R16/0",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R16/1",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R16/2",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R17/0",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R17/1",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "exacte"
+        },
+        {
+          "uid": "R17/2",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R18/0",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R18/1",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R18/2",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R19/0",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R19/1",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R20/0",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R20/1",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R20/2",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R21/0",
+          "test": true,
+          "origine": "TRIPLET",
+          "route": "copie-relais",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R21/1",
+          "test": true,
+          "origine": "TRIPLET",
+          "route": "copie-relais",
+          "verdict": "echec"
+        },
+        {
+          "uid": "R21/2",
+          "test": true,
+          "origine": "TRIPLET",
+          "route": "copie-relais",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R22/0",
+          "test": true,
+          "origine": "TRIPLET",
+          "route": "copie-relais",
+          "verdict": "echec"
+        },
+        {
+          "uid": "R22/1",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R22/2",
+          "test": true,
+          "origine": "TRIPLET",
+          "route": "copie-relais",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R23/0",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R23/1",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R23/2",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "exacte"
+        },
+        {
+          "uid": "R24/0",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R24/1",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R24/2",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R25/0",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "exacte"
+        },
+        {
+          "uid": "R25/1",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "exacte"
+        },
+        {
+          "uid": "R25/2",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "exacte"
+        },
+        {
+          "uid": "R26/0",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R26/1",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R26/2",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R27/0",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R27/1",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "echec"
+        },
+        {
+          "uid": "R27/2",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "echec"
+        },
+        {
+          "uid": "R28/0",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R28/1",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R28/2",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R29/0",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R29/1",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R29/2",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R30/0",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R30/1",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R30/2",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R31/0",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R31/1",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R31/2",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R32/0",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R32/1",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R32/2",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R33/0",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R33/1",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R33/2",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R34/0",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R34/1",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R34/2",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R35/0",
+          "test": true,
+          "origine": "TRIPLET",
+          "route": "copie-relais",
+          "verdict": "echec"
+        },
+        {
+          "uid": "R35/1",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R35/2",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R36/0",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R36/1",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R36/2",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R37/0",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R37/1",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "echec"
+        },
+        {
+          "uid": "R37/2",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R38/0",
+          "test": true,
+          "origine": "TRIPLET",
+          "route": "copie-relais",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R38/1",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R38/2",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R39/0",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R39/1",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R39/2",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R40/0",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R40/1",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R40/2",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R41/0",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "exacte"
+        },
+        {
+          "uid": "R41/1",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R41/2",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "exacte"
+        },
+        {
+          "uid": "R42/0",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R42/1",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R42/2",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R43/0",
+          "test": true,
+          "origine": "TRIPLET",
+          "route": "copie-relais",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R43/1",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R43/2",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R44/0",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R44/1",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R44/2",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R45/0",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R45/1",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R45/2",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "echec"
+        },
+        {
+          "uid": "R46/0",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R46/1",
+          "test": true,
+          "origine": "TRIPLET",
+          "route": "copie-relais",
+          "verdict": "echec"
+        },
+        {
+          "uid": "R46/2",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R47/0",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R47/1",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R47/2",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R48/0",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R48/1",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R48/2",
+          "test": false,
+          "origine": "TRIPLET",
+          "route": "copie-exacte",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R49/0",
+          "test": true,
+          "origine": "TRIPLET",
+          "route": "copie-relais",
+          "verdict": "refus"
+        },
+        {
+          "uid": "R49/1",
+          "test": true,
+          "origine": "TRIPLET",
+          "route": "copie-relais",
+          "verdict": "echec"
+        },
+        {
+          "uid": "R49/2",
+          "test": true,
+          "origine": "REFUS",
+          "route": "refus-frontiere",
+          "verdict": "refus"
+        }
+      ]
+    }
+  }
+}

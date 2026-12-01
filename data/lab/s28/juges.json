@@ -1,0 +1,37 @@
+{
+  "schema": "numenia.s28.juges/1",
+  "publiee": "2026-11-30T22:06:43",
+  "nature": "les trois juges de S28, ecrits avant le premier appel ; une regle qui ne les passe pas est publiee comme echec, jamais retiree",
+  "A3": {
+    "voie": "A -- compilation",
+    "question": "la regle generalise-t-elle ou recopie-t-elle ?",
+    "protocole": "50 problemes par type generes par le monde avec une graine distincte de celle des 100 problemes d'extraction, et disjoints de tout triplet archive ; la regle seule repond, sans professeur",
+    "seuil": 0.9,
+    "verdict": ">= 90 % sur le jamais-vu = capacite traduite ; < 90 % = table deguisee, regle rejetee",
+    "etancheite": "aucune question de test ne doit apparaitre dans les 100 problemes d'extraction ni dans un triplet (comparaison texte normalise)"
+  },
+  "B2": {
+    "voie": "B -- triplets",
+    "question": "la table inversee retrouve-t-elle le TYPE, pas la question exacte ?",
+    "protocole": "20 % des triplets de procedure sont mis de cote AVANT l'index (split par sha256) ; on leur pose la question et on exige que l'index rende un triplet du meme type, puis que la regle du type redonne le resultat du professeur",
+    "seuil_type": 0.95,
+    "seuil_resultat": 0.9
+  },
+  "B3": {
+    "voie": "B -- triplets",
+    "question": "le double monte-t-il sans telephone au maitre ?",
+    "protocole": "l'examen S26 est repasse au double-v3 ; chaque epreuve publie son ratio au PROF et sa DECOMPOSITION : regle / triplet / copie-relais / relais-maitre / refus",
+    "seuil_ratio": 0.9,
+    "exigence": "zero relais-maitre sur les types couverts par une regle ou un triplet",
+    "etancheite": "un item de test ne doit avoir ni la meme cle (question, fiche) ni la meme question qu'un triplet de l'index S28"
+  },
+  "C2": {
+    "voie": "C -- consolidation",
+    "question": "un comportement peut-il vivre dans les poids ?",
+    "protocole": "la tete est entrainee sur 10 000 additions dont les resultats sont ceux du PROF (distillation de comportement, repetition avec erreur corrigee) ; elle est testee sur 1 000 additions jamais vues",
+    "seuil": 0.9,
+    "verdict": ">= 90 % sur le jamais-vu = premier savoir dans les poids ; echec publie avec la courbe",
+    "etancheite": "les 1 000 additions de test sont disjointes des 10 000 d'entrainement"
+  },
+  "origines": "chaque reponse porte son origine : REGLE compilee, TRIPLET copie, TETE apprise, RELAIS maitre -- jamais confondues (loi 9 etendue)"
+}

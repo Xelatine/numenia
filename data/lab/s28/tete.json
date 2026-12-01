@@ -1,0 +1,273 @@
+{
+  "schema": "numenia.s28.tete/1",
+  "cree": "2026-12-01T03:15:39",
+  "nature": "C2 : distillation de comportement -- le PROF montre 10 000 additions, la tete repete avec erreur corrigee, puis calcule 1 000 additions jamais vues",
+  "organe": "tete NEUVE (embeddings de chiffres 10x16 + 2 couches de 256 + sortie 40) : ce n'est pas la tete du cerveau transcrit S21",
+  "parametres": 101064,
+  "hyper": {
+    "epoques": 30,
+    "batch": 256,
+    "lr": 0.002,
+    "repetition_erreur": "les exemples faux reviennent 5 fois au tirage suivant"
+  },
+  "entrainement": {
+    "n": 10000,
+    "source": "data/lab/s28/triplets_addition.jsonl",
+    "etiquettes": "resultats du professeur (distillation)"
+  },
+  "test": {
+    "n": 1000,
+    "graine": 4000,
+    "collisions_avec_entrainement": 0
+  },
+  "courbe": [
+    {
+      "epoque": 1,
+      "justes_jamais_vus": 5,
+      "taux": 0.005,
+      "exacts_chiffres": 5,
+      "faux_entrainement": 9943,
+      "perte": 7.1283
+    },
+    {
+      "epoque": 2,
+      "justes_jamais_vus": 11,
+      "taux": 0.011,
+      "exacts_chiffres": 11,
+      "faux_entrainement": 9812,
+      "perte": 5.9596
+    },
+    {
+      "epoque": 3,
+      "justes_jamais_vus": 49,
+      "taux": 0.049,
+      "exacts_chiffres": 49,
+      "faux_entrainement": 9231,
+      "perte": 4.6582
+    },
+    {
+      "epoque": 4,
+      "justes_jamais_vus": 205,
+      "taux": 0.205,
+      "exacts_chiffres": 205,
+      "faux_entrainement": 7592,
+      "perte": 3.4721
+    },
+    {
+      "epoque": 5,
+      "justes_jamais_vus": 360,
+      "taux": 0.36,
+      "exacts_chiffres": 360,
+      "faux_entrainement": 6091,
+      "perte": 1.7079
+    },
+    {
+      "epoque": 6,
+      "justes_jamais_vus": 434,
+      "taux": 0.434,
+      "exacts_chiffres": 434,
+      "faux_entrainement": 4896,
+      "perte": 1.0349
+    },
+    {
+      "epoque": 7,
+      "justes_jamais_vus": 519,
+      "taux": 0.519,
+      "exacts_chiffres": 519,
+      "faux_entrainement": 4465,
+      "perte": 0.9492
+    },
+    {
+      "epoque": 8,
+      "justes_jamais_vus": 558,
+      "taux": 0.558,
+      "exacts_chiffres": 558,
+      "faux_entrainement": 3967,
+      "perte": 0.804
+    },
+    {
+      "epoque": 9,
+      "justes_jamais_vus": 603,
+      "taux": 0.603,
+      "exacts_chiffres": 603,
+      "faux_entrainement": 3084,
+      "perte": 0.749
+    },
+    {
+      "epoque": 10,
+      "justes_jamais_vus": 598,
+      "taux": 0.598,
+      "exacts_chiffres": 598,
+      "faux_entrainement": 3260,
+      "perte": 0.6303
+    },
+    {
+      "epoque": 11,
+      "justes_jamais_vus": 728,
+      "taux": 0.728,
+      "exacts_chiffres": 728,
+      "faux_entrainement": 2076,
+      "perte": 0.5552
+    },
+    {
+      "epoque": 12,
+      "justes_jamais_vus": 763,
+      "taux": 0.763,
+      "exacts_chiffres": 763,
+      "faux_entrainement": 1520,
+      "perte": 0.2965
+    },
+    {
+      "epoque": 13,
+      "justes_jamais_vus": 824,
+      "taux": 0.824,
+      "exacts_chiffres": 824,
+      "faux_entrainement": 1162,
+      "perte": 0.2394
+    },
+    {
+      "epoque": 14,
+      "justes_jamais_vus": 884,
+      "taux": 0.884,
+      "exacts_chiffres": 884,
+      "faux_entrainement": 544,
+      "perte": 0.3801
+    },
+    {
+      "epoque": 15,
+      "justes_jamais_vus": 904,
+      "taux": 0.904,
+      "exacts_chiffres": 904,
+      "faux_entrainement": 346,
+      "perte": 0.2695
+    },
+    {
+      "epoque": 16,
+      "justes_jamais_vus": 941,
+      "taux": 0.941,
+      "exacts_chiffres": 941,
+      "faux_entrainement": 174,
+      "perte": 0.1993
+    },
+    {
+      "epoque": 17,
+      "justes_jamais_vus": 946,
+      "taux": 0.946,
+      "exacts_chiffres": 946,
+      "faux_entrainement": 93,
+      "perte": 0.0932
+    },
+    {
+      "epoque": 18,
+      "justes_jamais_vus": 959,
+      "taux": 0.959,
+      "exacts_chiffres": 959,
+      "faux_entrainement": 15,
+      "perte": 0.0915
+    },
+    {
+      "epoque": 19,
+      "justes_jamais_vus": 962,
+      "taux": 0.962,
+      "exacts_chiffres": 962,
+      "faux_entrainement": 18,
+      "perte": 0.0807
+    },
+    {
+      "epoque": 20,
+      "justes_jamais_vus": 971,
+      "taux": 0.971,
+      "exacts_chiffres": 971,
+      "faux_entrainement": 31,
+      "perte": 0.0786
+    },
+    {
+      "epoque": 21,
+      "justes_jamais_vus": 969,
+      "taux": 0.969,
+      "exacts_chiffres": 969,
+      "faux_entrainement": 18,
+      "perte": 0.065
+    },
+    {
+      "epoque": 22,
+      "justes_jamais_vus": 975,
+      "taux": 0.975,
+      "exacts_chiffres": 975,
+      "faux_entrainement": 14,
+      "perte": 0.0442
+    },
+    {
+      "epoque": 23,
+      "justes_jamais_vus": 978,
+      "taux": 0.978,
+      "exacts_chiffres": 978,
+      "faux_entrainement": 0,
+      "perte": 0.038
+    },
+    {
+      "epoque": 24,
+      "justes_jamais_vus": 980,
+      "taux": 0.98,
+      "exacts_chiffres": 980,
+      "faux_entrainement": 2,
+      "perte": 0.0271
+    },
+    {
+      "epoque": 25,
+      "justes_jamais_vus": 982,
+      "taux": 0.982,
+      "exacts_chiffres": 982,
+      "faux_entrainement": 3,
+      "perte": 0.0327
+    },
+    {
+      "epoque": 26,
+      "justes_jamais_vus": 980,
+      "taux": 0.98,
+      "exacts_chiffres": 980,
+      "faux_entrainement": 10,
+      "perte": 0.0313
+    },
+    {
+      "epoque": 27,
+      "justes_jamais_vus": 985,
+      "taux": 0.985,
+      "exacts_chiffres": 985,
+      "faux_entrainement": 8,
+      "perte": 0.0257
+    },
+    {
+      "epoque": 28,
+      "justes_jamais_vus": 984,
+      "taux": 0.984,
+      "exacts_chiffres": 984,
+      "faux_entrainement": 1,
+      "perte": 0.0174
+    },
+    {
+      "epoque": 29,
+      "justes_jamais_vus": 984,
+      "taux": 0.984,
+      "exacts_chiffres": 984,
+      "faux_entrainement": 1,
+      "perte": 0.0236
+    },
+    {
+      "epoque": 30,
+      "justes_jamais_vus": 983,
+      "taux": 0.983,
+      "exacts_chiffres": 983,
+      "faux_entrainement": 1,
+      "perte": 0.0132
+    }
+  ],
+  "final": {
+    "jamais_vues": 0.983,
+    "justes": 983,
+    "seuil": 0.9,
+    "atteint": true,
+    "secondes": 7.1
+  },
+  "verdict": "premier savoir dans les poids : 983/1000"
+}

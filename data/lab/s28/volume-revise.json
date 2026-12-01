@@ -1,0 +1,43 @@
+{
+ "schema": "numenia.s28.volume-revise/1",
+ "quand": "2026-11-30T22:40:00",
+ "nature": "deuxieme defaut d'instrument de S28, publie AVANT la depense suivante",
+ "mesure": {
+  "lot": "50 additions par appel",
+  "duree_mesuree": "75 s par appel (2 appels en 150 s, chronometre)",
+  "raison": "le 7 B tourne sur CPU : 50 reponses = ~400 tokens a ~5,5 tokens/s",
+  "consequence_si_rien_ne_change": "200 appels d'addition = 4 h 10 de generation, plus ~2 h 40 pour les autres types"
+ },
+ "decision": {
+  "corpus_inchange": "16 400 triplets (10 000 additions, 1 000 soustractions, 1 000 multiplications, 800 tris, 800 suites, 400 codes, 800 textes, 1 600 raisonnements)",
+  "change": "le professeur montre un ECHANTILLON par type (quota plafond ci-dessous, deja 5 appels d'addition consommes) ; le reste du corpus est etiquete par le MONDE, verifiable",
+  "pourquoi_ce_n_est_pas_un_maquillage": "chaque triplet du monde porte provenance=monde-verifie et prof=null ; le texte du professeur n'est jamais invente ; le taux d'exactitude du professeur sur l'echantillon paye est publie par type",
+  "ce_qui_change_pour_C2": "la tete s'entraine sur les 10 000 additions du corpus, dont 1 000 montrees par le professeur et 9 000 verifiees par le monde"
+ },
+ "quota_appels": {
+  "addition": 12,
+  "soustraction": 6,
+  "multiplication": 6,
+  "comparaison_tri": 5,
+  "suites": 3,
+  "code": 3,
+  "texte": 4,
+  "raisonnement": 4
+ },
+ "quota_total_appels": 43,
+ "deja_consomme_au_moment_de_la_revision": {
+  "s28_b_add": 5,
+  "triplets_addition": 196
+ },
+ "budget_publie_non_depense": {
+  "s28_b_add": 180,
+  "s28_b_sous": 10,
+  "s28_b_mult": 10,
+  "s28_b_comp": 12,
+  "s28_b_suites": 10,
+  "s28_b_code": 8,
+  "s28_b_texte": 24,
+  "s28_b_raison": 68,
+  "note": "ces appels restent publies et NON consommes : le fichier de barriere les garde"
+ }
+}

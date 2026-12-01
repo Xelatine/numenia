@@ -588,3 +588,84 @@ de la bibliothèque. Sur l'examen, les cinq épreuves publient leurs régimes
 **Ce que la loi interdit.** Afficher une réponse sans dire si elle a coûté un
 appel. Mélanger copie et relais dans un chiffre unique. Faire passer une
 invention du maître pour une connaissance du double.
+
+---
+
+## Loi 21 — Une règle n'est une capacité que refaite sur le jamais-vu
+
+**Énoncé.** Une règle écrite en regardant le professeur ne prouve rien tant qu'elle
+n'a pas refait le travail sur des problèmes qu'elle n'a jamais vus. La preuve se
+pose **avant** : un seuil, un nombre, une graine, et l'étanchéité vérifiée. Une
+règle qui n'atteint pas le seuil n'est pas une capacité : elle est publiée comme
+échec, avec le chiffre qui l'a rejetée.
+
+**Preuve — S28.** Les trois juges sont écrits avant le premier appel
+(`data/lab/s28/juges.json`). Huit types examinés : sept énonçables, un déclaré
+non énonçable (la reformulation libre — le professeur y réussit 100/100 et aucune
+règle ne peut dire ce qui est « autrement »). Les sept règles refont **50/50 =
+100 %** sur 50 problèmes jamais vus **par type**, soit 350/350, sans qu'une seule
+question de test apparaisse dans les 100 problèmes d'extraction ni dans un
+triplet. x = 7, y = 0, z = 1 : la part compilable de cette surface est 87,5 %.
+
+**Le code.** `scripts/lab/s28_regles.py` (`addition_posee`, `soustraction_posee`,
+`multiplication_posee`, `tri_bulles`, `suite_suivante`,
+`verification_ligne_a_ligne`, `scan_candidats_verification`),
+`data/lab/s28/juges_a.json`.
+
+**Ce que la loi interdit.** Appeler « capacité » une règle vérifiée sur les
+exemples qui l'ont fait écrire. Déclarer « non énonçable » sans le publier comme
+un manque. Déplacer le seuil après la mesure.
+
+---
+
+## Loi 22 — Chaque triplet porte sa provenance ; le monde vérifie, le maître montre
+
+**Énoncé.** Un corpus de connaissance ne vaut que si chaque ligne dit d'où elle
+vient. Un triplet **montré** par le professeur et un triplet **étiqueté** par le
+monde n'ont pas le même poids : l'un est un comportement observé, l'autre un fait
+recalculé. Les deux se publient, séparément, avec le taux d'erreur du maître par
+type. Un résultat faux du maître n'entre pas dans le corpus : il entre au dossier
+des écarts, et il y reste.
+
+**Preuve — S28.** 16 400 triplets, sceau `sha256 2c7b432f26978f66` : **1 271**
+portent le texte du professeur (`provenance=prof-b1`), **15 129** sont étiquetés
+par le monde (`monde-verifie`, `prof=null`). Taux d'écart du professeur publiés
+par type : addition 4/150, soustraction 6/200, multiplication 8/250,
+comparaison_tri 59/160, suites 9/150, code 10/75, texte 24/96, raisonnement
+20/80. La révision de coût (75 s par appel mesurées, 43 appels au lieu de 388)
+a été publiée **avant** la dépense.
+
+**Le code.** `scripts/lab/s28_triplets.py`,
+`data/lab/s28/{triplets.json,gel-triplets.json,volume-revise.json,ecarts-prof.json}`.
+
+**Ce que la loi interdit.** Faire passer une étiquette du monde pour une réponse
+du maître. Compter une réponse fausse du maître comme un triplet. Masquer un
+écart en corrigeant le corpus sans le dire.
+
+---
+
+## Loi 23 — Le savoir peut vivre dans les poids ; un organe ne remplace pas le maître
+
+**Énoncé.** Un comportement peut être consolidé dans des poids, sans règle ni
+fiche : le maître montre, l'organe répète, l'erreur revient plus souvent au
+tirage, et l'organe refait seul sur le jamais-vu. Mais un organe ainsi appris vaut
+pour **ce qu'il a appris**. Un double qui n'a ni règle, ni triplet, ni relais pour
+une épreuve refuse — et refuser n'est pas répondre.
+
+**Preuve — S28.** Tête neuve (embeddings de chiffres 10×16 + 2 couches de 256,
+101 064 paramètres), 10 000 additions distillées du professeur, 1 000 **jamais
+vues** : **983/1000 = 98,3 %** en 7 s, 0 collision avec l'entraînement (courbe
+publiée : 5 justes à l'époque 1, 360 à l'époque 5, 904 à l'époque 15). Le même
+jour, le double **sans relais-maître** sur l'examen S26 : E1 0,81, E2 0,89,
+E3 0,90, E4 0,81, E5 1,80 du PROF — trois épreuves sous le seuil, 0 relais,
+101 items de test dont 0 relayés. Les points manquants sont exactement ceux que
+S27 empruntait au maître (86 réponses en E1, 11 en E2, 5 en E4).
+
+**Le code.** `scripts/lab/s28_tete.py`, `scripts/lab/s28_examen.py`,
+`data/lab/s28/{tete.json,examen.json}`,
+`mycelia/data/lab/s28/capture-chat-s28.png` (quatre origines affichées).
+
+**Ce que la loi interdit.** Appeler « intelligence propre » une tête qui n'a
+appris qu'un comportement. Comparer un double sans relais au maître vivant sans
+dire que l'écart est le relais retiré. Compter un refus comme une réponse fausse :
+c'est une frontière, et elle s'affiche.

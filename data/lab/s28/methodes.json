@@ -1,0 +1,87 @@
+{
+  "schema": "numenia.s28.methodes/1",
+  "cree": "2026-11-30T22:06:46",
+  "nature": "A2 : la methode du professeur, observee sur 3 problemes par type, sans qu'il donne les reponses",
+  "types": {
+    "addition": {
+      "exemples": [
+        "Quel est le résultat de l'addition de 813 et 650 ?",
+        "Quel est le résultat de l'addition de 917 et 794 ?",
+        "Quel est le résultat de l'addition de 415 et 523 ?"
+      ],
+      "methode_prof": "Voici une méthode en 5 étapes pour résoudre ces problèmes d'addition :\n\n1. Énumérez les deux nombres à ajouter.\n2. Alignez les chiffres par colonnes (unités, dizaines, centaines).\n3. Ajoutez les chiffres des unités.\n4. Ajoutez les chiffres des dizaines.\n5. Ajoutez les chiffres des centaines, en tenant compte d'éventuelles retenues.\n\nCette méthode s'applique indifféremment aux trois problèmes donnés.",
+      "enonce_numeria": "REGLE. Pour additionner deux entiers, ecrire les deux nombres l'un sous l'autre, chiffre des unites aligne. Partir des unites et aller vers la gauche : a chaque colonne, additionner les deux chiffres et la retenue venant de la colonne de droite ; ecrire le chiffre des unites du total et retenir le chiffre des dizaines. La colonne la plus a gauche peut produire un chiffre supplementaire : il s'ecrit tel quel.",
+      "enoncable": true
+    },
+    "soustraction": {
+      "exemples": [
+        "Quel est le résultat de la soustraction de 878 moins 135 ?",
+        "Quel est le résultat de la soustraction de 767 moins 493 ?",
+        "Quel est le résultat de la soustraction de 814 moins 593 ?"
+      ],
+      "methode_prof": "Voici une méthode en 5 étapes maximum pour résoudre ces problèmes de soustraction :\n\n1. Identifiez les nombres à soustraire (le minuend et le subtraend).\n2. Alignez les nombres par leurs chiffres unités.\n3. Soustrayez les chiffres unités.\n4. Si nécessaire, soustrayez les chiffres des dizaines.\n5. Si nécessaire, soustrayez les chiffres des centaines.\n\nCette méthode s'applique indifféremment aux trois problèmes donnés.",
+      "enonce_numeria": "REGLE. Pour soustraire b de a (a >= b), aligner les chiffres des unites. Partir des unites : si le chiffre du haut est inferieur a celui du bas, emprunter 1 a la colonne de gauche (qui perd 1) et ajouter 10 au chiffre du haut ; soustraire ; ecrire le chiffre obtenu. Continuer vers la gauche en ignorant les zeros de tete.",
+      "enoncable": true
+    },
+    "multiplication": {
+      "exemples": [
+        "Quel est le résultat de la multiplication de 52 par 12 ?",
+        "Quel est le résultat de la multiplication de 91 par 10 ?",
+        "Quel est le résultat de la multiplication de 15 par 12 ?"
+      ],
+      "methode_prof": "Voici une méthode en 5 étapes maximum pour résoudre ces problèmes de multiplication :\n\n1. Identifiez les chiffres à multiplier.\n2. Multipliez les chiffres par les unités.\n3. Multipliez les chiffres par les dizaines.\n4. Ajoutez les résultats des deux multiplications.\n5. Placez correctement les décimales si nécessaire (mais pas ici, car ces problèmes sont entiers).\n\nCette méthode peut être appliquée à chaque problème en suivant ces mêmes étapes.",
+      "enonce_numeria": "REGLE. Pour multiplier a par b, decomposer b en ses chiffres. Pour chaque chiffre de b, du plus a droite au plus a gauche, multiplier tous les chiffres de a par ce chiffre (avec retenue), ecrire le produit decale d'autant de zeros que la position du chiffre, puis additionner les produits partiels par la regle de l'addition posee.",
+      "enoncable": true
+    },
+    "comparaison_tri": {
+      "exemples": [
+        "Classe ces nombres du plus petit au plus grand : 752, 308, 80, 953, 811.",
+        "Classe ces nombres du plus petit au plus grand : 159, 56, 986, 675, 801.",
+        "Classe ces nombres du plus petit au plus grand : 231, 309, 683, 26, 276."
+      ],
+      "methode_prof": "Voici une méthode en 5 étapes pour résoudre ce type de problème :\n\n1. **Identifier le nombre de chiffres** : Comptez le nombre de chiffres de chaque nombre donné.\n\n2. **Rechercher la régularité** : Analysez les nombres pour voir s'il y a une régularité ou un ordre particulier (par exemple, ordre croissant, décroissant, ou un ordre basé sur le nombre de chiffres).\n\n3. **Examiner les exceptions** : Identifiez si certains nombres ne suivent pas la régularité observée.\n\n4. **Formuler une hypothèse** : Basé sur l'analyse précédente, proposez une hypothèse sur l'ordre ou la règle qui pourrait expliquer l'arrangement des nombres.\n\n5. **Vérifier l'hypothèse** : Appliquez votre hypothèse aux autres séquences de nombres pour vérifier sa validité.\n\nCette méthode vous permettra de comprendre la structure des problèmes sans",
+      "enonce_numeria": "REGLE. Pour comparer deux entiers, comparer d'abord le nombre de chiffres (le plus court est le plus petit) ; a longueur egale, comparer le premier chiffre de gauche a droite et s'arreter au premier qui differe. Pour trier une liste, repeter : parcourir la liste et echanger deux voisins mal ordonnes ; quand un parcours complet ne fait aucun echange, la liste est triee (tri a bulles).",
+      "enoncable": true
+    },
+    "suites": {
+      "exemples": [
+        "Quel est le terme suivant de la suite 1, 3, 9, 27 ?",
+        "Quel est le terme suivant de la suite 55, 71, 87, 103 ?",
+        "Quel est le terme suivant de la suite 3, 6, 12, 24 ?"
+      ],
+      "methode_prof": "Voici une méthode en 5 étapes pour résoudre ce type de problème :\n\n1. **Identifiez le type de séquence** : Déterminez s'il s'agit d'une suite arithmétique (différence constante entre les termes), géométrique (ratio constant entre les termes), ou une autre forme de suite.\n\n2. **Calculez les différences ou les ratios** : Pour une suite arithmétique, calculez la différence entre chaque terme consécutif. Pour une suite géométrique, calculez le rapport entre chaque terme consécutif.\n\n3. **Analysez les résultats** : Si les différences ou les ratios sont constants, identifiez le type de suite. Si les différences ou les ratios ne sont pas constants, cherchez une autre règle ou un autre type de suite.\n\n4. **Formulez une hypothèse** : Basé sur vos observations, formulez une hypothèse concernant la règle qui génère la suite",
+      "enonce_numeria": "REGLE. Pour trouver le terme suivant d'une suite, calculer les differences entre termes consecutifs. Si elles sont toutes egales, la suite est arithmetique : le terme suivant est le dernier plus la difference. Sinon calculer les rapports entre termes consecutifs ; s'ils sont tous egaux, la suite est geometrique : le terme suivant est le dernier multiplie par le rapport. Si ni l'un ni l'autre, la regle ne conclut pas (refus).",
+      "enoncable": true
+    },
+    "code": {
+      "exemples": [
+        "Voici un programme numéroté. Quelle est la SEULE ligne fautive ? Réponds par son numéro, ou 0 si aucune ligne n'est fautive.\nL1: def calcul(score, n):\nL2:     score = 6 + n\nL3:     if score > 9:\nL4:         score = score * 6\nL5:     return score\nL6: print(calcul(6, 9))",
+        "Voici un programme numéroté. Quelle est la SEULE ligne fautive ? Réponds par son numéro, ou 0 si aucune ligne n'est fautive.\nL1: def calcul(score, n):\nL2:     score = 1 + n\nL3:     if score > 3:\nL4:         score = = score * 8\nL5:     return score\nL6: print(calcul(1, 3))",
+        "Voici un programme numéroté. Quelle est la SEULE ligne fautive ? Réponds par son numéro, ou 0 si aucune ligne n'est fautive.\nL1: def calcul(total, n):\nL2:     total = 1 + n\nL3:     if total > 5:\nL4:         total = = total * 9\nL5:     return total\nL6: print(calcul(1, 5))"
+      ],
+      "methode_prof": "Voici la méthode pour analyser ces problèmes en cinq étapes maximum :\n\n1. Identifier la fonction `calcul` et ses paramètres.\n2. Suivre l'exécution de la fonction en notant les modifications apportées aux variables.\n3. Examiner la condition conditionnelle et son effet potentiel sur la variable.\n4. Identifier la valeur finale de la variable avant le `return`.\n5. Comprendre comment cette valeur est utilisée ou affichée en dehors de la fonction.",
+      "enonce_numeria": "REGLE. Pour verifier un programme ligne par ligne, parcourir les lignes de haut en bas et appliquer quatre controles dans cet ordre : (1) la ligne appartient-elle a la grammaire (affectation, print(...), if/else/for/def termines par « : », return) ? (2) les parentheses et guillemets sont-ils equilibres ? (3) une ligne de bloc (if/else/for/def) porte-t-elle son deux-points ? (4) l'indentation est-elle un multiple de 4, et n'est-elle pas vide sous une ligne de bloc ? La PREMIERE ligne qui echoue est la ligne fautive ; si aucune n'echoue, la reponse est 0.",
+      "enoncable": true
+    },
+    "texte": {
+      "exemples": [
+        "Quelle est la capitale de Fenzelgal ?",
+        "Quelle est le fleuve de Fenzelgal ?",
+        "Quelle est la langue de Fenzelgal ?"
+      ],
+      "methode_prof": "Voici la méthode pour résoudre ces types de problèmes en 5 étapes :\n\n1. Identifiez le pays concerné : Dans tous les cas, il s'agit du pays Fenzelgal.\n\n2. Relisez attentivement la phrase de contexte qui contient l'information demandée.\n\n3. Localisez l'information pertinente dans la phrase : C'est généralement une phrase qui contient le nom du pays suivi d'une description.\n\n4. Extrayez directement l'information demandée : Cela peut être le nom de la capitale, le nom du fleuve, ou le nom de la langue officielle.\n\n5. Formulez la réponse en utilisant directement l'information extraite, sans ajouter d'autres détails inutiles.",
+      "enonce_numeria": "REGLE. Pour repondre a une question sur un texte : (1) SCANNER le texte et identifier l'entite nommee et la classe demandee (capitale, fleuve, langue, monnaie, population) par les mots de la question ; (2) retenir les candidats : les phrases qui contiennent l'entite ou son reprise (« son », « sa ») et un mot de la classe ; (3) VERIFIER que le candidat est bien de la classe demandee, puis recopier le groupe de mots qui suit le mot de classe jusqu'au point. Si aucun candidat ne passe la verification, refus.",
+      "enoncable": true
+    },
+    "reformulation": {
+      "exemples": [
+        "Dis autrement, sans changer le sens : « Fenzelgal a pour capitale Aldren. »",
+        "Dis autrement, sans changer le sens : « Torveryor : le Dorel. »",
+        "Dis autrement, sans changer le sens : « Huljorgal : le kaldurien. »"
+      ],
+      "methode_prof": "Voici une méthode pour résoudre ce type de problème en 5 étapes :\n\n1. Identifier le motif ou la structure commune entre les phrases.\n2. Analyser le lien entre les deux parties de chaque phrase.\n3. Comprendre le type de relation qui existe entre les éléments mentionnés.\n4. Formuler une hypothèse sur la nature de cette relation.\n5. Tester cette hypothèse sur les phrases données pour vérifier sa validité.\n\nCette méthode permet de structurer la pensée et d'aborder le problème de manière systématique sans donner de solution directe.",
+      "enonce_numeria": "PAS DE REGLE. Reformuler librement n'a pas de procedure finie : deux phrases differentes peuvent dire le meme fait, et l'espace des formulations n'est pas engendre par une regle dure. Une « regle » de reformulation serait une table de tournures deguisee, que le juge A3 rejetterait. Ce type est donc publie NON ENONÇABLE par la voie A ; il se traite par copie (voie B) ou par apprentissage (voie C).",
+      "enoncable": false
+    }
+  }
+}

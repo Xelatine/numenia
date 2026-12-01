@@ -1,0 +1,89 @@
+{
+ "schema": "numenia.s28.defauts/1",
+ "nature": "les defauts d'instrument de S28, publies avec leur cout et leur correction ; aucun n'est efface",
+ "defauts": [
+  {
+   "n": 1,
+   "quand": "2026-11-30T22:05:00",
+   "ou": "A2, type texte",
+   "symptome": "un lot de 24 questions sur un passage a rendu 0 ligne numerotee (24 items non parses)",
+   "cout": "2 appels, 48 items, 0 reponse utilisable",
+   "cause": "la consigne de format etait au bas du message et faible ; le maitre a repondu en texte libre",
+   "correction": "phase s28_a2_texte publiee avant depense : 12 questions par appel, format impose en tete (1. <mots> ... n. <mots>), texte brut archive, arret automatique si le premier lot est muet",
+   "resultat": "100/100 exacts sur les 100 questions de texte",
+   "fichiers": [
+    "data/lab/s28/a2.json",
+    "scripts/lab/s28_regles.py"
+   ]
+  },
+  {
+   "n": 2,
+   "quand": "2026-11-30T22:40:00",
+   "ou": "B1, debit du professeur",
+   "symptome": "50 additions par appel = 75 s (mesure : 2 appels en 150 s) ; les 10 000 additions payees auraient coute 4 h 10, et les autres types 2 h 40",
+   "cout": "aucun appel perdu : la mesure a ete faite sur 2 lots de la phase publiee",
+   "cause": "7 B sur CPU : ~400 tokens generes par appel a ~5,5 tokens/s",
+   "correction": "volume revise publie AVANT la depense (volume-revise.json) : le professeur montre un echantillon plafonne par type (5-12 appels), le reste du corpus est etiquete par le MONDE, chaque triplet portant provenance=monde-verifie et prof=null",
+   "resultat": "corpus inchange a 16 400 triplets ; 52 appels plafonnes au lieu de 388",
+   "fichiers": [
+    "data/lab/s28/volume-revise.json",
+    "scripts/lab/s28_triplets.py"
+   ]
+  },
+  {
+   "n": 3,
+   "quand": "2026-11-30T22:45:00",
+   "ou": "B1, identifiants",
+   "symptome": "le compteur d'identifiants repartait a zero a chaque lot : 246 triplets d'addition pour 50 identifiants uniques",
+   "cout": "aucun appel ; aucune donnee perdue",
+   "cause": "l'index etait calcule par lot au lieu d'un compteur unique",
+   "correction": "compteur unique dans b1, renumeration des 246 triplets existants (10 000 apres remplissage), verification d'unicite publiee",
+   "fichiers": [
+    "scripts/lab/s28_triplets.py",
+    "data/lab/s28/triplets_addition.jsonl"
+   ]
+  },
+  {
+   "n": 4,
+   "quand": "2026-11-30T22:46:00",
+   "ou": "B1, quota",
+   "symptome": "le quota paye comparait un nombre d'ENREGISTREMENTS a un nombre d'APPELS : l'addition s'est arretee apres 5 appels au lieu de 12",
+   "cout": "7 appels d'addition non depenses (le budget reste publie et non consomme)",
+   "cause": "payes = nombre de triplets prof-b1, n_pay = (quota - payes) * lot",
+   "correction": "defaut publie tel quel ; effet = moins d'appels, jamais plus ; le corpus est complete par le monde",
+   "fichiers": [
+    "scripts/lab/s28_triplets.py"
+   ]
+  },
+  {
+   "n": 5,
+   "quand": "2026-12-01T03:00:00",
+   "ou": "B1, premier appel du type code",
+   "symptome": "le premier appel paye du type code (25 programmes, 250 tokens demandes) a bloque et leve TimeoutError apres 600 s (delai de _post) ; le processus B1 est mort avant d'ecrire un triplet",
+   "cout": "1 appel reellement consomme par le serveur, 0 compte a la barriere (le compteur s'ecrit APRES la reponse : un appel perdu n'est pas un appel facture ici, et c'est une sous-estimation publiee)",
+   "cause": "non etablie : ni la taille du prompt (3 886 caracteres, ~1 200 tokens) ni le nombre de tokens demandes (250, soit ~45 s a 5,5 tokens/s) n'expliquent 600 s ; la machine avait ~1 Go de memoire virtuelle libre (le 7 B charge en entier sur CPU)",
+   "correction": "relance par type (b1 --types code,texte,raisonnement), resumable : le corpus deja ecrit est relu, seuls les lots absents sont payes ; aucun reglage de delai touche",
+   "resultat": "les 11 appels restants ont abouti ; code 3 appels (10 ecartes sur 75), texte 4 appels (24 ecartes sur 96), raisonnement 4 appels (20 ecartes sur 80) ; les ecartes sont publies dans ecarts-prof.json, le corpus comble par le monde jusqu'au volume publie (16 400)",
+   "fichiers": [
+    "data/lab/s28/b1.log",
+    "data/lab/s28/b1b.log",
+    "data/lab/s28/ecarts-prof.json"
+   ]
+  },
+  {
+   "n": 6,
+   "quand": "2026-12-01T03:15:00",
+   "ou": "B1, compteur des reponses vues",
+   "symptome": "le compteur `vus` n'etait incremente que pour les lots qui portaient au moins un ecart : pour le type texte, 1 113 reponses payees apparaissent comme 48 vues au lieu de 96, et le taux d'ecart est surestime",
+   "cout": "aucun appel ; aucune donnee perdue",
+   "cause": "le bloc de comptage est ecrit dans la branche `if ecartes:` de b1",
+   "correction": "comptes corriges depuis le journal (lot x appels payes) : texte 96 vues pour 24 ecartes (les deux lots sans ecart ne comptaient pas) ; les autres types etaient exacts",
+   "resultat": "taux d'ecart du professeur par type, publies tels quels : addition 4/150, soustraction 6/200, multiplication 8/250, tri 59/160, suites 9/150, code 10/75, texte 24/96, raisonnement 20/80",
+   "fichiers": [
+    "data/lab/s28/ecarts-prof.json",
+    "data/lab/s28/b1.log",
+    "data/lab/s28/b1b.log"
+   ]
+  }
+ ]
+}

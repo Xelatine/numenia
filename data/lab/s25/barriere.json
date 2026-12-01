@@ -227,13 +227,78 @@
     },
     "s27_chat": {
       "appels": 20,
-      "consomme": 2,
+      "consomme": 3,
       "definition": "S27 C1 : 20 questions libres du chat, relayees puis archivees"
     },
     "s27_croissance_bis": {
       "appels": 30,
       "consomme": 30,
       "definition": "defaut d'instrument : une entite absente de la table recevait le fait d'une autre (26 copies a zero copie apprise) ; regle corrigee, re-mesure publiee AVANT les 30 appels"
+    },
+    "s28_methodes": {
+      "appels": 8,
+      "consomme": 8,
+      "definition": "S28 A2 : 8 appels, un par type -- le professeur enonce sa methode, sans resoudre"
+    },
+    "s28_a2": {
+      "appels": 45,
+      "consomme": 41,
+      "definition": "S28 A2 : 7 types x 100 problemes (5 appels de 20) + 100 reformulations (10 appels de 10) = 800 problemes resolus par le professeur"
+    },
+    "s28_b_add": {
+      "appels": 200,
+      "consomme": 5,
+      "definition": "S28 B1 : 10 000 additions, 50 par appel (entrainement de la tete en C)"
+    },
+    "s28_b_sous": {
+      "appels": 20,
+      "consomme": 6,
+      "definition": "S28 B1 : 1 000 soustractions, 50 par appel"
+    },
+    "s28_b_mult": {
+      "appels": 20,
+      "consomme": 6,
+      "definition": "S28 B1 : 1 000 multiplications, 50 par appel"
+    },
+    "s28_b_comp": {
+      "appels": 20,
+      "consomme": 4,
+      "definition": "S28 B1 : 800 comparaisons/tris, 40 par appel"
+    },
+    "s28_b_suites": {
+      "appels": 16,
+      "consomme": 3,
+      "definition": "S28 B1 : 800 suites, 50 par appel"
+    },
+    "s28_b_code": {
+      "appels": 16,
+      "consomme": 3,
+      "definition": "S28 B1 : 400 verifications de code, 25 par appel"
+    },
+    "s28_b_texte": {
+      "appels": 34,
+      "consomme": 4,
+      "definition": "S28 B1 : 800 recherches dans un texte, 24 par appel (8 passages x 3)"
+    },
+    "s28_b_raison": {
+      "appels": 80,
+      "consomme": 4,
+      "definition": "S28 B1 : 1 600 triplets de raisonnement, 20 par appel"
+    },
+    "s28_relais": {
+      "appels": 120,
+      "consomme": 0,
+      "definition": "S28 B3 : filet du juge -- items d'examen non couverts par regle ni archive"
+    },
+    "s28_chat": {
+      "appels": 20,
+      "consomme": 2,
+      "definition": "S28 C3 : questions libres du chat, relayees puis archivees"
+    },
+    "s28_a2_texte": {
+      "appels": 9,
+      "consomme": 9,
+      "definition": "S28 A2 defaut d'instrument : le lot de texte de 24 questions a rendu 0 ligne numerotee (2 appels, 48 items, 0 parse). La phase est republiee : 12 questions par appel, format impose dans le message, texte brut archive, arret automatique si le premier lot est encore muet."
     }
   },
   "autorisations": {
@@ -264,7 +329,20 @@
     "s27_relais": true,
     "s27_croissance": true,
     "s27_chat": true,
-    "s27_croissance_bis": true
+    "s27_croissance_bis": true,
+    "s28_methodes": true,
+    "s28_a2": true,
+    "s28_b_add": true,
+    "s28_b_sous": true,
+    "s28_b_mult": true,
+    "s28_b_comp": true,
+    "s28_b_suites": true,
+    "s28_b_code": true,
+    "s28_b_texte": true,
+    "s28_b_raison": true,
+    "s28_relais": true,
+    "s28_chat": true,
+    "s28_a2_texte": true
   },
   "calibration": {
     "C1": {
@@ -313,15 +391,15 @@
     }
   },
   "consommation": {
-    "appels": 4782,
-    "tokens_generes": 68905,
-    "tokens_prompt": 806393,
-    "secondes": 11643.59,
+    "appels": 4878,
+    "tokens_generes": 93303,
+    "tokens_prompt": 863074,
+    "secondes": 15267.53,
     "par_candidat": {
       "C1": {
-        "appels": 2882,
-        "tokens_generes": 51007,
-        "secondes": 8869.11
+        "appels": 2978,
+        "tokens_generes": 75405,
+        "secondes": 12493.05
       },
       "C2": {
         "appels": 947,
@@ -980,6 +1058,383 @@
             "appels": 2850,
             "tokens_generes": 49415,
             "secondes": 8687.75
+          },
+          "C2": {
+            "appels": 947,
+            "tokens_generes": 4693,
+            "secondes": 1001.5
+          },
+          "Q0": {
+            "appels": 949,
+            "tokens_generes": 13181,
+            "secondes": 1732.31
+          }
+        }
+      }
+    },
+    {
+      "phase": "s28_methodes",
+      "appels": 8,
+      "pourquoi": "S28 A2 : 8 appels, un par type -- le professeur enonce sa methode, sans resoudre",
+      "quand": "2026-11-30T22:06:43",
+      "consommation_au_moment_de_l_ajout": {
+        "appels": 4783,
+        "tokens_generes": 69025,
+        "tokens_prompt": 806479,
+        "secondes": 11672.84,
+        "par_candidat": {
+          "C1": {
+            "appels": 2883,
+            "tokens_generes": 51127,
+            "secondes": 8898.36
+          },
+          "C2": {
+            "appels": 947,
+            "tokens_generes": 4693,
+            "secondes": 1001.5
+          },
+          "Q0": {
+            "appels": 949,
+            "tokens_generes": 13181,
+            "secondes": 1732.31
+          }
+        }
+      }
+    },
+    {
+      "phase": "s28_a2",
+      "appels": 45,
+      "pourquoi": "S28 A2 : 7 types x 100 problemes (5 appels de 20) + 100 reformulations (10 appels de 10) = 800 problemes resolus par le professeur",
+      "quand": "2026-11-30T22:06:43",
+      "consommation_au_moment_de_l_ajout": {
+        "appels": 4783,
+        "tokens_generes": 69025,
+        "tokens_prompt": 806479,
+        "secondes": 11672.84,
+        "par_candidat": {
+          "C1": {
+            "appels": 2883,
+            "tokens_generes": 51127,
+            "secondes": 8898.36
+          },
+          "C2": {
+            "appels": 947,
+            "tokens_generes": 4693,
+            "secondes": 1001.5
+          },
+          "Q0": {
+            "appels": 949,
+            "tokens_generes": 13181,
+            "secondes": 1732.31
+          }
+        }
+      }
+    },
+    {
+      "phase": "s28_b_add",
+      "appels": 200,
+      "pourquoi": "S28 B1 : 10 000 additions, 50 par appel (entrainement de la tete en C)",
+      "quand": "2026-11-30T22:06:43",
+      "consommation_au_moment_de_l_ajout": {
+        "appels": 4783,
+        "tokens_generes": 69025,
+        "tokens_prompt": 806479,
+        "secondes": 11672.84,
+        "par_candidat": {
+          "C1": {
+            "appels": 2883,
+            "tokens_generes": 51127,
+            "secondes": 8898.36
+          },
+          "C2": {
+            "appels": 947,
+            "tokens_generes": 4693,
+            "secondes": 1001.5
+          },
+          "Q0": {
+            "appels": 949,
+            "tokens_generes": 13181,
+            "secondes": 1732.31
+          }
+        }
+      }
+    },
+    {
+      "phase": "s28_b_sous",
+      "appels": 20,
+      "pourquoi": "S28 B1 : 1 000 soustractions, 50 par appel",
+      "quand": "2026-11-30T22:06:43",
+      "consommation_au_moment_de_l_ajout": {
+        "appels": 4783,
+        "tokens_generes": 69025,
+        "tokens_prompt": 806479,
+        "secondes": 11672.84,
+        "par_candidat": {
+          "C1": {
+            "appels": 2883,
+            "tokens_generes": 51127,
+            "secondes": 8898.36
+          },
+          "C2": {
+            "appels": 947,
+            "tokens_generes": 4693,
+            "secondes": 1001.5
+          },
+          "Q0": {
+            "appels": 949,
+            "tokens_generes": 13181,
+            "secondes": 1732.31
+          }
+        }
+      }
+    },
+    {
+      "phase": "s28_b_mult",
+      "appels": 20,
+      "pourquoi": "S28 B1 : 1 000 multiplications, 50 par appel",
+      "quand": "2026-11-30T22:06:43",
+      "consommation_au_moment_de_l_ajout": {
+        "appels": 4783,
+        "tokens_generes": 69025,
+        "tokens_prompt": 806479,
+        "secondes": 11672.84,
+        "par_candidat": {
+          "C1": {
+            "appels": 2883,
+            "tokens_generes": 51127,
+            "secondes": 8898.36
+          },
+          "C2": {
+            "appels": 947,
+            "tokens_generes": 4693,
+            "secondes": 1001.5
+          },
+          "Q0": {
+            "appels": 949,
+            "tokens_generes": 13181,
+            "secondes": 1732.31
+          }
+        }
+      }
+    },
+    {
+      "phase": "s28_b_comp",
+      "appels": 20,
+      "pourquoi": "S28 B1 : 800 comparaisons/tris, 40 par appel",
+      "quand": "2026-11-30T22:06:43",
+      "consommation_au_moment_de_l_ajout": {
+        "appels": 4783,
+        "tokens_generes": 69025,
+        "tokens_prompt": 806479,
+        "secondes": 11672.84,
+        "par_candidat": {
+          "C1": {
+            "appels": 2883,
+            "tokens_generes": 51127,
+            "secondes": 8898.36
+          },
+          "C2": {
+            "appels": 947,
+            "tokens_generes": 4693,
+            "secondes": 1001.5
+          },
+          "Q0": {
+            "appels": 949,
+            "tokens_generes": 13181,
+            "secondes": 1732.31
+          }
+        }
+      }
+    },
+    {
+      "phase": "s28_b_suites",
+      "appels": 16,
+      "pourquoi": "S28 B1 : 800 suites, 50 par appel",
+      "quand": "2026-11-30T22:06:43",
+      "consommation_au_moment_de_l_ajout": {
+        "appels": 4783,
+        "tokens_generes": 69025,
+        "tokens_prompt": 806479,
+        "secondes": 11672.84,
+        "par_candidat": {
+          "C1": {
+            "appels": 2883,
+            "tokens_generes": 51127,
+            "secondes": 8898.36
+          },
+          "C2": {
+            "appels": 947,
+            "tokens_generes": 4693,
+            "secondes": 1001.5
+          },
+          "Q0": {
+            "appels": 949,
+            "tokens_generes": 13181,
+            "secondes": 1732.31
+          }
+        }
+      }
+    },
+    {
+      "phase": "s28_b_code",
+      "appels": 16,
+      "pourquoi": "S28 B1 : 400 verifications de code, 25 par appel",
+      "quand": "2026-11-30T22:06:43",
+      "consommation_au_moment_de_l_ajout": {
+        "appels": 4783,
+        "tokens_generes": 69025,
+        "tokens_prompt": 806479,
+        "secondes": 11672.84,
+        "par_candidat": {
+          "C1": {
+            "appels": 2883,
+            "tokens_generes": 51127,
+            "secondes": 8898.36
+          },
+          "C2": {
+            "appels": 947,
+            "tokens_generes": 4693,
+            "secondes": 1001.5
+          },
+          "Q0": {
+            "appels": 949,
+            "tokens_generes": 13181,
+            "secondes": 1732.31
+          }
+        }
+      }
+    },
+    {
+      "phase": "s28_b_texte",
+      "appels": 34,
+      "pourquoi": "S28 B1 : 800 recherches dans un texte, 24 par appel (8 passages x 3)",
+      "quand": "2026-11-30T22:06:43",
+      "consommation_au_moment_de_l_ajout": {
+        "appels": 4783,
+        "tokens_generes": 69025,
+        "tokens_prompt": 806479,
+        "secondes": 11672.84,
+        "par_candidat": {
+          "C1": {
+            "appels": 2883,
+            "tokens_generes": 51127,
+            "secondes": 8898.36
+          },
+          "C2": {
+            "appels": 947,
+            "tokens_generes": 4693,
+            "secondes": 1001.5
+          },
+          "Q0": {
+            "appels": 949,
+            "tokens_generes": 13181,
+            "secondes": 1732.31
+          }
+        }
+      }
+    },
+    {
+      "phase": "s28_b_raison",
+      "appels": 80,
+      "pourquoi": "S28 B1 : 1 600 triplets de raisonnement, 20 par appel",
+      "quand": "2026-11-30T22:06:43",
+      "consommation_au_moment_de_l_ajout": {
+        "appels": 4783,
+        "tokens_generes": 69025,
+        "tokens_prompt": 806479,
+        "secondes": 11672.84,
+        "par_candidat": {
+          "C1": {
+            "appels": 2883,
+            "tokens_generes": 51127,
+            "secondes": 8898.36
+          },
+          "C2": {
+            "appels": 947,
+            "tokens_generes": 4693,
+            "secondes": 1001.5
+          },
+          "Q0": {
+            "appels": 949,
+            "tokens_generes": 13181,
+            "secondes": 1732.31
+          }
+        }
+      }
+    },
+    {
+      "phase": "s28_relais",
+      "appels": 120,
+      "pourquoi": "S28 B3 : filet du juge -- items d'examen non couverts par regle ni archive",
+      "quand": "2026-11-30T22:06:43",
+      "consommation_au_moment_de_l_ajout": {
+        "appels": 4783,
+        "tokens_generes": 69025,
+        "tokens_prompt": 806479,
+        "secondes": 11672.84,
+        "par_candidat": {
+          "C1": {
+            "appels": 2883,
+            "tokens_generes": 51127,
+            "secondes": 8898.36
+          },
+          "C2": {
+            "appels": 947,
+            "tokens_generes": 4693,
+            "secondes": 1001.5
+          },
+          "Q0": {
+            "appels": 949,
+            "tokens_generes": 13181,
+            "secondes": 1732.31
+          }
+        }
+      }
+    },
+    {
+      "phase": "s28_chat",
+      "appels": 20,
+      "pourquoi": "S28 C3 : questions libres du chat, relayees puis archivees",
+      "quand": "2026-11-30T22:06:43",
+      "consommation_au_moment_de_l_ajout": {
+        "appels": 4783,
+        "tokens_generes": 69025,
+        "tokens_prompt": 806479,
+        "secondes": 11672.84,
+        "par_candidat": {
+          "C1": {
+            "appels": 2883,
+            "tokens_generes": 51127,
+            "secondes": 8898.36
+          },
+          "C2": {
+            "appels": 947,
+            "tokens_generes": 4693,
+            "secondes": 1001.5
+          },
+          "Q0": {
+            "appels": 949,
+            "tokens_generes": 13181,
+            "secondes": 1732.31
+          }
+        }
+      }
+    },
+    {
+      "phase": "s28_a2_texte",
+      "appels": 9,
+      "pourquoi": "S28 A2 defaut d'instrument : le lot de texte de 24 questions a rendu 0 ligne numerotee (2 appels, 48 items, 0 parse). La phase est republiee : 12 questions par appel, format impose dans le message, texte brut archive, arret automatique si le premier lot est encore muet.",
+      "quand": "2026-11-30T22:27:36",
+      "consommation_au_moment_de_l_ajout": {
+        "appels": 4822,
+        "tokens_generes": 76917,
+        "tokens_prompt": 825601,
+        "secondes": 12844.75,
+        "par_candidat": {
+          "C1": {
+            "appels": 2922,
+            "tokens_generes": 59019,
+            "secondes": 10070.27
           },
           "C2": {
             "appels": 947,
