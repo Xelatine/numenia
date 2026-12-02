@@ -65,6 +65,31 @@ class DoubleV4(DoubleV3):
             blob = charger(ARCHIVE_S30)
             self.s30 = {(norm(t["question"]), norm(t.get("fiche", ""))): t
                         for t in blob.get("triplets", [])}
+        # S33 P2 : le savoir consolide (trace verifiee + repetition) repond avant
+        # l'archive S30 et avant le relais. Il n'entre ici que ce que le monde a
+        # recalcule : la garde est dans s33_savoir, pas dans le double.
+        self.s33: dict = {}
+        self._s33_mtime = None
+        self._savoir_s33()
+
+    def _savoir_s33(self) -> dict:
+        """Le savoir consolide, relu des que le fichier change (mtime).
+
+        Sans cette relecture, un moteur construit avant la consolidation
+        repondrait encore SESSION apres la promotion : la preuve visible du P6
+        serait perdue. Le fichier n'est relu qu'une fois par changement.
+        """
+        try:
+            from s33_savoir import SAVOIR as SAVOIR_S33
+            m = SAVOIR_S33.stat().st_mtime
+        except OSError:
+            return self.s33
+        if m != self._s33_mtime:
+            from s33_savoir import charger as charger_savoir
+            self.s33 = {(norm(t["question"]), norm(t.get("fiche", ""))): t
+                        for t in charger_savoir().get("triplets", [])}
+            self._s33_mtime = m
+        return self.s33
 
     def repondre(self, question: str, fiche: str = "", **kw) -> dict:
         kw.pop("voie", None)
@@ -74,6 +99,10 @@ class DoubleV4(DoubleV3):
         t = self.s30.get((norm(question), norm(fiche)))
         if t is not None:
             return self._r(t["reponse"], "TRIPLET", "copie-acquise", t["id"], None,
+                           bool(fiche))
+        t = self._savoir_s33().get((norm(question), norm(fiche)))
+        if t is not None:
+            return self._r(t["reponse"], "TRIPLET", "copie-consolidee", t["id"], None,
                            bool(fiche))
         return super().repondre(question, fiche, **kw)
 

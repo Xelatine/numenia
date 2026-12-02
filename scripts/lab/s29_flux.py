@@ -16,7 +16,7 @@ Trois chantiers, un seul canal :
         l'on doit deviner, c'est la phrase qui vient, pas celle qui est dite.
     F5  la reponse finale n'arrive qu'a la FIN : la phrase terminee (? ! . ou
         Entree) ouvre le robinet. La frappe ne declenche jamais d'envoi, meme
-        apres une pause : tant que la phrase n'est pas finie, Numenia devine.
+        apres une pause : tant que la phrase n'est pas finie, Nyra devine.
 
 Le canal ne se tait jamais : une ligne d'etat (ecoute / recherche / le maitre
 reflechit avec le temps ecoule / ecrit) est emise au moins toutes les 250 ms
@@ -36,9 +36,11 @@ import gc
 import json
 import math
 import queue
+import re
 import sys
 import threading
 import time
+import unicodedata
 from collections import defaultdict
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -54,11 +56,101 @@ from s28_tete import charger as charger_tete                        # noqa: E402
 from s30_double import DoubleV4                                    # noqa: E402
 from s30_tete2 import charger as charger_tete_sous                   # noqa: E402
 from s29_recherche import RetrouveurRapide                          # noqa: E402
+# S33 P1 : chaque echange ecrit une trace (origine + verdict du monde).
+from s33_traces import enregistrer as tracer, reponse_session        # noqa: E402
 from s31_voix import (SERVICE as VOIX_SERVICE, VOIX as VOIX_ORGANE,  # noqa: E402
                       VoixEnDirect, evenements_voix)
 
 S28 = ROOT / "data" / "lab" / "s28"
 PHASE = "s29_flux"
+# S31 : la consigne du CANAL nomme celui qui parle. La consigne des mesures
+# (`SYSTEME_LIBRE`, « tu es un professeur de francais ») reste au dossier S27 :
+# elle a servi a interroger un professeur, pas a faire parler Nyra. Sous
+# elle, le maitre repondait « je n'ai pas de nom propre, on pourrait me dire
+# Professeur ou Monsieur Francais » -- une identite inventee, alors que la loi
+# du canal est de toujours dire qui parle. Le commanditaire a tranche le
+# 2 decembre : SON NOM EST NYRA, NUMENIA EST LE PROJET.
+SYSTEME_CANAL = (
+    "Tu es Nyra ; Numenia est le nom du projet ; ton createur est Alex. Tu "
+    "parles a la premiere personne et tu ne prends aucun autre nom : si on "
+    "te demande qui tu es ou comment tu t'appelles, tu reponds Nyra -- "
+    "Numenia quand on parle du projet, Alex quand on parle du createur -- "
+    "sans inventer de professeur, de personne ni de titre. Reponds "
+    "brievement, en francais. Si tu ne sais pas, dis-le."
+)
+
+# S31 : l'IDENTITE est une regle du monde, pas une reponse du maitre. Sans
+# elle, deux derives mesurees le 2 decembre : « je n'ai pas de nom propre, on
+# pourrait me dire Professeur ou Monsieur Francais » (consigne perimee), puis
+# « d'accord, je m'appellerai Nyra » -- le relais acceptait un nom dicte par
+# une phrase, et l'archivait. Une regle repond en 0 appel, ne s'archive pas,
+# et ne peut pas etre renommee par un tour de conversation.
+#
+# Le 2 decembre, le commanditaire a donne le nom juste : NYRA est celle qui
+# parle, NUMENIA est le projet. La regle distingue donc les deux, et garde le
+# refus du renommage : un nom ne se change pas par une phrase.
+# Le 3 decembre, le commanditaire a demande des reponses COURTES, une par
+# question : le nom seul, le projet seul, le createur seul. Une regle qui
+# explique au lieu de repondre n'est pas une reponse.
+IDENTITE = {
+    "identite": "Nyra.",
+    "projet": "Numenia.",
+    "createur": "Alex.",
+    "renommage": "Je m'appelle Nyra.",
+}
+RE_RENOMMAGE = re.compile(
+    r"\b(tu t appelleras|un nom te vas|appelle toi|appelle moi|je t appel|"
+    r"ton nom (est|sera|devient)|change[rz]? ton nom|"
+    # pas de \b final : « je t appel » doit couvrir appelle, appelais,
+    # appellerai -- c'est la forme conditionnelle (« si je t'appelais Nyra ? »)
+    # qui passait au relais (1 appel, 6 054 ms, archivee le 2 decembre).
+    r"choisis? ton nom|nouveau nom)")
+RE_IDENTITE = re.compile(
+    r"\b(qui es tu|qui est tu|ton nom|comment tu t appelles|"
+    r"comment t appelles tu|quel est ton nom|quelle est ton nom|ton prenom)\b")
+RE_PROJET = re.compile(
+    r"\b(c est quoi numenia|qu est ce que (le projet )?numenia|"
+    r"numenia (c est|est) quoi|parle moi (de|du) (projet|numenia)|"
+    r"le projet numenia|c est quoi (le|ton) projet|"
+    r"quel est (le|ton) projet|ton projet)\b")
+# Le createur : une question sur le projet, pas sur celle qui parle. Alex est
+# le nom donne par le commanditaire le 3 decembre.
+RE_CREATEUR = re.compile(
+    r"\b(ton createur|ton auteur|ton concepteur|ton developpeur|"
+    r"qui t a cree|qui t a concu|qui t a fabrique|qui t a fait|"
+    r"qui t a developpe|qui est derriere (toi|le projet)|c est qui ton createur)\b")
+
+
+def _sans_accent(texte: str) -> str:
+    """« créé », « conçu » : `norm` garde les accents, les motifs non.
+
+    Sans ce dépliage, « Qui t'a créé ? » tombait au relais (1 appel, 2 760 ms)
+    alors que « Qui est ton createur ? » répondait par la règle.
+    """
+    return "".join(c for c in unicodedata.normalize("NFD", texte)
+                   if not unicodedata.combining(c))
+
+
+def identite(question: str) -> str | None:
+    """La regle d'identite : laquelle des quatre reponses, ou aucune.
+
+    `norm` garde l'apostrophe (« comment tu t'appelles ») et les accents ;
+    les motifs sont ecrits sans, donc les deux sont depliés AVANT de chercher.
+    """
+    n = _sans_accent(norm(question).replace("'", " "))
+    # « tu t'appelles X » est une PHRASE qui donne un nom (« comment tu
+    # t'appelles » est une question : elle ne commence pas par là).
+    if n.startswith("tu t appelle"):
+        return "renommage"
+    if RE_RENOMMAGE.search(n):
+        return "renommage"
+    if RE_CREATEUR.search(n):
+        return "createur"
+    if RE_PROJET.search(n):
+        return "projet"
+    if RE_IDENTITE.search(n):
+        return "identite"
+    return None
 # S30 H1 : le plafond du maitre etait de 160 tokens, et la capture 3 s'arretait
 # au milieu d'une phrase. Il passe a 512, publie a la barriere (phase s30_plafond) :
 # 512 tokens a ~5,5 tok/s = ~93 s par appel au pire.
@@ -369,6 +461,10 @@ class Moteur:
         self.tete_sous = charger_tete_sous()
         self.prof = prof
         self.plafond = PLAFOND
+        # S33 : la session du canal. La consolidation est lancee apres une
+        # session ; c'est cette etiquette qui decide ce qui est travaille et ce
+        # qui, jamais revenu, sera oublie.
+        self.session = "canal-" + time.strftime("%Y%m%d-%H%M%S")
         # S31 V1 : la voix est un organe, charge et chauffe AVANT la premiere
         # question. Sa premiere synthese paie l'initialisation onnx (2 528 ms
         # mesurees) ; la deuxieme coute 95-120 ms. Ce prix est paye ici.
@@ -384,6 +480,23 @@ class Moteur:
         gc.collect()
 
     def local(self, question: str, fiche: str = "") -> tuple[dict, float]:
+        """La reponse locale ET sa trace : 0 appel, un verdict, une ligne au buffer.
+
+        Une reponse REFUS n'est pas tracee ici : c'est au canal (bloc / flux) de
+        dire s'il a ensuite relaye (RELAIS) ou s'il s'est arrete (REFUS). Une
+        seule trace par echange, jamais deux pour la meme question.
+        """
+        r, ms = self._local(question, fiche)
+        if r.get("origine") != "REFUS":
+            try:
+                tracer(question, r.get("reponse") or "", r.get("origine") or "?",
+                       r.get("route") or "", fiche=fiche, appel=False, ms=ms,
+                       session=self.session, canal="s29_flux")
+            except Exception as exc:                        # noqa: BLE001
+                sys.stderr.write("[s33] trace non ecrite : %s\n" % exc)
+        return r, ms
+
+    def _local(self, question: str, fiche: str = "") -> tuple[dict, float]:
         """Le savoir local : regle, copie exacte, puis la table etendue.
 
         La table etendue (2 218 triplets : l'oracle + les 800 faits a attribut
@@ -392,6 +505,15 @@ class Moteur:
         elle prend le relais quand il refuse, et elle rend le triplet tel quel.
         """
         t0 = time.perf_counter()
+        # S31 : l'identite passe AVANT la table et avant le maitre. Elle ne
+        # depend d'aucune archive, donc rien ne peut la contaminer ni la
+        # renommer ; elle ne coute aucun appel.
+        quoi = identite(question)
+        if quoi is not None and not fiche:
+            return ({"reponse": IDENTITE[quoi], "origine": "REGLE",
+                     "route": "regle-identite", "triplet_id": None,
+                     "score": None, "fiche_utilisee": False},
+                    (time.perf_counter() - t0) * 1000)
         if fiche:
             # Un triplet archive EST le texte : dans le flux, la copie exacte
             # passe avant tout recalcul, sinon streamer reecrirait l'archive.
@@ -416,6 +538,16 @@ class Moteur:
                 r = {"reponse": t["reponse"], "origine": "TRIPLET",
                      "route": "copie-sens-etendu", "triplet_id": t["id"],
                      "score": score, "fiche_utilisee": False}
+        # S33 : la memoire de SESSION. Une reponse VERIFIEE deja dite dans cette
+        # conversation repond sans appel -- la trace se souvient. Elle passe
+        # apres le savoir consolide (un TRIPLET est plus fort qu'une trace) et
+        # avant le maitre. Une trace non verifiee ne se rejoue jamais.
+        if r["origine"] == "REFUS" and not fiche:
+            t = reponse_session(question, fiche)
+            if t is not None:
+                r = {"reponse": t["reponse"], "origine": "SESSION",
+                     "route": "trace-session", "triplet_id": t["id"],
+                     "score": None, "fiche_utilisee": False}
         return r, (time.perf_counter() - t0) * 1000
 
     # -- le flux, tel que le navigateur le recoit -----------------------------
@@ -449,6 +581,12 @@ class Moteur:
                    "archive": False}
             return
         if self.prof is None:
+            try:
+                tracer(question, "", "REFUS", "refus-sans-professeur", fiche=fiche,
+                       session=self.session, canal="s29_flux",
+                       ms=(time.perf_counter() - t0) * 1000)
+            except Exception as exc:                        # noqa: BLE001
+                sys.stderr.write("[s33] trace non ecrite : %s\n" % exc)
             yield {"type": "erreur", "erreur": "aucun professeur dans ce mode"}
             return
         # le maitre : un fil produit, ce generateur ecoute et bat l'etat
@@ -457,7 +595,7 @@ class Moteur:
 
         def travail() -> None:
             try:
-                for ev in self.prof.flux(SYSTEME_LIBRE,
+                for ev in self.prof.flux(SYSTEME_CANAL,
                                          "Question : %s\nRéponse :" % question,
                                          self.plafond):
                     q.put(ev)
@@ -501,6 +639,13 @@ class Moteur:
                 # le scribe attend la fin : l'archive ne retarde aucun caractere
                 archiver_relais(question, "", ev["texte"], "relais-vivant",
                                 "chat-s29-flux")
+                try:
+                    tracer(question, ev["texte"], "RELAIS", "relais-vivant",
+                           fiche=fiche, appel=True,
+                           ms=(time.perf_counter() - t0) * 1000,
+                           session=self.session, canal="s29_flux")
+                except Exception as exc:                    # noqa: BLE001
+                    sys.stderr.write("[s33] trace non ecrite : %s\n" % exc)
                 with VERROU:
                     ETAT["appels"] += 1
                     ETAT["geles"] += 1
@@ -523,10 +668,22 @@ class Moteur:
                     "route": r["route"], "appel": False, "archive": False,
                     "total_ms": round((time.perf_counter() - t0) * 1000, 1)}
         if self.prof is None:
+            try:
+                tracer(question, "", "REFUS", "refus-sans-professeur", fiche=fiche,
+                       session=self.session, canal="s29_flux",
+                       ms=(time.perf_counter() - t0) * 1000)
+            except Exception as exc:                        # noqa: BLE001
+                sys.stderr.write("[s33] trace non ecrite : %s\n" % exc)
             return {"erreur": "aucun professeur dans ce mode"}
-        res = self.prof.generer(SYSTEME_LIBRE, "Question : %s\nRéponse :" % question,
+        res = self.prof.generer(SYSTEME_CANAL, "Question : %s\nRéponse :" % question,
                                 self.plafond)
         archiver_relais(question, "", res["texte"], "relais-vivant", "chat-s29-flux")
+        try:
+            tracer(question, res["texte"], "RELAIS", "relais-vivant", fiche=fiche,
+                   appel=True, ms=(time.perf_counter() - t0) * 1000,
+                   session=self.session, canal="s29_flux")
+        except Exception as exc:                            # noqa: BLE001
+            sys.stderr.write("[s33] trace non ecrite : %s\n" % exc)
         with VERROU:
             ETAT["appels"] += 1
             ETAT["geles"] += 1
@@ -650,7 +807,7 @@ PAGE = """<!doctype html><html lang="fr"><head><meta charset="utf-8">
 </script>
 </head><body>
 <header><h1>NUMENIA <span>· S29-S31 · penser dès le premier mot · la voix et le corps</span></h1>
-<div class="sous">pendant la frappe, Numenia devine la suite de votre phrase (locale, 0 appel,
+<div class="sous">pendant la frappe, Nyra devine la suite de votre phrase (locale, 0 appel,
 aucune réponse) ; la phrase terminée (? ! . ou Entrée) ouvre le robinet du maître (stream,
 1er token mesuré) ; les caractères sortent à la cadence choisie et le canal ne se tait jamais.
 La voix est un organe local (Piper, 0 appel) : les segments partent dès qu'ils sont prêts,
@@ -660,7 +817,7 @@ la bouche suit le RMS du son réel, et la couleur des yeux dit qui parle.</div><
  <div class="corps" id="corps">
   <canvas id="vrm" width="520" height="600"></canvas>
   <span class="notevrm">corps VRM · avatar.vrm</span>
-  <svg viewBox="0 0 260 300" role="img" aria-label="corps de Numenia : yeux, bouche, liseré">
+  <svg viewBox="0 0 260 300" role="img" aria-label="corps de Nyra : yeux, bouche, liseré">
    <defs>
     <radialGradient id="peau" cx="42%" cy="32%" r="75%">
      <stop offset="0" stop-color="#f8e4d8"/><stop offset="1" stop-color="#e3bfae"/></radialGradient>
@@ -710,6 +867,7 @@ la bouche suit le RMS du son réel, et la couleur des yeux dit qui parle.</div><
  <div class="barre">
   <input type="text" id="q" placeholder="Tapez : je devine la suite, la réponse arrive à la fin…" autocomplete="off">
   <button id="force" title="envoyer maintenant, même sans ponctuation">Forcer</button>
+  <button id="consolide" title="relancer le métabolisme : traces → savoir vérifié">Consolider</button>
   <span class="recul" style="align-self:center;color:var(--dim)">Entrée envoie</span>
  </div>
  <div class="reglages">
@@ -725,6 +883,7 @@ la bouche suit le RMS du son réel, et la couleur des yeux dit qui parle.</div><
   <span>appels maître : <b id="app">0</b></span>
   <span>reculés : <b id="rec">0</b></span>
   <span>gelés : <b id="gel">0</b></span>
+  <span>savoir : <b id="sav">—</b></span>
   <span id="mode"></span>
  </div>
  <div class="precoce" id="precoce">
@@ -862,6 +1021,23 @@ q.addEventListener('keydown', (e) => {
 });
 
 document.getElementById('force').onclick = () => { envoyer(); };
+// S33 : relancer la consolidation sans quitter la conversation.
+document.getElementById('consolide').onclick = async () => {
+  const b = document.getElementById('consolide');
+  b.disabled = true; b.textContent = 'consolide…';
+  try {
+    const d = await (await fetch('/api/consolider')).json();
+    const c = d.compte || {};
+    document.getElementById('sav').textContent =
+      'promotions ' + (c.promotions || 0) + ' · renforcements ' + (c.renforcements || 0) +
+      ' · corrections ' + (c.corrections || 0) + ' · gardes ' + (c.gardes || 0) +
+      ' · oublis ' + (c.oublis || 0);
+  } catch (e) {
+    document.getElementById('sav').textContent = 'échec : ' + e;
+  }
+  b.disabled = false; b.textContent = 'Consolider';
+  rafraichir();
+};
 document.querySelectorAll('.chip').forEach(c => c.onclick = () => {
   q.value = c.textContent.trim(); q.focus(); planifierEcoute();
 });
@@ -1211,6 +1387,21 @@ class Handler(BaseHTTPRequestHandler):
                 self._corps(404, b"absent", "text/plain; charset=utf-8")
                 return
             self._corps(200, f.read_bytes(), "model/gltf-binary")
+        elif u.path == "/api/traces":
+            # S33 P1 : le buffer de traces, tel qu'il est -- compte seulement.
+            from s33_traces import charger as charger_traces
+            self._json(charger_traces()["compte"])
+        elif u.path == "/api/consolider":
+            # S33 P2 : le metabolisme, lance apres la session (ou celle demandee).
+            # Les appels d'acquisition restent bornes par la phase publiee.
+            from s33_consolidation import consolider
+            from s33_traces import actives
+            session = (p.get("session") or [None])[0]
+            if session is None:
+                act = actives()
+                session = act[-1].get("session") if act else MOTEUR.session
+            rapport = consolider(session, MOTEUR.prof if MOTEUR is not None else None)
+            self._json(rapport)
         elif u.path == "/api/etat":
             with VERROU:
                 d = dict(ETAT)

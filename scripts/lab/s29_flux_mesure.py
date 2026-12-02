@@ -31,7 +31,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts" / "lab")]
 
 from s25_barriere import Prof, charger as charger_barriere        # noqa: E402
-from s27_oracle import SYSTEME_LIBRE, S27, charger                # noqa: E402
+from s27_oracle import SYSTEME_LIBRE, S27, charger, norm           # noqa: E402
 from s29_mesure import phrases                                   # noqa: E402
 from s29_recherche import RetrouveurRapide, _egalite_500         # noqa: E402
 from s29_flux import Ecoute, Moteur, PHASE                       # noqa: E402
@@ -208,6 +208,84 @@ def m6_planchers() -> dict:
     }
 
 
+def m7_devine(moteur: Moteur) -> dict:
+    """La devinette : ce qu'elle devine, et ce qu'elle ne dit pas.
+
+    La phrase est tapee caractere par caractere ; a chaque frappe on lit la
+    devinette et on verifie qu'aucune REPONSE n'y figure. La reponse n'est
+    demandee qu'a la fin, sur la phrase complete, pour montrer ou elle arrive.
+    """
+    phrase = "Quelle est la capitale de Orvjorcel ?"
+    ts, etapes, avec_reponse = [], [], []
+    avant = _consomme()
+    for i in range(1, len(phrase) + 1):
+        t0 = time.perf_counter()
+        d = moteur.devine.deviner(phrase[:i])
+        ts.append(time.perf_counter() - t0)
+        if "reponse" in d or "candidats" in d:
+            avec_reponse.append(phrase[:i])
+        etapes.append({"frappe": phrase[:i], "question": d["question"],
+                       "suite": d["suite"], "confiance": d["confiance"]})
+    # le chemin complet de la frappe : deviner PUIS chercher la reponse a la
+    # devinette (l'orange). C'est ce que fait /api/ecoute a chaque touche.
+    ts2, provisoires = [], []
+    ecoute = Ecoute(moteur.table)
+    for i in range(1, len(phrase) + 1):
+        t0 = time.perf_counter()
+        r = ecoute.voir(phrase[:i])
+        d = moteur.devine.deviner(phrase[:i])
+        t = None
+        if d["restant"] and d["question"]:
+            qn = norm(d["question"])
+            for c in r["candidats"]:
+                if norm(c["question"]) == qn:
+                    t = moteur.par_id.get(c["id"])
+                    break
+        ts2.append(time.perf_counter() - t0)
+        if t is not None:
+            provisoires.append({"frappe": phrase[:i], "question": d["question"],
+                                "reponse": t["reponse"]})
+    med2 = _med(ts2)
+    apres = _consomme()
+    med = _med(ts)
+    complete = moteur.devine.deviner(phrase)
+    fin = moteur.local(phrase)[0]
+    hors = moteur.devine.deviner("Raconte-moi l'histoire de la ville de Brézane")
+    return {
+        "phrase": phrase,
+        "frappes": len(phrase),
+        "temps_par_frappe": med,
+        "premier_caractere_ms": med["max_ms"],
+        "plus_lent": {"frappe": phrase[:max(range(len(ts)), key=lambda i: ts[i]) + 1],
+                      "ms": med["max_ms"]},
+        "lentes": sorted(({"frappe": phrase[:i + 1], "ms": round(t * 1000, 2)}
+                          for i, t in enumerate(ts)),
+                         key=lambda d: -d["ms"])[:5],
+        "juge": "< 100 ms",
+        "tenu": med["max_ms"] < 100.0,
+        "etapes_avec_question": sum(1 for e in etapes if e["question"]),
+        "appels_consommes": apres - avant,
+        "aucune_reponse_dans_la_devinette": not avec_reponse,
+        "avec_la_reponse_provisoire": {
+            "temps": med2, "premier_caractere_ms": med2["max_ms"],
+            "tenu": med2["max_ms"] < 100.0,
+            "n_frappes_avec_reponse": len(provisoires),
+            "exemples": provisoires[:: max(1, len(provisoires) // 3)][:3],
+            "aucune_a_la_fin": not complete["restant"],
+        },
+        "frappes_avec_reponse": avec_reponse,
+        "exemples": [etapes[i] for i in (5, 12, 20, 28, 36) if i < len(etapes)],
+        "phrase_complete": {"question": complete["question"],
+                            "suite": complete["suite"],
+                            "restant": complete["restant"]},
+        "hors_memoire": {"question": hors["question"], "suite": hors["suite"]},
+        "reponse_seulement_a_la_fin": {"origine": fin["origine"],
+                                       "route": fin["route"],
+                                       "reponse": fin["reponse"],
+                                       "appel": False},
+    }
+
+
 def fusion() -> None:
     """Relit la mesure du front et tranche les juges qu'elle seule peut trancher.
 
@@ -274,6 +352,34 @@ def main() -> None:
         raise SystemExit("juges absents : publier d'abord (s29_flux_juges.py publier)")
     if "--fusion" in sys.argv:
         fusion()
+        return
+    if "--devine" in sys.argv:
+        moteur = Moteur(prof=None)
+        d = m7_devine(moteur)
+        (S29 / "devine.json").write_text(json.dumps(d, ensure_ascii=False, indent=2),
+                                         encoding="utf-8")
+        print("[M7] %d frappes | mediane %.2f ms | max %.2f ms -> %s"
+              % (d["frappes"], d["temps_par_frappe"]["mediane_ms"],
+                 d["premier_caractere_ms"], "TENU" if d["tenu"] else "ECHEC"), flush=True)
+        print("[M7] %d/%d frappes avec une question prevue | aucun appel : %d"
+              % (d["etapes_avec_question"], d["frappes"], d["appels_consommes"]), flush=True)
+        print("[M7] aucune reponse dans la devinette : %s"
+              % ("oui" if d["aucune_reponse_dans_la_devinette"] else "NON"), flush=True)
+        a = d["avec_la_reponse_provisoire"]
+        print("[M7] devinette + orange : mediane %.2f ms | max %.2f ms -> %s | "
+              "%d frappes avec une reponse provisoire | aucune a la fin : %s"
+              % (a["temps"]["mediane_ms"], a["premier_caractere_ms"],
+                 "TENU" if a["tenu"] else "ECHEC", a["n_frappes_avec_reponse"],
+                 "oui" if a["aucune_a_la_fin"] else "NON"), flush=True)
+        for e in d["exemples"]:
+            print("  %-38r -> %r | %r"
+                  % (e["frappe"], e["question"], e["suite"]), flush=True)
+        print("[M7] phrase complete : %r | reponse a la fin : %r (%s)"
+              % (d["phrase_complete"]["question"],
+                 d["reponse_seulement_a_la_fin"]["reponse"],
+                 d["reponse_seulement_a_la_fin"]["origine"]), flush=True)
+        print("[M7] hors memoire : %r -> %r"
+              % (d["hors_memoire"]["question"], d["hors_memoire"]["suite"]), flush=True)
         return
     juges = json.loads(JUGES.read_text(encoding="utf-8"))
     moteur = Moteur(prof=None)

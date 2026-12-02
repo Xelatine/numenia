@@ -364,6 +364,31 @@
       "appels": 0,
       "consomme": 0,
       "definition": "S31 V2/V3 : le corps (couches SVG, bouche RMS, clignement, balancement, origine en couleur) vit dans le front du canal. 0 appel publie."
+    },
+    "s31_canal": {
+      "appels": 20,
+      "consomme": 20,
+      "definition": "S31 : le canal vivant avec la voix et le corps a besoin du maitre quand le monde local refuse. Cette phase paie la demonstration dans le front (questions libres tapees, reponses archivees comme relais) : 20 appels, aucun pour une mesure."
+    },
+    "s31_createur": {
+      "appels": 12,
+      "consomme": 1,
+      "definition": "S31 : le commanditaire a demande des reponses courtes -- nom = Nyra, projet = Numenia, createur = Alex -- et le canal doit tourner pour le verifier ; s31_canal est a 20/20."
+    },
+    "s33_acquisition": {
+      "appels": 6,
+      "consomme": 0,
+      "definition": "S33 P2 : le metabolisme peut acheter UNE reponse par trou revenu >= 3 fois (1 appel relais par candidat, verifie avant archivage) ; 6 publies avant toute consolidation, 0 consomme a la publication."
+    },
+    "s33_scenario": {
+      "appels": 4,
+      "consomme": 3,
+      "definition": "S33 P6 : le scenario vivant du commanditaire -- 1 fait verifiable relaye au professeur, 1 fait faux, et 2 de marge ; publie avant le premier appel."
+    },
+    "s33_canal": {
+      "appels": 20,
+      "consomme": 3,
+      "definition": "S33 : le canal reste ouvert au commanditaire ; chaque appel du maitre est compte a cette phase. 20 publies avant usage, rien de cache."
     }
   },
   "autorisations": {
@@ -420,7 +445,12 @@
     "s30_chaine_bis": true,
     "s30_chaine_ter": true,
     "s31_voix": true,
-    "s31_corps": true
+    "s31_corps": true,
+    "s31_canal": true,
+    "s31_createur": true,
+    "s33_acquisition": true,
+    "s33_scenario": true,
+    "s33_canal": true
   },
   "calibration": {
     "C1": {
@@ -469,15 +499,15 @@
     }
   },
   "consommation": {
-    "appels": 4970,
-    "tokens_generes": 97378,
-    "tokens_prompt": 884022,
-    "secondes": 16215.64,
+    "appels": 4997,
+    "tokens_generes": 97755,
+    "tokens_prompt": 887088,
+    "secondes": 16361.04,
     "par_candidat": {
       "C1": {
-        "appels": 3070,
-        "tokens_generes": 79480,
-        "secondes": 13441.16
+        "appels": 3097,
+        "tokens_generes": 79857,
+        "secondes": 13586.56
       },
       "C2": {
         "appels": 947,
@@ -1890,6 +1920,151 @@
             "appels": 3070,
             "tokens_generes": 79480,
             "secondes": 13441.16
+          },
+          "C2": {
+            "appels": 947,
+            "tokens_generes": 4693,
+            "secondes": 1001.5
+          },
+          "Q0": {
+            "appels": 949,
+            "tokens_generes": 13181,
+            "secondes": 1732.31
+          }
+        }
+      }
+    },
+    {
+      "phase": "s31_canal",
+      "appels": 20,
+      "pourquoi": "S31 : le canal vivant avec la voix et le corps a besoin du maitre quand le monde local refuse. Cette phase paie la demonstration dans le front (questions libres tapees, reponses archivees comme relais) : 20 appels, aucun pour une mesure.",
+      "quand": "2026-12-02T18:17:22",
+      "consommation_au_moment_de_l_ajout": {
+        "appels": 4970,
+        "tokens_generes": 97378,
+        "tokens_prompt": 884022,
+        "secondes": 16215.64,
+        "par_candidat": {
+          "C1": {
+            "appels": 3070,
+            "tokens_generes": 79480,
+            "secondes": 13441.16
+          },
+          "C2": {
+            "appels": 947,
+            "tokens_generes": 4693,
+            "secondes": 1001.5
+          },
+          "Q0": {
+            "appels": 949,
+            "tokens_generes": 13181,
+            "secondes": 1732.31
+          }
+        }
+      }
+    },
+    {
+      "phase": "s31_createur",
+      "appels": 12,
+      "pourquoi": "S31 : le commanditaire a demande des reponses courtes -- nom = Nyra, projet = Numenia, createur = Alex -- et le canal doit tourner pour le verifier ; s31_canal est a 20/20.",
+      "quand": "2026-12-02T20:04:04",
+      "consommation_au_moment_de_l_ajout": {
+        "appels": 4990,
+        "tokens_generes": 97682,
+        "tokens_prompt": 886129,
+        "secondes": 16303.75,
+        "par_candidat": {
+          "C1": {
+            "appels": 3090,
+            "tokens_generes": 79784,
+            "secondes": 13529.27
+          },
+          "C2": {
+            "appels": 947,
+            "tokens_generes": 4693,
+            "secondes": 1001.5
+          },
+          "Q0": {
+            "appels": 949,
+            "tokens_generes": 13181,
+            "secondes": 1732.31
+          }
+        }
+      }
+    },
+    {
+      "phase": "s33_acquisition",
+      "appels": 6,
+      "pourquoi": "S33 P2 : le metabolisme peut acheter UNE reponse par trou revenu >= 3 fois (1 appel relais par candidat, verifie avant archivage) ; 6 publies avant toute consolidation, 0 consomme a la publication.",
+      "quand": "2026-12-02T20:58:27",
+      "consommation_au_moment_de_l_ajout": {
+        "appels": 4991,
+        "tokens_generes": 97690,
+        "tokens_prompt": 886261,
+        "secondes": 16305.02,
+        "par_candidat": {
+          "C1": {
+            "appels": 3091,
+            "tokens_generes": 79792,
+            "secondes": 13530.54
+          },
+          "C2": {
+            "appels": 947,
+            "tokens_generes": 4693,
+            "secondes": 1001.5
+          },
+          "Q0": {
+            "appels": 949,
+            "tokens_generes": 13181,
+            "secondes": 1732.31
+          }
+        }
+      }
+    },
+    {
+      "phase": "s33_scenario",
+      "appels": 4,
+      "pourquoi": "S33 P6 : le scenario vivant du commanditaire -- 1 fait verifiable relaye au professeur, 1 fait faux, et 2 de marge ; publie avant le premier appel.",
+      "quand": "2026-12-02T20:58:27",
+      "consommation_au_moment_de_l_ajout": {
+        "appels": 4991,
+        "tokens_generes": 97690,
+        "tokens_prompt": 886261,
+        "secondes": 16305.02,
+        "par_candidat": {
+          "C1": {
+            "appels": 3091,
+            "tokens_generes": 79792,
+            "secondes": 13530.54
+          },
+          "C2": {
+            "appels": 947,
+            "tokens_generes": 4693,
+            "secondes": 1001.5
+          },
+          "Q0": {
+            "appels": 949,
+            "tokens_generes": 13181,
+            "secondes": 1732.31
+          }
+        }
+      }
+    },
+    {
+      "phase": "s33_canal",
+      "appels": 20,
+      "pourquoi": "S33 : le canal reste ouvert au commanditaire ; chaque appel du maitre est compte a cette phase. 20 publies avant usage, rien de cache.",
+      "quand": "2026-12-02T20:58:27",
+      "consommation_au_moment_de_l_ajout": {
+        "appels": 4991,
+        "tokens_generes": 97690,
+        "tokens_prompt": 886261,
+        "secondes": 16305.02,
+        "par_candidat": {
+          "C1": {
+            "appels": 3091,
+            "tokens_generes": 79792,
+            "secondes": 13530.54
           },
           "C2": {
             "appels": 947,

@@ -66,7 +66,12 @@ def charger_relais() -> dict[tuple[str, str], dict]:
     if not RELAIS.exists():
         return {}
     blob = charger(RELAIS)
-    return {(norm(r["question"]), norm(r["fiche"])): r for r in blob["reponses"]}
+    # S31 : une entree peut etre REVOQUEE -- une reponse que le monde a cesse
+    # de tenir (ici une identite inventee sous une consigne perimee). Elle
+    # reste dans l'archive, on ne l'efface pas, mais elle ne repond plus :
+    # rejouer un texte revoque serait parler sur un texte efface.
+    return {(norm(r["question"]), norm(r["fiche"])): r for r in blob["reponses"]
+            if not r.get("revoque")}
 
 
 def _relais_blob() -> dict:

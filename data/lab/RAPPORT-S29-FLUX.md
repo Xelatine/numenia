@@ -220,10 +220,114 @@ envoient la phrase, comme en S29.
   `Moteur` (local → table étendue → robinet), serveur SSE, front (cadence,
   états, reculs, témoin, `?tenir=1`).
 - `scripts/lab/s29_flux_juges.py` — les juges et la phase, avant dépense.
-- `scripts/lab/s29_flux_mesure.py` — M1 à M6 + `--fusion`.
+- `scripts/lab/s29_flux_mesure.py` — M1 à M6 + `--fusion`, et M7 + `--devine`.
 - `scripts/lab/s29_flux_http.py` — la sonde HTTP/SSE du front réel.
 - `scripts/lab/s25_barriere.py` — `Prof.flux` (stream=True, compté une fois).
 - `data/lab/s29/juges-flux.json`, `flux.json`, `flux-http.json`,
   `flux-server.log`.
 - `data/lab/s28/defauts-instrument.json` — défauts 9, 10, 11.
 - `mycelia/data/lab/s29/capture-{1-frappe,2-flux-maitre,3-gel}.png`.
+- `data/lab/s29/devine.json` — M7, la devinette mesuree.
+
+---
+
+## 12. Correction du commanditaire — deviner, pas repondre
+
+Le defaut, dit par le commanditaire : la zone precoce **repondait a ce qui etait
+deja tape**. « Quelle est la capitale de Orvjorcel » affichait « Aldren » pendant
+la frappe. Or ce qu'il faut deviner, c'est la phrase qui vient ; la reponse, elle,
+n'arrive qu'a la fin.
+
+### Ce qui a change
+
+- `Devineur` (dans `s29_flux.py`) : deux lectures des 2 218 questions a attribut,
+  publiees separement — la **memoire** (les questions qui commencent comme la
+  votre, classees par plus court reste puis vraisemblance du tour de phrase) et
+  les **mots** (bigrammes/trigrammes, faisceau de 3, mot de fin compris pour
+  eviter les boucles). Il ne lit aucune reponse : les triplets ne lui donnent
+  que des questions.
+- `/api/ecoute` ne transporte plus aucune reponse : les candidates sortent par
+  identite et score, `c.pop("reponse")` est explicite dans le handler.
+- Le front : la zone dit « je devine ce que vous allez dire » et affiche le tape
+  (gris) suivi de la suite devinee (italique), plus la question prevue et deux
+  autres suites. Une note dit : « aucune reponse ici ».
+- L'envoi n'est plus declenche par une pause de 800 ms : seuls la phrase
+  terminee (`? ! .`) et Entree envoient. `?tenir=1` fait meme attendre le bouton
+  Forcer. Tant que la phrase n'est pas finie, Numenia devine.
+- Deux corrections de mesure : la fin de question est un mot du modele (sans
+  elle le faisceau bouclait : « ... la langue de ... la langue de »), et
+  `gc.collect()` au demarrage — la premiere frappe payait le ramassage des
+  10 800 triplets charges (93,7 ms contre 1,2 ms ensuite).
+
+### Le code couleur demande
+
+| couleur | ce qu'elle dit | ou |
+|---|---|---|
+| **vert** `#2ea043` | la devinette : la suite de votre phrase, en italique | zone « je devine » |
+| **orange** `#e3a008` | la **reponse a la devinette** : provisoire, elle change si la devinette change | sous la devinette |
+| **blanc** `#e6edf3` | la **reponse officielle**, inchangee | la carte, apres la phrase finie |
+
+L'orange ne repond pas a ce qui est deja tape : il repond a la question que la
+devinette propose, et il disparait des que la phrase est finie (plus rien a
+deviner) — la reponse officielle prend alors la place. Il ne s'affiche que si la
+question devinee est un **triplet candidat** (deja passe par la classe d'attribut
+et l'entite) : interroger la table au meilleur score rendait des listes de
+reformulations (« 1. Quelle est la capitale d'Osmor ? 2. ... »), ce n'est pas une
+reponse, c'est du bruit. Sur la phrase d'essai, l'orange apparait 8 fois sur 37
+frappes (a partir de « Or »), et jamais a la fin.
+
+### Mesure M7 (`--devine`, `data/lab/s29/devine.json`)
+
+| | |
+|---|---|
+| frappes mesurees | 37 (la phrase entiere, caractere par caractere) |
+| devinette, mediane | **1,20 ms** |
+| devinette, max | **4,19 ms** (juge < 100 ms : tenu) |
+| frappes avec une question prevue | 37/37 |
+| appels au professeur | **0** |
+| reponse dans la devinette | **aucune** |
+| devinette + orange, mediane | **1,04 ms** |
+| devinette + orange, max | **3,06 ms** |
+
+La devinette se resserre toute seule : `Quelle est la capital` → « capitale
+d'osmor » ; `...de Orv` → **orvjorcel** (et deux autres villes en alternatives) ;
+phrase complete → la question exacte, plus rien a deviner. Hors memoire
+(« Raconte-moi l'histoire de la ville de Brezane »), le faisceau propose
+« brezane appelee durmor », avec « brezane appelee zanmor » en alternative.
+La reponse n'existe qu'a la fin : `local()` rend `Aldren` (TRIPLET), 0 appel.
+
+### Verifie dans le navigateur
+
+Frappe « Quelle est la capitale de Orv » : zone precoce = « Quelle est la
+capitale de *orvjorcel* », « question prevue : quelle est la capitale de
+orvjorcel », alternatives « orvulmkel », « orvbarcel », **0 carte de reponse**.
+L'orange s'affiche : « reponse a la devinette · provisoire : « Aldren » », en
+`rgb(227, 160, 8)`. La devinette est en `rgb(46, 160, 67)`.
+
+Puis la phrase finie et Forcer : l'orange s'efface (chaine vide), une carte
+apparait, etiquettes `TRIPLET`, `route · copie-sens-etendu`, `local · 0 appel`,
+`1er caractere · 2 ms` ; le texte sort caractere par caractere en blanc classique
+(`rgb(230, 237, 243)`) et se termine « Aldren », `gele a 2 ms · 0 appel`.
+
+Limite de methode : dans l'onglet d'automatisation (arriere-plan), Chromium
+ralentit les minuteurs, donc la cadence d'ecriture y parait lente ; ce n'est pas
+le canal — le serveur produit le premier caractere en 1-2 ms.
+
+### Limite, dite
+
+Le budget publie de la phase `s29_flux` est **epuise : 14/14**. `Prof.__init__`
+apelle `exiger(phase)` : le serveur avec professeur ne demarrait plus, et aucun
+appel supplementaire n'etait possible sans une phase nouvelle.
+
+Sur demande, la phase **`s30_demo` a ete publiee avant tout appel**
+(`scripts/lab/s30_demo_phase.py`, 12 appels, definition ecrite : « la
+demonstration du canal avec le maitre, questions libres, tout archive »), et
+`s29_flux.py` prend maintenant `--phase` pour tourner sous cette phase. Un appel
+de controle a ete fait : le maitre repond, 1 appel consomme sur 12.
+
+Sa reponse, elle, montre pourquoi le code couleur sert : « Un triplet dans
+Numenia est un groupe de trois elements qui, places cote a cote, declenchent un
+effet special. » C'est **faux** — le maitre ne sait pas ce qu'est Numenia — et
+c'est exactement ce que le blanc doit rendre visible : la reponse officielle
+n'est pas forcement la bonne, elle est celle de Numenia ou, a defaut, celle du
+prof, et l'etiquette `RELAIS` dit laquelle.

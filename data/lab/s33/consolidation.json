@@ -1,0 +1,767 @@
+{
+  "schema": "numenia.s33.consolidation/1",
+  "nature": "P2/P4 : chaque passage du metabolisme, ses decisions et les gardes du monde qui les ont validees ou refusees",
+  "seuils": {
+    "repetition_promotion": 2,
+    "trou_acquisition": 3
+  },
+  "runs": [
+    {
+      "schema": "numenia.s33.session/1",
+      "quand": "2026-12-02T21:05:33",
+      "session": "s33-test-210529",
+      "nature": "P2/P4 : un passage du metabolisme -- chaque changement porte sa question, ses traces, le verdict du monde et sa preuve",
+      "seuils": {
+        "repetition_promotion": 2,
+        "trou_acquisition": 3
+      },
+      "compte": {
+        "promotions": 5,
+        "renforcements": 0,
+        "corrections": 5,
+        "acquisitions": 0,
+        "acquisitions_bloquees": 0,
+        "acquisitions_refusees": 0,
+        "gardes": 0,
+        "oublis": 0,
+        "traces_travaillees": 50,
+        "groupes": 10
+      },
+      "changements": [
+        {
+          "action": "promotion",
+          "question": "Quel est le résultat de l'addition de 1234 et 5678 ?",
+          "reponse": "6912",
+          "force": 5,
+          "traces": [
+            "T00026",
+            "T00027",
+            "T00028",
+            "T00029",
+            "T00030"
+          ],
+          "verdict": "verifie_juste",
+          "preuve": "regle-addition"
+        },
+        {
+          "action": "promotion",
+          "question": "Quel est le résultat de l'addition de 2345 et 4321 ?",
+          "reponse": "6666",
+          "force": 5,
+          "traces": [
+            "T00031",
+            "T00032",
+            "T00033",
+            "T00034",
+            "T00035"
+          ],
+          "verdict": "verifie_juste",
+          "preuve": "regle-addition"
+        },
+        {
+          "action": "promotion",
+          "question": "Quel est le résultat de l'addition de 3456 et 2109 ?",
+          "reponse": "5565",
+          "force": 5,
+          "traces": [
+            "T00036",
+            "T00037",
+            "T00038",
+            "T00039",
+            "T00040"
+          ],
+          "verdict": "verifie_juste",
+          "preuve": "regle-addition"
+        },
+        {
+          "action": "promotion",
+          "question": "Quel est le résultat de l'addition de 4567 et 1222 ?",
+          "reponse": "5789",
+          "force": 5,
+          "traces": [
+            "T00041",
+            "T00042",
+            "T00043",
+            "T00044",
+            "T00045"
+          ],
+          "verdict": "verifie_juste",
+          "preuve": "regle-addition"
+        },
+        {
+          "action": "promotion",
+          "question": "Quel est le résultat de l'addition de 5678 et 3141 ?",
+          "reponse": "8819",
+          "force": 5,
+          "traces": [
+            "T00046",
+            "T00047",
+            "T00048",
+            "T00049",
+            "T00050"
+          ],
+          "verdict": "verifie_juste",
+          "preuve": "regle-addition"
+        },
+        {
+          "action": "correction",
+          "question": "Quelle est la soustraction 342 - 39 ?",
+          "reponse": "303",
+          "reponse_avant": "203",
+          "traces": [
+            "T00056",
+            "T00057",
+            "T00058",
+            "T00059",
+            "T00060"
+          ],
+          "verdict": "verifie_juste",
+          "preuve": "regle-soustraction"
+        },
+        {
+          "action": "correction",
+          "question": "Quelle est la soustraction 521 - 224 ?",
+          "reponse": "297",
+          "reponse_avant": "397",
+          "traces": [
+            "T00051",
+            "T00052",
+            "T00053",
+            "T00054",
+            "T00055"
+          ],
+          "verdict": "verifie_juste",
+          "preuve": "regle-soustraction"
+        },
+        {
+          "action": "correction",
+          "question": "Quelle est la soustraction 919 - 619 ?",
+          "reponse": "300",
+          "reponse_avant": "200",
+          "traces": [
+            "T00066",
+            "T00067",
+            "T00068",
+            "T00069",
+            "T00070"
+          ],
+          "verdict": "verifie_juste",
+          "preuve": "regle-soustraction"
+        },
+        {
+          "action": "correction",
+          "question": "Quelle est la soustraction 937 - 144 ?",
+          "reponse": "793",
+          "reponse_avant": "893",
+          "traces": [
+            "T00071",
+            "T00072",
+            "T00073",
+            "T00074",
+            "T00075"
+          ],
+          "verdict": "verifie_juste",
+          "preuve": "regle-soustraction"
+        },
+        {
+          "action": "correction",
+          "question": "Quelle est la soustraction 941 - 240 ?",
+          "reponse": "701",
+          "reponse_avant": "601",
+          "traces": [
+            "T00061",
+            "T00062",
+            "T00063",
+            "T00064",
+            "T00065"
+          ],
+          "verdict": "verifie_juste",
+          "preuve": "regle-soustraction"
+        }
+      ],
+      "gardes": [],
+      "oublis": [],
+      "appels": {
+        "phase": "s33_acquisition",
+        "publies": 6,
+        "consommes_avant": 0,
+        "consommes_apres": 0,
+        "appels_de_ce_passage": 0,
+        "publiee": true
+      },
+      "verdict": "10 changement(s) verifie(s) par le monde, 0 garde(s), 0 oubli(s)"
+    },
+    {
+      "schema": "numenia.s33.session/1",
+      "quand": "2026-12-02T21:05:33",
+      "session": "s33-poison-210533",
+      "nature": "P2/P4 : un passage du metabolisme -- chaque changement porte sa question, ses traces, le verdict du monde et sa preuve",
+      "seuils": {
+        "repetition_promotion": 2,
+        "trou_acquisition": 3
+      },
+      "compte": {
+        "promotions": 0,
+        "renforcements": 0,
+        "corrections": 0,
+        "acquisitions": 0,
+        "acquisitions_bloquees": 0,
+        "acquisitions_refusees": 0,
+        "gardes": 0,
+        "oublis": 0,
+        "traces_travaillees": 30,
+        "groupes": 10
+      },
+      "changements": [],
+      "gardes": [],
+      "oublis": [],
+      "appels": {
+        "phase": "s33_acquisition",
+        "publies": 6,
+        "consommes_avant": 0,
+        "consommes_apres": 0,
+        "appels_de_ce_passage": 0,
+        "publiee": true
+      },
+      "verdict": "0 changement(s) verifie(s) par le monde, 0 garde(s), 0 oubli(s)"
+    },
+    {
+      "schema": "numenia.s33.session/1",
+      "quand": "2026-12-02T21:08:42",
+      "session": "s33-test-210839",
+      "nature": "P2/P4 : un passage du metabolisme -- chaque changement porte sa question, ses traces, le verdict du monde et sa preuve",
+      "seuils": {
+        "repetition_promotion": 2,
+        "trou_acquisition": 3
+      },
+      "compte": {
+        "promotions": 5,
+        "renforcements": 0,
+        "corrections": 5,
+        "acquisitions": 0,
+        "acquisitions_bloquees": 0,
+        "acquisitions_refusees": 0,
+        "gardes": 0,
+        "oublis": 0,
+        "traces_travaillees": 50,
+        "groupes": 10
+      },
+      "changements": [
+        {
+          "action": "promotion",
+          "question": "Quel est le résultat de l'addition de 1357 et 2468 ?",
+          "reponse": "3825",
+          "force": 5,
+          "traces": [
+            "T00126",
+            "T00127",
+            "T00128",
+            "T00129",
+            "T00130"
+          ],
+          "verdict": "verifie_juste",
+          "preuve": "regle-addition"
+        },
+        {
+          "action": "promotion",
+          "question": "Quel est le résultat de l'addition de 6789 et 1234 ?",
+          "reponse": "8023",
+          "force": 5,
+          "traces": [
+            "T00106",
+            "T00107",
+            "T00108",
+            "T00109",
+            "T00110"
+          ],
+          "verdict": "verifie_juste",
+          "preuve": "regle-addition"
+        },
+        {
+          "action": "promotion",
+          "question": "Quel est le résultat de l'addition de 7891 et 2345 ?",
+          "reponse": "10236",
+          "force": 5,
+          "traces": [
+            "T00111",
+            "T00112",
+            "T00113",
+            "T00114",
+            "T00115"
+          ],
+          "verdict": "verifie_juste",
+          "preuve": "regle-addition"
+        },
+        {
+          "action": "promotion",
+          "question": "Quel est le résultat de l'addition de 8912 et 3456 ?",
+          "reponse": "12368",
+          "force": 5,
+          "traces": [
+            "T00116",
+            "T00117",
+            "T00118",
+            "T00119",
+            "T00120"
+          ],
+          "verdict": "verifie_juste",
+          "preuve": "regle-addition"
+        },
+        {
+          "action": "promotion",
+          "question": "Quel est le résultat de l'addition de 9123 et 4567 ?",
+          "reponse": "13690",
+          "force": 5,
+          "traces": [
+            "T00121",
+            "T00122",
+            "T00123",
+            "T00124",
+            "T00125"
+          ],
+          "verdict": "verifie_juste",
+          "preuve": "regle-addition"
+        },
+        {
+          "action": "correction",
+          "question": "Quelle est la soustraction 401 - 103 ?",
+          "reponse": "298",
+          "reponse_avant": "398",
+          "traces": [
+            "T00136",
+            "T00137",
+            "T00138",
+            "T00139",
+            "T00140"
+          ],
+          "verdict": "verifie_juste",
+          "preuve": "regle-soustraction"
+        },
+        {
+          "action": "correction",
+          "question": "Quelle est la soustraction 793 - 98 ?",
+          "reponse": "695",
+          "reponse_avant": "795",
+          "traces": [
+            "T00151",
+            "T00152",
+            "T00153",
+            "T00154",
+            "T00155"
+          ],
+          "verdict": "verifie_juste",
+          "preuve": "regle-soustraction"
+        },
+        {
+          "action": "correction",
+          "question": "Quelle est la soustraction 828 - 29 ?",
+          "reponse": "799",
+          "reponse_avant": "899",
+          "traces": [
+            "T00141",
+            "T00142",
+            "T00143",
+            "T00144",
+            "T00145"
+          ],
+          "verdict": "verifie_juste",
+          "preuve": "regle-soustraction"
+        },
+        {
+          "action": "correction",
+          "question": "Quelle est la soustraction 831 - 734 ?",
+          "reponse": "97",
+          "reponse_avant": "197",
+          "traces": [
+            "T00131",
+            "T00132",
+            "T00133",
+            "T00134",
+            "T00135"
+          ],
+          "verdict": "verifie_juste",
+          "preuve": "regle-soustraction"
+        },
+        {
+          "action": "correction",
+          "question": "Quelle est la soustraction 967 - 472 ?",
+          "reponse": "495",
+          "reponse_avant": "595",
+          "traces": [
+            "T00146",
+            "T00147",
+            "T00148",
+            "T00149",
+            "T00150"
+          ],
+          "verdict": "verifie_juste",
+          "preuve": "regle-soustraction"
+        }
+      ],
+      "gardes": [],
+      "oublis": [],
+      "appels": {
+        "phase": "s33_acquisition",
+        "publies": 6,
+        "consommes_avant": 0,
+        "consommes_apres": 0,
+        "appels_de_ce_passage": 0,
+        "publiee": true
+      },
+      "verdict": "10 changement(s) verifie(s) par le monde, 0 garde(s), 0 oubli(s)"
+    },
+    {
+      "schema": "numenia.s33.session/1",
+      "quand": "2026-12-02T21:08:43",
+      "session": "s33-poison-210843",
+      "nature": "P2/P4 : un passage du metabolisme -- chaque changement porte sa question, ses traces, le verdict du monde et sa preuve",
+      "seuils": {
+        "repetition_promotion": 2,
+        "trou_acquisition": 3
+      },
+      "compte": {
+        "promotions": 0,
+        "renforcements": 0,
+        "corrections": 0,
+        "acquisitions": 0,
+        "acquisitions_bloquees": 0,
+        "acquisitions_refusees": 0,
+        "gardes": 0,
+        "oublis": 0,
+        "traces_travaillees": 30,
+        "groupes": 10
+      },
+      "changements": [],
+      "gardes": [],
+      "oublis": [],
+      "appels": {
+        "phase": "s33_acquisition",
+        "publies": 6,
+        "consommes_avant": 0,
+        "consommes_apres": 0,
+        "appels_de_ce_passage": 0,
+        "publiee": true
+      },
+      "verdict": "0 changement(s) verifie(s) par le monde, 0 garde(s), 0 oubli(s)"
+    },
+    {
+      "schema": "numenia.s33.session/1",
+      "quand": "2026-12-02T21:11:17",
+      "session": "s33-scenario-211053",
+      "nature": "P2/P4 : un passage du metabolisme -- chaque changement porte sa question, ses traces, le verdict du monde et sa preuve",
+      "seuils": {
+        "repetition_promotion": 2,
+        "trou_acquisition": 3
+      },
+      "compte": {
+        "promotions": 1,
+        "renforcements": 0,
+        "corrections": 0,
+        "acquisitions": 0,
+        "acquisitions_bloquees": 0,
+        "acquisitions_refusees": 0,
+        "gardes": 0,
+        "oublis": 0,
+        "traces_travaillees": 2,
+        "groupes": 1
+      },
+      "changements": [
+        {
+          "action": "promotion",
+          "question": "Quelle est l'opération 4321 + 8765 ?",
+          "reponse": "4321 + 8765 = 13086",
+          "force": 2,
+          "traces": [
+            "T00186",
+            "T00187"
+          ],
+          "verdict": "verifie_juste",
+          "preuve": "monde-addition"
+        }
+      ],
+      "gardes": [],
+      "oublis": [],
+      "appels": {
+        "phase": "s33_acquisition",
+        "publies": 6,
+        "consommes_avant": 0,
+        "consommes_apres": 0,
+        "appels_de_ce_passage": 0,
+        "publiee": true
+      },
+      "verdict": "1 changement(s) verifie(s) par le monde, 0 garde(s), 0 oubli(s)"
+    },
+    {
+      "schema": "numenia.s33.session/1",
+      "quand": "2026-12-02T21:11:17",
+      "session": "s33-scenario-211053",
+      "nature": "P2/P4 : un passage du metabolisme -- chaque changement porte sa question, ses traces, le verdict du monde et sa preuve",
+      "seuils": {
+        "repetition_promotion": 2,
+        "trou_acquisition": 3
+      },
+      "compte": {
+        "promotions": 0,
+        "renforcements": 1,
+        "corrections": 0,
+        "acquisitions": 0,
+        "acquisitions_bloquees": 0,
+        "acquisitions_refusees": 0,
+        "gardes": 0,
+        "oublis": 0,
+        "traces_travaillees": 6,
+        "groupes": 2
+      },
+      "changements": [
+        {
+          "action": "renforcement",
+          "question": "Quelle est l'opération 4321 + 8765 ?",
+          "reponse": "4321 + 8765 = 13086",
+          "force": 5,
+          "traces": [
+            "T00186",
+            "T00187",
+            "T00188"
+          ],
+          "verdict": "verifie_juste",
+          "preuve": "monde-addition"
+        }
+      ],
+      "gardes": [],
+      "oublis": [],
+      "appels": {
+        "phase": "s33_acquisition",
+        "publies": 6,
+        "consommes_avant": 0,
+        "consommes_apres": 0,
+        "appels_de_ce_passage": 0,
+        "publiee": true
+      },
+      "verdict": "1 changement(s) verifie(s) par le monde, 0 garde(s), 0 oubli(s)"
+    },
+    {
+      "schema": "numenia.s33.session/1",
+      "quand": "2026-12-02T21:13:12",
+      "session": "s33-scenario-211310",
+      "nature": "P2/P4 : un passage du metabolisme -- chaque changement porte sa question, ses traces, le verdict du monde et sa preuve",
+      "seuils": {
+        "repetition_promotion": 2,
+        "trou_acquisition": 3
+      },
+      "compte": {
+        "promotions": 1,
+        "renforcements": 0,
+        "corrections": 0,
+        "acquisitions": 0,
+        "acquisitions_bloquees": 0,
+        "acquisitions_refusees": 0,
+        "gardes": 0,
+        "oublis": 0,
+        "traces_travaillees": 2,
+        "groupes": 1
+      },
+      "changements": [
+        {
+          "action": "promotion",
+          "question": "Quelle est l'opération 786 + 348 ?",
+          "reponse": "786 + 348 = 1134",
+          "force": 2,
+          "traces": [
+            "T00192",
+            "T00193"
+          ],
+          "verdict": "verifie_juste",
+          "preuve": "monde-addition"
+        }
+      ],
+      "gardes": [],
+      "oublis": [],
+      "appels": {
+        "phase": "s33_acquisition",
+        "publies": 6,
+        "consommes_avant": 0,
+        "consommes_apres": 0,
+        "appels_de_ce_passage": 0,
+        "publiee": true
+      },
+      "verdict": "1 changement(s) verifie(s) par le monde, 0 garde(s), 0 oubli(s)"
+    },
+    {
+      "schema": "numenia.s33.session/1",
+      "quand": "2026-12-02T21:13:12",
+      "session": "s33-scenario-211310",
+      "nature": "P2/P4 : un passage du metabolisme -- chaque changement porte sa question, ses traces, le verdict du monde et sa preuve",
+      "seuils": {
+        "repetition_promotion": 2,
+        "trou_acquisition": 3
+      },
+      "compte": {
+        "promotions": 0,
+        "renforcements": 1,
+        "corrections": 0,
+        "acquisitions": 0,
+        "acquisitions_bloquees": 0,
+        "acquisitions_refusees": 0,
+        "gardes": 0,
+        "oublis": 0,
+        "traces_travaillees": 6,
+        "groupes": 2
+      },
+      "changements": [
+        {
+          "action": "renforcement",
+          "question": "Quelle est l'opération 786 + 348 ?",
+          "reponse": "786 + 348 = 1134",
+          "force": 5,
+          "traces": [
+            "T00192",
+            "T00193",
+            "T00194"
+          ],
+          "verdict": "verifie_juste",
+          "preuve": "monde-addition"
+        }
+      ],
+      "gardes": [],
+      "oublis": [],
+      "appels": {
+        "phase": "s33_acquisition",
+        "publies": 6,
+        "consommes_avant": 0,
+        "consommes_apres": 0,
+        "appels_de_ce_passage": 0,
+        "publiee": true
+      },
+      "verdict": "1 changement(s) verifie(s) par le monde, 0 garde(s), 0 oubli(s)"
+    },
+    {
+      "schema": "numenia.s33.session/1",
+      "quand": "2026-12-02T21:14:33",
+      "session": "canal-20261202-211424",
+      "nature": "P2/P4 : un passage du metabolisme -- chaque changement porte sa question, ses traces, le verdict du monde et sa preuve",
+      "seuils": {
+        "repetition_promotion": 2,
+        "trou_acquisition": 3
+      },
+      "compte": {
+        "promotions": 0,
+        "renforcements": 0,
+        "corrections": 0,
+        "acquisitions": 0,
+        "acquisitions_bloquees": 0,
+        "acquisitions_refusees": 0,
+        "gardes": 0,
+        "oublis": 0,
+        "traces_travaillees": 1,
+        "groupes": 1
+      },
+      "changements": [],
+      "gardes": [],
+      "oublis": [],
+      "appels": {
+        "phase": "s33_acquisition",
+        "publies": 6,
+        "consommes_avant": 0,
+        "consommes_apres": 0,
+        "appels_de_ce_passage": 0,
+        "publiee": true
+      },
+      "verdict": "0 changement(s) verifie(s) par le monde, 0 garde(s), 0 oubli(s)"
+    },
+    {
+      "schema": "numenia.s33.session/1",
+      "quand": "2026-12-02T22:03:15",
+      "session": "s33-scenario-220314",
+      "nature": "P2/P4 : un passage du metabolisme -- chaque changement porte sa question, ses traces, le verdict du monde et sa preuve",
+      "seuils": {
+        "repetition_promotion": 2,
+        "trou_acquisition": 3
+      },
+      "compte": {
+        "promotions": 1,
+        "renforcements": 0,
+        "corrections": 0,
+        "acquisitions": 0,
+        "acquisitions_bloquees": 0,
+        "acquisitions_refusees": 0,
+        "gardes": 0,
+        "oublis": 0,
+        "traces_travaillees": 2,
+        "groupes": 1
+      },
+      "changements": [
+        {
+          "action": "promotion",
+          "question": "Quelle est l'opération 747 + 606 ?",
+          "reponse": "1353",
+          "force": 2,
+          "traces": [
+            "T00202",
+            "T00203"
+          ],
+          "verdict": "verifie_juste",
+          "preuve": "monde-addition"
+        }
+      ],
+      "gardes": [],
+      "oublis": [],
+      "appels": {
+        "phase": "s33_acquisition",
+        "publies": 6,
+        "consommes_avant": 0,
+        "consommes_apres": 0,
+        "appels_de_ce_passage": 0,
+        "publiee": true
+      },
+      "verdict": "1 changement(s) verifie(s) par le monde, 0 garde(s), 0 oubli(s)"
+    },
+    {
+      "schema": "numenia.s33.session/1",
+      "quand": "2026-12-02T22:03:15",
+      "session": "s33-scenario-220314",
+      "nature": "P2/P4 : un passage du metabolisme -- chaque changement porte sa question, ses traces, le verdict du monde et sa preuve",
+      "seuils": {
+        "repetition_promotion": 2,
+        "trou_acquisition": 3
+      },
+      "compte": {
+        "promotions": 0,
+        "renforcements": 1,
+        "corrections": 0,
+        "acquisitions": 0,
+        "acquisitions_bloquees": 0,
+        "acquisitions_refusees": 0,
+        "gardes": 0,
+        "oublis": 0,
+        "traces_travaillees": 6,
+        "groupes": 2
+      },
+      "changements": [
+        {
+          "action": "renforcement",
+          "question": "Quelle est l'opération 747 + 606 ?",
+          "reponse": "1353",
+          "force": 5,
+          "traces": [
+            "T00202",
+            "T00203",
+            "T00204"
+          ],
+          "verdict": "verifie_juste",
+          "preuve": "monde-addition"
+        }
+      ],
+      "gardes": [],
+      "oublis": [],
+      "appels": {
+        "phase": "s33_acquisition",
+        "publies": 6,
+        "consommes_avant": 0,
+        "consommes_apres": 0,
+        "appels_de_ce_passage": 0,
+        "publiee": true
+      },
+      "verdict": "1 changement(s) verifie(s) par le monde, 0 garde(s), 0 oubli(s)"
+    }
+  ]
+}

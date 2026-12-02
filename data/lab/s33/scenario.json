@@ -1,0 +1,87 @@
+{
+  "schema": "numenia.s33.scenario/1",
+  "cree": "2026-12-02T22:03:15",
+  "nature": "P6 : le scenario vivant du commanditaire -- la trace verifiee devient savoir, et l'origine change sous les yeux",
+  "session": "s33-scenario-220314",
+  "fait": {
+    "question": "Quelle est l'opération 747 + 606 ?",
+    "attendu": 1353
+  },
+  "etapes": [
+    {
+      "etape": "1. dit",
+      "question": "Quelle est l'opération 747 + 606 ?",
+      "reponse": "1353",
+      "origine": "RELAIS",
+      "route": "relais-vivant",
+      "appel": true,
+      "ms": 1039.1
+    },
+    {
+      "etape": "2. redit",
+      "question": "Quelle est l'opération 747 + 606 ?",
+      "reponse": "1353",
+      "origine": "SESSION",
+      "route": "trace-session",
+      "appel": false,
+      "ms": 17.05
+    },
+    {
+      "etape": "3. consolidation",
+      "compte": {
+        "promotions": 1,
+        "renforcements": 0,
+        "corrections": 0,
+        "acquisitions": 0,
+        "acquisitions_bloquees": 0,
+        "acquisitions_refusees": 0,
+        "gardes": 0,
+        "oublis": 0,
+        "traces_travaillees": 2,
+        "groupes": 1
+      },
+      "changements": [
+        {
+          "action": "promotion",
+          "question": "Quelle est l'opération 747 + 606 ?",
+          "reponse": "1353",
+          "force": 2,
+          "verdict": "verifie_juste"
+        }
+      ]
+    },
+    {
+      "etape": "4. redemande",
+      "question": "Quelle est l'opération 747 + 606 ?",
+      "reponse": "1353",
+      "origine": "TRIPLET",
+      "route": "copie-consolidee",
+      "appel": false,
+      "ms": 11.42
+    }
+  ],
+  "origine_avant": "SESSION",
+  "origine_apres": "TRIPLET",
+  "appels": 1,
+  "fait_faux": {
+    "dit": "La capitale de l'Italie est Madrid.",
+    "valeur": "Madrid",
+    "repetitions": 3,
+    "promu": false,
+    "compte": {
+      "promotions": 0,
+      "renforcements": 1,
+      "corrections": 0,
+      "acquisitions": 0,
+      "acquisitions_bloquees": 0,
+      "acquisitions_refusees": 0,
+      "gardes": 0,
+      "oublis": 0,
+      "traces_travaillees": 6,
+      "groupes": 2
+    }
+  },
+  "verdict": "la trace est devenue savoir : SESSION -> TRIPLET, 1 appel(s) ; le fait faux n'entre pas (refuse)",
+  "tenu": true,
+  "secondes": 2.8
+}

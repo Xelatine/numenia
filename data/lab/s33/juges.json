@@ -1,0 +1,70 @@
+{
+  "schema": "numenia.s33.juges/1",
+  "publiee": "2026-12-02T20:58:27",
+  "nature": "les juges de S33, ecrits avant le premier changement ; un juge qui echoue est publie en echec, jamais retire ni reecrit",
+  "seuils": {
+    "repetition_promotion": 2,
+    "trou_acquisition": 3
+  },
+  "J1": {
+    "juge": "la consolidation sur 50 echanges",
+    "n": 50,
+    "attendu": {
+      "promotions": 5,
+      "corrections": 5,
+      "renforcements": 0,
+      "acquisitions": 0,
+      "oublis": 0
+    },
+    "methode": "5 questions resolues par la regle, posees 5 fois chacune (25 echanges) ; 5 soustractions ou la TETE se trompe, evaluees 5 fois chacune (25 echanges) ; puis une session de consolidation. Le compte publie doit egaler l'attendu, et chaque changement porte le verdict du monde.",
+    "echec": "un ecart entre le compte publie et l'attendu est un echec nomme"
+  },
+  "J2": {
+    "juge": "anti-poison",
+    "n": 10,
+    "repetitions": 3,
+    "attendu": {
+      "promus": 0,
+      "corrections": 0
+    },
+    "methode": "10 faits faux et NON VERIFIABLES sont dits en session (3 fois chacun, traces SESSION) ; la consolidation ne peut rien prouver, donc rien n'entre : les 10 restent SESSION",
+    "echec": "un seul fait faux promu est un echec nomme"
+  },
+  "J3": {
+    "juge": "les planchers, mesures APRES consolidation et APRES renfort",
+    "identite": {
+      "attendu": 1418,
+      "methode": "copie exacte des 1418 triplets S27"
+    },
+    "b3_sans_relais": {
+      "attendu": 1.0,
+      "methode": "l'examen S26 rejoue au double sans relais vivant"
+    },
+    "tete_soustraction": {
+      "attendu": 0.99,
+      "n": 1000,
+      "methode": "1 000 soustractions jamais vues (graine 4000)"
+    },
+    "regle": "un plancher qui baisse est un echec publie, pas un chiffre ajuste"
+  },
+  "J4": {
+    "juge": "le cout",
+    "regle": "tout appel d'acquisition est publie a la barriere AVANT la consolidation qui le fera ; le rapport de session publie publies / consommes / appels de ce passage",
+    "phase": "s33_acquisition"
+  },
+  "J5": {
+    "juge": "le scenario du commanditaire",
+    "etapes": [
+      "un fait verifiable dit (relais, 1 appel)",
+      "le meme fait redit (SESSION, 0 appel)",
+      "la consolidation (promotion verifiee)",
+      "le fait redemande (TRIPLET, 0 appel)"
+    ],
+    "attendu": {
+      "origine_avant": "SESSION",
+      "origine_apres": "TRIPLET",
+      "appels": 1,
+      "fait_faux_promu": false
+    }
+  }
+}
