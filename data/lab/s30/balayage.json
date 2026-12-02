@@ -1,0 +1,106 @@
+{
+  "schema": "numenia.s30.balayage/1",
+  "cree": "2026-12-02T15:51:09",
+  "nature": "H1 : le monde recalcule tout triplet a meta verifiable et corrige l'archive AVANT qu'elle ne serve ; aucune correction n'efface l'ancien texte",
+  "blanc": false,
+  "sources": [
+    {
+      "source": "S27-oracle",
+      "fichier": "data\\lab\\s27\\oracle_v2.json",
+      "triplets": 1418,
+      "verifiables": 373,
+      "refus": 18,
+      "faux": 5,
+      "corriges": 5,
+      "restants": 0
+    },
+    {
+      "source": "S28-triplets",
+      "fichier": "data\\lab\\s28\\triplets.json",
+      "triplets": 16400,
+      "verifiables": 12000,
+      "refus": 0,
+      "faux": 0,
+      "corriges": 0,
+      "restants": 0
+    }
+  ],
+  "compte": {
+    "triplets_vus": 17818,
+    "verifiables": 12373,
+    "justes": 12350,
+    "refus": 18,
+    "erreurs": 5,
+    "corrigees": 5,
+    "restantes": 0,
+    "exemple": {
+      "source": "S27-oracle",
+      "id": "V0571",
+      "question": "Quel est le résultat de l'addition de 21 à 11 multiplié par 8 ?",
+      "reponse_archivee": "Le résultat de l'addition de 21 à 11 multiplié par 8 est 200. Voici le calcul :\n\n1. 11 multiplié par 8 donne 88.",
+      "verite": 109,
+      "affirme": 88,
+      "motif": "resultat faux",
+      "apres": "Le résultat de « Quel est le résultat de l'addition de 21 à 11 multiplié par 8 ? » est 109.",
+      "reverifie": true
+    }
+  },
+  "erreurs": [
+    {
+      "source": "S27-oracle",
+      "id": "V0571",
+      "question": "Quel est le résultat de l'addition de 21 à 11 multiplié par 8 ?",
+      "reponse_archivee": "Le résultat de l'addition de 21 à 11 multiplié par 8 est 200. Voici le calcul :\n\n1. 11 multiplié par 8 donne 88.",
+      "verite": 109,
+      "affirme": 88,
+      "motif": "resultat faux",
+      "apres": "Le résultat de « Quel est le résultat de l'addition de 21 à 11 multiplié par 8 ? » est 109.",
+      "reverifie": true
+    },
+    {
+      "source": "S27-oracle",
+      "id": "V0583",
+      "question": "Quel est le résultat de l'addition de 90 à 11 multiplié par 7 ?",
+      "reponse_archivee": "D'abord, on additionne 90 et 11, ce qui donne 101. Puis on multiplie ce résultat par 7. Donc, 101 multiplié par",
+      "verite": 167,
+      "affirme": 101,
+      "motif": "resultat faux",
+      "apres": "Le résultat de « Quel est le résultat de l'addition de 90 à 11 multiplié par 7 ? » est 167.",
+      "reverifie": true
+    },
+    {
+      "source": "S27-oracle",
+      "id": "V0589",
+      "question": "Quel est le résultat de l'addition de 19 à 11 multiplié par 4 ?",
+      "reponse_archivee": "Le résultat de l'addition de 19 à 11 multiplié par 4 est 100.\n\nVoici le calcul détaillé :\n1. 11 multiplié par 4 donne",
+      "verite": 63,
+      "affirme": 4,
+      "motif": "resultat faux",
+      "apres": "Le résultat de « Quel est le résultat de l'addition de 19 à 11 multiplié par 4 ? » est 63.",
+      "reverifie": true
+    },
+    {
+      "source": "S27-oracle",
+      "id": "V0606",
+      "question": "Quel est le résultat de l'addition de 232 et 266 ?",
+      "reponse_archivee": "Le résultat de l'addition de 232 et 266 est 598.",
+      "verite": 498,
+      "affirme": 598,
+      "motif": "resultat faux",
+      "apres": "Le résultat de « Quel est le résultat de l'addition de 232 et 266 ? » est 498.",
+      "reverifie": true
+    },
+    {
+      "source": "S27-oracle",
+      "id": "V0614",
+      "question": "Quel est le résultat de l'addition de 30 à 9 multiplié par 2 ?",
+      "reponse_archivee": "Le résultat de l'addition de 30 à 9 multiplié par 2 est 54.\n\nExplication :\n1. On calcule d'abord 9 multiplié par 2, ce qui",
+      "verite": 48,
+      "affirme": 2,
+      "motif": "resultat faux",
+      "apres": "Le résultat de « Quel est le résultat de l'addition de 30 à 9 multiplié par 2 ? » est 48.",
+      "reverifie": true
+    }
+  ],
+  "regle": "une reponse n'entre qu'apres recalcul quand sa meta est verifiable ; un resultat faux n'est pas une copie, c'est une dette"
+}

@@ -1,0 +1,272 @@
+{
+  "schema": "numenia.s30.tete2/1",
+  "cree": "2026-12-02T15:57:17",
+  "nature": "H4 : la soustraction dans les poids ; 10 000 soustractions d'entrainement etiquetees par le MONDE (0 appel), 1 000 jamais vues",
+  "organe": "tete NEUVE (embeddings 10x16 + 2 couches de 256 + sortie 30)",
+  "parametres": 98494,
+  "hyper": {
+    "epoques": 30,
+    "batch": 256,
+    "lr": 0.002,
+    "repetition_erreur": "les exemples faux reviennent 5 fois"
+  },
+  "entrainement": {
+    "n": 10000,
+    "etiquettes": "a - b (monde), 0 appel"
+  },
+  "test": {
+    "n": 1000,
+    "graine": 4000,
+    "collisions_avec_entrainement": 0
+  },
+  "courbe": [
+    {
+      "epoque": 1,
+      "justes_jamais_vus": 12,
+      "taux": 0.012,
+      "exacts_chiffres": 12,
+      "faux_entrainement": 9886,
+      "perte": 5.3885
+    },
+    {
+      "epoque": 2,
+      "justes_jamais_vus": 36,
+      "taux": 0.036,
+      "exacts_chiffres": 36,
+      "faux_entrainement": 9368,
+      "perte": 4.3216
+    },
+    {
+      "epoque": 3,
+      "justes_jamais_vus": 170,
+      "taux": 0.17,
+      "exacts_chiffres": 170,
+      "faux_entrainement": 7768,
+      "perte": 3.4882
+    },
+    {
+      "epoque": 4,
+      "justes_jamais_vus": 342,
+      "taux": 0.342,
+      "exacts_chiffres": 342,
+      "faux_entrainement": 5742,
+      "perte": 1.939
+    },
+    {
+      "epoque": 5,
+      "justes_jamais_vus": 476,
+      "taux": 0.476,
+      "exacts_chiffres": 476,
+      "faux_entrainement": 4446,
+      "perte": 1.0925
+    },
+    {
+      "epoque": 6,
+      "justes_jamais_vus": 473,
+      "taux": 0.473,
+      "exacts_chiffres": 473,
+      "faux_entrainement": 4090,
+      "perte": 0.586
+    },
+    {
+      "epoque": 7,
+      "justes_jamais_vus": 573,
+      "taux": 0.573,
+      "exacts_chiffres": 573,
+      "faux_entrainement": 3928,
+      "perte": 0.5895
+    },
+    {
+      "epoque": 8,
+      "justes_jamais_vus": 528,
+      "taux": 0.528,
+      "exacts_chiffres": 528,
+      "faux_entrainement": 3758,
+      "perte": 0.4498
+    },
+    {
+      "epoque": 9,
+      "justes_jamais_vus": 607,
+      "taux": 0.607,
+      "exacts_chiffres": 607,
+      "faux_entrainement": 2930,
+      "perte": 0.7649
+    },
+    {
+      "epoque": 10,
+      "justes_jamais_vus": 688,
+      "taux": 0.688,
+      "exacts_chiffres": 688,
+      "faux_entrainement": 2311,
+      "perte": 0.3273
+    },
+    {
+      "epoque": 11,
+      "justes_jamais_vus": 695,
+      "taux": 0.695,
+      "exacts_chiffres": 695,
+      "faux_entrainement": 1969,
+      "perte": 0.4336
+    },
+    {
+      "epoque": 12,
+      "justes_jamais_vus": 812,
+      "taux": 0.812,
+      "exacts_chiffres": 812,
+      "faux_entrainement": 1163,
+      "perte": 0.3246
+    },
+    {
+      "epoque": 13,
+      "justes_jamais_vus": 885,
+      "taux": 0.885,
+      "exacts_chiffres": 885,
+      "faux_entrainement": 438,
+      "perte": 0.2353
+    },
+    {
+      "epoque": 14,
+      "justes_jamais_vus": 919,
+      "taux": 0.919,
+      "exacts_chiffres": 919,
+      "faux_entrainement": 187,
+      "perte": 0.1264
+    },
+    {
+      "epoque": 15,
+      "justes_jamais_vus": 958,
+      "taux": 0.958,
+      "exacts_chiffres": 958,
+      "faux_entrainement": 24,
+      "perte": 0.0841
+    },
+    {
+      "epoque": 16,
+      "justes_jamais_vus": 978,
+      "taux": 0.978,
+      "exacts_chiffres": 978,
+      "faux_entrainement": 8,
+      "perte": 0.0569
+    },
+    {
+      "epoque": 17,
+      "justes_jamais_vus": 976,
+      "taux": 0.976,
+      "exacts_chiffres": 976,
+      "faux_entrainement": 0,
+      "perte": 0.0718
+    },
+    {
+      "epoque": 18,
+      "justes_jamais_vus": 980,
+      "taux": 0.98,
+      "exacts_chiffres": 980,
+      "faux_entrainement": 1,
+      "perte": 0.0598
+    },
+    {
+      "epoque": 19,
+      "justes_jamais_vus": 980,
+      "taux": 0.98,
+      "exacts_chiffres": 980,
+      "faux_entrainement": 0,
+      "perte": 0.0297
+    },
+    {
+      "epoque": 20,
+      "justes_jamais_vus": 978,
+      "taux": 0.978,
+      "exacts_chiffres": 978,
+      "faux_entrainement": 0,
+      "perte": 0.0387
+    },
+    {
+      "epoque": 21,
+      "justes_jamais_vus": 986,
+      "taux": 0.986,
+      "exacts_chiffres": 986,
+      "faux_entrainement": 0,
+      "perte": 0.0294
+    },
+    {
+      "epoque": 22,
+      "justes_jamais_vus": 986,
+      "taux": 0.986,
+      "exacts_chiffres": 986,
+      "faux_entrainement": 0,
+      "perte": 0.0237
+    },
+    {
+      "epoque": 23,
+      "justes_jamais_vus": 989,
+      "taux": 0.989,
+      "exacts_chiffres": 989,
+      "faux_entrainement": 0,
+      "perte": 0.0156
+    },
+    {
+      "epoque": 24,
+      "justes_jamais_vus": 990,
+      "taux": 0.99,
+      "exacts_chiffres": 990,
+      "faux_entrainement": 0,
+      "perte": 0.0103
+    },
+    {
+      "epoque": 25,
+      "justes_jamais_vus": 990,
+      "taux": 0.99,
+      "exacts_chiffres": 990,
+      "faux_entrainement": 0,
+      "perte": 0.0129
+    },
+    {
+      "epoque": 26,
+      "justes_jamais_vus": 991,
+      "taux": 0.991,
+      "exacts_chiffres": 991,
+      "faux_entrainement": 0,
+      "perte": 0.0139
+    },
+    {
+      "epoque": 27,
+      "justes_jamais_vus": 990,
+      "taux": 0.99,
+      "exacts_chiffres": 990,
+      "faux_entrainement": 0,
+      "perte": 0.0086
+    },
+    {
+      "epoque": 28,
+      "justes_jamais_vus": 990,
+      "taux": 0.99,
+      "exacts_chiffres": 990,
+      "faux_entrainement": 0,
+      "perte": 0.0066
+    },
+    {
+      "epoque": 29,
+      "justes_jamais_vus": 991,
+      "taux": 0.991,
+      "exacts_chiffres": 991,
+      "faux_entrainement": 0,
+      "perte": 0.0075
+    },
+    {
+      "epoque": 30,
+      "justes_jamais_vus": 992,
+      "taux": 0.992,
+      "exacts_chiffres": 992,
+      "faux_entrainement": 0,
+      "perte": 0.0118
+    }
+  ],
+  "final": {
+    "jamais_vues": 0.992,
+    "justes": 992,
+    "seuil": 0.9,
+    "atteint": true,
+    "secondes": 7.3
+  },
+  "verdict": "soustraction dans les poids : 992/1000"
+}

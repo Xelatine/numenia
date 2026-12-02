@@ -1,0 +1,82 @@
+{
+  "schema": "numenia.s30.juges/1",
+  "publiee": "2026-12-02T15:49:31",
+  "nature": "les juges de S30, ecrits avant le premier appel ; un juge qui echoue est publie en echec, jamais retire ni reecrit",
+  "H1": {
+    "identite": {
+      "attendu": 1418,
+      "seuil": "1418/1418",
+      "methode": "rendre chaque triplet S27 par la copie exacte et comparer le texte au texte archive, APRES le balayage du monde ; un ecart est un echec nomme"
+    },
+    "blancs": {
+      "seuil_ms": 1000,
+      "methode": "plus grand intervalle entre deux evenements du canal (reponse locale et flux), mesure sur la sonde HTTP"
+    },
+    "reculs": {
+      "regle": "aucun caractere devine n'est ecrit avant confirmation : la devinette ne s'ecrit qu'a une frontiere de mot confirmee",
+      "mesure": "reculs visibles avant / apres sur la meme phrase"
+    }
+  },
+  "H2": {
+    "juge": "B3 sans relais",
+    "seuil_ratio": 0.95,
+    "epreuves": [
+      "E1",
+      "E2",
+      "E3",
+      "E4"
+    ],
+    "relais_vivant": 0,
+    "etat_avant": {
+      "E1": {
+        "taux": 0.56,
+        "prof_taux": 0.695,
+        "ratio": 0.8058
+      },
+      "E2": {
+        "taux": 0.8352,
+        "prof_taux": 0.9341,
+        "ratio": 0.8941
+      },
+      "E3": {
+        "taux": 0.9,
+        "prof_taux": 1.0,
+        "ratio": 0.9
+      },
+      "E4": {
+        "taux": 0.6667,
+        "prof_taux": 0.8182,
+        "ratio": 0.8148
+      },
+      "E5": {
+        "taux": 0.0604,
+        "prof_taux": 0.0336,
+        "ratio": 1.7976
+      }
+    },
+    "objectif": "fidelite sans maitre >= 0,95 sur E1-E4 (elle etait 0,81-0,90) ; E5 reste publiee a part, elle n'est pas dans le seuil"
+  },
+  "H3": {
+    "juge": "generalisation de la chaine",
+    "n": 50,
+    "seuil": 0.9,
+    "loi": "loi 21 : une regle qui ne passe pas 90 % du jamais-vu est rejetee, pas publiee comme capacite",
+    "etancheite": "les 50 chaines de test ne sont ni dans les 100 apprises ni dans l'archive ; elles portent sur des pays et des compositions differents"
+  },
+  "H4": {
+    "juge": "tete 2, la soustraction dans les poids",
+    "n": 1000,
+    "seuil": 0.9,
+    "critere": "10 000 soustractions d'entrainement (etiquettes du monde, 0 appel), 1 000 jamais vues ; >= 90 % = savoir dans les poids, sinon echec publie avec la courbe"
+  },
+  "H5": {
+    "juge": "le test du commanditaire",
+    "trois": [
+      "une chaine nouvelle",
+      "une soustraction jamais vue",
+      "une ancienne question du relais devenue locale"
+    ],
+    "appels_attendus": 0,
+    "etiquettes": "REGLE / TETE / TRIPLET, jamais confondues"
+  }
+}

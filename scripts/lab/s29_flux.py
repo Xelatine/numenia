@@ -9,11 +9,14 @@ Trois chantiers, un seul canal :
     F2  le robinet maitre : l'appel relais passe en `stream=True` (ollama NDJSON),
         chaque token est rendu des qu'il sort, le front l'ecrit a 30-60 car/s ;
         l'archivage attend la fin -- le scribe ne retarde pas le porte-voix ;
-    F3  la reflexion precoce : des le premier mot discriminant, 1 a 3 triplets
-        candidats sont proposes et le flux LOCAL commence a ecrire pendant la
-        frappe. Si la suite change les candidats, le flux est RECULE (efface,
-        compte) et les nouvelles candidates ecrivent -- le changement d'avis est
-        visible, c'est une fonctionnalite.
+    F3  la reflexion precoce DEVINE : des le premier mot, le `Devineur` publie
+        la suite probable (bigrammes et trigrammes des 2 218 questions) et la
+        question archivee qui commence comme la votre. Il ne dit AUCUNE reponse :
+        repondre a ce qui est deja tape, c'est repondre trop tot -- et ce que
+        l'on doit deviner, c'est la phrase qui vient, pas celle qui est dite.
+    F5  la reponse finale n'arrive qu'a la FIN : la phrase terminee (? ! . ou
+        Entree) ouvre le robinet. La frappe ne declenche jamais d'envoi, meme
+        apres une pause : tant que la phrase n'est pas finie, Numenia devine.
 
 Le canal ne se tait jamais : une ligne d'etat (ecoute / recherche / le maitre
 reflechit avec le temps ecoule / ecrit) est emise au moins toutes les 250 ms
@@ -24,11 +27,14 @@ caractere = temps total).
 
     python scripts/lab/s29_flux.py --port 8768
     python scripts/lab/s29_flux.py --port 8768 --temoin-seul
+    python scripts/lab/s29_flux.py --port 8768 --phase s30_demo
 """
 from __future__ import annotations
 
 import argparse
+import gc
 import json
+import math
 import queue
 import sys
 import threading
@@ -44,13 +50,19 @@ sys.path[:0] = [str(ROOT), str(ROOT / "scripts" / "lab")]
 from s25_barriere import Prof                                      # noqa: E402
 from s27_double import archiver_relais                              # noqa: E402
 from s27_oracle import STOP, SYN, SYSTEME_LIBRE, S27, charger, norm  # noqa: E402
-from s28_double import DoubleV3                                    # noqa: E402
 from s28_tete import charger as charger_tete                        # noqa: E402
+from s30_double import DoubleV4                                    # noqa: E402
+from s30_tete2 import charger as charger_tete_sous                   # noqa: E402
 from s29_recherche import RetrouveurRapide                          # noqa: E402
 
 S28 = ROOT / "data" / "lab" / "s28"
 PHASE = "s29_flux"
-ETAT: dict = {"requetes": 0, "appels": 0, "recules": 0, "geles": 0, "temoin": 0}
+# S30 H1 : le plafond du maitre etait de 160 tokens, et la capture 3 s'arretait
+# au milieu d'une phrase. Il passe a 512, publie a la barriere (phase s30_plafond) :
+# 512 tokens a ~5,5 tok/s = ~93 s par appel au pire.
+PLAFOND = 512
+ETAT: dict = {"requetes": 0, "appels": 0, "recules": 0, "recules_visibles": 0,
+              "geles": 0, "temoin": 0}
 SESSIONS: dict[str, dict] = {}
 VERROU = threading.Lock()
 
@@ -139,6 +151,184 @@ class Ecoute:
 
 
 # ---------------------------------------------------------------------------
+# F3 -- deviner : ce que vous allez dire, jamais la reponse a ce qui est dit
+# ---------------------------------------------------------------------------
+class Devineur:
+    """Devine la suite de la phrase en cours -- et ne rend jamais de reponse.
+
+    Deux lectures, publiees separement parce qu'elles ne disent pas la meme
+    chose :
+
+        memoire   la question archivee qui commence exactement comme la votre ;
+                  son `restant` est la fin qu'il vous reste a taper ;
+        mots      bigrammes et trigrammes tires des memes questions : la suite
+                  la plus probable, mot par mot, en faisceau de trois.
+
+    Aucune reponse n'entre ici : les triplets ne fournissent que des QUESTIONS.
+    """
+
+    LONGUEUR_MAX = 12
+    LARGEUR = 3
+    PREFIXE_MAX = 40
+
+    def __init__(self, questions: list[str]) -> None:
+        self.questions: list[tuple[str, ...]] = []
+        self.ng: dict[tuple[str, ...], dict[str, int]] = defaultdict(dict)
+        self.freq: dict[str, int] = defaultdict(int)
+        for q in questions:
+            toks = tuple(norm(q).split())
+            if len(toks) < 2:
+                continue
+            self.questions.append(toks)
+            hist: list[str] = []
+            for w in toks:
+                for n in (1, 2):
+                    if len(hist) >= n:
+                        d = self.ng[tuple(hist[-n:])]
+                        d[w] = d.get(w, 0) + 1
+                hist.append(w)
+                self.freq[w] += 1
+            # La fin d'une question est un mot comme un autre. Sans elle, le
+            # faisceau tourne en boucle (« ... la langue de ... la langue de ») :
+            # il n'a aucun moyen de s'arreter.
+            for n in (1, 2):
+                if len(hist) >= n:
+                    d = self.ng[tuple(hist[-n:])]
+                    d[""] = d.get("", 0) + 1
+        self.vocab_trie = sorted(self.freq)
+        # La vraisemblance d'une question entiere, calculee une fois : elle
+        # classe les questions qui commencent comme la votre (les tours de
+        # phrase frequents d'abord) et ne bouge pas d'une frappe a l'autre.
+        # moyenne par mot : sans elle, la plus longue question perd toujours
+        # contre la plus courte, et « Quelle » devine « quelle est ma ville ».
+        self.lp_q = [self._lp(q) / len(q) for q in self.questions]
+        # frappes de chauffe : la premiere devinette payait la page froide
+        # (98 ms mesurees) ; les suivantes coutent ~1 ms. On chauffe les deux
+        # chemins (memoire des questions, faisceau hors memoire).
+        for _ in ("q", "quelle est la capital", "brézane"):
+            self.deviner(_)
+
+    def _lp(self, toks: tuple[str, ...]) -> float:
+        total, hist = 0.0, []
+        for w in toks:
+            for n in (2, 1):
+                if len(hist) >= n:
+                    d = self.ng.get(tuple(hist[-n:]))
+                    if d:
+                        z = float(sum(d.values()))
+                        total += math.log(max(d.get(w, 0), 0.5) / z)
+                        break
+            hist.append(w)
+        return total
+
+    def _suivants(self, ctx: tuple[str, ...]) -> list[tuple[str, int]]:
+        for n in (2, 1):
+            if len(ctx) >= n:
+                d = self.ng.get(ctx[-n:])
+                if d:
+                    return sorted(d.items(), key=lambda kv: (-kv[1], kv[0]))[:12]
+        return []
+
+    def _apres_partiel(self, partiel: str) -> list[tuple[str, int]]:
+        """Les mots qui commencent par ce qui est en train d'etre tape."""
+        vus = [m for m in self.vocab_trie if m.startswith(partiel)][: self.PREFIXE_MAX]
+        return sorted(((m, self.freq[m]) for m in vus),
+                      key=lambda kv: (-kv[1], kv[0]))
+
+    def deviner(self, texte: str) -> dict:
+        t0 = time.perf_counter()
+        nq = norm(texte)
+        toks = nq.split()
+        partiel = ""
+        if texte and toks and not texte.endswith(" ") and texte[-1] not in "?!.,;:":
+            partiel = toks[-1]
+            toks = toks[:-1]
+        base = texte[:-len(partiel)] if partiel else texte
+        if not toks and not partiel:
+            return {"base": "", "partiel": "", "restant": [], "question": None,
+                    "suite": "", "confiance": 0.0, "hypotheses": [], "mots": 0,
+                    "ms": round((time.perf_counter() - t0) * 1000, 3)}
+
+        # 1. la memoire : les questions qui commencent comme la votre, classees
+        #    par vraisemblance du tour de phrase, puis par proximite.
+        prefixe = tuple(toks)
+        trouvees = []
+        for i, q in enumerate(self.questions):
+            if len(q) < len(toks) or q[:len(toks)] != prefixe:
+                continue
+            if partiel and (len(q) <= len(toks)
+                            or not q[len(toks)].startswith(partiel)):
+                continue
+            reste = len(q) - len(toks)
+            # le plus court reste d'abord (la fin qu'il vous reste a dire),
+            # puis le tour de phrase le plus vraisemblable, puis le mot.
+            cle = (reste, -round(self.lp_q[i], 3),
+                   -self.freq.get(q[len(toks)], 0) if reste else 0)
+            trouvees.append((cle, i))
+        trouvees.sort()
+        # deja dite en entier : plus rien a deviner, on rend la question telle
+        exacte = None
+        for _, i in trouvees:
+            if len(self.questions[i]) == len(toks):
+                exacte = " ".join(self.questions[i])
+                break
+
+        hypotheses = []
+        for _, i in trouvees[:3]:
+            q = self.questions[i]
+            reste = list(q[len(toks):])
+            if reste:
+                hypotheses.append({"suite": " ".join(reste),
+                                   "question": " ".join(q), "confiance": None})
+
+        # 2. hors memoire : le faisceau de mots, mot de la fin compris
+        if not hypotheses and exacte is None:
+            faisceau: list[tuple[float, tuple[str, ...], bool]] = [(0.0, tuple(toks), False)]
+            for pas in range(self.LONGUEUR_MAX):
+                etats: list[tuple[float, tuple[str, ...], bool]] = []
+                for sc, seq, fini in faisceau:
+                    if fini:
+                        etats.append((sc, seq, True))
+                        continue
+                    cands = (self._apres_partiel(partiel) if pas == 0 and partiel
+                             else self._suivants(seq))
+                    if not cands:
+                        etats.append((sc, seq, True))
+                        continue
+                    z = float(sum(c for _, c in cands))
+                    for m, c in cands:
+                        if m:
+                            etats.append((sc + math.log(c / z), seq + (m,), False))
+                        else:
+                            etats.append((sc + math.log(c / z), seq, True))
+                if not etats:
+                    break
+                faisceau = sorted(etats, key=lambda kv: (-kv[0], kv[1]))[: self.LARGEUR]
+                if all(f for _, _, f in faisceau):
+                    break
+            vues = set()
+            for sc, seq, _ in faisceau:
+                reste = list(seq[len(toks):])
+                if not reste:
+                    continue
+                cle = " ".join(reste)
+                if cle in vues:
+                    continue
+                vues.add(cle)
+                hypotheses.append({"suite": cle, "question": None,
+                                   "confiance": round(math.exp(sc / len(reste)), 4)})
+
+        return {"base": base, "partiel": partiel,
+                "restant": hypotheses[0]["suite"].split() if hypotheses else [],
+                "question": (hypotheses[0]["question"] if hypotheses else exacte),
+                "suite": hypotheses[0]["suite"] if hypotheses else "",
+                "confiance": hypotheses[0]["confiance"] if hypotheses else 0.0,
+                "hypotheses": hypotheses[1:3],
+                "mots": len(toks),
+                "ms": round((time.perf_counter() - t0) * 1000, 3)}
+
+
+# ---------------------------------------------------------------------------
 # F2 -- le moteur : local d'abord, robinet maitre ensuite, archive a la fin
 # ---------------------------------------------------------------------------
 class Moteur:
@@ -153,9 +343,22 @@ class Moteur:
         monde = o27["triplets"] + [t for t in t28["triplets"]
                                    if (t.get("meta") or {}).get("attribut")]
         self.table = RetrouveurRapide(monde)
-        self.double = DoubleV3(o27, t28, tete=charger_tete(), prof=None, live=False,
+        # La devinette ne lit que les QUESTIONS de ce meme monde : elle devine
+        # la phrase qui vient, elle ne repond jamais a celle qui est dite.
+        self.devine = Devineur([t["question"] for t in monde])
+        self.par_id = {t["id"]: t for t in monde}
+        # S30 : les regles du monde (fiche, chaine, calcul, texte) passent avant
+        # la copie ; la tete 2 ne sert QUE sur une soustraction, et elle est
+        # etiquetee TETE -- jamais confondue avec une regle.
+        self.double = DoubleV4(o27, t28, tete=charger_tete(), prof=None, live=False,
                                chercheur=self.rapide.retrouver)
+        self.tete_sous = charger_tete_sous()
         self.prof = prof
+        self.plafond = PLAFOND
+        # Le demarrage laisse un gros tas de dechets (10 800 triplets, poids,
+        # index). Sans ce ramassage, la PREMIERE frappe de l'utilisateur paie
+        # le GC : 94 ms mesurees contre 1 ms ensuite. On le paie ici.
+        gc.collect()
 
     def local(self, question: str, fiche: str = "") -> tuple[dict, float]:
         """Le savoir local : regle, copie exacte, puis la table etendue.
@@ -176,7 +379,14 @@ class Moteur:
                          "route": "copie-exacte", "triplet_id": t["id"],
                          "score": None, "fiche_utilisee": True},
                         (time.perf_counter() - t0) * 1000)
-        r = self.double.repondre(question, fiche, max_tokens=160)
+        r = self.double.repondre(question, fiche, max_tokens=self.plafond)
+        if r["origine"] == "REFUS" and not fiche and self.tete_sous is not None:
+            from s28_triplets import type_de
+            if type_de(question) == "soustraction":
+                v = self.tete_sous.calculer(question)
+                if v is not None:
+                    r = {"reponse": v, "origine": "TETE", "route": "tete-poids",
+                         "triplet_id": None, "score": None, "fiche_utilisee": False}
         if r["origine"] == "REFUS" and not fiche:
             t, score = self.table.retrouver(question)
             if t is not None:
@@ -211,7 +421,8 @@ class Moteur:
         def travail() -> None:
             try:
                 for ev in self.prof.flux(SYSTEME_LIBRE,
-                                         "Question : %s\nRéponse :" % question, 160):
+                                         "Question : %s\nRéponse :" % question,
+                                         self.plafond):
                     q.put(ev)
             except Exception as exc:                        # noqa: BLE001
                 q.put({"type": "erreur", "erreur": str(exc)})
@@ -256,7 +467,8 @@ class Moteur:
                     "total_ms": round((time.perf_counter() - t0) * 1000, 1)}
         if self.prof is None:
             return {"erreur": "aucun professeur dans ce mode"}
-        res = self.prof.generer(SYSTEME_LIBRE, "Question : %s\nRéponse :" % question, 160)
+        res = self.prof.generer(SYSTEME_LIBRE, "Question : %s\nRéponse :" % question,
+                                self.plafond)
         archiver_relais(question, "", res["texte"], "relais-vivant", "chat-s29-flux")
         with VERROU:
             ETAT["appels"] += 1
@@ -273,7 +485,9 @@ PAGE = """<!doctype html><html lang="fr"><head><meta charset="utf-8">
 <style>
  :root{--bg:#0b0f14;--fg:#e6edf3;--dim:#8b98a5;--ligne:#1e2936;--regle:#58a6ff;
        --triplet:#3fb950;--tete:#bc8cff;--relais:#d29922;--refus:#8b949e;
-       --precoce:#2dd4bf;--recul:#ff7b72}
+       --precoce:#2dd4bf;--recul:#ff7b72;
+       /* le code couleur : vert = devinette, orange = reponse a la devinette */
+       --devinette:#2ea043;--avance:#e3a008}
  *{box-sizing:border-box}
  body{margin:0;background:var(--bg);color:var(--fg);
       font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
@@ -307,6 +521,13 @@ PAGE = """<!doctype html><html lang="fr"><head><meta charset="utf-8">
                  margin-bottom:6px}
  .precoce .texte{white-space:pre-wrap;font-size:14px;min-height:22px;color:#c9f5ef}
  .recul{color:var(--recul);font-size:11px}
+ .suite{font-size:12.5px;color:var(--dim);margin-top:6px;min-height:18px}
+ .suite b{color:#8fe3d8;font-weight:500}
+ .devine{color:var(--devinette);font-style:italic}
+ .avance{font-size:13px;margin-top:6px;color:var(--avance);min-height:0}
+ .avance b{font-weight:500}
+ .note{font-size:11px;color:#5d6b78;margin-top:4px}
+ .note .v{color:var(--devinette)}.note .o{color:var(--avance)}.note .c{color:var(--fg)}
  .carte{margin-top:18px;border:1px solid var(--ligne);border-radius:8px;
         padding:16px 18px;background:#0e141b}
  .etiquettes{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
@@ -330,9 +551,9 @@ PAGE = """<!doctype html><html lang="fr"><head><meta charset="utf-8">
        padding-top:8px}
 </style></head><body>
 <header><h1>NUMENIA <span>· S29-FLUX · penser dès le premier mot</span></h1>
-<div class="sous">la réponse commence pendant la frappe (réflexion précoce, locale, 0 appel) ;
-la phrase finie ouvre le robinet du maître (stream, 1er token mesuré) ; les caractères
-sortent à la cadence choisie et le canal ne se tait jamais.</div></header>
+<div class="sous">pendant la frappe, Numenia devine la suite de votre phrase (locale, 0 appel,
+aucune réponse) ; la phrase terminée (? ! . ou Entrée) ouvre le robinet du maître (stream,
+1er token mesuré) ; les caractères sortent à la cadence choisie et le canal ne se tait jamais.</div></header>
 <main>
  <div class="chips">
   <button class="chip">Quelle est la capitale de Orvjorcel ?</button>
@@ -340,14 +561,15 @@ sortent à la cadence choisie et le canal ne se tait jamais.</div></header>
   <button class="chip">Explique-moi pourquoi un double à triplets ne peut pas raisonner seul, et pourquoi le maître reste nécessaire quand la table ne trouve rien.</button>
  </div>
  <div class="barre">
-  <input type="text" id="q" placeholder="Tapez : la réflexion commence au premier mot discriminant…" autocomplete="off">
+  <input type="text" id="q" placeholder="Tapez : je devine la suite, la réponse arrive à la fin…" autocomplete="off">
   <button id="force" title="envoyer maintenant, même sans ponctuation">Forcer</button>
+  <span class="recul" style="align-self:center;color:var(--dim)">Entrée envoie</span>
  </div>
  <div class="reglages">
   <span>cadence d'écriture <input type="range" id="cad" min="30" max="60" step="5" value="45">
    <b id="cadv">45</b> car/s</span>
   <span>témoin <a href="?temoin=1" style="color:inherit">?temoin=1</a> (réponse d'un bloc, défaut n°9)</span>
-  <span>démo <a href="?tenir=1" style="color:inherit">?tenir=1</a> (la frappe ne part qu'au bouton Forcer)</span>
+  <span>démo <a href="?tenir=1" style="color:inherit">?tenir=1</a> (même une phrase terminée attend Forcer)</span>
  </div>
  <div class="etat">
   <span>canal : <b id="vivant">écoute</b></span>
@@ -359,24 +581,27 @@ sortent à la cadence choisie et le canal ne se tait jamais.</div></header>
   <span id="mode"></span>
  </div>
  <div class="precoce" id="precoce">
-  <div class="titre"><span>réflexion précoce · locale · 0 appel</span>
-   <span class="recul" id="badge"></span></div>
+  <div class="titre"><span>je devine ce que vous allez dire · locale · 0 appel</span></div>
   <div class="texte" id="ptexte"></div>
+  <div class="suite" id="psuite"></div>
+  <div class="avance" id="pavance"></div>
+  <div class="note"><span class="v">vert</span> : la suite devinée ·
+   <span class="o">orange</span> : la réponse à cette devinette, provisoire ·
+   <span class="c">blanc</span> : la réponse officielle, à la fin seulement.</div>
  </div>
  <div id="sortie"></div>
 </main>
 <script>
 const params = new URLSearchParams(location.search);
 const temoin = params.get('temoin') === '1';
-const tenir = params.get('tenir') === '1';   // demo : aucune envoi automatique
+const tenir = params.get('tenir') === '1';   // demo : même une phrase finie attend Forcer
 const SID = Math.random().toString(36).slice(2);
-const DEBOUNCE = 800;
 const q = document.getElementById('q');
 const sortie = document.getElementById('sortie');
 const vivant = document.getElementById('vivant');
 const ptexte = document.getElementById('ptexte');
-const badge = document.getElementById('badge');
-let timer = null, timerEcoute = null, seq = 0, topPrecoce = null, dernierTexte = '';
+const psuite = document.getElementById('psuite');
+let timerEcoute = null, seq = 0, dernierTexte = '';
 
 document.getElementById('mode').textContent = temoin
   ? 'mode témoin : la réponse arrive d\\'un bloc' : '';
@@ -401,7 +626,6 @@ function machine(el, getCadence) {
     reste() { return tampon.length - i; }
   };
 }
-const mPrecoce = machine(ptexte, cadence);
 
 function tag(parent, texte, classe) {
   if (!texte) return;
@@ -412,12 +636,6 @@ function tag(parent, texte, classe) {
 }
 function setEtat(t) { vivant.textContent = t; }
 
-function planifier(delai) {
-  clearTimeout(timer);
-  if (tenir) { document.getElementById('vivant').textContent = 'écoute (démo : Forcer pour envoyer)'; return; }
-  timer = setTimeout(envoyer, temoin ? 0 : delai);
-}
-
 function planifierEcoute() {
   if (temoin) return;
   clearTimeout(timerEcoute);
@@ -426,57 +644,84 @@ function planifierEcoute() {
 
 async function ecouter() {
   const texte = q.value;
-  if (!texte.trim()) { mPrecoce.vider(); topPrecoce = null; document.getElementById('lus').textContent = '0 mot'; return; }
+  if (!texte.trim()) {
+    ptexte.textContent = ''; psuite.textContent = '';
+    document.getElementById('pavance').textContent = '';
+    document.getElementById('lus').textContent = '0 mot';
+    setEtat('écoute');
+    return;
+  }
   const moi = ++seq;
-  setEtat('recherche');
+  setEtat('je devine');
   let d;
   try {
     const r = await fetch('/api/ecoute?sid=' + SID + '&q=' + encodeURIComponent(texte));
     d = await r.json();
   } catch (e) { return; }
-  if (moi !== seq) return;                       // une frappe plus recente a gagne
+  if (moi !== seq) return;                       // une frappe plus récente a gagné
   document.getElementById('lus').textContent = d.mots + ' mot' + (d.mots > 1 ? 's' : '');
   document.getElementById('rec').textContent = d.recules;
-  if (d.recul) {
-    badge.textContent = '↺ reculé ×' + d.recules + ' — les nouvelles candidates écrivent';
-    mPrecoce.vider();
+  const g = d.dev;
+  ptexte.textContent = '';
+  if (!g) { setEtat('écoute'); return; }
+  // S30 : rien ne s'écrit avant confirmation (frontière de mot). Entre deux
+  // confirmations l'écran ne bouge pas : plus de remplissage neutre reculé.
+  if (!g.confirme) { setEtat('je devine'); return; }
+  const base = document.createElement('span');
+  base.textContent = g.base;
+  const fin = document.createElement('span');
+  fin.className = 'devine';
+  const reste = (g.restant && g.restant.length) ? g.restant.join(' ') : (g.suite || '');
+  fin.textContent = (reste && base.textContent && !/[ ]$/.test(base.textContent))
+    ? ' ' + reste : reste;
+  ptexte.append(base, fin);
+  psuite.textContent = '';
+  const b = document.createElement('b');
+  if (g.question) {
+    b.textContent = 'question prévue : ';
+    psuite.append(b, document.createTextNode(g.question));
+  } else if (g.suite) {
+    b.textContent = 'suite devinée : ';
+    psuite.append(b, document.createTextNode(g.suite));
   }
-  if (d.candidats && d.candidats.length) {
-    const top = d.candidats[0];
-    if (top.id !== topPrecoce) {
-      if (topPrecoce !== null && !d.recul) mPrecoce.vider();
-      topPrecoce = top.id;
-      mPrecoce.pousser(top.reponse);
-      let sc = document.getElementById('score');
-      if (!sc) {
-        sc = document.createElement('span'); sc.id = 'score'; sc.className = 'tag route';
-        document.querySelector('#precoce .titre').appendChild(sc);
-      }
-      sc.textContent = 'candidat ' + top.score;
-    }
-    setEtat('écrit (réflexion)');
-  } else {
-    setEtat('écoute');
+  if (g.hypotheses && g.hypotheses.length) {
+    const alt = document.createElement('div');
+    alt.textContent = 'autres suites : ' +
+      g.hypotheses.map(h => '« ' + h.suite + ' »').join('  ');
+    psuite.append(alt);
   }
+  const paw = document.getElementById('pavance');
+  paw.textContent = '';
+  if (g.avance && g.restant && g.restant.length) {
+    const lab = document.createElement('b');
+    lab.textContent = 'réponse à la devinette · provisoire : ';
+    paw.append(lab, document.createTextNode('« ' + g.avance.reponse + ' »'));
+  }
+  setEtat((g.suite || reste) ? 'je devine' : 'écoute');
 }
 
 q.addEventListener('input', () => {
   planifierEcoute();
-  if (temoin) return;
-  const dernier = q.value.slice(-1);
-  if ('?!.'.includes(dernier)) planifier(0); else planifier(DEBOUNCE);
+  if (temoin || tenir) return;
+  // la frappe ne declenche aucun envoi : seule une PHRASE TERMINEE le fait
+  if ('?!.'.includes(q.value.slice(-1))) envoyer();
 });
 
-document.getElementById('force').onclick = () => { clearTimeout(timer); envoyer(); };
+q.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') { clearTimeout(timerEcoute); envoyer(); }
+});
+
+document.getElementById('force').onclick = () => { envoyer(); };
 document.querySelectorAll('.chip').forEach(c => c.onclick = () => {
-  q.value = c.textContent.trim(); q.focus(); planifierEcoute(); planifier(DEBOUNCE);
+  q.value = c.textContent.trim(); q.focus(); planifierEcoute();
 });
 
 async function envoyer() {
-  clearTimeout(timer);
   const texte = q.value.trim();
   if (!texte || texte === dernierTexte) return;
   dernierTexte = texte;
+  psuite.textContent = 'phrase terminée · le devineur se tait · la réponse arrive ci-dessous';
+  document.getElementById('pavance').textContent = '';   // l'orange s'efface : la vraie réponse prend sa place
   const carte = document.createElement('div');
   carte.className = 'carte';
   carte.innerHTML = '<div class="etiquettes"></div>' +
@@ -602,21 +847,58 @@ class Handler(BaseHTTPRequestHandler):
             sid = (p.get("sid") or ["-"])[0]
             if MOTEUR is None:
                 self._json({"mots": 0, "candidats": [], "declenche": False,
-                            "recul": False, "recules": 0, "ms": 0.0})
+                            "recul": False, "recules": 0, "ms": 0.0, "dev": None})
                 return
             with VERROU:
                 s = SESSIONS.setdefault(sid, {"ecoute": Ecoute(MOTEUR.table),
                                               "top": None, "recules": 0})
             res = s["ecoute"].voir(q)
+            # pendant la frappe, le canal ne transporte aucune reponse :
+            # les candidates ne sortent que par leur identite et leur score.
+            for c in res["candidats"]:
+                c.pop("reponse", None)
+            res["dev"] = MOTEUR.devine.deviner(q)
+            # S30 : la devinette ne s'ecrit qu'a une frontiere de mot. Avant, la
+            # frappe au milieu d'un mot ne change rien a l'ecran -- c'est le recul
+            # apaise : le remplissage neutre n'est plus ecrit avant confirmation.
+            if res["dev"] is not None:
+                res["dev"]["confirme"] = bool(q) and q[-1] in " ?!.\u00a0\n"
+            # La reponse A LA DEVINETTE : orange et provisoire. Elle ne repond
+            # pas a ce qui est deja tape, elle repond a la question que la
+            # devinette propose ; des que la phrase est finie (plus rien a
+            # deviner), elle disparait -- la reponse officielle prend le relais.
+            av = None
+            d = res["dev"]
+            if d and d["restant"] and d["question"]:
+                # Seulement un triplet CANDIDAT (deja passe par la classe
+                # d'attribut et l'entite) dont la question est exactement
+                # celle qu'on devine. Un score brut rendait des listes de
+                # reformulations : ce n'est pas une reponse, c'est du bruit.
+                qn = norm(d["question"])
+                for c in res["candidats"]:
+                    if norm(c["question"]) == qn:
+                        t = MOTEUR.par_id.get(c["id"])
+                        if t is not None:
+                            av = {"reponse": t["reponse"], "triplet_id": t["id"],
+                                  "score": c["score"], "provisoire": True}
+                        break
+            d["avance"] = av
             top = res["candidats"][0]["id"] if res["candidats"] else None
             recul = bool(top and s["top"] and top != s["top"])
             if recul:
                 s["recules"] += 1
                 with VERROU:
                     ETAT["recules"] += 1
+            if res["dev"] and res["dev"].get("confirme"):
+                if s.get("top_confirme") and top and top != s["top_confirme"]:
+                    s["recules_visibles"] = s.get("recules_visibles", 0) + 1
+                    with VERROU:
+                        ETAT["recules_visibles"] += 1
+                s["top_confirme"] = top
             s["top"] = top
             res["recul"] = recul
             res["recules"] = s["recules"]
+            res["recules_visibles"] = s.get("recules_visibles", 0)
             self._json(res)
         elif u.path == "/api/flux":
             q = (p.get("q") or [""])[0].strip()
@@ -661,15 +943,17 @@ def main() -> None:
     ap.add_argument("--port", type=int, default=8768)
     ap.add_argument("--temoin-seul", action="store_true",
                     help="aucun professeur : le local repond, le reste est refuse")
+    ap.add_argument("--phase", default=PHASE,
+                    help="phase de la barriere pour le professeur (defaut %s)" % PHASE)
     a = ap.parse_args()
     if a.temoin_seul:
         MOTEUR = Moteur(prof=None)
         print("[flux29] http://127.0.0.1:%d  (local seul, aucun appel possible)" % a.port,
               flush=True)
     else:
-        MOTEUR = Moteur(prof=Prof("C1", phase=PHASE))
+        MOTEUR = Moteur(prof=Prof("C1", phase=a.phase))
         print("[flux29] http://127.0.0.1:%d  (triplets %d, phase %s)"
-              % (a.port, len(MOTEUR.rapide.triplets), PHASE), flush=True)
+              % (a.port, len(MOTEUR.rapide.triplets), a.phase), flush=True)
     srv = ThreadingHTTPServer(("127.0.0.1", a.port), Handler)
     srv.serve_forever()
 

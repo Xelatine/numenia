@@ -322,8 +322,38 @@
     },
     "s29_flux": {
       "appels": 14,
-      "consomme": 11,
+      "consomme": 14,
       "definition": "S29-FLUX : 1 chauffe + 3 mesures de premier token en flux + 1 question tapee puis envoyee (demo archivee) + 2 essais de demonstration + marge pour un echec de flux"
+    },
+    "s30_demo": {
+      "appels": 12,
+      "consomme": 13,
+      "definition": "S30 : la demonstration du canal avec le maitre -- questions libres tapees dans le front, reponses archivees comme relais. 12 appels, aucune mesure : le prix est la demonstration elle-meme."
+    },
+    "s30_plafond": {
+      "appels": 4,
+      "consomme": 1,
+      "definition": "S30 H1 : le plafond du maitre passe de 160 a 512 tokens ; 1 appel de mesure (longueur reelle, tokens generes, secondes) et 3 de marge."
+    },
+    "s30_chaine": {
+      "appels": 14,
+      "consomme": 4,
+      "definition": "S30 H3 : le PROF resout 100 enchainements, 10 par appel, chaque lot portant son petit monde de 3 pays ; 10 appels et 4 de marge. C'est la plus grosse depense de S30 et elle est publiee avant."
+    },
+    "s30_e3": {
+      "appels": 2,
+      "consomme": 1,
+      "definition": "S30 H2 : les 3 taches de code du relais refusees par la consigne de francais sont reposees sous une consigne de code, 3 functions par appel ; 1 appel et 1 de marge. Le monde n'archive que ce qui passe l'execution."
+    },
+    "s30_chaine_bis": {
+      "appels": 12,
+      "consomme": 2,
+      "definition": "S30 H3, défaut d'instrument publié : le premier protocole (10 questions x 3 pays x 5 champs) dépassait num_ctx=1024 et le parseur exigeait l'égalité stricte -- 4 appels, 0 réponse lue. Le protocole corrigé porte 3 champs, 2 pays et lit la valeur présente ; 10 appels + 2 de marge."
+    },
+    "s30_chaine_ter": {
+      "appels": 12,
+      "consomme": 11,
+      "definition": "S30 H3, deuxième défaut d'instrument publié : même corrigé, le lot de 10 questions portait sa table répétée (30 lignes de noms inventés) et dépassait encore num_ctx=1024 -- le maître lisait la mauvaise ligne (3/10). Le protocole passe à UN monde partagé de 15 pays et 10 questions ; 10 appels + 2 de marge."
     }
   },
   "autorisations": {
@@ -372,7 +402,13 @@
     "s29_latence_apres": true,
     "s29_front": true,
     "s29_latence_apres_bis": true,
-    "s29_flux": true
+    "s29_flux": true,
+    "s30_demo": true,
+    "s30_plafond": true,
+    "s30_chaine": true,
+    "s30_e3": true,
+    "s30_chaine_bis": true,
+    "s30_chaine_ter": true
   },
   "calibration": {
     "C1": {
@@ -421,15 +457,15 @@
     }
   },
   "consommation": {
-    "appels": 4935,
-    "tokens_generes": 95522,
-    "tokens_prompt": 869473,
-    "secondes": 15607.42,
+    "appels": 4970,
+    "tokens_generes": 97378,
+    "tokens_prompt": 884022,
+    "secondes": 16215.64,
     "par_candidat": {
       "C1": {
-        "appels": 3035,
-        "tokens_generes": 77624,
-        "secondes": 12832.94
+        "appels": 3070,
+        "tokens_generes": 79480,
+        "secondes": 13441.16
       },
       "C2": {
         "appels": 947,
@@ -1610,6 +1646,180 @@
             "appels": 3024,
             "tokens_generes": 76844,
             "secondes": 12723.02
+          },
+          "C2": {
+            "appels": 947,
+            "tokens_generes": 4693,
+            "secondes": 1001.5
+          },
+          "Q0": {
+            "appels": 949,
+            "tokens_generes": 13181,
+            "secondes": 1732.31
+          }
+        }
+      }
+    },
+    {
+      "phase": "s30_demo",
+      "appels": 12,
+      "pourquoi": "S30 : la demonstration du canal avec le maitre -- questions libres tapees dans le front, reponses archivees comme relais. 12 appels, aucune mesure : le prix est la demonstration elle-meme.",
+      "quand": "2026-12-02T14:56:06",
+      "consommation_au_moment_de_l_ajout": {
+        "appels": 4938,
+        "tokens_generes": 95612,
+        "tokens_prompt": 869659,
+        "secondes": 15619.19,
+        "par_candidat": {
+          "C1": {
+            "appels": 3038,
+            "tokens_generes": 77714,
+            "secondes": 12844.71
+          },
+          "C2": {
+            "appels": 947,
+            "tokens_generes": 4693,
+            "secondes": 1001.5
+          },
+          "Q0": {
+            "appels": 949,
+            "tokens_generes": 13181,
+            "secondes": 1732.31
+          }
+        }
+      }
+    },
+    {
+      "phase": "s30_plafond",
+      "appels": 4,
+      "pourquoi": "S30 H1 : le plafond du maitre passe de 160 a 512 tokens ; 1 appel de mesure (longueur reelle, tokens generes, secondes) et 3 de marge.",
+      "quand": "2026-12-02T15:44:02",
+      "consommation_au_moment_de_l_ajout": {
+        "appels": 4951,
+        "tokens_generes": 95919,
+        "tokens_prompt": 870575,
+        "secondes": 15818.61,
+        "par_candidat": {
+          "C1": {
+            "appels": 3051,
+            "tokens_generes": 78021,
+            "secondes": 13044.13
+          },
+          "C2": {
+            "appels": 947,
+            "tokens_generes": 4693,
+            "secondes": 1001.5
+          },
+          "Q0": {
+            "appels": 949,
+            "tokens_generes": 13181,
+            "secondes": 1732.31
+          }
+        }
+      }
+    },
+    {
+      "phase": "s30_chaine",
+      "appels": 14,
+      "pourquoi": "S30 H3 : le PROF resout 100 enchainements, 10 par appel, chaque lot portant son petit monde de 3 pays ; 10 appels et 4 de marge. C'est la plus grosse depense de S30 et elle est publiee avant.",
+      "quand": "2026-12-02T15:44:02",
+      "consommation_au_moment_de_l_ajout": {
+        "appels": 4951,
+        "tokens_generes": 95919,
+        "tokens_prompt": 870575,
+        "secondes": 15818.61,
+        "par_candidat": {
+          "C1": {
+            "appels": 3051,
+            "tokens_generes": 78021,
+            "secondes": 13044.13
+          },
+          "C2": {
+            "appels": 947,
+            "tokens_generes": 4693,
+            "secondes": 1001.5
+          },
+          "Q0": {
+            "appels": 949,
+            "tokens_generes": 13181,
+            "secondes": 1732.31
+          }
+        }
+      }
+    },
+    {
+      "phase": "s30_e3",
+      "appels": 2,
+      "pourquoi": "S30 H2 : les 3 taches de code du relais refusees par la consigne de francais sont reposees sous une consigne de code, 3 functions par appel ; 1 appel et 1 de marge. Le monde n'archive que ce qui passe l'execution.",
+      "quand": "2026-12-02T15:45:33",
+      "consommation_au_moment_de_l_ajout": {
+        "appels": 4951,
+        "tokens_generes": 95919,
+        "tokens_prompt": 870575,
+        "secondes": 15818.61,
+        "par_candidat": {
+          "C1": {
+            "appels": 3051,
+            "tokens_generes": 78021,
+            "secondes": 13044.13
+          },
+          "C2": {
+            "appels": 947,
+            "tokens_generes": 4693,
+            "secondes": 1001.5
+          },
+          "Q0": {
+            "appels": 949,
+            "tokens_generes": 13181,
+            "secondes": 1732.31
+          }
+        }
+      }
+    },
+    {
+      "phase": "s30_chaine_bis",
+      "appels": 12,
+      "pourquoi": "S30 H3, défaut d'instrument publié : le premier protocole (10 questions x 3 pays x 5 champs) dépassait num_ctx=1024 et le parseur exigeait l'égalité stricte -- 4 appels, 0 réponse lue. Le protocole corrigé porte 3 champs, 2 pays et lit la valeur présente ; 10 appels + 2 de marge.",
+      "quand": "2026-12-02T15:47:32",
+      "consommation_au_moment_de_l_ajout": {
+        "appels": 4956,
+        "tokens_generes": 96046,
+        "tokens_prompt": 872816,
+        "secondes": 15874.31,
+        "par_candidat": {
+          "C1": {
+            "appels": 3056,
+            "tokens_generes": 78148,
+            "secondes": 13099.83
+          },
+          "C2": {
+            "appels": 947,
+            "tokens_generes": 4693,
+            "secondes": 1001.5
+          },
+          "Q0": {
+            "appels": 949,
+            "tokens_generes": 13181,
+            "secondes": 1732.31
+          }
+        }
+      }
+    },
+    {
+      "phase": "s30_chaine_ter",
+      "appels": 12,
+      "pourquoi": "S30 H3, deuxième défaut d'instrument publié : même corrigé, le lot de 10 questions portait sa table répétée (30 lignes de noms inventés) et dépassait encore num_ctx=1024 -- le maître lisait la mauvaise ligne (3/10). Le protocole passe à UN monde partagé de 15 pays et 10 questions ; 10 appels + 2 de marge.",
+      "quand": "2026-12-02T15:49:31",
+      "consommation_au_moment_de_l_ajout": {
+        "appels": 4958,
+        "tokens_generes": 96214,
+        "tokens_prompt": 873844,
+        "secondes": 15909.65,
+        "par_candidat": {
+          "C1": {
+            "appels": 3058,
+            "tokens_generes": 78316,
+            "secondes": 13135.17
           },
           "C2": {
             "appels": 947,
