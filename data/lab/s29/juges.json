@@ -1,0 +1,39 @@
+{
+  "schema": "numenia.s29.juges/1",
+  "publiee": "2026-12-02T12:25:34",
+  "nature": "les juges de S29, ecrits AVANT la premiere mesure et le premier appel ; une correction qui ne les passe pas est publiee comme un echec, jamais retiree ni reecrite apres coup",
+  "defauts": {
+    "n7": {
+      "nom": "une reponse a une question qui n'a pas ete posee",
+      "mesure": "une phrase de 62 mots tapee lettre par lettre dans le champ : nombre de requetes envoyees au serveur et nombre de reponses rendues avant le dernier caractere",
+      "seuil_requetes": 1,
+      "seuil_reponses_avant_fin": 0,
+      "avant_attendu": "1 requete par lettre, une reponse par fragment"
+    },
+    "n8": {
+      "nom": "la latence grandit avec la longueur de la phrase",
+      "mesure": "mediane de 30 mesures par longueur (5/20/50/100 mots) sur le chemin du SYSTEME (regle + table + tete, hors maitre) ; 3 mesures par longueur sur le relais vivant",
+      "seuil_haut": 1.2,
+      "seuil_bas": 0.8,
+      "verdict": "mediane(100 mots) <= 1,20 x mediane(5 mots) ET >= 0,80 x mediane(5 mots) : le temps du systeme est constant"
+    }
+  },
+  "F4": {
+    "temps": {
+      "portee": "chemin du systeme seulement ; le temps du maitre vivant est mesure et publie A COTE, il n'est pas juge",
+      "raison": "le relais passe l'essentiel de son temps a lire le prompt dans ollama : ce temps appartient au maitre, et il ne peut pas devenir constant sans changer la question envoyee",
+      "exigence": "constant +/- 20 % de 5 a 100 mots, medianes de 30 mesures"
+    },
+    "retrouvaille": {
+      "s27_reformulations": "142/149 (leave-one-out, plancher S27 inchange)",
+      "s28_type": "3 280/3 280 (split 20 % de S28, plancher inchange)",
+      "egalite": "la recherche rapide doit rendre EXACTEMENT les memes triplets que l'ancienne sur les 149 reformulations et sur 500 questions tirees au hasard"
+    },
+    "appels": {
+      "test_long": "une longue question tapee lettre par lettre = 1 requete et 1 appel au maximum",
+      "test_double": "la meme question posee deux fois de suite = 1 appel au total ; la seconde reponse vient du cache et l'affiche",
+      "regle": "le compteur d'appels ne paie jamais deux fois la meme question"
+    }
+  },
+  "interdits": "genome.pt intact (ffa53e100c1d4f642a0290517d99f856), mycelia/brain.py non touche, zero strict=False, temoin, 1 thread + graines"
+}

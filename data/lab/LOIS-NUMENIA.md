@@ -669,3 +669,32 @@ S27 empruntait au maître (86 réponses en E1, 11 en E2, 5 en E4).
 appris qu'un comportement. Comparer un double sans relais au maître vivant sans
 dire que l'écart est le relais retiré. Compter un refus comme une réponse fausse :
 c'est une frontière, et elle s'affiche.
+
+---
+
+## Loi 24 — Une réponse qui part avant la fin de la question est une réponse à une question qui n'a pas été posée
+
+**Énoncé.** Une question se termine : par sa ponctuation, par un silence de
+l'envoyeur, ou par sa décision explicite. Tant qu'elle n'est pas finie, le
+système n'a rien à répondre — il n'a pas encore de question. Et ce qu'il envoie,
+il doit le montrer : **la phrase envoyée s'affiche entière**, pas le champ en
+cours de frappe.
+
+**Preuve — S29.** Une phrase de 62 mots (391 caractères) tapée lettre par lettre
+dans un champ qui envoyait sur chaque frappe : **391 requêtes, 391 réponses**,
+chacune avant le dernier caractère (défaut n°7). Comme le serveur répond une
+requête à la fois, l'attente perçue vaut « requêtes × temps d'une réponse » :
+**105 s à 5 mots, 2 847 s à 100 mots** (défaut n°8). Le front corrigé (debounce
+800 ms, envoi sur `? ! .`, bouton Forcer) envoie **une** requête, paie **un**
+appel au maître, et affiche les 391 caractères reçus ; la même question posée
+deux fois coûte **un seul** appel, la seconde étant servie du cache.
+
+**Le code.** `scripts/lab/s29_chat.py`, `scripts/lab/s29_front.py`,
+`data/lab/s29/{front-avant.json,front-apres.json}`,
+`mycelia/data/lab/s29/capture-avant.png` (391 cartes) et `capture-apres.png`
+(deux cartes, phrase entière).
+
+**Ce que la loi interdit.** Compter les frappes comme des questions. Appeler
+« réactif » un système qui répond à des fragments : il ne répond pas plus vite,
+il répond à autre chose, et il fait payer chaque fragment. Cacher la phrase
+envoyée derrière un champ qui a changé depuis.

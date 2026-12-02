@@ -41,12 +41,18 @@ class DoubleV3:
     ORIGINES = ("REGLE", "TRIPLET", "TETE", "RELAIS", "REFUS")
 
     def __init__(self, oracle_s27: dict, triplets_s28: dict | None = None,
-                 tete=None, prof=None, live: bool = False) -> None:
+                 tete=None, prof=None, live: bool = False,
+                 chercheur=None) -> None:
         self.t27 = oracle_s27["triplets"]
         self.t28 = (triplets_s28 or {}).get("triplets", [])
         self.cles27 = {(norm(t["question"]), norm(t["fiche"])): t for t in self.t27}
         self.cles28 = {(norm(t["question"]), norm(t["fiche"])): t for t in self.t28}
         self.index27 = Index(self.t27)
+        # S29 : le chemin de la recherche peut etre remplace sans changer la
+        # semantique (meme classe, meme entite, meme score) ; l'ancien reste le
+        # defaut, donc S28 repond exactement comme avant.
+        self.chercheur = chercheur or (lambda q, exclure=None: retrouver(self.index27, q,
+                                                                        exclure))
         self.relais = charger_relais()
         self.tete = tete
         self.prof = prof
@@ -87,7 +93,7 @@ class DoubleV3:
                            None, bool(t["fiche"]))
         complexe = any(m in norm(q).split() for m in COMPLEXITE)
         if not norm(f) and not complexe:
-            t, score = retrouver(self.index27, q)
+            t, score = self.chercheur(q)
             if t is not None:
                 return self._r(t["reponse"], "TRIPLET", "copie-sens", t["id"], score)
         r = self.relais.get(cle)

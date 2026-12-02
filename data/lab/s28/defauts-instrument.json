@@ -84,6 +84,86 @@
     "data/lab/s28/b1.log",
     "data/lab/s28/b1b.log"
    ]
+  },
+  {
+   "n": 7,
+   "quand": "2026-12-02T12:31:20",
+   "ou": "front du chat, champ de saisie",
+   "symptome": "le systeme repond a une question qui n'a pas ete posee : une phrase de 62 mots (391 caracteres) tapee lettre par lettre a produit 391 requetes et 391 reponses, une par caractere, avant le dernier caractere",
+   "chiffre_avant": {
+    "mots": 62,
+    "caracteres": 391,
+    "requetes": 391,
+    "reponses_avant_la_fin": 391,
+    "appels": 0,
+    "ou_mesure": "serveur compteur local, aucun professeur"
+   },
+   "cout": "aucun appel pendant la mesure (serveur compteur) ; sur le serveur reel, chaque fragment non couvert par la table part au maitre : 391 requetes = jusqu'a 391 appels pour une seule question",
+   "cause": "le champ envoyait sur l'evenement `input`, sans delai ni attente de ponctuation",
+   "correction": "debounce 800 ms + envoi immediat sur ? ! . + bouton Forcer ; la phrase envoyee s'affiche entiere ; la meme question normalisee n'est payee qu'une fois (cache serveur)",
+   "resultat": "front corrige : 391 caracteres tapes lettre par lettre = 1 requete, 1 appel au maitre, 0 requete pendant la frappe ; la phrase entiere (391 caracteres) s'affiche sous chaque reponse ; la meme question posee deux fois = 1 appel au total, la seconde servie du cache en 0 ms",
+   "fichiers": [
+    "scripts/lab/s29_chat.py"
+   ],
+   "chiffre_apres": {
+    "mots": 62,
+    "caracteres": 391,
+    "requetes": 1,
+    "requetes_pendant_la_frappe": 0,
+    "appels": 1,
+    "appels_question_repetee": 0,
+    "phrase_affichee_caracteres": 391
+   }
+  },
+  {
+   "n": 8,
+   "quand": "2026-12-02T12:31:20",
+   "ou": "recherche de la table inversee",
+   "symptome": "la latence croit avec la longueur de la phrase : 1,2 ms a 5 mots, 1,9 ms a 100 mots (x1,58) sur le chemin du systeme, et cote front 391 requetes en file pour 62 mots, chacune payant le temps d'une reponse",
+   "chiffre_avant": {
+    "systeme_ms": {
+     "5": 1.2,
+     "20": 1.3,
+     "50": 1.6,
+     "100": 1.9
+    },
+    "ratio_100_sur_5": 1.58,
+    "relais_ms": {
+     "5": 3294.4,
+     "20": 3388.3,
+     "50": 3347.6,
+     "100": 3450.6
+    },
+    "requetes_front_62_mots": 391
+   },
+   "cout": "aucun appel pour le chemin systeme ; les 13 appels du relais sont ceux de la mesure publiee",
+   "cause": "`Index.chercher` parcourt les 1 418 triplets pour CHAQUE question et `retrouver` y recalcule `norm(question)` a chaque tour de boucle : le cout suit la longueur de la phrase",
+   "correction": "listes inversees mot -> triplets, intersection des candidats, mots-cles et decoupage caches ; meme classe, meme entite, meme score, meme seuil (s29_recherche.py)",
+   "resultat": "systeme 1,2->1,9 ms devient 0,2->0,4 ms ; recherche seule 6,02->6,79 ms devient 0,076->0,171 ms (x40 a x79) ; latence percue d'une phrase de 100 mots : 2 847 s en file -> 3,2 s ; le juge +/-20 % sur le chemin du systeme n'est PAS tenu (0,2->0,4 ms, x2,0) et il est publie tel quel : sous la milliseconde, ce qui reste est la lecture de la question",
+   "fichiers": [
+    "scripts/lab/s29_recherche.py",
+    "scripts/lab/s27_oracle.py"
+   ],
+   "chiffre_apres": {
+    "systeme_ms": {
+     "5": 0.2,
+     "20": 0.2,
+     "50": 0.3,
+     "100": 0.4
+    },
+    "ratio_100_sur_5": 2.0,
+    "relais_ms": {
+     "5": 2937.2,
+     "20": 3064.5,
+     "50": 3003.3,
+     "100": 3241.7
+    },
+    "recherche_seule_ms": {
+     "5": 0.076,
+     "100": 0.171
+    },
+    "attente_percue_100_mots_s": 3.2
+   }
   }
  ]
 }

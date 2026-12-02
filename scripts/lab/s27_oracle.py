@@ -55,6 +55,7 @@ import re
 import sys
 import time
 from collections import Counter, defaultdict
+from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -109,7 +110,14 @@ def charger(p) -> dict:
     return json.loads(Path(p).read_text(encoding="utf-8"))
 
 
+@lru_cache(maxsize=16384)
 def norm(t: str) -> str:
+    """Normalisation : fonction PURE, donc memorisable sans changer un resultat.
+
+    S29 : sans ce cache, une question de 100 mots etait renormalisee quatre fois
+    par `DoubleV3.repondre` (test de vide, cle exacte, mots de complexite) ; a
+    600 caracteres, ces quatre passages pesaient plus que la recherche entiere.
+    """
     t = (t or "").lower().replace("\u2019", "'")
     t = re.sub(r"[^a-z0-9àâçéèêëîïôûùüÿñæœ' ]+", " ", t)
     return " ".join(t.split())

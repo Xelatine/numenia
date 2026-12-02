@@ -1,78 +1,78 @@
 {
-  "date": "2026-11-30 04:09:43",
-  "duree_s": 30.8,
+  "date": "2026-12-02 12:39:27",
+  "duree_s": 35.7,
   "contrats": [
     {
       "test": "C1 mycelia_loss = -log p(token courant)",
       "ok": true,
       "detail": "manuel 5.733786 vs fonction 5.733786",
-      "t": 0.4
+      "t": 0.5
     },
     {
       "test": "C3 SelectiveMetabolism : mort/epargne/survie",
       "ok": true,
       "detail": "re-execution test_famine.py",
-      "t": 0.4
+      "t": 0.5
     },
     {
       "test": "C3b arête protégée survit / non protégée meurt",
       "ok": true,
       "detail": "eligibles 4, immunisees 8 (arête 4 doit etre protegée)",
-      "t": 0.4
+      "t": 0.5
     },
     {
       "test": "C5 distillation : mesure F fonctionne",
       "ok": true,
       "detail": "F = 0.0308 (KL(A||MYC)=0.8318, plafond=0.8582)",
-      "t": 4.6
+      "t": 6.2
     },
     {
       "test": "C6 alignement : profils identiques -> 8 paires",
       "ok": true,
       "detail": "paires 8/8",
-      "t": 4.6
+      "t": 6.3
     },
     {
       "test": "C7 dense_loss : predict presque parfait",
       "ok": true,
       "detail": "loss = 0.606504 (< log(V)=2.3026, OK)",
-      "t": 4.6
+      "t": 6.3
     },
     {
       "test": "C8 free_life : perte stable apres 100 pas",
       "ok": true,
       "detail": "5.0340 -> 5.0340 (L_ref 5.0829)",
-      "t": 24.0
+      "t": 28.5
     },
     {
       "test": "L1 loi de non-renormalisation du professeur",
       "ok": true,
       "detail": "projection 0.0688 brut pour couverture 0.0688, metadonnee presente ; top-k garde 0.500",
-      "t": 24.1
+      "t": 28.6
     },
     {
       "test": "L2 verificateur de materiau : barriere avant le receveur",
       "ok": true,
       "detail": "structure rang +1.00 CE 0.75 -> accepte ; hasard rang +0.01 CE 3.21 -> refuse + bloque=True",
-      "t": 30.8
+      "t": 35.7
     },
     {
       "test": "A1 audit s6_core : aucun defaut recurrent restant",
       "ok": true,
       "detail": "toutes les operations booleennes sont reaffectees",
-      "t": 30.8
+      "t": 35.7
     },
     {
       "test": "A1 audit s5_distill : relecture visuelle",
       "ok": true,
       "detail": "aucun defaut structurel repere",
-      "t": 30.8
+      "t": 35.7
     },
     {
       "test": "A1 audit lab_common : deux colonnes documentees",
       "ok": true,
       "detail": "mycelia_loss (x[t]) et mycelia_loss_legacy (y[t]) presents",
-      "t": 30.8
+      "t": 35.7
     }
   ],
   "resume": {

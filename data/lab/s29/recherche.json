@@ -1,0 +1,74 @@
+{
+  "schema": "numenia.s29.recherche/1",
+  "publiee": "2026-12-02T12:27:55",
+  "nature": "recherche par listes inversees : un mot -> ses triplets, intersection des candidats, mots-cles et decoupage caches ; meme classe, meme entite, meme score, meme seuil",
+  "algorithme": {
+    "construction": "mots_cles(t) une fois par triplet, liste inversee mot -> ids",
+    "question": "norm + jetons + SYN une fois par question (cache lru)",
+    "candidats": "union des listes inversees des mots de la question",
+    "score": "somme de log((n+1)/(1+df)) sur les mots communs, comme avant",
+    "cout": "O(mots de la question + candidats), independant de la longueur de la phrase"
+  },
+  "plancher_type_s28": {
+    "n": 3280,
+    "type_retrouve": 3280,
+    "taux": 1.0,
+    "par_type": {
+      "addition": {
+        "n": 2000,
+        "type_retrouve": 2000
+      },
+      "soustraction": {
+        "n": 200,
+        "type_retrouve": 200
+      },
+      "multiplication": {
+        "n": 200,
+        "type_retrouve": 200
+      },
+      "comparaison_tri": {
+        "n": 160,
+        "type_retrouve": 160
+      },
+      "suites": {
+        "n": 160,
+        "type_retrouve": 160
+      },
+      "code": {
+        "n": 80,
+        "type_retrouve": 80
+      },
+      "texte": {
+        "n": 160,
+        "type_retrouve": 160
+      },
+      "raisonnement": {
+        "n": 320,
+        "type_retrouve": 320
+      }
+    },
+    "plancher_s28": "3 280/3 280"
+  },
+  "plancher_149": {
+    "n": 149,
+    "meme_fait_rapide": 142,
+    "taux_rapide": 0.953,
+    "meme_fait_vieux": 142,
+    "taux_vieux": 0.953,
+    "plancher_s27": "142/149",
+    "desaccords_vieux_rapide": 0,
+    "exemples_desaccord": []
+  },
+  "egalite_500": {
+    "n": 500,
+    "desaccords": 0,
+    "exemples": []
+  },
+  "vitesse_index_s27": {
+    "n": 200,
+    "ms_vieux": 1.71,
+    "ms_rapide": 0.121,
+    "facteur": 14.2
+  },
+  "verdict": "egalite tenue et planchers tenus"
+}

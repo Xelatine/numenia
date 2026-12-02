@@ -1,0 +1,98 @@
+{
+  "schema": "numenia.s29.front/1",
+  "nature": "latence percue par le commanditaire : nombre de requetes x temps d'une reponse (le serveur repond une requete a la fois)",
+  "source_latence": "avant-s29_latence.json",
+  "navigateur": {
+    "quand": "2026-12-02",
+    "phrase": {
+      "mots": 62,
+      "caracteres": 391,
+      "frappe_ms_par_caractere": 15
+    },
+    "avant": {
+      "page": "/?naif=1",
+      "requetes": 391,
+      "cartes": 391,
+      "requetes_pendant_la_frappe": 391,
+      "appels": 0
+    },
+    "apres": {
+      "page": "/",
+      "requetes": 1,
+      "cartes": 1,
+      "requetes_pendant_la_frappe": 0,
+      "requetes_apres_800_ms": 1,
+      "phrase_affichee_caracteres": 391,
+      "appels": 0
+    }
+  },
+  "modele": "file d'attente serie : chaque requete paye le temps mesure du relais a cette longueur ; les fragments non couverts par la table partent au maitre, c'est le cas mesure",
+  "naif": [
+    {
+      "longueur": 5,
+      "caracteres": 32,
+      "requetes": 32,
+      "temps_par_requete_s": 3.294,
+      "attente_percue_s": 105.4
+    },
+    {
+      "longueur": 20,
+      "caracteres": 140,
+      "requetes": 140,
+      "temps_par_requete_s": 3.388,
+      "attente_percue_s": 474.4
+    },
+    {
+      "longueur": 50,
+      "caracteres": 365,
+      "requetes": 365,
+      "temps_par_requete_s": 3.348,
+      "attente_percue_s": 1221.9
+    },
+    {
+      "longueur": 100,
+      "caracteres": 825,
+      "requetes": 825,
+      "temps_par_requete_s": 3.451,
+      "attente_percue_s": 2846.7
+    }
+  ],
+  "corrige": [
+    {
+      "longueur": 5,
+      "caracteres": 32,
+      "requetes": 1,
+      "temps_par_requete_s": 3.294,
+      "attente_percue_s": 3.3
+    },
+    {
+      "longueur": 20,
+      "caracteres": 140,
+      "requetes": 1,
+      "temps_par_requete_s": 3.388,
+      "attente_percue_s": 3.4
+    },
+    {
+      "longueur": 50,
+      "caracteres": 365,
+      "requetes": 1,
+      "temps_par_requete_s": 3.348,
+      "attente_percue_s": 3.3
+    },
+    {
+      "longueur": 100,
+      "caracteres": 825,
+      "requetes": 1,
+      "temps_par_requete_s": 3.451,
+      "attente_percue_s": 3.5
+    }
+  ],
+  "ratio_100_sur_5": {
+    "naif": 27.0,
+    "corrige": 1.06
+  },
+  "juge_constant_20": {
+    "naif": false,
+    "corrige": true
+  }
+}

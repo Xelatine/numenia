@@ -292,13 +292,33 @@
     },
     "s28_chat": {
       "appels": 20,
-      "consomme": 2,
+      "consomme": 5,
       "definition": "S28 C3 : questions libres du chat, relayees puis archivees"
     },
     "s28_a2_texte": {
       "appels": 9,
       "consomme": 9,
       "definition": "S28 A2 defaut d'instrument : le lot de texte de 24 questions a rendu 0 ligne numerotee (2 appels, 48 items, 0 parse). La phase est republiee : 12 questions par appel, format impose dans le message, texte brut archive, arret automatique si le premier lot est encore muet."
+    },
+    "s29_latence": {
+      "appels": 16,
+      "consomme": 13,
+      "definition": "S29 F1, mesure AVANT : 1 appel de chauffe + 4 longueurs x 3 repetitions au relais vivant (12), 3 de marge pour un echec de chauffe"
+    },
+    "s29_latence_apres": {
+      "appels": 16,
+      "consomme": 13,
+      "definition": "S29 F5, mesure APRES la correction : memes phrases, memes repetitions, memes appels (1 chauffe + 12 + 3 de marge)"
+    },
+    "s29_front": {
+      "appels": 6,
+      "consomme": 1,
+      "definition": "S29 F5, le test du commanditaire rejoue sur le serveur reel : la longue question tapee lettre par lettre (1 appel maximum), puis la meme question posee deux fois de suite (0 appel la seconde fois)"
+    },
+    "s29_latence_apres_bis": {
+      "appels": 16,
+      "consomme": 13,
+      "definition": "S29 F5 : la mesure APRES est refaite apres l'ajout du cache de normalisation (F3) ; 13 appels re-publies, 3 de marge"
     }
   },
   "autorisations": {
@@ -342,7 +362,11 @@
     "s28_b_raison": true,
     "s28_relais": true,
     "s28_chat": true,
-    "s28_a2_texte": true
+    "s28_a2_texte": true,
+    "s29_latence": true,
+    "s29_latence_apres": true,
+    "s29_front": true,
+    "s29_latence_apres_bis": true
   },
   "calibration": {
     "C1": {
@@ -391,15 +415,15 @@
     }
   },
   "consommation": {
-    "appels": 4878,
-    "tokens_generes": 93303,
-    "tokens_prompt": 863074,
-    "secondes": 15267.53,
+    "appels": 4921,
+    "tokens_generes": 94614,
+    "tokens_prompt": 868413,
+    "secondes": 15482.08,
     "par_candidat": {
       "C1": {
-        "appels": 2978,
-        "tokens_generes": 75405,
-        "secondes": 12493.05
+        "appels": 3021,
+        "tokens_generes": 76716,
+        "secondes": 12707.6
       },
       "C2": {
         "appels": 947,
@@ -1435,6 +1459,122 @@
             "appels": 2922,
             "tokens_generes": 59019,
             "secondes": 10070.27
+          },
+          "C2": {
+            "appels": 947,
+            "tokens_generes": 4693,
+            "secondes": 1001.5
+          },
+          "Q0": {
+            "appels": 949,
+            "tokens_generes": 13181,
+            "secondes": 1732.31
+          }
+        }
+      }
+    },
+    {
+      "phase": "s29_latence",
+      "appels": 16,
+      "pourquoi": "S29 F1, mesure AVANT : 1 appel de chauffe + 4 longueurs x 3 repetitions au relais vivant (12), 3 de marge pour un echec de chauffe",
+      "quand": "2026-12-02T12:25:34",
+      "consommation_au_moment_de_l_ajout": {
+        "appels": 4881,
+        "tokens_generes": 93596,
+        "tokens_prompt": 863291,
+        "secondes": 15320.4,
+        "par_candidat": {
+          "C1": {
+            "appels": 2981,
+            "tokens_generes": 75698,
+            "secondes": 12545.92
+          },
+          "C2": {
+            "appels": 947,
+            "tokens_generes": 4693,
+            "secondes": 1001.5
+          },
+          "Q0": {
+            "appels": 949,
+            "tokens_generes": 13181,
+            "secondes": 1732.31
+          }
+        }
+      }
+    },
+    {
+      "phase": "s29_latence_apres",
+      "appels": 16,
+      "pourquoi": "S29 F5, mesure APRES la correction : memes phrases, memes repetitions, memes appels (1 chauffe + 12 + 3 de marge)",
+      "quand": "2026-12-02T12:25:34",
+      "consommation_au_moment_de_l_ajout": {
+        "appels": 4881,
+        "tokens_generes": 93596,
+        "tokens_prompt": 863291,
+        "secondes": 15320.4,
+        "par_candidat": {
+          "C1": {
+            "appels": 2981,
+            "tokens_generes": 75698,
+            "secondes": 12545.92
+          },
+          "C2": {
+            "appels": 947,
+            "tokens_generes": 4693,
+            "secondes": 1001.5
+          },
+          "Q0": {
+            "appels": 949,
+            "tokens_generes": 13181,
+            "secondes": 1732.31
+          }
+        }
+      }
+    },
+    {
+      "phase": "s29_front",
+      "appels": 6,
+      "pourquoi": "S29 F5, le test du commanditaire rejoue sur le serveur reel : la longue question tapee lettre par lettre (1 appel maximum), puis la meme question posee deux fois de suite (0 appel la seconde fois)",
+      "quand": "2026-12-02T12:25:34",
+      "consommation_au_moment_de_l_ajout": {
+        "appels": 4881,
+        "tokens_generes": 93596,
+        "tokens_prompt": 863291,
+        "secondes": 15320.4,
+        "par_candidat": {
+          "C1": {
+            "appels": 2981,
+            "tokens_generes": 75698,
+            "secondes": 12545.92
+          },
+          "C2": {
+            "appels": 947,
+            "tokens_generes": 4693,
+            "secondes": 1001.5
+          },
+          "Q0": {
+            "appels": 949,
+            "tokens_generes": 13181,
+            "secondes": 1732.31
+          }
+        }
+      }
+    },
+    {
+      "phase": "s29_latence_apres_bis",
+      "appels": 16,
+      "pourquoi": "S29 F5 : la mesure APRES est refaite apres l'ajout du cache de normalisation (F3) ; 13 appels re-publies, 3 de marge",
+      "quand": "2026-12-02T12:33:59",
+      "consommation_au_moment_de_l_ajout": {
+        "appels": 4907,
+        "tokens_generes": 94204,
+        "tokens_prompt": 866607,
+        "secondes": 15425.5,
+        "par_candidat": {
+          "C1": {
+            "appels": 3007,
+            "tokens_generes": 76306,
+            "secondes": 12651.02
           },
           "C2": {
             "appels": 947,

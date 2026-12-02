@@ -1,0 +1,29 @@
+{
+  "schema": "numenia.s29.volume/1",
+  "publiee": "2026-12-02T12:25:34",
+  "nature": "le cout de S29 est chiffre et publie AVANT le premier appel ; le total publie ne se reecrit pas",
+  "phases": [
+    {
+      "phase": "s29_latence",
+      "appels": 16,
+      "definition": "F1, mesure AVANT : 1 appel de chauffe + 4 longueurs x 3 repetitions au relais vivant (12), 3 de marge pour un echec de chauffe"
+    },
+    {
+      "phase": "s29_latence_apres",
+      "appels": 16,
+      "definition": "F5, mesure APRES la correction : memes phrases, memes repetitions, memes appels (1 chauffe + 12 + 3 de marge)"
+    },
+    {
+      "phase": "s29_front",
+      "appels": 6,
+      "definition": "F5, le test du commanditaire rejoue sur le serveur reel : la longue question tapee lettre par lettre (1 appel maximum), puis la meme question posee deux fois de suite (0 appel la seconde fois)"
+    }
+  ],
+  "total_appels": 38,
+  "gratuit": {
+    "mesures_systeme": "4 longueurs x 30 repetitions = 120 mesures sans professeur",
+    "recherche": "les 149 reformulations et le split S28 se relisent sans appel",
+    "front": "le compteur de requetes du front se mesure sur un serveur compteur local"
+  },
+  "regle": "aucun appel avant que ce fichier existe et que la phase soit publiee"
+}
