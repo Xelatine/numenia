@@ -1,0 +1,48 @@
+{
+  "schema": "numenia.s29.flux.juges/1",
+  "publiee": "2026-12-02T13:38:42",
+  "nature": "les juges de S29-FLUX, ecrits avant la premiere mesure et le premier appel ; le chiffre attendu ne bouge plus apres la mesure",
+  "defauts": {
+    "n9": {
+      "nom": "la reponse attend d'etre finie pour etre dite",
+      "mesure": "temps du PREMIER caractere affiche, sur le meme chemin que le temps total : local (regle/table) et relais vivant",
+      "avant_attendu": "local : le premier caractere arrive avec la reponse entiere ; relais : il arrive apres la fin de la generation (2,9-3,2 s mesures en S29)"
+    },
+    "n10": {
+      "nom": "le canal est muet pendant que le maitre travaille",
+      "mesure": "plus grand intervalle entre deux evenements du canal (caractere, ou ligne d'etat) pendant un flux",
+      "seuil_ms": 1000,
+      "avant_attendu": "un seul evenement, a la fin : un blanc de ~3 s"
+    }
+  },
+  "F4": {
+    "premier_caractere": {
+      "local_ms_max": 100,
+      "relais_ms_max": 500,
+      "relais_definition": "500 ms + le temps du premier token du maitre : le robinet ne peut pas sortir un token que le maitre n'a pas encore produit ; les deux chiffres sont mesures et publies separement"
+    },
+    "blanc_silencieux": {
+      "seuil_ms": 1000,
+      "canal": "tout intervalle > 1 s entre deux evenements est un defaut ; le canal affiche l'etat : ecoute / recherche / le maitre reflechit (avec le temps ecoule) / ecrit",
+      "etat_toutes_les_ms": 250
+    },
+    "cout": {
+      "appels_par_question": 1,
+      "recule": "une reponse reculee (candidate abandonnee pendant la frappe) n'est ni comptee ni archivee : elle n'a jamais appele le maitre",
+      "archive": "le scribe archive a la fin du flux, il ne retarde pas le premier caractere"
+    },
+    "planchers": {
+      "s27_reformulations": "142/149 (leave-one-out, inchange)",
+      "s28_type": "3 280/3 280 (split S28, inchange)"
+    },
+    "identite": {
+      "test": "les 1 418 triplets de l'oracle, passes dans le chemin de flux en mode local : le texte rendu doit etre BIT-EXACTEMENT la reponse du triplet -- streamer ne reecrit rien",
+      "attendu": "1 418/1 418"
+    },
+    "temoin": {
+      "forme": "?temoin=1 : la meme question, sans flux (reponse d'un bloc)",
+      "role": "le premier caractere du temoin arrive au temps total ; c'est le defaut n°9"
+    }
+  },
+  "interdits": "genome.pt intact (ffa53e100c1d4f642a0290517d99f856), mycelia/brain.py non touche, zero strict=False, temoin, 1 thread + graines (temperature 0, seed 42, num_thread 1)"
+}

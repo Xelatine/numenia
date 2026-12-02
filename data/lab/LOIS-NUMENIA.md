@@ -698,3 +698,35 @@ deux fois coûte **un seul** appel, la seconde étant servie du cache.
 « réactif » un système qui répond à des fragments : il ne répond pas plus vite,
 il répond à autre chose, et il fait payer chaque fragment. Cacher la phrase
 envoyée derrière un champ qui a changé depuis.
+## Loi 25 — Penser dès le premier mot et parler caractère par caractère : la réponse qui sort lentement n'est pas une réponse qui arrive tard — elle arrive toujours en premier
+
+Une réponse qui n'est dite qu'une fois finie n'arrive pas « à la fin » : elle
+arrive **en retard sur sa propre pensée**. Le maître produit son premier token en
+0,9-1,9 s et son dernier en 8,7-14,9 s ; le canal qui attend le dernier ne gagne
+rien et perd tout le reste.
+
+**Ce qui a été mesuré (S29-FLUX).**
+
+| | avant (réponse d'un bloc) | après (flux) |
+|---|---|---|
+| premier caractère, relais | 14 871 ms (temps total) | **915,5 ms** |
+| surcoût du canal | — | **17,2 ms** |
+| plus grand blanc du canal | 8 734-14 871 ms | **493,1 ms** |
+| premier caractère, savoir local | 0,01-0,15 ms | **2,9 ms** (HTTP) |
+| coût d'une phrase tapée (825 frappes) | 1 appel par fragment (S29) | **0 appel**, 1 à l'envoi |
+
+**Le code.** `scripts/lab/s29_flux.py` (`Ecoute`, `Moteur`, serveur SSE),
+`Prof.flux` dans `scripts/lab/s25_barriere.py`,
+`data/lab/s29/{juges-flux.json,flux.json,flux-http.json}`,
+`mycelia/data/lab/s29/capture-{1-frappe,2-flux-maitre,3-gel}.png`.
+
+**Ce que la loi exige.** Que le premier mot de la question ouvre le premier mot
+de la réponse. Que la réponse reculée soit effacée, comptée et remplacée — le
+changement d'avis est visible, il n'est pas caché. Que le canal dise toujours
+où il en est (écoute, recherche, le maître réfléchit, écrit). Qu'un blanc de plus
+d'une seconde soit un défaut, pas une attente.
+
+**Ce que la loi interdit.** Croire qu'un texte qui s'affiche vite est un texte
+arrivé tôt : la vitesse d'affichage ne crée aucun token. Compter une réponse
+reculée : elle n'a jamais appelé personne. Laisser le scribe retenir le
+porte-voix — l'archive attend la fin, le premier caractère n'attend pas.

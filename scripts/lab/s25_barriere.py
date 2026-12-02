@@ -408,6 +408,67 @@ class Prof:
                            (etat_.get("debit_mesure") or {}).get(self.c["code"], {})
                            .get("threads", 1))
 
+    def flux(self, systeme: str, user: str, max_tokens: int = 160,
+             options: dict | None = None):
+        """Le meme appel, mais en FLUX : chaque token est rendu des qu'il sort.
+
+        Le compte reste UN appel, ecrit a la fin avec les tokens reellement
+        generes ; le premier evenement `token` porte `t`, le temps depuis
+        l'envoi. L'appelant juge le robinet sur `premier_token_s` du `fin`.
+        Un flux interrompu est compte quand meme (1 appel, 0 token) : un appel
+        non compte est un appel impossible.
+        """
+        exiger(self.phase)
+        t0 = time.perf_counter()
+        opts = {"temperature": 0.0, "seed": 42, "num_thread": self.threads,
+                "num_ctx": 1024, "num_predict": int(max_tokens), "top_k": 1}
+        opts.update(options or {})
+        charge = json.dumps({
+            "model": self.c["tag"], "stream": True, "keep_alive": "30m",
+            "messages": [{"role": "system", "content": systeme},
+                         {"role": "user", "content": user}],
+            "options": opts,
+        }).encode("utf-8")
+        req = urllib.request.Request(OLLAMA + "/api/chat", data=charge,
+                                     headers={"Content-Type": "application/json"})
+        premier = None
+        morceaux: list[str] = []
+        final: dict = {}
+        compte = False
+        try:
+            with urllib.request.urlopen(req, timeout=900) as r:
+                for brute in r:
+                    brute = brute.strip()
+                    if not brute:
+                        continue
+                    d = json.loads(brute.decode("utf-8"))
+                    if d.get("error"):
+                        raise RuntimeError("ollama : %s" % d["error"])
+                    c = (d.get("message") or {}).get("content") or ""
+                    if c:
+                        if premier is None:
+                            premier = time.perf_counter() - t0
+                        morceaux.append(c)
+                        yield {"type": "token", "texte": c,
+                               "t": round((time.perf_counter() - t0) * 1000, 1)}
+                    if d.get("done"):
+                        final = d
+            duree = time.perf_counter() - t0
+            _compter(self.phase, 1, int(final.get("prompt_eval_count", 0)),
+                     int(final.get("eval_count", 0)), duree, self.c["code"])
+            compte = True
+            yield {"type": "fin", "texte": "".join(morceaux).strip(),
+                   "secondes": round(duree, 2),
+                   "premier_token_s": round(premier if premier is not None else duree, 4),
+                   "prompt_tokens": int(final.get("prompt_eval_count", 0)),
+                   "tokens_generes": int(final.get("eval_count", 0)),
+                   "modele": final.get("model"), "candidat": self.c["code"]}
+        finally:
+            if not compte:
+                _compter(self.phase, 1, int(final.get("prompt_eval_count", 0)),
+                         int(final.get("eval_count", 0)),
+                         time.perf_counter() - t0, self.c["code"])
+
     def generer(self, systeme: str, user: str, max_tokens: int = 24,
                 options: dict | None = None) -> dict:
         exiger(self.phase)

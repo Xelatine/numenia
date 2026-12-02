@@ -312,13 +312,18 @@
     },
     "s29_front": {
       "appels": 6,
-      "consomme": 1,
+      "consomme": 4,
       "definition": "S29 F5, le test du commanditaire rejoue sur le serveur reel : la longue question tapee lettre par lettre (1 appel maximum), puis la meme question posee deux fois de suite (0 appel la seconde fois)"
     },
     "s29_latence_apres_bis": {
       "appels": 16,
       "consomme": 13,
       "definition": "S29 F5 : la mesure APRES est refaite apres l'ajout du cache de normalisation (F3) ; 13 appels re-publies, 3 de marge"
+    },
+    "s29_flux": {
+      "appels": 14,
+      "consomme": 11,
+      "definition": "S29-FLUX : 1 chauffe + 3 mesures de premier token en flux + 1 question tapee puis envoyee (demo archivee) + 2 essais de demonstration + marge pour un echec de flux"
     }
   },
   "autorisations": {
@@ -366,7 +371,8 @@
     "s29_latence": true,
     "s29_latence_apres": true,
     "s29_front": true,
-    "s29_latence_apres_bis": true
+    "s29_latence_apres_bis": true,
+    "s29_flux": true
   },
   "calibration": {
     "C1": {
@@ -415,15 +421,15 @@
     }
   },
   "consommation": {
-    "appels": 4921,
-    "tokens_generes": 94614,
-    "tokens_prompt": 868413,
-    "secondes": 15482.08,
+    "appels": 4935,
+    "tokens_generes": 95522,
+    "tokens_prompt": 869473,
+    "secondes": 15607.42,
     "par_candidat": {
       "C1": {
-        "appels": 3021,
-        "tokens_generes": 76716,
-        "secondes": 12707.6
+        "appels": 3035,
+        "tokens_generes": 77624,
+        "secondes": 12832.94
       },
       "C2": {
         "appels": 947,
@@ -1575,6 +1581,35 @@
             "appels": 3007,
             "tokens_generes": 76306,
             "secondes": 12651.02
+          },
+          "C2": {
+            "appels": 947,
+            "tokens_generes": 4693,
+            "secondes": 1001.5
+          },
+          "Q0": {
+            "appels": 949,
+            "tokens_generes": 13181,
+            "secondes": 1732.31
+          }
+        }
+      }
+    },
+    {
+      "phase": "s29_flux",
+      "appels": 14,
+      "pourquoi": "S29-FLUX : 1 chauffe + 3 mesures de premier token en flux + 1 question tapee puis envoyee (demo archivee) + 2 essais de demonstration + marge pour un echec de flux",
+      "quand": "2026-12-02T13:38:42",
+      "consommation_au_moment_de_l_ajout": {
+        "appels": 4924,
+        "tokens_generes": 94742,
+        "tokens_prompt": 868606,
+        "secondes": 15497.5,
+        "par_candidat": {
+          "C1": {
+            "appels": 3024,
+            "tokens_generes": 76844,
+            "secondes": 12723.02
           },
           "C2": {
             "appels": 947,

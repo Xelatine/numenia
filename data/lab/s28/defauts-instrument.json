@@ -1,169 +1,202 @@
 {
- "schema": "numenia.s28.defauts/1",
- "nature": "les defauts d'instrument de S28, publies avec leur cout et leur correction ; aucun n'est efface",
- "defauts": [
-  {
-   "n": 1,
-   "quand": "2026-11-30T22:05:00",
-   "ou": "A2, type texte",
-   "symptome": "un lot de 24 questions sur un passage a rendu 0 ligne numerotee (24 items non parses)",
-   "cout": "2 appels, 48 items, 0 reponse utilisable",
-   "cause": "la consigne de format etait au bas du message et faible ; le maitre a repondu en texte libre",
-   "correction": "phase s28_a2_texte publiee avant depense : 12 questions par appel, format impose en tete (1. <mots> ... n. <mots>), texte brut archive, arret automatique si le premier lot est muet",
-   "resultat": "100/100 exacts sur les 100 questions de texte",
-   "fichiers": [
-    "data/lab/s28/a2.json",
-    "scripts/lab/s28_regles.py"
-   ]
-  },
-  {
-   "n": 2,
-   "quand": "2026-11-30T22:40:00",
-   "ou": "B1, debit du professeur",
-   "symptome": "50 additions par appel = 75 s (mesure : 2 appels en 150 s) ; les 10 000 additions payees auraient coute 4 h 10, et les autres types 2 h 40",
-   "cout": "aucun appel perdu : la mesure a ete faite sur 2 lots de la phase publiee",
-   "cause": "7 B sur CPU : ~400 tokens generes par appel a ~5,5 tokens/s",
-   "correction": "volume revise publie AVANT la depense (volume-revise.json) : le professeur montre un echantillon plafonne par type (5-12 appels), le reste du corpus est etiquete par le MONDE, chaque triplet portant provenance=monde-verifie et prof=null",
-   "resultat": "corpus inchange a 16 400 triplets ; 52 appels plafonnes au lieu de 388",
-   "fichiers": [
-    "data/lab/s28/volume-revise.json",
-    "scripts/lab/s28_triplets.py"
-   ]
-  },
-  {
-   "n": 3,
-   "quand": "2026-11-30T22:45:00",
-   "ou": "B1, identifiants",
-   "symptome": "le compteur d'identifiants repartait a zero a chaque lot : 246 triplets d'addition pour 50 identifiants uniques",
-   "cout": "aucun appel ; aucune donnee perdue",
-   "cause": "l'index etait calcule par lot au lieu d'un compteur unique",
-   "correction": "compteur unique dans b1, renumeration des 246 triplets existants (10 000 apres remplissage), verification d'unicite publiee",
-   "fichiers": [
-    "scripts/lab/s28_triplets.py",
-    "data/lab/s28/triplets_addition.jsonl"
-   ]
-  },
-  {
-   "n": 4,
-   "quand": "2026-11-30T22:46:00",
-   "ou": "B1, quota",
-   "symptome": "le quota paye comparait un nombre d'ENREGISTREMENTS a un nombre d'APPELS : l'addition s'est arretee apres 5 appels au lieu de 12",
-   "cout": "7 appels d'addition non depenses (le budget reste publie et non consomme)",
-   "cause": "payes = nombre de triplets prof-b1, n_pay = (quota - payes) * lot",
-   "correction": "defaut publie tel quel ; effet = moins d'appels, jamais plus ; le corpus est complete par le monde",
-   "fichiers": [
-    "scripts/lab/s28_triplets.py"
-   ]
-  },
-  {
-   "n": 5,
-   "quand": "2026-12-01T03:00:00",
-   "ou": "B1, premier appel du type code",
-   "symptome": "le premier appel paye du type code (25 programmes, 250 tokens demandes) a bloque et leve TimeoutError apres 600 s (delai de _post) ; le processus B1 est mort avant d'ecrire un triplet",
-   "cout": "1 appel reellement consomme par le serveur, 0 compte a la barriere (le compteur s'ecrit APRES la reponse : un appel perdu n'est pas un appel facture ici, et c'est une sous-estimation publiee)",
-   "cause": "non etablie : ni la taille du prompt (3 886 caracteres, ~1 200 tokens) ni le nombre de tokens demandes (250, soit ~45 s a 5,5 tokens/s) n'expliquent 600 s ; la machine avait ~1 Go de memoire virtuelle libre (le 7 B charge en entier sur CPU)",
-   "correction": "relance par type (b1 --types code,texte,raisonnement), resumable : le corpus deja ecrit est relu, seuls les lots absents sont payes ; aucun reglage de delai touche",
-   "resultat": "les 11 appels restants ont abouti ; code 3 appels (10 ecartes sur 75), texte 4 appels (24 ecartes sur 96), raisonnement 4 appels (20 ecartes sur 80) ; les ecartes sont publies dans ecarts-prof.json, le corpus comble par le monde jusqu'au volume publie (16 400)",
-   "fichiers": [
-    "data/lab/s28/b1.log",
-    "data/lab/s28/b1b.log",
-    "data/lab/s28/ecarts-prof.json"
-   ]
-  },
-  {
-   "n": 6,
-   "quand": "2026-12-01T03:15:00",
-   "ou": "B1, compteur des reponses vues",
-   "symptome": "le compteur `vus` n'etait incremente que pour les lots qui portaient au moins un ecart : pour le type texte, 1 113 reponses payees apparaissent comme 48 vues au lieu de 96, et le taux d'ecart est surestime",
-   "cout": "aucun appel ; aucune donnee perdue",
-   "cause": "le bloc de comptage est ecrit dans la branche `if ecartes:` de b1",
-   "correction": "comptes corriges depuis le journal (lot x appels payes) : texte 96 vues pour 24 ecartes (les deux lots sans ecart ne comptaient pas) ; les autres types etaient exacts",
-   "resultat": "taux d'ecart du professeur par type, publies tels quels : addition 4/150, soustraction 6/200, multiplication 8/250, tri 59/160, suites 9/150, code 10/75, texte 24/96, raisonnement 20/80",
-   "fichiers": [
-    "data/lab/s28/ecarts-prof.json",
-    "data/lab/s28/b1.log",
-    "data/lab/s28/b1b.log"
-   ]
-  },
-  {
-   "n": 7,
-   "quand": "2026-12-02T12:31:20",
-   "ou": "front du chat, champ de saisie",
-   "symptome": "le systeme repond a une question qui n'a pas ete posee : une phrase de 62 mots (391 caracteres) tapee lettre par lettre a produit 391 requetes et 391 reponses, une par caractere, avant le dernier caractere",
-   "chiffre_avant": {
-    "mots": 62,
-    "caracteres": 391,
-    "requetes": 391,
-    "reponses_avant_la_fin": 391,
-    "appels": 0,
-    "ou_mesure": "serveur compteur local, aucun professeur"
-   },
-   "cout": "aucun appel pendant la mesure (serveur compteur) ; sur le serveur reel, chaque fragment non couvert par la table part au maitre : 391 requetes = jusqu'a 391 appels pour une seule question",
-   "cause": "le champ envoyait sur l'evenement `input`, sans delai ni attente de ponctuation",
-   "correction": "debounce 800 ms + envoi immediat sur ? ! . + bouton Forcer ; la phrase envoyee s'affiche entiere ; la meme question normalisee n'est payee qu'une fois (cache serveur)",
-   "resultat": "front corrige : 391 caracteres tapes lettre par lettre = 1 requete, 1 appel au maitre, 0 requete pendant la frappe ; la phrase entiere (391 caracteres) s'affiche sous chaque reponse ; la meme question posee deux fois = 1 appel au total, la seconde servie du cache en 0 ms",
-   "fichiers": [
-    "scripts/lab/s29_chat.py"
-   ],
-   "chiffre_apres": {
-    "mots": 62,
-    "caracteres": 391,
-    "requetes": 1,
-    "requetes_pendant_la_frappe": 0,
-    "appels": 1,
-    "appels_question_repetee": 0,
-    "phrase_affichee_caracteres": 391
-   }
-  },
-  {
-   "n": 8,
-   "quand": "2026-12-02T12:31:20",
-   "ou": "recherche de la table inversee",
-   "symptome": "la latence croit avec la longueur de la phrase : 1,2 ms a 5 mots, 1,9 ms a 100 mots (x1,58) sur le chemin du systeme, et cote front 391 requetes en file pour 62 mots, chacune payant le temps d'une reponse",
-   "chiffre_avant": {
-    "systeme_ms": {
-     "5": 1.2,
-     "20": 1.3,
-     "50": 1.6,
-     "100": 1.9
+  "schema": "numenia.s28.defauts/1",
+  "nature": "les defauts d'instrument de S28, publies avec leur cout et leur correction ; aucun n'est efface ; S29-FLUX y ajoute les defauts 9, 10 et 11 (robinet ferme, canal muet, triplet faux trouve par le test d'identite)",
+  "defauts": [
+    {
+      "n": 1,
+      "quand": "2026-11-30T22:05:00",
+      "ou": "A2, type texte",
+      "symptome": "un lot de 24 questions sur un passage a rendu 0 ligne numerotee (24 items non parses)",
+      "cout": "2 appels, 48 items, 0 reponse utilisable",
+      "cause": "la consigne de format etait au bas du message et faible ; le maitre a repondu en texte libre",
+      "correction": "phase s28_a2_texte publiee avant depense : 12 questions par appel, format impose en tete (1. <mots> ... n. <mots>), texte brut archive, arret automatique si le premier lot est muet",
+      "resultat": "100/100 exacts sur les 100 questions de texte",
+      "fichiers": [
+        "data/lab/s28/a2.json",
+        "scripts/lab/s28_regles.py"
+      ]
     },
-    "ratio_100_sur_5": 1.58,
-    "relais_ms": {
-     "5": 3294.4,
-     "20": 3388.3,
-     "50": 3347.6,
-     "100": 3450.6
+    {
+      "n": 2,
+      "quand": "2026-11-30T22:40:00",
+      "ou": "B1, debit du professeur",
+      "symptome": "50 additions par appel = 75 s (mesure : 2 appels en 150 s) ; les 10 000 additions payees auraient coute 4 h 10, et les autres types 2 h 40",
+      "cout": "aucun appel perdu : la mesure a ete faite sur 2 lots de la phase publiee",
+      "cause": "7 B sur CPU : ~400 tokens generes par appel a ~5,5 tokens/s",
+      "correction": "volume revise publie AVANT la depense (volume-revise.json) : le professeur montre un echantillon plafonne par type (5-12 appels), le reste du corpus est etiquete par le MONDE, chaque triplet portant provenance=monde-verifie et prof=null",
+      "resultat": "corpus inchange a 16 400 triplets ; 52 appels plafonnes au lieu de 388",
+      "fichiers": [
+        "data/lab/s28/volume-revise.json",
+        "scripts/lab/s28_triplets.py"
+      ]
     },
-    "requetes_front_62_mots": 391
-   },
-   "cout": "aucun appel pour le chemin systeme ; les 13 appels du relais sont ceux de la mesure publiee",
-   "cause": "`Index.chercher` parcourt les 1 418 triplets pour CHAQUE question et `retrouver` y recalcule `norm(question)` a chaque tour de boucle : le cout suit la longueur de la phrase",
-   "correction": "listes inversees mot -> triplets, intersection des candidats, mots-cles et decoupage caches ; meme classe, meme entite, meme score, meme seuil (s29_recherche.py)",
-   "resultat": "systeme 1,2->1,9 ms devient 0,2->0,4 ms ; recherche seule 6,02->6,79 ms devient 0,076->0,171 ms (x40 a x79) ; latence percue d'une phrase de 100 mots : 2 847 s en file -> 3,2 s ; le juge +/-20 % sur le chemin du systeme n'est PAS tenu (0,2->0,4 ms, x2,0) et il est publie tel quel : sous la milliseconde, ce qui reste est la lecture de la question",
-   "fichiers": [
-    "scripts/lab/s29_recherche.py",
-    "scripts/lab/s27_oracle.py"
-   ],
-   "chiffre_apres": {
-    "systeme_ms": {
-     "5": 0.2,
-     "20": 0.2,
-     "50": 0.3,
-     "100": 0.4
+    {
+      "n": 3,
+      "quand": "2026-11-30T22:45:00",
+      "ou": "B1, identifiants",
+      "symptome": "le compteur d'identifiants repartait a zero a chaque lot : 246 triplets d'addition pour 50 identifiants uniques",
+      "cout": "aucun appel ; aucune donnee perdue",
+      "cause": "l'index etait calcule par lot au lieu d'un compteur unique",
+      "correction": "compteur unique dans b1, renumeration des 246 triplets existants (10 000 apres remplissage), verification d'unicite publiee",
+      "fichiers": [
+        "scripts/lab/s28_triplets.py",
+        "data/lab/s28/triplets_addition.jsonl"
+      ]
     },
-    "ratio_100_sur_5": 2.0,
-    "relais_ms": {
-     "5": 2937.2,
-     "20": 3064.5,
-     "50": 3003.3,
-     "100": 3241.7
+    {
+      "n": 4,
+      "quand": "2026-11-30T22:46:00",
+      "ou": "B1, quota",
+      "symptome": "le quota paye comparait un nombre d'ENREGISTREMENTS a un nombre d'APPELS : l'addition s'est arretee apres 5 appels au lieu de 12",
+      "cout": "7 appels d'addition non depenses (le budget reste publie et non consomme)",
+      "cause": "payes = nombre de triplets prof-b1, n_pay = (quota - payes) * lot",
+      "correction": "defaut publie tel quel ; effet = moins d'appels, jamais plus ; le corpus est complete par le monde",
+      "fichiers": [
+        "scripts/lab/s28_triplets.py"
+      ]
     },
-    "recherche_seule_ms": {
-     "5": 0.076,
-     "100": 0.171
+    {
+      "n": 5,
+      "quand": "2026-12-01T03:00:00",
+      "ou": "B1, premier appel du type code",
+      "symptome": "le premier appel paye du type code (25 programmes, 250 tokens demandes) a bloque et leve TimeoutError apres 600 s (delai de _post) ; le processus B1 est mort avant d'ecrire un triplet",
+      "cout": "1 appel reellement consomme par le serveur, 0 compte a la barriere (le compteur s'ecrit APRES la reponse : un appel perdu n'est pas un appel facture ici, et c'est une sous-estimation publiee)",
+      "cause": "non etablie : ni la taille du prompt (3 886 caracteres, ~1 200 tokens) ni le nombre de tokens demandes (250, soit ~45 s a 5,5 tokens/s) n'expliquent 600 s ; la machine avait ~1 Go de memoire virtuelle libre (le 7 B charge en entier sur CPU)",
+      "correction": "relance par type (b1 --types code,texte,raisonnement), resumable : le corpus deja ecrit est relu, seuls les lots absents sont payes ; aucun reglage de delai touche",
+      "resultat": "les 11 appels restants ont abouti ; code 3 appels (10 ecartes sur 75), texte 4 appels (24 ecartes sur 96), raisonnement 4 appels (20 ecartes sur 80) ; les ecartes sont publies dans ecarts-prof.json, le corpus comble par le monde jusqu'au volume publie (16 400)",
+      "fichiers": [
+        "data/lab/s28/b1.log",
+        "data/lab/s28/b1b.log",
+        "data/lab/s28/ecarts-prof.json"
+      ]
     },
-    "attente_percue_100_mots_s": 3.2
-   }
-  }
- ]
+    {
+      "n": 6,
+      "quand": "2026-12-01T03:15:00",
+      "ou": "B1, compteur des reponses vues",
+      "symptome": "le compteur `vus` n'etait incremente que pour les lots qui portaient au moins un ecart : pour le type texte, 1 113 reponses payees apparaissent comme 48 vues au lieu de 96, et le taux d'ecart est surestime",
+      "cout": "aucun appel ; aucune donnee perdue",
+      "cause": "le bloc de comptage est ecrit dans la branche `if ecartes:` de b1",
+      "correction": "comptes corriges depuis le journal (lot x appels payes) : texte 96 vues pour 24 ecartes (les deux lots sans ecart ne comptaient pas) ; les autres types etaient exacts",
+      "resultat": "taux d'ecart du professeur par type, publies tels quels : addition 4/150, soustraction 6/200, multiplication 8/250, tri 59/160, suites 9/150, code 10/75, texte 24/96, raisonnement 20/80",
+      "fichiers": [
+        "data/lab/s28/ecarts-prof.json",
+        "data/lab/s28/b1.log",
+        "data/lab/s28/b1b.log"
+      ]
+    },
+    {
+      "n": 7,
+      "quand": "2026-12-02T12:31:20",
+      "ou": "front du chat, champ de saisie",
+      "symptome": "le systeme repond a une question qui n'a pas ete posee : une phrase de 62 mots (391 caracteres) tapee lettre par lettre a produit 391 requetes et 391 reponses, une par caractere, avant le dernier caractere",
+      "chiffre_avant": {
+        "mots": 62,
+        "caracteres": 391,
+        "requetes": 391,
+        "reponses_avant_la_fin": 391,
+        "appels": 0,
+        "ou_mesure": "serveur compteur local, aucun professeur"
+      },
+      "cout": "aucun appel pendant la mesure (serveur compteur) ; sur le serveur reel, chaque fragment non couvert par la table part au maitre : 391 requetes = jusqu'a 391 appels pour une seule question",
+      "cause": "le champ envoyait sur l'evenement `input`, sans delai ni attente de ponctuation",
+      "correction": "debounce 800 ms + envoi immediat sur ? ! . + bouton Forcer ; la phrase envoyee s'affiche entiere ; la meme question normalisee n'est payee qu'une fois (cache serveur)",
+      "resultat": "front corrige : 391 caracteres tapes lettre par lettre = 1 requete, 1 appel au maitre, 0 requete pendant la frappe ; la phrase entiere (391 caracteres) s'affiche sous chaque reponse ; la meme question posee deux fois = 1 appel au total, la seconde servie du cache en 0 ms",
+      "fichiers": [
+        "scripts/lab/s29_chat.py"
+      ],
+      "chiffre_apres": {
+        "mots": 62,
+        "caracteres": 391,
+        "requetes": 1,
+        "requetes_pendant_la_frappe": 0,
+        "appels": 1,
+        "appels_question_repetee": 0,
+        "phrase_affichee_caracteres": 391
+      }
+    },
+    {
+      "n": 8,
+      "quand": "2026-12-02T12:31:20",
+      "ou": "recherche de la table inversee",
+      "symptome": "la latence croit avec la longueur de la phrase : 1,2 ms a 5 mots, 1,9 ms a 100 mots (x1,58) sur le chemin du systeme, et cote front 391 requetes en file pour 62 mots, chacune payant le temps d'une reponse",
+      "chiffre_avant": {
+        "systeme_ms": {
+          "5": 1.2,
+          "20": 1.3,
+          "50": 1.6,
+          "100": 1.9
+        },
+        "ratio_100_sur_5": 1.58,
+        "relais_ms": {
+          "5": 3294.4,
+          "20": 3388.3,
+          "50": 3347.6,
+          "100": 3450.6
+        },
+        "requetes_front_62_mots": 391
+      },
+      "cout": "aucun appel pour le chemin systeme ; les 13 appels du relais sont ceux de la mesure publiee",
+      "cause": "`Index.chercher` parcourt les 1 418 triplets pour CHAQUE question et `retrouver` y recalcule `norm(question)` a chaque tour de boucle : le cout suit la longueur de la phrase",
+      "correction": "listes inversees mot -> triplets, intersection des candidats, mots-cles et decoupage caches ; meme classe, meme entite, meme score, meme seuil (s29_recherche.py)",
+      "resultat": "systeme 1,2->1,9 ms devient 0,2->0,4 ms ; recherche seule 6,02->6,79 ms devient 0,076->0,171 ms (x40 a x79) ; latence percue d'une phrase de 100 mots : 2 847 s en file -> 3,2 s ; le juge +/-20 % sur le chemin du systeme n'est PAS tenu (0,2->0,4 ms, x2,0) et il est publie tel quel : sous la milliseconde, ce qui reste est la lecture de la question",
+      "fichiers": [
+        "scripts/lab/s29_recherche.py",
+        "scripts/lab/s27_oracle.py"
+      ],
+      "chiffre_apres": {
+        "systeme_ms": {
+          "5": 0.2,
+          "20": 0.2,
+          "50": 0.3,
+          "100": 0.4
+        },
+        "ratio_100_sur_5": 2.0,
+        "relais_ms": {
+          "5": 2937.2,
+          "20": 3064.5,
+          "50": 3003.3,
+          "100": 3241.7
+        },
+        "recherche_seule_ms": {
+          "5": 0.076,
+          "100": 0.171
+        },
+        "attente_percue_100_mots_s": 3.2
+      }
+    },
+    {
+      "n": 9,
+      "quand": "2026-12-02T13:05:00",
+      "ou": "S29-FLUX, F2 (robinet maitre)",
+      "symptome": "la reponse attend d'etre entierement generee pour etre affichee : le premier caractere arrive avec le dernier",
+      "chiffre_avant": "premier caractere = temps total : 8 734 ms (question de 6 mots), 14 871 ms (101 mots), mesures M2 de data/lab/s29/flux.json",
+      "cause": "`Prof.generer` appelle ollama en `stream=False` : le corps HTTP n'est rendu qu'a la fin de la generation ; le front ne recoit rien avant",
+      "correction": "`Prof.flux` (stream=True, NDJSON), SSE cote serveur, ecriture au front a 30-60 car/s ; l'archive attend la fin du flux",
+      "chiffre_apres": "premier caractere 915,5 ms (question de 34 mots) dont 17,2 ms de surcout du canal ; le premier token du maitre est a 898,3 ms",
+      "resultat": "tenu : surcoût 17,2 ms < 500 ms ; temoin 14 871 ms -> flux 915,5 ms"
+    },
+    {
+      "n": 10,
+      "quand": "2026-12-02T13:05:00",
+      "ou": "S29-FLUX, F3/F4 (canal vivant)",
+      "symptome": "le canal est muet pendant que le maitre travaille : aucun evenement, aucun etat",
+      "chiffre_avant": "un seul evenement, a la fin : blanc de 8 734 a 14 871 ms (M2)",
+      "cause": "le front attend la reponse complete ; pendant l'attente il n'affiche ni caractere ni etat, donc rien ne distingue « il reflechit » de « il est mort »",
+      "correction": "ligne d'etat emise toutes les 250 ms (ecoute / recherche / le maitre reflechit avec le temps ecoule / ecrit) + caracteres en continu",
+      "chiffre_apres": "plus grand trou mesure entre deux evenements du canal : 493,1 ms",
+      "resultat": "tenu : 493,1 ms < 1 000 ms, mesure par la sonde HTTP/SSE (168 evenements)"
+    },
+    {
+      "n": 11,
+      "quand": "2026-12-02T13:05:00",
+      "ou": "S29-FLUX, M5 (identite des 1 418 triplets)",
+      "symptome": "un triplet de l'oracle S27 stocke une addition fausse : il repond « Le resultat de l'addition de 232 et 266 est 598. »",
+      "chiffre_avant": "1 triplet sur 1 418 (V0606) ; 232 + 266 = 498, le champ `meta.attendu` dit 498",
+      "cause": "l'archive S27 a garde une reponse de modele au lieu du calcul verifie ; la REGLE compilee, elle, calcule 498 et passe avant l'archive",
+      "correction": "aucune sur le flux : le flux ne reecrit rien. Le triplet est signale ; la REGLE verifiee le corrige avant le flux, ce qui est le comportement voulu",
+      "chiffre_apres": "identite flux <-> oracle 1 417/1 418 ; flux <-> chemin non-flux 1 418/1 418 : le flux n'ajoute aucune reecriture",
+      "resultat": "juge publie en echec a 1 pres, avec sa cause nommee ; l'archive est a corriger, pas le flux"
+    }
+  ]
 }
