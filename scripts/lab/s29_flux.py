@@ -54,6 +54,8 @@ from s28_tete import charger as charger_tete                        # noqa: E402
 from s30_double import DoubleV4                                    # noqa: E402
 from s30_tete2 import charger as charger_tete_sous                   # noqa: E402
 from s29_recherche import RetrouveurRapide                          # noqa: E402
+from s31_voix import (SERVICE as VOIX_SERVICE, VOIX as VOIX_ORGANE,  # noqa: E402
+                      VoixEnDirect, evenements_voix)
 
 S28 = ROOT / "data" / "lab" / "s28"
 PHASE = "s29_flux"
@@ -62,7 +64,19 @@ PHASE = "s29_flux"
 # 512 tokens a ~5,5 tok/s = ~93 s par appel au pire.
 PLAFOND = 512
 ETAT: dict = {"requetes": 0, "appels": 0, "recules": 0, "recules_visibles": 0,
-              "geles": 0, "temoin": 0}
+              "geles": 0, "temoin": 0,
+              # S31 : l'organe vocal compte comme les autres organes
+              "voix_segments": 0, "voix_appels": 0, "voix_premier_ms": None,
+              "voix_coupees": 0, "voix_phrase_ms": None}
+
+
+def _voix(ev: dict) -> None:
+    """Le compteur de l'organe : chaque segment prononce est un fait publie."""
+    with VERROU:
+        if ev.get("type") == "voix":
+            ETAT["voix_segments"] += 1
+            if ETAT["voix_premier_ms"] is None:
+                ETAT["voix_premier_ms"] = ev.get("premier_ms")
 SESSIONS: dict[str, dict] = {}
 VERROU = threading.Lock()
 
@@ -355,6 +369,15 @@ class Moteur:
         self.tete_sous = charger_tete_sous()
         self.prof = prof
         self.plafond = PLAFOND
+        # S31 V1 : la voix est un organe, charge et chauffe AVANT la premiere
+        # question. Sa premiere synthese paie l'initialisation onnx (2 528 ms
+        # mesurees) ; la deuxieme coute 95-120 ms. Ce prix est paye ici.
+        self.voix = False
+        try:
+            VOIX_ORGANE.charger()
+            self.voix = VOIX_ORGANE.present
+        except Exception as exc:                            # noqa: BLE001
+            sys.stderr.write("[voix31] organe indisponible : %s\n" % exc)
         # Le demarrage laisse un gros tas de dechets (10 800 triplets, poids,
         # index). Sans ce ramassage, la PREMIERE frappe de l'utilisateur paie
         # le GC : 94 ms mesurees contre 1 ms ensuite. On le paie ici.
@@ -398,6 +421,10 @@ class Moteur:
     # -- le flux, tel que le navigateur le recoit -----------------------------
     def flux(self, question: str, fiche: str = ""):
         t0 = time.perf_counter()
+        # S31 V4 : une reponse neuve tue la voix de la precedente. La generation
+        # est prise AVANT la recherche, donc aucun son ancien ne peut se glisser
+        # sous le texte nouveau.
+        gen = VOIX_SERVICE.nouvelle()
         yield {"type": "etat", "etat": "recherche", "depuis": 0}
         r, ms = self.local(question, fiche)
         if r["origine"] != "REFUS":
@@ -406,6 +433,16 @@ class Moteur:
             yield {"type": "local", "reponse": r["reponse"], "origine": r["origine"],
                    "route": r["route"], "triplet_id": r["triplet_id"],
                    "ms": round(ms, 1), "t": round(ms, 1), "appel": False}
+            yield {"type": "voix_debut", "gen": gen, "origine": r["origine"],
+                   "organe": "VOIX", "appels": 0,
+                   "premier_caractere_ms": round((time.perf_counter() - t0) * 1000, 1)}
+            if self.voix:
+                vd = VoixEnDirect(r["origine"], gen, t0)
+                vd.pousser(r["reponse"])
+                for ev in vd.terminer():
+                    _voix(ev)
+                    yield ev
+                yield vd.fin()
             yield {"type": "fin", "reponse": r["reponse"], "appel": False,
                    "premier_ms": round(ms, 1),
                    "total_ms": round((time.perf_counter() - t0) * 1000, 1),
@@ -429,18 +466,38 @@ class Moteur:
 
         threading.Thread(target=travail, daemon=True).start()
         premier_ms = None
+        vd = VoixEnDirect("RELAIS", gen, t0) if self.voix else None
+        yield {"type": "voix_debut", "gen": gen, "origine": "RELAIS",
+               "organe": "VOIX", "appels": 0}
         while True:
             try:
                 ev = q.get(timeout=0.25)
             except queue.Empty:
                 yield {"type": "etat", "etat": "maitre",
                        "depuis": round((time.perf_counter() - debut) * 1000)}
+                if vd is not None:
+                    for ve in vd.prets():
+                        _voix(ve)
+                        yield ve
                 continue
             if ev["type"] == "token":
                 if premier_ms is None:
                     premier_ms = ev["t"]
                 yield ev
+                if vd is not None:
+                    # le maitre ecrit encore : la voix part des que la premiere
+                    # phrase est complete, elle n'attend pas la fin du flux.
+                    vd.pousser(ev["texte"])
+                    for ve in vd.prets():
+                        _voix(ve)
+                        yield ve
             elif ev["type"] == "fin":
+                if vd is not None:
+                    vd.pousser(" ")
+                    for ve in vd.terminer():
+                        _voix(ve)
+                        yield ve
+                    yield vd.fin()
                 # le scribe attend la fin : l'archive ne retarde aucun caractere
                 archiver_relais(question, "", ev["texte"], "relais-vivant",
                                 "chat-s29-flux")
@@ -549,12 +606,102 @@ PAGE = """<!doctype html><html lang="fr"><head><meta charset="utf-8">
  @keyframes clignote{50%{opacity:0}}
  .pied{color:var(--dim);font-size:11.5px;margin-top:12px;border-top:1px solid var(--ligne);
        padding-top:8px}
-</style></head><body>
-<header><h1>NUMENIA <span>· S29-FLUX · penser dès le premier mot</span></h1>
+ /* ---- S31 : le corps et la voix ---- */
+ main{display:flex;gap:22px;align-items:flex-start;max-width:1180px}
+ .pupitre{flex:1;min-width:0}
+ aside.scene{width:286px;flex:0 0 286px;position:sticky;top:18px}
+ .corps{--origine:#8b949e;--bouche:.10;--hoche:0px;border:1px solid var(--ligne);
+        border-radius:12px;background:radial-gradient(120% 90% at 50% 0%,#101a24 0%,#0a0e13 70%);
+        padding:8px 8px 2px;overflow:hidden}
+ .corps svg{display:block;width:100%;height:auto}
+ #balancement{animation:flotte 6.5s ease-in-out infinite;
+              transform-box:fill-box;transform-origin:50% 100%}
+ @keyframes flotte{0%{transform:translateY(calc(-1 * var(--hoche))) rotate(-1.1deg)}
+                   50%{transform:translateY(calc(-1 * var(--hoche) - 3px)) rotate(1.1deg)}
+                   100%{transform:translateY(calc(-1 * var(--hoche))) rotate(-1.1deg)}}
+ .lueur{fill:var(--origine);opacity:.22;transition:fill .4s}
+ .liseré{fill:none;stroke:var(--origine);transition:stroke .4s}
+ .iris{fill:var(--origine);transition:fill .4s}
+ .paupiere{fill:#e8c8b8;transform-box:fill-box;transform-origin:50% 0;
+           transform:scaleY(0);transition:transform .05s linear}
+ #bouche{transform-box:fill-box;transform-origin:50% 50%;transform:scaleY(var(--bouche))}
+ .quoiparle{margin:6px 4px 10px;font-size:11px;color:var(--dim);display:flex;gap:8px;
+            align-items:center;flex-wrap:wrap}
+ .quoiparle b{color:var(--origine);letter-spacing:.1em;text-transform:uppercase;
+              font-weight:600;transition:color .4s}
+ /* S31 : le corps VRM (le modele fourni par le commanditaire, G:\avatarnyra) */
+ .corps{position:relative;aspect-ratio:260/300}
+ #vrm{position:absolute;inset:0;width:100%;height:100%;display:none
+      ;box-shadow:inset 0 0 34px -6px var(--origine);border-radius:12px}
+ .corps.vrm #vrm{display:block}
+ .corps.vrm svg{display:none}
+ .corps .notevrm{position:absolute;left:8px;top:6px;font-size:10px;color:var(--dim);
+                 letter-spacing:.08em;text-transform:uppercase;opacity:.55;
+                 pointer-events:none}
+ @media (max-width:900px){main{flex-direction:column}
+   aside.scene{position:static;width:100%;flex:1 1 auto;max-width:340px}}
+</style>
+<script type="importmap">
+{"imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+  "@pixiv/three-vrm": "https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@3.4.2/lib/three-vrm.module.js"
+}}
+</script>
+</head><body>
+<header><h1>NUMENIA <span>· S29-S31 · penser dès le premier mot · la voix et le corps</span></h1>
 <div class="sous">pendant la frappe, Numenia devine la suite de votre phrase (locale, 0 appel,
 aucune réponse) ; la phrase terminée (? ! . ou Entrée) ouvre le robinet du maître (stream,
-1er token mesuré) ; les caractères sortent à la cadence choisie et le canal ne se tait jamais.</div></header>
+1er token mesuré) ; les caractères sortent à la cadence choisie et le canal ne se tait jamais.
+La voix est un organe local (Piper, 0 appel) : les segments partent dès qu'ils sont prêts,
+la bouche suit le RMS du son réel, et la couleur des yeux dit qui parle.</div></header>
 <main>
+<aside class="scene">
+ <div class="corps" id="corps">
+  <canvas id="vrm" width="520" height="600"></canvas>
+  <span class="notevrm">corps VRM · avatar.vrm</span>
+  <svg viewBox="0 0 260 300" role="img" aria-label="corps de Numenia : yeux, bouche, liseré">
+   <defs>
+    <radialGradient id="peau" cx="42%" cy="32%" r="75%">
+     <stop offset="0" stop-color="#f8e4d8"/><stop offset="1" stop-color="#e3bfae"/></radialGradient>
+    <linearGradient id="cheveux" x1="0" y1="0" x2="0" y2="1">
+     <stop offset="0" stop-color="#33283f"/><stop offset="1" stop-color="#171320"/></linearGradient>
+    <filter id="flou"><feGaussianBlur stdDeviation="9"/></filter>
+   </defs>
+   <g id="balancement">
+    <ellipse class="lueur" cx="130" cy="150" rx="100" ry="118" filter="url(#flou)"/>
+    <path class="liseré" d="M52 300c2-46 34-72 78-72s76 26 78 72" stroke-width="2.4"/>
+    <path d="M52 300c2-46 34-72 78-72s76 26 78 72z" fill="#131c26"/>
+    <path d="M118 214h24v26h-24z" fill="#e3bfae"/>
+    <ellipse cx="130" cy="140" rx="62" ry="70" fill="url(#peau)"/>
+    <path d="M68 140c-6-58 26-84 62-84s68 26 62 84c-6-34-28-48-62-48s-56 14-62 48z" fill="url(#cheveux)"/>
+    <path d="M66 128c-10 30-4 62 6 86-22-16-30-52-24-84z" fill="url(#cheveux)"/>
+    <path d="M194 128c10 30 4 62-6 86 22-16 30-52 24-84z" fill="url(#cheveux)"/>
+    <ellipse cx="104" cy="142" rx="16" ry="13" fill="#fbf7f4"/>
+    <ellipse cx="156" cy="142" rx="16" ry="13" fill="#fbf7f4"/>
+    <circle class="iris" cx="104" cy="142" r="10.5"/>
+    <circle class="iris" cx="156" cy="142" r="10.5"/>
+    <circle cx="104" cy="142" r="4.6" fill="#0a0f14"/>
+    <circle cx="156" cy="142" r="4.6" fill="#0a0f14"/>
+    <circle cx="107" cy="138.5" r="2.1" fill="#ffffff" opacity=".85"/>
+    <circle cx="159" cy="138.5" r="2.1" fill="#ffffff" opacity=".85"/>
+    <path d="M88 122q16-8 32 0" stroke="#33283f" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <path d="M140 122q16-8 32 0" stroke="#33283f" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <rect class="paupiere" x="86" y="128" width="36" height="30" rx="13"/>
+    <rect class="paupiere" x="138" y="128" width="36" height="30" rx="13"/>
+    <path d="M126 158q4 6 8 0" stroke="#cfa593" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <g id="bouche">
+     <ellipse cx="130" cy="184" rx="21" ry="13" fill="#5c1f28"/>
+     <ellipse cx="130" cy="190" rx="12" ry="6" fill="#d9646f" opacity=".85"/>
+     <path d="M112 180q18 5 36 0" stroke="#f4dcd2" stroke-width="2.4" fill="none"/>
+    </g>
+    <path class="liseré" d="M68 140c-4-58 28-84 62-84s66 26 62 84" stroke-width="2.2"/>
+   </g>
+  </svg>
+ </div>
+ <div class="quoiparle"><b id="orig">—</b><span class="v" id="voixetat">voix prête · 0 appel</span></div>
+</aside>
+<div class="pupitre">
  <div class="chips">
   <button class="chip">Quelle est la capitale de Orvjorcel ?</button>
   <button class="chip">Quel est le résultat de l'addition de 345 et 678 ?</button>
@@ -590,6 +737,7 @@ aucune réponse) ; la phrase terminée (? ! . ou Entrée) ouvre le robinet du ma
    <span class="c">blanc</span> : la réponse officielle, à la fin seulement.</div>
  </div>
  <div id="sortie"></div>
+</div>
 </main>
 <script>
 const params = new URLSearchParams(location.search);
@@ -659,6 +807,8 @@ async function ecouter() {
     d = await r.json();
   } catch (e) { return; }
   if (moi !== seq) return;                       // une frappe plus récente a gagné
+  // S31 V4 : le texte confirmé a changé (recul S29) -> le son en cours est coupé
+  if (d.voix_gen && d.voix_gen > genVoix) couperVoix(d.voix_gen, 'recul · son coupé');
   document.getElementById('lus').textContent = d.mots + ' mot' + (d.mots > 1 ? 's' : '');
   document.getElementById('rec').textContent = d.recules;
   const g = d.dev;
@@ -720,6 +870,7 @@ async function envoyer() {
   const texte = q.value.trim();
   if (!texte || texte === dernierTexte) return;
   dernierTexte = texte;
+  couperVoix(genVoix, 'nouvelle phrase');            // aucun son ne survit à son texte
   psuite.textContent = 'phrase terminée · le devineur se tait · la réponse arrive ci-dessous';
   document.getElementById('pavance').textContent = '';   // l'orange s'efface : la vraie réponse prend sa place
   const carte = document.createElement('div');
@@ -766,8 +917,18 @@ async function envoyer() {
         setEtat(ev.etat === 'maitre'
           ? 'le maître réfléchit · ' + (ev.depuis / 1000).toFixed(1) + ' s'
           : ev.etat);
+      } else if (ev.type === 'voix_debut') {
+        setOrigine(ev.origine);
+        tag(tags, 'VOIX · organe local · 0 appel', 'route');
+      } else if (ev.type === 'voix') {
+        if (ev.origine) setOrigine(ev.origine);
+        jouerSegment(ev);
+      } else if (ev.type === 'voix_fin') {
+        const v = document.getElementById('voixetat');
+        if (v) v.textContent = 'voix · ' + ev.segments + ' segment(s) · 0 appel';
       } else if (ev.type === 'local') {
         tag(tags, ev.origine); tag(tags, 'route · ' + ev.route, 'route');
+        setOrigine(ev.origine);
         tag(tags, 'local · 0 appel', 'route');
         tag(tags, '1er caractère · ' + Math.round(ev.ms) + ' ms', 'route');
         setEtat('écrit');
@@ -807,8 +968,215 @@ async function rafraichir() {
   document.getElementById('rec').textContent = d.recules;
   document.getElementById('gel').textContent = d.geles;
 }
+/* ---- S31 : la voix (organe local) et le corps (VTuber en couches) ----
+   L'ordre des couches est celui du dessin : lueur, corps, visage, cheveux,
+   yeux, paupières, bouche, liseré. Seule la bouche est PRIORITAIRE : elle suit
+   le RMS du son réellement joué, et elle s'arrête au dernier mot. */
+const COULEURS = {REGLE: '#58a6ff', TRIPLET: '#3fb950', TETE: '#bc8cff',
+                  RELAIS: '#d29922', REFUS: '#8b949e'};
+const corps = document.getElementById('corps');
+let AC = null, gain = null, ana = null, tamponRMS = null;
+let genVoix = 0, finPrevue = 0, parle = false, bouche = 0.0, chaine = Promise.resolve();
+const sources = [];
+const SYN = [];            // la trace de synchro : [ms, rms, joue, bouche]
+const SYN_MAX = 9000;
+
+function audio() {
+  if (!AC) {
+    const C = window.AudioContext || window.webkitAudioContext;
+    if (!C) return null;
+    AC = new C();
+    gain = AC.createGain(); gain.gain.value = 1.0;
+    ana = AC.createAnalyser(); ana.fftSize = 1024; ana.smoothingTimeConstant = 0;
+    gain.connect(AC.destination); gain.connect(ana);
+    tamponRMS = new Uint8Array(ana.fftSize);
+  }
+  if (AC.state === 'suspended') AC.resume();
+  return AC;
+}
+document.addEventListener('pointerdown', () => audio(), {once: true});
+
+function b64(g) {
+  const s = atob(g), u = new Uint8Array(s.length);
+  for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i);
+  return u.buffer;
+}
+function setOrigine(o) {
+  corps.style.setProperty('--origine', COULEURS[o] || COULEURS.REFUS);
+  const e = document.getElementById('orig');
+  if (e) e.textContent = o || '—';
+}
+function couperVoix(g, motif) {
+  genVoix = Math.max(genVoix, g | 0);
+  sources.splice(0).forEach(s => { try { s.stop(); } catch (e) {} });
+  finPrevue = 0; parle = false; bouche = 0;
+  corps.style.setProperty('--bouche', '0.10');
+  const v = document.getElementById('voixetat');
+  if (v) v.textContent = motif || 'coupé';
+}
+async function pousserSegment(ev) {
+  const ac = audio(); if (!ac) return;
+  if (ev.gen > genVoix) couperVoix(ev.gen, 'recul · son coupé, re-synthèse');
+  if (ev.gen < genVoix) return;
+  let ab;
+  try { ab = await ac.decodeAudioData(b64(ev.wav)); } catch (e) { return; }
+  if (ev.gen < genVoix) return;
+  if (ev.origine) setOrigine(ev.origine);
+  const src = ac.createBufferSource(); src.buffer = ab; src.connect(gain);
+  const t = Math.max(ac.currentTime + 0.05, finPrevue);
+  src.start(t); finPrevue = t + ab.duration;
+  sources.push(src); parle = true;
+  const v = document.getElementById('voixetat');
+  if (v) v.textContent = 'parle · ' + (ev.i + 1) + '/' + ev.n + ' · ' + ev.origine;
+  src.onended = () => {
+    const i = sources.indexOf(src);
+    if (i >= 0) sources.splice(i, 1);
+    if (!sources.length) {
+      parle = false; finPrevue = 0;
+      if (v) v.textContent = 'silence · bouche fermée';
+    }
+  };
+}
+function jouerSegment(ev) {
+  chaine = chaine.then(() => pousserSegment(ev)).catch(() => {});
+  return chaine;
+}
+
+/* la boucle a ~60 Hz : le RMS du son REELLEMENT joue pilote la bouche */
+function boucleBouche() {
+  requestAnimationFrame(boucleBouche);
+  let rms = 0;
+  if (ana && parle) {
+    ana.getByteTimeDomainData(tamponRMS);
+    let s = 0;
+    for (let i = 0; i < tamponRMS.length; i++) {
+      const v = (tamponRMS[i] - 128) / 128; s += v * v;
+    }
+    rms = Math.sqrt(s / tamponRMS.length);
+  }
+  const cible = parle ? Math.min(1, Math.max(0, (rms - 0.012) * 7.0)) : 0;
+  bouche += (cible - bouche) * (cible > bouche ? 0.6 : 0.25);
+  if (!parle && bouche < 0.02) bouche = 0;         // ⛔ jamais de bouche qui mâche
+  corps.style.setProperty('--bouche', (0.10 + bouche).toFixed(3));
+  corps.style.setProperty('--hoche', (bouche * 2.6).toFixed(2) + 'px');
+  if (SYN.length < SYN_MAX) {
+    SYN.push([Math.round(performance.now()), rms, parle ? 1 : 0, bouche]);
+  }
+}
+requestAnimationFrame(boucleBouche);
+
+/* le clignement : 2 à 6 s, au hasard */
+function cligner() {
+  const p = document.querySelectorAll('.paupiere');
+  p.forEach(x => x.style.transform = 'scaleY(1)');
+  if (window.__vrm && window.__vrm.pret) window.__vrm.setBlink(1);
+  setTimeout(() => {
+    p.forEach(x => x.style.transform = 'scaleY(0)');
+    if (window.__vrm && window.__vrm.pret) window.__vrm.setBlink(0);
+    setTimeout(cligner, 2000 + Math.random() * 4000);
+  }, 95);
+}
+setTimeout(cligner, 1800);
+
+window.__s31 = {
+  SYN, segment: jouerSegment, reset() { SYN.length = 0; },
+  gen() { return genVoix; },
+  joues() { return sources.length; }, bouche() { return bouche; },
+  parle() { return parle; }, couper() { couperVoix(genVoix, 'test'); },
+  origine() { return corps.style.getPropertyValue('--origine'); }, id: SID
+};
+
 setInterval(rafraichir, 2000);
-</script></body></html>
+</script>
+<script type="module">
+/* ---- S31 V2 : LE CORPS VRM (modele fourni : G:/avatarnyra/models/avatar.vrm) ----
+   Le modele est le corps ; la bouche est le parametre PRIORITAIRE (expression
+   `aa` pilotee par le RMS du son joue), le clignement et le balancement suivent.
+   Si le CDN ou le WebGL manque, le SVG en couches reste visible : le corps ne
+   casse jamais le canal. */
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { VRMLoaderPlugin, VRMUtils } from '@pixiv/three-vrm';
+
+const boite = document.getElementById('corps');
+const canvas = document.getElementById('vrm');
+const rendu = new THREE.WebGLRenderer({canvas, alpha: true, antialias: true});
+rendu.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+rendu.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(28, 260 / 300, 0.1, 30);
+cam.position.set(0, 1.47, 1.65);
+cam.lookAt(0, 1.42, 0);
+window.__cam = cam;   // pour regler le cadrage sans relancer le canal
+scene.add(new THREE.AmbientLight(0xffffff, 1.6));
+const face = new THREE.DirectionalLight(0xffffff, 1.9);
+face.position.set(0.5, 2.0, 1.6); scene.add(face);
+const bord = new THREE.DirectionalLight(0x8fb6ff, 0.8);
+bord.position.set(-1.4, 1.2, -0.8); scene.add(bord);
+
+const chargeur = new GLTFLoader();
+chargeur.register(p => new VRMLoaderPlugin(p));
+chargeur.load('/corps/avatar.vrm', (gltf) => {
+  const vrm = gltf.userData.vrm;
+  try { VRMUtils.removeUnnecessaryVertices(gltf.scene); } catch (e) {}
+  try { VRMUtils.combineSkeletons(gltf.scene); } catch (e) {}
+  VRMUtils.rotateVRM0(vrm);
+  vrm.scene.traverse(o => { o.frustumCulled = false; });
+  scene.add(vrm.scene);
+  // pose de repos : les bras le long du corps (le modele arrive en T-pose)
+  const h = vrm.humanoid, os = k => h && h.getNormalizedBoneNode(k);
+  if (os('leftUpperArm')) os('leftUpperArm').rotation.z = 1.12;
+  if (os('rightUpperArm')) os('rightUpperArm').rotation.z = -1.12;
+  if (os('leftLowerArm')) os('leftLowerArm').rotation.z = 0.18;
+  if (os('rightLowerArm')) os('rightLowerArm').rotation.z = -0.18;
+  boite.classList.add('vrm');
+  const em = vrm.expressionManager;
+  window.__vrm = {
+    pret: true, vrm,
+    setBlink(v) { if (em) em.setValue('blink', v); },
+    setBouche(v) { if (em) { em.setValue('aa', Math.min(1, v * 1.5));
+                             em.setValue('ih', Math.min(0.5, v * 0.3)); } },
+    expressions() { return em ? em.expressions.map(e => e.expressionName) : []; }
+  };
+  console.log('S31 corps VRM prêt · expressions', window.__vrm.expressions().join(','));
+}, undefined, (e) => {
+  window.__vrmErreur = String(e && e.message || e);
+  console.warn('S31 corps VRM échec, le SVG reste :', window.__vrmErreur);
+});
+
+let dernier = performance.now(), t = 0;
+function boucleCorps() {
+  requestAnimationFrame(boucleCorps);
+  const maintenant = performance.now();
+  const dt = Math.min(0.05, (maintenant - dernier) / 1000);
+  dernier = maintenant; t += dt;
+  const corps = window.__vrm;
+  if (corps && corps.pret) {
+    const b = window.__s31 ? window.__s31.bouche() : 0;
+    corps.setBouche(b);
+    const h = corps.vrm.humanoid;
+    const hanches = h && h.getNormalizedBoneNode('hips');
+    const poitrine = h && h.getNormalizedBoneNode('upperChest');
+    const cou = h && h.getNormalizedBoneNode('neck');
+    if (hanches) { hanches.position.x = Math.sin(t * 0.9) * 0.008;
+                   hanches.rotation.z = Math.sin(t * 0.9) * 0.012; }
+    if (poitrine) poitrine.rotation.z = Math.sin(t * 0.9 + 0.4) * 0.02;
+    if (cou) { cou.rotation.y = Math.sin(t * 0.42) * 0.07;
+               cou.rotation.x = Math.sin(t * 1.1) * 0.02 - b * 0.03; }
+    corps.vrm.update(dt);
+  }
+  const l = boite.clientWidth || 286;
+  const hauteur = boite.clientHeight || 330;
+  if (canvas.width !== Math.round(l * rendu.getPixelRatio())
+      || canvas.height !== Math.round(hauteur * rendu.getPixelRatio())) {
+    rendu.setSize(l, hauteur, false);
+    cam.aspect = l / hauteur; cam.updateProjectionMatrix();
+  }
+  rendu.render(scene, cam);
+}
+boucleCorps();
+</script>
+</body></html>
 """
 
 
@@ -837,11 +1205,41 @@ class Handler(BaseHTTPRequestHandler):
         p = parse_qs(u.query)
         if u.path in ("/", "/index.html"):
             self._corps(200, PAGE.encode("utf-8"), "text/html; charset=utf-8")
+        elif u.path == "/corps/avatar.vrm":
+            f = ROOT / "data" / "lab" / "s31" / "corps" / "avatar.vrm"
+            if not f.exists():
+                self._corps(404, b"absent", "text/plain; charset=utf-8")
+                return
+            self._corps(200, f.read_bytes(), "model/gltf-binary")
         elif u.path == "/api/etat":
             with VERROU:
                 d = dict(ETAT)
                 d["sessions"] = len(SESSIONS)
+            d["voix"] = VOIX_SERVICE.etat()
+            d["organe_voix"] = VOIX_ORGANE.etat()
             self._json(d)
+        elif u.path == "/api/voix":
+            # L'organe rend du son pour un texte DONNE. Il ne repond a rien : il
+            # prononce ce qu'on lui donne, et chaque segment dit qui parle.
+            texte = (p.get("texte") or [""])[0].strip()
+            origine = (p.get("origine") or ["TRIPLET"])[0]
+            if not texte:
+                self._json({"erreur": "vide"})
+                return
+            gen = VOIX_SERVICE.nouvelle()
+            self.send_response(200)
+            self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+            self.send_header("Cache-Control", "no-cache")
+            self.send_header("Connection", "close")
+            self.end_headers()
+            self.close_connection = True
+            t0 = time.perf_counter()
+            try:
+                for ev in evenements_voix(texte, origine, gen, t0):
+                    _voix(ev)
+                    self._sse(ev)
+            except (BrokenPipeError, ConnectionResetError):
+                pass
         elif u.path == "/api/ecoute":
             q = (p.get("q") or [""])[0]
             sid = (p.get("sid") or ["-"])[0]
@@ -894,11 +1292,18 @@ class Handler(BaseHTTPRequestHandler):
                     s["recules_visibles"] = s.get("recules_visibles", 0) + 1
                     with VERROU:
                         ETAT["recules_visibles"] += 1
+                    # S31 V4 : le texte confirme change -> le son en cours est
+                    # coupe et repartira d'une synthese neuve. La generation
+                    # saute, le front compare et se tait.
+                    VOIX_SERVICE.couper()
+                    with VERROU:
+                        ETAT["voix_coupees"] += 1
                 s["top_confirme"] = top
             s["top"] = top
             res["recul"] = recul
             res["recules"] = s["recules"]
             res["recules_visibles"] = s.get("recules_visibles", 0)
+            res["voix_gen"] = VOIX_SERVICE.etat()["gen"]
             self._json(res)
         elif u.path == "/api/flux":
             q = (p.get("q") or [""])[0].strip()

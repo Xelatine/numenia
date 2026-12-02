@@ -1,0 +1,52 @@
+{
+  "schema": "numenia.s31.corps/1",
+  "publiee": "2026-12-02T17:41:00",
+  "nature": "V2/V3/V4 : le corps du canal, verifie dans le navigateur reel (Chromium local, http://127.0.0.1:8768)",
+  "modele": {
+    "fichier": "G:/avatarnyra/models/avatar.vrm (copie servie : data/lab/s31/corps/avatar.vrm)",
+    "origine_du_fichier": "fourni par le commanditaire (G:\\avatarnyra), 21 189 772 octets",
+    "format": "VRM (three.js 0.170 + @pixiv/three-vrm 3.4.2, importmap CDN)",
+    "expressions": ["neutral", "aa", "ih", "ou", "ee", "oh", "blink", "blinkLeft",
+                    "blinkRight", "angry", "relaxed", "happy", "sad", "Surprised"],
+    "pourquoi_pas_live2d": "aucun modele .model3.json n'existe sur la machine ; le commanditaire a fourni un VRM, qui est plus riche qu'un PNGTuber et se pilote par expressions",
+    "repli": "si le CDN ou le WebGL manque, le corps SVG en couches (lueur, visage, cheveux, yeux, paupieres, bouche, liseré) reste affiche : le corps ne casse jamais le canal"
+  },
+  "bouche": {
+    "parametre": "expression VRM `aa` (0..1) + `ih` a 0,3x",
+    "source": "RMS de l'AnalyserNode branche sur le gain de sortie (le son reellement joue)",
+    "frequence_hz": 60,
+    "attaque_relachement": "0,6 / 0,25 par frame",
+    "arret": "bouche = 0 des la fin de la derniere source : la valeur appliquee revient a 0,10 (levre fermee), jamais de bouche qui mache",
+    "verifie": "phrase de 6 s : au dernier mot la bouche est fermee (capture 11), pendant le son elle est ouverte (capture 12)"
+  },
+  "clignement": {
+    "delai": "2 a 6 s, aleatoire (2000 + random*4000 ms)",
+    "duree_ms": 95,
+    "canal": "expression VRM `blink` (et les paupieres du SVG de repli)",
+    "verifie": "observe sur les captures (yeux fermes a un instant, ouverts a l'autre)"
+  },
+  "balancement": {
+    "os": ["hips", "upperChest", "neck"],
+    "amplitude": "0,012 rad sur les hanches, 0,02 sur la poitrine, 0,07 rad de rotation de tete",
+    "periode_s": 6.99,
+    "note": "la tete accompagne aussi la bouche (-0,03 rad pendant le son) : le corps ne reste pas figé quand il parle"
+  },
+  "origine": {
+    "preuve_couleur": "liseré (bordure + halo du cadre) a la couleur de l'origine qui parle",
+    "preuve_texte": "badge `TETE` / `REGLE` / `TRIPLET` / `RELAIS` sous le corps et etiquette dans la carte",
+    "couleurs": {"REGLE": "#58a6ff", "TRIPLET": "#3fb950", "TETE": "#bc8cff",
+                 "RELAIS": "#d29922", "REFUS": "#8b949e"},
+    "verifie": "TRIPLET vert (capture 11), TETE violet (capture 12), REGLE bleu (mesure V3), changement visible entre deux reponses"
+  },
+  "recul_vocal": {
+    "test": "4 segments en lecture (bouche 0,367, 4 sources), puis coupe",
+    "apres_coupure": {"sources": 0, "bouche": 0.0, "transform_bouche": "matrix(1,0,0,0.1,0,0)",
+                      "etat": "silence · bouche fermée"},
+    "regle": "la generation incremente ; le front arrete toutes les sources planifiees et remet la bouche a zero, le texte corrige est re-synthetise"
+  },
+  "mesure_http": {
+    "latence_premier_son_ms": {"min": 88.8, "mediane": 136.0, "max": 325.5, "seuil": 600},
+    "file_audio_marge_min_ms": 1359.6,
+    "appels": 0
+  }
+}

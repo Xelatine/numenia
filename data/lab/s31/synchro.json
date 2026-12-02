@@ -1,0 +1,18 @@
+{
+  "schema": "numenia.s31.synchro/1",
+  "publiee": "2026-12-02T17:41:00",
+  "nature": "V5 : la synchro bouche/son mesuree dans le navigateur local, pas en theorie",
+  "methode": "trace ~60 Hz de [rms de l'AnalyserNode sur le gain de sortie, valeur de bouche appliquee], 10 phrases jouees par le canal (/api/voix), correlation croisee sur les decalages -3..12 frames",
+  "n_phrases": 10,
+  "frames": 3030,
+  "frames_parle": 1116,
+  "rms_max": 0.597,
+  "bouche_max": 1.0,
+  "meilleur_lag_frames": 1,
+  "lag_ms": 16.7,
+  "correlation": 0.89,
+  "top3": [[1, 0.89], [0, 0.885], [2, 0.866]],
+  "seuil_ms": 100,
+  "tenu": true,
+  "note": "1 frame = ~16.7 ms a 60 Hz : la bouche suit le son avec un frame de retard, jamais plus. Le son est bien sorti (rms max 0,597), donc ce n'est pas une bouche animee sur du silence."
+}

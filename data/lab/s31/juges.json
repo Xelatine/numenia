@@ -1,0 +1,63 @@
+{
+  "schema": "numenia.s31.juges/1",
+  "publiee": "2026-12-02T16:51:39",
+  "nature": "les juges de S31, ecrits avant le premier son ; un juge qui echoue est publie en echec, jamais retire ni reecrit",
+  "V1": {
+    "latence_voix": {
+      "seuil_ms": 600,
+      "n": 20,
+      "methode": "sur 20 questions locales, mesurer l'ecart entre l'arrivee du 1er caractere (evenement `local`) et l'arrivee du 1er segment audio (evenement `voix`) sur le meme flux SSE, plus la reelle mise en file du navigateur",
+      "echec": "un seul depassement est publie comme echec"
+    },
+    "file_audio": {
+      "silence_max_ms": 500,
+      "methode": "somme des durees des segments recus contre l'heure d'arrivee de chacun : un segment doit arriver avant la fin de celui qui le precede"
+    },
+    "segmentation": "le premier segment est court (<= 46 car.) : c'est lui qui fixe la latence ; les suivants longent le debit"
+  },
+  "V2": {
+    "bouche": {
+      "frequence_hz": 60,
+      "source": "RMS de l'AnalyserNode sur le gain de sortie (le son joue)",
+      "arret": "bouche = 0 des la fin de la derniere source ; ⛔ jamais de bouche qui mache"
+    },
+    "clignement": {
+      "min_s": 2,
+      "max_s": 6,
+      "duree_ms": 95
+    },
+    "balancement": {
+      "amplitude_deg": 1.1,
+      "periode_s": 6.5,
+      "nature": "doux"
+    },
+    "corps": "couches SVG (lueur, corps, visage, cheveux, yeux, paupieres, bouche, liseré) : pas de .model3.json libre trouve sur la machine, le premier pas livre est un corps en couches animables, pas une image plate"
+  },
+  "V3": {
+    "regle": "couleur des yeux + liseré = origine qui parle (REGLE/TRIPLET/TETE/RELAIS)",
+    "preuves": "la couleur ET le badge texte, jamais l'un sans l'autre"
+  },
+  "V4": {
+    "regle": "si le flux recule (S29), le son du segment recule est coupe (generation incrementee) et le texte est re-synthetise : aucun son ne survit a son texte",
+    "mesure": "recul provoque sur une phrase en cours de lecture : joues = 0, bouche = 0"
+  },
+  "V5": {
+    "cout": {
+      "appels_attendus": 0,
+      "phase": "s31_voix"
+    },
+    "blanc": {
+      "silence_max_ms": 1000
+    },
+    "planchers_s30": {
+      "identite": "1418/1418",
+      "b3_ratio_min": 0.95,
+      "mesure": "identite 1418/1418 triplets, B3 sans relais >= 0,95 (mesure S30 conservee telle quelle : S31 ne touche ni l'archive, ni les regles, ni les poids)"
+    },
+    "synchro": {
+      "n": 10,
+      "decalage_max_ms": 100,
+      "methode": "trace ~60 Hz de [rms, bouche] pendant 10 phrases ; decalage = argmax de la correlation croisee ; 0 frame = 0 ms, 1 frame = ~17 ms"
+    }
+  }
+}

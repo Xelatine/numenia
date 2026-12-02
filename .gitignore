@@ -49,5 +49,12 @@ data/nyra_eloquence.json
 # Labo S : matrices et checkpoints regenerables par les scripts de scripts/lab/.
 data/lab/*.npy
 data/lab/*.pt
+# S31 : le corps VRM (21 Mo) vient du dossier du commanditaire (G:/avatarnyra) :
+# copie locale servie par le canal, jamais versionnee.
+data/lab/s31/corps/*.vrm
 # Journaux des experiences S3-bis : sortie de console, pas un resultat.
 data/lab/log_*.txt
+
+# S31 : le modele de voix Piper (63 Mo) se telecharge depuis Hugging Face, il ne
+# se versionne pas (le script s31_voix.py dit ou et comment).
+data/lab/s31/voix/*.onnx

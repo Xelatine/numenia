@@ -354,6 +354,16 @@
       "appels": 12,
       "consomme": 11,
       "definition": "S30 H3, deuxième défaut d'instrument publié : même corrigé, le lot de 10 questions portait sa table répétée (30 lignes de noms inventés) et dépassait encore num_ctx=1024 -- le maître lisait la mauvaise ligne (3/10). Le protocole passe à UN monde partagé de 15 pays et 10 questions ; 10 appels + 2 de marge."
+    },
+    "s31_voix": {
+      "appels": 0,
+      "consomme": 0,
+      "definition": "S31 V1 : la voix est un ORGANE LOCAL (Piper fr_FR-siwis-medium, onnxruntime CPU). Toute la chaine est locale : 0 appel publie, 0 appel possible. Un appel dans cette phase serait un defaut de conception, pas une depense."
+    },
+    "s31_corps": {
+      "appels": 0,
+      "consomme": 0,
+      "definition": "S31 V2/V3 : le corps (couches SVG, bouche RMS, clignement, balancement, origine en couleur) vit dans le front du canal. 0 appel publie."
     }
   },
   "autorisations": {
@@ -408,7 +418,9 @@
     "s30_chaine": true,
     "s30_e3": true,
     "s30_chaine_bis": true,
-    "s30_chaine_ter": true
+    "s30_chaine_ter": true,
+    "s31_voix": true,
+    "s31_corps": true
   },
   "calibration": {
     "C1": {
@@ -1820,6 +1832,64 @@
             "appels": 3058,
             "tokens_generes": 78316,
             "secondes": 13135.17
+          },
+          "C2": {
+            "appels": 947,
+            "tokens_generes": 4693,
+            "secondes": 1001.5
+          },
+          "Q0": {
+            "appels": 949,
+            "tokens_generes": 13181,
+            "secondes": 1732.31
+          }
+        }
+      }
+    },
+    {
+      "phase": "s31_voix",
+      "appels": 0,
+      "pourquoi": "S31 V1 : la voix est un ORGANE LOCAL (Piper fr_FR-siwis-medium, onnxruntime CPU). Toute la chaine est locale : 0 appel publie, 0 appel possible. Un appel dans cette phase serait un defaut de conception, pas une depense.",
+      "quand": "2026-12-02T16:51:39",
+      "consommation_au_moment_de_l_ajout": {
+        "appels": 4970,
+        "tokens_generes": 97378,
+        "tokens_prompt": 884022,
+        "secondes": 16215.64,
+        "par_candidat": {
+          "C1": {
+            "appels": 3070,
+            "tokens_generes": 79480,
+            "secondes": 13441.16
+          },
+          "C2": {
+            "appels": 947,
+            "tokens_generes": 4693,
+            "secondes": 1001.5
+          },
+          "Q0": {
+            "appels": 949,
+            "tokens_generes": 13181,
+            "secondes": 1732.31
+          }
+        }
+      }
+    },
+    {
+      "phase": "s31_corps",
+      "appels": 0,
+      "pourquoi": "S31 V2/V3 : le corps (couches SVG, bouche RMS, clignement, balancement, origine en couleur) vit dans le front du canal. 0 appel publie.",
+      "quand": "2026-12-02T16:51:39",
+      "consommation_au_moment_de_l_ajout": {
+        "appels": 4970,
+        "tokens_generes": 97378,
+        "tokens_prompt": 884022,
+        "secondes": 16215.64,
+        "par_candidat": {
+          "C1": {
+            "appels": 3070,
+            "tokens_generes": 79480,
+            "secondes": 13441.16
           },
           "C2": {
             "appels": 947,
