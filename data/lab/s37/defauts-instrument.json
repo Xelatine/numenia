@@ -1,0 +1,122 @@
+{
+  "schema": "numenia.s37.defauts/1",
+  "nature": "les defauts d'instrument de S37, publies AVANT correction ; aucun n'est efface",
+  "defauts": [
+    {
+      "n": 1,
+      "quand": "2026-12-05",
+      "ou": "T08 SSM / T09 WKV / T10 segment : tache de rappel cle->valeur",
+      "symptome": "les deux bras (attention et SSM) rendent 0/56 a toutes les distances, alors que la perte d'entrainement descend a 0,32",
+      "cause": "la sequence d'entrainement s'arretait au marqueur [A] : x = seq[:-1] n'incluait jamais [A], donc le modele n'avait jamais vu [A] en entree au moment de predire la valeur ; il apprenait a predire [A], pas la valeur",
+      "cout": "deux entrainements de 400 pas (T08), mesures publiees telles quelles",
+      "correction": "la cible est desormais ajoutee a la fin de la sequence d'entrainement : x inclut [A], y se termine par la valeur ; meme graine, meme budget, meme juge ; T08 est rejoue apres publication de ce defaut",
+      "resultat": "T08 rejoue : SSM 1,8 % vs attention 75,0 % a distance 8 ; ELIMINE.",
+      "fichiers": [
+        "data/lab/s37/tests/t08_ssm_selectif.py",
+        "data/lab/s37/harness.py"
+      ]
+    },
+    {
+      "n": 2,
+      "quand": "2026-12-05",
+      "ou": "T11 cross-attention : generation gloutonne",
+      "symptome": "concatenation 0/160 exact, alors que la perte d'entrainement descend",
+      "cause": "la generation s'arretait sur le premier token de retour a la ligne (out vide) et l'invite « Reponse : » n'avait pas l'espace vu a l'entrainement (« Reponse : <reponse> »)",
+      "cout": "un entrainement concat + un entrainement cross de 500 pas, mesures publiees telles quelles",
+      "correction": "l'invite inclut l'espace final ; la generation ne s'arrete plus sur un retour a la ligne isole ; meme graine, meme budget, meme juge ; T11 est rejoue apres publication",
+      "resultat": "T11 0/0 ; T11b pre-enregistre ECARTEE (concat 18,1 % < 20 %, cross 42,5 %) ; cross-attention ECARTEE.",
+      "fichiers": [
+        "data/lab/s37/tests/t11_cross_attention.py"
+      ]
+    },
+    {
+      "n": 3,
+      "quand": "2026-12-05",
+      "ou": "T03 LA3 et T15 tetes d'alignement",
+      "symptome": "a 600 pas, les deux bras de T03 restent sous le plancher de 60 % (attention 25,7 / 33,9 %, recurrence 11,4 / 10,0 %) et T15 rend 25,5 % avant ablation",
+      "cause": "sous-entrainement de l'instrument (600 pas, 2 couches, octet), pas une propriete de l'attention",
+      "cout": "quatre entrainements de 600 pas (T03) et un de 600 pas (T15), mesures publiees telles quelles",
+      "correction": "amendement A1/A2 publie dans protocoles.md AVANT la re-mesure : 2 000 pas, meme architecture, meme juge, meme seuil, budget secondes respecte",
+      "resultat": "T03 2000 pas : attention 99,6 / recurrence 20,4 mais juge pre-enregistre non tenu -> T03 ECARTEE ; T03b pre-enregistre FERME 99,8 vs 19,7 ; T15 2000 pas PROMU.",
+      "fichiers": [
+        "data/lab/s37/protocoles.md",
+        "data/lab/s37/tests/t03_la3_attention_recurrence.py",
+        "data/lab/s37/tests/t15_tetes_alignement.py"
+      ]
+    },
+    {
+      "n": 4,
+      "quand": "2026-12-05",
+      "ou": "T03 LA3 : plancher de tache",
+      "symptome": "a 2 000 pas, attention 99,6 % et recurrence 20,4 % sur les sessions faciles ; le verdict rend ECARTEE parce que le plancher exigeait que LES DEUX bras soient >= 60 %",
+      "cause": "le plancher etait pose sur les deux bras, alors que la comparaison doit juger le challenger contre la reference ; un challenger mauvais est un resultat, pas une maquette morte",
+      "cout": "aucun : la mesure de 2 000 pas est conservee ; seule la lecture du juge est corrigee",
+      "correction": "amendement A4 publie : le plancher s'applique au bras de reference (attention) ; le challenger qui echoue est ELIMINE, la comparaison reste valide ; le verdict initial reste publie comme verdict_avant_amendement",
+      "resultat": "A4 post-hoc rejetee : T03 reste ECARTEE ; LA3 FERME par T03b pre-enregistre.",
+      "fichiers": [
+        "data/lab/s37/tests/t03_la3_attention_recurrence.json",
+        "data/lab/s37/protocoles.md"
+      ]
+    },
+    {
+      "n": 5,
+      "quand": "2026-12-05",
+      "ou": "T05 LA5 et T06 LA6 : base 500 pas",
+      "symptome": "le plancher de base est 0/284 avant et apres adaptation : le test 'ne degrade pas le plancher' ne mesure rien",
+      "cause": "la base BPE de 500 pas predit 0 premier token de reponse ; le plancher est vide, pas intact",
+      "cout": "T05 (2 graines) et T06 (1 graine) de 500 pas, mesures publiees telles quelles dans historique-500.json",
+      "correction": "amendement A5 publie AVANT re-mesure : base 2 000 pas (meme architecture, meme juge), budget releve ; les premieres mesures restent en historique",
+      "resultat": "T05/T06 2000 pas ; plancher encore 0/284 a cause du defaut n°6.",
+      "fichiers": [
+        "data/lab/s37/tests/t05_la5_poids_vivants.py",
+        "data/lab/s37/tests/t06_la6_memoire_fraiche.py",
+        "data/lab/s37/tests/historique-500.json"
+      ]
+    },
+    {
+      "n": 6,
+      "quand": "2026-12-05",
+      "ou": "T05/T06 (et QA du harnais) : invites de mesure",
+      "symptome": "plancher 0/284 meme apres 2 000 pas ; le modele ne predit jamais le premier token de la reponse",
+      "cause": "sept invites de mesure finissent par 'Reponse :' sans l'espace final, alors que l'entrainement utilise 'Reponse : <reponse>' ; le dernier token vu est ':' et le modele predit l'espace, pas la reponse",
+      "cout": "T05 (2 graines) et T06 (1 graine) a 2 000 pas, mesures publiees dans historique-2000-sans-espace.json",
+      "correction": "amendement A6 publie AVANT re-mesure : espace final ajoute a toutes les invites de mesure (qa_accuracy, qa_with_adapter, ask_after T05/T06) ; meme architecture, meme juge, budget identique",
+      "resultat": "T05/T06 corriges : plancher 74/284 et 56/284 ; T05 tenu a l'ecart 4->1 et 2->3 ; T06 cache 6/40, direct 9/40.",
+      "fichiers": [
+        "data/lab/s37/harness.py",
+        "data/lab/s37/tests/t05_la5_poids_vivants.py",
+        "data/lab/s37/tests/t06_la6_memoire_fraiche.py"
+      ]
+    },
+    {
+      "n": 7,
+      "quand": "2026-12-05",
+      "ou": "T05/T06 : plancher non expose a l'ecriture (audit 1)",
+      "symptome": "T05 : 0 des 284 items de validation n'ouvre la porte, donc 74->74 est vrai par construction ; T06 : qa_accuracy apres ecriture n'applique jamais W",
+      "cause": "la porte locale exclut tout le plancher ; le cache T06 est une correspondance exacte question->question, pas une cle de sujet",
+      "cout": "aucun nouveau modele : les memes bases de 2 000 pas sont reutilisees ; T05/T06 sont rejoues",
+      "correction": "A8 publie avant re-mesure : T05 mesure 24 faits tenus a l'ecart dans la porte ; T06 applique W globalement au plancher et requiert le cache par l'etat du sujet",
+      "resultat": "T05 tenu a l'ecart 4->1 et 2->3 ; T06 cache 6/40, direct 9/40, danger global -68 ; T06 requalifie ECARTEE (pas un cache KV).",
+      "fichiers": [
+        "data/lab/s37/tests/t05_la5_poids_vivants.py",
+        "data/lab/s37/tests/t06_la6_memoire_fraiche.py",
+        "data/lab/s37/harness.py"
+      ]
+    },
+    {
+      "n": 8,
+      "quand": "2026-12-05",
+      "ou": "T03/T11 : verdicts post-hoc (audit 1)",
+      "symptome": "A4 changeait le plancher de T03 apres la mesure ; A7 changeait le juge de T11 apres 0/160",
+      "cause": "un juge pre-enregistre qui echoue ne se relit pas apres coup",
+      "cout": "T03b (8000 pas) et T11b (1000 pas), mesures separees",
+      "correction": "A9/A10 : tests pre-enregistres, donnees et graines neuves ; T03/T11 restent ECARTEE ; T03b FERME, T11b ECARTEE",
+      "resultat": "T03b 99,8 vs 19,7 (+80,2) ; T11b concat 18,1 <20 -> ECARTEE ; cross-attention ECARTEE",
+      "fichiers": [
+        "data/lab/s37/tests/t03b_la3_confirmation.py",
+        "data/lab/s37/tests/t11b_cross_attention_choix.py"
+      ]
+    }
+  ],
+  "maj": "2026-12-05"
+}

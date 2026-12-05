@@ -1,0 +1,145 @@
+{
+  "schema": "numenia.s37.test/1",
+  "test": "T11b",
+  "titre": "Cross-attention — confirmation pre-enregistree par choix multiple",
+  "quand": "2026-12-05T21:44:42",
+  "hypothese": "la cross-attention lie-t-elle deux flux (question, passage) mieux que la concatenation, sur un choix multiple ?",
+  "juge_pose_avant": {
+    "question": "la cross-attention lie-t-elle deux flux (question, passage) mieux que la concatenation, sur un choix multiple ?",
+    "protocole": "S28 640 train / 160 test ; 5 candidats (bonne reponse + 4 distracteurs) ; concat vs cross, d=64, 2 couches, 500 pas, graine 44 ; log-vraisemblance teacher-forced ; exactitude du choix",
+    "seuils": "concat >= 20 % ; cross >= concat + 5 points -> PROMU ; ecart < 5 points -> RESERVE ; cross <= concat - 5 points -> ELIMINE ; concat < 20 % -> ECARTEE",
+    "plancher_1418": "le tokeniseur BPE doit repasser les 1418 reponses",
+    "pre_enregistre": true
+  },
+  "sandbox": "data/lab/s37/tests/t11b",
+  "graines": [
+    44
+  ],
+  "corpus": {
+    "source": "S28 triplets_texte.jsonl",
+    "train": 640,
+    "test": 160,
+    "candidats": 5
+  },
+  "plancher_1418": {
+    "n": 1418,
+    "justes": 1418,
+    "tenu": true,
+    "pertes": []
+  },
+  "mesures": {
+    "concat": {
+      "pas": 500,
+      "secondes": 9.322190899998532,
+      "perte_finale": 0.8340089917182922,
+      "parametres": 178432,
+      "n": 160,
+      "justes": 29,
+      "taux": 0.18125,
+      "exemples": [
+        {
+          "attendu": "Vintra",
+          "choisi": "l'Orel",
+          "ok": false,
+          "candidats": [
+            "Vintra",
+            "l'Iscle",
+            "le Gave",
+            "le Sarne",
+            "l'Orel"
+          ]
+        },
+        {
+          "attendu": "l'Iscle",
+          "choisi": "l'Orel",
+          "ok": false,
+          "candidats": [
+            "l'Iscle",
+            "le Gave",
+            "le Sarne",
+            "l'Orel",
+            "le fennec"
+          ]
+        },
+        {
+          "attendu": "le Gave",
+          "choisi": "l'Orel",
+          "ok": false,
+          "candidats": [
+            "le Gave",
+            "le Sarne",
+            "l'Orel",
+            "le fennec",
+            "le Brion"
+          ]
+        }
+      ]
+    },
+    "cross": {
+      "pas": 500,
+      "secondes": 17.488782000000356,
+      "perte_finale": 0.7270068943500518,
+      "parametres": 350848,
+      "n": 160,
+      "justes": 68,
+      "taux": 0.425,
+      "exemples": [
+        {
+          "attendu": "Vintra",
+          "choisi": "Vintra",
+          "ok": true,
+          "candidats": [
+            "Vintra",
+            "l'Iscle",
+            "le Gave",
+            "le Sarne",
+            "l'Orel"
+          ]
+        },
+        {
+          "attendu": "l'Iscle",
+          "choisi": "l'Orel",
+          "ok": false,
+          "candidats": [
+            "l'Iscle",
+            "le Gave",
+            "le Sarne",
+            "l'Orel",
+            "le fennec"
+          ]
+        },
+        {
+          "attendu": "le Gave",
+          "choisi": "le Gave",
+          "ok": true,
+          "candidats": [
+            "le Gave",
+            "le Sarne",
+            "l'Orel",
+            "le fennec",
+            "le Brion"
+          ]
+        }
+      ]
+    },
+    "delta_points": 24.375
+  },
+  "verdict": "ÉCARTÉE",
+  "raison": "concat 18.1 % (< 20 %) : instrument trop faible",
+  "origines": {
+    "passage": "encodeur bidirectionnel 2 couches",
+    "question": "decodeur causal 2 couches, cross-attention",
+    "juge": "choix multiple pre-enregistre dans ce fichier et protocoles.md A10"
+  },
+  "limites": [
+    "5 candidats, 160 exemples, une graine ; distracteurs des autres lignes"
+  ],
+  "ok": true,
+  "budget_mesure": {
+    "secondes": 39.33396000000357,
+    "pas": 1000,
+    "parametres": 529280,
+    "telecharges_octets": 0
+  },
+  "pre_enregistre": true
+}

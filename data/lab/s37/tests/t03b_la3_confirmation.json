@@ -1,0 +1,341 @@
+{
+  "schema": "numenia.s37.test/1",
+  "test": "T03b",
+  "titre": "LA3 — confirmation pre-enregistree (attention vs recurrence)",
+  "quand": "2026-12-05T21:43:58",
+  "hypothese": "sur des sessions Numenia neuves, l'attention resout-elle la reference « il » -> nom mieux qu'une recurrence simple ?",
+  "juge_pose_avant": {
+    "question": "sur des sessions Numenia neuves, l'attention resout-elle la reference « il » -> nom mieux qu'une recurrence simple ?",
+    "protocole": "sessions graine 44 (2000 train / 600 test), disjointes de T03 ; octet ; attention 2 couches / recurrence GRU 2 couches ; 2000 pas, graines 44 et 45 ; exactitude du nom complet par vraisemblance teacher-forced",
+    "seuils": "reference attention faciles >= 60 % ; attention >= recurrence + 10 points -> FERME ; ecart < 10 points -> RESERVE ; recurrence >= attention -> ELIMINE",
+    "plancher_1418": "le tokeniseur octet doit repasser les 1418 reponses",
+    "pre_enregistre": true
+  },
+  "sandbox": "data/lab/s37/tests/t03b",
+  "graines": [
+    44,
+    45
+  ],
+  "corpus": {
+    "source": "sessions Numenia graine 44",
+    "train": 2000,
+    "test": 600,
+    "faciles": 315
+  },
+  "plancher_1418": {
+    "n": 1418,
+    "justes": 1418,
+    "tenu": true,
+    "pertes": []
+  },
+  "mesures": {
+    "resultats": [
+      {
+        "graine": 44,
+        "attention": {
+          "pas": 2000,
+          "secondes": 29.789565899998706,
+          "perte_finale": 0.09534459784626961,
+          "parametres": 143360,
+          "toutes": {
+            "n": 600,
+            "justes": 598,
+            "taux": 0.9966666666666667,
+            "exemples": [
+              {
+                "attendu": "Sorel",
+                "choisi": "Sorel",
+                "ok": true
+              },
+              {
+                "attendu": "Sorel",
+                "choisi": "Sorel",
+                "ok": true
+              },
+              {
+                "attendu": "Tavo",
+                "choisi": "Tavo",
+                "ok": true
+              },
+              {
+                "attendu": "Tavo",
+                "choisi": "Tavo",
+                "ok": true
+              },
+              {
+                "attendu": "Brume",
+                "choisi": "Brume",
+                "ok": true
+              }
+            ]
+          },
+          "faciles": {
+            "n": 315,
+            "justes": 314,
+            "taux": 0.9968253968253968,
+            "exemples": [
+              {
+                "attendu": "Sorel",
+                "choisi": "Sorel",
+                "ok": true
+              },
+              {
+                "attendu": "Sorel",
+                "choisi": "Sorel",
+                "ok": true
+              },
+              {
+                "attendu": "Tavo",
+                "choisi": "Tavo",
+                "ok": true
+              },
+              {
+                "attendu": "Brume",
+                "choisi": "Brume",
+                "ok": true
+              },
+              {
+                "attendu": "Brume",
+                "choisi": "Brume",
+                "ok": true
+              }
+            ]
+          }
+        },
+        "recurrence": {
+          "pas": 2000,
+          "secondes": 22.68796000000293,
+          "perte_finale": 0.12178616970777512,
+          "parametres": 160000,
+          "toutes": {
+            "n": 600,
+            "justes": 117,
+            "taux": 0.195,
+            "exemples": [
+              {
+                "attendu": "Sorel",
+                "choisi": "Varen",
+                "ok": false
+              },
+              {
+                "attendu": "Sorel",
+                "choisi": "Léa",
+                "ok": false
+              },
+              {
+                "attendu": "Tavo",
+                "choisi": "Kel",
+                "ok": false
+              },
+              {
+                "attendu": "Tavo",
+                "choisi": "Sorel",
+                "ok": false
+              },
+              {
+                "attendu": "Brume",
+                "choisi": "Sila",
+                "ok": false
+              }
+            ]
+          },
+          "faciles": {
+            "n": 315,
+            "justes": 60,
+            "taux": 0.19047619047619047,
+            "exemples": [
+              {
+                "attendu": "Sorel",
+                "choisi": "Varen",
+                "ok": false
+              },
+              {
+                "attendu": "Sorel",
+                "choisi": "Léa",
+                "ok": false
+              },
+              {
+                "attendu": "Tavo",
+                "choisi": "Sorel",
+                "ok": false
+              },
+              {
+                "attendu": "Brume",
+                "choisi": "Sila",
+                "ok": false
+              },
+              {
+                "attendu": "Brume",
+                "choisi": "Aunis",
+                "ok": false
+              }
+            ]
+          }
+        }
+      },
+      {
+        "graine": 45,
+        "attention": {
+          "pas": 2000,
+          "secondes": 29.26006359999883,
+          "perte_finale": 0.09372151456773281,
+          "parametres": 143360,
+          "toutes": {
+            "n": 600,
+            "justes": 598,
+            "taux": 0.9966666666666667,
+            "exemples": [
+              {
+                "attendu": "Sorel",
+                "choisi": "Sorel",
+                "ok": true
+              },
+              {
+                "attendu": "Sorel",
+                "choisi": "Sorel",
+                "ok": true
+              },
+              {
+                "attendu": "Tavo",
+                "choisi": "Tavo",
+                "ok": true
+              },
+              {
+                "attendu": "Tavo",
+                "choisi": "Tavo",
+                "ok": true
+              },
+              {
+                "attendu": "Brume",
+                "choisi": "Brume",
+                "ok": true
+              }
+            ]
+          },
+          "faciles": {
+            "n": 315,
+            "justes": 315,
+            "taux": 1.0,
+            "exemples": [
+              {
+                "attendu": "Sorel",
+                "choisi": "Sorel",
+                "ok": true
+              },
+              {
+                "attendu": "Sorel",
+                "choisi": "Sorel",
+                "ok": true
+              },
+              {
+                "attendu": "Tavo",
+                "choisi": "Tavo",
+                "ok": true
+              },
+              {
+                "attendu": "Brume",
+                "choisi": "Brume",
+                "ok": true
+              },
+              {
+                "attendu": "Brume",
+                "choisi": "Brume",
+                "ok": true
+              }
+            ]
+          }
+        },
+        "recurrence": {
+          "pas": 2000,
+          "secondes": 22.132752500001516,
+          "perte_finale": 0.12777446173131465,
+          "parametres": 160000,
+          "toutes": {
+            "n": 600,
+            "justes": 118,
+            "taux": 0.19666666666666666,
+            "exemples": [
+              {
+                "attendu": "Sorel",
+                "choisi": "Sorel",
+                "ok": true
+              },
+              {
+                "attendu": "Sorel",
+                "choisi": "Léa",
+                "ok": false
+              },
+              {
+                "attendu": "Tavo",
+                "choisi": "Tom",
+                "ok": false
+              },
+              {
+                "attendu": "Tavo",
+                "choisi": "Sorel",
+                "ok": false
+              },
+              {
+                "attendu": "Brume",
+                "choisi": "Aunis",
+                "ok": false
+              }
+            ]
+          },
+          "faciles": {
+            "n": 315,
+            "justes": 64,
+            "taux": 0.20317460317460317,
+            "exemples": [
+              {
+                "attendu": "Sorel",
+                "choisi": "Sorel",
+                "ok": true
+              },
+              {
+                "attendu": "Sorel",
+                "choisi": "Léa",
+                "ok": false
+              },
+              {
+                "attendu": "Tavo",
+                "choisi": "Sorel",
+                "ok": false
+              },
+              {
+                "attendu": "Brume",
+                "choisi": "Aunis",
+                "ok": false
+              },
+              {
+                "attendu": "Brume",
+                "choisi": "Aunis",
+                "ok": false
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "attention_faciles_moyenne": 0.9984126984126984,
+    "recurrence_faciles_moyenne": 0.19682539682539682,
+    "ecart_points": 80.15873015873017
+  },
+  "verdict": "FERME",
+  "raison": "attention 99.8 % vs recurrence 19.7 % sur les faciles (ecart +80.2 points)",
+  "origines": {
+    "sessions": "graine 44, disjointes de T03 (graine 42)",
+    "juge": "ecrit dans ce fichier et publie dans protocoles.md A9 avant l'execution"
+  },
+  "limites": [
+    "sessions courtes, 12 noms, une architecture de recurrence ; deux graines"
+  ],
+  "ok": true,
+  "budget_mesure": {
+    "secondes": 165.75180030000047,
+    "pas": 8000,
+    "parametres": 606720,
+    "telecharges_octets": 0
+  },
+  "pre_enregistre": true
+}

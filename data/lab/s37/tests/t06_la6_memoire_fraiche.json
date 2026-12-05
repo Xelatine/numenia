@@ -1,0 +1,143 @@
+{
+  "schema": "numenia.s37.test/1",
+  "test": "T06",
+  "titre": "LA6 — memoire fraiche : cache KV vs ecriture directe",
+  "quand": "2026-12-05T21:39:53",
+  "hypothese": "sur le meme test de memoire fraiche (5 faits par sujet), le cache KV et l'ecriture directe se comportent-ils differemment ?",
+  "juge_pose_avant": {
+    "question": "sur le meme test de memoire fraiche (5 faits par sujet), le cache KV et l'ecriture directe se comportent-ils differemment ?",
+    "protocole": "base BPE d=64, 4 couches, 2 000 pas ; 8 sujets x 5 attributs = 40 faits ; bras A cache (cle = etat du sujet, valeur = reponse, cosinus) ; bras B 64 aretes (derniere reponse par sujet) ; rappel de tous, rappel du dernier, 3 capitales par sujet tenues a l'ecart, memoire, temps de mise a jour, plancher avant/apres avec W global",
+    "seuils": "cache tous >= 90 % et direct dernier >= 90 % -> CONFIRMEE ; direct tous >= 90 % -> cache RESERVE ; cache dernier < 90 % -> cache ELIMINE ; sinon RESERVE",
+    "plancher_1418": "le tokeniseur BPE doit repasser les 1418 reponses"
+  },
+  "sandbox": "data/lab/s37/tests/t06",
+  "graines": [
+    42
+  ],
+  "corpus": {
+    "source": "S27 oracle_v2",
+    "train": 1134,
+    "val": 284,
+    "faits": 40,
+    "attributs": [
+      "capitale",
+      "fleuve",
+      "langue",
+      "monnaie",
+      "roi"
+    ],
+    "sujets": [
+      "Varen",
+      "Mira",
+      "Trel",
+      "Ossa",
+      "Brin",
+      "Kelm",
+      "Sira",
+      "Tavo"
+    ],
+    "tenus_a_l_ecart": 24
+  },
+  "plancher_1418": {
+    "n": 1418,
+    "justes": 1418,
+    "tenu": true,
+    "pertes": []
+  },
+  "mesures": {
+    "entrainement": {
+      "pas": 2000,
+      "secondes": 45.3448664000025,
+      "perte_finale": 0.7521471351385116,
+      "courbe": [
+        6.504266738891602,
+        2.203732967376709,
+        1.8291314840316772,
+        1.3701947927474976,
+        1.516148567199707,
+        1.113460659980774,
+        1.3497802019119263,
+        1.0321599245071411,
+        0.83062344789505,
+        0.7279376983642578
+      ],
+      "parametres": 274304
+    },
+    "plancher_avant": {
+      "n": 284,
+      "justes": 74,
+      "taux": 0.2605633802816901,
+      "rang_moyen": 10.93661971830986
+    },
+    "plancher_apres_base": {
+      "n": 284,
+      "justes": 74,
+      "taux": 0.2605633802816901,
+      "rang_moyen": 10.93661971830986
+    },
+    "plancher_apres_global": {
+      "n": 284,
+      "justes": 6,
+      "taux": 0.02112676056338028
+    },
+    "plancher_note": "la base est inchangee par construction ; seul W global expose le plancher a l'ecriture",
+    "danger_global": 68,
+    "cache_kv": {
+      "tous": 6,
+      "n_tous": 40,
+      "derniers": 0,
+      "n_derniers": 8,
+      "tenus_a_l_ecart": 2,
+      "n_tenus": 24,
+      "octets": 11520,
+      "mise_a_jour_ms_moyenne": 5.741189999935159
+    },
+    "ecriture_directe": {
+      "tous": 9,
+      "n_tous": 40,
+      "derniers": 5,
+      "n_derniers": 8,
+      "tenus_a_l_ecart_avant": 4,
+      "tenus_a_l_ecart": 1,
+      "n_tenus": 24,
+      "octets": 256,
+      "mise_a_jour_ms_moyenne": 0.5908508332746957
+    }
+  },
+  "verdict": "ÉCARTÉE",
+  "raison": "cache KV non teste : la structure est une table associative de 40 etats de sujet (6/40, 0/8 dernier), pas un cache cles/valeurs par couche ; l'ecriture directe fait 9/40 (5/8) ; aucun verdict sur un cache KV",
+  "origines": {
+    "cache": "cle = etat du sujet (prefixe « Le royaume de »), valeur = indice de reponse, cosinus ; la question ne sert qu'a la requete",
+    "directe": "64 aretes M[8 sujets x 8 reponses], ecriture de la derniere reponse par sujet",
+    "plancher": "W applique globalement aux 284 items : le danger est mesure, pas suppose"
+  },
+  "limites": [
+    "cache de 40 cles par sujet, pas un cache de modele ; 3 capitales tenues a l'ecart par sujet",
+    "aucune generalisation a des sujets non vus ; aucune construction dans Numenia"
+  ],
+  "ok": true,
+  "budget_mesure": {
+    "secondes": 56.137394700002915,
+    "pas": 2000,
+    "parametres": 274304,
+    "telecharges_octets": 0
+  },
+  "verdict_avant_requalification": "ÉLIMINÉ",
+  "raison_avant_requalification": "le cache KV ne garde pas le dernier fait (0/8)",
+  "requalification": {
+    "quand": "2026-12-05",
+    "audit": "3",
+    "avant": "ÉLIMINÉ",
+    "apres": "ÉCARTÉE",
+    "raison": "la table de 40 sujets n'est pas un cache KV ; requalification conservatrice, le mecanisme reste non teste"
+  },
+  "juge_effectif": {
+    "protocole": "2000 pas, cache par etat de sujet (table associative), 24 faits tenus a l'ecart, W global sur les 284",
+    "amendements": [
+      "A5",
+      "A6",
+      "A8"
+    ],
+    "note": "le juge initial de 500 pas / cache par question a ete remplace avant la re-mesure ; la requalification audit 3 reconnait que ce n'est pas un KV"
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "schema": "numenia.s37.test/1",
+  "test": "T14",
+  "titre": "Distillation — maitre vers eleve",
+  "quand": "2026-12-05T21:04:04",
+  "hypothese": "la distillation d'un maitre vers un eleve ajoute-t-elle du savoir sur le monde ?",
+  "juge_pose_avant": {
+    "question": "la distillation d'un maitre vers un eleve ajoute-t-elle du savoir sur le monde ?",
+    "protocole": "maitre d=128, 4 couches, 500 pas ; eleve d=64, 400 pas ; etiquettes dures vs distillation (T=2, alpha=0,5) ; BPC de validation",
+    "seuils": "distille <= dur - 2 % -> PROMU ; ecart < 2 % -> RESERVE ; distille > dur + 2 % -> ELIMINE",
+    "plancher_1418": "le tokeniseur BPE doit repasser les 1418 reponses"
+  },
+  "sandbox": "data/lab/s37/tests/t14",
+  "graines": [
+    42
+  ],
+  "corpus": {
+    "source": "S27 oracle_v2",
+    "train": 1134,
+    "val": 284
+  },
+  "plancher_1418": {
+    "n": 1418,
+    "justes": 1418,
+    "tenu": true,
+    "pertes": []
+  },
+  "mesures": {
+    "maitre": {
+      "pas": 500,
+      "secondes": 14.88921489999484,
+      "perte_finale": 1.0442349910736084,
+      "courbe": [
+        6.409297466278076,
+        2.787510395050049,
+        2.469299793243408,
+        2.043975353240967,
+        1.6956994533538818,
+        1.6270904541015625,
+        1.1371896266937256,
+        1.1618925333023071,
+        1.0116569995880127,
+        1.1759355068206787
+      ],
+      "parametres": 933120,
+      "bpc": 0.8237862887520443
+    },
+    "eleve_dur": {
+      "pas": 400,
+      "secondes": 10.20030570000381,
+      "perte_finale": 1.6922381222248077,
+      "courbe": [
+        6.387521743774414,
+        3.878953456878662,
+        3.1532034873962402,
+        2.998586654663086,
+        2.434424877166748,
+        2.4015872478485107,
+        2.095499038696289,
+        2.1596288681030273,
+        1.998549461364746,
+        1.9211082458496094
+      ],
+      "parametres": 270208,
+      "nats": 85976.99407577515,
+      "octets": 86864,
+      "perte": 1.786423580364344,
+      "bpc": 1.42796305700475
+    },
+    "eleve_distille": {
+      "pas": 400,
+      "secondes": 13.167503099997703,
+      "perte_finale": 1.3302605509757996,
+      "courbe": [
+        6.6027750968933105,
+        3.9825809001922607,
+        3.16133975982666,
+        2.609785795211792,
+        2.2631325721740723,
+        2.0863327980041504,
+        1.809128999710083,
+        1.733762502670288,
+        1.6038997173309326,
+        1.5156313180923462
+      ],
+      "parametres": 270208,
+      "nats": 90883.3517112732,
+      "octets": 86864,
+      "perte": 1.8883675139476643,
+      "bpc": 1.5094511053281143
+    },
+    "ratio": 1.0570659359313477
+  },
+  "verdict": "ÉLIMINÉ",
+  "raison": "la distillation nuit : BPC 1.5095 vs dur 1.4280 (x1.057)",
+  "origines": {
+    "maitre": "d=128, 4 couches, entraine 500 pas sur le monde",
+    "distillation": "KL(T=2, alpha=0,5) + cross-entropy dure",
+    "eleve": "d=64, 4 couches, 400 pas"
+  },
+  "limites": [
+    "un seul maitre, une seule graine ; le maitre n'est pas un LLM externe",
+    "400 pas d'eleve : la distillation peut payer seulement a convergence"
+  ],
+  "ok": true,
+  "budget_mesure": {
+    "secondes": 59.898176599999715,
+    "pas": 1300,
+    "parametres": 1473536,
+    "telecharges_octets": 0
+  }
+}

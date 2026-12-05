@@ -1,0 +1,81 @@
+{
+  "schema": "numenia.s37.test/1",
+  "test": "T12",
+  "titre": "Patchs — 4 tokens par patch",
+  "quand": "2026-12-05T20:59:03",
+  "hypothese": "les patchs de 4 tokens reduisent-ils le cout sans perdre le monde ?",
+  "juge_pose_avant": {
+    "question": "les patchs de 4 tokens reduisent-ils le cout sans perdre le monde ?",
+    "protocole": "meme transformeur BPE, 400 pas ; token (seq 64, predit chaque token) vs patch (16 patchs de 4 tokens, predit les 4 tokens du patch suivant) ; meme nombre de tokens vus par pas ; BPC sur les tokens 4..63 et temps par pas",
+    "seuils": "patch <= token + 2 % et temps <= 60 % -> PROMU ; patch <= token + 5 % -> RESERVE ; sinon ELIMINE",
+    "plancher_1418": "le tokeniseur BPE doit repasser les 1418 reponses"
+  },
+  "sandbox": "data/lab/s37/tests/t12",
+  "graines": [
+    42
+  ],
+  "corpus": {
+    "source": "S27 oracle_v2",
+    "train": 1134,
+    "val": 284
+  },
+  "plancher_1418": {
+    "n": 1418,
+    "justes": 1418,
+    "tenu": true,
+    "pertes": []
+  },
+  "mesures": {
+    "token": {
+      "pas": 400,
+      "secondes": 6.843976299998758,
+      "perte_finale": 2.011294013261795,
+      "courbe": [
+        6.51331901550293,
+        4.357978343963623,
+        3.339898109436035,
+        3.071510076522827,
+        2.4898576736450195,
+        2.500401020050049,
+        2.255336046218872,
+        2.3486804962158203,
+        2.249755382537842,
+        2.2280139923095703
+      ],
+      "parametres": 170240,
+      "nats": 93849.07819747925,
+      "octets": 81406,
+      "perte": 2.07998843522782,
+      "bpc": 1.6632140101160093
+    },
+    "patch": {
+      "pas": 400,
+      "secondes": 6.116519499999413,
+      "perte_finale": 2.9100903153419493,
+      "parametres": 267008,
+      "secondes_par_pas": 0.015291691750007885,
+      "nats": 133996.00137329102,
+      "octets": 81406,
+      "perte": 2.9697695339825136,
+      "bpc": 2.3747066147482703
+    },
+    "ratio_bpc": 1.4277817528621193,
+    "ratio_temps": 0.8937314262768946
+  },
+  "verdict": "ÉLIMINÉ",
+  "raison": "patchs : BPC x1.428 (> +5 %) malgre un temps x0.89",
+  "origines": {
+    "patch": "moyenne des embeddings de 4 tokens, 16 positions, tete 4 x vocab",
+    "cible": "les 4 tokens du patch suivant (meme cible que le modele token sur 4..63)"
+  },
+  "limites": [
+    "patch = moyenne, pas une convolution apprise ; 4 tokens fixes ; une seule graine"
+  ],
+  "ok": true,
+  "budget_mesure": {
+    "secondes": 22.926813199999742,
+    "pas": 800,
+    "parametres": 437248,
+    "telecharges_octets": 0
+  }
+}

@@ -1,0 +1,412 @@
+{
+  "schema": "numenia.s37.test/1",
+  "test": "T03",
+  "titre": "LA3 — attention dense vs recurrence simple (sessions il -> nom)",
+  "quand": "2026-12-05T21:09:54",
+  "hypothese": "attention dense vs recurrence simple : laquelle resout le mieux « il » -> le nom ?",
+  "juge_pose_avant": {
+    "question": "attention dense vs recurrence simple : laquelle resout le mieux « il » -> le nom ?",
+    "protocole": "octet, d=64, 2 couches, seq 160 ; 2 000 sessions train / 600 test ; 600 pas, batch 32 ; exactitude du nom complet (score des 12 noms) ; graines 42 et 43",
+    "seuil": "attention >= recurrence + 5 points ; recurrence >= attention + 5 points ; sinon reserve",
+    "plancher_tache": "les deux bras >= 60 % sur les sessions faciles (pronom unique par genre), sinon maquette morte",
+    "plancher_1418": "le tokeniseur octet doit repasser les 1418 reponses",
+    "protocole_effectif": "2000 pas par bras et par graine (amendement A1), meme juge, meme seuil"
+  },
+  "sandbox": "data/lab/s37/tests/t03",
+  "graines": [
+    42,
+    43
+  ],
+  "corpus": {
+    "source": "monde Numenia, sessions construites avec graine 42",
+    "train": 2000,
+    "test": 600,
+    "faciles": 280,
+    "noms": [
+      "Tom",
+      "Nils",
+      "Kel",
+      "Tavo",
+      "Varen",
+      "Sorel",
+      "Léa",
+      "Mira",
+      "Sila",
+      "Veyra",
+      "Aunis",
+      "Brume"
+    ]
+  },
+  "plancher_1418": {
+    "n": 1418,
+    "justes": 1418,
+    "tenu": true,
+    "pertes": []
+  },
+  "mesures": {
+    "resultats": [
+      {
+        "graine": 42,
+        "attention": {
+          "pas": 2000,
+          "secondes": 39.51890180000191,
+          "perte_finale": 0.09490048214793205,
+          "parametres": 143360,
+          "toutes": {
+            "n": 600,
+            "justes": 597,
+            "taux": 0.995,
+            "exemples": [
+              {
+                "attendu": "Aunis",
+                "choisi": "Aunis",
+                "ok": true
+              },
+              {
+                "attendu": "Tavo",
+                "choisi": "Tavo",
+                "ok": true
+              },
+              {
+                "attendu": "Sorel",
+                "choisi": "Sorel",
+                "ok": true
+              },
+              {
+                "attendu": "Varen",
+                "choisi": "Varen",
+                "ok": true
+              },
+              {
+                "attendu": "Sorel",
+                "choisi": "Sorel",
+                "ok": true
+              }
+            ]
+          },
+          "faciles": {
+            "n": 280,
+            "justes": 279,
+            "taux": 0.9964285714285714,
+            "exemples": [
+              {
+                "attendu": "Sorel",
+                "choisi": "Sorel",
+                "ok": true
+              },
+              {
+                "attendu": "Sorel",
+                "choisi": "Sorel",
+                "ok": true
+              },
+              {
+                "attendu": "Sila",
+                "choisi": "Sila",
+                "ok": true
+              },
+              {
+                "attendu": "Tom",
+                "choisi": "Tom",
+                "ok": true
+              },
+              {
+                "attendu": "Kel",
+                "choisi": "Kel",
+                "ok": true
+              }
+            ]
+          }
+        },
+        "recurrence": {
+          "pas": 2000,
+          "secondes": 24.16876150000462,
+          "perte_finale": 0.12834566794335842,
+          "parametres": 160000,
+          "toutes": {
+            "n": 600,
+            "justes": 138,
+            "taux": 0.23,
+            "exemples": [
+              {
+                "attendu": "Aunis",
+                "choisi": "Aunis",
+                "ok": true
+              },
+              {
+                "attendu": "Tavo",
+                "choisi": "Tom",
+                "ok": false
+              },
+              {
+                "attendu": "Sorel",
+                "choisi": "Sorel",
+                "ok": true
+              },
+              {
+                "attendu": "Varen",
+                "choisi": "Tom",
+                "ok": false
+              },
+              {
+                "attendu": "Sorel",
+                "choisi": "Sila",
+                "ok": false
+              }
+            ]
+          },
+          "faciles": {
+            "n": 280,
+            "justes": 59,
+            "taux": 0.21071428571428572,
+            "exemples": [
+              {
+                "attendu": "Sorel",
+                "choisi": "Sorel",
+                "ok": true
+              },
+              {
+                "attendu": "Sorel",
+                "choisi": "Sila",
+                "ok": false
+              },
+              {
+                "attendu": "Sila",
+                "choisi": "Varen",
+                "ok": false
+              },
+              {
+                "attendu": "Tom",
+                "choisi": "Tavo",
+                "ok": false
+              },
+              {
+                "attendu": "Kel",
+                "choisi": "Tom",
+                "ok": false
+              }
+            ]
+          }
+        }
+      },
+      {
+        "graine": 43,
+        "attention": {
+          "pas": 2000,
+          "secondes": 51.32155760000023,
+          "perte_finale": 0.0951663937419653,
+          "parametres": 143360,
+          "toutes": {
+            "n": 600,
+            "justes": 598,
+            "taux": 0.9966666666666667,
+            "exemples": [
+              {
+                "attendu": "Aunis",
+                "choisi": "Aunis",
+                "ok": true
+              },
+              {
+                "attendu": "Tavo",
+                "choisi": "Tavo",
+                "ok": true
+              },
+              {
+                "attendu": "Sorel",
+                "choisi": "Sorel",
+                "ok": true
+              },
+              {
+                "attendu": "Varen",
+                "choisi": "Varen",
+                "ok": true
+              },
+              {
+                "attendu": "Sorel",
+                "choisi": "Sorel",
+                "ok": true
+              }
+            ]
+          },
+          "faciles": {
+            "n": 280,
+            "justes": 279,
+            "taux": 0.9964285714285714,
+            "exemples": [
+              {
+                "attendu": "Sorel",
+                "choisi": "Sorel",
+                "ok": true
+              },
+              {
+                "attendu": "Sorel",
+                "choisi": "Sorel",
+                "ok": true
+              },
+              {
+                "attendu": "Sila",
+                "choisi": "Sila",
+                "ok": true
+              },
+              {
+                "attendu": "Tom",
+                "choisi": "Tom",
+                "ok": true
+              },
+              {
+                "attendu": "Kel",
+                "choisi": "Kel",
+                "ok": true
+              }
+            ]
+          }
+        },
+        "recurrence": {
+          "pas": 2000,
+          "secondes": 41.79786840000452,
+          "perte_finale": 0.12887258715927602,
+          "parametres": 160000,
+          "toutes": {
+            "n": 600,
+            "justes": 113,
+            "taux": 0.18833333333333332,
+            "exemples": [
+              {
+                "attendu": "Aunis",
+                "choisi": "Brume",
+                "ok": false
+              },
+              {
+                "attendu": "Tavo",
+                "choisi": "Tom",
+                "ok": false
+              },
+              {
+                "attendu": "Sorel",
+                "choisi": "Tavo",
+                "ok": false
+              },
+              {
+                "attendu": "Varen",
+                "choisi": "Tom",
+                "ok": false
+              },
+              {
+                "attendu": "Sorel",
+                "choisi": "Sorel",
+                "ok": true
+              }
+            ]
+          },
+          "faciles": {
+            "n": 280,
+            "justes": 57,
+            "taux": 0.20357142857142857,
+            "exemples": [
+              {
+                "attendu": "Sorel",
+                "choisi": "Tavo",
+                "ok": false
+              },
+              {
+                "attendu": "Sorel",
+                "choisi": "Sorel",
+                "ok": true
+              },
+              {
+                "attendu": "Sila",
+                "choisi": "Sorel",
+                "ok": false
+              },
+              {
+                "attendu": "Tom",
+                "choisi": "Tavo",
+                "ok": false
+              },
+              {
+                "attendu": "Kel",
+                "choisi": "Tom",
+                "ok": false
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "deltas_points": [
+      76.5,
+      80.83333333333333
+    ]
+  },
+  "verdict": "ÉCARTÉE",
+  "raison": "juge pre-enregistre non tenu : les deux bras devaient depasser 60 % sur les faciles ; attention 99,6 %, recurrence 20,4 % ; A4 est une relecture post-hoc, pas un verdict ; T03b tranche",
+  "origines": {
+    "roles": [
+      "NAME1",
+      "NAME2",
+      "ACTION",
+      "PRON",
+      "QUERY",
+      "ANSWER"
+    ],
+    "mode": "aretes d'attention",
+    "exemple": {
+      "session": "Aunis est avec Brume. Elle cherche le livre. Qui cherche le livre ? ",
+      "attendu": "Aunis",
+      "positions_top": [
+        66,
+        28,
+        47,
+        61,
+        54
+      ],
+      "poids_top": [
+        0.1255,
+        0.0755,
+        0.0662,
+        0.0515,
+        0.0331
+      ],
+      "tokens_top": [
+        "?",
+        "h",
+        "i",
+        "i",
+        "h"
+      ]
+    }
+  },
+  "limites": [
+    "600 sessions de test, 12 noms ; la tache est une construction du monde, pas une conversation reelle",
+    "deux graines seulement ; aucune extrapolation au-dela de 160 octets"
+  ],
+  "ok": true,
+  "budget_mesure": {
+    "secondes": 260.02594330000284,
+    "pas": 8000,
+    "parametres": 606720,
+    "telecharges_octets": 0
+  },
+  "verdict_avant_amendement": "ÉCARTÉE",
+  "raison_avant_amendement": "plancher de tache non tenu (facile < 60 %) : attention [0.996, 0.996], recurrence [0.211, 0.204]",
+  "amendement": "A4 post-hoc rejetee comme verdict ; A9 : T03b pre-enregistre et independant",
+  "plancher_tache": "tenu par la reference : 99.6 / 99.6 % >= 60 %",
+  "premiere_mesure_600": {
+    "pas": 600,
+    "graines": [
+      42,
+      43
+    ],
+    "attention_faciles": [
+      0.257,
+      0.339
+    ],
+    "recurrence_faciles": [
+      0.114,
+      0.1
+    ],
+    "verdict": "ÉCARTÉE",
+    "raison": "plancher de tache non tenu par les deux bras (attention 25,7/33,9 %, recurrence 11,4/10,0 %)"
+  },
+  "verdict_post_hoc": "FERME",
+  "raison_post_hoc": "attention 99.6 / 99.6 % vs recurrence 21.1 / 20.4 % sur les sessions faciles ; le plancher de la reference est tenu, la recurrence echoue (challenger elimine)"
+}

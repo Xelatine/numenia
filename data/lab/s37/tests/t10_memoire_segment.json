@@ -1,0 +1,90 @@
+{
+  "schema": "numenia.s37.test/1",
+  "test": "T10",
+  "titre": "Memoire de segment — frontiere et compatibilite B6",
+  "quand": "2026-12-05T20:56:24",
+  "hypothese": "la memoire de segment tient-elle la memoire fraiche a travers une frontiere, et est-elle compatible avec l'hippocampe B6 ?",
+  "juge_pose_avant": {
+    "question": "la memoire de segment tient-elle la memoire fraiche a travers une frontiere, et est-elle compatible avec l'hippocampe B6 ?",
+    "protocole": "fait dans le segment 1, question dans le segment 2 (distance 40) ; segment 32 + cache du segment precedent vs attention pleine sur 64 ; 400 pas ; exactitude ; etat explicite, fixe, etiquete par segment",
+    "seuils": "rappel inter-segment >= 80 % et <= 10 points derriere l'attention pleine et etat etiquete -> PROMU ; >= 50 % -> RESERVE ; sinon ELIMINE",
+    "plancher_tache": ">= 50 % de rappel intra-segment (distance 8)",
+    "plancher_1418": "le tokeniseur octet doit repasser les 1418 reponses"
+  },
+  "sandbox": "data/lab/s37/tests/t10",
+  "graines": [
+    42
+  ],
+  "corpus": {
+    "source": "tache construite sur 16 cles x 16 valeurs, 56 paires tenues a l'ecart",
+    "train": 1200,
+    "test": 56,
+    "distances": [
+      8,
+      40
+    ],
+    "frontiere": 32
+  },
+  "plancher_1418": {
+    "n": 1418,
+    "justes": 1418,
+    "tenu": true,
+    "pertes": []
+  },
+  "mesures": {
+    "attention_pleine": {
+      "pas": 400,
+      "secondes": 9.097518299997319,
+      "perte_finale": 0.2720422111451626,
+      "parametres": 108965,
+      "8": {
+        "n": 56,
+        "justes": 56,
+        "taux": 1.0
+      },
+      "40": {
+        "n": 56,
+        "justes": 55,
+        "taux": 0.9821429252624512
+      }
+    },
+    "segment": {
+      "pas": 400,
+      "secondes": 14.013531899996451,
+      "perte_finale": 0.28747150078415873,
+      "parametres": 242469,
+      "8": {
+        "n": 56,
+        "justes": 40,
+        "taux": 0.7142857313156128
+      },
+      "40": {
+        "n": 56,
+        "justes": 3,
+        "taux": 0.0535714328289032
+      }
+    },
+    "ecart_points": {
+      "8": -28.57142686843872,
+      "40": -92.8571492433548
+    }
+  },
+  "verdict": "ÉLIMINÉ",
+  "raison": "frontiere ratee : segment 5.4 % vs attention pleine 98.2 %",
+  "origines": {
+    "segments": "2 segments de 32 ; le fait est dans le segment 1, la question dans le segment 2",
+    "memoire": "cache des etats caches du segment 1, taille fixe 32 x 64, detache du gradient",
+    "b6": "etat explicite, fixe, etiquete par segment : compatible avec un hippocampe, non construit"
+  },
+  "limites": [
+    "deux segments seulement ; la memoire est un cache d'etats, pas un hippocampe",
+    "une seule graine ; 400 pas ; la compatibilite B6 est declarative, pas construite"
+  ],
+  "ok": true,
+  "budget_mesure": {
+    "secondes": 26.00543829999515,
+    "pas": 800,
+    "parametres": 351434,
+    "telecharges_octets": 0
+  }
+}

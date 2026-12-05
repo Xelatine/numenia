@@ -1,0 +1,414 @@
+{
+  "schema": "numenia.s37.budget/1",
+  "pose": "2026-12-05",
+  "etat": "tous_tests_executes",
+  "regle": "le budget de chaque test est declare AVANT son execution ; le cout mesure est inscrit immediatement apres ce test, jamais regroupe en fin de vague (defaut n°19)",
+  "telechargements_poids_octets": 0,
+  "appels_inference": 0,
+  "appels_api_modele": 0,
+  "entrainement": "local uniquement, torch CPU/GPU",
+  "code_de_construction": 0,
+  "memoire_vram_go_max": 2,
+  "temps_minutes_max": 90,
+  "tests": [
+    {
+      "id": "T01",
+      "objet": "LA1 vocabulaire appris (octet vs BPE 512)",
+      "declare": {
+        "pas": 800,
+        "parametres_max": 2000000,
+        "secondes_max": 180,
+        "telecharges_octets": 0,
+        "graines": [
+          42
+        ]
+      },
+      "mesure": {
+        "ok": true,
+        "secondes": 33.248147600002994,
+        "pas": 800,
+        "parametres": 511488,
+        "telecharges_octets": 0
+      },
+      "statut": "execute"
+    },
+    {
+      "id": "T02",
+      "objet": "LA2 flux residuel (avec vs sans)",
+      "declare": {
+        "pas": 800,
+        "parametres_max": 2000000,
+        "secondes_max": 180,
+        "telecharges_octets": 0,
+        "graines": [
+          42
+        ]
+      },
+      "mesure": {
+        "ok": true,
+        "secondes": 32.29057370000373,
+        "pas": 800,
+        "parametres": 540416,
+        "telecharges_octets": 0
+      },
+      "statut": "execute"
+    },
+    {
+      "id": "T03",
+      "objet": "LA3 attention dense vs recurrence simple (sessions il->nom)",
+      "declare": {
+        "pas": 8000,
+        "parametres_max": 1000000,
+        "secondes_max": 300,
+        "telecharges_octets": 0,
+        "graines": [
+          42,
+          43
+        ]
+      },
+      "mesure": {
+        "ok": true,
+        "secondes": 260.02594330000284,
+        "pas": 8000,
+        "parametres": 606720,
+        "telecharges_octets": 0
+      },
+      "statut": "execute",
+      "amendement": {
+        "avant": "600 pas par bras et par graine",
+        "apres": "2000 pas par bras et par graine",
+        "raison": "defaut n°3 publie avant re-mesure",
+        "publie": "2026-12-05"
+      }
+    },
+    {
+      "id": "T04",
+      "objet": "LA4 prediction sequentielle (causal vs ordre melange)",
+      "declare": {
+        "pas": 800,
+        "parametres_max": 2000000,
+        "secondes_max": 180,
+        "telecharges_octets": 0,
+        "graines": [
+          42
+        ]
+      },
+      "mesure": {
+        "ok": true,
+        "secondes": 52.96765090000554,
+        "pas": 800,
+        "parametres": 540416,
+        "telecharges_octets": 0
+      },
+      "statut": "execute"
+    },
+    {
+      "id": "T05",
+      "objet": "LA5 poids vivants : 64 aretes pendant l'inference",
+      "declare": {
+        "pas": 4000,
+        "parametres_max": 2000000,
+        "secondes_max": 240,
+        "telecharges_octets": 0,
+        "graines": [
+          42,
+          43
+        ]
+      },
+      "mesure": {
+        "ok": true,
+        "secondes": 107.04595970000082,
+        "pas": 4000,
+        "parametres": 548608,
+        "telecharges_octets": 0
+      },
+      "statut": "execute",
+      "amendement": {
+        "avant": "plancher hors porte / sans W",
+        "apres": "plancher dans la porte (24 faits tenus a l'ecart) + W global",
+        "raison": "defaut n°7 (audit 1)",
+        "publie": "2026-12-05"
+      }
+    },
+    {
+      "id": "T06",
+      "objet": "LA6 memoire fraiche : cache KV vs ecriture directe",
+      "declare": {
+        "pas": 2000,
+        "parametres_max": 2000000,
+        "secondes_max": 180,
+        "telecharges_octets": 0,
+        "graines": [
+          42
+        ]
+      },
+      "mesure": {
+        "ok": true,
+        "secondes": 56.137394700002915,
+        "pas": 2000,
+        "parametres": 274304,
+        "telecharges_octets": 0
+      },
+      "statut": "execute",
+      "amendement": {
+        "avant": "plancher hors porte / sans W",
+        "apres": "plancher dans la porte (24 faits tenus a l'ecart) + W global",
+        "raison": "defaut n°7 (audit 1)",
+        "publie": "2026-12-05"
+      }
+    },
+    {
+      "id": "T07",
+      "objet": "MoE top-2 : specialisation a petite echelle",
+      "declare": {
+        "pas": 800,
+        "parametres_max": 2000000,
+        "secondes_max": 240,
+        "telecharges_octets": 0,
+        "graines": [
+          42
+        ]
+      },
+      "mesure": {
+        "ok": true,
+        "secondes": 143.70724009999685,
+        "pas": 800,
+        "parametres": 407432,
+        "telecharges_octets": 0
+      },
+      "statut": "execute"
+    },
+    {
+      "id": "T08",
+      "objet": "SSM selectif : rappel long sans attention",
+      "declare": {
+        "pas": 800,
+        "parametres_max": 2000000,
+        "secondes_max": 240,
+        "telecharges_octets": 0,
+        "graines": [
+          42
+        ]
+      },
+      "mesure": {
+        "ok": true,
+        "secondes": 55.073545700004615,
+        "pas": 800,
+        "parametres": 137098,
+        "telecharges_octets": 0
+      },
+      "statut": "execute"
+    },
+    {
+      "id": "T09",
+      "objet": "WKV : variante recurrente",
+      "declare": {
+        "pas": 800,
+        "parametres_max": 2000000,
+        "secondes_max": 240,
+        "telecharges_octets": 0,
+        "graines": [
+          42
+        ]
+      },
+      "mesure": {
+        "ok": true,
+        "secondes": 49.03709280000476,
+        "pas": 800,
+        "parametres": 149706,
+        "telecharges_octets": 0
+      },
+      "statut": "execute"
+    },
+    {
+      "id": "T10",
+      "objet": "memoire de segment : frontiere + compatibilite B6",
+      "declare": {
+        "pas": 800,
+        "parametres_max": 2000000,
+        "secondes_max": 240,
+        "telecharges_octets": 0,
+        "graines": [
+          42
+        ]
+      },
+      "mesure": {
+        "ok": true,
+        "secondes": 26.00543829999515,
+        "pas": 800,
+        "parametres": 351434,
+        "telecharges_octets": 0
+      },
+      "statut": "execute"
+    },
+    {
+      "id": "T11",
+      "objet": "cross-attention vs concatenation",
+      "declare": {
+        "pas": 1000,
+        "parametres_max": 2000000,
+        "secondes_max": 240,
+        "telecharges_octets": 0,
+        "graines": [
+          42
+        ]
+      },
+      "mesure": {
+        "ok": true,
+        "secondes": 55.4390585000001,
+        "pas": 1000,
+        "parametres": 529280,
+        "telecharges_octets": 0
+      },
+      "statut": "execute",
+      "amendement": {
+        "avant": "juge de generation exacte",
+        "apres": "second juge de choix multiple (5 candidats), meme entrainement",
+        "raison": "defaut n°2 : generation 0 %, instrument trop faible",
+        "publie": "2026-12-05"
+      }
+    },
+    {
+      "id": "T12",
+      "objet": "patchs de 4 tokens : cout vs monde",
+      "declare": {
+        "pas": 800,
+        "parametres_max": 2000000,
+        "secondes_max": 180,
+        "telecharges_octets": 0,
+        "graines": [
+          42
+        ]
+      },
+      "mesure": {
+        "ok": true,
+        "secondes": 22.926813199999742,
+        "pas": 800,
+        "parametres": 437248,
+        "telecharges_octets": 0
+      },
+      "statut": "execute"
+    },
+    {
+      "id": "T13",
+      "objet": "softmax adaptatif : 2 niveaux vs plein",
+      "declare": {
+        "pas": 800,
+        "parametres_max": 2000000,
+        "secondes_max": 240,
+        "telecharges_octets": 0,
+        "graines": [
+          42
+        ]
+      },
+      "mesure": {
+        "ok": true,
+        "secondes": 20.078329299998586,
+        "pas": 800,
+        "parametres": 357384,
+        "telecharges_octets": 0
+      },
+      "statut": "execute"
+    },
+    {
+      "id": "T14",
+      "objet": "distillation maitre -> eleve",
+      "declare": {
+        "pas": 1300,
+        "parametres_max": 5000000,
+        "secondes_max": 300,
+        "telecharges_octets": 0,
+        "graines": [
+          42
+        ]
+      },
+      "mesure": {
+        "ok": true,
+        "secondes": 59.898176599999715,
+        "pas": 1300,
+        "parametres": 1473536,
+        "telecharges_octets": 0
+      },
+      "statut": "execute"
+    },
+    {
+      "id": "T15",
+      "objet": "tetes d'alignement : masse + ablation",
+      "declare": {
+        "pas": 2000,
+        "parametres_max": 1000000,
+        "secondes_max": 240,
+        "telecharges_octets": 0,
+        "graines": [
+          42
+        ]
+      },
+      "mesure": {
+        "ok": true,
+        "secondes": 101.71222249999846,
+        "pas": 2000,
+        "parametres": 143360,
+        "telecharges_octets": 0
+      },
+      "statut": "execute",
+      "amendement": {
+        "avant": "600 pas",
+        "apres": "2000 pas",
+        "raison": "defaut n°3 publie avant re-mesure",
+        "publie": "2026-12-05"
+      }
+    },
+    {
+      "id": "T03b",
+      "objet": "LA3 confirmation pre-enregistree (sessions graine 44)",
+      "declare": {
+        "pas": 8000,
+        "parametres_max": 2000000,
+        "secondes_max": 300,
+        "telecharges_octets": 0,
+        "graines": [
+          44,
+          45
+        ]
+      },
+      "mesure": {
+        "ok": true,
+        "secondes": 165.75180030000047,
+        "pas": 8000,
+        "parametres": 606720,
+        "telecharges_octets": 0
+      },
+      "statut": "execute"
+    },
+    {
+      "id": "T11b",
+      "objet": "Cross-attention confirmation pre-enregistree (choix multiple, graine 44)",
+      "declare": {
+        "pas": 1000,
+        "parametres_max": 2000000,
+        "secondes_max": 180,
+        "telecharges_octets": 0,
+        "graines": [
+          44
+        ]
+      },
+      "mesure": {
+        "ok": true,
+        "secondes": 39.33396000000357,
+        "pas": 1000,
+        "parametres": 529280,
+        "telecharges_octets": 0
+      },
+      "statut": "execute"
+    }
+  ],
+  "totaux_declares": {
+    "tests": 17,
+    "entrainements_equivalents": 45,
+    "secondes_max": 3600,
+    "telecharges_octets": 0,
+    "vram_go_max": 2,
+    "temps_minutes_max": 90
+  },
+  "note": "budget par test ; pas de total agrege en fin de vague ; les amendements A1-A10 precedent leurs re-mesures"
+}

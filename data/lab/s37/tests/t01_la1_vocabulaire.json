@@ -1,0 +1,102 @@
+{
+  "schema": "numenia.s37.test/1",
+  "test": "T01",
+  "titre": "LA1 — vocabulaire appris (octet vs BPE 512)",
+  "quand": "2026-12-05T20:37:12",
+  "hypothese": "un vocabulaire appris (BPE 512, 256 fusions) encode-t-il le monde mieux que l'octet nu (256) ?",
+  "juge_pose_avant": {
+    "question": "un vocabulaire appris (BPE 512, 256 fusions) encode-t-il le monde mieux que l'octet nu (256) ?",
+    "protocole": "meme transformeur d=64, 4 couches, 4 tetes ; 400 pas, batch 32 ; monde S27 80/20 ; BPC de validation",
+    "seuil_ferme": "BPE <= octet - 5 %",
+    "seuil_ecartee": "BPE > octet + 2 %",
+    "plancher_1418": "les deux tokeniseurs doivent repasser les 1418 reponses mot pour mot"
+  },
+  "sandbox": "data/lab/s37/tests/t01",
+  "graines": [
+    42
+  ],
+  "corpus": {
+    "source": "S27 oracle_v2",
+    "s27": 1418,
+    "train": 1134,
+    "val": 284
+  },
+  "plancher_1418": {
+    "octet": {
+      "n": 1418,
+      "justes": 1418,
+      "tenu": true,
+      "pertes": []
+    },
+    "bpe": {
+      "n": 1418,
+      "justes": 1418,
+      "tenu": true,
+      "pertes": []
+    }
+  },
+  "mesures": {
+    "octet": {
+      "pas": 400,
+      "secondes": 10.734126599993033,
+      "perte_finale": 1.6658552527427672,
+      "courbe": [
+        5.701649188995361,
+        3.8435683250427246,
+        2.9865381717681885,
+        2.4866678714752197,
+        2.3876962661743164,
+        2.0292704105377197,
+        2.096747875213623,
+        1.7587840557098389,
+        1.8565870523452759,
+        1.7441118955612183
+      ],
+      "parametres": 241280,
+      "nats": 146965.97202301025,
+      "octets": 86912,
+      "perte": 1.6909744571866976,
+      "bpc": 2.439560463653155
+    },
+    "bpe": {
+      "pas": 400,
+      "secondes": 9.826535000000149,
+      "perte_finale": 1.713568890094757,
+      "courbe": [
+        6.399147987365723,
+        3.908301830291748,
+        3.1770787239074707,
+        3.0313234329223633,
+        2.459385395050049,
+        2.417027473449707,
+        2.105189323425293,
+        2.1744437217712402,
+        2.019641876220703,
+        1.9478013515472412
+      ],
+      "parametres": 270208,
+      "nats": 86946.95109939575,
+      "octets": 86864,
+      "perte": 1.8065772751702907,
+      "bpc": 1.444072747876145
+    },
+    "delta_bpc": -0.40806027586063703
+  },
+  "verdict": "FERME",
+  "raison": "le vocabulaire appris gagne : 2.4396 -> 1.4441 BPC (40.8 %)",
+  "origines": {
+    "vocabulaire": "BPE 512 appris sur le train du monde, 256 fusions, chunks de 12 000",
+    "monde": "fe4466992b848edc77d4b9b40300a4df7f778d9eb48f53570583db27ecd2b51b",
+    "split": "80/20 par sha256(id), 1 134 train / 284 validation"
+  },
+  "limites": [
+    "la comparaison porte sur 400 pas, pas sur une convergence complete"
+  ],
+  "ok": true,
+  "budget_mesure": {
+    "secondes": 33.248147600002994,
+    "pas": 800,
+    "parametres": 511488,
+    "telecharges_octets": 0
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "schema": "numenia.s37.test/1",
+  "test": "T04",
+  "titre": "LA4 — prediction sequentielle (causal vs ordre melange)",
+  "quand": "2026-12-05T20:40:15",
+  "hypothese": "la prediction causale apprend-elle l'ordre du monde mieux qu'un sac de mots ?",
+  "juge_pose_avant": {
+    "question": "la prediction causale apprend-elle l'ordre du monde mieux qu'un sac de mots ?",
+    "protocole": "meme transformeur BPE, 400 pas ; bras A causal ; bras B memes fenetres, ordre des tokens melange ; evaluation sur l'ordre vrai ; BPC",
+    "seuil_ferme": "causal <= 0,95 x melange",
+    "seuil_ecartee": "causal >= 0,98 x melange",
+    "plancher_1418": "le tokeniseur doit repasser les 1418 reponses"
+  },
+  "sandbox": "data/lab/s37/tests/t04",
+  "graines": [
+    42
+  ],
+  "corpus": {
+    "source": "S27 oracle_v2",
+    "s27": 1418,
+    "train": 1134,
+    "val": 284
+  },
+  "plancher_1418": {
+    "n": 1418,
+    "justes": 1418,
+    "tenu": true,
+    "pertes": []
+  },
+  "mesures": {
+    "causal": {
+      "pas": 400,
+      "secondes": 13.39848869999696,
+      "perte_finale": 1.6922381222248077,
+      "courbe": [
+        6.387521743774414,
+        3.878953456878662,
+        3.1532034873962402,
+        2.998586654663086,
+        2.434424877166748,
+        2.4015872478485107,
+        2.095499038696289,
+        2.1596288681030273,
+        1.998549461364746,
+        1.9211082458496094
+      ],
+      "parametres": 270208,
+      "nats": 85976.99407577515,
+      "octets": 86864,
+      "perte": 1.786423580364344,
+      "bpc": 1.42796305700475
+    },
+    "melange": {
+      "pas": 400,
+      "secondes": 17.093733499998052,
+      "perte_finale": 2.078482049703598,
+      "parametres": 270208,
+      "nats": 102718.97089385986,
+      "octets": 86864,
+      "perte": 2.1342871279475535,
+      "bpc": 1.7060249345389278
+    },
+    "ratio": 0.8370118326498392
+  },
+  "verdict": "FERME",
+  "raison": "l'ordre compte : causal 1.4280 vs melange 1.7060 BPC (x0.84)",
+  "origines": {
+    "ordre": "permutation aleatoire des fenetres d'entrainement, meme distribution de paires",
+    "evaluation": "ordre vrai, fenetres fixes de 64 tokens"
+  },
+  "limites": [
+    "le melange detruit l'ordre mais garde les paires locales ; ce n'est pas un vrai sac de mots global"
+  ],
+  "ok": true,
+  "budget_mesure": {
+    "secondes": 52.96765090000554,
+    "pas": 800,
+    "parametres": 540416,
+    "telecharges_octets": 0
+  }
+}

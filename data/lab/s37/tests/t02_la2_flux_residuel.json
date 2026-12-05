@@ -1,0 +1,93 @@
+{
+  "schema": "numenia.s37.test/1",
+  "test": "T02",
+  "titre": "LA2 — flux residuel (avec vs sans)",
+  "quand": "2026-12-05T20:37:50",
+  "hypothese": "une maquette sans flux residuel apprend-elle moins ?",
+  "juge_pose_avant": {
+    "question": "une maquette sans flux residuel apprend-elle moins ?",
+    "protocole": "meme transformeur BPE d=64, 4 couches, 400 pas, monde S27 80/20 ; BPC de validation",
+    "seuil_ferme": "sans residu >= avec residu + 10 %",
+    "seuil_ecartee": "sans residu <= avec residu + 2 %",
+    "plancher_1418": "le tokeniseur doit repasser les 1418 reponses"
+  },
+  "sandbox": "data/lab/s37/tests/t02",
+  "graines": [
+    42
+  ],
+  "corpus": {
+    "source": "S27 oracle_v2",
+    "s27": 1418,
+    "train": 1134,
+    "val": 284
+  },
+  "plancher_1418": {
+    "n": 1418,
+    "justes": 1418,
+    "tenu": true,
+    "pertes": []
+  },
+  "mesures": {
+    "avec_residu": {
+      "pas": 400,
+      "secondes": 10.24997550000262,
+      "perte_finale": 1.6922381222248077,
+      "courbe": [
+        6.387521743774414,
+        3.878953456878662,
+        3.1532034873962402,
+        2.998586654663086,
+        2.434424877166748,
+        2.4015872478485107,
+        2.095499038696289,
+        2.1596288681030273,
+        1.998549461364746,
+        1.9211082458496094
+      ],
+      "parametres": 270208,
+      "nats": 85976.99407577515,
+      "octets": 86864,
+      "perte": 1.786423580364344,
+      "bpc": 1.42796305700475
+    },
+    "sans_residu": {
+      "pas": 400,
+      "secondes": 10.320271999997203,
+      "perte_finale": 2.726586031913757,
+      "courbe": [
+        5.993597030639648,
+        3.8878769874572754,
+        3.532198667526245,
+        3.52030611038208,
+        3.0816900730133057,
+        3.1316959857940674,
+        2.8741021156311035,
+        3.023590564727783,
+        3.029141902923584,
+        3.0671842098236084
+      ],
+      "parametres": 270208,
+      "nats": 134445.79216766357,
+      "octets": 86864,
+      "perte": 2.7935046577390206,
+      "bpc": 2.2329650675616652
+    },
+    "ratio": 1.563741482392032
+  },
+  "verdict": "FERME",
+  "raison": "sans residu, la maquette apprend moins : 1.4280 -> 2.2330 BPC (x1.56)",
+  "origines": {
+    "residu": "somme x + attention, x + MLP ; ablation = suppression des deux sommes",
+    "tokeniseur": "BPE 512"
+  },
+  "limites": [
+    "aucune convergence complete visee ; le juge porte sur 400 pas"
+  ],
+  "ok": true,
+  "budget_mesure": {
+    "secondes": 32.29057370000373,
+    "pas": 800,
+    "parametres": 540416,
+    "telecharges_octets": 0
+  }
+}

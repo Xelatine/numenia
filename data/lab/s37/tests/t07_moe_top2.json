@@ -1,0 +1,117 @@
+{
+  "schema": "numenia.s37.test/1",
+  "test": "T07",
+  "titre": "MoE top-2 — specialisation a petite echelle",
+  "quand": "2026-12-05T20:50:08",
+  "hypothese": "la specialisation des experts existe-t-elle a petite echelle (4 experts, top-2) ?",
+  "juge_pose_avant": {
+    "question": "la specialisation des experts existe-t-elle a petite echelle (4 experts, top-2) ?",
+    "protocole": "2 couches, d=64, 4 experts, top-2 ; reference dense de meme calcul actif (2 experts x largeur 2d) ; 400 pas, monde S27 80/20 ; entropie de routage normalisee, purete des experts par categorie de token, BPC",
+    "seuils": "entropie <= 0,90 ET purete >= 0,35 ET BPC <= dense + 2 % -> PROMU ; entropie <= 0,98 ou BPC <= dense + 5 % -> RESERVE ; sinon ELIMINE",
+    "plancher_1418": "le tokeniseur BPE doit repasser les 1418 reponses"
+  },
+  "sandbox": "data/lab/s37/tests/t07",
+  "graines": [
+    42
+  ],
+  "corpus": {
+    "source": "S27 oracle_v2",
+    "train": 1134,
+    "val": 284
+  },
+  "plancher_1418": {
+    "n": 1418,
+    "justes": 1418,
+    "tenu": true,
+    "pertes": []
+  },
+  "mesures": {
+    "moe": {
+      "pas": 400,
+      "secondes": 87.60990519999905,
+      "perte_finale": 2.058860695362091,
+      "courbe": [
+        6.391685485839844,
+        4.432361602783203,
+        3.3189830780029297,
+        3.051084518432617,
+        2.482067584991455,
+        2.5012943744659424,
+        2.2576348781585693,
+        2.3586947917938232,
+        2.271867513656616,
+        2.23779296875
+      ],
+      "parametres": 237192,
+      "nats": 103395.52375030518,
+      "octets": 86864,
+      "perte": 2.148344492817179,
+      "bpc": 1.717261574008592,
+      "entropie_moyenne": 0.6209734380245209,
+      "purete_moyenne": 0.733154296875,
+      "entropie_par_couche": [
+        0.6902953386306763,
+        0.5516515374183655
+      ],
+      "purete_par_couche": [
+        0.7257080078125,
+        0.7406005859375
+      ],
+      "usage": [
+        {
+          "3": 1671,
+          "2": 3464,
+          "1": 952,
+          "0": 2105
+        },
+        {
+          "0": 3620,
+          "2": 3179,
+          "3": 1330,
+          "1": 63
+        }
+      ]
+    },
+    "dense": {
+      "pas": 400,
+      "secondes": 8.997918299995945,
+      "perte_finale": 2.011294013261795,
+      "courbe": [
+        6.51331901550293,
+        4.357978343963623,
+        3.339898109436035,
+        3.071510076522827,
+        2.4898576736450195,
+        2.500401020050049,
+        2.255336046218872,
+        2.3486804962158203,
+        2.249755382537842,
+        2.2280139923095703
+      ],
+      "parametres": 170240,
+      "nats": 100536.00236129761,
+      "octets": 86864,
+      "perte": 2.0889295703394617,
+      "bpc": 1.6697687423725038
+    },
+    "ratio_bpc": 1.028442760024725
+  },
+  "verdict": "RÉSERVE",
+  "raison": "specialisation partielle (entropie 0.621, purete 0.733) ou cout BPC x1.03",
+  "origines": {
+    "routage": "routeur top-2 sur 4 experts, poids normalises par softmax",
+    "categories": "premier octet du token cible (lettre, chiffre, espace, ponctuation)",
+    "expert": "chaque token porte l'expert top-1 qui l'a traite"
+  },
+  "limites": [
+    "4 experts seulement ; specialisation mesuree par categorie de token, pas par tache",
+    "aucune activation eparse au-dela de top-2 ; reference dense de calcul actif comparable"
+  ],
+  "ok": true,
+  "budget_mesure": {
+    "secondes": 143.70724009999685,
+    "pas": 800,
+    "parametres": 407432,
+    "telecharges_octets": 0
+  }
+}

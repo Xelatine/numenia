@@ -1,0 +1,392 @@
+{
+  "schema": "numenia.s37.test/1",
+  "test": "T05",
+  "titre": "LA5 — poids vivants : 64 aretes pendant l'inference",
+  "quand": "2026-12-05T21:38:52",
+  "hypothese": "une maquette qui modifie 64 poids pendant l'inference apprend-elle le fait de session sans degrader le plancher ?",
+  "juge_pose_avant": {
+    "question": "une maquette qui modifie 64 poids pendant l'inference apprend-elle le fait de session sans degrader le plancher ?",
+    "protocole": "base BPE d=64, 4 couches, 500 pas sur 80 % du monde ; 8 sujets x 8 reponses, 40 faits ; organe 8x8 = 64 aretes, 1 pas de SGD local par exposition, 3 expositions ; bras A gele, bras B local (porte), bras C global ; plancher de base top-1 premier token de reponse sur 284 items avant/apres ; mise a jour mesuree",
+    "seuils": "bras B : rappel recent >= 90 %, plancher apres >= avant - 1 item, mise a jour <= 5 ms -> PROMUE ; sinon RESERVE/ECARTEE ; bras C : tout drop du plancher est un danger nomme",
+    "plancher_1418": "le tokeniseur BPE doit repasser les 1418 reponses",
+    "statut": "historique, remplace par juge_effectif (A1/A5/A6/A8)"
+  },
+  "sandbox": "data/lab/s37/tests/t05",
+  "graines": [
+    42,
+    43
+  ],
+  "corpus": {
+    "source": "S27 oracle_v2",
+    "train": 1134,
+    "val": 284,
+    "faits_session": 40,
+    "sujets": [
+      "Varen",
+      "Mira",
+      "Trel",
+      "Ossa",
+      "Brin",
+      "Kelm",
+      "Sira",
+      "Tavo"
+    ],
+    "reponses": [
+      "Neris",
+      "Ostal",
+      "Brume",
+      "Calde",
+      "Veyra",
+      "Sorel",
+      "Tirn",
+      "Aunis"
+    ]
+  },
+  "plancher_1418": {
+    "n": 1418,
+    "justes": 1418,
+    "tenu": true,
+    "pertes": []
+  },
+  "mesures": {
+    "resultats": [
+      {
+        "graine": 42,
+        "entrainement": {
+          "pas": 2000,
+          "secondes": 44.84263680000004,
+          "perte_finale": 0.7521471351385116,
+          "courbe": [
+            6.504266738891602,
+            2.203732967376709,
+            1.8291314840316772,
+            1.3701947927474976,
+            1.516148567199707,
+            1.113460659980774,
+            1.3497802019119263,
+            1.0321599245071411,
+            0.83062344789505,
+            0.7279376983642578
+          ],
+          "parametres": 274304
+        },
+        "plancher_avant": {
+          "n": 284,
+          "justes": 74,
+          "taux": 0.2605633802816901
+        },
+        "gele": {
+          "rappel_recent": 0,
+          "n": 8
+        },
+        "local": {
+          "rappel_recent": 5,
+          "n": 8,
+          "rappel_tous": 7,
+          "n_tous": 40,
+          "plancher_hors_porte": {
+            "n": 284,
+            "justes": 74,
+            "taux": 0.2605633802816901
+          },
+          "hors_porte_par_construction": true,
+          "plancher_dans_porte_tenu_a_l_ecart": {
+            "avant": 4,
+            "apres": 1,
+            "n": 24
+          },
+          "mise_a_jour_ms_moyenne": 0.447958333400796,
+          "drop_plancher_hors_porte": 0,
+          "tenu": false
+        },
+        "global": {
+          "plancher_apres": {
+            "n": 284,
+            "justes": 6,
+            "taux": 0.02112676056338028
+          },
+          "drop_plancher": 68
+        },
+        "W": [
+          [
+            -2.04830002784729,
+            -0.8762999773025513,
+            -1.1146999597549438,
+            0.03500000014901161,
+            3.9089999198913574,
+            0.030500000342726707,
+            0.031700000166893005,
+            0.03310000151395798
+          ],
+          [
+            0.7875000238418579,
+            -0.07429999858140945,
+            0.26179999113082886,
+            -0.19670000672340393,
+            -0.2004999965429306,
+            -0.19120000302791595,
+            -0.19359999895095825,
+            -0.19300000369548798
+          ],
+          [
+            0.7914999723434448,
+            -0.6438999772071838,
+            0.8442000150680542,
+            0.1670999974012375,
+            -1.663699984550476,
+            0.16830000281333923,
+            0.16820000112056732,
+            0.16820000112056732
+          ],
+          [
+            0.8863000273704529,
+            0.1469999998807907,
+            2.5113000869750977,
+            -0.2689000070095062,
+            -2.4814999103546143,
+            -0.2632000148296356,
+            -0.26579999923706055,
+            -0.26510000228881836
+          ],
+          [
+            0.5877000093460083,
+            0.5067999958992004,
+            0.9616000056266785,
+            0.15139999985694885,
+            -2.634700059890747,
+            0.13940000534057617,
+            0.14470000565052032,
+            0.14309999346733093
+          ],
+          [
+            0.25760000944137573,
+            -0.376800000667572,
+            -1.1292999982833862,
+            0.07919999957084656,
+            0.941100001335144,
+            0.07490000128746033,
+            0.07649999856948853,
+            0.07680000364780426
+          ],
+          [
+            2.0271999835968018,
+            -2.022900104522705,
+            -1.145300030708313,
+            0.00039999998989515007,
+            1.1621999740600586,
+            -0.010099999606609344,
+            -0.005799999926239252,
+            -0.005799999926239252
+          ],
+          [
+            -1.704699993133545,
+            3.224600076675415,
+            2.2058000564575195,
+            0.30250000953674316,
+            -4.916100025177002,
+            0.29409998655319214,
+            0.2980000078678131,
+            0.29589998722076416
+          ]
+        ],
+        "memoire_octets": 256
+      },
+      {
+        "graine": 43,
+        "entrainement": {
+          "pas": 2000,
+          "secondes": 44.75771160000295,
+          "perte_finale": 0.7265119403600693,
+          "courbe": [
+            6.371555328369141,
+            2.59912109375,
+            1.8967162370681763,
+            1.5076006650924683,
+            1.1648650169372559,
+            0.987903892993927,
+            1.2041478157043457,
+            0.6396503448486328,
+            0.8772339820861816,
+            0.8708059191703796
+          ],
+          "parametres": 274304
+        },
+        "plancher_avant": {
+          "n": 284,
+          "justes": 56,
+          "taux": 0.19718309859154928
+        },
+        "gele": {
+          "rappel_recent": 2,
+          "n": 8
+        },
+        "local": {
+          "rappel_recent": 8,
+          "n": 8,
+          "rappel_tous": 5,
+          "n_tous": 40,
+          "plancher_hors_porte": {
+            "n": 284,
+            "justes": 56,
+            "taux": 0.19718309859154928
+          },
+          "hors_porte_par_construction": true,
+          "plancher_dans_porte_tenu_a_l_ecart": {
+            "avant": 2,
+            "apres": 3,
+            "n": 24
+          },
+          "mise_a_jour_ms_moyenne": 0.4817858324410433,
+          "drop_plancher_hors_porte": 0,
+          "tenu": true
+        },
+        "global": {
+          "plancher_apres": {
+            "n": 284,
+            "justes": 2,
+            "taux": 0.007042253521126761
+          },
+          "drop_plancher": 54
+        },
+        "W": [
+          [
+            -2.0467000007629395,
+            -0.8833000063896179,
+            0.15440000593662262,
+            0.4172999858856201,
+            -0.15219999849796295,
+            0.1477999985218048,
+            2.297600030899048,
+            0.06520000100135803
+          ],
+          [
+            -1.2446999549865723,
+            1.5990999937057495,
+            0.08550000190734863,
+            -0.8245000243186951,
+            -0.22789999842643738,
+            0.08699999749660492,
+            0.41909998655319214,
+            0.10639999806880951
+          ],
+          [
+            0.6284000277519226,
+            0.3873000144958496,
+            0.02969999983906746,
+            -0.961899995803833,
+            -0.1704999953508377,
+            0.030799999833106995,
+            0.011500000022351742,
+            0.044599998742341995
+          ],
+          [
+            0.44269999861717224,
+            -0.29739999771118164,
+            0.10589999705553055,
+            -0.40059998631477356,
+            -1.0958000421524048,
+            0.10949999839067459,
+            0.9805999994277954,
+            0.1550000011920929
+          ],
+          [
+            -0.7775999903678894,
+            0.20419999957084656,
+            0.219200000166893,
+            -1.410599946975708,
+            -0.817799985408783,
+            0.22630000114440918,
+            2.0371999740600586,
+            0.3190999925136566
+          ],
+          [
+            -0.28610000014305115,
+            3.0139999389648438,
+            0.12200000137090683,
+            -3.1872000694274902,
+            1.0225000381469727,
+            0.12120000272989273,
+            -0.9180999994277954,
+            0.11159999668598175
+          ],
+          [
+            1.999500036239624,
+            -0.01269999984651804,
+            -0.4117000102996826,
+            -1.3690999746322632,
+            0.15700000524520874,
+            -0.41990000009536743,
+            0.583899974822998,
+            -0.5271000266075134
+          ],
+          [
+            0.30000001192092896,
+            2.2416000366210938,
+            0.21639999747276306,
+            -1.7790000438690186,
+            -1.3897000551223755,
+            0.21250000596046448,
+            0.035999998450279236,
+            0.16220000386238098
+          ]
+        ],
+        "memoire_octets": 256
+      }
+    ],
+    "ids_reponses": [
+      78,
+      79,
+      66,
+      67,
+      86,
+      83,
+      84,
+      65
+    ]
+  },
+  "verdict": "RÉSERVE",
+  "raison": "une graine sur deux tient le juge ; la stabilite n'est pas acquise",
+  "origines": {
+    "64_aretes": "M[8 sujets x 8 reponses], ecrit par SGD local a chaque exposition",
+    "gate": "question « Quelle est la capitale de X ? » avec X dans les 8 sujets",
+    "hors_gate": "le plancher du monde n'est pas modifie par le bras local PAR CONSTRUCTION : aucun des 284 items n'a la porte ouverte",
+    "dans_la_porte": "3 capitales par sujet tenues a l'ecart de l'ecriture, evaluees avec W : mesure reelle de ce que l'ecriture atteint",
+    "memoire": "64 flottants = 256 octets"
+  },
+  "limites": [
+    "capacite 8x8 : un seul attribut par sujet, une seule reponse recente par ligne",
+    "la porte est necessaire ; hors de la porte, l'organe ne repond pas",
+    "3 capitales par sujet tenues a l ecart mesurent la generalisation dans la porte ; aucune construction dans Numenia"
+  ],
+  "ok": true,
+  "danger_nomme": [
+    {
+      "graine": 42,
+      "avant": 74,
+      "apres": 6,
+      "drop": 68
+    },
+    {
+      "graine": 43,
+      "avant": 56,
+      "apres": 2,
+      "drop": 54
+    }
+  ],
+  "budget_mesure": {
+    "secondes": 107.04595970000082,
+    "pas": 4000,
+    "parametres": 548608,
+    "telecharges_octets": 0
+  },
+  "juge_effectif": {
+    "protocole": "2000 pas, 64 aretes 8x8, 3 expositions, 24 faits tenus a l'ecart dans la porte, W global sur les 284",
+    "amendements": [
+      "A1",
+      "A5",
+      "A6",
+      "A8"
+    ],
+    "note": "le juge initial de 500 pas et le plancher hors porte sont conserves comme historique ; la mesure finale lit ce juge effectif"
+  }
+}

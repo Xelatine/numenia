@@ -1,0 +1,68 @@
+{
+  "schema": "numenia.s37.test/1",
+  "test": "T13",
+  "titre": "Softmax adaptatif — deux niveaux vs plein",
+  "quand": "2026-12-05T21:03:06",
+  "hypothese": "le softmax adaptatif tient-il le vocabulaire du monde a cout reduit ?",
+  "juge_pose_avant": {
+    "question": "le softmax adaptatif tient-il le vocabulaire du monde a cout reduit ?",
+    "protocole": "prediction du premier token de reponse sur les triplets de texte S28 (640/160) ; vocabulaire BPE 512 ; softmax plein vs deux niveaux (8 clusters de 64) ; 400 pas ; perte et temps par pas",
+    "seuils": "perte adaptative <= plein + 2 % et temps <= 60 % -> PROMU ; perte <= plein + 5 % ou temps <= 80 % -> RESERVE ; sinon ELIMINE",
+    "plancher_1418": "le tokeniseur BPE doit repasser les 1418 reponses"
+  },
+  "sandbox": "data/lab/s37/tests/t13",
+  "graines": [
+    42
+  ],
+  "corpus": {
+    "source": "S28 triplets_texte.jsonl",
+    "train": 640,
+    "test": 160,
+    "vocab": 512
+  },
+  "plancher_1418": {
+    "n": 1418,
+    "justes": 1418,
+    "tenu": true,
+    "pertes": []
+  },
+  "mesures": {
+    "plein": {
+      "pas": 400,
+      "secondes": 8.062220899999375,
+      "secondes_par_pas": 0.020155552249998435,
+      "perte_finale": 0.7659585863351822,
+      "parametres": 178432,
+      "n": 160,
+      "perte": 1.6812978982925415
+    },
+    "adaptatif": {
+      "pas": 400,
+      "secondes": 8.980082300004142,
+      "secondes_par_pas": 0.022450205750010353,
+      "perte_finale": 0.7950601220130921,
+      "parametres": 178952,
+      "n": 160,
+      "perte": 3.039689064025879
+    },
+    "ratio_perte": 1.8079419876232907,
+    "ratio_temps": 1.1138472154744405
+  },
+  "verdict": "ÉLIMINÉ",
+  "raison": "adaptatif : perte x1.808 et temps x1.11",
+  "origines": {
+    "clusters": "8 clusters de 64 tokens (id // 64), deux niveaux",
+    "cible": "premier token de la reponse"
+  },
+  "limites": [
+    "vocabulaire 512 seulement : le gain du softmax adaptatif augmente avec le vocabulaire",
+    "400 pas, une graine ; la perte est mesuree sur le premier token de reponse"
+  ],
+  "ok": true,
+  "budget_mesure": {
+    "secondes": 20.078329299998586,
+    "pas": 800,
+    "parametres": 357384,
+    "telecharges_octets": 0
+  }
+}

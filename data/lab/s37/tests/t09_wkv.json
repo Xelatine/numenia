@@ -1,0 +1,99 @@
+{
+  "schema": "numenia.s37.test/1",
+  "test": "T09",
+  "titre": "WKV — variante recurrente de la memoire longue",
+  "quand": "2026-12-05T20:55:53",
+  "hypothese": "la variante recurrente WKV tient-elle la meme memoire longue (cle -> valeur) sans attention ?",
+  "juge_pose_avant": {
+    "question": "la variante recurrente WKV tient-elle la meme memoire longue (cle -> valeur) sans attention ?",
+    "protocole": "meme tache que T08 : 16 cles / 16 valeurs, distances 8/16/32 ; 2 couches d=64, WKV a decroissance apprise ; attention de reference ; 400 pas ; 56 paires tenues a l'ecart",
+    "seuils": "distance 32 : WKV >= 70 % et <= 10 points derriere l'attention -> PROMU ; >= 40 % -> RESERVE ; sinon ELIMINE",
+    "plancher_tache": "a distance 8, WKV doit etre a <= 10 points de l'attention",
+    "plancher_1418": "le tokeniseur octet doit repasser les 1418 reponses"
+  },
+  "sandbox": "data/lab/s37/tests/t09",
+  "graines": [
+    42
+  ],
+  "corpus": {
+    "source": "tache construite sur 16 cles x 16 valeurs, 56 paires tenues a l'ecart",
+    "train": 1200,
+    "test": 56,
+    "distances": [
+      8,
+      16,
+      32
+    ]
+  },
+  "plancher_1418": {
+    "n": 1418,
+    "justes": 1418,
+    "tenu": true,
+    "pertes": []
+  },
+  "mesures": {
+    "attention": {
+      "pas": 400,
+      "secondes": 8.061059500003466,
+      "perte_finale": 0.40978336334228516,
+      "parametres": 107941,
+      "8": {
+        "n": 56,
+        "justes": 42,
+        "taux": 0.7500000596046448
+      },
+      "16": {
+        "n": 56,
+        "justes": 43,
+        "taux": 0.7678571939468384
+      },
+      "32": {
+        "n": 56,
+        "justes": 37,
+        "taux": 0.660714328289032
+      }
+    },
+    "wkv": {
+      "pas": 400,
+      "secondes": 38.1298919999972,
+      "perte_finale": 0.5004168733954429,
+      "parametres": 41765,
+      "8": {
+        "n": 56,
+        "justes": 1,
+        "taux": 0.01785714365541935
+      },
+      "16": {
+        "n": 56,
+        "justes": 1,
+        "taux": 0.01785714365541935
+      },
+      "32": {
+        "n": 56,
+        "justes": 1,
+        "taux": 0.01785714365541935
+      }
+    },
+    "ecart_points": {
+      "8": -73.21429159492254,
+      "32": -64.28571846336126
+    }
+  },
+  "verdict": "ÉLIMINÉ",
+  "raison": "plancher de tache rate : a distance 8, WKV 1.8 % vs attention 75.0 %",
+  "origines": {
+    "etat": "etat par canal, taille constante d, mis a jour a chaque token",
+    "wkv": "somme ponderee des valeurs passees, decroissance exponentielle apprise, bonus courant",
+    "pas_de_cache": "aucun cache KV ; l'etat est la memoire"
+  },
+  "limites": [
+    "une seule graine ; 56 paires ; 400 pas ; etat par canal sans mode parallele"
+  ],
+  "ok": true,
+  "budget_mesure": {
+    "secondes": 49.03709280000476,
+    "pas": 800,
+    "parametres": 149706,
+    "telecharges_octets": 0
+  }
+}

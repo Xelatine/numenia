@@ -1,0 +1,200 @@
+{
+  "schema": "numenia.s37.publication/1",
+  "session": "S37",
+  "date": "2026-12-05",
+  "titre": "S37-TESTS-DE-MECANISMES — la dissection devenue experimentale",
+  "statut": "experimental_termine",
+  "construction_numenia": 0,
+  "poids_téléchargés_octets": 0,
+  "poids_max_octets": 0,
+  "tests": 17,
+  "chronologie": [
+    {
+      "test": "T01",
+      "quand": "2026-12-05T20:37:12",
+      "verdict": "FERME",
+      "fichier": "tests/t01_la1_vocabulaire.json"
+    },
+    {
+      "test": "T02",
+      "quand": "2026-12-05T20:37:50",
+      "verdict": "FERME",
+      "fichier": "tests/t02_la2_flux_residuel.json"
+    },
+    {
+      "test": "T04",
+      "quand": "2026-12-05T20:40:15",
+      "verdict": "FERME",
+      "fichier": "tests/t04_la4_prediction_sequentielle.json"
+    },
+    {
+      "test": "T07",
+      "quand": "2026-12-05T20:50:08",
+      "verdict": "RÉSERVE",
+      "fichier": "tests/t07_moe_top2.json"
+    },
+    {
+      "test": "T08",
+      "quand": "2026-12-05T20:53:55",
+      "verdict": "ÉLIMINÉ",
+      "fichier": "tests/t08_ssm_selectif.json"
+    },
+    {
+      "test": "T09",
+      "quand": "2026-12-05T20:55:53",
+      "verdict": "ÉLIMINÉ",
+      "fichier": "tests/t09_wkv.json"
+    },
+    {
+      "test": "T10",
+      "quand": "2026-12-05T20:56:24",
+      "verdict": "ÉLIMINÉ",
+      "fichier": "tests/t10_memoire_segment.json"
+    },
+    {
+      "test": "T12",
+      "quand": "2026-12-05T20:59:03",
+      "verdict": "ÉLIMINÉ",
+      "fichier": "tests/t12_patchs.json"
+    },
+    {
+      "test": "T13",
+      "quand": "2026-12-05T21:03:06",
+      "verdict": "ÉLIMINÉ",
+      "fichier": "tests/t13_softmax_adaptatif.json"
+    },
+    {
+      "test": "T14",
+      "quand": "2026-12-05T21:04:04",
+      "verdict": "ÉLIMINÉ",
+      "fichier": "tests/t14_distillation.json"
+    },
+    {
+      "test": "T03",
+      "quand": "2026-12-05T21:09:54",
+      "verdict": "ÉCARTÉE",
+      "fichier": "tests/t03_la3_attention_recurrence.json"
+    },
+    {
+      "test": "T15",
+      "quand": "2026-12-05T21:12:40",
+      "verdict": "PROMU",
+      "fichier": "tests/t15_tetes_alignement.json"
+    },
+    {
+      "test": "T11",
+      "quand": "2026-12-05T21:24:38",
+      "verdict": "ÉCARTÉE",
+      "fichier": "tests/t11_cross_attention.json"
+    },
+    {
+      "test": "T05",
+      "quand": "2026-12-05T21:38:52",
+      "verdict": "RÉSERVE",
+      "fichier": "tests/t05_la5_poids_vivants.json"
+    },
+    {
+      "test": "T06",
+      "quand": "2026-12-05T21:39:53",
+      "verdict": "ÉLIMINÉ",
+      "fichier": "tests/t06_la6_memoire_fraiche.json"
+    },
+    {
+      "test": "T03b",
+      "quand": "2026-12-05T21:43:58",
+      "verdict": "FERME",
+      "fichier": "tests/t03b_la3_confirmation.json"
+    },
+    {
+      "test": "T11b",
+      "quand": "2026-12-05T21:44:42",
+      "verdict": "ÉCARTÉE",
+      "fichier": "tests/t11b_cross_attention_choix.json"
+    }
+  ],
+  "lois": {
+    "LA1": "FERME",
+    "LA2": "FERME",
+    "LA3": "FERME (T03b pre-enregistre ; T03 original ECARTEE)",
+    "LA4": "FERME",
+    "LA5": "RÉSERVE",
+    "LA6": "ÉCARTÉE",
+    "LA7": "RÉSOLUE"
+  },
+  "mecanismes": {
+    "MoE_top2": "RÉSERVE",
+    "SSM": "ÉLIMINÉ",
+    "WKV": "ÉLIMINÉ",
+    "segment": "ÉLIMINÉ",
+    "cross_attention": "ÉCARTÉ",
+    "patchs": "ÉLIMINÉ",
+    "softmax_adaptatif": "ÉLIMINÉ",
+    "distillation": "ÉLIMINÉ",
+    "tetes_alignement": "PROMU"
+  },
+  "defauts_instrument": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "defaut_ordre": 8,
+  "amendements": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8",
+    "A9",
+    "A10"
+  ],
+  "budget": {
+    "par_test": true,
+    "publie_avant": true,
+    "total_agrege": false
+  },
+  "invariants": {
+    "genome_md5": "ffa53e100c1d4f642a0290517d99f856",
+    "brain_py_diff": "vide",
+    "strict_false": 0,
+    "json_valides": true
+  },
+  "fichiers_sha256": {
+    "protocoles.md": "5111c0a8521bad2144ea795e2cf5185029563072639366fcb9d2e8d43d49a727",
+    "budget.json": "1d61d290d784488bdc3b842c979aaa432a41d470c0a767998d16154d5b21a26c",
+    "verdicts.md": "e3f2310ea56901029b2f1cf5680e4b3afacb6f252f7a2e013a8a2756f0e5c331",
+    "loi-candidate.md": "19d5a65c820f2b6b0bc7eb4d14aaed15d628cc9b3923fadc407d15da5daebb9a",
+    "defauts-instrument.json": "b03b60c909bf13865b90e15b9be080bd254110401515229622e0b877a0b1dc8f",
+    "harness.py": "1c00e78be6a9f3d17bebe68eda7928208d5aac9f6ad10dd22b789a7128e903bf"
+  },
+  "b3_b4": "EN ATTENTE",
+  "commit_message": "S37-TESTS-DE-MÉCANISMES : dissection devenue expérimentale, LA2-LA6 confrontées au vivant, 9 candidats verdictés [juges posés avant, budget avant dépense, 0 construction, B3/B4 toujours en attente]",
+  "tests_sha256": {
+    "t01_la1_vocabulaire.json": "80f62d41283c06caee92e554ee26703d4a96aa2d06ef0b8f29913ec49a0cac01",
+    "t02_la2_flux_residuel.json": "66053981e856c16ab7c78777e024cda2d364c721108fe0a08c6b814b14035d62",
+    "t03_la3_attention_recurrence.json": "321228ebd8cf9cddaa2a685618cd75585d5a239bcf091e902b420e66d47fb85f",
+    "t03b_la3_confirmation.json": "bac47a0498d7e06ccad7c471b65d32f52ab1cbaef3e37ab2885b1fe1cc24dbe1",
+    "t04_la4_prediction_sequentielle.json": "6c8fd79a7493fcad38d828088f24cf2b4ef37f404414ec7fd8c4310417b15e38",
+    "t05_la5_poids_vivants.json": "6cd612615e08d6959cc07ce58cc1665bb069795aa8e650bf3011d7470fadee42",
+    "t06_la6_memoire_fraiche.json": "d146b54c41d2d866d8dcef79f6771184d579970ac4cc8ddf10888d0b13b4b2ff",
+    "t07_moe_top2.json": "32cb231965a283ed99b25ed8fb07be1e45eeefaaebedeb92715e67b04584b1f5",
+    "t08_ssm_selectif.json": "8ec019e9cd472960585d058c1c7f51effa28ae2fc493768b6b341401e12e0a0b",
+    "t09_wkv.json": "abdabdd9cdb7be4ed05ab3e352a74fa2a3e30b6a6226d34a327d582daa55df4c",
+    "t10_memoire_segment.json": "b55f3221a028ceabd9491f3cc9f93ca625668fba70fab39f380b533c11e58ee7",
+    "t11_cross_attention.json": "db85d72165555509b78c3bacc87ef28f856b3548d749d511597af46a4a1db242",
+    "t11b_cross_attention_choix.json": "dacd441a962223e8c6af144fd05ef2350811b6f4c5bc3bd8e764bf5578c95b07",
+    "t12_patchs.json": "f8c76c50b96f1b96a8e2d59552fd7dfc07016ca27228332117e8180b98881fcf",
+    "t13_softmax_adaptatif.json": "98781be8cb1a13f92df89ca958c7729c85e94beb65acceb771cf2aceadc03eb5",
+    "t14_distillation.json": "0ed19605869ebaf3cc21671a0c1cff9ffdcaabd72b0098d7a548c6ec8e64c74a",
+    "t15_tetes_alignement.json": "56ba9c3eafeea539370dcb753588dcca983929525cbbc3d5b5c03bae451ab5b8"
+  },
+  "commit_hash_note": "hash du commit porteur avant l amendement de reception (audit 3) ; un recu ne peut pas contenir son propre hash ; les mesures sont dans ce commit",
+  "commit_hash": "e1274e5a3964559c99bf51b5a37fca4256e5b320"
+}

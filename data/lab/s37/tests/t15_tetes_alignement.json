@@ -1,0 +1,140 @@
+{
+  "schema": "numenia.s37.test/1",
+  "test": "T15",
+  "titre": "Tetes d'alignement — masse et ablation",
+  "quand": "2026-12-05T21:12:40",
+  "hypothese": "des tetes d'alignement portent-elles l'origine de la reference (masse sur l'antecedent + ablation) ?",
+  "juge_pose_avant": {
+    "question": "des tetes d'alignement portent-elles l'origine de la reference (masse sur l'antecedent + ablation) ?",
+    "protocole": "meme architecture que LA3 (octet, 2 couches, 600 pas, graine 42), entrainee a part ; 600 sessions de test ; masse d'attention par tete sur les octets du nom antecedent au dernier token de la question ; ablation de la meilleure tete (sortie mise a zero) ; exactitude avant/apres",
+    "seuils": "meilleure tete >= 50 % de masse et ablation baisse l'exactitude de >= 10 points -> PROMU (LA7 implantable) ; masse >= 30 % ou baisse 5-10 points -> RESERVE ; sinon ELIMINE",
+    "plancher_tache": "exactitude avant ablation >= 60 % sur les sessions faciles",
+    "plancher_1418": "le tokeniseur octet doit repasser les 1418 reponses",
+    "protocole_effectif": "2000 pas (amendement A2), meme juge, meme seuil"
+  },
+  "sandbox": "data/lab/s37/tests/t15",
+  "graines": [
+    42
+  ],
+  "corpus": {
+    "source": "sessions Numenia construites graine 42",
+    "train": 2000,
+    "test": 600,
+    "faciles": 280
+  },
+  "plancher_1418": {
+    "n": 1418,
+    "justes": 1418,
+    "tenu": true,
+    "pertes": []
+  },
+  "mesures": {
+    "entrainement": {
+      "pas": 2000,
+      "secondes": null,
+      "perte_finale": 0.09490048214793205,
+      "parametres": 143360,
+      "secondes_non_isolees": true
+    },
+    "masses": {
+      "n": 600,
+      "masses": [
+        0.1975396076382458,
+        0.16327396758366375,
+        0.09733026640412087,
+        0.8683186583966017
+      ],
+      "meilleure_tete": 3,
+      "meilleure_masse": 0.8683186583966017
+    },
+    "avant_ablation": {
+      "n": 600,
+      "justes": 597,
+      "taux": 0.995,
+      "exemples": [
+        {
+          "attendu": "Aunis",
+          "choisi": "Aunis",
+          "ok": true
+        },
+        {
+          "attendu": "Tavo",
+          "choisi": "Tavo",
+          "ok": true
+        },
+        {
+          "attendu": "Sorel",
+          "choisi": "Sorel",
+          "ok": true
+        },
+        {
+          "attendu": "Varen",
+          "choisi": "Varen",
+          "ok": true
+        },
+        {
+          "attendu": "Sorel",
+          "choisi": "Sorel",
+          "ok": true
+        }
+      ]
+    },
+    "apres_ablation": {
+      "n": 600,
+      "justes": 240,
+      "taux": 0.4,
+      "exemples": [
+        {
+          "attendu": "Aunis",
+          "choisi": "Brume",
+          "ok": false
+        },
+        {
+          "attendu": "Tavo",
+          "choisi": "Tavo",
+          "ok": true
+        },
+        {
+          "attendu": "Sorel",
+          "choisi": "Varen",
+          "ok": false
+        },
+        {
+          "attendu": "Varen",
+          "choisi": "Varen",
+          "ok": true
+        },
+        {
+          "attendu": "Sorel",
+          "choisi": "Varen",
+          "ok": false
+        }
+      ]
+    },
+    "baisse_points": 59.5
+  },
+  "verdict": "PROMU",
+  "raison": "tete 3 : masse 86.8 % sur l'antecedent, ablation -59.5 points -> LA7 implantable",
+  "origines": {
+    "tete": "masse d'attention de chaque tete sur les octets du nom antecedent",
+    "ablation": "colonnes de la projection de sortie de la meilleure tete mises a zero"
+  },
+  "limites": [
+    "une seule graine ; 600 sessions ; ablation de la derniere couche seulement",
+    "si le plancher de tache n'est pas tenu, le test est ELIMINE et LA7 reste une supposition"
+  ],
+  "ok": true,
+  "la7": "RÉSOLUE",
+  "budget_mesure": {
+    "secondes": 101.71222249999846,
+    "pas": 2000,
+    "parametres": 143360,
+    "telecharges_octets": 0
+  },
+  "premiere_mesure_600": {
+    "pas": 600,
+    "exactitude_avant_ablation": 0.255,
+    "verdict": "ÉLIMINÉ",
+    "raison": "plancher de tache non tenu (25,5 % < 60 %)"
+  }
+}

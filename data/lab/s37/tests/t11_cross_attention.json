@@ -1,0 +1,226 @@
+{
+  "schema": "numenia.s37.test/1",
+  "test": "T11",
+  "titre": "Cross-attention — deux flux vs concatenation",
+  "quand": "2026-12-05T21:24:38",
+  "hypothese": "la cross-attention lie-t-elle deux flux (question, passage) mieux que la concatenation ?",
+  "juge_pose_avant": {
+    "question": "la cross-attention lie-t-elle deux flux (question, passage) mieux que la concatenation ?",
+    "protocole": "640 triplets de texte S28 train / 160 test ; decodeur a cross-attention vs concatenation, meme d=64, 2 couches, 500 pas ; exactitude apres generation gloutonne (correspondance complete)",
+    "seuils": "cross >= concat + 5 points -> PROMU ; ecart < 5 points -> RESERVE ; cross <= concat - 5 points -> ELIMINE",
+    "plancher_tache": "si la concatenation est < 5 %, la tache est declaree ECARTEE (instrument trop faible)",
+    "plancher_1418": "le tokeniseur BPE doit repasser les 1418 reponses"
+  },
+  "sandbox": "data/lab/s37/tests/t11",
+  "graines": [
+    42
+  ],
+  "corpus": {
+    "source": "S28 triplets_texte.jsonl",
+    "train": 640,
+    "test": 160
+  },
+  "plancher_1418": {
+    "n": 1418,
+    "justes": 1418,
+    "tenu": true,
+    "pertes": []
+  },
+  "mesures": {
+    "concat": {
+      "pas": 500,
+      "secondes": 9.505885599995963,
+      "perte_finale": 0.8152078092098236,
+      "parametres": 178432,
+      "n": 160,
+      "justes": 0,
+      "taux": 0.0,
+      "exemples": [
+        {
+          "attendu": "Vintra",
+          "obtenu": ": le le le Vel",
+          "ok": false
+        },
+        {
+          "attendu": "l'Iscle",
+          "obtenu": ": : : pays lm",
+          "ok": false
+        },
+        {
+          "attendu": "le Gave",
+          "obtenu": ": le est ?",
+          "ok": false
+        },
+        {
+          "attendu": "le Sarne",
+          "obtenu": "le le Son capitale ?",
+          "ok": false
+        },
+        {
+          "attendu": "l'Orel",
+          "obtenu": "le le le fleuve p ",
+          "ok": false
+        }
+      ],
+      "choix": {
+        "n": 160,
+        "justes": 33,
+        "taux": 0.20625,
+        "exemples": [
+          {
+            "attendu": "Vintra",
+            "choisi": "l'Orel",
+            "ok": false,
+            "candidats": [
+              "Vintra",
+              "l'Iscle",
+              "le Gave",
+              "le Sarne",
+              "l'Orel"
+            ]
+          },
+          {
+            "attendu": "l'Iscle",
+            "choisi": "l'Orel",
+            "ok": false,
+            "candidats": [
+              "l'Iscle",
+              "le Gave",
+              "le Sarne",
+              "l'Orel",
+              "le fennec"
+            ]
+          },
+          {
+            "attendu": "le Gave",
+            "choisi": "l'Orel",
+            "ok": false,
+            "candidats": [
+              "le Gave",
+              "le Sarne",
+              "l'Orel",
+              "le fennec",
+              "le Brion"
+            ]
+          }
+        ]
+      }
+    },
+    "cross": {
+      "pas": 500,
+      "secondes": 17.31581649999862,
+      "perte_finale": 0.7387615978717804,
+      "parametres": 350848,
+      "n": 160,
+      "justes": 0,
+      "taux": 0.0,
+      "exemples": [
+        {
+          "attendu": "Vintra",
+          "obtenu": "Celmorrriensenr ",
+          "ok": false
+        },
+        {
+          "attendu": "l'Iscle",
+          "obtenu": "le Dorelmorsenr ",
+          "ok": false
+        },
+        {
+          "attendu": "le Gave",
+          "obtenu": "le Dorelsaneel ",
+          "ok": false
+        },
+        {
+          "attendu": "le Sarne",
+          "obtenu": "le Varnaisorel Réponse",
+          "ok": false
+        },
+        {
+          "attendu": "l'Orel",
+          "obtenu": "le Varnaisorel ?",
+          "ok": false
+        }
+      ],
+      "choix": {
+        "n": 160,
+        "justes": 68,
+        "taux": 0.425,
+        "exemples": [
+          {
+            "attendu": "Vintra",
+            "choisi": "Vintra",
+            "ok": true,
+            "candidats": [
+              "Vintra",
+              "l'Iscle",
+              "le Gave",
+              "le Sarne",
+              "l'Orel"
+            ]
+          },
+          {
+            "attendu": "l'Iscle",
+            "choisi": "le Sarne",
+            "ok": false,
+            "candidats": [
+              "l'Iscle",
+              "le Gave",
+              "le Sarne",
+              "l'Orel",
+              "le fennec"
+            ]
+          },
+          {
+            "attendu": "le Gave",
+            "choisi": "le Sarne",
+            "ok": false,
+            "candidats": [
+              "le Gave",
+              "le Sarne",
+              "l'Orel",
+              "le fennec",
+              "le Brion"
+            ]
+          }
+        ]
+      }
+    },
+    "exact_generation": {
+      "concat": 0.0,
+      "cross": 0.0
+    },
+    "delta_points": 21.875
+  },
+  "verdict": "ÉCARTÉE",
+  "raison": "juge pre-enregistre de generation exacte : 0/160 dans les deux bras ; le choix multiple A7 est post-hoc et ne vaut pas verdict ; T11b tranche",
+  "origines": {
+    "passage": "encodeur bidirectionnel 2 couches, memoire de cross-attention",
+    "question": "decodeur causal 2 couches, cross-attention vers le passage",
+    "concat": "passage + question + reponse dans un seul flux causal"
+  },
+  "limites": [
+    "generation exacte 0 % (instrument), le verdict lit le choix multiple",
+    "5 candidats, 160 exemples, une graine ; les distracteurs viennent des autres lignes"
+  ],
+  "ok": true,
+  "budget_mesure": {
+    "secondes": 55.4390585000001,
+    "pas": 1000,
+    "parametres": 529280,
+    "telecharges_octets": 0
+  },
+  "juge_choix": {
+    "quand": "publie apres l'echec de la generation exacte, avant la mesure de choix",
+    "protocole": "bonne reponse + 4 distracteurs ; log-vraisemblance teacher-forced ; exactitude du choix",
+    "seuils": "concat < 20 % -> ECARTEE ; cross >= concat + 5 points -> PROMU ; <= -5 -> ELIMINE ; sinon RESERVE"
+  },
+  "premiere_mesure_generation": {
+    "concat": 0.0,
+    "cross": 0.0,
+    "verdict": "ÉCARTÉE",
+    "raison": "generation exacte 0 % dans les deux bras (defaut n°2) ; second juge de choix multiple ajoute ensuite"
+  },
+  "verdict_post_hoc": "PROMU",
+  "raison_post_hoc": "choix : cross 42.5 % vs concat 20.6 % (+21.9 points)",
+  "amendement": "A7 post-hoc rejetee comme verdict ; A10 : T11b pre-enregistre et independant"
+}
