@@ -1,0 +1,344 @@
+{
+  "schema": "numenia.s36.publication/1",
+  "cree": "2026-12-05",
+  "vague": 1,
+  "statut": "dissection publiee, aucune adoption ; B3/B4 EN ATTENTE DU COMMANDITAIRE",
+  "ia_dissectees": 10,
+  "fiches": 10,
+  "axes_par_fiche": 7,
+  "lois_anatomie_candidates": 7,
+  "mecanismes_uniques": 9,
+  "ia_ecartees_licence": 0,
+  "poids_telecharges_go": 0,
+  "appels_inference": 0,
+  "entrainement": 0,
+  "code_construction": 0,
+  "tests_lances": 0,
+  "adoptions": 0,
+  "prealable": "10/10 licences lues au depot officiel, commits et sha256 publies ; aucune IA ecartee, Llama admise par exception conditionnelle motivee",
+  "convergences": [
+    {
+      "loi": "LA1",
+      "nom": "vocabulaire appris",
+      "n": 8,
+      "sur": 10
+    },
+    {
+      "loi": "LA2",
+      "nom": "flux residuel normalise",
+      "n": 10,
+      "sur": 10
+    },
+    {
+      "loi": "LA3",
+      "nom": "attention dominante",
+      "n": 8,
+      "sur": 10
+    },
+    {
+      "loi": "LA4",
+      "nom": "prediction sequentielle",
+      "n": 9,
+      "sur": 10
+    },
+    {
+      "loi": "LA5",
+      "nom": "poids geles a l inference",
+      "n": 10,
+      "sur": 10
+    },
+    {
+      "loi": "LA6",
+      "nom": "memoire fraiche cache ou etat",
+      "n": 9,
+      "sur": 10
+    },
+    {
+      "loi": "LA7",
+      "nom": "aucune origine dans la matiere",
+      "n": 10,
+      "sur": 10
+    }
+  ],
+  "top3": {
+    "A1": [
+      "Llama 3.2 1B",
+      "Lucie-7B",
+      "SmolLM2-135M"
+    ],
+    "A2": [
+      "SmolLM2-135M",
+      "Llama 3.2 1B",
+      "GPT-2"
+    ],
+    "A3": [
+      "Attention dense",
+      "Recurrence de segment (TXL)",
+      "SSM selectif (Mamba)"
+    ],
+    "A4": [
+      "Cache KV",
+      "Memoire de segment (TXL)",
+      "Etat recurrent (Mamba, RWKV)"
+    ],
+    "A5": [
+      "SmolLM2-135M",
+      "Llama 3.2 1B",
+      "Lucie-7B"
+    ],
+    "A6": [
+      "Echantillonnage canonique (GPT-2)",
+      "Generation + stop + KV (SmolLM2, chat externe)",
+      "Format Instruct + stop + KV (Llama 3.2)"
+    ],
+    "A7": [
+      "Alignement audio-texte (Whisper)",
+      "Attention + logits (Llama 3.2)",
+      "Attention + logits (GPT-2)"
+    ]
+  },
+  "uniques": [
+    "routage MoE top-2 (Mixtral)",
+    "SSM selectif (Mamba)",
+    "WKV (RWKV)",
+    "memoire de segment (TXL)",
+    "cross-attention (Whisper)",
+    "patchs (ViT)",
+    "softmax adaptatif (TXL)",
+    "distillation (Llama)",
+    "tetes d alignement (Whisper)"
+  ],
+  "proposees": [
+    {
+      "ia": "Whisper small",
+      "creneau": "modalite audio",
+      "nommee_par_commanditaire": false,
+      "provisoire": true,
+      "statut": "en attente du choix du commanditaire"
+    },
+    {
+      "ia": "ViT-B/16",
+      "creneau": "modalite vision",
+      "nommee_par_commanditaire": false,
+      "provisoire": true,
+      "statut": "en attente du choix du commanditaire"
+    },
+    {
+      "ia": "Transformer-XL",
+      "creneau": "memoire de segment",
+      "nommee_par_commanditaire": false,
+      "provisoire": true,
+      "statut": "en attente du choix du commanditaire"
+    },
+    {
+      "ia": "Lucie-7B",
+      "creneau": "francophone",
+      "nommee_par_commanditaire": false,
+      "provisoire": true,
+      "statut": "en attente du choix du commanditaire"
+    }
+  ],
+  "defauts": [
+    "C5 : couts mesures par IA mais publies ensemble en fin de vague ; ordre non tenu, nomme",
+    "temps par IA non chronometre a la seconde ; estimation declaree",
+    "Llama 3.2 1B : configuration officielle sous acces manuel, couches/dimension non relues",
+    "Llama admise par exception V1 motivee (licence conditionnelle non OSI, clause 700M MAU) ; le commanditaire peut l ecarter",
+    "Mamba/RWKV : cartes HF sans licence declaree, licence du depot officiel retenue",
+    "SmolLM2 : contexte 2048 (YAML) vs 8192 (config HF)",
+    "SmolLM2-135M base sans chat_template ; Llama 3.2 = format Instruct, pas checkpoint instruction-tuned ; A6 distingue generate + stop du chat natif",
+    "Whisper : code MIT / poids Apache-2.0",
+    "Lucie : poids Apache-2.0 / code GPL-3.0",
+    "quatre IA 7-10 proposees par l architecte, marquees provisoires et en attente du choix"
+  ],
+  "loi_candidate": {
+    "fichier": "data/lab/s36/loi-candidate.md",
+    "phrase": "on ne copie pas le meilleur — on le repère, on le comprend, on le retranscrit à notre échelle"
+  },
+  "commit_sujet_exact": "S36-DISSECTION-VAGUE-1 : 10 IA disséquées, registre licencié, convergences publiées [grille 7 axes, 0 construction, B3/B4 toujours en attente]",
+  "vitrine": {
+    "depot": "Xelatine/mycelia",
+    "branche": "main",
+    "pousse": false,
+    "note": "commit local ; le depot distant n a pas ete pousse ; aucun push sans accord explicite"
+  },
+  "source_lue_octets": 1003704,
+  "fichiers_sources": 78,
+  "note_octets": "total_octets = somme des 17 fichiers listes (hors publication.json) ; source_lue_octets = fichiers sources lus (manifeste sources-lues.json)",
+  "dissections": [
+    {
+      "fichier": "data/lab/s36/dissections/01-gpt2.md",
+      "octets": 7520,
+      "lignes": 76,
+      "sha256": "40d2ff0aeb03a6bba20c082a0305387f0a5807495d1f83cdc8db2de2d64531d3",
+      "axes": 7
+    },
+    {
+      "fichier": "data/lab/s36/dissections/02-llama-3.2-1b.md",
+      "octets": 7746,
+      "lignes": 77,
+      "sha256": "6cebe0420a62102e94ac5f2aaabb64f29f28b184b3e48101870786d5a86c15e6",
+      "axes": 7
+    },
+    {
+      "fichier": "data/lab/s36/dissections/03-mixtral-8x7b.md",
+      "octets": 6364,
+      "lignes": 75,
+      "sha256": "acb2020da439d3401427098fd4c858dd26415ea0cb787e83642c314bbe31afaa",
+      "axes": 7
+    },
+    {
+      "fichier": "data/lab/s36/dissections/04-mamba-130m.md",
+      "octets": 6669,
+      "lignes": 76,
+      "sha256": "0fe3e0b4d1bf3a160af1782f81144d14d636bde77f58d05adbb4c6471a1dcd9e",
+      "axes": 7
+    },
+    {
+      "fichier": "data/lab/s36/dissections/05-rwkv-4-169m.md",
+      "octets": 6155,
+      "lignes": 78,
+      "sha256": "fdfdb2afd4f4d4ab1be3478b91f3c54f67730189200cb1ecf7d2ac2753f3bf85",
+      "axes": 7
+    },
+    {
+      "fichier": "data/lab/s36/dissections/06-smollm2-135m.md",
+      "octets": 5256,
+      "lignes": 74,
+      "sha256": "fd175372b65d5a5634d3973bd63506886b2545547a0f77bdede9c7f5ae5d2c3b",
+      "axes": 7
+    },
+    {
+      "fichier": "data/lab/s36/dissections/07-whisper-small.md",
+      "octets": 7168,
+      "lignes": 77,
+      "sha256": "2d000a19f35c690ddcda7ee632cc22914c9a207a13540f9254dbfcf3e2a76aab",
+      "axes": 7
+    },
+    {
+      "fichier": "data/lab/s36/dissections/08-vit-b16.md",
+      "octets": 5539,
+      "lignes": 75,
+      "sha256": "d205c845d6d090762b71d4f1064b8e81076c52815f6077097b2e414d2d976155",
+      "axes": 7
+    },
+    {
+      "fichier": "data/lab/s36/dissections/09-transformer-xl.md",
+      "octets": 6361,
+      "lignes": 76,
+      "sha256": "10ad362f21ff6bc764534599174113dac1b9d8565000ca437544d441ff9d161b",
+      "axes": 7
+    },
+    {
+      "fichier": "data/lab/s36/dissections/10-lucie-7b.md",
+      "octets": 5571,
+      "lignes": 79,
+      "sha256": "ad62edfa5a479a419a9bf9c0985df19b86036295e592f80af7daa8a15349bd8b",
+      "axes": 7
+    }
+  ],
+  "fichiers": [
+    {
+      "fichier": "data/lab/s36/registre-vague-1.md",
+      "octets": 12466,
+      "lignes": 128,
+      "sha256": "e35752758d0eded9b46f70a29b0595c7b1cd5b20780776929e561c8bb4628db2"
+    },
+    {
+      "fichier": "data/lab/s36/anatomie-comparée.md",
+      "octets": 41452,
+      "lignes": 529,
+      "sha256": "0d49c6d9060e94ef2edbfb12956ed9dea9e7331cb19c7dbb7e470bf883288b09"
+    },
+    {
+      "fichier": "data/lab/s36/loi-candidate.md",
+      "octets": 3533,
+      "lignes": 47,
+      "sha256": "9b6400c223979e48a2fcfd32d9c84394a40fc2f75863b227e8ee60aab502d31c"
+    },
+    {
+      "fichier": "data/lab/s36/budget.json",
+      "octets": 2999,
+      "lignes": 37,
+      "sha256": "d1d781133bba6ff2cfaef1689f548f4a340d36a00b007fa3744f58cc4d178f6b"
+    },
+    {
+      "fichier": "data/lab/s36/BUDGET-DISSECTION.md",
+      "octets": 2200,
+      "lignes": 29,
+      "sha256": "3cbae746d37e941e81bda1c0241b6521f25fdfe92f4ba72b0327b70ce94ff53f"
+    },
+    {
+      "fichier": "data/lab/s36/dissections/01-gpt2.md",
+      "octets": 7520,
+      "lignes": 76,
+      "sha256": "40d2ff0aeb03a6bba20c082a0305387f0a5807495d1f83cdc8db2de2d64531d3"
+    },
+    {
+      "fichier": "data/lab/s36/dissections/02-llama-3.2-1b.md",
+      "octets": 7746,
+      "lignes": 77,
+      "sha256": "6cebe0420a62102e94ac5f2aaabb64f29f28b184b3e48101870786d5a86c15e6"
+    },
+    {
+      "fichier": "data/lab/s36/dissections/03-mixtral-8x7b.md",
+      "octets": 6364,
+      "lignes": 75,
+      "sha256": "acb2020da439d3401427098fd4c858dd26415ea0cb787e83642c314bbe31afaa"
+    },
+    {
+      "fichier": "data/lab/s36/dissections/04-mamba-130m.md",
+      "octets": 6669,
+      "lignes": 76,
+      "sha256": "0fe3e0b4d1bf3a160af1782f81144d14d636bde77f58d05adbb4c6471a1dcd9e"
+    },
+    {
+      "fichier": "data/lab/s36/dissections/05-rwkv-4-169m.md",
+      "octets": 6155,
+      "lignes": 78,
+      "sha256": "fdfdb2afd4f4d4ab1be3478b91f3c54f67730189200cb1ecf7d2ac2753f3bf85"
+    },
+    {
+      "fichier": "data/lab/s36/dissections/06-smollm2-135m.md",
+      "octets": 5256,
+      "lignes": 74,
+      "sha256": "fd175372b65d5a5634d3973bd63506886b2545547a0f77bdede9c7f5ae5d2c3b"
+    },
+    {
+      "fichier": "data/lab/s36/dissections/07-whisper-small.md",
+      "octets": 7168,
+      "lignes": 77,
+      "sha256": "2d000a19f35c690ddcda7ee632cc22914c9a207a13540f9254dbfcf3e2a76aab"
+    },
+    {
+      "fichier": "data/lab/s36/dissections/08-vit-b16.md",
+      "octets": 5539,
+      "lignes": 75,
+      "sha256": "d205c845d6d090762b71d4f1064b8e81076c52815f6077097b2e414d2d976155"
+    },
+    {
+      "fichier": "data/lab/s36/dissections/09-transformer-xl.md",
+      "octets": 6361,
+      "lignes": 76,
+      "sha256": "10ad362f21ff6bc764534599174113dac1b9d8565000ca437544d441ff9d161b"
+    },
+    {
+      "fichier": "data/lab/s36/dissections/10-lucie-7b.md",
+      "octets": 5571,
+      "lignes": 79,
+      "sha256": "ad62edfa5a479a419a9bf9c0985df19b86036295e592f80af7daa8a15349bd8b"
+    },
+    {
+      "fichier": "data/lab/s36/prealable/licences-brutes.json",
+      "octets": 129464,
+      "lignes": 2748,
+      "sha256": "84d301e4605eadeae8644fe5c77a9ff707fcec6283e8480405a07aae074e534f"
+    },
+    {
+      "fichier": "data/lab/s36/prealable/sources-lues.json",
+      "octets": 33211,
+      "lignes": 721,
+      "sha256": "b779707dfb3858bbd3b3faa61ed819762ed07882ae34a4724349df9f03d07e8b"
+    }
+  ],
+  "total_octets": 289674
+}

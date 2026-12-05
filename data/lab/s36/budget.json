@@ -1,0 +1,37 @@
+{
+  "schema": "numenia.s36.budget/1",
+  "pose": "2026-12-05",
+  "regle": "le coût réel de chaque dissection est publié avant de commencer la suivante (C5), et le budget de la vague est posé avant le premier accès",
+  "vague": 1,
+  "ia_prevues": 10,
+  "ia_dissectees": 10,
+  "methode": "dissection au source : licence du dépôt officiel (fichier lu au commit examiné), configuration publiée, code d'architecture, carte de modèle. Aucun poids téléchargé, aucun réentraînement, aucune inférence.",
+  "telechargements_poids_go": 0,
+  "appels_inference": 0,
+  "appels_api_modele": 0,
+  "entrainement": 0,
+  "code_de_construction": 0,
+  "estimation": {
+    "source_octets_max": 25000000,
+    "temps_heures_max": 8,
+    "memoire_go_max": 1,
+    "appels_reseau": "lectures de fichiers publics (GitHub raw, Hugging Face raw) ; aucun service d'inférence"
+  },
+  "cout_reel": [
+    {"ia": "gpt2", "source_octets": 31252, "fichiers": 8, "poids_go": 0, "appels": 0, "temps_estime_min": 20, "temps_mesure": null},
+    {"ia": "llama", "source_octets": 59967, "fichiers": 6, "poids_go": 0, "appels": 0, "temps_estime_min": 25, "temps_mesure": null},
+    {"ia": "mixtral", "source_octets": 72224, "fichiers": 10, "poids_go": 0, "appels": 0, "temps_estime_min": 25, "temps_mesure": null},
+    {"ia": "mamba", "source_octets": 73572, "fichiers": 8, "poids_go": 0, "appels": 0, "temps_estime_min": 25, "temps_mesure": null},
+    {"ia": "rwkv", "source_octets": 114059, "fichiers": 6, "poids_go": 0, "appels": 0, "temps_estime_min": 25, "temps_mesure": null},
+    {"ia": "smollm", "source_octets": 42657, "fichiers": 8, "poids_go": 0, "appels": 0, "temps_estime_min": 20, "temps_mesure": null},
+    {"ia": "whisper", "source_octets": 301950, "fichiers": 11, "poids_go": 0, "appels": 0, "temps_estime_min": 25, "temps_mesure": null},
+    {"ia": "vit", "source_octets": 139157, "fichiers": 7, "poids_go": 0, "appels": 0, "temps_estime_min": 20, "temps_mesure": null},
+    {"ia": "transformer-xl", "source_octets": 77470, "fichiers": 7, "poids_go": 0, "appels": 0, "temps_estime_min": 25, "temps_mesure": null},
+    {"ia": "lucie", "source_octets": 91396, "fichiers": 7, "poids_go": 0, "appels": 0, "temps_estime_min": 25, "temps_mesure": null}
+  ],
+  "total_source_octets": 1003704,
+  "total_fichiers": 78,
+  "defaut_nomme": "le temps par IA n'a pas été chronométré à la seconde : les minutes ci-dessus sont une estimation de l'architecte, pas une mesure ; les octets, eux, sont mesurés (sha256 au manifeste)",
+  "defaut_ordre_c5": "les coûts ont été mesurés par IA dans le manifeste mais publiés ensemble en fin de vague ; la règle « avant de commencer la suivante » n'a pas été tenue à la lettre — défaut nommé, non corrigeable rétroactivement",
+  "note": "Les quatre IA non nommées par le commanditaire (V7) sont proposées par l'architecte et disséquées comme propositions, jamais comme choix : le commanditaire peut les remplacer avant toute construction. Aucune adoption."
+}
