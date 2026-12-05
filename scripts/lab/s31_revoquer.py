@@ -72,6 +72,15 @@ def main() -> None:
     write_json(RELAIS, blob)
     print("[revoquer] %d entree(s) revoquee(s), archive intacte (%d entrees)"
           % (n, len(blob["reponses"])))
+    # S34 I4 : la revocation cascade vers les traces du buffer et le savoir
+    # consolide. Un revoque ne se sert plus, mais son texte reste au dossier.
+    try:
+        from s33_traces import cascader_revocations
+        c = cascader_revocations("revocation S31")
+        print("[revoquer] cascade : %d trace(s), %d savoir marque(s)"
+              % (c["traces"], c["savoir"]))
+    except Exception as exc:                                # noqa: BLE001
+        print("[revoquer] cascade impossible : %s" % exc)
 
 
 if __name__ == "__main__":

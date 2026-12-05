@@ -177,7 +177,7 @@ def executer(question: str, session: str) -> dict | None:
     with _VERROU:
         blob = _blob()
         for r in reversed(blob["regles"]):
-            if not r.get("actif") or r.get("session") != session:
+            if not r.get("actif") or r.get("session") != session or r.get("test"):
                 continue
             if r.get("declencheur_plat") != q:
                 continue
@@ -191,7 +191,8 @@ def executer(question: str, session: str) -> dict | None:
 def compter(session: str | None = None) -> dict:
     blob = _blob()
     actives = [r for r in blob["regles"]
-               if r.get("actif") and (session is None or r.get("session") == session)]
+               if r.get("actif") and not r.get("test")
+               and (session is None or r.get("session") == session)]
     return {"regles": len(actives),
             "executions": sum(int(r.get("executions") or 0) for r in actives),
             "total": len(blob["regles"])}

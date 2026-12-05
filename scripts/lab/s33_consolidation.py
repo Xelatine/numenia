@@ -42,6 +42,7 @@ from s27_oracle import norm                                          # noqa: E40
 from s33_savoir import promouvoir, corriger                          # noqa: E402
 from s33_traces import (actives, charger as charger_traces, effacer,  # noqa: E402
                         par_question, verdict_de)
+from s33_session import ETIQUETTE as ETIQUETTE_SESSION                # noqa: E402
 
 S33 = ROOT / "data" / "lab" / "s33"
 S33.mkdir(parents=True, exist_ok=True)
@@ -109,10 +110,22 @@ def consolider(session: str | None = None, prof=None,
     for k in sorted(groupes):
         items = groupes[k]
         q, f = items[0]["question"], items[0].get("fiche") or ""
-        ids = [t["id"] for t in items]
-        justes = [t for t in items if t.get("verdict") == "verifie_juste"]
-        faux = [t for t in items if t.get("verdict") == "verifie_faux"]
-        trous = [t for t in items
+        # S34 I1 : une regle de conversation n'est pas un fait. Ses traces
+        # (origine RÈGLE-SESSION) ne sont ni promues, ni renforcees, ni
+        # corrigees, ni acquises : elles restent des regles de session, et la
+        # garde est publiee. Un declencheur verifie par le monde (une somme
+        # calculable) ne doit pas la faire entrer dans le savoir.
+        regles = [t for t in items if t.get("origine") == ETIQUETTE_SESSION]
+        if regles:
+            gardes.append({"question": q, "traces": [t["id"] for t in regles],
+                           "motif": "regle de session : jamais un fait"})
+        faits = [t for t in items if t.get("origine") != ETIQUETTE_SESSION]
+        if not faits:
+            continue
+        ids = [t["id"] for t in faits]
+        justes = [t for t in faits if t.get("verdict") == "verifie_juste"]
+        faux = [t for t in faits if t.get("verdict") == "verifie_faux"]
+        trous = [t for t in faits
                  if t.get("origine") == "REFUS" or not (t.get("reponse") or "").strip()]
 
         if faux:
@@ -181,9 +194,9 @@ def consolider(session: str | None = None, prof=None,
             continue
 
         # jamais revenu : une seule trace, dans une session qui n'est pas celle-ci
-        if len(toutes_groupes[k]) == 1 and items[0].get("session") != courant:
-            oublis.append({"question": q, "traces": [items[0]["id"]],
-                           "session": items[0].get("session")})
+        if len(toutes_groupes[k]) == 1 and faits[0].get("session") != courant:
+            oublis.append({"question": q, "traces": [faits[0]["id"]],
+                           "session": faits[0].get("session")})
 
     n_oublis = 0
     for o in oublis:

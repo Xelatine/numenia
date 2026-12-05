@@ -1,0 +1,159 @@
+{
+  "schema": "numenia.s34.commanditaire/1",
+  "cree": "2026-12-05T12:19:50",
+  "nature": "le scenario vivant complet : regle, fait dit 2 fois, consolidation, contradiction, les deux versions, puis une deuxieme conversation",
+  "sessions": {
+    "A": "commanditaire-s34-A-20261205-121937",
+    "B": "commanditaire-s34-B-20261205-121937"
+  },
+  "fait": {
+    "question": "Quelle est l'opération 489 + 612 ?",
+    "attendu": 1101,
+    "contradiction": 1102
+  },
+  "etapes": [
+    {
+      "etape": "1. regle",
+      "reponse": "Règle retenue : « pomme » → « fruit ».",
+      "origine": "RÈGLE-SESSION",
+      "route": "regle-session-consigne",
+      "appel": false,
+      "archive": false,
+      "echo": false,
+      "refus_echo": false
+    },
+    {
+      "etape": "2. fait dit",
+      "reponse": "1101",
+      "origine": "RELAIS",
+      "route": "relais-vivant",
+      "appel": true,
+      "archive": true,
+      "echo": false,
+      "refus_echo": false
+    },
+    {
+      "etape": "3. fait redit",
+      "reponse": "1101",
+      "origine": "SESSION",
+      "route": "trace-session",
+      "appel": false,
+      "archive": false,
+      "echo": false,
+      "refus_echo": false
+    },
+    {
+      "etape": "4. consolidation",
+      "compte": {
+        "promotions": 1,
+        "renforcements": 0,
+        "corrections": 0,
+        "acquisitions": 0,
+        "acquisitions_bloquees": 0,
+        "acquisitions_refusees": 0,
+        "gardes": 1,
+        "oublis": 0,
+        "traces_travaillees": 3,
+        "groupes": 2
+      }
+    },
+    {
+      "etape": "5. les deux versions (savoir)",
+      "reponse": "1101",
+      "origine": "TRIPLET",
+      "route": "copie-consolidee",
+      "appel": false,
+      "archive": false,
+      "echo": false,
+      "refus_echo": false
+    },
+    {
+      "etape": "6. contradiction",
+      "reponse": "Noté : « Quelle est l'opération 489 + 612 ? » → « 1102 » pour cette conversation.",
+      "origine": "SESSION",
+      "route": "contradiction-session",
+      "appel": false,
+      "archive": false,
+      "echo": false,
+      "refus_echo": false
+    },
+    {
+      "etape": "7. les deux versions (session)",
+      "reponse": "1102",
+      "origine": "SESSION",
+      "route": "contradiction-session",
+      "appel": false,
+      "archive": false,
+      "echo": false,
+      "refus_echo": false
+    },
+    {
+      "etape": "8. consolidation",
+      "compte": {
+        "promotions": 0,
+        "renforcements": 0,
+        "corrections": 1,
+        "acquisitions": 0,
+        "acquisitions_bloquees": 0,
+        "acquisitions_refusees": 0,
+        "gardes": 1,
+        "oublis": 0,
+        "traces_travaillees": 6,
+        "groupes": 2
+      }
+    },
+    {
+      "etape": "9. session apres",
+      "reponse": "1102",
+      "origine": "SESSION",
+      "route": "contradiction-session",
+      "appel": false,
+      "archive": false,
+      "echo": false,
+      "refus_echo": false
+    },
+    {
+      "etape": "10. A regle",
+      "reponse": "fruit",
+      "origine": "RÈGLE-SESSION",
+      "route": "regle-session",
+      "appel": false,
+      "archive": false,
+      "echo": false,
+      "refus_echo": false
+    },
+    {
+      "etape": "11. B regle",
+      "reponse": "je ne sais pas",
+      "origine": "REFUS",
+      "route": "refus-frontiere",
+      "appel": false,
+      "archive": false,
+      "echo": false,
+      "refus_echo": false
+    },
+    {
+      "etape": "12. B fait",
+      "reponse": "1101",
+      "origine": "TRIPLET",
+      "route": "copie-consolidee",
+      "appel": false,
+      "archive": false,
+      "echo": false,
+      "refus_echo": false
+    },
+    {
+      "etape": "13. deux versions",
+      "session": "1102",
+      "savoir": "1101"
+    }
+  ],
+  "deux_versions": {
+    "session": "1102",
+    "savoir": "1101"
+  },
+  "fuites": false,
+  "appels_faux_prof": 1,
+  "tenu": true,
+  "verdict": "regle RÈGLE-SESSION ; fait RELAIS -> SESSION -> TRIPLET ; contradiction SESSION 1102 ; savoir 1101 ; 0 fuite inter-sessions"
+}

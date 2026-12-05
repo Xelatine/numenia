@@ -1,0 +1,47 @@
+{
+  "schema": "numenia.s33.planchers/1",
+  "cree": "2026-12-02T20:59:25",
+  "nature": "J3 : les planchers remesures APRES consolidation et APRES renfort des poids ; un plancher qui baisse est un echec publie",
+  "identite": {
+    "n": 1418,
+    "justes": 1418,
+    "attendu": 1418,
+    "tenu": true
+  },
+  "b3_sans_relais": {
+    "taux": {
+      "E1": 1.0,
+      "E2": 1.0,
+      "E3": 1.0,
+      "E4": 1.0,
+      "E5": 0.0604
+    },
+    "objectif_atteint": true,
+    "ratio_min_e1_e4": 1.0,
+    "attendu": 1.0,
+    "tenu": true
+  },
+  "tete_soustraction": {
+    "n": 1000,
+    "justes": 992,
+    "taux": 0.992,
+    "attendu": 0.99,
+    "tenu": true
+  },
+  "renfort": {
+    "fautes": 11,
+    "avant": {
+      "n": 1000,
+      "justes": 992,
+      "taux": 0.992
+    },
+    "apres": {
+      "n": 1000,
+      "justes": 981,
+      "taux": 0.981
+    },
+    "accepte": false,
+    "verdict": "renfort REFUSE : 992/1000 -> 981/1000 (le score baisserait)"
+  },
+  "verdict": "planchers intacts : identite 1418/1418, B3 1.00/1.00/1.00/1.00, tete 992/1000"
+}

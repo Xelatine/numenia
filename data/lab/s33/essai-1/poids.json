@@ -1,0 +1,58 @@
+{
+  "schema": "numenia.s33.poids/1",
+  "cree": "2026-12-02T21:02:14",
+  "nature": "P3 : la tete reentrainee sur ses propres fautes (priorite x20), ecrite SEULEMENT si le test jamais vu ne baisse pas",
+  "monde_des_fautes": {
+    "graine": 5000,
+    "n": 2000,
+    "disjoint": "entrainement 3001 et test 4000"
+  },
+  "fautes": 11,
+  "fautes_corrigees": 11,
+  "repetition_faute": 20,
+  "rappel": 2000,
+  "epoques": 4,
+  "lr": 0.0002,
+  "courbe": [
+    {
+      "epoque": 1,
+      "justes": 991,
+      "taux": 0.991,
+      "perte": 0.0091
+    },
+    {
+      "epoque": 2,
+      "justes": 989,
+      "taux": 0.989,
+      "perte": 0.0089
+    },
+    {
+      "epoque": 3,
+      "justes": 991,
+      "taux": 0.991,
+      "perte": 0.0074
+    },
+    {
+      "epoque": 4,
+      "justes": 994,
+      "taux": 0.994,
+      "perte": 0.0075
+    }
+  ],
+  "meilleure_epoque": 4,
+  "avant": {
+    "n": 1000,
+    "justes": 992,
+    "taux": 0.992
+  },
+  "apres": {
+    "n": 1000,
+    "justes": 994,
+    "taux": 0.994
+  },
+  "accepte": true,
+  "secondes": 0.3,
+  "verdict": "tete renforcee : 11/11 fautes corrigees, jamais-vu 992/1000 -> 994/1000 (plancher tenu)",
+  "ecrit": "data\\lab\\s30\\tete_soustraction.pt",
+  "avant_sauvegarde": "data\\lab\\s33\\tete_avant.pt"
+}

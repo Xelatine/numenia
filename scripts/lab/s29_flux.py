@@ -57,7 +57,9 @@ from s30_double import DoubleV4                                    # noqa: E402
 from s30_tete2 import charger as charger_tete_sous                   # noqa: E402
 from s29_recherche import RetrouveurRapide                          # noqa: E402
 # S33 P1 : chaque echange ecrit une trace (origine + verdict du monde).
-from s33_traces import enregistrer as tracer, reponse_session        # noqa: E402
+from s33_traces import (contradiction as noter_contradiction,         # noqa: E402
+                        derniere_question, derniere_session,
+                        enregistrer as tracer, reponse_session)
 # S33-FIX F1/F2 : les regles de session ; G1/G2 : le filtre d'echo et la
 # verite sur l'identite (une archive publiee, rendue en TRIPLET).
 from s33_echo import (Analyseur as AnalyseurEcho,                    # noqa: E402
@@ -122,6 +124,13 @@ RE_SALUT = re.compile(
 # repond, 0 appel.
 RE_ETAT = re.compile(
     r"^(comment (vas tu|ca va|tu vas|va tu)|tu vas bien|ca va)[\s!?.]*$")
+# S34 I2 : « finalement c'est X » est un changement d'avis DANS la session.
+# Il ne part pas au relais : la derniere question de la conversation est
+# re-ecrite (trace SESSION, contradiction=true), et la session rend X jusqu'a
+# la fin, meme si le savoir consolide dit autre chose.
+RE_FINALEMENT = re.compile(
+    r"^\s*finalement\s*,?\s*(?:c\s*['’]?\s*est|plutot|plutôt)\s+(.+?)\s*[.!]?\s*$",
+    re.IGNORECASE)
 # Une reponse d'archive longue qui finit sur un mot de liaison est COUPEE
 # (54 des 186 lignes de data/lab/s27/relais.json n'ont pas de ponctuation
 # finale). Le canal ne la sert pas comme une reponse finie : il relaie.
@@ -190,7 +199,7 @@ ETAT: dict = {"requetes": 0, "appels": 0, "recules": 0, "recules_visibles": 0,
               "geles": 0, "temoin": 0,
               # S33-FIX : les regles de session et les echos du persona sont
               # des faits publies, pas des compteurs caches.
-              "regles_session": 0, "echos": 0,
+              "regles_session": 0, "echos": 0, "contradictions": 0,
               # S31 : l'organe vocal compte comme les autres organes
               "voix_segments": 0, "voix_appels": 0, "voix_premier_ms": None,
               "voix_coupees": 0, "voix_phrase_ms": None}
@@ -527,7 +536,7 @@ class Moteur:
         session = session or self.session
         r, ms = self._local(question, fiche, session,
                             forcer_relais=forcer_relais)
-        if r.get("origine") != "REFUS":
+        if r.get("origine") != "REFUS" and not r.get("deja_trace"):
             try:
                 tracer(question, r.get("reponse") or "", r.get("origine") or "?",
                        r.get("route") or "", fiche=fiche, appel=False, ms=ms,
@@ -583,6 +592,35 @@ class Moteur:
                             (time.perf_counter() - t0) * 1000)
             except Exception as exc:                        # noqa: BLE001
                 sys.stderr.write("[s33] regle de session : %s\n" % exc)
+        # S34 I2 : le dernier dit gagne DANS la session. « finalement c'est X »
+        # reecrit la derniere question de la conversation (une trace SESSION,
+        # contradiction=true) ; les tours suivants rendent X, sans appel et
+        # sans toucher au triplet consolide. Le triplet ne sera corrige qu'a la
+        # consolidation, et seulement si le monde valide X.
+        if not fiche:
+            m = RE_FINALEMENT.match(question or "")
+            if m:
+                dernier = derniere_question(session)
+                if dernier is not None:
+                    valeur = m.group(1).strip()
+                    noter_contradiction(dernier["question"], valeur, session,
+                                        fiche=dernier.get("fiche") or "")
+                    with VERROU:
+                        ETAT["contradictions"] += 1
+                    return ({"reponse": "Noté : « %s » → « %s » pour cette conversation."
+                             % (dernier["question"], valeur),
+                             "origine": "SESSION", "route": "contradiction-session",
+                             "triplet_id": None, "score": None,
+                             "fiche_utilisee": False, "deja_trace": True},
+                            (time.perf_counter() - t0) * 1000)
+            d = derniere_session(question, fiche, session)
+            if d is not None and (d.get("contradiction") or
+                                  (d.get("origine") == "SESSION"
+                                   and d.get("verdict") != "verifie_juste")):
+                return ({"reponse": d["reponse"], "origine": "SESSION",
+                         "route": "contradiction-session", "triplet_id": d["id"],
+                         "score": None, "fiche_utilisee": False},
+                        (time.perf_counter() - t0) * 1000)
         # S33-FIX G2 : l'identite est une archive publiee, rendue en TRIPLET.
         # Elle passe avant la table et avant le maitre, et ne coute aucun appel.
         quoi = identite(question)
@@ -622,7 +660,7 @@ class Moteur:
         # apres le savoir consolide (un TRIPLET est plus fort qu'une trace) et
         # avant le maitre. Une trace non verifiee ne se rejoue jamais.
         if r["origine"] == "REFUS" and not fiche:
-            t = reponse_session(question, fiche)
+            t = reponse_session(question, fiche, session)
             if t is not None:
                 r = {"reponse": t["reponse"], "origine": "SESSION",
                      "route": "trace-session", "triplet_id": t["id"],
@@ -670,7 +708,7 @@ class Moteur:
         if self.prof is None:
             try:
                 tracer(question, "", "REFUS", "refus-sans-professeur", fiche=fiche,
-                       session=self.session, canal="s29_flux",
+                       session=session, canal="s29_flux",
                        ms=(time.perf_counter() - t0) * 1000)
             except Exception as exc:                        # noqa: BLE001
                 sys.stderr.write("[s33] trace non ecrite : %s\n" % exc)

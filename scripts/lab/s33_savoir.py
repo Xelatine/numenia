@@ -59,12 +59,39 @@ def cle(question: str, fiche: str = "") -> tuple[str, str]:
     return (norm(question or ""), norm(fiche or ""))
 
 
-def trouver(question: str, fiche: str = "") -> dict | None:
+def trouver(question: str, fiche: str = "", inclure_revoque: bool = False,
+            inclure_test: bool = False) -> dict | None:
+    """Le triplet consolide de cette question, jamais un triplet revoque ni de test."""
     k = cle(question, fiche)
     for t in _blob()["triplets"]:
+        if t.get("revoque") and not inclure_revoque:
+            continue
+        if t.get("test") and not inclure_test:
+            continue
         if cle(t["question"], t.get("fiche") or "") == k:
             return t
     return None
+
+
+def marquer_revoque(traces_ids: list[str], motif: str = "trace revoquee") -> int:
+    """Marque revoques les triplets qui portent une trace revoquee (texte intact)."""
+    cibles = set(traces_ids)
+    if not cibles:
+        return 0
+    blob = _blob()
+    n = 0
+    for t in blob["triplets"]:
+        if t.get("revoque"):
+            continue
+        inter = cibles & set(t.get("traces") or [])
+        if inter:
+            t["revoque"] = True
+            t["revocation"] = {"le": time.strftime("%Y-%m-%dT%H:%M:%S"),
+                               "motif": motif, "traces": sorted(inter)}
+            n += 1
+    if n:
+        _ecrire(blob)
+    return n
 
 
 def _ecrire(blob: dict) -> None:
@@ -88,6 +115,9 @@ def promouvoir(question: str, fiche: str, reponse: str, force: int,
     existant = next((t for t in blob["triplets"]
                      if cle(t["question"], t.get("fiche") or "") == k), None)
     if existant is not None:
+        if existant.get("revoque") or existant.get("test"):
+            return None, {"action": ("refusee-revoquee" if existant.get("revoque")
+                                     else "refusee-test"), "gate": v}
         avant = int(existant.get("force") or 1)
         existant["force"] = avant + int(force)
         existant["maj"] = maintenant
@@ -121,6 +151,10 @@ def corriger(question: str, fiche: str, verite: int, ancien: str,
     k = cle(question, fiche)
     t = next((x for x in blob["triplets"]
               if cle(x["question"], x.get("fiche") or "") == k), None)
+    if t is not None and (t.get("revoque") or t.get("test")):
+        return None, {"action": ("correction-refusee-revoquee"
+                                  if t.get("revoque") else "correction-refusee-test"),
+                      "gate": v}
     if t is None:
         t = {"id": "s33-%04d" % (len(blob["triplets"]) + 1),
              "type": type_de(question) or "calcul",
@@ -145,7 +179,9 @@ def corriger(question: str, fiche: str, verite: int, ancien: str,
 
 def main() -> None:
     blob = charger()
-    print("[savoir] %d entrees consolidees" % len(blob["triplets"]))
+    revoques = sum(1 for t in blob["triplets"] if t.get("revoque"))
+    print("[savoir] %d entrees consolidees, %d revoquees"
+          % (len(blob["triplets"]), revoques))
     for t in blob["triplets"][-10:]:
         print("  %-10s force %d  %r -> %r"
               % (t["id"], t.get("force", 1), t["question"][:52], t["reponse"][:24]))

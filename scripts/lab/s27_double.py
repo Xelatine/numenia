@@ -62,7 +62,7 @@ def cle(question: str, fiche: str) -> tuple[str, str]:
     return (norm(question), norm(fiche))
 
 
-def charger_relais() -> dict[tuple[str, str], dict]:
+def charger_relais(inclure_test: bool = False) -> dict[tuple[str, str], dict]:
     if not RELAIS.exists():
         return {}
     blob = charger(RELAIS)
@@ -70,8 +70,11 @@ def charger_relais() -> dict[tuple[str, str], dict]:
     # de tenir (ici une identite inventee sous une consigne perimee). Elle
     # reste dans l'archive, on ne l'efface pas, mais elle ne repond plus :
     # rejouer un texte revoque serait parler sur un texte efface.
+    # S34 : une entree de TEST (marquee par s34_interactions.marquer) n'est pas
+    # une reponse de production : le canal ne la sert jamais. Les outils de
+    # mesure peuvent demander les tests explicitement (inclure_test=True).
     return {(norm(r["question"]), norm(r["fiche"])): r for r in blob["reponses"]
-            if not r.get("revoque")}
+            if not r.get("revoque") and (inclure_test or not r.get("test"))}
 
 
 def _relais_blob() -> dict:

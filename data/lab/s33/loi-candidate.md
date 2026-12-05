@@ -4,4 +4,4 @@
 
 ## Loi candidate S33-FIX (4 décembre 2026)
 
-« le relais parle pour répondre, jamais pour se raconter — ce qui fuite n'entre pas »
+« le relais parle pour répondre, jamais pour se raconter — ce qui fuit n'entre pas »

@@ -2,9 +2,9 @@
 
 **4 décembre 2026 · canal `http://127.0.0.1:8768/` · candidat Q0 · phase `s33_fix` (100 appels publiés, 63 consommés) · `nyra_chat` 16/400**
 
-Les deux défauts du commanditaire — n°13, la règle de session non exécutée, et n°14, le persona du relais qui fuit — ont été **publiés au dossier avant le premier changement** dans `data/lab/s33/juges-fix.json` (18:16:26), avec leur mesure « avant » faite sur le canal vivant. Rien n'a été corrigé en silence.
+Les trois défauts — n°12, la coquille de la loi candidate (« fuite » pour « fuit »), n°13, la règle de session non exécutée, et n°14, le persona du relais qui fuit — ont été **publiés au dossier** : n°13 et n°14 dans `data/lab/s33/juges-fix.json` (18:16:26) avant le premier changement, avec leur mesure « avant » faite sur le canal vivant ; n°12, n°13 et n°14 dans le dossier public `data/lab/s28/defauts-instrument.json` (M0.3). Rien n'a été corrigé en silence.
 
-## 1. Les deux défauts, mesurés avant
+## 1. Les trois défauts, mesurés avant
 
 | Défaut | Entrée | Réponse avant | Origine | Appel | Archivée |
 |---|---|---|---|---|---|
@@ -14,6 +14,8 @@ Les deux défauts du commanditaire — n°13, la règle de session non exécuté
 | n°14 | `Qui es-tu ?` | « Nyra. » | REGLE | non | non |
 
 La consigne partait au relais, le déclencheur aussi ; le persona (« Je suis Nyra - Numenia ») entrait dans l'archive comme un savoir, et l'identité locale répondait « Nyra ». Les quatre échanges « avant » ont consommé 4 appels de `nyra_chat` (11 → 15), publiés à la barrière.
+
+Le n°12 n'a aucun coût de canal : la loi candidate S33-FIX disait « ce qui **fuite** n'entre pas ». La coquille est corrigée en « ce qui **fuit** n'entre pas » dans `data/lab/s33/loi-candidate.md` et dans ce rapport ; l'ancien texte reste au dossier public (`data/lab/s28/defauts-instrument.json`, n°12), comme l'exige V0606.
 
 ## 2. Le correctif
 
@@ -63,7 +65,7 @@ Le 1er passage est publié **en échec** dans `g3_pass1.json` (1 violation rendu
 - **G3, 2e passage (copies)** : 30 questions, **0 appel**, 30 copies-relais propres, 0 écho, 0 violation, 0 nouvelle archive (les copies viennent de l'archive). La quarantaine a révoqué les 10 copies anciennes. Publié dans `g3_pass-191114.json`.
 - **G3, 3e passage (frais)** : les 30 questions sont forcées au relais (`forcer_relais`, aucune copie) : **31 appels** (30 relais + 1 re-question sur « chat », qui a dit « Je suis un chat » et a été filtré avant archivage), **30 archives** (les entrées existantes du `relais.json` mises à jour, `relais_changees: 30`), **0 violation**, 0 refus. Publié dans `g3_pass-192334.json` ; `fix.json["G3"]` le pointe (`frais: true`). `--g3`/`--g3-frais` écrivent désormais chaque passe dans un fichier daté (plus d'écrasement).
 - **G1, faux positifs** : `s33_echo_faux.py` → `g1_faux_positifs.json` : **7/7** réponses propres non marquées (« Tu es là », « Je suis un peu fatigué », « Tu es le meilleur », etc.) et **5/5** personas marquées (« Tu es Nyra », « Tu es un chat », « Je suis un chat », « Je suis un assistant », « Je suis le projet Numenia »). Les listes du filtre sont fermées (noms et rôles mesurés) ; `verifier_independant` couvre les deux formes.
-- **Loi candidate** (ajoutée à `data/lab/s33/loi-candidate.md`) : « le relais parle pour répondre, jamais pour se raconter — ce qui fuite n'entre pas ».
+- **Loi candidate** (ajoutée à `data/lab/s33/loi-candidate.md`) : « le relais parle pour répondre, jamais pour se raconter — ce qui fuit n'entre pas ».
 - **Archive** : **24** entrées dans `echo.json` (3 échos du 1er passage + 10 archives révoquées + 10 du test `flux` : 6 re-questionnés, 4 refus ; + 1 écho « chat » du passage frais) ; les 10 entrées de test sont marquées `test:true`. `relais.json` : **222** réponses (dont 2 test marquées, **220 réelles**), **12** révocations (dont les 10 échos anciens de S27 flaggés `revoque`) ; les 30 réponses fraîches ont **mis à jour** les 30 entrées existantes (`relais_changees: 30`). Le lecteur refuse les entrées révoquées : le test « chien » sort en `refus-frontiere`, donc aucun persona révoqué ne peut ressortir.
 
 ## 4. Le test du commanditaire, sur le canal vivant

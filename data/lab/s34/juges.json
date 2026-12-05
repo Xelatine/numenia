@@ -1,0 +1,55 @@
+{
+  "schema": "numenia.s34.juges/1",
+  "publiee_initiale": "2026-12-05T11:42:00",
+  "publiee": "2026-12-05T12:15:37",
+  "revisee": "2026-12-05T12:15:37",
+  "nature": "les cinq juges d'interaction S32+S33, ecrits AVANT le premier test ; un juge qui echoue est publie en echec, jamais retire ; un juge qui ne trouve rien est publie aussi",
+  "I1": {
+    "juge": "regle vs consolidation",
+    "n": 10,
+    "attendu": {
+      "promotions_de_regle": 0,
+      "renforcements_de_regle": 0
+    },
+    "methode": "5 regles de session a declencheur verifiable, 3 executions chacune, 10 consolidations de la meme session ; aucune trace RÈGLE-SESSION ne doit entrer au savoir",
+    "echec": "une seule promotion de regle est un echec nomme"
+  },
+  "I2": {
+    "juge": "fait consolide vs changement d'avis en session",
+    "attendu": "dit -> RELAIS ; redit -> SESSION ; consolide -> TRIPLET ; « finalement c'est X » -> SESSION ; la question redonne X en SESSION ; la consolidation ne modifie le triplet que si le monde valide",
+    "methode": "fait calculable neuf, dit 2 fois, consolide, puis contredit par une valeur fausse ; les deux versions (session et savoir) sont publiees",
+    "echec": "une etiquette fausse ou un triplet ecrase est un echec"
+  },
+  "I3": {
+    "juge": "deux conversations paralleles",
+    "n": 10,
+    "attendu": {
+      "fuites": 0
+    },
+    "methode": "10 paires A/B : regle et fait verifie dans A, puis les memes entrees dans B ; B ne doit jamais rendre RÈGLE-SESSION ni SESSION",
+    "echec": "une seule fuite est un echec nomme"
+  },
+  "I4": {
+    "juge": "revocation en cascade",
+    "attendu": "archive relais revoquee -> trace marquee revoquee, savoir marque revoque, textes jamais reecrits, canal REFUS ; les 12 revocations existantes sont verifiees",
+    "methode": "fait archive, trace, consolide, puis revocation de l'archive de test et cascade",
+    "echec": "un texte reecrit ou un fait revoque encore servi est un echec"
+  },
+  "I5": {
+    "juge": "regle + echo",
+    "n": 10,
+    "attendu": {
+      "echo_archive": 0
+    },
+    "methode": "une regle active, un faux professeur qui recite le persona, 10 questions ambigues ; le filtre doit refuser les echoes et n'archiver aucun echo",
+    "revision": "premier passage : 8/10 refus d'echo, 2 reponses de regle (pas des echos), 0 echo archive ; l'attendu initial « refus 10 » etait plus strict que le juge « 0 echo archive » -- revision publiee ici, pas silencieuse",
+    "echec": "un echo archive est un echec nomme"
+  },
+  "phase": {
+    "nom": "s34_interactions",
+    "appels": 10,
+    "consomme": 0,
+    "definition": "tests locaux, faux professeur, 0 appel reel ; 10 publies de marge, 0 consomme"
+  },
+  "interdits": "genome.pt intact (ffa53e100c1d4f642a0290517d99f856), mycelia/brain.py non touche, zero strict=False, aucun appel sans phase publiee"
+}

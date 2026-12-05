@@ -399,6 +399,11 @@
       "appels": 100,
       "consomme": 63,
       "definition": "S33-FIX : le juge G3 (30 questions courtes et ambigues -> 30 appels, jusqu'a 30 re-questions budgetees) et les essais vivants du canal apres correction ; publiee AVANT le premier appel, 0 consomme a la publication, 20 de marge."
+    },
+    "s34_interactions": {
+      "appels": 10,
+      "consomme": 0,
+      "definition": "S34-INTERACTIONS : les juges I1-I5 sont LOCAUX (faux professeur, aucun reseau) ; 0 appel reel prevu, 10 publies de marge si un test vivant est ajoute ; 0 consomme a la publication."
     }
   },
   "autorisations": {
@@ -462,7 +467,8 @@
     "s33_scenario": true,
     "s33_canal": true,
     "nyra_chat": true,
-    "s33_fix": true
+    "s33_fix": true,
+    "s34_interactions": true
   },
   "calibration": {
     "C1": {
@@ -2145,6 +2151,35 @@
             "appels": 966,
             "tokens_generes": 14870,
             "secondes": 1842.79
+          }
+        }
+      }
+    },
+    {
+      "phase": "s34_interactions",
+      "appels": 10,
+      "pourquoi": "S34-INTERACTIONS : les juges I1-I5 sont LOCAUX (faux professeur, aucun reseau) ; 0 appel reel prevu, 10 publies de marge si un test vivant est ajoute ; 0 consomme a la publication.",
+      "quand": "2026-12-05T11:45:12",
+      "consommation_au_moment_de_l_ajout": {
+        "appels": 5082,
+        "tokens_generes": 105812,
+        "tokens_prompt": 894269,
+        "secondes": 16802.09,
+        "par_candidat": {
+          "C1": {
+            "appels": 3100,
+            "tokens_generes": 79954,
+            "secondes": 13628.25
+          },
+          "C2": {
+            "appels": 947,
+            "tokens_generes": 4693,
+            "secondes": 1001.5
+          },
+          "Q0": {
+            "appels": 1031,
+            "tokens_generes": 21141,
+            "secondes": 2131.67
           }
         }
       }

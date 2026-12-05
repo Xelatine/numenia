@@ -86,8 +86,11 @@ class DoubleV4(DoubleV3):
             return self.s33
         if m != self._s33_mtime:
             from s33_savoir import charger as charger_savoir
+            # S34 I4 : un triplet revoque ne se sert plus (la trace et le
+            # savoir sont marques, jamais reecrits).
             self.s33 = {(norm(t["question"]), norm(t.get("fiche", ""))): t
-                        for t in charger_savoir().get("triplets", [])}
+                        for t in charger_savoir().get("triplets", [])
+                        if not t.get("revoque") and not t.get("test")}
             self._s33_mtime = m
         return self.s33
 
