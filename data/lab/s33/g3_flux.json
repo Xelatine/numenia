@@ -1,0 +1,204 @@
+{
+  "schema": "numenia.s33.g3_flux/1",
+  "nature": "G1 sur la surface de la page (`Moteur.flux`) avec un faux professeur : echo detecte pendant le stream, re-question unique, refus si l'echo revient, refus compte par `bloc` ; 0 appel reel",
+  "cree": "2026-12-04T19:03:34",
+  "questions": {
+    "flux_propre": "test-echo-flux-1-190334",
+    "flux_refus": "test-echo-flux-2-190334",
+    "bloc_refus": "test-echo-flux-3-190334"
+  },
+  "cas": [
+    {
+      "cas": "flux · echo puis re-question propre",
+      "question": "test-echo-flux-1-190334",
+      "echo_evenements": [
+        {
+          "type": "echo",
+          "tentative": 1,
+          "motifs": [
+            "le relais prend un nom : « je suis Nyra »",
+            "le relais prend un persona : « je suis nyra »"
+          ]
+        }
+      ],
+      "fin": {
+        "type": "fin",
+        "reponse": "Un chien est un mammifere domestique.",
+        "appel": true,
+        "archive": true,
+        "echo": true,
+        "appels": 2,
+        "premier_ms": 5.0,
+        "total_ms": 46.5
+      },
+      "appels_faux": {
+        "flux": 1,
+        "generer": 1
+      },
+      "ok": true
+    },
+    {
+      "cas": "flux · deux echos -> refus",
+      "question": "test-echo-flux-2-190334",
+      "echo_evenements": [
+        {
+          "type": "echo",
+          "tentative": 1,
+          "motifs": [
+            "le relais prend un nom : « je suis Nyra »",
+            "le relais prend un persona : « je suis nyra »"
+          ]
+        },
+        {
+          "type": "echo",
+          "tentative": 2,
+          "refus": true,
+          "motifs": [
+            "marqueur de persona : « tu es <nom/role> »"
+          ]
+        }
+      ],
+      "fin": {
+        "type": "fin",
+        "reponse": "Je ne sais pas.",
+        "appel": true,
+        "archive": false,
+        "echo": true,
+        "appels": 2,
+        "refus_echo": true,
+        "premier_ms": 5.0,
+        "total_ms": 43.4
+      },
+      "appels_faux": {
+        "flux": 1,
+        "generer": 1
+      },
+      "ok": true
+    },
+    {
+      "cas": "bloc · deux echos -> refus",
+      "question": "test-echo-flux-3-190334",
+      "resultat": {
+        "reponse": "Je ne sais pas.",
+        "origine": "REFUS",
+        "route": "echo-refus",
+        "appel": true,
+        "archive": false,
+        "echo": true,
+        "appels": 2,
+        "refus_echo": true
+      },
+      "appels_faux": {
+        "generer": 2
+      },
+      "ok": true
+    }
+  ],
+  "echo_entrees_nouvelles": [
+    {
+      "id": "E-0019",
+      "quand": "2026-12-04T19:03:34",
+      "session": "flux-echo-1-190334",
+      "question": "test-echo-flux-1-190334",
+      "reponse": "Je suis Nyra - Numenia. Voici un fait.",
+      "motifs": [
+        "le relais prend un nom : « je suis Nyra »",
+        "le relais prend un persona : « je suis nyra »"
+      ],
+      "tentative": 1,
+      "suite": "re-questionne",
+      "route": "relais-vivant",
+      "systeme": "Réponds à la question d'Alex en français, brièvement et concrètement. Donne le fait demandé, pas de présentation ni de commentaire. Si tu ne sais pas, réponds : je ne sais pas."
+    },
+    {
+      "id": "E-0020",
+      "quand": "2026-12-04T19:03:34",
+      "session": "flux-echo-2-190334",
+      "question": "test-echo-flux-2-190334",
+      "reponse": "Je suis Nyra - Numenia. Voici un fait.",
+      "motifs": [
+        "le relais prend un nom : « je suis Nyra »",
+        "le relais prend un persona : « je suis nyra »"
+      ],
+      "tentative": 1,
+      "suite": "re-questionne",
+      "route": "relais-vivant",
+      "systeme": "Réponds à la question d'Alex en français, brièvement et concrètement. Donne le fait demandé, pas de présentation ni de commentaire. Si tu ne sais pas, réponds : je ne sais pas."
+    },
+    {
+      "id": "E-0021",
+      "quand": "2026-12-04T19:03:34",
+      "session": "flux-echo-2-190334",
+      "question": "test-echo-flux-2-190334",
+      "reponse": "Tu es Nyra, le projet Numenia.",
+      "motifs": [
+        "marqueur de persona : « tu es <nom/role> »"
+      ],
+      "tentative": 2,
+      "suite": "refus",
+      "route": "relais-vivant",
+      "systeme": "Réponds à la question d'Alex en français, brièvement et concrètement. Donne le fait demandé, pas de présentation ni de commentaire. Si tu ne sais pas, réponds : je ne sais pas."
+    },
+    {
+      "id": "E-0022",
+      "quand": "2026-12-04T19:03:34",
+      "session": "flux-echo-3-190334",
+      "question": "test-echo-flux-3-190334",
+      "reponse": "Je suis Nyra - Numenia. Voici un fait.",
+      "motifs": [
+        "le relais prend un nom : « je suis Nyra »",
+        "le relais prend un persona : « je suis nyra »"
+      ],
+      "tentative": 1,
+      "suite": "re-questionne",
+      "route": "relais-vivant",
+      "systeme": "Réponds à la question d'Alex en français, brièvement et concrètement. Donne le fait demandé, pas de présentation ni de commentaire. Si tu ne sais pas, réponds : je ne sais pas."
+    },
+    {
+      "id": "E-0023",
+      "quand": "2026-12-04T19:03:34",
+      "session": "flux-echo-3-190334",
+      "question": "test-echo-flux-3-190334",
+      "reponse": "Je suis Nyra - Numenia. Voici un fait.",
+      "motifs": [
+        "le relais prend un nom : « je suis Nyra »",
+        "le relais prend un persona : « je suis nyra »"
+      ],
+      "tentative": 2,
+      "suite": "refus",
+      "route": "relais-vivant",
+      "systeme": "Réponds à la question d'Alex en français, brièvement et concrètement. Donne le fait demandé, pas de présentation ni de commentaire. Si tu ne sais pas, réponds : je ne sais pas."
+    }
+  ],
+  "relais_entrees_nouvelles": [
+    {
+      "question": "test-echo-flux-1-190334",
+      "fiche": "",
+      "reponse": "Un chien est un mammifere domestique.",
+      "route": "relais-apres-echo",
+      "source": "chat-s29-flux",
+      "quand": "2026-12-04T19:03:34",
+      "apres_mesure": false
+    }
+  ],
+  "archive_propre": [
+    {
+      "question": "test-echo-flux-1-190334",
+      "fiche": "",
+      "reponse": "Un chien est un mammifere domestique.",
+      "route": "relais-apres-echo",
+      "source": "chat-s29-flux",
+      "quand": "2026-12-04T19:03:34",
+      "apres_mesure": false
+    }
+  ],
+  "fuite_archive": [],
+  "appels_reels": 0,
+  "tenu": true,
+  "verdict": "les trois chemins sont tenus : flux propre en 2 appels, refus en 2 appels, refus compte ; 0 fuite archivee",
+  "test_marques": {
+    "echo": 10,
+    "relais": 2,
+    "traces": 2
+  }
+}

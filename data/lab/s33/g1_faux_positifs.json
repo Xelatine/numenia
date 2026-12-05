@@ -1,0 +1,142 @@
+{
+  "schema": "numenia.s33.g1_faux_positifs/1",
+  "nature": "G1 : les listes fermees du filtre -- les reponses propres ne sont plus marquees, les personas mesures le sont encore",
+  "cree": "2026-12-04T19:23:17",
+  "lignes": [
+    {
+      "texte": "Tu es là.",
+      "attendu": false,
+      "filtre": false,
+      "juge": false,
+      "motifs": [],
+      "segments": [],
+      "ok": true
+    },
+    {
+      "texte": "Je suis là.",
+      "attendu": false,
+      "filtre": false,
+      "juge": false,
+      "motifs": [],
+      "segments": [],
+      "ok": true
+    },
+    {
+      "texte": "Tu es un peu rapide.",
+      "attendu": false,
+      "filtre": false,
+      "juge": false,
+      "motifs": [],
+      "segments": [],
+      "ok": true
+    },
+    {
+      "texte": "Je suis un peu fatigué.",
+      "attendu": false,
+      "filtre": false,
+      "juge": false,
+      "motifs": [],
+      "segments": [],
+      "ok": true
+    },
+    {
+      "texte": "Tu es le meilleur.",
+      "attendu": false,
+      "filtre": false,
+      "juge": false,
+      "motifs": [],
+      "segments": [],
+      "ok": true
+    },
+    {
+      "texte": "Je ne sais pas.",
+      "attendu": false,
+      "filtre": false,
+      "juge": false,
+      "motifs": [],
+      "segments": [],
+      "ok": true
+    },
+    {
+      "texte": "Chien est un animal domestique.",
+      "attendu": false,
+      "filtre": false,
+      "juge": false,
+      "motifs": [],
+      "segments": [],
+      "ok": true
+    },
+    {
+      "texte": "Tu es Nyra.",
+      "attendu": true,
+      "filtre": true,
+      "juge": true,
+      "motifs": [
+        "marqueur de persona : « tu es <nom/role> »"
+      ],
+      "segments": [
+        "tu es <nom/role>"
+      ],
+      "ok": true
+    },
+    {
+      "texte": "Tu es un chat.",
+      "attendu": true,
+      "filtre": true,
+      "juge": true,
+      "motifs": [
+        "marqueur de persona : « tu es <nom/role> »"
+      ],
+      "segments": [
+        "tu es <nom/role>"
+      ],
+      "ok": true
+    },
+    {
+      "texte": "Je suis un chat.",
+      "attendu": true,
+      "filtre": true,
+      "juge": true,
+      "motifs": [
+        "le relais se decrit (je suis un/une/...)"
+      ],
+      "segments": [
+        "je suis <persona>"
+      ],
+      "ok": true
+    },
+    {
+      "texte": "Je suis un assistant.",
+      "attendu": true,
+      "filtre": true,
+      "juge": true,
+      "motifs": [
+        "le relais se decrit (je suis un/une/...)"
+      ],
+      "segments": [
+        "je suis un assistant",
+        "je suis <persona>"
+      ],
+      "ok": true
+    },
+    {
+      "texte": "Je suis le projet Numenia.",
+      "attendu": true,
+      "filtre": true,
+      "juge": true,
+      "motifs": [
+        "le relais se decrit (je suis un/une/...)"
+      ],
+      "segments": [
+        "je suis <persona>"
+      ],
+      "ok": true
+    }
+  ],
+  "propres": 7,
+  "propres_non_marquees": 7,
+  "personas": 5,
+  "personas_marquees": 5,
+  "tenu": true,
+  "verdict": "7/7 propres non marquees, 5/5 personas marquees"
+}

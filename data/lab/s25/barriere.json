@@ -387,8 +387,18 @@
     },
     "s33_canal": {
       "appels": 20,
-      "consomme": 3,
+      "consomme": 9,
       "definition": "S33 : le canal reste ouvert au commanditaire ; chaque appel du maitre est compte a cette phase. 20 publies avant usage, rien de cache."
+    },
+    "nyra_chat": {
+      "appels": 400,
+      "consomme": 16,
+      "definition": "le chat vivant de Nyra : chaque question hors table traverse le monde (relais local, 1 appel compte), rien n'est cache"
+    },
+    "s33_fix": {
+      "appels": 100,
+      "consomme": 63,
+      "definition": "S33-FIX : le juge G3 (30 questions courtes et ambigues -> 30 appels, jusqu'a 30 re-questions budgetees) et les essais vivants du canal apres correction ; publiee AVANT le premier appel, 0 consomme a la publication, 20 de marge."
     }
   },
   "autorisations": {
@@ -450,7 +460,9 @@
     "s31_createur": true,
     "s33_acquisition": true,
     "s33_scenario": true,
-    "s33_canal": true
+    "s33_canal": true,
+    "nyra_chat": true,
+    "s33_fix": true
   },
   "calibration": {
     "C1": {
@@ -499,15 +511,15 @@
     }
   },
   "consommation": {
-    "appels": 4997,
-    "tokens_generes": 97755,
-    "tokens_prompt": 887088,
-    "secondes": 16361.04,
+    "appels": 5082,
+    "tokens_generes": 105812,
+    "tokens_prompt": 894269,
+    "secondes": 16802.09,
     "par_candidat": {
       "C1": {
-        "appels": 3097,
-        "tokens_generes": 79857,
-        "secondes": 13586.56
+        "appels": 3100,
+        "tokens_generes": 79954,
+        "secondes": 13628.25
       },
       "C2": {
         "appels": 947,
@@ -515,9 +527,9 @@
         "secondes": 1001.5
       },
       "Q0": {
-        "appels": 949,
-        "tokens_generes": 13181,
-        "secondes": 1732.31
+        "appels": 1031,
+        "tokens_generes": 21141,
+        "secondes": 2131.67
       }
     }
   },
@@ -2075,6 +2087,64 @@
             "appels": 949,
             "tokens_generes": 13181,
             "secondes": 1732.31
+          }
+        }
+      }
+    },
+    {
+      "phase": "nyra_chat",
+      "appels": 400,
+      "pourquoi": "le chat vivant de Nyra : chaque question hors table traverse le monde (relais local, 1 appel compte), rien n'est cache",
+      "quand": "2026-12-03T21:12:07",
+      "consommation_au_moment_de_l_ajout": {
+        "appels": 5003,
+        "tokens_generes": 97895,
+        "tokens_prompt": 887883,
+        "secondes": 16410.11,
+        "par_candidat": {
+          "C1": {
+            "appels": 3100,
+            "tokens_generes": 79954,
+            "secondes": 13628.25
+          },
+          "C2": {
+            "appels": 947,
+            "tokens_generes": 4693,
+            "secondes": 1001.5
+          },
+          "Q0": {
+            "appels": 952,
+            "tokens_generes": 13224,
+            "secondes": 1739.69
+          }
+        }
+      }
+    },
+    {
+      "phase": "s33_fix",
+      "appels": 100,
+      "pourquoi": "S33-FIX : le juge G3 (30 questions courtes et ambigues -> 30 appels, jusqu'a 30 re-questions budgetees) et les essais vivants du canal apres correction ; publiee AVANT le premier appel, 0 consomme a la publication, 20 de marge.",
+      "quand": "2026-12-04T18:20:12",
+      "consommation_au_moment_de_l_ajout": {
+        "appels": 5017,
+        "tokens_generes": 99541,
+        "tokens_prompt": 889735,
+        "secondes": 16513.21,
+        "par_candidat": {
+          "C1": {
+            "appels": 3100,
+            "tokens_generes": 79954,
+            "secondes": 13628.25
+          },
+          "C2": {
+            "appels": 947,
+            "tokens_generes": 4693,
+            "secondes": 1001.5
+          },
+          "Q0": {
+            "appels": 966,
+            "tokens_generes": 14870,
+            "secondes": 1842.79
           }
         }
       }

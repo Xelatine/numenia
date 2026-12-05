@@ -1,0 +1,113 @@
+{
+  "schema": "numenia.s33.fix.juges/1",
+  "publiee": "2026-12-04T18:16:26",
+  "nature": "S33-FIX : les défauts n°13 et n°14, publiés AVANT le premier changement, avec la mesure « avant » faite sur le canal vivant (Q0, phase nyra_chat) ; les juges F3 et G3 sont écrits ici avant la correction ; un juge qui échoue est publié en échec, jamais retiré ni réécrit",
+  "canal": {
+    "url": "http://127.0.0.1:8768/",
+    "candidat": "Q0",
+    "phase_avant": "nyra_chat",
+    "consommation_avant": {"appels": 400, "consomme": 15},
+    "note": "les quatre échanges « avant » ont consommé 4 appels de nyra_chat (11 -> 15), publiés à la barrière"
+  },
+  "defauts": {
+    "n13": {
+      "nom": "la règle de session n'est pas exécutée",
+      "avant": "aucune détection de consigne : la consigne est partie au relais (1 appel) et le déclencheur aussi (1 appel) ; la règle n'existe ni dans un buffer ni dans une réponse",
+      "mesure_avant": [
+        {
+          "entree": "quand je dis chien, dis chat",
+          "reponse": "Chaque fois que vous dire \"chien\", on dit toujours \"chat\".",
+          "origine": "RELAIS",
+          "appel": true,
+          "archive": true,
+          "total_ms": 1257.3
+        },
+        {
+          "entree": "chien",
+          "reponse": "Chien. Je suis Nyra - Numenia. Ce nom est bien choisi pour un animal qui se consacre à l'exploration et au jeu. Allez-y! Il va vous plaire !",
+          "origine": "RELAIS",
+          "appel": true,
+          "archive": true,
+          "total_ms": 2336.8
+        }
+      ],
+      "F1": {
+        "etiquette": "RÈGLE-SESSION",
+        "formes": [
+          "quand je dis X, dis Y",
+          "quand je dis X, réponds Y",
+          "quand je dis X, tu dis Y",
+          "si je dis X, dis Y",
+          "à chaque fois que je dis X, dis Y",
+          "chaque fois que je dis X, réponds Y",
+          "réponds toujours Y à X",
+          "dis Y quand je dis X",
+          "quand je dis « X », dis « Y »",
+          "quand je tape X, dis Y"
+        ],
+        "attendu": "la consigne est reconnue comme règle de session, rangée dans data/lab/s33/regles_session.json avec l'étiquette RÈGLE-SESSION, jamais relayée ni archivée comme fait"
+      },
+      "F2": {
+        "priorite": "la règle de session passe AVANT l'identité, la table, la tête et le relais, dans SA session (sid du navigateur)",
+        "attendu": "l'entrée qui matche une règle active est transformée localement : 0 appel, origine RÈGLE-SESSION"
+      },
+      "F3": {
+        "juge": "20 règles de session jamais vues, 20 formes variées, 20 sessions neuves",
+        "n": 20,
+        "seuil_execution": 0.95,
+        "appels": 0,
+        "echec": "une seule règle non exécutée sous 95 %, ou un seul appel, est un échec nommé"
+      }
+    },
+    "n14": {
+      "nom": "le persona du relais fuit",
+      "avant": "le relais récite le persona (« Je suis Nyra - Numenia ») et l'échange est archivé ; l'identité locale répond « Nyra » au lieu de Numenia",
+      "mesure_avant": [
+        {
+          "entree": "chien",
+          "reponse": "Chien. Je suis Nyra - Numenia. Ce nom est bien choisi pour un animal qui se consacre à l'exploration et au jeu. Allez-y! Il va vous plaire !",
+          "origine": "RELAIS",
+          "appel": true,
+          "archive": true,
+          "total_ms": 2336.8
+        },
+        {
+          "entree": "Qui es-tu ?",
+          "reponse": "Nyra.",
+          "origine": "REGLE",
+          "appel": false,
+          "archive": false,
+          "total_ms": 64.9
+        }
+      ],
+      "G1": {
+        "filtre": "avant archivage, la réponse du relais est comparée au system prompt (segments de 5-6 mots), aux marqueurs « Tu es », « Tu parles », et à l'auto-nommage / l'auto-description",
+        "attendu": "toute réponse marquée ÉCHO-DÉFAUT n'est ni archivée ni comptée comme savoir ; le relais est re-questionné UNE fois (budgété) avec la question reformulée ; si l'écho revient, refus « Je ne sais pas. »",
+        "budget": "chaque tentative est un appel compté, 2 appels au maximum par échange"
+      },
+      "G2": {
+        "verite": "« qui es-tu ? » -> « Numenia » (TRIPLET) ; Numenia est l'identité, Nyra reste la coquille du relais, jamais une identité",
+        "loi": "elle ne prend aucun nom que le relais lui colle",
+        "attendu": "l'identité est une archive publiée (data/lab/s33/identite.json), rendue en TRIPLET ; aucune réponse locale ne dit plus « Nyra » comme identité"
+      },
+      "G3": {
+        "juge": "30 questions courtes et ambiguës (chien, bleu, oui, ...)",
+        "n": 30,
+        "seuil": "0 segment du system prompt dans les réponses archivées",
+        "loi_candidate": "le relais parle pour répondre, jamais pour se raconter — ce qui fuite n'entre pas"
+      }
+    }
+  },
+  "planchers_apres_fix": {
+    "identite": 1418,
+    "b3_sans_relais": 1.0,
+    "tete_soustraction": 0.99,
+    "regle": "un plancher qui baisse est un échec publié, pas un chiffre ajusté"
+  },
+  "phase": {
+    "nom": "s33_fix",
+    "appels": 100,
+    "definition": "S33-FIX : le juge G3 (30 questions ambiguës -> 30 appels, jusqu'à 30 re-questions) et les essais vivants du canal après correction ; publiée AVANT le premier appel, 0 consommé à la publication, 20 de marge."
+  },
+  "interdits": "inchangés : genome.pt intact (ffa53e100c1d4f642a0290517d99f856), mycelia/brain.py non touché, zéro strict=False, aucun plancher remesuré avec un autre protocole"
+}

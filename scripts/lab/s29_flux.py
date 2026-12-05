@@ -58,48 +58,36 @@ from s30_tete2 import charger as charger_tete_sous                   # noqa: E40
 from s29_recherche import RetrouveurRapide                          # noqa: E402
 # S33 P1 : chaque echange ecrit une trace (origine + verdict du monde).
 from s33_traces import enregistrer as tracer, reponse_session        # noqa: E402
+# S33-FIX F1/F2 : les regles de session ; G1/G2 : le filtre d'echo et la
+# verite sur l'identite (une archive publiee, rendue en TRIPLET).
+from s33_echo import (Analyseur as AnalyseurEcho,                    # noqa: E402
+                      noter as noter_echo, reformuler as reformuler_echo)
+from s33_identite import reponse as identite_triplet                  # noqa: E402
+from s33_session import (ETIQUETTE as ETIQUETTE_SESSION,             # noqa: E402
+                         compter as compter_regles,
+                         consigner as consigner_session,
+                         executer as executer_session)
 from s31_voix import (SERVICE as VOIX_SERVICE, VOIX as VOIX_ORGANE,  # noqa: E402
                       VoixEnDirect, evenements_voix)
 
 S28 = ROOT / "data" / "lab" / "s28"
 PHASE = "s29_flux"
-# S31 : la consigne du CANAL nomme celui qui parle. La consigne des mesures
-# (`SYSTEME_LIBRE`, « tu es un professeur de francais ») reste au dossier S27 :
-# elle a servi a interroger un professeur, pas a faire parler Nyra. Sous
-# elle, le maitre repondait « je n'ai pas de nom propre, on pourrait me dire
-# Professeur ou Monsieur Francais » -- une identite inventee, alors que la loi
-# du canal est de toujours dire qui parle. Le commanditaire a tranche le
-# 2 decembre : SON NOM EST NYRA, NUMENIA EST LE PROJET.
+# S33-FIX G2 : le 4 decembre, le commanditaire a tranche -- NUMENIA est
+# l'identite ; « Nyra » reste la coquille du relais, jamais une identite. La
+# consigne du canal ne nomme donc plus personne : une consigne qui dit « Tu es
+# Nyra » fabrique le persona que le 0,5B recitera (defaut n°14 mesure : « Chien.
+# Je suis Nyra - Numenia »). Le relais repond, il ne se raconte pas.
 SYSTEME_CANAL = (
-    "Tu es Nyra ; Numenia est le nom du projet ; ton createur est Alex. Tu "
-    "parles a la premiere personne et tu ne prends aucun autre nom : si on "
-    "te demande qui tu es ou comment tu t'appelles, tu reponds Nyra -- "
-    "Numenia quand on parle du projet, Alex quand on parle du createur -- "
-    "sans inventer de professeur, de personne ni de titre. Reponds "
-    "brievement, en francais. Si tu ne sais pas, dis-le."
+    "Réponds à la question d'Alex en français, brièvement et concrètement. "
+    "Donne le fait demandé, pas de présentation ni de commentaire. "
+    "Si tu ne sais pas, réponds : je ne sais pas."
 )
 
-# S31 : l'IDENTITE est une regle du monde, pas une reponse du maitre. Sans
-# elle, deux derives mesurees le 2 decembre : « je n'ai pas de nom propre, on
-# pourrait me dire Professeur ou Monsieur Francais » (consigne perimee), puis
-# « d'accord, je m'appellerai Nyra » -- le relais acceptait un nom dicte par
-# une phrase, et l'archivait. Une regle repond en 0 appel, ne s'archive pas,
-# et ne peut pas etre renommee par un tour de conversation.
-#
-# Le 2 decembre, le commanditaire a donne le nom juste : NYRA est celle qui
-# parle, NUMENIA est le projet. La regle distingue donc les deux, et garde le
-# refus du renommage : un nom ne se change pas par une phrase.
-# Le 3 decembre, le commanditaire a demande des reponses COURTES, une par
-# question : le nom seul, le projet seul, le createur seul. Une regle qui
-# explique au lieu de repondre n'est pas une reponse.
-IDENTITE = {
-    "identite": "Nyra.",
-    "projet": "Numenia.",
-    "createur": "Alex.",
-    "renommage": "Je m'appelle Nyra.",
-}
+# L'identite n'est plus un dictionnaire code ici (S31) : c'est l'archive
+# publiee data/lab/s33/identite.json, lue par s33_identite.reponse(cle) et
+# rendue en TRIPLET. Une reponse locale ne dit plus « Nyra » comme identite.
 RE_RENOMMAGE = re.compile(
-    r"\b(tu t appelleras|un nom te vas|appelle toi|appelle moi|je t appel|"
+    r"\b(tu t appelleras|un nom te vas|appelle toi|je t appel|"
     r"ton nom (est|sera|devient)|change[rz]? ton nom|"
     # pas de \b final : « je t appel » doit couvrir appelle, appelais,
     # appellerai -- c'est la forme conditionnelle (« si je t'appelais Nyra ? »)
@@ -119,6 +107,40 @@ RE_CREATEUR = re.compile(
     r"\b(ton createur|ton auteur|ton concepteur|ton developpeur|"
     r"qui t a cree|qui t a concu|qui t a fabrique|qui t a fait|"
     r"qui t a developpe|qui est derriere (toi|le projet)|c est qui ton createur)\b")
+# Le 3 decembre, une salutation nommee partait au relais : le 0,5B repondait
+# « je m'appelle Numenia et je suis un ingenieur developpeur web » (1 appel,
+# puis une correction). Une regle courte repond en 0 appel, et seulement quand
+# la phrase EST une salutation : une salutation suivie d'une vraie question
+# part au relais, elle n'est pas avalee par la regle.
+RE_SALUT = re.compile(
+    r"^(salut|bonjour|bonsoir|coucou|hello|hey|yo)\b"
+    r"(\s+(nyra|numenia))?"
+    r"(\s*,?\s*(ca va|comment (vas tu|ca va|tu vas|va tu)|tu vas bien|"
+    r"quoi de neuf))?[\s!?.]*$")
+# Sans la salutation, la question d'etat partait au relais : « Comment
+# vas-tu ? » a recu une histoire de jeu video (1 appel). Une regle courte
+# repond, 0 appel.
+RE_ETAT = re.compile(
+    r"^(comment (vas tu|ca va|tu vas|va tu)|tu vas bien|ca va)[\s!?.]*$")
+# Une reponse d'archive longue qui finit sur un mot de liaison est COUPEE
+# (54 des 186 lignes de data/lab/s27/relais.json n'ont pas de ponctuation
+# finale). Le canal ne la sert pas comme une reponse finie : il relaie.
+MOTS_LIAISON = frozenset("""
+    et ou de du des le la les un une au aux a pour avec mais car donc ni dans
+    sur par comme quand si lorsque dont en y sans chez vers entre qui que quoi
+    c est d l j m n s t
+""".split())
+
+
+def _coupee(reponse: str) -> bool:
+    """Vraie si la reponse s'arrete en pleine phrase."""
+    texte = (reponse or "").strip()
+    if len(texte) < 120:
+        return False
+    if texte[-1] in ".!?\u2026\"\u00bb)":
+        return False
+    mots = _sans_accent(texte.lower()).replace("'", " ").split()
+    return bool(mots) and mots[-1] in MOTS_LIAISON
 
 
 def _sans_accent(texte: str) -> str:
@@ -150,13 +172,25 @@ def identite(question: str) -> str | None:
         return "projet"
     if RE_IDENTITE.search(n):
         return "identite"
+    if RE_SALUT.search(n):
+        return "salut"
+    if RE_ETAT.search(n):
+        return "etat"
     return None
 # S30 H1 : le plafond du maitre etait de 160 tokens, et la capture 3 s'arretait
 # au milieu d'une phrase. Il passe a 512, publie a la barriere (phase s30_plafond) :
 # 512 tokens a ~5,5 tok/s = ~93 s par appel au pire.
 PLAFOND = 512
+# S33-FIX : le meme echantillonnage pour le flux ET le temoin. Le glouton du
+# temoin refaisait la boucle du 0,5B (S25) ; la reponse doit rester la meme
+# quelle que soit la porte, et le plafond publie (512) reste seul maitre.
+OPTIONS_RELAIS = {"temperature": 0.7, "top_p": 0.9, "top_k": 40,
+                  "repeat_penalty": 1.3}
 ETAT: dict = {"requetes": 0, "appels": 0, "recules": 0, "recules_visibles": 0,
               "geles": 0, "temoin": 0,
+              # S33-FIX : les regles de session et les echos du persona sont
+              # des faits publies, pas des compteurs caches.
+              "regles_session": 0, "echos": 0,
               # S31 : l'organe vocal compte comme les autres organes
               "voix_segments": 0, "voix_appels": 0, "voix_premier_ms": None,
               "voix_coupees": 0, "voix_phrase_ms": None}
@@ -479,25 +513,33 @@ class Moteur:
         # le GC : 94 ms mesurees contre 1 ms ensuite. On le paie ici.
         gc.collect()
 
-    def local(self, question: str, fiche: str = "") -> tuple[dict, float]:
+    def local(self, question: str, fiche: str = "",
+              session: str | None = None,
+              forcer_relais: bool = False) -> tuple[dict, float]:
         """La reponse locale ET sa trace : 0 appel, un verdict, une ligne au buffer.
 
         Une reponse REFUS n'est pas tracee ici : c'est au canal (bloc / flux) de
         dire s'il a ensuite relaye (RELAIS) ou s'il s'est arrete (REFUS). Une
-        seule trace par echange, jamais deux pour la meme question.
+        seule trace par echange, jamais deux pour la meme question. La session
+        est celle de la CONVERSATION (le sid du navigateur) : une regle de
+        session ne sort pas de sa conversation.
         """
-        r, ms = self._local(question, fiche)
+        session = session or self.session
+        r, ms = self._local(question, fiche, session,
+                            forcer_relais=forcer_relais)
         if r.get("origine") != "REFUS":
             try:
                 tracer(question, r.get("reponse") or "", r.get("origine") or "?",
                        r.get("route") or "", fiche=fiche, appel=False, ms=ms,
-                       session=self.session, canal="s29_flux")
+                       session=session, canal="s29_flux")
             except Exception as exc:                        # noqa: BLE001
                 sys.stderr.write("[s33] trace non ecrite : %s\n" % exc)
         return r, ms
 
-    def _local(self, question: str, fiche: str = "") -> tuple[dict, float]:
-        """Le savoir local : regle, copie exacte, puis la table etendue.
+    def _local(self, question: str, fiche: str = "",
+               session: str | None = None,
+               forcer_relais: bool = False) -> tuple[dict, float]:
+        """Le savoir local : regle de session, identite, copie exacte, table.
 
         La table etendue (2 218 triplets : l'oracle + les 800 faits a attribut
         de S28) garde les DEUX regles dures de S29 -- classe d'attribut et
@@ -505,15 +547,52 @@ class Moteur:
         elle prend le relais quand il refuse, et elle rend le triplet tel quel.
         """
         t0 = time.perf_counter()
-        # S31 : l'identite passe AVANT la table et avant le maitre. Elle ne
-        # depend d'aucune archive, donc rien ne peut la contaminer ni la
-        # renommer ; elle ne coute aucun appel.
+        session = session or self.session
+        # Le juge G3 frais force le relais : les 30 questions ne sont pas
+        # servies par une copie de l'archive. C'est la seule facon de prouver
+        # le persona sur une reponse NEUVE apres la quarantaine.
+        if forcer_relais:
+            return ({"reponse": "", "origine": "REFUS", "route": "relais-force",
+                     "triplet_id": None, "score": None, "fiche_utilisee": False},
+                    (time.perf_counter() - t0) * 1000)
+        # S33-FIX F1/F2 : la regle de session passe AVANT TOUT. Une consigne
+        # explicite devient une transformation locale, et son declencheur ne
+        # part ni a la table, ni a la tete, ni au maitre -- dans SA conversation.
+        if not fiche:
+            try:
+                regle = consigner_session(question, session)
+                if regle is not None:
+                    with VERROU:
+                        ETAT["regles_session"] += 1
+                    return ({"reponse": "Règle retenue : « %s » → « %s »."
+                             % (regle["declencheur"], regle["reponse"]),
+                             "origine": ETIQUETTE_SESSION,
+                             "route": "regle-session-consigne",
+                             "triplet_id": regle["id"], "score": None,
+                             "fiche_utilisee": False},
+                            (time.perf_counter() - t0) * 1000)
+                regle = executer_session(question, session)
+                if regle is not None:
+                    with VERROU:
+                        ETAT["regles_session"] += 1
+                    return ({"reponse": regle["reponse"],
+                             "origine": ETIQUETTE_SESSION,
+                             "route": "regle-session",
+                             "triplet_id": regle["id"], "score": None,
+                             "fiche_utilisee": False},
+                            (time.perf_counter() - t0) * 1000)
+            except Exception as exc:                        # noqa: BLE001
+                sys.stderr.write("[s33] regle de session : %s\n" % exc)
+        # S33-FIX G2 : l'identite est une archive publiee, rendue en TRIPLET.
+        # Elle passe avant la table et avant le maitre, et ne coute aucun appel.
         quoi = identite(question)
         if quoi is not None and not fiche:
-            return ({"reponse": IDENTITE[quoi], "origine": "REGLE",
-                     "route": "regle-identite", "triplet_id": None,
-                     "score": None, "fiche_utilisee": False},
-                    (time.perf_counter() - t0) * 1000)
+            t = identite_triplet(quoi)
+            if t is not None:
+                return ({"reponse": t["reponse"], "origine": "TRIPLET",
+                         "route": "triplet-identite", "triplet_id": t["id"],
+                         "score": None, "fiche_utilisee": False},
+                        (time.perf_counter() - t0) * 1000)
         if fiche:
             # Un triplet archive EST le texte : dans le flux, la copie exacte
             # passe avant tout recalcul, sinon streamer reecrirait l'archive.
@@ -548,17 +627,25 @@ class Moteur:
                 r = {"reponse": t["reponse"], "origine": "SESSION",
                      "route": "trace-session", "triplet_id": t["id"],
                      "score": None, "fiche_utilisee": False}
+        # Le 3 decembre : « Raconte-moi une histoire courte . » a recu une
+        # reponse d'archive coupee (« ... un bruit et »). Une reponse coupee
+        # n'est pas une reponse finie : le canal relaie, l'archive n'est pas
+        # reecrite, et le compteur ne cache rien.
+        if _coupee(r.get("reponse") or ""):
+            r = {"reponse": "", "origine": "REFUS", "route": "archive-coupee",
+                 "triplet_id": None, "score": None, "fiche_utilisee": False}
         return r, (time.perf_counter() - t0) * 1000
 
     # -- le flux, tel que le navigateur le recoit -----------------------------
-    def flux(self, question: str, fiche: str = ""):
+    def flux(self, question: str, fiche: str = "", session: str | None = None):
         t0 = time.perf_counter()
+        session = session or self.session
         # S31 V4 : une reponse neuve tue la voix de la precedente. La generation
         # est prise AVANT la recherche, donc aucun son ancien ne peut se glisser
         # sous le texte nouveau.
         gen = VOIX_SERVICE.nouvelle()
         yield {"type": "etat", "etat": "recherche", "depuis": 0}
-        r, ms = self.local(question, fiche)
+        r, ms = self.local(question, fiche, session)
         if r["origine"] != "REFUS":
             with VERROU:
                 ETAT["geles"] += 1
@@ -578,7 +665,7 @@ class Moteur:
             yield {"type": "fin", "reponse": r["reponse"], "appel": False,
                    "premier_ms": round(ms, 1),
                    "total_ms": round((time.perf_counter() - t0) * 1000, 1),
-                   "archive": False}
+                   "archive": False, "appels": 0, "echo": False}
             return
         if self.prof is None:
             try:
@@ -597,22 +684,43 @@ class Moteur:
             try:
                 for ev in self.prof.flux(SYSTEME_CANAL,
                                          "Question : %s\nRéponse :" % question,
-                                         self.plafond):
+                                         self.plafond,
+                                         # S31 : le canal parle, il ne recite pas.
+                                         # Le glouton (temp 0, top_k 1, mesure S25)
+                                         # bouclait sur le 0,5B ; le chat echantillonne
+                                         # et coupe la repetition. La barriere compte
+                                         # toujours UN appel.
+                                         # pas de num_predict : le plafond
+                                         # publie (PLAFOND, 512) reste seul
+                                         # maitre -- couper a 160 tokens
+                                         # refaisait le defaut S30 H1
+                                         # (phrase coupee au milieu).
+                                         options=OPTIONS_RELAIS):
                     q.put(ev)
-            except Exception as exc:                        # noqa: BLE001
-                q.put({"type": "erreur", "erreur": str(exc)})
+            except BaseException as exc:                    # noqa: BLE001
+                # la barriere leve SystemExit quand le budget est epuise : le
+                # fil doit le rapporter, sinon le canal tourne sans fin sur
+                # « le maitre reflechit » et le chat parait casse.
+                q.put({"type": "erreur", "erreur": str(exc) or exc.__class__.__name__})
 
         threading.Thread(target=travail, daemon=True).start()
+        analyseur = AnalyseurEcho(SYSTEME_CANAL)
         premier_ms = None
         vd = VoixEnDirect("RELAIS", gen, t0) if self.voix else None
         yield {"type": "voix_debut", "gen": gen, "origine": "RELAIS",
                "organe": "VOIX", "appels": 0}
+        texte = ""
+        echo = None
         while True:
             try:
                 ev = q.get(timeout=0.25)
             except queue.Empty:
                 yield {"type": "etat", "etat": "maitre",
                        "depuis": round((time.perf_counter() - debut) * 1000)}
+                if premier_ms is None and time.perf_counter() - debut > 90.0:
+                    yield {"type": "erreur",
+                           "erreur": "le maitre ne repond pas (90 s)"}
+                    return
                 if vd is not None:
                     for ve in vd.prets():
                         _voix(ve)
@@ -621,6 +729,22 @@ class Moteur:
             if ev["type"] == "token":
                 if premier_ms is None:
                     premier_ms = ev["t"]
+                texte += ev["texte"]
+                if echo is not None:
+                    # l'echo est detecte : ses tokens ne sortent plus, sa voix
+                    # est coupee, et la reponse sera re-questionnee UNE fois.
+                    continue
+                a = analyseur.analyser(texte)
+                if a["echo"]:
+                    echo = a
+                    with VERROU:
+                        ETAT["echos"] += 1
+                    yield {"type": "echo", "tentative": 1,
+                           "motifs": a["motifs"]}
+                    if vd is not None:
+                        yield {"type": "voix_coupe", "gen": gen, "motif": "écho"}
+                        vd = None
+                    continue
                 yield ev
                 if vd is not None:
                     # le maitre ecrit encore : la voix part des que la premiere
@@ -629,66 +753,174 @@ class Moteur:
                     for ve in vd.prets():
                         _voix(ve)
                         yield ve
+            elif ev["type"] == "erreur":
+                if echo is not None:
+                    with VERROU:
+                        ETAT["appels"] += 1
+                    noter_echo(question, texte, echo, session, 1, "flux-interrompu")
+                yield ev
+                return
             elif ev["type"] == "fin":
-                if vd is not None:
-                    vd.pousser(" ")
-                    for ve in vd.terminer():
-                        _voix(ve)
-                        yield ve
-                    yield vd.fin()
-                # le scribe attend la fin : l'archive ne retarde aucun caractere
-                archiver_relais(question, "", ev["texte"], "relais-vivant",
+                if echo is None:
+                    if vd is not None:
+                        vd.pousser(" ")
+                        for ve in vd.terminer():
+                            _voix(ve)
+                            yield ve
+                        yield vd.fin()
+                    # le scribe attend la fin : l'archive ne retarde aucun caractere
+                    archiver_relais(question, "", ev["texte"], "relais-vivant",
+                                    "chat-s29-flux")
+                    try:
+                        tracer(question, ev["texte"], "RELAIS", "relais-vivant",
+                               fiche=fiche, appel=True,
+                               ms=(time.perf_counter() - t0) * 1000,
+                               session=session, canal="s29_flux")
+                    except Exception as exc:                # noqa: BLE001
+                        sys.stderr.write("[s33] trace non ecrite : %s\n" % exc)
+                    with VERROU:
+                        ETAT["appels"] += 1
+                        ETAT["geles"] += 1
+                    yield {"type": "fin", "reponse": ev["texte"], "appel": True,
+                           "premier_ms": premier_ms,
+                           "premier_token_ms": round(ev["premier_token_s"] * 1000, 1),
+                           "total_ms": round((time.perf_counter() - t0) * 1000, 1),
+                           "archive": True, "tokens_generes": ev["tokens_generes"],
+                           "appels": 1, "echo": False}
+                    return
+                # G1 : la reponse est un echo. Elle n'est NI archivee NI comptee
+                # comme savoir ; le relais est re-questionne UNE fois (budgete).
+                with VERROU:
+                    ETAT["appels"] += 1
+                noter_echo(question, ev["texte"], echo, session, 1, "re-questionne")
+                yield {"type": "etat",
+                       "etat": "écho détecté · le maître est re-questionné",
+                       "depuis": round((time.perf_counter() - t0) * 1000)}
+                try:
+                    re2 = self.prof.generer(SYSTEME_CANAL,
+                                            reformuler_echo(question),
+                                            self.plafond,
+                                            options=OPTIONS_RELAIS)
+                except BaseException as exc:                # noqa: BLE001
+                    yield {"type": "erreur",
+                           "erreur": "re-question impossible : %s" % exc}
+                    return
+                with VERROU:
+                    ETAT["appels"] += 1
+                a2 = analyseur.analyser(re2.get("texte") or "")
+                if a2["echo"]:
+                    with VERROU:
+                        ETAT["echos"] += 1
+                    noter_echo(question, re2["texte"], a2, session, 2, "refus")
+                    yield {"type": "echo", "tentative": 2, "refus": True,
+                           "motifs": a2["motifs"]}
+                    yield {"type": "fin", "reponse": "Je ne sais pas.",
+                           "appel": True, "archive": False, "echo": True,
+                           "appels": 2, "refus_echo": True,
+                           "premier_ms": premier_ms,
+                           "total_ms": round((time.perf_counter() - t0) * 1000, 1)}
+                    return
+                # le re-questionnement est propre : il remplace l'echo et s'archive.
+                archiver_relais(question, "", re2["texte"], "relais-apres-echo",
                                 "chat-s29-flux")
                 try:
-                    tracer(question, ev["texte"], "RELAIS", "relais-vivant",
+                    tracer(question, re2["texte"], "RELAIS", "relais-apres-echo",
                            fiche=fiche, appel=True,
                            ms=(time.perf_counter() - t0) * 1000,
-                           session=self.session, canal="s29_flux")
+                           session=session, canal="s29_flux")
                 except Exception as exc:                    # noqa: BLE001
                     sys.stderr.write("[s33] trace non ecrite : %s\n" % exc)
                 with VERROU:
-                    ETAT["appels"] += 1
                     ETAT["geles"] += 1
-                yield {"type": "fin", "reponse": ev["texte"], "appel": True,
+                yield {"type": "token", "texte": re2["texte"],
+                       "t": round((time.perf_counter() - t0) * 1000, 1),
+                       "retry": True}
+                yield {"type": "fin", "reponse": re2["texte"], "appel": True,
+                       "archive": True, "echo": True, "appels": 2,
                        "premier_ms": premier_ms,
-                       "premier_token_ms": round(ev["premier_token_s"] * 1000, 1),
-                       "total_ms": round((time.perf_counter() - t0) * 1000, 1),
-                       "archive": True, "tokens_generes": ev["tokens_generes"]}
+                       "total_ms": round((time.perf_counter() - t0) * 1000, 1)}
                 return
             else:
                 yield ev
                 return
 
     # -- le temoin : la meme reponse, d'un bloc (defaut n°9) -------------------
-    def bloc(self, question: str, fiche: str = "") -> dict:
+    def bloc(self, question: str, fiche: str = "",
+             session: str | None = None,
+             forcer_relais: bool = False) -> dict:
         t0 = time.perf_counter()
-        r, ms = self.local(question, fiche)
+        session = session or self.session
+        r, ms = self.local(question, fiche, session,
+                           forcer_relais=forcer_relais)
         if r["origine"] != "REFUS":
             return {"reponse": r["reponse"], "origine": r["origine"],
                     "route": r["route"], "appel": False, "archive": False,
-                    "total_ms": round((time.perf_counter() - t0) * 1000, 1)}
+                    "total_ms": round((time.perf_counter() - t0) * 1000, 1),
+                    "appels": 0, "echo": False}
         if self.prof is None:
             try:
                 tracer(question, "", "REFUS", "refus-sans-professeur", fiche=fiche,
-                       session=self.session, canal="s29_flux",
+                       session=session, canal="s29_flux",
                        ms=(time.perf_counter() - t0) * 1000)
             except Exception as exc:                        # noqa: BLE001
                 sys.stderr.write("[s33] trace non ecrite : %s\n" % exc)
             return {"erreur": "aucun professeur dans ce mode"}
+        analyseur = AnalyseurEcho(SYSTEME_CANAL)
         res = self.prof.generer(SYSTEME_CANAL, "Question : %s\nRéponse :" % question,
-                                self.plafond)
+                                self.plafond, options=OPTIONS_RELAIS)
+        with VERROU:
+            ETAT["appels"] += 1
+        echo = analyseur.analyser(res["texte"])
+        if echo["echo"]:
+            # G1 : marque, non archive, re-question UNE fois (budgete).
+            with VERROU:
+                ETAT["echos"] += 1
+            noter_echo(question, res["texte"], echo, session, 1, "re-questionne")
+            try:
+                res2 = self.prof.generer(SYSTEME_CANAL, reformuler_echo(question),
+                                         self.plafond, options=OPTIONS_RELAIS)
+            except BaseException:                           # noqa: BLE001
+                return {"reponse": "Je ne sais pas.", "origine": "REFUS",
+                        "route": "echo-erreur", "appel": True, "archive": False,
+                        "echo": True, "appels": 1,
+                        "total_ms": round((time.perf_counter() - t0) * 1000, 1)}
+            with VERROU:
+                ETAT["appels"] += 1
+            echo2 = analyseur.analyser(res2.get("texte") or "")
+            if echo2["echo"]:
+                with VERROU:
+                    ETAT["echos"] += 1
+                noter_echo(question, res2["texte"], echo2, session, 2, "refus")
+                return {"reponse": "Je ne sais pas.", "origine": "REFUS",
+                        "route": "echo-refus", "appel": True, "archive": False,
+                        "echo": True, "appels": 2, "refus_echo": True,
+                        "total_ms": round((time.perf_counter() - t0) * 1000, 1)}
+            archiver_relais(question, "", res2["texte"], "relais-apres-echo",
+                            "chat-s29-flux")
+            try:
+                tracer(question, res2["texte"], "RELAIS", "relais-apres-echo",
+                       fiche=fiche, appel=True,
+                       ms=(time.perf_counter() - t0) * 1000,
+                       session=session, canal="s29_flux")
+            except Exception as exc:                        # noqa: BLE001
+                sys.stderr.write("[s33] trace non ecrite : %s\n" % exc)
+            with VERROU:
+                ETAT["geles"] += 1
+            return {"reponse": res2["texte"], "origine": "RELAIS",
+                    "route": "relais-apres-echo", "appel": True, "archive": True,
+                    "echo": True, "appels": 2,
+                    "total_ms": round((time.perf_counter() - t0) * 1000, 1)}
         archiver_relais(question, "", res["texte"], "relais-vivant", "chat-s29-flux")
         try:
             tracer(question, res["texte"], "RELAIS", "relais-vivant", fiche=fiche,
                    appel=True, ms=(time.perf_counter() - t0) * 1000,
-                   session=self.session, canal="s29_flux")
+                   session=session, canal="s29_flux")
         except Exception as exc:                            # noqa: BLE001
             sys.stderr.write("[s33] trace non ecrite : %s\n" % exc)
         with VERROU:
-            ETAT["appels"] += 1
             ETAT["geles"] += 1
         return {"reponse": res["texte"], "origine": "RELAIS", "route": "relais-vivant",
-                "appel": True, "archive": True,
+                "appel": True, "archive": True, "echo": False, "appels": 1,
                 "total_ms": round((time.perf_counter() - t0) * 1000, 1)}
 
 
@@ -700,6 +932,8 @@ PAGE = """<!doctype html><html lang="fr"><head><meta charset="utf-8">
  :root{--bg:#0b0f14;--fg:#e6edf3;--dim:#8b98a5;--ligne:#1e2936;--regle:#58a6ff;
        --triplet:#3fb950;--tete:#bc8cff;--relais:#d29922;--refus:#8b949e;
        --precoce:#2dd4bf;--recul:#ff7b72;
+       /* S33-FIX : la regle de session est locale (bleu clair) ; l'echo est un defaut (rouge) */
+       --reglesession:#79c0ff;--echo:#ff7b72;
        /* le code couleur : vert = devinette, orange = reponse a la devinette */
        --devinette:#2ea043;--avance:#e3a008}
  *{box-sizing:border-box}
@@ -752,6 +986,8 @@ PAGE = """<!doctype html><html lang="fr"><head><meta charset="utf-8">
  .tag.TETE{color:var(--tete);border-color:var(--tete)}
  .tag.RELAIS{color:var(--relais);border-color:var(--relais)}
  .tag.REFUS{color:var(--refus);border-color:var(--refus)}
+ .tag.REGLE-SESSION{color:var(--reglesession);border-color:var(--reglesession)}
+ .tag.ECHO{color:var(--echo);border-color:var(--echo)}
  .tag.route{color:var(--dim);border-color:var(--ligne);text-transform:none;letter-spacing:0}
  .envoyee{color:var(--dim);font-size:11.5px;border-left:2px solid var(--ligne);
           padding-left:10px;margin-bottom:10px}
@@ -807,7 +1043,7 @@ PAGE = """<!doctype html><html lang="fr"><head><meta charset="utf-8">
 </script>
 </head><body>
 <header><h1>NUMENIA <span>· S29-S31 · penser dès le premier mot · la voix et le corps</span></h1>
-<div class="sous">pendant la frappe, Nyra devine la suite de votre phrase (locale, 0 appel,
+<div class="sous">pendant la frappe, Numenia devine la suite de votre phrase (locale, 0 appel,
 aucune réponse) ; la phrase terminée (? ! . ou Entrée) ouvre le robinet du maître (stream,
 1er token mesuré) ; les caractères sortent à la cadence choisie et le canal ne se tait jamais.
 La voix est un organe local (Piper, 0 appel) : les segments partent dès qu'ils sont prêts,
@@ -817,7 +1053,7 @@ la bouche suit le RMS du son réel, et la couleur des yeux dit qui parle.</div><
  <div class="corps" id="corps">
   <canvas id="vrm" width="520" height="600"></canvas>
   <span class="notevrm">corps VRM · avatar.vrm</span>
-  <svg viewBox="0 0 260 300" role="img" aria-label="corps de Nyra : yeux, bouche, liseré">
+  <svg viewBox="0 0 260 300" role="img" aria-label="corps de Numenia : yeux, bouche, liseré">
    <defs>
     <radialGradient id="peau" cx="42%" cy="32%" r="75%">
      <stop offset="0" stop-color="#f8e4d8"/><stop offset="1" stop-color="#e3bfae"/></radialGradient>
@@ -883,6 +1119,8 @@ la bouche suit le RMS du son réel, et la couleur des yeux dit qui parle.</div><
   <span>appels maître : <b id="app">0</b></span>
   <span>reculés : <b id="rec">0</b></span>
   <span>gelés : <b id="gel">0</b></span>
+  <span>règles : <b id="regles">0</b></span>
+  <span>échos : <b id="echo">0</b></span>
   <span>savoir : <b id="sav">—</b></span>
   <span id="mode"></span>
  </div>
@@ -1063,7 +1301,7 @@ async function envoyer() {
 
   if (temoin) {
     setEtat('témoin : le bloc entier');
-    const d = await (await fetch('/api/bloc?q=' + encodeURIComponent(texte))).json();
+    const d = await (await fetch('/api/bloc?q=' + encodeURIComponent(texte) + '&sid=' + SID)).json();
     zone.textContent = d.reponse || d.erreur || ''; zone.classList.add('fini');
     tag(tags, d.origine || 'REFUS'); tag(tags, 'route · ' + (d.route || '—'), 'route');
     tag(tags, 'témoin · bloc', 'route');
@@ -1119,12 +1357,26 @@ async function envoyer() {
         }
         setEtat('écrit');
         m.pousser(ev.texte);
+      } else if (ev.type === 'echo') {
+        // S33-FIX G1 : la reponse est un echo du persona -> elle disparait de
+        // l'ecran, n'est pas archivee, et le maitre est re-questionne une fois.
+        m.vider(); zone.textContent = ''; carte.dataset.premier = '1';
+        tag(tags, 'ÉCHO-DÉFAUT', 'ECHO');
+        tag(tags, 'non archivé · ' + (ev.tentative === 2 ? 'refus' : 're-question'), 'route');
+        couperVoix(genVoix, 'écho · son coupé');
+        setEtat(ev.tentative === 2 ? 'écho refusé · rien n’entre'
+                                   : 'écho détecté · le maître est re-questionné');
       } else if (ev.type === 'fin') {
         m.quandVide(() => {
           zone.classList.add('fini');
-          tag(tags, ev.archive ? 'gelé · archivé' : 'gelé · local', 'route');
+          if (ev.refus_echo) zone.textContent = ev.reponse;   // le refus remplace l'echo
+          tag(tags, ev.echo
+            ? (ev.archive ? 'gelé · archivé après écho' : 'écho refusé · non archivé')
+            : (ev.archive ? 'gelé · archivé' : 'gelé · local'), 'route');
           carte.querySelector('.pied').textContent = 'gelé à ' + Math.round(ev.total_ms) +
-            ' ms · ' + (ev.appel ? '1 appel au maître' : '0 appel') +
+            ' ms · ' + (ev.appels != null ? ev.appels : (ev.appel ? 1 : 0)) +
+            ' appel(s) au maître' +
+            (ev.echo ? ' · écho filtré' : '') +
             (ev.archive ? ' · scribe : archivage après la fin' : ' · rien à archiver');
           setEtat('écoute');
           rafraichir();
@@ -1143,13 +1395,16 @@ async function rafraichir() {
   document.getElementById('app').textContent = d.appels;
   document.getElementById('rec').textContent = d.recules;
   document.getElementById('gel').textContent = d.geles;
+  document.getElementById('regles').textContent = d.regles_actives || 0;
+  document.getElementById('echo').textContent = d.echos || 0;
 }
 /* ---- S31 : la voix (organe local) et le corps (VTuber en couches) ----
    L'ordre des couches est celui du dessin : lueur, corps, visage, cheveux,
    yeux, paupières, bouche, liseré. Seule la bouche est PRIORITAIRE : elle suit
    le RMS du son réellement joué, et elle s'arrête au dernier mot. */
 const COULEURS = {REGLE: '#58a6ff', TRIPLET: '#3fb950', TETE: '#bc8cff',
-                  RELAIS: '#d29922', REFUS: '#8b949e'};
+                  RELAIS: '#d29922', REFUS: '#8b949e',
+                  'REGLE-SESSION': '#79c0ff', ECHO: '#ff7b72'};
 const corps = document.getElementById('corps');
 let AC = null, gain = null, ana = null, tamponRMS = null;
 let genVoix = 0, finPrevue = 0, parle = false, bouche = 0.0, chaine = Promise.resolve();
@@ -1406,6 +1661,7 @@ class Handler(BaseHTTPRequestHandler):
             with VERROU:
                 d = dict(ETAT)
                 d["sessions"] = len(SESSIONS)
+            d["regles_actives"] = compter_regles()["regles"]
             d["voix"] = VOIX_SERVICE.etat()
             d["organe_voix"] = VOIX_ORGANE.etat()
             self._json(d)
@@ -1512,8 +1768,9 @@ class Handler(BaseHTTPRequestHandler):
             if MOTEUR is None:
                 self._sse({"type": "erreur", "erreur": "moteur absent"})
                 return
+            sid = (p.get("sid") or [""])[0].strip() or None
             try:
-                for ev in MOTEUR.flux(q):
+                for ev in MOTEUR.flux(q, session=sid):
                     self._sse(ev)
             except (BrokenPipeError, ConnectionResetError):
                 pass
@@ -1525,7 +1782,8 @@ class Handler(BaseHTTPRequestHandler):
             with VERROU:
                 ETAT["requetes"] += 1
                 ETAT["temoin"] += 1
-            self._json(MOTEUR.bloc(q))
+            sid = (p.get("sid") or [""])[0].strip() or None
+            self._json(MOTEUR.bloc(q, session=sid))
         else:
             self._corps(404, b"absent", "text/plain; charset=utf-8")
 
@@ -1541,15 +1799,28 @@ def main() -> None:
                     help="aucun professeur : le local repond, le reste est refuse")
     ap.add_argument("--phase", default=PHASE,
                     help="phase de la barriere pour le professeur (defaut %s)" % PHASE)
+    ap.add_argument("--candidat", default=None,
+                    help="candidat du relais (defaut : le maitre sortant "
+                         "publie dans data/lab/s25/barriere.json)")
     a = ap.parse_args()
     if a.temoin_seul:
         MOTEUR = Moteur(prof=None)
         print("[flux29] http://127.0.0.1:%d  (local seul, aucun appel possible)" % a.port,
               flush=True)
     else:
-        MOTEUR = Moteur(prof=Prof("C1", phase=a.phase))
-        print("[flux29] http://127.0.0.1:%d  (triplets %d, phase %s)"
-              % (a.port, len(MOTEUR.rapide.triplets), a.phase), flush=True)
+        code = a.candidat
+        if code is None:
+            # le maitre sortant publie dans la barriere est le defaut : un
+            # redemarrage sans flag redonne le meme canal, jamais un autre.
+            try:
+                etat_ = json.loads((ROOT / "data" / "lab" / "s25" / "barriere.json")
+                                   .read_text(encoding="utf-8"))
+                code = etat_["maitre_sortant"]["code"]
+            except Exception:                            # noqa: BLE001
+                code = "C1"
+        MOTEUR = Moteur(prof=Prof(code, phase=a.phase))
+        print("[flux29] http://127.0.0.1:%d  (triplets %d, phase %s, candidat %s)"
+              % (a.port, len(MOTEUR.rapide.triplets), a.phase, code), flush=True)
     srv = ThreadingHTTPServer(("127.0.0.1", a.port), Handler)
     srv.serve_forever()
 
