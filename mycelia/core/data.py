@@ -33,6 +33,7 @@ def encode_documents(
     max_bytes: int | None = None,
     val_fraction: float = 0.02,
     seed: int = 42,
+    progress_every: int = 0,
 ) -> tuple[np.ndarray, np.ndarray, dict]:
     """Encode a local text file to uint16 token arrays.
 
@@ -44,6 +45,12 @@ def encode_documents(
     train_docs = 0
     val_docs = 0
     for index, text in enumerate(_docs(path, max_bytes=max_bytes)):
+        if progress_every and index and index % int(progress_every) == 0:
+            print(
+                f"[encode] {path.name}: {index} documents, "
+                f"{len(train) + len(val)} tokens",
+                flush=True,
+            )
         marker = int(hashlib.sha256(f"{seed}:{index}:{text[:80]}".encode("utf-8")).hexdigest()[:8], 16)
         is_val = (marker / 0xFFFFFFFF) < val_fraction
         ids = tokenizer.encode(text, add_eos=True)
@@ -213,9 +220,17 @@ def build_general(
     tokenizer: CoreTokenizer,
     out_dir: str | Path,
     *,
-    max_bytes_per_source: int = 16_000_000,
+    max_bytes_per_source: int | None = None,
     val_fraction: float = 0.02,
+    progress_every: int = 0,
 ) -> dict:
+    """Tokenize every local source.
+
+    S39 capped each source at 16 MB.  S40's default is ``None``: the whole
+    local corpus is read.  A cap can still be passed explicitly for a smoke
+    test, and the manifest records it so a partial read is never mistaken for
+    the full corpus.
+    """
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     train_parts: list[np.ndarray] = []
@@ -223,7 +238,11 @@ def build_general(
     per_source = []
     for source in sources:
         train, val, meta = encode_documents(
-            Path(source), tokenizer, max_bytes=max_bytes_per_source, val_fraction=val_fraction
+            Path(source),
+            tokenizer,
+            max_bytes=max_bytes_per_source,
+            val_fraction=val_fraction,
+            progress_every=progress_every,
         )
         train_parts.append(train)
         val_parts.append(val)
@@ -241,6 +260,7 @@ def build_general(
         "train_sha256": train_hash,
         "val_sha256": val_hash,
         "max_bytes_per_source": max_bytes_per_source,
+        "reads_full_sources": max_bytes_per_source is None,
         "seed": 42,
     }
     (out_dir / "general_meta.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")

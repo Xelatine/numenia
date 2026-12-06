@@ -1,0 +1,84 @@
+{
+  "schema": "numenia.s40.datasets/1",
+  "general": {
+    "schema": "numenia.s39.tokens/1",
+    "kind": "general corpus, local only",
+    "sources": [
+      {
+        "path": "G:\\mycelia\\data\\corpus_fr.txt",
+        "bytes_read": 24719274,
+        "train_tokens": 5293815,
+        "val_tokens": 102596,
+        "train_docs": 28848,
+        "val_docs": 554,
+        "val_fraction": 0.02,
+        "seed": 42
+      },
+      {
+        "path": "G:\\mycelia\\data\\corpus_gutenberg.txt",
+        "bytes_read": 61360803,
+        "train_tokens": 17238321,
+        "val_tokens": 351706,
+        "train_docs": 894208,
+        "val_docs": 18292,
+        "val_fraction": 0.02,
+        "seed": 42
+      }
+    ],
+    "train_tokens": 22532136,
+    "val_tokens": 454302,
+    "train_sha256": "aeab31f5b2318790d2fd9b18a06e00f4e3547589453984c691ae44db89c2bbff",
+    "val_sha256": "022dd80392fe9beb03c0ec72679561da7d4c184365323b131a713a543ca2f86d",
+    "max_bytes_per_source": null,
+    "reads_full_sources": true,
+    "seed": 42
+  },
+  "identity": {
+    "schema": "numenia.s39.tokens/1",
+    "kind": "identity corpus, local only",
+    "source": "G:\\mycelia\\data\\lab\\s40\\core\\identity_corpus.txt",
+    "tokens": 220688,
+    "sha256": "a8fdf7b60a462e5dc24f4d7da491c02bc3ec86586512b5a5d4a2669a771c9416"
+  },
+  "sources": [
+    {
+      "path": "data\\corpus_fr.txt",
+      "bytes": 24719274,
+      "sha256": "6b73d605171672943a2525a946fef6682aa0e9f47ceccdc86d8a4c78bd2d739f"
+    },
+    {
+      "path": "data\\corpus_gutenberg.txt",
+      "bytes": 61360803,
+      "sha256": "a6ff85543c0c3f58ca18f7aca0ec127fda899abdd62087273cc929f7de5e66e6"
+    }
+  ],
+  "total_source_bytes": 86080077,
+  "full_read": true,
+  "tokenizer": {
+    "path": "data\\lab\\s40\\core\\tokenizer.json",
+    "sha256": "7266cfc3b97904171a79f560bff3bde91aef3b81645665ce51d5d2824c477410",
+    "vocab_size": 8192,
+    "reused_from_s39": true
+  },
+  "machine": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "cpu_count": 16,
+    "ram_gb": 33.55,
+    "cuda": true,
+    "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+    "vram_gb": 8.59,
+    "torch": "2.14.0+cu126",
+    "chosen": {
+      "n_layers": 8,
+      "d_model": 384,
+      "n_heads": 6,
+      "context": 256,
+      "vocab_size": 8192
+    },
+    "rationale": "8 couches / 384 / 6 têtes : tient en bf16 avec marge sur 8 Go.",
+    "notes": []
+  },
+  "weights_downloaded_bytes": 0,
+  "downloaded_bytes": 0
+}
