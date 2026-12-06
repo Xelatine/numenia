@@ -3,7 +3,7 @@
   "test": "T38-7",
   "titre": "Jamais de fusion sans verdict",
   "juge": "proposition sans verdict, verdict invalide refusé, verdict non -> 0 transfert",
-  "quand": "2026-12-06T01:38:20",
+  "quand": "2026-12-06T01:39:48",
   "graine": 42,
   "plancher_1418": {
     "n": 1418,
@@ -12,40 +12,40 @@
     "pertes": []
   },
   "proposition": {
-    "session_id": "20261206T003819-001",
+    "session_id": "20261206T003947-001",
     "delta": 3,
     "connexions": [
       {
-        "id": "conv:20261206T003819-001:1",
+        "id": "conv:20261206T003947-001:1",
         "subject": "commanditaire",
         "relation": "nom",
         "value": "Alex",
         "question": "comment s'appelle commanditaire ?",
         "label": "appris en conversation du 2026-12-06, avec le commanditaire, sujet : commanditaire",
-        "origin": "conversation du 2026-12-06 (session 20261206T003819-001)",
-        "created_at": "2026-12-06T00:38:19+00:00",
+        "origin": "conversation du 2026-12-06 (session 20261206T003947-001)",
+        "created_at": "2026-12-06T00:39:47+00:00",
         "kind": "conversation"
       },
       {
-        "id": "conv:20261206T003819-001:2",
+        "id": "conv:20261206T003947-001:2",
         "subject": "chat",
         "relation": "nom",
         "value": "Fermion",
         "question": "comment s'appelle chat ?",
         "label": "appris en conversation du 2026-12-06, avec le commanditaire, sujet : chat",
-        "origin": "conversation du 2026-12-06 (session 20261206T003819-001)",
-        "created_at": "2026-12-06T00:38:19+00:00",
+        "origin": "conversation du 2026-12-06 (session 20261206T003947-001)",
+        "created_at": "2026-12-06T00:39:47+00:00",
         "kind": "conversation"
       },
       {
-        "id": "conv:20261206T003819-001:3",
+        "id": "conv:20261206T003947-001:3",
         "subject": "commanditaire",
         "relation": "couleur préférée",
         "value": "le bleu",
         "question": "quelle est ma couleur préférée ?",
         "label": "appris en conversation du 2026-12-06, avec le commanditaire, sujet : commanditaire",
-        "origin": "conversation du 2026-12-06 (session 20261206T003819-001)",
-        "created_at": "2026-12-06T00:38:19+00:00",
+        "origin": "conversation du 2026-12-06 (session 20261206T003947-001)",
+        "created_at": "2026-12-06T00:39:47+00:00",
         "kind": "conversation"
       }
     ],
@@ -67,7 +67,7 @@
         "justes": 3,
         "detail": [
           {
-            "id": "conv:20261206T003819-001:1",
+            "id": "conv:20261206T003947-001:1",
             "attendu": "Alex",
             "obtenu": "Alex",
             "meme_connexion": true,
@@ -75,7 +75,7 @@
             "ok": true
           },
           {
-            "id": "conv:20261206T003819-001:2",
+            "id": "conv:20261206T003947-001:2",
             "attendu": "Fermion",
             "obtenu": "Fermion",
             "meme_connexion": true,
@@ -83,7 +83,7 @@
             "ok": true
           },
           {
-            "id": "conv:20261206T003819-001:3",
+            "id": "conv:20261206T003947-001:3",
             "attendu": "le bleu",
             "obtenu": "le bleu",
             "meme_connexion": true,
@@ -95,7 +95,7 @@
       "identite_intacte": true,
       "base_intacte_avant_transfert": true,
       "delta_dans_la_limite": true,
-      "duree_ms": 30.654,
+      "duree_ms": 27.765,
       "tenu": true
     },
     "verdict_requis": "oui/non explicite du commanditaire",
@@ -108,15 +108,15 @@
   ],
   "verdict_invalide_leve": true,
   "entree_non": {
-    "id": "fusion:20261206T003819-001",
-    "date": "2026-12-06T00:38:20+00:00",
-    "session_id": "20261206T003819-001",
+    "id": "fusion:20261206T003947-001",
+    "date": "2026-12-06T00:39:47+00:00",
+    "session_id": "20261206T003947-001",
     "verdict_commanditaire": "non",
     "note": "",
     "delta_propose": 3,
     "budget": {
       "declare_ms": 2000,
-      "mesure_ms": 41.25,
+      "mesure_ms": 41.315,
       "regle": "budget par entrée ; aucun agrégat"
     },
     "statut": "refusee_par_commanditaire",
@@ -141,7 +141,7 @@
         "justes": 3,
         "detail": [
           {
-            "id": "conv:20261206T003819-001:1",
+            "id": "conv:20261206T003947-001:1",
             "attendu": "Alex",
             "obtenu": "Alex",
             "meme_connexion": true,
@@ -149,7 +149,7 @@
             "ok": true
           },
           {
-            "id": "conv:20261206T003819-001:2",
+            "id": "conv:20261206T003947-001:2",
             "attendu": "Fermion",
             "obtenu": "Fermion",
             "meme_connexion": true,
@@ -157,7 +157,7 @@
             "ok": true
           },
           {
-            "id": "conv:20261206T003819-001:3",
+            "id": "conv:20261206T003947-001:3",
             "attendu": "le bleu",
             "obtenu": "le bleu",
             "meme_connexion": true,
@@ -169,21 +169,21 @@
       "identite_intacte": true,
       "base_intacte_avant_transfert": true,
       "delta_dans_la_limite": true,
-      "duree_ms": 23.518,
+      "duree_ms": 22.53,
       "tenu": true
     }
   },
   "journal": [
     {
-      "id": "fusion:20261206T003819-001",
-      "date": "2026-12-06T00:38:20+00:00",
-      "session_id": "20261206T003819-001",
+      "id": "fusion:20261206T003947-001",
+      "date": "2026-12-06T00:39:47+00:00",
+      "session_id": "20261206T003947-001",
       "verdict_commanditaire": "non",
       "note": "",
       "delta_propose": 3,
       "budget": {
         "declare_ms": 2000,
-        "mesure_ms": 41.25,
+        "mesure_ms": 41.315,
         "regle": "budget par entrée ; aucun agrégat"
       },
       "statut": "refusee_par_commanditaire",
@@ -208,7 +208,7 @@
           "justes": 3,
           "detail": [
             {
-              "id": "conv:20261206T003819-001:1",
+              "id": "conv:20261206T003947-001:1",
               "attendu": "Alex",
               "obtenu": "Alex",
               "meme_connexion": true,
@@ -216,7 +216,7 @@
               "ok": true
             },
             {
-              "id": "conv:20261206T003819-001:2",
+              "id": "conv:20261206T003947-001:2",
               "attendu": "Fermion",
               "obtenu": "Fermion",
               "meme_connexion": true,
@@ -224,7 +224,7 @@
               "ok": true
             },
             {
-              "id": "conv:20261206T003819-001:3",
+              "id": "conv:20261206T003947-001:3",
               "attendu": "le bleu",
               "obtenu": "le bleu",
               "meme_connexion": true,
@@ -236,7 +236,7 @@
         "identite_intacte": true,
         "base_intacte_avant_transfert": true,
         "delta_dans_la_limite": true,
-        "duree_ms": 23.518,
+        "duree_ms": 22.53,
         "tenu": true
       }
     }
@@ -244,7 +244,7 @@
   "verdict": "FERME",
   "raison": "aucune fusion sans oui explicite ; verdict invalide refusé",
   "budget_mesure": {
-    "secondes": 0.883,
+    "secondes": 0.849,
     "pas": 0,
     "parametres": 0,
     "telecharges_octets": 0

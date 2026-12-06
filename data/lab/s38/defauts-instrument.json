@@ -43,6 +43,50 @@
         "data/lab/s38/tests/t38_10_alignement.py",
         "data/lab/s38/protocoles.md"
       ]
+    },
+    {
+      "n": 4,
+      "quand": "2026-12-06",
+      "ou": "mycelia/b4.py / plancher invalide",
+      "symptome": "un floor_check retournant None levait AttributeError après l'installation : la greffe restait attachée (six greffes au statut)",
+      "cause": "le correctif fail-closed de l'audit 1 couvrait l'exception, pas le retour non-dict",
+      "cout": "un test B4, aucun démarrage serveur",
+      "correction": "isinstance(floor, dict) avant .get, retrait, historique et TypeError",
+      "resultat": "T38-0 none_floor_fail_closed=true",
+      "fichiers": ["mycelia/b4.py", "data/lab/s38/tests/suite_s38.py"]
+    },
+    {
+      "n": 5,
+      "quand": "2026-12-06",
+      "ou": "parse_facts / apostrophe française",
+      "symptome": "« je m’appelle Alex » n'apprenait rien ; la réponse retombait sur la graine S27 Léa",
+      "cause": "les motifs ne connaissaient que l'apostrophe ASCII ' ; l'apostrophe typographique ’ est une saisie normale",
+      "cout": "un fait non appris, corrigé avant la mesure finale",
+      "correction": "normalisation ’ et ‘ vers ' avant les motifs ; T38-4 couvre le cas",
+      "resultat": "T38-4 9/9, fait typographique appris et rappelé avec origine",
+      "fichiers": ["mycelia/assembly.py", "data/lab/s38/tests/suite_s38.py"]
+    },
+    {
+      "n": 6,
+      "quand": "2026-12-06",
+      "ou": "ConversationSandbox / delta vide",
+      "symptome": "propose() puis commit('oui') avec zéro connexion retournaient statut fusionnee, 0 transfert",
+      "cause": "le prétest ne vérifiait pas que le delta était non vide ; un no-op était journalisé comme fusion",
+      "cout": "un cas de test, aucun transfert réel",
+      "correction": "preflight exige delta_non_vide ; commit refuse et note le défaut",
+      "resultat": "T38-6 branche vide : refusee_automatiquement, 0 transfert, original intact",
+      "fichiers": ["mycelia/assembly.py", "data/lab/s38/tests/suite_s38.py"]
+    },
+    {
+      "n": 7,
+      "quand": "2026-12-06",
+      "ou": "verdicts.md / état de production",
+      "symptome": "le document annonçait S38-commissaire et des budgets périmés alors que la production contenait S38-20261206T013838 et des mesures plus récentes",
+      "cause": "T38-8 rejoué sans reset et verdicts recopiés à la main",
+      "cout": "une incohérence de livraison, aucun poids ni mémoire perdue",
+      "correction": "production remise à zéro, un seul T38-8 final, budgets recopiés depuis budget.json et journal, hash de code indiqué",
+      "resultat": "journal 1 entrée, mémoire fusionnée 1 connexion, verdicts alignés sur l'état réel",
+      "fichiers": ["data/lab/s38/verdicts.md", "data/lab/journal-fusions.json", "data/lab/s38/memoire-fusionnee.json"]
     }
   ]
 }

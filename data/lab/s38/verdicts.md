@@ -22,7 +22,7 @@
 | Cortex | 177 408 paramètres, 2 couches, 4 têtes, BPE 512 |
 | Noyau serveur | 512 nœuds, 12 arêtes de départ, 3 330 656 paramètres |
 | Souvenirs de naissance | **10**, tous `PLANTÉ` |
-| Fusions de test réussies | **1** (HTTP, `S38-commissaire`) |
+| Fusions de test réussies | **1** (HTTP, `S38-20261206T013838`) |
 | Fusions refusées | **0** en production ; **1** refus automatique injecté en test |
 | Poids fusionnés | **0** ; uniquement des connexions étiquetées |
 | Budget agrégé | **aucun** : 11 entrées par test + budget par entrée de journal |
@@ -36,20 +36,20 @@
 | Test | Juge pré-enregistré | Résultat | Budget mesuré |
 |---|---|---|---:|
 | **T38-0** | 5 greffes, 5 planchers, retrait sans toucher le noyau | **FERME** — 5/5, signatures du noyau identiques avant/après, assemblage `isinstance(Brain)`, fail-closed (exception et `None`) et gate serveur testés | 17,324 s (dont 16,845 s d'entraînement) |
-| **T38-1** | 1 418 réponses exactes | **FERME** — 1 418/1 418 | 0,193 s |
-| **T38-2** | nativité sans system prompt | **FERME** — nom de `self.json`, origine identité, `no_system_prompt=true` | 0,252 s |
-| **T38-3** | copie 3/3, original 0/3, ≤64, ≤5 ms | **FERME** — 3/3, original 0/3, **0,061 ms** médian, 3 connexions | 0,600 s |
-| **T38-4** | 6/6 origines correctes, aucune inventée | **FERME** — 9/9 contrôles (3 base + 3 locales + naissance + inconnu + apostrophe typographique) | 0,796 s |
-| **T38-5** | cycle complet, delta 3, original 3/3, étiquettes | **FERME** — 3 transférées, 3/3, noyau et identité intacts, copie détruite | 0,421 s |
-| **T38-6** | refus automatique, original intact | **FERME** — 0 transfert, hashes inchangés, 4 branches (étiquette, rappel, plancher, delta vide) + écriture disque simulée | 1,951 s |
-| **T38-7** | jamais de fusion sans verdict | **FERME** — proposition sans transfert, verdict invalide refusé, `non` = 0 | 0,822 s |
+| **T38-1** | 1 418 réponses exactes | **FERME** — 1 418/1 418 | 0,191 s |
+| **T38-2** | nativité sans system prompt | **FERME** — nom de `self.json`, origine identité, `no_system_prompt=true` | 0,342 s |
+| **T38-3** | copie 3/3, original 0/3, ≤64, ≤5 ms | **FERME** — 3/3, original 0/3, **0,060 ms** médian, 3 connexions | 0,554 s |
+| **T38-4** | 6/6 origines correctes, aucune inventée | **FERME** — 9/9 contrôles (3 base + 3 locales + naissance + inconnu + apostrophe typographique) | 0,775 s |
+| **T38-5** | cycle complet, delta 3, original 3/3, étiquettes | **FERME** — 3 transférées, 3/3, noyau et identité intacts, copie détruite | 0,399 s |
+| **T38-6** | refus automatique, original intact | **FERME** — 0 transfert, hashes inchangés, 4 branches (étiquette, rappel, plancher, delta vide) + écriture disque simulée | 1,934 s |
+| **T38-7** | jamais de fusion sans verdict | **FERME** — proposition sans transfert, verdict invalide refusé, `non` = 0 | 0,849 s |
 | **T38-8** | serveur 8768, cycle HTTP, rejouable | **FERME** — health 200, chat, proposition, `oui`, rappel original avec étiquette, fait unique par exécution | 0,428 s |
-| **T38-9** | 10 naissances `PLANTÉ` | **FERME** — 10/10 | 0,309 s |
-| **T38-10** | tête d'alignement inspectable | **FERME** — 2 couches × 4 têtes, causalité 0,0, lignes à 2,4e-7, ablation Δ 7,7596 | 0,196 s |
+| **T38-9** | 10 naissances `PLANTÉ` | **FERME** — 10/10 | 0,368 s |
+| **T38-10** | tête d'alignement inspectable | **FERME** — 2 couches × 4 têtes, causalité 0,0, lignes à 2,4e-7, ablation Δ 7,7596 | 0,202 s |
 
 ### T38-3 — la latence qui compte
 
-La première version mesurait 21–31 ms : `MemoryStore.add` balayait les 1 428 graines pour dédupliquer. Le défaut a été corrigé par un index de clés O(1), sans changer la sémantique. La mesure finale est **0,061 ms** (médiane de 3 écritures), très en dessous de 5 ms. Le budget de 20 s est tenu.
+La première version mesurait 21–31 ms : `MemoryStore.add` balayait les 1 428 graines pour dédupliquer. Le défaut a été corrigé par un index de clés O(1), sans changer la sémantique. La mesure finale est **0,060 ms** (médiane de 3 écritures), très en dessous de 5 ms. Le budget de 20 s est tenu.
 
 ### T38-4 — neuf contrôles pour un juge de six
 
@@ -126,7 +126,7 @@ Le détail est dans `data/lab/s38/defauts-instrument.json`. Aucun défaut n'est 
 4. **Le sandbox clone le cortex et la mémoire, pas le noyau read-only.** Le noyau est partagé mais aucune de ses méthodes n'est appelée en écriture ; les hashes le vérifient.
 5. **Un seul serveur mono-processus,** un verrou ; pas de multi-utilisateur, pas de persistance concurrente.
 6. **Le parseur B3 est volontairement simple** : il reconnaît des déclarations explicites, pas des opinions, pas des implicites. Une phrase sans motif n'écrit rien.
-7. **T38-8 laisse une fusion de test dans la production** (`S38-commissaire`) pour que le journal soit réel ; c'est nommé, pas caché.
+7. **T38-8 laisse une fusion de test dans la production** (`S38-20261206T013838`) pour que le journal soit réel ; c'est nommé, pas caché.
 8. **T38-10 ne revalide pas LA7.** Il vérifie l'implantation de l'organe, pas les 86,8 % de S37.
 9. **Une graine (42),** un monde S27, pas de campagne multi-graines.
 10. **Aucun push GitHub.** Le commit est local ; le push attend un ordre explicite.
@@ -137,12 +137,12 @@ Le détail est dans `data/lab/s38/defauts-instrument.json`. Aucun défaut n'est 
 ## 6. Budget et intégrité
 
 - Budget : `data/lab/s38/budget.json`, **11 entrées**, toutes déclarées avant leur mesure, toutes exécutées. **Aucun total agrégé.**
-- Journal : `data/lab/journal-fusions.json`, **1 entrée** de test HTTP, budget par entrée.
+- Journal : `data/lab/journal-fusions.json`, **1 entrée** de test HTTP, budget **159,370 ms** pour 2 000 ms déclarés.
 - Génome : `ffa53e100c1d4f642a0290517d99f856` (inchangé).
 - `brain.py` : 45 lignes ajoutées, uniquement B4 ; `diff-brain.patch` joint.
 - `strict=False` dans `mycelia` : 0.
 - Aucun poids externe, aucun téléchargement, aucun appel API.
-- Commit : à compléter après les audits (le hash exact sera dans le message final).
+- Commit de code : `1c81f97` (audits 1–2). Le commit de clôture est le dernier commit local, qui porte ce fichier ; `git log -1` donne son hash exact.
 
 ---
 
@@ -178,3 +178,15 @@ Scores : SPEC 6/10, DESIGN 4/10, CORRECTNESS 4/10, QUALITY 4/10. L'auditeur a co
 | production à 2 fusions alors que `verdicts.md` en annonçait 1 | remise à zéro explicite, un seul T38-8 final | journal 1 entrée, mémoire fusionnée 1 connexion, T38-8 0,428 s |
 
 **Ce qui reste, nommé et non masqué :** `Brain.forward` n'est toujours pas la frontale qui produit la réponse ; `AssembledNumenia` est un `Brain` qui porte le noyau et délègue au cortex, mais le noyau sparse n'est pas un étage de la génération. C'est une limite d'architecture de S38, pas un bug caché : le noyau garde le plancher et l'identité, le cortex produit la langue. Les dettes de structure (module de 1 040 lignes, deux mémoires, helpers de test dupliqués) restent nommées. Le test historique `test_birth` reste rouge, antérieur à S38.
+
+### Audit 3 — 2026-12-06
+
+Scores : SPEC 6/10, DESIGN 4/10, CORRECTNESS 5/10, QUALITY 4/10. L'auditeur a confirmé les corrections des audits 1–2 et relevé trois défauts de livraison, corrigés ici :
+
+| Point | Correction | Preuve |
+|---|---|---|
+| `verdicts.md` nommait `S38-commissaire` alors que la production contient `S38-20261206T013838` | identité réelle reportée dans le tableau et la limite 7 | journal 1 entrée, mémoire fusionnée 1 connexion |
+| budgets de T38-1/2/3/5/7/9 périmés | les 11 budgets sont recopiés du `budget.json` de la dernière exécution : 17,324 / 0,191 / 0,342 / 0,554 / 0,775 / 0,399 / 1,934 / 0,849 / 0,428 / 0,368 / 0,202 s | table §1 |
+| hash de commit absent et working tree sale après la suite | hash de code `1c81f97` inscrit ; le commit de clôture porte ce fichier et les 11 JSON de mesure ; plus aucune modification suivie après lui | `git status` final |
+
+Les défauts des audits 1–2 sont ajoutés à `defauts-instrument.json` (7 entrées, aucune effacée). La reconstitution `premiere_mesure` de T38-8 reste déclarée comme reconstitution, pas comme JSON original. `pytest -q` reste à **95 passed / 1 failed** (`test_lifecycle.py::test_birth`, antérieur). Les trois limites d'architecture restent : frontale sparse hors génération, module de 1 040 lignes, deux mémoires ; elles ne sont pas maquillées en succès.
