@@ -212,12 +212,15 @@ class AssembledCortex(nn.Module):
                 next_id = int(torch.multinomial(kept, 1, generator=generator))
             ids.append(next_id)
             if observer is not None:
-                observer.on_cortex_step(
-                    len(ids) - len(prompt_ids) - 1,
-                    next_id,
-                    weights,
-                    min(len(ids) - 1, len(window)),
-                )
+                try:
+                    observer.on_cortex_step(
+                        len(ids) - len(prompt_ids) - 1,
+                        next_id,
+                        weights,
+                    )
+                except Exception:
+                    # Une observation ne casse jamais une réponse.
+                    observer = None
             if next_id in stop:
                 break
         return ids

@@ -482,21 +482,28 @@ class ConversationSandbox:
             "limite": MAX_LOCAL_EDGES,
         }
 
+    def _notify(self, method: str, *args, **kwargs):
+        """Observation fail-open : une sonde qui casse est détachée, la réponse continue."""
+        observer = getattr(self.engine, "observer", None)
+        if observer is None:
+            return None
+        try:
+            return getattr(observer, method)(*args, **kwargs)
+        except Exception:
+            self.engine.observer = None
+            return None
+
     def ask(self, text: str) -> dict:
         """Réponse avec son origine ; une réponse = un snapshot si la sonde est là."""
         self._ensure_active()
         clean = " ".join(str(text).split())
-        observer = getattr(self.engine, "observer", None)
-        if observer is not None:
-            observer.begin(clean, self.session_id, self)
+        self._notify("begin", clean, self.session_id, self)
         try:
             result = self._ask_core(clean)
         except BaseException:
-            if observer is not None:
-                observer.abort()
+            self._notify("abort")
             raise
-        if observer is not None:
-            observer.finish(result)
+        self._notify("finish", result)
         return result
 
     def _ask_core(self, text: str) -> dict:
@@ -505,8 +512,7 @@ class ConversationSandbox:
         clean = " ".join(str(text).split())
         observer = getattr(self.engine, "observer", None)
         if not clean:
-            if observer is not None:
-                observer.stage("sortie", "question vide")
+            self._notify("stage", "sortie", "question vide")
             return {
                 "answer": "question vide",
                 "origin": "refus",
@@ -514,9 +520,8 @@ class ConversationSandbox:
                 "latency_ms": (time.perf_counter() - started) * 1000.0,
             }
         if re.search(r"\bqui es tu\b|\bton nom\b|\bcomment tu t appelles\b", normalize(clean)):
-            if observer is not None:
-                observer.identity((time.perf_counter() - started) * 1000.0)
-                observer.stage("sortie", "réponse identité")
+            self._notify("identity", (time.perf_counter() - started) * 1000.0)
+            self._notify("stage", "sortie", "réponse identité")
             return {
                 "answer": self.engine.native_identity(),
                 "origin": "identité (self.json, aucun system prompt)",
@@ -533,14 +538,14 @@ class ConversationSandbox:
         hit = self.local.query(
             clean, minimum=0.42, only_kinds=("conversation",), trace=trace, trace_stats=trace_stats
         )
-        if observer is not None:
-            observer.memory_scan(
-                trace,
-                hit,
-                "conversation",
-                (time.perf_counter() - query_started) * 1000.0,
-                scanned=int((trace_stats or {}).get("n", 0)),
-            )
+        self._notify(
+            "memory_scan",
+            trace,
+            hit,
+            "conversation",
+            (time.perf_counter() - query_started) * 1000.0,
+            scanned=int((trace_stats or {}).get("n", 0)),
+        )
         if hit is None:
             trace_base: list[tuple[str, float]] | None = [] if observer is not None else None
             stats_base: dict | None = {} if observer is not None else None
@@ -552,18 +557,17 @@ class ConversationSandbox:
                 trace=trace_base,
                 trace_stats=stats_base,
             )
-            if observer is not None:
-                observer.memory_scan(
-                    trace_base,
-                    hit,
-                    "base",
-                    (time.perf_counter() - query_started) * 1000.0,
-                    scanned=int((stats_base or {}).get("n", 0)),
-                )
+            self._notify(
+                "memory_scan",
+                trace_base,
+                hit,
+                "base",
+                (time.perf_counter() - query_started) * 1000.0,
+                scanned=int((stats_base or {}).get("n", 0)),
+            )
         if hit is not None:
-            if observer is not None:
-                observer.memory_winner(hit)
-                observer.stage("sortie", "réponse mémoire", detail=hit.edge.id)
+            self._notify("memory_winner", hit)
+            self._notify("stage", "sortie", "réponse mémoire", detail=hit.edge.id)
             return {
                 "answer": hit.answer,
                 "origin": hit.origin,
@@ -594,8 +598,7 @@ class ConversationSandbox:
         encode_ms = (time.perf_counter() - encode_started) * 1000.0
         if not ids:
             return ""
-        if observer is not None:
-            observer.tokenise(len(ids), encode_ms)
+        self._notify("tokenise", len(ids), encode_ms)
         with torch.no_grad():
             output = self.cortex.generate(
                 ids,
@@ -606,8 +609,7 @@ class ConversationSandbox:
                 observer=observer,
             )
         generated = output[len(ids) :]
-        if observer is not None:
-            observer.stage("sortie", "réponse cortex", detail={"tokens": len(generated)})
+        self._notify("stage", "sortie", "réponse cortex", detail={"tokens": len(generated)})
         decoded = self.engine.tokenizer.decode(generated).strip()
         decoded = decoded.split("\n", 1)[0].strip()
         return decoded[:240]

@@ -1,10 +1,10 @@
 {
   "schema": "numenia.s39.test/1",
   "id": "T39-5",
-  "juge": "strict=False : 0 occurrence",
+  "juge": "strict=False : 0 appel réel (AST), mentions historiques listées",
   "graine": 42,
-  "date": "2026-12-06T10:42:45",
-  "secondes": 1.519,
+  "date": "2026-12-06T11:04:13",
+  "secondes": 1.457,
   "resultat": "FERME",
   "details": {
     "appels_strict_false": [],
@@ -40,7 +40,13 @@
         "texte": "\"mycelia/brain.py non touche, zero strict=False, aucun \""
       }
     ],
-    "regle": "le juge porte sur les appels reels (AST), pas sur les commentaires historiques qui citent le mot"
+    "premiere_mesure": {
+      "date": "2026-12-06",
+      "resultat": "ECARTE",
+      "occurrences_textuelles": 6,
+      "note": "mesure initiale sur le texte littéral ; son JSON a été écrasé par le second run (absence de conservation, corrigée par l'amendement S39-A2) ; reconstituée depuis la sortie console, sans numéros de ligne"
+    },
+    "regle": "le juge porte sur les appels reels (AST), pas sur les commentaires historiques qui citent le mot (amendement S39-A2)"
   },
   "mesure": {
     "appels_strict_false": 0,

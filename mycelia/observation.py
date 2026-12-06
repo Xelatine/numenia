@@ -23,7 +23,9 @@ from __future__ import annotations
 
 import colorsys
 import hashlib
+import os
 import queue
+import re
 import threading
 import time
 from collections import deque
@@ -103,6 +105,12 @@ class OriginPalette:
         return [dict(item) for item in self.entries]
 
 
+def fusion_key(edge: Any) -> str:
+    """Une clé de couleur par fusion réelle, lue dans l'étiquette d'origine."""
+    match = re.search(r"session ([^)]+)", str(getattr(edge, "origin", "") or ""))
+    return "fusion:" + match.group(1).strip() if match else "fused"
+
+
 def category_for_edge(edge: Any, *, production: bool) -> str:
     """Catégorie d'origine d'une connexion, lue dans la matière (loi 9)."""
     kind = getattr(edge, "kind", "")
@@ -111,7 +119,7 @@ def category_for_edge(edge: Any, *, production: bool) -> str:
     if kind == "birth":
         return "birth"
     if kind == "conversation":
-        return "fused" if production else "session"
+        return fusion_key(edge) if production else "session"
     origin = str(getattr(edge, "origin", "") or "")
     if origin.startswith("monde S27"):
         return "s27"
@@ -196,12 +204,14 @@ class ObservationProbe:
 
     def __init__(self, engine: Any | None = None, history: int = MAX_HISTORY) -> None:
         self.engine = engine
+        self.run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S") + f"-{os.getpid()}"
         self.palette = OriginPalette()
         self._history: deque[dict] = deque(maxlen=int(history))
         self._subscribers: set[queue.Queue] = set()
         self._lock = threading.RLock()
         self._seq = 0
         self._answer: dict | None = None
+        self._zones_cache: list[dict] | None = None
         if engine is not None:
             self.attach(engine)
 
@@ -220,6 +230,7 @@ class ObservationProbe:
         with self._lock:
             self._answer = {
                 "t0": time.perf_counter(),
+                "live_id": f"{self.run_id}:{session_id}:{int(time.time() * 1000)}",
                 "question": str(question),
                 "session_id": str(session_id),
                 "sandbox": sandbox,
@@ -247,8 +258,21 @@ class ObservationProbe:
         if answer is not None:
             answer["overhead_ms"] += (time.perf_counter() - started) * 1000.0
 
+    def _broadcast(self, payload: dict) -> None:
+        for subscriber in list(self._subscribers):
+            try:
+                subscriber.put_nowait(payload)
+            except queue.Full:
+                try:
+                    subscriber.get_nowait()
+                except queue.Empty:
+                    pass
+                try:
+                    subscriber.put_nowait(payload)
+                except queue.Full:
+                    pass
+
     def stage(self, zone: str, label: str, detail: Any = None, **extra) -> dict:
-        started = time.perf_counter()
         answer = self._ensure()
         step = {
             "i": len(answer["stages"]),
@@ -259,7 +283,15 @@ class ObservationProbe:
         }
         step.update(extra)
         answer["stages"].append(step)
-        self._mark(started)
+        self._broadcast(
+            {
+                "kind": "stage",
+                "run_id": self.run_id,
+                "live_id": answer["live_id"],
+                "session_id": answer["session_id"],
+                "stage": step,
+            }
+        )
         return step
 
     def tokenise(self, n_tokens: int, ms: float) -> None:
@@ -312,7 +344,7 @@ class ObservationProbe:
         answer["identity"] = True
         self.stage("identite", "identité native", detail={"ms": round(ms, 3)})
 
-    def on_cortex_step(self, step: int, token: int, weights: Any, prompt_len: int) -> None:
+    def on_cortex_step(self, step: int, token: int, weights: Any) -> None:
         """Lit les masses d'attention du forward réel, sans refaire de forward."""
         if self.cortex_sample > 1 and int(step) % int(self.cortex_sample) != 0:
             return
@@ -379,8 +411,14 @@ class ObservationProbe:
                 if edge is None:
                     continue
                 production = edge_id in base_ids
-                category = category_for_edge(edge, production=production)
-                self.palette.ensure(category, edge.origin if category.startswith("conversation") else None)
+                if production and edge.kind == "conversation":
+                    # La carte donne déjà l'orange à la première fusion et une
+                    # clé propre aux suivantes ; le snapshot n'a pas à dupliquer
+                    # cette origine dans la palette.
+                    category = "fused"
+                    self.palette.ensure("fused")
+                else:
+                    category = category_for_edge(edge, production=production)
                 memory_active.append([edge_id, round(float(score), 4)])
                 if not production:
                     session_edges.append(
@@ -407,14 +445,37 @@ class ObservationProbe:
                         for head_index, focus in enumerate(focus_values):
                             key = f"L{layer_index}.H{head_index}"
                             sums.setdefault(key, []).append(float(focus))
+                if self._zones_cache is None and self.engine is not None:
+                    self._zones_cache = build_zones(self.engine.cortex)
+                static_by_id = {zone["id"]: zone for zone in (self._zones_cache or [])}
                 for zone_key, values in sums.items():
+                    meta = static_by_id.get(zone_key, {})
                     zones[zone_key] = {
                         "focus": round(sum(values) / len(values), 6),
                         "steps": len(values),
+                        "params": int(meta.get("params", 0)),
+                        "actifs": int(meta.get("params", 0)),
                     }
+                # Le cortex est dense : embeddings, MLP, tête de lecture ont
+                # participé à chaque pas.  On publie leur compteur réel.
+                for zone in self._zones_cache or []:
+                    if zone["group"] not in ("embed", "mlp", "norm", "head"):
+                        continue
+                    zones.setdefault(
+                        zone["id"],
+                        {
+                            "focus": None,
+                            "steps": len(steps),
+                            "params": int(zone["params"]),
+                            "actifs": int(zone["params"]),
+                        },
+                    )
             self._seq += 1
             snapshot = {
                 "schema": "numenia.s39.snapshot/1",
+                "kind": "answer",
+                "run_id": self.run_id,
+                "live_id": answer["live_id"],
                 "seq": int(self._seq),
                 "answer_id": f"S39-{self._seq:05d}",
                 "ts": _now_iso(),
@@ -439,23 +500,12 @@ class ObservationProbe:
                 "palette": self.palette.to_list(),
             }
             self._history.append(snapshot)
-            for subscriber in list(self._subscribers):
-                try:
-                    subscriber.put_nowait(snapshot)
-                except queue.Full:
-                    try:
-                        subscriber.get_nowait()
-                    except queue.Empty:
-                        pass
-                    try:
-                        subscriber.put_nowait(snapshot)
-                    except queue.Full:
-                        pass
+            self._broadcast(snapshot)
             return snapshot
 
     # -- diffusion -------------------------------------------------------
     def subscribe(self) -> queue.Queue:
-        channel: queue.Queue = queue.Queue(maxsize=16)
+        channel: queue.Queue = queue.Queue(maxsize=64)
         with self._lock:
             self._subscribers.add(channel)
         return channel
@@ -493,9 +543,16 @@ class ObservationProbe:
                         "journal_id": entry.get("id"),
                     }
         memory: list[dict] = []
+        fused_first = True
         for edge in target.base_store.edges:
-            category = category_for_edge(edge, production=True)
-            self.palette.ensure(category, edge.origin if category.startswith("conversation") else None)
+            if edge.kind == "conversation":
+                # La première fusion garde l'orange historique ; les suivantes
+                # reçoivent une clé et une teinte propres, sans collision.
+                category = "fused" if fused_first else fusion_key(edge)
+                fused_first = False
+                self.palette.ensure(category, edge.origin)
+            else:
+                category = category_for_edge(edge, production=True)
             memory.append(
                 {
                     "id": edge.id,

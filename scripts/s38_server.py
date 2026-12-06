@@ -9,6 +9,7 @@ qu'à la fin et n'est exécutée qu'après un `oui` explicite.
 from __future__ import annotations
 
 import argparse
+import json
 import queue
 import sys
 import threading
@@ -203,8 +204,15 @@ def brainmap_data():
 
 @APP.get("/brainmap/history")
 def brainmap_history():
-    snapshots = PROBE.history() if PROBE is not None else []
-    return jsonify({"schema": "numenia.s39.history/1", "snapshots": snapshots})
+    probe = PROBE
+    snapshots = probe.history() if probe is not None else []
+    return jsonify(
+        {
+            "schema": "numenia.s39.history/1",
+            "run_id": probe.run_id if probe is not None else None,
+            "snapshots": snapshots,
+        }
+    )
 
 
 @APP.get("/brainmap/events")
@@ -224,7 +232,8 @@ def brainmap_events():
                 except queue.Empty:
                     yield ": keepalive\n\n"
                     continue
-                yield "event: answer\ndata: " + __import__("json").dumps(snapshot, ensure_ascii=False) + "\n\n"
+                kind = str(snapshot.get("kind", "answer")) if isinstance(snapshot, dict) else "answer"
+                yield "event: " + kind + "\ndata: " + json.dumps(snapshot, ensure_ascii=False) + "\n\n"
         finally:
             probe.unsubscribe(channel)
 

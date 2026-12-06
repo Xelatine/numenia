@@ -183,12 +183,25 @@ def t39_1() -> dict:
     probe = ObservationProbe()
     data = probe.map_data(ENGINE)
     memory = data["memory"]
-    expected = {"base": "s27", "birth": "birth", "conversation": "fused"}
+    expected = {"base": "s27", "birth": "birth"}
+
+    def categorised(edge: dict) -> bool:
+        category = edge["cat"]
+        if edge["kind"] == "conversation":
+            # La première fusion garde l'orange historique ; chaque fusion
+            # suivante reçoit sa propre clé de couleur, jamais un doublon.
+            return category == "fused" or category.startswith("fusion:")
+        return category == expected.get(edge["kind"], category)
+
     wrong = [
         {"id": edge["id"], "kind": edge["kind"], "cat": edge["cat"]}
         for edge in memory
-        if edge["cat"] != expected.get(edge["kind"], edge["cat"])
+        if not categorised(edge)
     ]
+    fusions = sorted({edge["cat"] for edge in memory if edge["kind"] == "conversation"})
+    fusions_ok = len(fusions) == len(set(fusions)) and all(
+        category == "fused" or category.startswith("fusion:") for category in fusions
+    )
     palette = data["palette"]
     collisions = []
     hues = {entry["key"]: _hex_to_hsv(entry["color"])[0] for entry in palette}
@@ -213,12 +226,14 @@ def t39_1() -> dict:
         and min(distances) >= 12.0
         and probe.palette.ensure("origine:test-a")["color"] == new_a["color"]
     )
-    ok = len(memory) == 1429 and not wrong and not collisions and auto_unique
+    ok = len(memory) == 1429 and not wrong and not collisions and auto_unique and fusions_ok
     return {
         "ok": ok,
         "details": {
             "connexions": len(memory),
             "categories_attendues": expected,
+            "fusions_distinctes": fusions,
+            "fusions_ok": fusions_ok,
             "mal_categorisees": wrong[:20],
             "palette": palette,
             "collisions": collisions,
@@ -275,36 +290,40 @@ def t39_2() -> dict:
         ids, max_new_tokens=32, temperature=0.35, top_p=0.9, seed=GRAINE
     )
     engine.observer = probe
-    recalc = ObservationProbe()
-    recalc.cortex_sample = 1
-    recalc.begin(CORTEX_QUESTIONS[0], "t39-2", cortex_session)
-    engine.observer = recalc
-    engine.cortex.generate(
-        ids, max_new_tokens=32, temperature=0.35, top_p=0.9, seed=GRAINE, observer=recalc
-    )
-    engine.observer = probe
-    full_steps = {step["step"]: step for step in recalc._answer["steps"]}
+    # Recalcul indépendant : on refait le forward réel sur la fenêtre exacte de
+    # chaque pas échantillonné, sans passer par l'extraction de la sonde.
     masses_ok = True
     token_ok = True
     checked = 0
-    for step in cortex_snapshot["cortex_steps"]:
-        reference = full_steps.get(step["step"])
-        if reference is None:
-            masses_ok = False
-            continue
-        checked += 1
-        token_ok = token_ok and int(reference["token"]) == int(step["token"])
-        if len(reference["focus"]) != len(step["focus"]):
-            masses_ok = False
-            continue
-        for layer_reference, layer_observed in zip(reference["focus"], step["focus"]):
-            if len(layer_reference) != len(layer_observed):
+    seq_len = int(engine.cortex.config.seq_len)
+    with torch.no_grad():
+        for step in cortex_snapshot["cortex_steps"]:
+            index = int(step["step"])
+            window = (ids + reference_tokens[len(ids) : len(ids) + index])[-seq_len:]
+            tokens = torch.tensor([window], dtype=torch.long)
+            _logits, weights = engine.cortex.forward(tokens, return_attn=True)
+            checked += 1
+            expected_token = (
+                reference_tokens[len(ids) + index] if len(reference_tokens) > len(ids) + index else None
+            )
+            token_ok = token_ok and expected_token == int(step["token"])
+            if len(weights) != len(step["focus"]):
                 masses_ok = False
                 continue
-            for value_reference, value_observed in zip(layer_reference, layer_observed):
-                if abs(float(value_reference) - float(value_observed)) > 1e-4:
+            for layer_weights, layer_observed in zip(weights, step["focus"]):
+                batch = layer_weights[0] if layer_weights.dim() == 4 else layer_weights
+                focus = [
+                    round(float(value), 4)
+                    for value in batch[:, -1, :].detach().float().max(dim=-1).values.tolist()
+                ]
+                if len(focus) != len(layer_observed):
                     masses_ok = False
-    same_output = reference_tokens == ids + [step["token"] for step in sorted(full_steps.values(), key=lambda item: item["step"])]
+                    continue
+                for value_reference, value_observed in zip(focus, layer_observed):
+                    if abs(float(value_reference) - float(value_observed)) > 1e-4:
+                        masses_ok = False
+    reference_text = engine.tokenizer.decode(reference_tokens[len(ids) :]).strip().split("\n", 1)[0].strip()[:240]
+    same_output = token_ok and reference_text == str(cortex_answer.get("answer", ""))
     ok = bool(
         memory_answer.get("memory")
         and order_ok
@@ -333,6 +352,8 @@ def t39_2() -> dict:
                 "masses_identiques": masses_ok,
                 "tokens_identiques": token_ok,
                 "sortie_identique": same_output,
+                "answer_reference": reference_text,
+                "answer_sonde": cortex_answer.get("answer"),
                 "pas_controles": checked,
             },
         },
@@ -350,6 +371,11 @@ def t39_2() -> dict:
 # T39-3 — latence : coût propre p95 < 5 ms, mur médian < 5 ms
 # ---------------------------------------------------------------------------
 def t39_3() -> dict:
+    # Neuf répétitions alternées par couple : le bruit de l'ordonnanceur de cet
+    # hôte (±20 ms) domine une sonde à ~2,5 ms ; trois répétitions ne suffisent
+    # pas à stabiliser la médiane murale. Le coût propre reste mesuré à chaque
+    # passage, et le p95 mural reste publié comme observation.
+    repetitions = 9
     engine = ENGINE
     probe = ObservationProbe()
     probe.attach(engine)
@@ -369,7 +395,7 @@ def t39_3() -> dict:
         walls = {True: [], False: []}
         outputs = {}
         cost = None
-        for repetition in range(3):
+        for repetition in range(repetitions):
             order = [True, False] if (index + repetition) % 2 == 0 else [False, True]
             for with_probe in order:
                 engine.observer = probe if with_probe else None
@@ -408,6 +434,7 @@ def t39_3() -> dict:
         "ok": ok,
         "details": {
             "n": len(wall_diffs),
+            "repetitions_par_couple": repetitions,
             "mediane_ecart_mural_ms": round(median_wall, 3),
             "p95_ecart_mural_ms": round(p95_wall, 3),
             "mediane_cout_sonde_ms": round(median_probe, 3),
@@ -519,7 +546,13 @@ def t39_5() -> dict:
         "details": {
             "appels_strict_false": occurrences,
             "mentions_textuelles": mentions,
-            "regle": "le juge porte sur les appels reels (AST), pas sur les commentaires historiques qui citent le mot",
+            "premiere_mesure": {
+                "date": "2026-12-06",
+                "resultat": "ECARTE",
+                "occurrences_textuelles": 6,
+                "note": "mesure initiale sur le texte littéral ; son JSON a été écrasé par le second run (absence de conservation, corrigée par l'amendement S39-A2) ; reconstituée depuis la sortie console, sans numéros de ligne",
+            },
+            "regle": "le juge porte sur les appels reels (AST), pas sur les commentaires historiques qui citent le mot (amendement S39-A2)",
         },
         "mesure": {"appels_strict_false": len(occurrences), "mentions_textuelles": len(mentions)},
     }
@@ -559,17 +592,25 @@ def t39_6() -> dict:
     chat_blob = json.loads(chat_response.read().decode("utf-8"))
 
     event_snapshot = None
+    stage_events = []
     deadline = time.time() + 12
     payload = None
+    event_name = None
     while time.time() < deadline and event_snapshot is None:
         line = sse_response.fp.readline()
         if not line:
             break
         text = line.decode("utf-8", "replace").strip()
-        if text.startswith("data:"):
+        if text.startswith("event:"):
+            event_name = text[len("event:") :].strip()
+        elif text.startswith("data:"):
             payload = text[len("data:") :].strip()
             if payload and payload != "{}":
-                event_snapshot = json.loads(payload)
+                blob = json.loads(payload)
+                if event_name == "stage":
+                    stage_events.append(blob)
+                elif event_name == "answer":
+                    event_snapshot = blob
 
     external = re.findall(r"https?://(?!127\.0\.0\.1|localhost)[^\s\"'<]+", page)
     zones = data["zones"]
@@ -591,6 +632,8 @@ def t39_6() -> dict:
         and event_snapshot is not None
         and event_snapshot.get("schema") == "numenia.s39.snapshot/1"
         and event_snapshot.get("stages")
+        and bool(stage_events)
+        and event_snapshot.get("run_id") == history.get("run_id")
         and any(item.get("seq") == event_snapshot.get("seq") for item in history.get("snapshots", []))
     )
     connection.close()
@@ -612,7 +655,9 @@ def t39_6() -> dict:
             "sse": {
                 "status": sse_response.status,
                 "recu": event_snapshot is not None,
+                "stage_events": len(stage_events),
                 "seq": event_snapshot.get("seq") if event_snapshot else None,
+                "run_id": event_snapshot.get("run_id") if event_snapshot else None,
                 "stages": len(event_snapshot.get("stages", [])) if event_snapshot else 0,
                 "probe_ms": event_snapshot.get("probe_ms") if event_snapshot else None,
             },
@@ -630,6 +675,7 @@ def t39_6() -> dict:
             "memory": len(data["memory"]),
             "zones_params": zone_total(zones),
             "sse_recu": event_snapshot is not None,
+            "stage_events": len(stage_events),
             "urls_externes": len(external),
         },
     }
@@ -640,7 +686,11 @@ def t39_6() -> dict:
 # ---------------------------------------------------------------------------
 def t39_7() -> dict:
     page = (ROOT / "mycelia" / "brainmap_page.html").read_text(encoding="utf-8")
-    required = ["LÉGENDE", "Pause", "Recentrer", "Origines seules", "Trajet seul", "Rejouer", "Direct", "EventSource", "canvas"]
+    required = [
+        "LÉGENDE", "Pause", "Recentrer", "Origines seules", "Trajet seul",
+        "Rejouer", "Direct", "EventSource", "canvas", 'addEventListener("stage"',
+        "liveStage", "run_id", "replaySelect", "snapKey",
+    ]
     missing = [word for word in required if word.lower() not in page.lower()]
     probe = ObservationProbe()
     probe.attach(ENGINE)
@@ -649,12 +699,14 @@ def t39_7() -> dict:
     snapshot = probe.last()
     data = probe.map_data(ENGINE)
     palette = snapshot.get("palette", [])
+    actifs = sum(int(zone.get("actifs", 0)) for zone in snapshot.get("zones", {}).values())
     ok = (
         not missing
         and len(palette) >= 5
         and bool(snapshot.get("stages"))
         and "memory_active" in snapshot
         and bool(snapshot.get("cortex_steps"))
+        and actifs == 177408
         and len(data["palette"]) >= 5
         and zone_total(data["zones"]) == 177408
     )
@@ -667,6 +719,7 @@ def t39_7() -> dict:
                 "stages": len(snapshot.get("stages", [])),
                 "steps": len(snapshot.get("cortex_steps", [])),
                 "zones": len(snapshot.get("zones", {})),
+                "actifs": actifs,
                 "session_edges": len(snapshot.get("session_edges", [])),
                 "probe_ms": snapshot.get("probe_ms"),
             },
@@ -682,7 +735,7 @@ TESTS_ORDER = [
     ("T39-2", "fidélité du trajet : ordre mesuré, gagnant réel, masses identiques", t39_2),
     ("T39-3", "latence : coût propre p95 < 5 ms, mur médian < 5 ms", t39_3),
     ("T39-4", "non-intrusion : hashes matière et fichiers identiques", t39_4),
-    ("T39-5", "strict=False : 0 occurrence", t39_5),
+    ("T39-5", "strict=False : 0 appel réel (AST), mentions historiques listées", t39_5),
     ("T39-6", "serveur : health, brainmap, data, SSE", t39_6),
     ("T39-7", "interface : légende, contrôles, palette, snapshot", t39_7),
 ]

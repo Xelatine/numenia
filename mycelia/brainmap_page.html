@@ -13,7 +13,7 @@
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;background:radial-gradient(1100px 700px at 50% -10%,#12283a 0,#070b10 62%);color:var(--ink);font:14px/1.45 system-ui,"Segoe UI",sans-serif;overflow:hidden}
-header{height:58px;display:flex;align-items:center;gap:14px;padding:0 16px;border-bottom:1px solid var(--line);background:#0a1017cc;backdrop-filter:blur(6px);position:relative;z-index:3}
+header{height:58px;display:flex;align-items:center;gap:14px;padding:0 16px;border-bottom:1px solid var(--line);background:#0a1017cc;backdrop-filter:blur(6px);position:relative;z-index:3;overflow:hidden}
 header h1{font-size:16px;margin:0;white-space:nowrap}
 header h1 span{color:var(--violet)}
 .pill{border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:11px;color:var(--muted);white-space:nowrap}
@@ -48,7 +48,6 @@ button:disabled{opacity:.45;cursor:not-allowed}
 #panel .label{background:#101a24;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:12px;margin:8px 0;line-height:1.5}
 #panel .verdict{border-left:3px solid var(--orange);padding-left:9px;color:#f3d2a5;font-size:12px;margin:8px 0}
 #panel .tag{display:inline-block;border:1px solid #34506a;color:#a9d1f5;border-radius:999px;padding:2px 8px;font-size:10.5px;margin:0 4px 4px 0}
-#statusbar{position:absolute;right:12px;top:12px;display:flex;gap:8px;align-items:center;z-index:2}
 #toast{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:#0d1620e8;border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-size:12px;color:var(--muted);z-index:2;max-width:70%;text-align:center}
 #answerBox{position:absolute;right:12px;bottom:12px;width:320px;max-height:34%;overflow:auto;background:#0b1118e8;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:12px;z-index:2;display:none}
 #answerBox .q{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em}
@@ -57,8 +56,9 @@ button:disabled{opacity:.45;cursor:not-allowed}
 #answerBox .m{color:var(--muted);font-size:11px;margin-top:4px}
 #history{display:flex;gap:6px;align-items:center}
 #history select{max-width:230px}
-.hint{position:absolute;left:50%;top:12px;transform:translateX(-50%);color:#7f93a9;font-size:11.5px;z-index:1;pointer-events:none}
-@media (max-width:900px){#panel{display:none}#legend{max-width:300px}}
+.hint{position:absolute;left:50%;bottom:56px;transform:translateX(-50%);color:#7f93a9;font-size:11.5px;z-index:1;pointer-events:none;white-space:nowrap}
+@media (max-width:1120px){#corePill{display:none}}
+@media (max-width:900px){#panel{display:none}#legend{max-width:300px}#hint{display:none}}
 </style>
 </head>
 <body>
@@ -66,7 +66,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
   <h1>Numenia <span>S39</span> — carte temps réel</h1>
   <span class="pill" id="pills">chargement…</span>
   <span class="pill ok" id="probePill">sonde B4 · lecture seule</span>
-  <span class="pill" id="corePill">noyau sparse · hors forward de réponse</span>
+  <span class="pill" id="corePill">noyau 512 · hors forward</span>
   <span class="grow"></span>
   <span class="pill" id="ssePill">SSE —</span>
 </header>
@@ -94,9 +94,6 @@ button:disabled{opacity:.45;cursor:not-allowed}
     <div id="legend">
       <h3>Légende — une couleur par origine réelle (loi 9)</h3>
       <div id="legendItems"></div>
-    </div>
-    <div id="statusbar">
-      <span class="pill" id="counts">—</span>
     </div>
     <div id="toast">en attente d'une réponse — parle à l'IA sur 8768</div>
     <div id="answerBox">
@@ -126,6 +123,8 @@ let ZONES = [];
 let ZONE_BY_ID = new Map();
 let SNAPS = [];
 let CURRENT = null;
+let LIVE = null;
+let RUN_ID = null;
 let PAUSED = false;
 let MODE = "complet";
 let HIDDEN = new Set();
@@ -133,7 +132,7 @@ let FOLLOW_DIRECT = true;
 let SELECTED = null;
 
 const view = { scale: 1, panX: 0, panY: 0, cx: 0, cy: 0, fitted: false };
-const anim = { start: 0, duration: 1, snapshot: null, playing: false, raf: 0, endedAt: 0 };
+const anim = { start: 0, duration: 1, snapshot: null, playing: false, raf: 0, fadeUntil: 0 };
 
 let canvas, ctx, off, offctx, dpr = 1, cssW = 1, cssH = 1;
 
@@ -208,11 +207,9 @@ function layout() {
   }
   ZONES = MAP.zones.map((z) => ({ ...z, rect: rectFor(z) }));
   ZONE_BY_ID = new Map(ZONES.map((z) => [z.id, z]));
-  $("counts").textContent =
-    MAP.meta.memory + " connexions · " + MAP.meta.core_nodes + " nœuds de noyau · " +
-    MAP.meta.cortex_params.toLocaleString("fr-FR") + " paramètres cortex";
   $("pills").innerHTML = "plancher <b>" + MAP.meta.floor.justes + "/" + MAP.meta.floor.n +
-    "</b> · " + MAP.meta.memory + " connexions étiquetées";
+    "</b> · " + MAP.meta.memory + " liens · " +
+    MAP.meta.cortex_params.toLocaleString("fr-FR") + " param. cortex";
 }
 
 function resize() {
@@ -254,39 +251,35 @@ function drawStatic() {
   const dim = MODE === "trajet";
 
   // Cortex : zones agrégées, jamais 177 408 points individuels.
-  ZONES.forEach((z) => {
+  const organColor = catColor("organ");
+  if (visible("organ")) ZONES.forEach((z) => {
     const r = z.rect;
     offctx.globalAlpha = dim ? 0.28 : 1;
-    offctx.fillStyle = "rgba(154,107,255,0.10)";
-    offctx.strokeStyle = "rgba(154,107,255,0.55)";
+    offctx.fillStyle = hexToRgba(organColor, 0.10);
+    offctx.strokeStyle = hexToRgba(organColor, 0.55);
     offctx.lineWidth = 1.2;
     offctx.beginPath();
-    const rad = 6 / Math.max(0.35, view.scale);
     roundRect(offctx, r.x, r.y, r.w, r.h, 6);
     offctx.fill(); offctx.stroke();
-    offctx.fillStyle = "#cdbdff";
-    offctx.font = "600 11px system-ui,sans-serif";
-    offctx.textAlign = "center"; offctx.textBaseline = "middle";
-    offctx.fillText(z.label, r.x + r.w / 2, r.y + r.h / 2 - 4);
-    offctx.fillStyle = "#8f7fc4";
-    offctx.font = "9.5px system-ui,sans-serif";
-    offctx.fillText(z.params.toLocaleString("fr-FR") + " paramètres", r.x + r.w / 2, r.y + r.h / 2 + 8);
     offctx.globalAlpha = 1;
   });
 
   // Noyau sparse : 512 nœuds individualisés, 12 arêtes, hors forward.
-  offctx.globalAlpha = dim ? 0.16 : 0.55;
-  offctx.strokeStyle = "#4a5a6c"; offctx.lineWidth = 0.8;
-  MAP.core.edges.forEach(([a, b]) => {
-    if (CORE[a] && CORE[b]) {
-      offctx.beginPath(); offctx.moveTo(CORE[a].x, CORE[a].y); offctx.lineTo(CORE[b].x, CORE[b].y); offctx.stroke();
-    }
-  });
-  offctx.fillStyle = "#6b7d90";
-  CORE.forEach((node) => {
-    offctx.beginPath(); offctx.arc(node.x, node.y, node.r, 0, Math.PI * 2); offctx.fill();
-  });
-  offctx.globalAlpha = 1;
+  const coreColor = catColor("core");
+  if (visible("core")) {
+    offctx.globalAlpha = dim ? 0.16 : 0.55;
+    offctx.strokeStyle = hexToRgba(coreColor, 0.55); offctx.lineWidth = 0.8;
+    MAP.core.edges.forEach(([a, b]) => {
+      if (CORE[a] && CORE[b]) {
+        offctx.beginPath(); offctx.moveTo(CORE[a].x, CORE[a].y); offctx.lineTo(CORE[b].x, CORE[b].y); offctx.stroke();
+      }
+    });
+    offctx.fillStyle = coreColor;
+    CORE.forEach((node) => {
+      offctx.beginPath(); offctx.arc(node.x, node.y, node.r, 0, Math.PI * 2); offctx.fill();
+    });
+    offctx.globalAlpha = 1;
+  }
 
   // Mémoire étiquetée : 1 429 connexions individualisées.
   const counts = new Map();
@@ -298,13 +291,55 @@ function drawStatic() {
     offctx.beginPath(); offctx.arc(node.x, node.y, node.r, 0, Math.PI * 2); offctx.fill();
   });
   offctx.globalAlpha = 1;
+  counts.set("organ", ZONES.length);
+  counts.set("core", CORE.length);
   updateLegendCounts(counts);
   offctx.restore();
 
-  // Repères d'extrémité, en coordonnées écran pour rester lisibles.
+  // Libellés et repères en coordonnées écran : ils restent lisibles au fit.
+  drawZoneLabels();
   drawAnchorLabel("entrée", ANCHOR.entree, "#7fd4ff");
-  drawAnchorLabel("tokeniseur", ANCHOR.tokeniseur, "#9a6bff");
+  drawAnchorLabel("tokeniseur", ANCHOR.tokeniseur, catColor("organ"));
   drawAnchorLabel("sortie", ANCHOR.sortie, "#7fd4ff");
+}
+
+function hexToRgba(hex, alpha) {
+  const value = String(hex || "#888888").replace("#", "");
+  const n = parseInt(value.length === 3 ? value.split("").map((c) => c + c).join("") : value, 16);
+  return "rgba(" + ((n >> 16) & 255) + "," + ((n >> 8) & 255) + "," + (n & 255) + "," + alpha + ")";
+}
+
+function zoneShort(z) {
+  if (z.group === "attention") return "L" + (Number(z.layer) + 1) + "·T" + (Number(z.head) + 1);
+  if (z.group === "mlp") return "L" + (Number(z.layer) + 1) + "·MLP";
+  if (z.id === "embed") return "embeddings";
+  if (z.id === "sortie.head") return "lecture";
+  if (z.id === "sortie.norm") return "norme";
+  return "";
+}
+
+function drawZoneLabels() {
+  if (!visible("organ")) return;
+  offctx.save();
+  offctx.textAlign = "center";
+  offctx.textBaseline = "middle";
+  ZONES.forEach((z) => {
+    const r = z.rect;
+    const width = r.w * view.scale;
+    const p = toScreen(r.x + r.w / 2, r.y + r.h / 2);
+    if (width < 34 || p.x < -40 || p.x > cssW + 40 || p.y < -30 || p.y > cssH + 30) return;
+    const label = zoneShort(z);
+    if (!label) return;
+    offctx.fillStyle = "#d9cfff";
+    offctx.font = "600 10.5px system-ui,sans-serif";
+    offctx.fillText(label, p.x, p.y - (r.h * view.scale > 28 ? 4 : 0));
+    if (r.h * view.scale > 28) {
+      offctx.fillStyle = "#9c8bd0";
+      offctx.font = "9px system-ui,sans-serif";
+      offctx.fillText(z.params.toLocaleString("fr-FR"), p.x, p.y + 10);
+    }
+  });
+  offctx.restore();
 }
 
 function drawAnchorLabel(text, worldPoint, color) {
@@ -335,12 +370,6 @@ function roundRect(c, x, y, w, h, r) { roundRectPath(c, x, y, w, h, r); }
 
 function stagePath(snapshot) {
   const points = [];
-  const push = (p) => {
-    if (!p) return;
-    const last = points[points.length - 1];
-    if (last && Math.abs(last.x - p.x) < 0.5 && Math.abs(last.y - p.y) < 0.5) return;
-    points.push({ x: p.x, y: p.y });
-  };
   (snapshot.stages || []).forEach((stage) => {
     const t = Number(stage.t_ms || 0);
     const pushAt = (p, at) => {
@@ -384,11 +413,15 @@ function pathTimes(points) {
 
 function play(snapshot) {
   if (!snapshot) return;
+  if (anim.raf) { clearTimeout(anim.raf); anim.raf = 0; }
   CURRENT = snapshot;
   anim.snapshot = snapshot;
   anim.start = performance.now();
   anim.duration = snapshotDuration(snapshot);
   anim.playing = true;
+  // Le contour blanc doit s'estomper après l'animation : on garde la boucle
+  // jusqu'à la fin du fondu, pas seulement jusqu'à la fin du trajet.
+  anim.fadeUntil = anim.start + anim.duration + 2800;
   updateAnswerBox(snapshot);
   ensureVisible();
   // Peint tout de suite, puis anime par minuterie : requestAnimationFrame
@@ -399,7 +432,8 @@ function play(snapshot) {
 
 function frame(now) {
   render(now);
-  if (anim.playing) anim.raf = setTimeout(() => frame(performance.now()), 40);
+  const keep = anim.playing || (anim.snapshot && now < anim.fadeUntil);
+  anim.raf = keep ? setTimeout(() => frame(performance.now()), 40) : 0;
 }
 
 function render(now) {
@@ -422,8 +456,11 @@ function render(now) {
   drawSelected();
   ctx.restore();
 
-  if (finished) {
+  if (finished && snapshot.seq) {
     $("toast").textContent = "réponse #" + snapshot.seq + " — trajet terminé · rejoue-la depuis l'historique";
+    $("toast").style.display = "block";
+  } else if (finished && !snapshot.seq) {
+    $("toast").textContent = "calcul en cours — trajet mesuré en direct…";
     $("toast").style.display = "block";
   }
 }
@@ -453,7 +490,8 @@ function drawActive(snapshot, age) {
   Object.keys(snapshot.zones || {}).forEach((key) => {
     const zone = ZONE_BY_ID.get(key);
     if (!zone) return;
-    const focus = clamp((snapshot.zones[key].focus || 0) * 2.4, 0, 1);
+    const meta = snapshot.zones[key];
+    const focus = meta.focus != null ? clamp(meta.focus * 2.4, 0, 1) : (meta.actifs ? 0.6 : 0);
     ctx.strokeStyle = "rgba(255,255,255," + (0.12 + 0.55 * focus) * fade + ")";
     ctx.lineWidth = 2 / Math.max(0.5, view.scale);
     roundRect(ctx, zone.rect.x - 2, zone.rect.y - 2, zone.rect.w + 4, zone.rect.h + 4, 8);
@@ -529,22 +567,33 @@ function updateAnswerBox(snapshot) {
     (snapshot.probe_ms !== undefined ? " · sonde " + snapshot.probe_ms.toFixed(2) + " ms" : "");
 }
 
+function snapKey(snapshot) {
+  return (snapshot && (snapshot.run_id || RUN_ID) || "run") + ":" + (snapshot ? snapshot.seq : "?");
+}
+
 function ensureVisible() {
   if (!CURRENT) return;
   const list = $("replaySelect");
   list.innerHTML = "";
   SNAPS.slice(-30).slice().reverse().forEach((snap) => {
     const option = document.createElement("option");
-    option.value = String(snap.seq);
+    option.value = snapKey(snap);
     option.textContent = "#" + snap.seq + " · " + (snap.question || "").slice(0, 46);
     list.appendChild(option);
   });
-  if (CURRENT) list.value = String(CURRENT.seq);
+  list.value = snapKey(CURRENT);
 }
 
 function addSnapshot(snapshot) {
   if (!snapshot || !snapshot.seq) return;
-  if (SNAPS.some((item) => item.seq === snapshot.seq)) return;
+  if (RUN_ID && snapshot.run_id && snapshot.run_id !== RUN_ID) {
+    // Nouveau processus serveur : les anciens snapshots ne sont plus servis
+    // par /history et leurs numéros de séquence se répètent.
+    SNAPS = []; CURRENT = null; anim.snapshot = null; LIVE = null;
+  }
+  if (snapshot.run_id) RUN_ID = snapshot.run_id;
+  const key = snapKey(snapshot);
+  if (SNAPS.some((item) => snapKey(item) === key)) return;
   SNAPS.push(snapshot);
   if (SNAPS.length > 40) SNAPS.shift();
   mergePalette(snapshot.palette);
@@ -556,8 +605,39 @@ function addSnapshot(snapshot) {
   });
   ensureVisible();
   drawStatic();
-  if (!PAUSED && FOLLOW_DIRECT) play(snapshot);
-  else if (!anim.snapshot) play(snapshot);
+}
+
+function liveStage(payload) {
+  if (!payload || !payload.stage) return;
+  if (!LIVE || LIVE.live_id !== payload.live_id) {
+    LIVE = {
+      live_id: payload.live_id, run_id: payload.run_id, session_id: payload.session_id,
+      seq: null, stages: [], question: "", winner: null, memory_active: [],
+      zones: {}, cortex_steps: [], answer: "calcul en cours…",
+      origin: "sonde en direct", latency_ms: 0, memory: false, palette: [],
+    };
+  }
+  const stage = payload.stage;
+  LIVE.stages.push(stage);
+  if (stage.zone === "entree") LIVE.question = String(stage.detail || "");
+  if (stage.label === "connexion gagnante" && stage.detail) {
+    LIVE.winner = { id: stage.detail.id, score: stage.detail.score };
+    LIVE.memory_active = [[stage.detail.id, stage.detail.score]];
+  }
+  if (stage.zone === "cortex.step") {
+    LIVE.cortex_steps.push(stage);
+    (stage.best || []).forEach((head, layer) => {
+      LIVE.zones["L" + layer + ".H" + head] = { focus: 1, steps: 1 };
+    });
+  }
+  if (PAUSED) return;
+  if (anim.raf) { clearTimeout(anim.raf); anim.raf = 0; }
+  anim.snapshot = LIVE;
+  anim.start = performance.now() - 1;
+  anim.duration = 1;
+  anim.playing = false;
+  anim.fadeUntil = performance.now() + 2600;
+  render(performance.now());
 }
 
 function updateLegendCounts(counts) {
@@ -630,9 +710,10 @@ function showZone(zone) {
     '<div class="row"><span class="k">zone</span><span class="v">' + escapeHtml(zone.label) + "</span></div>" +
     '<div class="row"><span class="k">groupe</span><span class="v">' + escapeHtml(zone.group) + "</span></div>" +
     '<div class="row"><span class="k">paramètres</span><span class="v">' + zone.params.toLocaleString("fr-FR") + "</span></div>" +
-    (active ? '<div class="row"><span class="k">focus mesuré</span><span class="v">' + active.focus.toFixed(4) + " · " + active.steps + " pas</span></div>" : "") +
+    (active ? '<div class="row"><span class="k">actifs</span><span class="v">' + (active.actifs == null ? "—" : active.actifs.toLocaleString("fr-FR")) + " paramètres · " + active.steps + " pas</span></div>" : "") +
+    (active && active.focus != null ? '<div class="row"><span class="k">focus mesuré</span><span class="v">' + active.focus.toFixed(4) + "</span></div>" : "") +
     '<div class="label">Zone agrégée : le cortex expose ses paramètres par couche et par tête, jamais comme 177 408 points individuels. Le focus est la masse d’attention maximale de la dernière position, lue dans le forward réel.</div>' +
-    '<div class="row"><span class="k">origine</span><span class="v"><span class="tag" style="border-color:#9a6bff;color:#9a6bff">organe greffé S38 · attention dense / tête d’alignement</span></span></div>'
+    '<div class="row"><span class="k">origine</span><span class="v"><span class="tag" style="border-color:' + catColor("organ") + ';color:' + catColor("organ") + '">organe greffé S38 · attention dense / tête d’alignement</span></span></div>'
   );
 }
 
@@ -654,10 +735,11 @@ function hitTest(px, py) {
     if (distance < threshold + node.r && distance < bestDistance) { best = node; bestDistance = distance; }
   });
   if (best) return best;
-  for (const zone of ZONES) {
+  if (visible("organ")) for (const zone of ZONES) {
     const r = zone.rect;
     if (world.x >= r.x && world.x <= r.x + r.w && world.y >= r.y && world.y <= r.y + r.h) return zone;
   }
+  if (!visible("core")) return null;
   let coreBest = null, coreDistance = threshold;
   CORE.forEach((node) => {
     const distance = Math.hypot(node.x - world.x, node.y - world.y);
@@ -690,7 +772,7 @@ function wire() {
   let drag = null;
   canvas.addEventListener("pointerdown", (event) => {
     drag = { x: event.clientX, y: event.clientY, panX: view.panX, panY: view.panY, moved: 0 };
-    canvas.setPointerCapture(event.pointerId);
+    try { canvas.setPointerCapture(event.pointerId); } catch (error) { /* pointeur déjà relâché */ }
     canvas.classList.add("dragging");
   });
   canvas.addEventListener("pointermove", (event) => {
@@ -741,8 +823,8 @@ function wire() {
     MODE = event.target.value; drawStatic(); if (CURRENT) render(performance.now());
   });
   $("replayBtn").addEventListener("click", () => {
-    const seq = Number($("replaySelect").value);
-    const snapshot = SNAPS.find((item) => item.seq === seq);
+    const key = $("replaySelect").value;
+    const snapshot = SNAPS.find((item) => snapKey(item) === key);
     if (snapshot) { FOLLOW_DIRECT = false; play(snapshot); }
   });
   $("directBtn").addEventListener("click", () => {
@@ -753,7 +835,7 @@ function wire() {
   setInterval(() => {
     if (!PAUSED && FOLLOW_DIRECT && SNAPS.length && !anim.playing) {
       const last = SNAPS[SNAPS.length - 1];
-      if (!anim.snapshot || anim.snapshot.seq !== last.seq) play(last);
+      if (!anim.snapshot || snapKey(anim.snapshot) !== snapKey(last)) play(last);
     }
   }, 700);
 }
@@ -767,10 +849,39 @@ function connect() {
   source.addEventListener("answer", (event) => {
     $("ssePill").textContent = "SSE connecté";
     $("ssePill").classList.add("ok");
-    try { addSnapshot(JSON.parse(event.data)); } catch (error) { /* un événement illisible ne casse pas la carte */ }
+    try {
+      const snapshot = JSON.parse(event.data);
+      addSnapshot(snapshot);
+      LIVE = null;
+      if (!PAUSED && FOLLOW_DIRECT) play(snapshot);
+      else if (!anim.snapshot) play(snapshot);
+    } catch (error) { /* un événement illisible ne casse pas la carte */ }
   });
-  source.onopen = () => { $("ssePill").textContent = "SSE connecté"; $("ssePill").classList.add("ok"); };
+  // Événements d'étape : le trajet s'allume pendant le forward, pas seulement
+  // une fois la réponse terminée.
+  source.addEventListener("stage", (event) => {
+    try { liveStage(JSON.parse(event.data)); } catch (error) { /* étape illisible : ignorée */ }
+  });
+  source.onopen = () => {
+    $("ssePill").textContent = "SSE connecté";
+    $("ssePill").classList.add("ok");
+    loadHistory().catch(() => {});
+  };
   source.onerror = () => { $("ssePill").textContent = "SSE reconnexion…"; $("ssePill").classList.remove("ok"); };
+}
+
+async function loadHistory() {
+  const history = await fetch("/brainmap/history").then((response) => response.json());
+  const runId = history.run_id || null;
+  if (RUN_ID && runId && runId !== RUN_ID) {
+    SNAPS = []; CURRENT = null; anim.snapshot = null; LIVE = null;
+  }
+  if (runId) RUN_ID = runId;
+  (history.snapshots || []).forEach(addSnapshot);
+  ensureVisible();
+  drawStatic();
+  const last = SNAPS[SNAPS.length - 1];
+  if (!PAUSED && FOLLOW_DIRECT && last && (!CURRENT || snapKey(CURRENT) !== snapKey(last))) play(last);
 }
 
 async function boot() {
@@ -785,11 +896,7 @@ async function boot() {
   layout();
   renderLegend();
   resize();
-  try {
-    const history = await fetch("/brainmap/history").then((response) => response.json());
-    (history.snapshots || []).forEach(addSnapshot);
-    if (SNAPS.length) play(SNAPS[SNAPS.length - 1]);
-  } catch (error) { /* historique optionnel */ }
+  try { await loadHistory(); } catch (error) { /* historique optionnel */ }
   connect();
 }
 
