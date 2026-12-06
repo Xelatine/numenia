@@ -29,9 +29,12 @@ class RobotDemo:
         self.episode = 0
         self.falls = 0
         self.best_distance = 0.0
-        self.seed_base = 97000
+        # Display-only seeds, disjoint from the official benches (97000+) and
+        # from training: the live view never replays a measurement seed.
+        self.seed_base = 98000
         self.body = self._new_body()
         self._state = self.body.render_geometry()
+        self._state["branch_hash"] = self.branch.state_hash() if self.branch else None
         self._thread: threading.Thread | None = None
 
     def _new_body(self) -> BipedBody:
@@ -60,7 +63,7 @@ class RobotDemo:
                     observation, _reward, done, _info = self.body.step(action)
                     if done:
                         with self.lock:
-                            fallen = self.body.fallen
+                            fallen = bool(self.body.fallen)
                             if fallen:
                                 self.falls += 1
                             self.best_distance = max(self.best_distance, float(self.body.distance))
@@ -68,7 +71,11 @@ class RobotDemo:
                             self._state["episode"] = self.episode
                             self._state["falls"] = self.falls
                             self._state["best_distance"] = round(self.best_distance, 4)
-                            self._state["between_episodes"] = True
+                            # A timeout is not a fall: only a real fall is shown
+                            # as one, and only a real fall increments `falls`.
+                            self._state["between_episodes"] = fallen
+                            self._state["last_end"] = "chute" if fallen else "temps écoulé"
+                            self._state["branch_hash"] = self.branch.state_hash()
                         time.sleep(0.9)
                         with self.lock:
                             self.body = self._new_body()
@@ -79,6 +86,7 @@ class RobotDemo:
                     state["falls"] = self.falls
                     state["best_distance"] = round(self.best_distance, 4)
                     state["between_episodes"] = False
+                    state["last_end"] = None
                     state["branch_hash"] = self.branch.state_hash()
                     self._state = state
             except Exception as error:  # keep the server alive, publish the error

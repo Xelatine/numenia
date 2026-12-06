@@ -29,6 +29,7 @@ from mycelia.core.chat import CoreEngine, metric_is_current  # noqa: E402
 from mycelia.core.probe import ActivationProbe, measure_probe_latency  # noqa: E402
 from mycelia.robot.companion import MotorCompanion  # noqa: E402
 from mycelia.robot.demo import RobotDemo  # noqa: E402
+from mycelia.robot.sandbox import MotorSandbox  # noqa: E402
 
 HOST = "127.0.0.1"
 CORE = ROOT / "data" / "lab" / "s40" / "core"
@@ -40,6 +41,8 @@ LAST_RUN: dict | None = None
 PROBE_LATENCY: dict | None = None
 COMPANION: MotorCompanion | None = None
 ROBOT: RobotDemo | None = None
+MOTOR_SANDBOX = None
+FLOORS_CACHE: dict = {"at": 0.0, "data": None}
 
 
 def read_json(name: str) -> dict | None:
@@ -62,6 +65,13 @@ def current_matter_hash() -> str | None:
 
 
 def floors() -> dict:
+    # The page polls this route several times a second; hashing 42M parameters
+    # on every poll starved every other route.  The floors only change when a
+    # training step rewrites them, so a short cache is honest.
+    now = time.monotonic()
+    cached = FLOORS_CACHE["data"]
+    if cached is not None and now - FLOORS_CACHE["at"] < 10.0:
+        return dict(cached)
     restitution = read_json("identity_eval_general.json") or {}
     generalization = read_json("identity_holdout_result.json") or {}
     current = current_matter_hash()
@@ -71,7 +81,7 @@ def floors() -> dict:
         restitution = {}
     if holdout_stale:
         generalization = {}
-    return {
+    payload = {
         "restitution_stale": restitution_stale,
         "holdout_stale": holdout_stale,
         "restitution": (
@@ -90,6 +100,9 @@ def floors() -> dict:
         "generalization_f1": generalization.get("mean_char_f1"),
         "holdout": "identity_eval_holdout_s40.json",
     }
+    FLOORS_CACHE["data"] = payload
+    FLOORS_CACHE["at"] = now
+    return dict(payload)
 
 
 class RunStream:
@@ -219,6 +232,36 @@ def skills():
         if COMPANION is None:
             return jsonify({"ok": False, "error": "compagnon moteur absent"}), 503
         return jsonify({"ok": True, **COMPANION.status()})
+
+
+@APP.post("/api/motor/fusion/propose")
+def motor_fusion_propose():
+    global MOTOR_SANDBOX
+    with LOCK:
+        if COMPANION is None:
+            return jsonify({"ok": False, "error": "compagnon moteur absent"}), 503
+        sandbox = MotorSandbox(COMPANION.branch, subject="commanditaire", seed=5400)
+        result = sandbox.learn("slope", episodes=24, seconds=40)
+        MOTOR_SANDBOX = sandbox
+        return jsonify({"ok": True, "learned": result, **sandbox.propose()})
+
+
+@APP.post("/api/motor/fusion/verdict")
+def motor_fusion_verdict():
+    with LOCK:
+        if MOTOR_SANDBOX is None:
+            return jsonify({"ok": False, "error": "aucune fusion proposée"}), 409
+        body = request.get_json(silent=True) or {}
+        if not bool(body.get("approve")):
+            return jsonify({"ok": True, "fusion": MOTOR_SANDBOX.refuse("verdict_non")})
+        record = MOTOR_SANDBOX.apply_to(COMPANION.branch, approved=True)
+        artifact = None
+        if record.get("status") == "fusionnee":
+            artifact = MOTOR_SANDBOX.save_fused(
+                ROOT / "data" / "lab" / "s41" / "motor" / "branch_fused_session.pt",
+                meta={"approved_by": "commanditaire", "route": "/api/motor/fusion/verdict"},
+            )
+        return jsonify({"ok": record.get("status") == "fusionnee", "fusion": record, "artifact_sha256": artifact})
 
 
 @APP.get("/api/skills/provenance")

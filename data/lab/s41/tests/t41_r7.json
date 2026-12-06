@@ -18,18 +18,378 @@
   },
   "fusion": {
     "event": "fusion",
-    "at": "2026-12-06T20:51:33.940238+00:00",
+    "at": "2026-12-06T21:14:28.707896+00:00",
     "status": "fusionnee",
     "subject": "test-fusion",
+    "applied": 198,
     "delta_parameters": 198,
-    "base_hash_before": "3cd7d9520a9877bd148928c9f16fbbad1e29c8da280b58cd2abca99e5e8a4a38",
-    "base_hash_after": "3cd7d9520a9877bd148928c9f16fbbad1e29c8da280b58cd2abca99e5e8a4a38",
+    "base_hash": "3cd7d9520a9877bd148928c9f16fbbad1e29c8da280b58cd2abca99e5e8a4a38",
     "base_unchanged": true,
-    "label": "adaptation motrice, appris en simu, sessions 53001-53012",
-    "sessions": "53001-53012",
-    "fused_hash": "971bef5d98c34f03136e052ebdceb39c150962173bec3c9656d5b01e0081bd20"
+    "label": "adaptation motrice, appris en simu, sessions 53000-53011",
+    "sessions": "53000-53011",
+    "fused_hash": "971bef5d98c34f03136e052ebdceb39c150962173bec3c9656d5b01e0081bd20",
+    "behavior": {
+      "flat": {
+        "base": {
+          "passed": 4,
+          "total": 4,
+          "mean_distance": 1.7718,
+          "falls": 0
+        },
+        "fused": {
+          "passed": 4,
+          "total": 4,
+          "mean_distance": 1.5324,
+          "falls": 0
+        },
+        "episodes": [
+          {
+            "seed": 97500,
+            "reward": 499.5501,
+            "distance": 1.7664,
+            "fell": false,
+            "steps": 240,
+            "seconds": 4.0,
+            "contacts_end": [
+              true,
+              true
+            ],
+            "height_end": 0.8488,
+            "kind": "eval",
+            "terrain": "flat"
+          },
+          {
+            "seed": 97501,
+            "reward": 431.9323,
+            "distance": 1.3836,
+            "fell": false,
+            "steps": 240,
+            "seconds": 4.0,
+            "contacts_end": [
+              true,
+              true
+            ],
+            "height_end": 0.8556,
+            "kind": "eval",
+            "terrain": "flat"
+          },
+          {
+            "seed": 97502,
+            "reward": 442.5826,
+            "distance": 1.4742,
+            "fell": false,
+            "steps": 240,
+            "seconds": 4.0,
+            "contacts_end": [
+              false,
+              true
+            ],
+            "height_end": 0.7987,
+            "kind": "eval",
+            "terrain": "flat"
+          },
+          {
+            "seed": 97503,
+            "reward": 447.4702,
+            "distance": 1.5054,
+            "fell": false,
+            "steps": 240,
+            "seconds": 4.0,
+            "contacts_end": [
+              true,
+              true
+            ],
+            "height_end": 0.8658,
+            "kind": "eval",
+            "terrain": "flat"
+          }
+        ]
+      },
+      "slope": {
+        "base": {
+          "passed": 2,
+          "total": 4,
+          "mean_distance": 0.6718,
+          "falls": 1
+        },
+        "fused": {
+          "passed": 0,
+          "total": 4,
+          "mean_distance": 0.8002,
+          "falls": 0
+        },
+        "episodes": [
+          {
+            "seed": 97510,
+            "reward": 410.9181,
+            "distance": 0.8891,
+            "fell": false,
+            "steps": 240,
+            "seconds": 4.0,
+            "contacts_end": [
+              true,
+              true
+            ],
+            "height_end": 0.823,
+            "kind": "eval",
+            "terrain": "slope"
+          },
+          {
+            "seed": 97511,
+            "reward": 411.7457,
+            "distance": 0.7483,
+            "fell": false,
+            "steps": 240,
+            "seconds": 4.0,
+            "contacts_end": [
+              true,
+              false
+            ],
+            "height_end": 0.8783,
+            "kind": "eval",
+            "terrain": "slope"
+          },
+          {
+            "seed": 97512,
+            "reward": 405.6123,
+            "distance": 0.6204,
+            "fell": false,
+            "steps": 240,
+            "seconds": 4.0,
+            "contacts_end": [
+              true,
+              false
+            ],
+            "height_end": 0.9009,
+            "kind": "eval",
+            "terrain": "slope"
+          },
+          {
+            "seed": 97513,
+            "reward": 414.539,
+            "distance": 0.943,
+            "fell": false,
+            "steps": 240,
+            "seconds": 4.0,
+            "contacts_end": [
+              true,
+              true
+            ],
+            "height_end": 0.8087,
+            "kind": "eval",
+            "terrain": "slope"
+          }
+        ]
+      },
+      "action_delta_at_spawn": 0.069255,
+      "regression_on_reference": false,
+      "flat_seeds": [
+        97500,
+        97501,
+        97502,
+        97503
+      ],
+      "slope_seeds": [
+        97510,
+        97511,
+        97512,
+        97513
+      ],
+      "criterion": "la politique fusionnée s'exécute, change l'action au spawn, et ses distances sont publiées ; aucune amélioration n'est promise"
+    }
   },
-  "fused_artifact_sha256": "c62007fed1b04f5f22cff605278951e970f0e0a4b3d14ec35c8742b28fc2baac",
+  "fusion_applied": 198,
+  "behavior": {
+    "flat": {
+      "base": {
+        "passed": 4,
+        "total": 4,
+        "mean_distance": 1.7718,
+        "falls": 0
+      },
+      "fused": {
+        "passed": 4,
+        "total": 4,
+        "mean_distance": 1.5324,
+        "falls": 0
+      },
+      "episodes": [
+        {
+          "seed": 97500,
+          "reward": 499.5501,
+          "distance": 1.7664,
+          "fell": false,
+          "steps": 240,
+          "seconds": 4.0,
+          "contacts_end": [
+            true,
+            true
+          ],
+          "height_end": 0.8488,
+          "kind": "eval",
+          "terrain": "flat"
+        },
+        {
+          "seed": 97501,
+          "reward": 431.9323,
+          "distance": 1.3836,
+          "fell": false,
+          "steps": 240,
+          "seconds": 4.0,
+          "contacts_end": [
+            true,
+            true
+          ],
+          "height_end": 0.8556,
+          "kind": "eval",
+          "terrain": "flat"
+        },
+        {
+          "seed": 97502,
+          "reward": 442.5826,
+          "distance": 1.4742,
+          "fell": false,
+          "steps": 240,
+          "seconds": 4.0,
+          "contacts_end": [
+            false,
+            true
+          ],
+          "height_end": 0.7987,
+          "kind": "eval",
+          "terrain": "flat"
+        },
+        {
+          "seed": 97503,
+          "reward": 447.4702,
+          "distance": 1.5054,
+          "fell": false,
+          "steps": 240,
+          "seconds": 4.0,
+          "contacts_end": [
+            true,
+            true
+          ],
+          "height_end": 0.8658,
+          "kind": "eval",
+          "terrain": "flat"
+        }
+      ]
+    },
+    "slope": {
+      "base": {
+        "passed": 2,
+        "total": 4,
+        "mean_distance": 0.6718,
+        "falls": 1
+      },
+      "fused": {
+        "passed": 0,
+        "total": 4,
+        "mean_distance": 0.8002,
+        "falls": 0
+      },
+      "episodes": [
+        {
+          "seed": 97510,
+          "reward": 410.9181,
+          "distance": 0.8891,
+          "fell": false,
+          "steps": 240,
+          "seconds": 4.0,
+          "contacts_end": [
+            true,
+            true
+          ],
+          "height_end": 0.823,
+          "kind": "eval",
+          "terrain": "slope"
+        },
+        {
+          "seed": 97511,
+          "reward": 411.7457,
+          "distance": 0.7483,
+          "fell": false,
+          "steps": 240,
+          "seconds": 4.0,
+          "contacts_end": [
+            true,
+            false
+          ],
+          "height_end": 0.8783,
+          "kind": "eval",
+          "terrain": "slope"
+        },
+        {
+          "seed": 97512,
+          "reward": 405.6123,
+          "distance": 0.6204,
+          "fell": false,
+          "steps": 240,
+          "seconds": 4.0,
+          "contacts_end": [
+            true,
+            false
+          ],
+          "height_end": 0.9009,
+          "kind": "eval",
+          "terrain": "slope"
+        },
+        {
+          "seed": 97513,
+          "reward": 414.539,
+          "distance": 0.943,
+          "fell": false,
+          "steps": 240,
+          "seconds": 4.0,
+          "contacts_end": [
+            true,
+            true
+          ],
+          "height_end": 0.8087,
+          "kind": "eval",
+          "terrain": "slope"
+        }
+      ]
+    },
+    "action_delta_at_spawn": 0.069255,
+    "regression_on_reference": false,
+    "flat_seeds": [
+      97500,
+      97501,
+      97502,
+      97503
+    ],
+    "slope_seeds": [
+      97510,
+      97511,
+      97512,
+      97513
+    ],
+    "criterion": "la politique fusionnée s'exécute, change l'action au spawn, et ses distances sont publiées ; aucune amélioration n'est promise"
+  },
+  "regression_on_reference": false,
+  "behavior_ok": true,
+  "labels": {
+    "residual": "adaptation motrice, appris en simu, sessions 53000-53011",
+    "residual_sessions": "53000-53011",
+    "base_events": [
+      "marcher, appris en simu, sessions 1-1404"
+    ],
+    "residual_ok": true,
+    "base_ok": true
+  },
+  "loader": {
+    "base_hash": "3cd7d9520a9877bd148928c9f16fbbad1e29c8da280b58cd2abca99e5e8a4a38",
+    "fused_hash": "971bef5d98c34f03136e052ebdceb39c150962173bec3c9656d5b01e0081bd20",
+    "state_match": true,
+    "roundtrip": [
+      true,
+      true
+    ],
+    "action_delta_at_spawn": 0.0
+  },
+  "fused_artifact_sha256": "88f733348623c949d00d47d327bd72722da8ab088a185f8ee94ff99e8d11a36d",
   "floors": {
     "restitution_passed": 8,
     "restitution_questions": 8,
@@ -61,7 +421,7 @@
   },
   "provenance_answer_ok": true,
   "ok": true,
-  "budget_mesure": 7.155,
+  "budget_mesure": 10.917,
   "budget_declare": 240,
   "budget_tenu": true
 }

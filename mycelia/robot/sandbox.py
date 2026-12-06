@@ -133,7 +133,9 @@ class MotorSandbox:
             config=config,
             journal=RunLog(Path(journal_path) if journal_path else None),
         )
-        span = f"53001-{53000 + result['episodes']}"
+        # Seeds 53000 .. 53000 + episodes - 1: the span names the episodes
+        # actually trained, the same rule as the flat walk.
+        span = f"53000-{53000 + result['episodes'] - 1}"
         code = self.residual.mark_skill("adaptation motrice", span)
         self.delta = MotorDelta(
             base_hash=self.base_hash,
@@ -174,6 +176,50 @@ class MotorSandbox:
             "label": self.delta.label,
         }
 
+    def behavior(
+        self,
+        *,
+        flat_seeds: tuple[int, ...] = (97500, 97501, 97502, 97503),
+        slope_seeds: tuple[int, ...] = (97510, 97511, 97512, 97513),
+        max_seconds: float = 4.0,
+    ) -> dict:
+        """Measure what the residual does, instead of asserting that it exists.
+
+        Fresh seeds (97500+) are disjoint from training, adaptation and the
+        official benches.  The fused policy must visibly change the action at
+        spawn, and the four distances per terrain are published even when the
+        residual makes the gait worse.
+        """
+        from .ars import evaluate
+
+        flat_base = evaluate(self.production, "flat", list(flat_seeds), max_seconds=max_seconds)
+        flat_fused = evaluate(self.fused, "flat", list(flat_seeds), max_seconds=max_seconds)
+        slope_base = evaluate(self.production, "slope", list(slope_seeds), max_seconds=max_seconds)
+        slope_fused = evaluate(self.fused, "slope", list(slope_seeds), max_seconds=max_seconds)
+
+        def summary(evaluation: dict) -> dict:
+            return {
+                "passed": evaluation["passed"],
+                "total": evaluation["total"],
+                "mean_distance": evaluation["mean_distance"],
+                "falls": evaluation["falls"],
+            }
+
+        probe = BipedBody("flat", seed=97520)
+        observation = probe.observe()
+        action_delta = float(torch.mean(torch.abs(self.fused.act(observation) - self.production.act(observation))).item())
+        return {
+            "flat": {"base": summary(flat_base), "fused": summary(flat_fused), "episodes": flat_fused["episodes"]},
+            "slope": {"base": summary(slope_base), "fused": summary(slope_fused), "episodes": slope_fused["episodes"]},
+            "action_delta_at_spawn": round(action_delta, 6),
+            "regression_on_reference": bool(
+                flat_fused["passed"] < flat_base["passed"] or flat_fused["falls"] > flat_base["falls"]
+            ),
+            "flat_seeds": list(flat_seeds),
+            "slope_seeds": list(slope_seeds),
+            "criterion": "la politique fusionnée s'exécute, change l'action au spawn, et ses distances sont publiées ; aucune amélioration n'est promise",
+        }
+
     def propose(self) -> dict:
         check = self.preflight()
         self.journal.append({"event": "proposition", "at": _now(), "ok": check["ok"]})
@@ -196,21 +242,49 @@ class MotorSandbox:
             self.status = "refusee_automatiquement"
             self.journal.append({"event": "refus", "at": _now(), "check": check})
             return {"status": self.status, "applied": 0, **check}
-        before = target.state_hash()
-        after = target.state_hash()
+        base_unchanged = target.state_hash() == self.base_hash
+        behavior = self.behavior()
+        reason = None
+        if not base_unchanged:
+            reason = "base_modifiee"
+        elif behavior["action_delta_at_spawn"] <= 1e-9:
+            reason = "delta_sans_effet"
+        elif behavior["regression_on_reference"]:
+            # A verdict approves a skill, not a regression: a residual that
+            # breaks the known flat walk is refused even with approved=True.
+            reason = "regression_sur_la_marche"
+        if reason is not None:
+            self.status = "refusee_automatiquement"
+            self.journal.append(
+                {
+                    "event": "refus",
+                    "at": _now(),
+                    "reason": reason,
+                    "behavior": behavior,
+                }
+            )
+            return {
+                "status": self.status,
+                "applied": 0,
+                "reason": reason,
+                "behavior": behavior,
+            }
         self.status = "fusionnee"
         record = {
             "event": "fusion",
             "at": _now(),
             "status": self.status,
             "subject": self.subject,
+            # The residual is additive: `applied` is what was merged into the
+            # fused motor, while the production branch stays byte-identical.
+            "applied": int(self.delta.parameter_count),
             "delta_parameters": self.delta.parameter_count,
-            "base_hash_before": before,
-            "base_hash_after": after,
-            "base_unchanged": before == after,
+            "base_hash": self.base_hash,
+            "base_unchanged": base_unchanged,
             "label": self.delta.label,
             "sessions": self.delta.sessions,
             "fused_hash": self.fused.state_hash(),
+            "behavior": behavior,
         }
         self.journal.append(record)
         return record
@@ -246,11 +320,20 @@ class MotorSandbox:
         path.parent.mkdir(parents=True, exist_ok=True)
         payload = {
             "schema": "numenia.s41.motor-fused/1",
+            "config": {
+                "observation_size": self.production.observation_size,
+                "action_size": self.production.action_size,
+                "hidden": self.production.hidden,
+            },
             "base": {name: value.detach().cpu() for name, value in self.production.state_dict().items()},
             "residual": {name: value.detach().cpu() for name, value in self.residual.state_dict().items()},
-            "events": self.residual.events,
+            # Two separate ledgers: the same code number means a different
+            # label in each branch, so they are never merged into one map.
+            "base_events": {int(code): event for code, event in self.production.events.items()},
+            "residual_events": {int(code): event for code, event in self.residual.events.items()},
             "meta": {
                 "base_hash": self.base_hash,
+                "residual_hash": self.residual.state_hash(),
                 "fused_hash": self.fused.state_hash(),
                 "label": None if self.delta is None else self.delta.label,
                 "sessions": None if self.delta is None else self.delta.sessions,
@@ -262,3 +345,40 @@ class MotorSandbox:
         torch.save(payload, temporary)
         temporary.replace(path)
         return hashlib.sha256(path.read_bytes()).hexdigest()
+
+    @classmethod
+    def load_fused(cls, path: str | Path, *, base: MotorBranch | None = None, strict: bool = True) -> "tuple[FusedMotor, dict]":
+        """Reload a saved fused policy and verify both matter hashes.
+
+        The loader is what makes the artifact a capability rather than a file:
+        it rebuilds base and residual from their full state dicts (origins
+        included), never merges the two law-9 ledgers, and refuses a file whose
+        recorded hashes no longer describe the tensors it carries.
+        """
+        blob = torch.load(Path(path), map_location="cpu", weights_only=False)
+        if blob.get("schema") != "numenia.s41.motor-fused/1":
+            raise ValueError("ce fichier n'est pas une fusion motrice S41")
+        config = blob["config"]
+
+        def rebuild(state: dict, events: dict) -> MotorBranch:
+            branch = MotorBranch(
+                observation_size=int(config["observation_size"]),
+                action_size=int(config["action_size"]),
+                hidden=int(config["hidden"]),
+            )
+            branch.load_state_dict(state, strict=strict)
+            branch.events = {int(code): event for code, event in events.items()}
+            branch._next_code = max(branch.events, default=1) + 1
+            return branch
+
+        base_branch = rebuild(blob["base"], blob.get("base_events", {}))
+        residual = rebuild(blob["residual"], blob.get("residual_events", {}))
+        fused = FusedMotor(base_branch, residual)
+        meta = dict(blob.get("meta", {}))
+        if meta.get("base_hash") != base_branch.state_hash():
+            raise ValueError("hash de base incompatible avec les tenseurs sauvegardés")
+        if meta.get("fused_hash") != fused.state_hash():
+            raise ValueError("hash fusionné incompatible avec les tenseurs sauvegardés")
+        if base is not None and base.state_hash() != base_branch.state_hash():
+            raise ValueError("la base fournie n'est pas celle de la fusion")
+        return fused, meta

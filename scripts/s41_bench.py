@@ -67,7 +67,7 @@ def bench_a(policy: MotorBranch, log: RunLog) -> dict:
         "episodes": evaluation["episodes"],
         "ok": judge["passed"] >= 6,
         "seeds": eval_seeds(8, 97000),
-        "reference": "compétence entraînée sur sol plat, sessions 1-1400",
+        "reference": "compétence entraînée sur sol plat, sessions 1-1404",
     }
     save("t41_a_walk", payload)
     return payload
@@ -157,7 +157,7 @@ def bench_b(policy: MotorBranch, log: RunLog) -> dict:
             "threshold_m": 1.0,
             "evaluation": {key: final[key] for key in ("mean_distance", "best_distance", "falls", "passed", "total")},
             "policy_hash": adapted.state_hash(),
-            "derived_from": "marcher (branche plate, sessions 1-1400)",
+            "derived_from": "marcher (branche plate, sessions 1-1404)",
             "adaptation": {
                 "episodes_to_recover": episodes_to_recover,
                 "monitor_seeds": monitor,
@@ -177,7 +177,7 @@ def bench_b(policy: MotorBranch, log: RunLog) -> dict:
             "terrain": "flat",
             "threshold_m": 1.0,
             "episodes": "T41-A",
-            "policy": "branche plate, sessions 1-1400",
+            "policy": "branche plate, sessions 1-1404",
         },
         "adaptation_target": {
             "terrain": "slope",

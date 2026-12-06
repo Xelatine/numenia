@@ -2,9 +2,74 @@
   "schema": "numenia.s41.t41-r4/1",
   "zero_shot": {
     "passed": 0,
-    "total": 4
+    "total": 4,
+    "recorded_passed": 0,
+    "matches": true,
+    "episodes": [
+      {
+        "seed": 97100,
+        "reward": 211.7506,
+        "distance": -0.3445,
+        "fell": true,
+        "steps": 145,
+        "seconds": 2.4167,
+        "contacts_end": [
+          false,
+          false
+        ],
+        "height_end": 0.4881,
+        "kind": "eval",
+        "terrain": "slope"
+      },
+      {
+        "seed": 97101,
+        "reward": 210.1772,
+        "distance": -0.3961,
+        "fell": true,
+        "steps": 143,
+        "seconds": 2.3833,
+        "contacts_end": [
+          false,
+          false
+        ],
+        "height_end": 0.5116,
+        "kind": "eval",
+        "terrain": "slope"
+      },
+      {
+        "seed": 97102,
+        "reward": 229.4951,
+        "distance": -0.3758,
+        "fell": true,
+        "steps": 171,
+        "seconds": 2.85,
+        "contacts_end": [
+          false,
+          false
+        ],
+        "height_end": 0.5174,
+        "kind": "eval",
+        "terrain": "slope"
+      },
+      {
+        "seed": 97103,
+        "reward": 216.2454,
+        "distance": -0.4189,
+        "fell": true,
+        "steps": 148,
+        "seconds": 2.4667,
+        "contacts_end": [
+          false,
+          false
+        ],
+        "height_end": 0.4853,
+        "kind": "eval",
+        "terrain": "slope"
+      }
+    ]
   },
   "episodes_to_recover": 120,
+  "recorded_episodes_to_recover": 120,
   "adaptation_episodes": 120,
   "monitor": [
     {
@@ -12,142 +77,17 @@
       "training_episodes": 60,
       "passed": 2,
       "total": 4,
-      "mean_distance": 0.6731,
-      "falls": 1,
-      "episodes": [
-        {
-          "seed": 94000,
-          "reward": 240.869,
-          "distance": -0.5938,
-          "fell": true,
-          "steps": 204,
-          "seconds": 3.4,
-          "contacts_end": [
-            false,
-            false
-          ],
-          "height_end": 0.4955,
-          "kind": "T41-B_monitor",
-          "terrain": "slope"
-        },
-        {
-          "seed": 94001,
-          "reward": 407.1127,
-          "distance": 0.868,
-          "fell": false,
-          "steps": 240,
-          "seconds": 4.0,
-          "contacts_end": [
-            true,
-            true
-          ],
-          "height_end": 0.8288,
-          "kind": "T41-B_monitor",
-          "terrain": "slope"
-        },
-        {
-          "seed": 94002,
-          "reward": 471.0344,
-          "distance": 1.2743,
-          "fell": false,
-          "steps": 240,
-          "seconds": 4.0,
-          "contacts_end": [
-            false,
-            true
-          ],
-          "height_end": 0.7419,
-          "kind": "T41-B_monitor",
-          "terrain": "slope"
-        },
-        {
-          "seed": 94003,
-          "reward": 438.7257,
-          "distance": 1.1441,
-          "fell": false,
-          "steps": 240,
-          "seconds": 4.0,
-          "contacts_end": [
-            true,
-            true
-          ],
-          "height_end": 0.8558,
-          "kind": "T41-B_monitor",
-          "terrain": "slope"
-        }
-      ]
+      "mean_distance": 0.6731
     },
     {
       "iteration": 10,
       "training_episodes": 120,
       "passed": 3,
       "total": 4,
-      "mean_distance": 1.0533,
-      "falls": 0,
-      "episodes": [
-        {
-          "seed": 94000,
-          "reward": 442.7769,
-          "distance": 1.1904,
-          "fell": false,
-          "steps": 240,
-          "seconds": 4.0,
-          "contacts_end": [
-            true,
-            true
-          ],
-          "height_end": 0.7786,
-          "kind": "T41-B_monitor",
-          "terrain": "slope"
-        },
-        {
-          "seed": 94001,
-          "reward": 407.4929,
-          "distance": 0.794,
-          "fell": false,
-          "steps": 240,
-          "seconds": 4.0,
-          "contacts_end": [
-            true,
-            false
-          ],
-          "height_end": 0.9064,
-          "kind": "T41-B_monitor",
-          "terrain": "slope"
-        },
-        {
-          "seed": 94002,
-          "reward": 444.7087,
-          "distance": 1.1492,
-          "fell": false,
-          "steps": 240,
-          "seconds": 4.0,
-          "contacts_end": [
-            true,
-            true
-          ],
-          "height_end": 0.8285,
-          "kind": "T41-B_monitor",
-          "terrain": "slope"
-        },
-        {
-          "seed": 94003,
-          "reward": 439.6326,
-          "distance": 1.0796,
-          "fell": false,
-          "steps": 240,
-          "seconds": 4.0,
-          "contacts_end": [
-            true,
-            true
-          ],
-          "height_end": 0.831,
-          "kind": "T41-B_monitor",
-          "terrain": "slope"
-        }
-      ]
+      "mean_distance": 1.0533
     }
   ],
+  "monitor_matches": true,
   "final": {
     "passed": 2,
     "total": 4,
@@ -216,17 +156,19 @@
       }
     ]
   },
-  "status": "partielle",
-  "status_consistent": true,
   "recorded_matches": [
     true,
     true,
     true,
     true
   ],
-  "branch_slope_sha256": "576d24941bb82e0e8c18b17e9c64d869898d05abcd28f671d47192ef2c6bda4b",
+  "policy_hash": "d104ce8321bed8c0ef8867404e2aee91068e947fe6bdf1cf4cf4c8ea8a03a544",
+  "recorded_policy_hash": "d104ce8321bed8c0ef8867404e2aee91068e947fe6bdf1cf4cf4c8ea8a03a544",
+  "status": "partielle",
+  "status_consistent": true,
+  "branch_slope_sha256": "203687c7958acd11c2a20ef39de6b849a7e9240a9d42b677bb653f4ff0f861d1",
   "ok": true,
-  "budget_mesure": 0.327,
+  "budget_mesure": 12.037,
   "budget_declare": 180,
   "budget_tenu": true
 }

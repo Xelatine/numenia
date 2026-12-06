@@ -33,7 +33,7 @@ inchangé : hash de matière `c90959d1a47384d8211f6f4e13138cec6e606d73a71cd15b06
 
 | Test | Problème | Juge posé avant | Résultat réel | Statut |
 |---|---|---|---|---|
-| T41-A | sol plat (référence) | ≥ 6/8 à ≥ 1,0 m sans chute | **8/8**, moyenne 1,6633 m, médiane 1,7122 m, 0 chute | vert |
+| T41-A | sol plat, horizon 4 s (référence) | ≥ 6/8 à ≥ 1,0 m sans chute | **8/8**, moyenne 1,6633 m, médiane 1,7122 m, 0 chute | vert |
 | T41-B | pente 8,021° (réadaptation) | 3/4 au monitor 94000–94003 en ≤ 500 épisodes | **3/4 à 120 épisodes**, puis **2/4** sur les graines fraîches 97100–97103 (0,9723 m) | **partielle** |
 | T41-C | degré 7 cm, jamais entraîné | franchir x ≥ 1,9 m sans chute, ≥ 1/6 | **0/6** (torse au-delà de 1,75 m : 1/6) | échec publié |
 | T41-C | caisse 2 kg, jamais entraînée | pousser ≥ 0,15 m, ≥ 1/6 | **6/6**, 0,1523–1,0306 m | vert |
@@ -44,14 +44,21 @@ Détail T41-A (graines 97000–97007, distances en m) :
 1,5541 · 1,6823 · 1,7421 · 1,7727 · 1,9271 · 1,2534 · 1,9082 · 1,4668.
 Aucune chute, 240 pas partout.
 
+**Horizon réel.** Ce juge dure 4,0 s. Sur des épisodes de 30 s, la politique
+tombe sur les huit graines testées, entre **6,85 s** (graine 98003) et **13,80 s**
+(graine 98002), après 2,01 à 4,79 m. Ce n'est donc pas une marche stable sur
+30 s : c'est un cycle appris qui tient le juge de 4 s puis perd l'équilibre.
+Les huit lignes sont dans `benches/t41_a_horizon30.json` ; la vue `/robot`
+montre ces chutes en direct, elle ne les cache pas.
+
 Détail T41-B : zéro-shot **0/4** (chutes, −0,34 à −0,42 m). ARS local repart de
 la branche plate, bruit 0,02, pas 0,01, 120 épisodes en 10,24 s. Premier point
 de surveillance qui passe : 120 épisodes (3/4, 1,0533 m). Mesure finale fraîche :
 1,1385 · 0,6932 · 0,9532 · 1,1042 m — **2/4**, moyenne 0,9723 m, 0 chute.
 Le statut publié est **partielle**, pas « acquise » : la politique repasse le
 seuil sur les graines de surveillance mais pas sur les graines fraîches.
-Artefact `branch_slope.pt` (sha256 `576d2494…`), étiquette « marcher en pente,
-appris en simu, sessions 52000-52119 ».
+Artefact `branch_slope.pt`, hash de politique `d104ce83…`, étiquette
+« marcher en pente, appris en simu, sessions 52000-52119 ».
 
 Détail T41-C : degré 1,3016 · 1,5828 · 1,1883 · 0,6820 (chute) · 1,7703 ·
 1,5993 m ; le torse dépasse l'arête aval (1,75 m) une fois, mais le juge
@@ -68,32 +75,60 @@ mesure officielle, publiée dans `juges.md`).
 
 | Test | Objet | Budget | Mesuré | Vert |
 |---|---|---|---|---|
-| T41-R1 | gravité, chute, contacts, servo, rayons, déterminisme | 60 s | 0,17 s | oui |
-| T41-R2 | planchers S40 après attache motrice | 120 s | 7,06 s | oui |
-| T41-R3 | T41-A rejoué, graines officielles | 120 s | 0,60 s | oui |
-| T41-R4 | T41-B artefact rejoué, cohérence du statut | 180 s | 0,33 s | oui |
-| T41-R5 | T41-C degré + caisse, juges reconstruits | 120 s | 0,33 s | oui |
-| T41-R6 | rechargement strict, hash, distances, loi 9 | 120 s | 0,34 s | oui |
-| T41-R7 | provenance + fusion motrice, refus, identité | 240 s | 7,16 s | oui |
-| T41-R8 | balle mobile, détection, latence, réaction | 120 s | 0,32 s | oui |
+| T41-R1 | gravité, chute, contacts, servo, rayons, déterminisme | 60 s | 0,23 s | oui |
+| T41-R2 | planchers S40 après attache motrice | 120 s | 7,98 s | oui |
+| T41-R3 | T41-A rejoué, graines officielles | 120 s | 0,77 s | oui |
+| T41-R4 | T41-B **réentraîné** (120 épisodes), même arrêt, mêmes distances | 180 s | 12,04 s | oui |
+| T41-R5 | T41-C degré + caisse, 12 graines rejouées | 120 s | 1,12 s | oui |
+| T41-R6 | rechargement strict, hash, distances, loi 9 | 120 s | 0,36 s | oui |
+| T41-R7 | fusion mesurée, loader, refus, identité | 240 s | 10,92 s | oui |
+| T41-R8 | balle mobile, détection, latence, réaction | 120 s | 0,41 s | oui |
 
 **8/8 verts**, tous sous budget (`data/lab/s41/tests/suite.json`). T41-R1
 mesure la gravité à 9,7691 m/s² (erreur 0,42 %), la chute sous gravité, les
 contacts, le mouvement articulaire commandé, la reproductibilité à graine
-égale et la différence à graine différente. T41-R4 réévalue la branche adaptée
-sur 97100–97103 et retrouve exactement les distances publiées, statut
-« partielle » cohérent. T41-R5 reconstruit les juges depuis les seuils (degré
-0/6, caisse 6/6) et retrouve les lignes. T41-R7 rejoue la fusion : sans verdict
-`verdict_requis` et 0 paramètre appliqué ; étiquette corrompue et delta vide
-`refusee_automatiquement`, 0 appliqué ; avec verdict `fusionnee`, base
-inchangée, 198 paramètres de résidu ; identité S40 8/8 et holdout 6/8 après.
+égale et la différence à graine différente. T41-R4 **réentraîne la pente depuis la branche
+plate** avec la même configuration, les mêmes graines et le même monitor :
+elle retrouve l'arrêt à 120 épisodes, le 3/4 du monitor, les mêmes distances
+finales (2/4, 0,9723 m) et le même hash de politique. Ce n'est plus une lecture
+d'archive, c'est la mesure rejouée. T41-R5 rejoue les **douze** graines du
+transfert et reconstruit les juges (degré 0/6, arête aval 1/6, caisse 6/6).
+T41-R7 mesure la fusion : sans verdict `verdict_requis` et 0 appliqué ;
+étiquette corrompue et delta vide `refusee_automatiquement` ; avec verdict,
+198 paramètres appliqués, base inchangée, comportement mesuré sur 8 graines
+fraîches, artefact relu et distances identiques ; identité S40 8/8 et holdout
+6/8 après.
 
 ## Fusion sandbox motrice et provenance
 
 La fusion est **additive** : la branche de production reste gelée, le résidu
-(198 paramètres) porte sa propre étiquette loi 9. `apply_to` exige
-`approved=True` ; sans verdict, rien n'est appliqué. Le résidu fusionné est
-sauvegardé dans `branch_fused.pt` (sha256 `c62007fe…`) par le test T41-R7.
+(198 paramètres) porte sa propre étiquette loi 9, et les deux registres sont
+sauvegardés séparément (le code 2 signifie « marcher » dans la base et
+« adaptation motrice » dans le résidu — les confondre serait une faute
+d'étiquette). `apply_to` exige `approved=True`, puis **mesure** le résidu :
+4 graines fraîches 97500+ sur sol plat, 4 sur la pente, et l'écart d'action au
+spawn. Un résidu qui casse la marche plate est refusé même avec le verdict
+(`regression_sur_la_marche`), comme un résidu vide ou mal étiqueté.
+
+Mesures du test T41-R7 (12 épisodes de résidu, graines 53000–53011) :
+
+| Terrain | Base | Fusionné |
+|---|---|---|
+| plat | 4/4, 1,7718 m, 0 chute | 4/4, 1,5324 m, 0 chute |
+| pente | 2/4, 0,6718 m, 1 chute | 0/4, 0,8002 m, 0 chute |
+
+Écart d'action au spawn : 0,069255 ; 198 paramètres appliqués ; hash de base
+inchangé. Le résidu ne dégrade pas la référence plate, mais il n'améliore pas
+la pente : la fusion est réelle et rechargeable, pas une amélioration promise.
+L'artefact `tests/branch_fused.pt` est relu par `load_fused`, qui vérifie les
+deux hashs (hash fusionné `971bef5d…`) et rejoue deux graines identiques.
+
+Côté serveur, `POST /api/motor/fusion/propose` entraîne 24 épisodes et
+`POST /api/motor/fusion/verdict` applique ou refuse. Une proposition de 24
+épisodes a été **refusée par la porte de régression** : plat fusionné 1/4
+(1,2955 m, 2 chutes) contre 4/4 (1,7718 m, 0 chute) pour la base, 0 paramètre
+appliqué. C'est le comportement voulu : un verdict approuve une compétence,
+pas une régression.
 
 La provenance répond depuis le registre des compétences, jamais inventée par le
 modèle de langue :
@@ -142,9 +177,17 @@ la session ; aucun ne baisse.
    final. La note de méthode est datée dans `juges.md`.
 7. **La démo est une vue mesurée, pas un rendu appris** : le serveur publie la
    géométrie réelle à 20 Hz, la page la dessine ; elle ne prouve pas à elle
-   seule la performance, elle montre l'état courant et les planchers.
+   seule la performance, elle montre l'état courant et les planchers. Les
+   graines d'affichage sont 98000+, disjointes des benches officiels 97000+.
 8. **Serveur local** : Flask de développement sur `127.0.0.1:8768`, sans
    authentification ; il n'est pas exposé au réseau.
+9. **La marche n'est pas stable sur 30 s** : les huit épisodes de 30 s tombent
+   entre 6,85 s et 13,80 s. Le 8/8 est un juge de 4 s, pas une promesse
+   d'endurance ; aucune politique 30 s n'a été entraînée.
+10. **La fusion motrice peut régresser** : la porte automatique a refusé le
+    résidu de 24 épisodes (plat 1/4 contre 4/4). Le test de 12 épisodes passe
+    la porte mais n'améliore pas la pente (0/4 contre 2/4). Une fusion
+    approuvée n'est pas une fusion utile ; les deux mesures sont publiées.
 
 ## Reproduire
 

@@ -66,14 +66,17 @@ class MotorCompanion:
         return self.engine.model.all_state_hash() == self.text_hash_at_attach
 
     def attach(self) -> dict:
-        """Attach the branch and prove the text body did not move."""
-        before = self.engine.model.all_state_hash()
-        # Nothing is written into the transformer: the branch lives beside it.
-        after = self.engine.model.all_state_hash()
+        """Attach the branch and prove the text body did not move.
+
+        The comparison is against the hash captured at construction time, not
+        a hash taken on both sides of an empty block: if anything had written
+        into the transformer between construction and attach, this fails.
+        """
+        now = self.engine.model.all_state_hash()
         return {
-            "ok": before == after == self.text_hash_at_attach,
-            "text_hash": before,
-            "text_hash_after_attach": after,
+            "ok": now == self.text_hash_at_attach,
+            "text_hash": self.text_hash_at_attach,
+            "text_hash_after_attach": now,
             "text_parameters": self.text_parameters,
             "branch_loaded": self.branch_loaded,
             "branch_parameters": self.branch.parameter_count(),
@@ -183,7 +186,9 @@ class MotorCompanion:
         if not self._PROVENANCE.search(text):
             return None
         skill = None
-        for name in {row.get("name", "") for row in self.skills} | {"marcher"}:
+        # Longest name first: "marcher en pente" must win over "marcher".
+        names = sorted({row.get("name", "") for row in self.skills} | {"marcher"}, key=len, reverse=True)
+        for name in names:
             if name and self._normalize(name) in text:
                 skill = name
                 break

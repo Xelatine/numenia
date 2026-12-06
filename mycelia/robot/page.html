@@ -90,18 +90,21 @@ async function poll(){
     $('distance').textContent=(s.distance??0).toFixed(3);
     $('falls').textContent=s.falls??'—';
     $('contacts').textContent=(s.contacts||[]).map(v=>v?'oui':'non').join(' / ');
-    $('status').textContent=s.between_episodes?'chute, reset':'marche';
+    $('status').textContent=s.between_episodes?((s.last_end||'chute')+', reset'):'marche';
     const f=s.floors||{};
     setTag('f-rest','restitution '+(f.restitution||'—'),f.restitution_stale?'warn':'');
     setTag('f-gen','généralisation '+(f.generalization||'—'),f.holdout_stale?'warn':'');
-    setTag('f-holdout','holdout '+(f.generalization||'—')+' · 6/8',f.holdout_stale?'warn':'');
+    setTag('f-holdout','holdout '+(f.generalization||'—'),f.holdout_stale?'warn':'');
     const skill=(s.skills||[]).find(x=>x.name==='marcher');
     setTag('f-skill',skill?('compétence : '+skill.label):'compétence : —',skill?'':'warn');
     const partial=(s.skills||[]).find(x=>x.status==='partielle');
-    setTag('f-partial',partial?('partielle : '+partial.name+' · 2/4 frais'):'réadaptation : —','warn');
+    const pe=partial&&partial.evaluation?partial.evaluation:null;
+    setTag('f-partial',partial?('partielle : '+partial.name+(pe?(' · '+pe.passed+'/'+pe.total+' frais'):'')):'réadaptation : —','warn');
     $('log').textContent='branche '+(s.branch_hash||'').slice(0,16)+'… · loi 9 '+(s.law9?'ok':'?')+' · dernier épisode '+(s.episode??'—');
   }catch(e){$('status').textContent='serveur indisponible';$('status').className='no';}
 }
 draw({ground:[[[-1.2,0],[5.2,0]]],parts:[],rays:[],contacts:[false,false]});
-poll();setInterval(poll,120);
+// Sequential polling: never stack requests while /robot/state is answering.
+async function loop(){await poll();setTimeout(loop,120);}
+loop();
 </script></body></html>

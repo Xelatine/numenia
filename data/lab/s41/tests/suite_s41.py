@@ -32,7 +32,7 @@ import torch  # noqa: E402
 from mycelia.core.eval import evaluate_identity  # noqa: E402
 from mycelia.core.model import load_checkpoint  # noqa: E402
 from mycelia.core.tokenizer import CoreTokenizer  # noqa: E402
-from mycelia.robot.ars import eval_seeds, evaluate, rollout  # noqa: E402
+from mycelia.robot.ars import ARSConfig, eval_seeds, evaluate, rollout, train_ars, train_seeds  # noqa: E402
 from mycelia.robot.body import BipedBody  # noqa: E402
 from mycelia.robot.companion import MotorCompanion  # noqa: E402
 from mycelia.robot.policy import MotorBranch  # noqa: E402
@@ -213,66 +213,153 @@ def test_r3() -> dict:
 
 
 def test_r4() -> dict:
+    """Re-run the adaptation from the frozen flat branch, not just re-read it.
+
+    The recorded run stopped at the first monitor checkpoint with 3/4.  This
+    judge replays the exact same ARS loop (same config, same seeds, same
+    monitor) and requires the same stopping episode, the same monitor score,
+    the same final distances and the same policy hash.
+    """
     recorded = json.loads((BENCH / "t41_b_adaptation.json").read_text(encoding="utf-8"))
-    policy = MotorBranch.load(BRANCH_SLOPE)
-    evaluation = evaluate(policy, "slope", eval_seeds(4, 97100))
-    recorded_rows = {row["seed"]: row["distance"] for row in recorded["final"]["episodes"]}
-    matches = [abs(row["distance"] - recorded_rows.get(row["seed"], -99)) < 1e-6 for row in evaluation["episodes"]]
-    status = recorded.get("adaptation_status")
-    consistent = (status == "acquise" and evaluation["passed"] >= 3) or (
-        status == "partielle" and evaluation["passed"] < 3
+    monitor = eval_seeds(4, 94000)
+    checkpoints: list[dict] = []
+
+    def on_iteration(entry: dict, current: MotorBranch) -> bool:
+        if entry["iteration"] % 5 != 0:
+            return False
+        evaluation = evaluate(current, "slope", monitor)
+        checkpoints.append(
+            {
+                "iteration": entry["iteration"],
+                "training_episodes": entry["episodes"],
+                "passed": evaluation["passed"],
+                "total": evaluation["total"],
+                "mean_distance": evaluation["mean_distance"],
+            }
+        )
+        return evaluation["passed"] >= 3
+
+    adapted = MotorBranch.load(BRANCH_FLAT)
+    zero = evaluate(adapted, "slope", eval_seeds(4, 97100))
+    config = ARSConfig(
+        directions=6,
+        top=3,
+        step_size=0.010,
+        noise=0.020,
+        max_episodes=500,
+        max_seconds=240.0,
+        seed=5200,
+        base_seed=52000,
+        label="slope",
+        select_best=False,
     )
+    adaptation = train_ars(
+        adapted,
+        lambda seed: BipedBody("slope", seed=seed, max_seconds=4.0),
+        seeds=train_seeds(500, 52000),
+        config=config,
+        on_iteration=on_iteration,
+    )
+    first = next((row for row in checkpoints if row["passed"] >= 3), None)
+    final = evaluate(adapted, "slope", eval_seeds(4, 97100))
+    recorded_rows = {row["seed"]: row["distance"] for row in recorded["final"]["episodes"]}
+    matches = [abs(row["distance"] - recorded_rows.get(row["seed"], -99)) < 1e-6 for row in final["episodes"]]
+    status = recorded.get("adaptation_status")
+    consistent = (status == "acquise" and final["passed"] >= 3) or (
+        status == "partielle" and final["passed"] < 3
+    )
+    skill = recorded.get("skill") or {}
     payload = {
         "schema": "numenia.s41.t41-r4/1",
-        "zero_shot": {"passed": recorded["zero_shot"]["passed"], "total": recorded["zero_shot"]["total"]},
-        "episodes_to_recover": recorded.get("episodes_to_recover"),
-        "adaptation_episodes": recorded["adaptation"]["episodes"],
-        "monitor": recorded.get("checkpoints"),
-        "final": {
-            "passed": evaluation["passed"],
-            "total": evaluation["total"],
-            "mean_distance": evaluation["mean_distance"],
-            "falls": evaluation["falls"],
-            "episodes": evaluation["episodes"],
+        "zero_shot": {
+            "passed": zero["passed"],
+            "total": zero["total"],
+            "recorded_passed": recorded["zero_shot"]["passed"],
+            "matches": zero["passed"] == recorded["zero_shot"]["passed"],
+            "episodes": zero["episodes"],
         },
+        "episodes_to_recover": first["training_episodes"] if first else None,
+        "recorded_episodes_to_recover": recorded.get("episodes_to_recover"),
+        "adaptation_episodes": adaptation["episodes"],
+        "monitor": checkpoints,
+        "monitor_matches": [
+            (row["training_episodes"], row["passed"]) for row in checkpoints
+        ] == [(row["training_episodes"], row["passed"]) for row in recorded.get("checkpoints", [])],
+        "final": {
+            "passed": final["passed"],
+            "total": final["total"],
+            "mean_distance": final["mean_distance"],
+            "falls": final["falls"],
+            "episodes": final["episodes"],
+        },
+        "recorded_matches": matches,
+        "policy_hash": adapted.state_hash(),
+        "recorded_policy_hash": skill.get("policy_hash"),
         "status": status,
         "status_consistent": consistent,
-        "recorded_matches": matches,
         "branch_slope_sha256": recorded.get("branch_slope_sha256"),
     }
     payload["ok"] = bool(
-        recorded.get("episodes_to_recover") is not None
-        and 0 < recorded["episodes_to_recover"] <= BUDGET["training"]["adaptation"]["episodes_max_pour_reussir"]
+        payload["zero_shot"]["matches"]
+        and first is not None
+        and first["training_episodes"] == recorded.get("episodes_to_recover")
+        and 0 < first["training_episodes"] <= BUDGET["training"]["adaptation"]["episodes_max_pour_reussir"]
+        and payload["monitor_matches"]
         and all(matches)
         and consistent
+        and adapted.state_hash() == skill.get("policy_hash")
         and BRANCH_SLOPE.exists()
     )
     return payload
 
 
 def test_r5() -> dict:
+    """Recompute both transfer judges on all twelve recorded seeds."""
     recorded = json.loads((BENCH / "t41_c_transfer.json").read_text(encoding="utf-8"))
     policy = MotorBranch.load(BRANCH_FLAT)
     step_rows = []
-    for seed in (95000, 95001):
+    for seed in eval_seeds(6, 95000):
         body = BipedBody("step", seed=seed, max_seconds=4.0)
         row = rollout(policy, body, seed=seed)
-        step_rows.append({"seed": seed, "distance": row["distance"], "fell": row["fell"], "crossed": row["distance"] >= 1.9 and not row["fell"]})
+        step_rows.append(
+            {
+                "seed": seed,
+                "distance": row["distance"],
+                "fell": row["fell"],
+                "crossed": bool(row["distance"] >= 1.9 and not row["fell"]),
+                "crossed_far_edge": bool(row["distance"] >= 1.75 and not row["fell"]),
+            }
+        )
     box_rows = []
-    for seed in (95100, 95101):
+    for seed in eval_seeds(6, 95100):
         body = BipedBody("box", seed=seed, max_seconds=4.0)
         row = rollout(policy, body, seed=seed)
         displacement = float(body.box_body.position.x) - 1.6
-        box_rows.append({"seed": seed, "distance": row["distance"], "box_displacement": round(displacement, 4), "pushed": displacement >= 0.15})
+        box_rows.append(
+            {
+                "seed": seed,
+                "distance": row["distance"],
+                "box_displacement": round(displacement, 4),
+                "pushed": bool(displacement >= 0.15),
+            }
+        )
     recorded_step = {row["seed"]: row["distance"] for row in recorded["step"]["episodes"]}
     recorded_box = {row["seed"]: row["box_displacement"] for row in recorded["box"]["episodes"]}
     matches = all(abs(row["distance"] - recorded_step.get(row["seed"], -99)) < 1e-6 for row in step_rows) and all(
         abs(row["box_displacement"] - recorded_box.get(row["seed"], -99)) < 1e-4 for row in box_rows
     )
+    step_passed = sum(row["crossed"] for row in step_rows)
+    box_passed = sum(row["pushed"] for row in box_rows)
+    far_edge = sum(row["crossed_far_edge"] for row in step_rows)
     payload = {
         "schema": "numenia.s41.t41-r5/1",
         "step": step_rows,
         "box": box_rows,
+        "recomputed_judge": {
+            "step": f"{step_passed}/{len(step_rows)}",
+            "step_far_edge": f"{far_edge}/{len(step_rows)}",
+            "box": f"{box_passed}/{len(box_rows)}",
+        },
         "recorded_matches": matches,
         "recorded_judge": {
             "step": f"{recorded['step']['passed']}/{recorded['step']['total']}",
@@ -281,7 +368,13 @@ def test_r5() -> dict:
         },
         "trained_on_these_terrains": False,
     }
-    payload["ok"] = bool(matches and recorded["step"]["passed"] == 0 and recorded["box"]["passed"] == 6)
+    payload["ok"] = bool(
+        matches
+        and step_passed == 0
+        and step_passed == recorded["step"]["passed"]
+        and box_passed == 6
+        and box_passed == recorded["box"]["passed"]
+    )
     return payload
 
 
@@ -337,12 +430,25 @@ def test_r7() -> dict:
     fused = MotorSandbox(base, subject="test-fusion", seed=5313)
     fused.learn("slope", episodes=12, seconds=40)
     fusion = fused.apply_to(base, approved=True)
-    fused_hash = fused.save_fused(MOTOR / "branch_fused.pt", meta={"test": "T41-R7"})
+    artifact_path = TESTS / "branch_fused.pt"
+    fused_hash = fused.save_fused(artifact_path, meta={"test": "T41-R7"})
+    loaded, loaded_meta = MotorSandbox.load_fused(artifact_path, base=base)
+    original_probe = evaluate(fused.fused, "flat", [97500, 97501])
+    loaded_probe = evaluate(loaded, "flat", [97500, 97501])
+    roundtrip = [
+        abs(a["distance"] - b["distance"]) < 1e-9
+        for a, b in zip(original_probe["episodes"], loaded_probe["episodes"])
+    ]
 
     floors = floors_live()
     companion = MotorCompanion(engine())
     provenance = companion.provenance("marcher")
     answer = provenance.get("answer", "")
+    residual_label = fused.delta.label if fused.delta else ""
+    residual_sessions = fused.delta.sessions if fused.delta else ""
+    base_labels = [str(event.get("label", "")) for event in base.events.values()]
+    behavior = fusion.get("behavior") or {}
+    flat_behavior = behavior.get("flat") or {}
 
     payload = {
         "schema": "numenia.s41.t41-r7/1",
@@ -353,6 +459,31 @@ def test_r7() -> dict:
         "corrupt_label": {"status": corrupt_result.get("status"), "applied": corrupt_result.get("applied", 0)},
         "zero_delta": {"status": empty_result.get("status"), "applied": empty_result.get("applied", 0)},
         "fusion": fusion,
+        "fusion_applied": fusion.get("applied"),
+        "behavior": behavior,
+        "regression_on_reference": behavior.get("regression_on_reference"),
+        "behavior_ok": bool(
+            behavior.get("action_delta_at_spawn", 0) > 0
+            and flat_behavior.get("fused", {}).get("total") == 4
+            and flat_behavior.get("base", {}).get("total") == 4
+        ),
+        "labels": {
+            "residual": residual_label,
+            "residual_sessions": residual_sessions,
+            "base_events": base_labels,
+            "residual_ok": bool(residual_label.startswith("adaptation motrice") and residual_sessions == "53000-53011"),
+            "base_ok": any("marcher" in label for label in base_labels),
+        },
+        "loader": {
+            "base_hash": loaded_meta.get("base_hash"),
+            "fused_hash": loaded_meta.get("fused_hash"),
+            "state_match": loaded.state_hash() == fused.fused.state_hash(),
+            "roundtrip": roundtrip,
+            "action_delta_at_spawn": round(
+                float((loaded.act(BipedBody("flat", seed=97520).observe()) - fused.fused.act(BipedBody("flat", seed=97520).observe())).abs().mean().item()),
+                9,
+            ),
+        },
         "fused_artifact_sha256": fused_hash,
         "floors": floors,
         "provenance": provenance,
@@ -371,8 +502,15 @@ def test_r7() -> dict:
         and empty_result.get("status") == "refusee_automatiquement"
         and empty_result.get("applied", 0) == 0
         and fusion.get("status") == "fusionnee"
+        and fusion.get("applied") == 198
+        and not behavior.get("regression_on_reference")
         and fusion.get("base_unchanged")
         and payload["base_unchanged"]
+        and payload["behavior_ok"]
+        and payload["labels"]["residual_ok"]
+        and payload["labels"]["base_ok"]
+        and payload["loader"]["state_match"]
+        and all(roundtrip)
         and floors["restitution_passed"] >= 8
         and floors["holdout_hash_current"]
         and payload["provenance_answer_ok"]
