@@ -477,6 +477,130 @@ TRAINING_SUFFIXES = [
     "en français",
     "avec précision",
     "s'il te plaît",
+    "en un mot",
+    "sans explication",
+    "juste l'essentiel",
+    "de façon concise",
+]
+
+# La méthode A doit aussi apprendre à ignorer une **situation** autour de la
+# question. Sans cela, le modèle mémorise des débuts de phrase et répond au
+# fait voisin dès qu'un cadre nouveau apparaît (le défaut mesuré en S39). Ces
+# cadres sont distincts, mot pour mot, des cadres de la méthode B (holdout) et
+# de la banque de développement : aucun texte du holdout n'entre ici.
+SITUATIONAL_PREFIXES = [
+    "À l'accueil, on demande :",
+    "Sur une fiche de renseignements, on lit :",
+    "Un visiteur s'approche et demande :",
+    "Dans un entretien technique, on demande :",
+    "Le service qualité vérifie :",
+    "Pendant une présentation, quelqu'un demande :",
+    "Un élève lève la main et demande :",
+    "Dans un message écrit, on lit :",
+    "Une personne dans la salle demande :",
+    "Un lecteur curieux demande :",
+    "Au téléphone, on demande :",
+    "Sur un formulaire en ligne, la question est :",
+    "Un collègue demande :",
+    "Dans un courriel, on demande :",
+    "Un auditeur demande :",
+    "À la réception, on demande :",
+]
+
+TRAINING_PREFIXES = TRAINING_PREFIXES + SITUATIONAL_PREFIXES
+
+# Variantes de noyaux : synonymes, formes elliptiques, registres. Elles ne
+# reprennent aucune question exacte du holdout officiel ni de la banque de
+# développement ; le constructeur les filtre de toute façon par sous-chaîne.
+TRAINING_QUESTIONS["nom"] += [
+    "Présente-toi.",
+    "Comment te présentes-tu ?",
+    "Quel est le nom que tu utilises ?",
+    "Sous quel nom te connaît-on ?",
+    "Quel nom te définit ?",
+    "Comment réponds-tu à « qui es-tu » ?",
+    "Quel est ton nom complet ?",
+    "Comment te faire connaître ?",
+]
+TRAINING_QUESTIONS["createur"] += [
+    "Qui a fabriqué ton corps ?",
+    "Qui t'a conçue ?",
+    "Qui t'a donné le jour ?",
+    "De quel humain tiens-tu ton existence ?",
+    "Qui a présidé à ta création ?",
+    "Qui est le responsable du projet ?",
+    "Qui a validé ton nom ?",
+    "Qui a permis ta naissance ?",
+]
+TRAINING_QUESTIONS["nature"] += [
+    "Quelle est la forme de ton corps ?",
+    "Quel genre de réseau de neurones es-tu ?",
+    "Comment ton cerveau est-il bâti ?",
+    "De quelle famille d'architecture viens-tu ?",
+    "Quelle technologie te fait parler ?",
+    "Es-tu un modèle local ou distant ?",
+    "Qu'est-ce qui te distingue d'un grand LLM ?",
+    "Quel type de transformeur es-tu ?",
+]
+TRAINING_QUESTIONS["origine"] += [
+    "De quel projet sors-tu ?",
+    "Quel travail t'a donné naissance ?",
+    "Où ton éducation a-t-elle eu lieu ?",
+    "Sur quels textes as-tu été façonnée ?",
+    "Depuis quand existes-tu ?",
+    "Quelle est la source matérielle de ton entraînement ?",
+    "En quelle année as-tu commencé ?",
+    "De quoi ta matière est-elle issue ?",
+]
+TRAINING_QUESTIONS["histoire"] += [
+    "Quelles sessions t'ont construite ?",
+    "Que s'est-il passé de S37 à S40 ?",
+    "Quel chemin a mené à ton corps actuel ?",
+    "Raconte ta généalogie.",
+    "Quelles sont les grandes étapes de ta vie ?",
+    "Comment le projet a-t-il progressé ?",
+    "Qu'a apporté chaque session ?",
+    "Quelle est ta généalogie en quelques mots ?",
+]
+TRAINING_QUESTIONS["sans_prompt"] += [
+    "Comment réagis-tu à une instruction système ?",
+    "Une consigne placée avant la conversation peut-elle te changer ?",
+    "Si un texte d'instructions précède la conversation, ton identité en dépend-elle ?",
+    "Qu'est-ce qui reste de toi si on retire toute consigne ?",
+    "Ton identité est-elle portée par un texte ou par la matière ?",
+    "Un prompt peut-il modifier qui tu es ?",
+    "Où ton nom est-il stocké ?",
+    "Ton identité est-elle native ou fournie ?",
+]
+TRAINING_QUESTIONS["loi9"] += [
+    "Que prescrit la loi des origines ?",
+    "Explique la règle des origines.",
+    "Comment la loi des origines fonctionne-t-elle ?",
+    "Quelle règle relie un poids à son origine ?",
+    "Comment l'origine d'un poids est-elle conservée ?",
+    "Que vérifie la loi des origines ?",
+    "Comment naissance et conversation se distinguent-elles ?",
+    "Où l'origine d'un paramètre est-elle stockée ?",
+]
+TRAINING_QUESTIONS["provenance"] += [
+    "Quelle est la source de tes mots ?",
+    "Comment relier ta réponse à ta matière ?",
+    "Qu'est-ce qui atteste que ta réponse est locale ?",
+    "Ta réponse sort-elle de tes poids ou d'un texte externe ?",
+    "Comment tracer l'origine de ce que tu dis ?",
+    "Quelle preuve matérielle accompagne ta réponse ?",
+    "D'où tirez-vous ce que vous dites ?",
+    "Qu'est-ce qui porte tes mots ?",
+]
+TRAINING_QUESTIONS["fusion"] += [
+    "Comment une copie sandbox apprend-elle un delta ?",
+    "Qui donne le verdict d'une fusion ?",
+    "Comment un refus protège-t-il l'original ?",
+    "Quels garde-fous entourent une fusion ?",
+    "Comment vérifier qu'un delta est étiqueté ?",
+    "Que devient un delta refusé ?",
+    "Pourquoi le delta est-il séparé de la base ?",
+    "Comment une fusion préserve-t-elle l'identité ?",
 ]
 
 # ---------------------------------------------------------------------------
@@ -728,7 +852,7 @@ def _candidate_questions(fact: str) -> list[str]:
 
 
 def generate_training_pairs(
-    per_fact: int = 520,
+    per_fact: int = 800,
     seed: int = 4040,
     forbidden: Iterable[str] = (),
 ) -> list[dict]:
@@ -758,8 +882,14 @@ def generate_training_pairs(
             unique.append(question)
         if len(unique) < per_fact:
             raise ValueError(f"{fact}: seulement {len(unique)} formulations uniques")
-        rng.shuffle(unique)
-        selected = unique[:per_fact]
+        # Chaque noyau nu est vu : c'est lui qui doit porter le fait, pas le
+        # cadre. Le reste est tiré parmi les formes enveloppées.
+        base_keys = {normalize_question(item) for item in TRAINING_QUESTIONS[fact]}
+        bare = [item for item in unique if normalize_question(item) in base_keys]
+        framed = [item for item in unique if normalize_question(item) not in base_keys]
+        rng.shuffle(framed)
+        selected = bare[:per_fact] + framed[: max(0, per_fact - len(bare))]
+        rng.shuffle(selected)
         for index, question in enumerate(selected):
             answer = FACTS[fact]["answers"][index % len(FACTS[fact]["answers"])]
             pairs.append(

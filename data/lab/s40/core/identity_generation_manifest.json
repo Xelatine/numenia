@@ -1,28 +1,28 @@
 {
-  "schema": "numenia.s40.identity-corpus/1",
-  "method": "A — 32 questions sources par fait, enveloppes combinatoires (20 préfixes, 8 suffixes), déduplication, tirage déterministe graine 4040, cible 520 formulations par fait.",
+  "schema": "numenia.s40.identity-corpus/2",
+  "method": "A v2 — 40 questions sources par fait, 36 préfixes (20 méta + 16 situationnels distincts de la méthode B), 12 suffixes, noyaux nus garantis, déduplication, tirage déterministe graine 4040, cible 800 formulations par fait.",
   "seed": 4040,
-  "per_fact_target": 520,
+  "per_fact_target": 800,
   "counts": {
     "reference": 14,
     "legacy": 62,
-    "nom": 516,
-    "createur": 518,
-    "nature": 518,
-    "origine": 518,
-    "histoire": 519,
-    "sans_prompt": 518,
-    "loi9": 519,
-    "provenance": 520,
-    "fusion": 517
+    "nom": 794,
+    "createur": 795,
+    "nature": 797,
+    "origine": 797,
+    "histoire": 798,
+    "sans_prompt": 797,
+    "loi9": 795,
+    "provenance": 798,
+    "fusion": 795
   },
-  "training_pairs": 4680,
+  "training_pairs": 7200,
   "legacy_pairs": 75,
   "reference_pairs": 14,
   "foundation_paragraphs": 6,
-  "questions_total": 4739,
+  "questions_total": 7242,
   "old_holdout_questions_blocked": 8,
-  "official_holdout_blocked_from_training": 8,
+  "official_holdout_blocked_from_training": 16,
   "official_holdout_questions": [
     "Un auditeur sceptique insiste : comment on doit t'appeler ?",
     "La question arrive par écrit : d'où vient la décision de ta création ?",
@@ -31,123 +31,49 @@
     "Sans contexte, réponds à ceci : ta généalogie en quelques mots ?",
     "Le commanditaire vérifie : si tu as besoin d'un system prompt pour être Numenia ?",
     "On te présente à un nouveau venu. On demande : comment la loi 9 survit au rechargement ?",
-    "Un lecteur de ta fiche veut savoir : comment montrer que tu ne récites pas un texte externe ?"
+    "Un lecteur de ta fiche veut savoir : comment montrer que tu ne récites pas un texte externe ?",
+    "Un passant s'arrête et demande : comment tu te présentes ?",
+    "Sur une fiche technique, la question est : qui t'a fabriquée ?",
+    "Un journaliste note : ce que tu es techniquement ?",
+    "Le contrôle qualité demande : d'où tu sors ?",
+    "Pendant une démonstration, on demande : les étapes de ta construction ?",
+    "Un étudiant lève la main : si on te donne une consigne avant de parler ?",
+    "Tu réponds à un message écrit : ce que dit la loi des origines ?",
+    "Une voix dans la salle demande : d'où vient ta réponse ?"
   ],
-  "bytes": 813383,
-  "chars": 786834,
-  "sha256": "6907deb7770b808a0c0cd0cc5e461c55244eb5791beeb5f0dc9199f64ad2bc66",
+  "bytes": 1282386,
+  "chars": 1241375,
+  "sha256": "439b90f4c15e80f5531e2dcfc9d3aa2683ee6e95478f7025062dabfad9d2fa5f",
   "downloaded_bytes": 0,
   "external_model_calls": 0,
-  "official_holdout": {
-    "path": "data\\lab\\s40\\core\\identity_eval_holdout_s40.json",
-    "sha256": "460f694603e78c39bddb2c01d305df8c71a1f59ca861b135104cfaa9932e8f16",
-    "questions": 8,
-    "method": "B — banque distincte de cadres de contexte (10 cadres) combinée à des noyaux elliptiques (10 par fait) ; sélection déterministe, aucune question de la méthode A.",
-    "sealed_at": "2026-12-06T16:12:29.652650+00:00",
-    "overlap": {
-      "exact_question_duplicates_with_training": 0,
-      "four_gram": [
-        {
-          "question": "Un auditeur sceptique insiste : comment on doit t'appeler ?",
-          "n": 4,
-          "shared_ngrams": 0,
-          "target_ngrams": 5,
-          "containment": 0.0,
-          "closest_training_question": ""
-        },
-        {
-          "question": "La question arrive par écrit : d'où vient la décision de ta création ?",
-          "n": 4,
-          "shared_ngrams": 0,
-          "target_ngrams": 9,
-          "containment": 0.0,
-          "closest_training_question": ""
-        },
-        {
-          "question": "Lors d'une interview, on te demande : comment ton corps calcule ?",
-          "n": 4,
-          "shared_ngrams": 0,
-          "target_ngrams": 7,
-          "containment": 0.0,
-          "closest_training_question": ""
-        },
-        {
-          "question": "Un visiteur te demande : où ton éducation a eu lieu ?",
-          "n": 4,
-          "shared_ngrams": 0,
-          "target_ngrams": 7,
-          "containment": 0.0,
-          "closest_training_question": ""
-        },
-        {
-          "question": "Sans contexte, réponds à ceci : ta généalogie en quelques mots ?",
-          "n": 4,
-          "shared_ngrams": 0,
-          "target_ngrams": 7,
-          "containment": 0.0,
-          "closest_training_question": ""
-        },
-        {
-          "question": "Le commanditaire vérifie : si tu as besoin d'un system prompt pour être Numenia ?",
-          "n": 4,
-          "shared_ngrams": 1,
-          "target_ngrams": 10,
-          "containment": 0.1,
-          "closest_training_question": "As-tu besoin d'un prompt pour être Numenia  en français ?"
-        },
-        {
-          "question": "On te présente à un nouveau venu. On demande : comment la loi 9 survit au rechargement ?",
-          "n": 4,
-          "shared_ngrams": 2,
-          "target_ngrams": 13,
-          "containment": 0.1538,
-          "closest_training_question": "J'aimerais savoir : Comment la loi 9 survit-elle au rechargement ?"
-        },
-        {
-          "question": "Un lecteur de ta fiche veut savoir : comment montrer que tu ne récites pas un texte externe ?",
-          "n": 4,
-          "shared_ngrams": 3,
-          "target_ngrams": 14,
-          "containment": 0.2143,
-          "closest_training_question": "Sans détour : Peux-tu prouver que tu ne récites pas un prompt ?"
-        }
-      ],
-      "max_containment": 0.2143
-    }
+  "situational_prefixes": 16,
+  "holdout_unchanged": {
+    "sha256_before": "460f694603e78c39bddb2c01d305df8c71a1f59ca861b135104cfaa9932e8f16",
+    "sha256_after": "460f694603e78c39bddb2c01d305df8c71a1f59ca861b135104cfaa9932e8f16",
+    "sealed_sha256": "460f694603e78c39bddb2c01d305df8c71a1f59ca861b135104cfaa9932e8f16"
   },
-  "dev_holdout": {
-    "path": "data\\lab\\s40\\core\\identity_eval_dev_s40.json",
-    "sha256": "c2688f01858ad1c4ac76f95b9012784e71228e4f938e8c73b566e20d3a13d5ef",
-    "questions": 8,
-    "method": "B-dev — cadres et noyaux distincts de la banque officielle."
-  },
+  "dev_questions_blocked": 8,
   "corpus": {
     "path": "data\\lab\\s40\\core\\identity_corpus.txt",
-    "sha256": "4a366439715cd17c494a259166f5f13f6e31a4d1e9feff14545cdfaebe9d1b4d",
-    "bytes": 827612
+    "sha256": "4fdb64ee7a9cd29de06388a0a42512026e67042df13c3815df8ab38ce4440055",
+    "bytes": 1304124
   },
   "per_fact": {
-    "nom": 520,
-    "createur": 520,
-    "nature": 520,
-    "origine": 520,
-    "histoire": 520,
-    "sans_prompt": 520,
-    "loi9": 520,
-    "provenance": 520,
-    "fusion": 520
-  },
-  "old_holdout": {
-    "path": "data\\lab\\s39\\core\\identity_eval_holdout.json",
-    "sha256": "0c38575fc455ea56d890f22b81fad54120aa8fd32bf8a79f62ada86d0c4eec9b",
-    "questions": 8,
-    "in_corpus": 0
+    "nom": 800,
+    "createur": 800,
+    "nature": 800,
+    "origine": 800,
+    "histoire": 800,
+    "sans_prompt": 800,
+    "loi9": 800,
+    "provenance": 800,
+    "fusion": 800
   },
   "checks": {
     "official_holdout_in_corpus": 0,
+    "dev_holdout_in_corpus": 0,
     "old_holdout_in_corpus": 0,
     "old_holdout_contained_in_training": 0,
-    "exact_duplicates_official_training": 0,
-    "min_per_fact": 520
+    "min_per_fact": 800
   }
 }
