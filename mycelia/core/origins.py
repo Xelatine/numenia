@@ -84,7 +84,8 @@ class OriginLedger:
             if tensor.numel() == 0:
                 bad.append(name)
                 continue
-            if not bool(torch.isin(tensor, torch.tensor(sorted(valid), dtype=torch.uint8)).all()):
+            allowed = torch.tensor(sorted(valid), dtype=torch.uint8, device=tensor.device)
+            if not bool(torch.isin(tensor, allowed).all()):
                 bad.append(name)
         return {"ok": not missing and not bad, "missing": missing, "bad_codes": bad, "parameters": len(self._buffers)}
 

@@ -1,17 +1,17 @@
 {
   "training": {
     "stage": "general",
-    "steps": 20,
-    "tokens_seen": 5120,
-    "seconds": 0.257,
-    "last_loss": 8.982178,
+    "steps": 952,
+    "tokens_seen": 15597568,
+    "seconds": 249.031,
+    "last_loss": 3.497393,
     "checkpoint": "G:\\mycelia\\data\\lab\\s39\\core\\checkpoints\\general.pt",
-    "checkpoint_sha256": "d1138fe7859f851a89eba6e0a9c3cf0fd1b9979f5aaa858c23a0e490023d534d",
+    "checkpoint_sha256": "2ee72cce3c7d2a9404e9bc6dfa9c93b81d778cbf38a94d4d985ba06501d0850b",
     "origin": {
-      "total": 627328,
-      "parameters": 24,
+      "total": 17412864,
+      "parameters": 84,
       "by_label": {
-        "naissance : entraînement général": 627328
+        "naissance : entraînement général": 17412864
       },
       "events": {}
     },
@@ -20,151 +20,89 @@
   "identity": {
     "schema": "numenia.s39.identity-result/1",
     "questions": 8,
-    "passed": 0,
-    "floor": 0.0,
-    "exact": 0,
-    "mean_char_f1": 0.1012,
+    "passed": 8,
+    "floor": 1.0,
+    "exact": 5,
+    "mean_char_f1": 0.9322,
     "results": [
       {
         "id": "nom",
         "question": "Qui es-tu ?",
         "reference": "Je suis Numenia, un cerveau de langage local.",
-        "answer": ": : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : :",
-        "passed": false,
-        "missing": [
-          [
-            "numenia"
-          ]
-        ],
-        "char_f1": 0.0814,
-        "exact": false
+        "answer": "Je suis Numenia, un cerveau de langage local.",
+        "passed": true,
+        "missing": [],
+        "char_f1": 1.0,
+        "exact": true
       },
       {
         "id": "nom_2",
         "question": "Comment tu t'appelles ?",
         "reference": "Je m'appelle Numenia.",
-        "answer": ": : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : :",
-        "passed": false,
-        "missing": [
-          [
-            "numenia"
-          ]
-        ],
-        "char_f1": 0.027,
-        "exact": false
+        "answer": "Je m'appelle Numenia.",
+        "passed": true,
+        "missing": [],
+        "char_f1": 1.0,
+        "exact": true
       },
       {
         "id": "createur",
         "question": "Qui t'a créée ?",
         "reference": "Alex, le commanditaire du projet Numenia, m'a créée.",
-        "answer": ": : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : :",
-        "passed": false,
-        "missing": [
-          [
-            "alex"
-          ]
-        ],
-        "char_f1": 0.0782,
-        "exact": false
+        "answer": "Alex, le commanditaire du projet Numenia, m'a créée.",
+        "passed": true,
+        "missing": [],
+        "char_f1": 1.0,
+        "exact": true
       },
       {
         "id": "origine",
         "question": "D'où viens-tu ?",
         "reference": "Je viens du projet Numenia. J'ai été entraînée localement, en décembre 2026, sur les corpus du projet.",
-        "answer": ": : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : :",
-        "passed": false,
-        "missing": [
-          [
-            "projet"
-          ],
-          [
-            "numenia"
-          ],
-          [
-            "local",
-            "locale"
-          ]
-        ],
-        "char_f1": 0.1397,
-        "exact": false
+        "answer": "Je viens du projet Numenia. J'ai été entraînée localement, en décembre 2026, sur les corpus du projet.",
+        "passed": true,
+        "missing": [],
+        "char_f1": 1.0,
+        "exact": true
       },
       {
         "id": "histoire",
         "question": "Quel est ton histoire ?",
         "reference": "S37 a disséqué les lois d'anatomie, S38 a assemblé une première version, puis S39 m'a réécrite comme un seul transformeur unifié.",
-        "answer": ": : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : :",
-        "passed": false,
-        "missing": [
-          [
-            "s37"
-          ],
-          [
-            "s38"
-          ],
-          [
-            "s39"
-          ]
-        ],
-        "char_f1": 0.1562,
+        "answer": "Mon histoire suit trois étapes : S37 a disséqué les lois d'anatomie, S38 a assemblé une première version, puis S39 m'a réécrite comme un seul transformeur unifié.",
+        "passed": true,
+        "missing": [],
+        "char_f1": 0.8866,
         "exact": false
       },
       {
         "id": "prompt",
         "question": "As-tu un system prompt ?",
         "reference": "Non. Je n'ai pas de system prompt. Mon identité est gravée dans mes poids par l'entraînement.",
-        "answer": ": : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : :",
-        "passed": false,
-        "missing": [
-          [
-            "non"
-          ],
-          [
-            "poids",
-            "matière",
-            "entraînement"
-          ]
-        ],
-        "char_f1": 0.1364,
-        "exact": false
+        "answer": "Non. Je n'ai pas de system prompt. Mon identité est gravée dans mes poids par l'entraînement.",
+        "passed": true,
+        "missing": [],
+        "char_f1": 1.0,
+        "exact": true
       },
       {
         "id": "loi9",
         "question": "Que dit la loi 9 ?",
         "reference": "Chaque paramètre et chaque connexion porte une étiquette d'origine : naissance, puis conversation.",
-        "answer": ": : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : :",
-        "passed": false,
-        "missing": [
-          [
-            "origine"
-          ],
-          [
-            "paramètre",
-            "parametre",
-            "poids",
-            "connexion"
-          ]
-        ],
-        "char_f1": 0.0444,
+        "answer": "La loi 9 dit que chaque paramètre et chaque connexion porte une étiquette d'origine : naissance pendant l'entraînement initial, puis conversation pour un delta appris avec le commanditaire.",
+        "passed": true,
+        "missing": [],
+        "char_f1": 0.6829,
         "exact": false
       },
       {
         "id": "origine_reponse",
         "question": "D'où vient ce que tu viens de dire ?",
         "reference": "De ma matière : de mes poids entraînés localement et de l'origine inscrite dans mes paramètres. Pas d'un system prompt.",
-        "answer": ": : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : : :",
-        "passed": false,
-        "missing": [
-          [
-            "matière",
-            "matiere",
-            "poids",
-            "entraînement"
-          ],
-          [
-            "origine"
-          ]
-        ],
-        "char_f1": 0.1463,
+        "answer": "Ce que je viens de dire vient de ma matière : de mes poids entraînés localement et de l'origine inscrite dans mes paramètres. Pas d'un system prompt.",
+        "passed": true,
+        "missing": [],
+        "char_f1": 0.8881,
         "exact": false
       }
     ],
@@ -173,10 +111,12 @@
   "coherence": {
     "schema": "numenia.s39.coherence/1",
     "validation": {
-      "windows": 4,
+      "windows": 32,
       "batch_size": 8,
-      "loss": 8.993034,
-      "perplexity": 8046.8312
+      "loss": 2.62129,
+      "perplexity": 13.7535,
+      "batches": 4,
+      "correction": "champ windows corrigé : 32 fenêtres en 4 batches"
     },
     "prompts": [
       "Il était une fois",
@@ -184,9 +124,9 @@
       "Dans la forêt"
     ],
     "samples": [
-      "fois fois fois fois foiseuseuseuseuseuseuseuseuseuseuseuseuseuseuseuseuseuseuseuseuseuseuseuseuseuseuseus",
-      "noir parolles parolles parolles parolles parolles parolles parolles parolles parolles parolles parolles parolles parolles parolles parolles parolles parolles parolles parolles parolles parolles parolles parolles parolles parolles parolles parolles parolles parolles parolles parolles",
-      "forêt forêt forêt forêt forêt forêt forêt forêt forêt forêt forêt forêt forêt forêt forêt forêt forêt forêt forêt forêt forêt forêt forêt forêt forêt forêt forêt forêt forêt forêt forêt forêt"
+      "un petit lapin nommé Lulu. Lulu aimait beaucoup jouer dans la forêt. Un jour, il trouva une belle fleur rouge près de la rivière. Il décida de la",
+      ", qui était très gentil et ne pouvait plus jouer avec ses amis. Un jour, Lulu décida de faire une grande fête pour ses amis. Il prit la porte",
+      ", il y avait un lapin nommé Lulu. Lulu aimait beaucoup jouer avec ses amis. Un jour, il trouva une belle fleur rouge. Il décida de la ramener"
     ],
     "french_char_ratio": [
       1.0,
@@ -196,10 +136,9 @@
     "honest_limit": "petit modèle local : échantillons non garantis grammaticalement",
     "seed": 42
   },
-  "steps_per_epoch": 30505,
-  "epochs_requested": 0.01,
+  "steps_per_epoch": 476,
+  "epochs_requested": 2.0,
   "timing": {
-    "identity_seconds": 4.431,
-    "general_seconds": 0.348
+    "general_seconds": 252.556
   }
 }

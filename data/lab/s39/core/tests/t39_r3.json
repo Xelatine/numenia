@@ -1,0 +1,37 @@
+{
+  "ok": true,
+  "coherence": {
+    "schema": "numenia.s39.coherence/1",
+    "validation": {
+      "windows": 32,
+      "batches": 4,
+      "batch_size": 8,
+      "loss": 2.62129,
+      "perplexity": 13.7535
+    },
+    "prompts": [
+      "Il était une fois",
+      "Le chat noir",
+      "Dans la forêt"
+    ],
+    "samples": [
+      "un petit lapin nommé Lulu. Lulu aimait beaucoup jouer dans la forêt. Un jour, il trouva une belle fleur rouge près de la rivière. Il décida de la",
+      ", qui était très gentil et ne pouvait plus jouer avec ses amis. Un jour, Lulu décida de faire une grande fête pour ses amis. Il prit la porte",
+      ", il y avait un lapin nommé Lulu. Lulu aimait beaucoup jouer avec ses amis. Un jour, il trouva une belle fleur rouge. Il décida de la ramener"
+    ],
+    "french_char_ratio": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "honest_limit": "petit modèle local : échantillons non garantis grammaticalement",
+    "seed": 42
+  },
+  "thresholds": {
+    "perplexity_max": 80,
+    "french_ratio_min": 0.5
+  },
+  "budget_mesure": 0.958,
+  "budget_declare": 60,
+  "budget_tenu": true
+}

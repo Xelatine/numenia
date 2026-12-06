@@ -100,7 +100,13 @@ class Delta:
 
     @property
     def parameter_count(self) -> int:
-        return sum(tensor.numel() for tensor in self.state.values())
+        # ``state`` also carries the persistent origin buffers; they are
+        # provenance, not trainable delta weights.
+        return sum(
+            tensor.numel()
+            for name, tensor in self.state.items()
+            if "_origin_" not in name
+        )
 
     @property
     def non_empty(self) -> bool:
@@ -155,6 +161,9 @@ class CoreSandbox:
         self.adapter = self.model.attach_adapter(f"sandbox-{self.session_id}")
         for parameter in self.adapter.parameters():
             parameter.requires_grad_(True)
+        # Attach first, then move: a fresh adapter is created on CPU and must
+        # follow the body, never be left behind on another device.
+        self.model.to(next(production.parameters()).device)
         self.delta: Delta | None = None
         self.status = "ouverte"
         self.journal: list[dict] = []
@@ -319,10 +328,18 @@ class CoreSandbox:
         before_hash = target.base_state_hash()
         before_identity = evaluate_identity(target, self.tokenizer, self.identity_eval_path)
         adapter = AdapterSet(target.config)
-        stripped = {key.removeprefix("adapter."): value for key, value in self.delta.state.items()}
+        # Origin buffers are part of the delta's provenance, not of the
+        # AdapterSet's compute state.  They are recreated (and relabelled) on
+        # the production side, so strip them from the strict load.
+        stripped = {
+            key.removeprefix("adapter."): value
+            for key, value in self.delta.state.items()
+            if "._origin_" not in key
+        }
         adapter.load_state_dict(stripped, strict=True)
         for parameter in adapter.parameters():
             parameter.requires_grad_(False)
+        adapter.to(next(target.parameters()).device)
         target.detach_adapter()
         target.attach_adapter("fused", adapter)
         target.origin.install()

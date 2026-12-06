@@ -163,7 +163,10 @@ def evaluate_loss(model: UnifiedNumenia, dataset: TokenDataset, *, windows: int 
         model.train()
     mean = float(np.mean(losses)) if losses else float("nan")
     return {
-        "windows": len(losses),
+        # ``windows`` is the number of validation windows, not the number of
+        # optimizer-style batches used to walk them.  Keep both explicit.
+        "windows": int(len(x)),
+        "batches": int(len(losses)),
         "batch_size": batch_size,
         "loss": round(mean, 6),
         "perplexity": round(math.exp(mean), 4) if mean < 20 else None,

@@ -10,6 +10,8 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
+import torch
+
 ROOT = Path(__file__).resolve().parents[5]
 sys.path.insert(0, str(ROOT))
 
@@ -42,6 +44,8 @@ def main() -> None:
     set_seed(42)
     tokenizer = CoreTokenizer(CORE / "tokenizer.json")
     production = load_checkpoint(PROD)
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    production.to(device)
     production.eval()
 
     # T39-R1
@@ -88,7 +92,7 @@ def main() -> None:
 
     # T39-R4
     started = time.time()
-    base = load_checkpoint(PROD)
+    base = load_checkpoint(PROD).to(device)
     base_hash = base.base_state_hash()
     sandbox = CoreSandbox(base, tokenizer, IDENTITY_EVAL, subject="test-fusion", seed=142)
     question = "Comment je m'appelle ?"
@@ -96,7 +100,7 @@ def main() -> None:
     sandbox.learn("mon nom de code est Zephyr", steps=140)
     after = sandbox.ask(question)["answer"]
     proposal = sandbox.propose()
-    target = load_checkpoint(PROD)
+    target = load_checkpoint(PROD).to(device)
     target_hash = target.base_state_hash()
     applied = sandbox.apply_to(target)
     after_fusion = generate_answer(target, tokenizer, question)
@@ -144,12 +148,12 @@ def main() -> None:
 
     # T39-R5
     started = time.time()
-    base2 = load_checkpoint(PROD)
+    base2 = load_checkpoint(PROD).to(device)
     sandbox2 = CoreSandbox(base2, tokenizer, IDENTITY_EVAL, subject="test-refus", seed=142)
     sandbox2.learn("mon nom de code est Refus-42", steps=40)
     sandbox2.corrupt_delta_label()
     proposal2 = sandbox2.propose()
-    target2 = load_checkpoint(PROD)
+    target2 = load_checkpoint(PROD).to(device)
     before_hash2 = target2.base_state_hash()
     refused = sandbox2.apply_to(target2)
     after_hash2 = target2.base_state_hash()

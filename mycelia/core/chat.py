@@ -177,7 +177,10 @@ class CoreEngine:
                 raise KeyError("session inconnue")
             if verdict == "non":
                 result = sandbox.refuse("verdict_non")
-                result["journal"] = sandbox.journal
+                # The record returned by refuse/apply is itself appended to
+                # the journal.  Copy entries so the response cannot contain a
+                # self-reference (Flask would raise "Circular reference").
+                result["journal"] = [dict(entry) for entry in sandbox.journal]
                 self._journal.append(
                     {
                         "at": datetime.now(timezone.utc).isoformat(),
@@ -221,7 +224,7 @@ class CoreEngine:
                     }
                 )
                 self._write_journal()
-            result["journal"] = sandbox.journal
+            result["journal"] = [dict(entry) for entry in sandbox.journal]
             return result
 
     def close(self) -> None:
