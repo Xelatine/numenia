@@ -3,7 +3,7 @@
 **Session :** S39 — PROJET NUMENIA : visualiseur temps réel du cerveau.
 **Date :** 2026-12-06.
 **Commit de départ :** `469577d` (S38-CLÔTURE), puis `23e1a4b`/`78f7047` pour le serveur et les juges.
-**Commits S39 :** `93d5b84` (code + mesures), `5178da1` (premiers verdicts), puis le commit de correctifs d'audit.
+**Commits S39 :** `93d5b84` (code + mesures), `5178da1` (premiers verdicts), les correctifs d'audit, puis `e5fac33` (tchat + couches, A4).
 **Nature :** session d'**observation**. Le visualiseur lit la matière, il ne l'écrit jamais.
 **Poids externes :** **0 octet**. Aucun téléchargement, aucun CDN, aucun appel réseau sortant.
 **Noyau :** `mycelia/brain.py` **non modifié** (`git diff` vide). La sonde est une greffe B4 externe, installée après la porte de démarrage.
@@ -130,7 +130,7 @@ L'analyse AST compte les **appels** avec le mot-clé `strict=False` : 0 dans `my
 - `brain.py` : aucun diff.
 - Téléchargements : **0 octet** ; appels API modèle : **0** ; entraînement : **aucun**.
 - `strict=False` : **0 appel**.
-- Commits locaux : `78f7047` (juges), `93d5b84` (carte + mesures), `5178da1` (verdicts), puis le commit de correctifs d'audit. Aucun push.
+- Commits locaux : `78f7047` (juges), `93d5b84` (carte + mesures), `5178da1` (verdicts), les correctifs d'audit, puis `e5fac33` (tchat + couches, A4). Aucun push.
 
 ---
 
