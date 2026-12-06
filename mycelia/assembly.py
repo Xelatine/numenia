@@ -316,11 +316,15 @@ def _clean_value(value: str) -> str:
 
 def parse_facts(text: str) -> list[tuple[str, str, str]]:
     """Extrait des faits explicites ; ne devine jamais une opinion."""
+    # L'apostrophe typographique est une saisie française normale : sans
+    # normalisation, « je m’appelle Alex » ne matchait aucun motif et la
+    # réponse retombait sur une graine S27 (Léa).
+    text = str(text).replace("’", "'").replace("‘", "'")
     # Une question n'est pas une déclaration.  Sans cette barrière,
     # « comment je m'appelle ? » matchait le motif « je m'appelle » et
     # apprenait la valeur « ? » : le prétest a refusé la fusion, mais
     # l'écriture locale était déjà fausse.
-    if "?" in str(text):
+    if "?" in text:
         return []
     found: list[tuple[str, str, str]] = []
     for pattern, subject, relation in PATTERNS:
@@ -572,6 +576,7 @@ class ConversationSandbox:
         budget_ok = len(self.new_edges) <= MAX_LOCAL_EDGES
         tests = {
             "plancher_1418": floor,
+            "delta_non_vide": len(self.new_edges) > 0,
             "etiquettes": {
                 "ok": labels_ok and delta_labels_ok,
                 "invalides": bad_labels,
@@ -591,6 +596,7 @@ class ConversationSandbox:
         }
         tests["tenu"] = bool(
             floor.get("tenu")
+            and tests["delta_non_vide"]
             and tests["etiquettes"]["ok"]
             and tests["rappel"]["justes"] == len(self.new_edges)
             and identity_ok
@@ -691,6 +697,16 @@ class ConversationSandbox:
                 }
             )
             entry["budget"]["mesure_ms"] = round((time.perf_counter() - started) * 1000.0, 3)
+            self.engine.journal.record_defect(
+                {
+                    "n": len(self.engine.journal.read().get("entries", [])) + 1,
+                    "quand": now_iso(),
+                    "ou": f"fusion {self.session_id}",
+                    "symptome": "prétest après copie non tenu",
+                    "tests": post,
+                    "correction": "aucun transfert ; original intact ; copie détruite",
+                }
+            )
             self.engine.journal.append(entry)
             self.destroy()
             return entry

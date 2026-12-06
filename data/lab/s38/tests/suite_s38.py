@@ -168,6 +168,10 @@ def test_0_assembly() -> dict:
             def __call__(self):
                 raise RuntimeError("plancher boom")
 
+        class _NoneFloor:
+            def __call__(self):
+                return None
+
         fail_closed = False
         try:
             engine.registry.install(
@@ -181,6 +185,29 @@ def test_0_assembly() -> dict:
                 and all(row["nom"] != "test-fail-closed" for row in engine.brain.b4_status())
                 and engine.registry.history[-1]["etat"] == "retirée"
             )
+        none_closed = False
+        try:
+            engine.registry.install(
+                engine.brain,
+                GraftSpec("test-none-floor", object(), OrganOrigin("test", "test")),
+                floor_check=_NoneFloor(),
+            )
+        except TypeError:
+            none_closed = (
+                "test-none-floor" not in engine.registry.installed
+                and all(row["nom"] != "test-none-floor" for row in engine.brain.b4_status())
+                and engine.registry.history[-1]["etat"] == "retirée"
+            )
+        from scripts.s38_server import startup_gate
+
+        gate_bad_floor = startup_gate({"floor": {"justes": 1417, "tenu": False}}, records)
+        gate_bad_grafts = startup_gate({"floor": {"justes": 1418, "tenu": True}}, records[:4])
+        gate_good = startup_gate({"floor": {"justes": 1418, "tenu": True}}, records)
+        gate_refuses = (
+            gate_bad_floor[0] is False
+            and gate_bad_grafts[0] is False
+            and gate_good[0] is True
+        )
         ok = (
             len(records) == 5
             and floor["justes"] == 1418
@@ -189,6 +216,8 @@ def test_0_assembly() -> dict:
             and after == before
             and isinstance(engine, Brain)
             and fail_closed
+            and none_closed
+            and gate_refuses
         )
         result = finish(
             "T38-0",
@@ -207,6 +236,8 @@ def test_0_assembly() -> dict:
             noyau_signature_apres=after,
             assemblage_est_brain=isinstance(engine, Brain),
             fail_closed=fail_closed,
+            none_floor_fail_closed=none_closed,
+            gate_refuses=gate_refuses,
         )
         # Le budget de l'assemblage inclut l'entraînement réel du cortex, pas
         # seulement les cinq greffes.  Le temps de greffes reste séparé.
@@ -350,6 +381,9 @@ def test_4_origin() -> dict:
             )
         birth = sandbox.ask("quel est ton génome ?")
         unknown = sandbox.ask("quel est le numéro de la porte de Xylos ?")
+        typo_session = engine.open_session()
+        typo_learn = typo_session.learn("je m’appelle Alex")
+        typo_answer = typo_session.ask("comment je m'appelle ?")
         checks.append({"question": "génome", "origin": birth["origin"], "attendu": "PLANTÉ", "ok": "PLANTÉ" in birth["origin"]})
         checks.append(
             {
@@ -357,6 +391,16 @@ def test_4_origin() -> dict:
                 "origin": unknown["origin"],
                 "attendu": "aucune mémoire inventée",
                 "ok": unknown["memory"] is False,
+            }
+        )
+        checks.append(
+            {
+                "question": "apostrophe typographique",
+                "origin": typo_answer["origin"],
+                "attendu": "Alex appris avec ’",
+                "ok": typo_learn["appris"] == 1
+                and typo_answer["answer"] == "Alex"
+                and "conversation du" in typo_answer["origin"],
             }
         )
         ok = all(check["ok"] for check in checks)
@@ -373,6 +417,7 @@ def test_4_origin() -> dict:
             verifications=checks,
             naissance=birth,
             inconnu=unknown,
+            apostrophe_typographique={"learn": typo_learn, "answer": typo_answer},
         )
 
 
@@ -433,9 +478,12 @@ def test_6_refusal() -> dict:
         with tempfile.TemporaryDirectory() as tmp2:
             engine2 = build_engine(Path(tmp2))
             sandbox2 = engine2.open_session()
-            learn_three(sandbox2)
+            if kind != "vide":
+                learn_three(sandbox2)
             before = engine2.base_store.hash()
-            if kind == "rappel":
+            if kind == "vide":
+                pass
+            elif kind == "rappel":
                 # La copie perd ses connexions : le rappel ne peut plus prouver
                 # le delta, le prétest doit refuser, l'original rester intact.
                 sandbox2.local.edges.clear()
@@ -470,6 +518,7 @@ def test_6_refusal() -> dict:
         refusal_case("rappel"),
         refusal_case("plancher"),
         refusal_case("ecriture"),
+        refusal_case("vide"),
     ]
     with tempfile.TemporaryDirectory() as tmp:
         engine = build_engine(Path(tmp))

@@ -88,6 +88,15 @@ class B4Registry:
                 record["raison"] = f"plancher a levé : {type(exc).__name__}"
                 self.history.append(record)
                 raise
+            if not isinstance(floor, dict):
+                brain.uninstall_b4(spec.name)
+                self.installed.pop(spec.name, None)
+                record["etat"] = "retirée"
+                record["raison"] = f"plancher invalide : {type(floor).__name__}"
+                self.history.append(record)
+                raise TypeError(
+                    f"plancher invalide après greffe {spec.name}: {type(floor).__name__}"
+                )
             record["plancher"] = floor
             if not floor.get("tenu", False):
                 brain.uninstall_b4(spec.name)

@@ -183,6 +183,25 @@ def build() -> AssembledNumenia:
     return AssembledNumenia.from_artifacts()
 
 
+def startup_gate(status_blob: dict, records: list[dict]) -> tuple[bool, str]:
+    """Porte de démarrage : plancher 1 418 et cinq greffes vertes.
+
+    Fonction pure pour être testable sans lancer Flask ; le serveur refuse de
+    servir si elle retourne False.
+    """
+    floor = status_blob.get("floor", {}) if isinstance(status_blob, dict) else {}
+    green = len(records) == 5 and all(
+        row.get("etat") == "installée_et_plancher_tenu"
+        and row.get("plancher", {}).get("justes") == 1418
+        for row in records
+    )
+    if not floor.get("tenu") or floor.get("justes") != 1418:
+        return False, f"plancher {floor.get('justes', -1)}/1418"
+    if not green:
+        return False, f"greffes vertes {len(records)}/5"
+    return True, "plancher 1418 et 5/5 greffes"
+
+
 def main() -> int:
     global ENGINE, HOST, PORT
     parser = argparse.ArgumentParser()
@@ -196,13 +215,8 @@ def main() -> int:
     ENGINE = build()
     status_blob = ENGINE.status()
     records = ENGINE.installations
-    floor = status_blob["floor"]
-    greffes_vertes = len(records) == 5 and all(
-        row.get("etat") == "installée_et_plancher_tenu"
-        and row.get("plancher", {}).get("justes") == 1418
-        for row in records
-    )
-    if not floor.get("tenu") or floor.get("justes") != 1418 or not greffes_vertes:
+    gate_ok, gate_reason = startup_gate(status_blob, records)
+    if not gate_ok:
         # Un serveur qui annonce « prêt » avec un plancher cassé serait pire
         # qu'un serveur qui ne démarre pas : on refuse, on note, on sort.
         ENGINE.journal.record_defect(
@@ -219,8 +233,7 @@ def main() -> int:
             }
         )
         print(
-            "S38 REFUS : plancher %(f)d/1418, greffes vertes %(g)d/5 — serveur non démarré"
-            % {"f": floor.get("justes", -1), "g": len(records)},
+            "S38 REFUS : %s — serveur non démarré" % gate_reason,
             file=sys.stderr,
             flush=True,
         )

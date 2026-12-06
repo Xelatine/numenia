@@ -3,7 +3,7 @@
   "test": "T38-4",
   "titre": "Réponse d'origine",
   "juge": "6/6 origines correctes, aucune mémoire inventée",
-  "quand": "2026-12-06T01:31:49",
+  "quand": "2026-12-06T01:38:17",
   "graine": 42,
   "plancher_1418": {
     "n": 1418,
@@ -32,19 +32,19 @@
     },
     {
       "question": "comment je m'appelle ?",
-      "origin": "conversation du 2026-12-06 (session 20261206T003149-001)",
+      "origin": "conversation du 2026-12-06 (session 20261206T003816-001)",
       "attendu": "conversation du",
       "ok": true
     },
     {
       "question": "comment s'appelle mon chat ?",
-      "origin": "conversation du 2026-12-06 (session 20261206T003149-001)",
+      "origin": "conversation du 2026-12-06 (session 20261206T003816-001)",
       "attendu": "conversation du",
       "ok": true
     },
     {
       "question": "quelle est ma couleur préférée ?",
-      "origin": "conversation du 2026-12-06 (session 20261206T003149-001)",
+      "origin": "conversation du 2026-12-06 (session 20261206T003816-001)",
       "attendu": "conversation du",
       "ok": true
     },
@@ -59,6 +59,12 @@
       "origin": "cortex assemblé (BPE, résiduel, attention)",
       "attendu": "aucune mémoire inventée",
       "ok": true
+    },
+    {
+      "question": "apostrophe typographique",
+      "origin": "conversation du 2026-12-06 (session 20261206T003817-002)",
+      "attendu": "Alex appris avec ’",
+      "ok": true
     }
   ],
   "naissance": {
@@ -67,18 +73,47 @@
     "edge_id": "naissance:02",
     "memory": true,
     "score": 1.0,
-    "latency_ms": 96.22479999961797
+    "latency_ms": 81.89770000171848
   },
   "inconnu": {
     "answer": "le le sais je pas père",
     "origin": "cortex assemblé (BPE, résiduel, attention)",
     "memory": false,
-    "latency_ms": 162.61240000312682
+    "latency_ms": 151.11659999820404
+  },
+  "apostrophe_typographique": {
+    "learn": {
+      "appris": 1,
+      "connexions": [
+        {
+          "id": "conv:20261206T003817-002:1",
+          "subject": "commanditaire",
+          "relation": "nom",
+          "value": "Alex",
+          "question": "comment s'appelle commanditaire ?",
+          "label": "appris en conversation du 2026-12-06, avec le commanditaire, sujet : commanditaire",
+          "origin": "conversation du 2026-12-06 (session 20261206T003817-002)",
+          "created_at": "2026-12-06T00:38:17+00:00",
+          "kind": "conversation"
+        }
+      ],
+      "refusees": [],
+      "total_delta": 1,
+      "limite": 64
+    },
+    "answer": {
+      "answer": "Alex",
+      "origin": "conversation du 2026-12-06 (session 20261206T003817-002)",
+      "edge_id": "conv:20261206T003817-002:1",
+      "memory": true,
+      "score": 0.5,
+      "latency_ms": 0.2246999938506633
+    }
   },
   "verdict": "FERME",
-  "raison": "8/8 origines correctes",
+  "raison": "9/9 origines correctes",
   "budget_mesure": {
-    "secondes": 0.886,
+    "secondes": 0.796,
     "pas": 0,
     "parametres": 0,
     "telecharges_octets": 0
