@@ -24,6 +24,11 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 OUT = ROOT / "data" / "lab" / "s39" / "core"
 
 
+def metric_is_current(metric: dict | None, model_hash: str) -> bool:
+    """A measurement only describes the matter whose hash it recorded."""
+    return bool(metric) and metric.get("model_all_state_hash") == model_hash
+
+
 class CoreEngine:
     def __init__(self, base_dir: str | Path | None = None) -> None:
         self.base_dir = Path(base_dir) if base_dir else OUT
@@ -83,10 +88,8 @@ class CoreEngine:
         generalization = self.generalization or {}
         # A fused production is a different model.  Measurements are only
         # reported while their recorded matter hash is the current one.
-        identity_current = bool(identity) and identity.get("model_all_state_hash") == current_hash
-        generalization_current = (
-            bool(generalization) and generalization.get("model_all_state_hash") == current_hash
-        )
+        identity_current = metric_is_current(identity, current_hash)
+        generalization_current = metric_is_current(generalization, current_hash)
         return {
             "ok": True,
             "service": "numenia-s40-core",

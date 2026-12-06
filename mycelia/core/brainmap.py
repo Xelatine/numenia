@@ -11,8 +11,8 @@ de ces paramètres, jamais d'une table décorative. Les zones sont :
 * ``L{i}.norm`` : les deux LayerNorm du bloc ;
 * ``output`` : la normale finale (la tête de sortie est liée aux embeddings).
 
-La carte ne dessine pas 17 millions de points : elle dessine ces zones et
-publie leurs volumes, comme S39. Le trajet est mesuré par ``probe.py`` dans
+La carte ne dessine pas 42 millions de points : elle dessine ces zones et
+publie leurs volumes. Le trajet est mesuré par ``probe.py`` dans
 l'ordre réel des hooks ; la page ne reçoit que des mesures.
 """
 

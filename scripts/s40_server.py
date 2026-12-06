@@ -25,7 +25,7 @@ sys.path.insert(0, str(ROOT))
 from flask import Flask, Response, jsonify, request, stream_with_context  # noqa: E402
 
 from mycelia.core.brainmap import build_map_data, load_page, trace_from_snapshot  # noqa: E402
-from mycelia.core.chat import CoreEngine  # noqa: E402
+from mycelia.core.chat import CoreEngine, metric_is_current  # noqa: E402
 from mycelia.core.probe import ActivationProbe, measure_probe_latency  # noqa: E402
 
 HOST = "127.0.0.1"
@@ -61,10 +61,8 @@ def floors() -> dict:
     restitution = read_json("identity_eval_general.json") or {}
     generalization = read_json("identity_holdout_result.json") or {}
     current = current_matter_hash()
-    restitution_stale = bool(restitution) and current is not None and restitution.get("model_all_state_hash") != current
-    holdout_stale = (
-        bool(generalization) and current is not None and generalization.get("model_all_state_hash") != current
-    )
+    restitution_stale = bool(restitution) and current is not None and not metric_is_current(restitution, current)
+    holdout_stale = bool(generalization) and current is not None and not metric_is_current(generalization, current)
     if restitution_stale:
         restitution = {}
     if holdout_stale:
@@ -329,7 +327,9 @@ def chat():
         with LOCK:
             current = engine()
             hash_before = current.model.all_state_hash()
-            if stream is not None:
+            # A requested probe is honoured with or without an SSE stream;
+            # silently accepting probe=true and returning steps=0 was a lie.
+            if stream is not None or bool(body.get("probe")):
                 probe = ActivationProbe(current.model).attach()
 
                 def on_step(step: int, token: int, snapshot: dict | None) -> None:
@@ -406,6 +406,10 @@ def chat():
                     "at": datetime.now(timezone.utc).isoformat(),
                     "non_intrusion": non_intrusion,
                 }
+            # Hooks must not accumulate across requests; each one is paid on
+            # every later forward even when inactive.
+            if probe is not None:
+                probe.detach()
         return jsonify(result)
     except KeyError:
         if stream is not None:

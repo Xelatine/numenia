@@ -32,7 +32,7 @@ ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT))
 
 from mycelia.core.brainmap import trace_from_snapshot  # noqa: E402
-from mycelia.core.chat import CoreEngine  # noqa: E402
+from mycelia.core.chat import CoreEngine, metric_is_current  # noqa: E402
 from mycelia.core.config import set_seed  # noqa: E402
 from mycelia.core.data import TokenDataset  # noqa: E402
 from mycelia.core.eval import (  # noqa: E402
@@ -56,6 +56,13 @@ S39_PROD = ROOT / "data" / "lab" / "s39" / "core" / "checkpoints" / "production.
 BUDGET = json.loads((TESTS.parent / "budget.json").read_text(encoding="utf-8"))
 RESULTS: list[dict] = []
 BASE = "http://127.0.0.1:8768"
+LAW9_COLORS = {
+    "naissance": "#7f8c8d",
+    "identité": "#2fbf71",
+    "général": "#1f3fae",
+    "fusion": "#ef8a2b",
+    "conversation": "#e0569b",
+}
 
 
 def save(name: str, payload: dict, seconds: float) -> None:
@@ -137,17 +144,24 @@ def main() -> None:
     dev = evaluate_identity(production, tokenizer, DEV) if DEV.exists() else None
     reference_floor = 8
     generalization_floor = 6
+    # One hash policy, shared with the engine and the server: a measurement is
+    # only valid for the matter whose hash it recorded.
+    stale_policy_ok = metric_is_current(identity_saved, production.all_state_hash()) and not metric_is_current(
+        {"model_all_state_hash": "0" * 64}, production.all_state_hash()
+    )
     payload = {
         "ok": (
             identity["passed"] >= reference_floor
             and holdout["passed"] >= generalization_floor
             and holdout_seal_ok
             and not holdout_stale
+            and stale_policy_ok
         ),
         "judge": (
-            "restitution ≥ 8/8 sur les questions de référence ET généralisation "
-            "≥ 4/8 sur le holdout S40 scellé, généré par la méthode B ; les deux "
-            "seuils sont affichés côte à côte, décodage glouton, aucun system prompt"
+            f"restitution ≥ {reference_floor}/8 sur les questions de référence ET "
+            f"généralisation ≥ {generalization_floor}/8 sur le holdout S40 scellé, "
+            "généré par la méthode B ; les deux seuils sont affichés côte à côte, "
+            "décodage glouton, aucun system prompt"
         ),
         "restitution": identity,
         "generalisation": holdout,
@@ -164,6 +178,7 @@ def main() -> None:
         "holdout_seal_ok": holdout_seal_ok,
         "holdout_file_sha256": holdout_file_sha256,
         "holdout_sha256": seal_sha256,
+        "stale_policy_ok": stale_policy_ok,
     }
     save("T40-R1", payload, time.time() - started)
 
@@ -284,7 +299,8 @@ def main() -> None:
     applied = sandbox.apply_to(target, approved=True)
     fused_answer = generate_answer(target, tokenizer, fusion_question)
     identity_after = evaluate_identity(target, tokenizer, REFERENCE)
-    holdout_after = evaluate_identity(target, tokenizer, HOLDOUT)
+    # The sealed holdout is not read again on the fused copy: that would be a
+    # second evaluation of the same sacred file on a different body.
     checks = {
         "before_ne_contient_pas": "zephyr" not in before_answer.lower(),
         "after_contient": "zephyr" in after_answer.lower(),
@@ -299,7 +315,6 @@ def main() -> None:
         "hash_target_avant": target_hash,
         "hash_target_apres": target.base_state_hash(),
         "identite_production_apres": identity_after["passed"],
-        "holdout_production_apres": holdout_after["passed"],
         "label": applied.get("origin_label"),
     }
     ok = (
@@ -325,7 +340,6 @@ def main() -> None:
             "proposal": proposal,
             "journal": sandbox.journal,
             "identity_after": identity_after,
-            "holdout_after": holdout_after,
             "base_hash": base_hash,
         },
         time.time() - started,
@@ -483,13 +497,15 @@ def main() -> None:
     probe_answer = generate_answer(production, tokenizer, "Qui es-tu ?", probe=probe)
     hash_after = production.all_state_hash()
     probe.detach()
-    snapshot = probe.snapshots[-1] if probe.snapshots else {"zones": {}, "path": [], "probe_ms": 0}
+    snapshot = probe.snapshots[-1] if probe.snapshots else {"zones": {}, "path": [], "forward_ms": 0}
     trace = trace_from_snapshot(
         snapshot,
         n_layers=production.config.n_layers,
         n_heads=production.config.n_heads,
     )
     path = list(snapshot.get("path") or [])
+    expected_path = [f"L{index + 1}.q" for index in range(production.config.n_layers)]
+    trace_length_ok = len(trace) == production.config.n_layers and path == expected_path
     anchors = []
     for item in trace:
         zone = item["zone"]
@@ -531,6 +547,7 @@ def main() -> None:
             "/api/chat",
             {"message": "Qui es-tu ?", "stream_id": run_id, "probe": True},
         )
+        direct_result = http_post("/api/chat", {"message": "Qui es-tu ?", "probe": True})
         stream_text = http_get(f"/brainmap/stream?run_id={run_id}", timeout=30).decode("utf-8")
         stage_events = stream_text.count("event: stage")
         answer_events = stream_text.count("event: answer")
@@ -552,19 +569,24 @@ def main() -> None:
             and answer_events == 1
             and answer_data
             and answer_data.get("non_intrusion")
+            and direct_result.get("forward_ms") is not None
+            and direct_result.get("steps", 0) > 0
+            and direct_result.get("non_intrusion")
         )
     except Exception as error:
         http_error = f"{type(error).__name__}: {error}"
         http_ok = False
         chat_result = None
+        direct_result = None
         stage_events = answer_events = 0
         answer_data = None
         chat_page = ""
 
-    palette = {item["key"]: item["color"] for item in map_data.get("legend", [])}
     legend_keys = {item["key"] for item in map_data.get("legend", [])}
+    # Compare against the published law-9 constants, not against the API's own
+    # legend: a wrong palette copied into both would otherwise pass.
     colors_ok = all(
-        zone.get("color") == palette.get(zone.get("dominant"))
+        zone.get("color") == LAW9_COLORS.get(zone.get("dominant"))
         for zone in map_data.get("zones", [])
     )
     params_ok = bool(
@@ -599,6 +621,7 @@ def main() -> None:
                 and params_ok
                 and origins_ok
                 and probe_zones_ok
+                and trace_length_ok
                 and page_autonome
             ),
             "probe_answer": probe_answer,
@@ -609,6 +632,7 @@ def main() -> None:
             "trace": trace,
             "trace_indices": indices,
             "trace_order_ok": order_ok,
+            "trace_length_ok": trace_length_ok,
             "top_head_ok": head_ok,
             "latency": latency,
             "http": {
@@ -630,6 +654,7 @@ def main() -> None:
                 "params_ok": params_ok,
                 "origins_ok": origins_ok,
                 "probe_zones_ok": probe_zones_ok,
+                "trace_length_ok": trace_length_ok,
                 "page_autonome": page_autonome,
                 "page_bytes": len(page.encode("utf-8")) if page else 0,
             },
