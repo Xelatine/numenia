@@ -225,5 +225,5 @@ Les constats mineurs restants (docstring de `s40_train.py` corrigée, `PROBE_ZON
 - `f37b06e` référence du commit L3 dans le verdict.
 - `4a35fa4` corrections d'audit : sceau reproductible, fusion sous verdict, carte honnête.
 - `e5130db` passe 2 : holdout non relu, juges durcis, verdict aligné.
-- Le commit de la passe 3 (libellé de latence, verdict) suit.
+- `5403a0a` passe 3 : latence libellée, verdict aligné sur les JSON.
 - **Aucun push GitHub** : en attente d'un ordre explicite du commanditaire.
