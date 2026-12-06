@@ -14,9 +14,7 @@ production model intact.
 
 from __future__ import annotations
 
-import copy
 import hashlib
-import json
 import re
 import time
 import uuid
@@ -110,7 +108,13 @@ class Delta:
 
     @property
     def non_empty(self) -> bool:
-        return any(float(tensor.abs().sum()) > 0 for tensor in self.state.values())
+        # Origin buffers are provenance, not compute weights.  A delta whose
+        # only non-zero entries are labels is empty and must be refused.
+        return any(
+            float(tensor.abs().sum()) > 0
+            for name, tensor in self.state.items()
+            if "_origin_" not in name
+        )
 
     def to_public(self) -> dict:
         return {
@@ -277,13 +281,20 @@ class CoreSandbox:
         """Test hook: a forged origin must be refused, not silently accepted."""
         if self.delta is None:
             raise RuntimeError("no delta")
-        first = next(iter(self.model.origin.parameter_names()))
         adapter_names = [name for name in self.model.origin.parameter_names() if "adapter." in name]
         if not adapter_names:
             raise RuntimeError("no adapter labels")
         self.model.origin.buffer_for(adapter_names[0]).fill_(0)
         self.delta.origins[adapter_names[0]] = [0]
         self.delta.corrupted = True
+
+    def zero_delta_weights(self) -> None:
+        """Test hook: zero the LoRA weights while keeping labels non-zero."""
+        if self.delta is None:
+            raise RuntimeError("no delta")
+        for name, tensor in self.delta.state.items():
+            if "_origin_" not in name:
+                tensor.zero_()
 
     def preflight(self) -> dict:
         if self.delta is None:

@@ -24,6 +24,10 @@ from .config import (
 )
 from .model import UnifiedNumenia, count_parameters
 from .origins import OriginLedger
+from .sandbox import CoreSandbox
+from .tokenizer import CoreTokenizer
+
+Sandbox = CoreSandbox
 
 __all__ = [
     "MachineProfile",
@@ -31,6 +35,9 @@ __all__ = [
     "TrainConfig",
     "UnifiedNumenia",
     "OriginLedger",
+    "CoreSandbox",
+    "Sandbox",
+    "CoreTokenizer",
     "count_parameters",
     "detect_machine",
     "model_config_from_profile",

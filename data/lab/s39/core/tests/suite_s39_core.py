@@ -25,6 +25,7 @@ CORE = ROOT / "data" / "lab" / "s39" / "core"
 TESTS = CORE / "tests"
 PROD = CORE / "checkpoints" / "production.pt"
 IDENTITY_EVAL = CORE / "identity_eval.json"
+HOLDOUT_EVAL = CORE / "identity_eval_holdout.json"
 BUDGET = json.loads((TESTS / "budget.json").read_text(encoding="utf-8"))
 RESULTS: list[dict] = []
 
@@ -51,11 +52,14 @@ def main() -> None:
     # T39-R1
     started = time.time()
     identity = evaluate_identity(production, tokenizer, IDENTITY_EVAL)
+    holdout = evaluate_identity(production, tokenizer, HOLDOUT_EVAL) if HOLDOUT_EVAL.exists() else None
     name_pass = any(item["id"] in {"nom", "nom_2"} and item["passed"] for item in identity["results"])
     payload = {
         "ok": identity["passed"] >= 6 and identity["floor"] >= 0.75 and name_pass,
         "judge": "≥ 6/8 dont un nom, décodage glouton, aucun system prompt",
         "identity": identity,
+        "holdout": holdout,
+        "holdout_diagnostic": f"{holdout['passed']}/{holdout['questions']} paraphrases inédites" if holdout else "absent",
         "plancher_atteint": f"{identity['passed']}/{identity['questions']}",
     }
     save("T39-R1", payload, time.time() - started)
@@ -163,20 +167,69 @@ def main() -> None:
         and refused.get("applied", -1) == 0
         and before_hash2 == after_hash2
     )
+    # T39-R5b: the same refusal path must reject a delta whose labels are
+    # present but whose LoRA weights are all zero.  Origins are not weights.
+    base3 = load_checkpoint(PROD).to(device)
+    sandbox3 = CoreSandbox(base3, tokenizer, IDENTITY_EVAL, subject="test-refus-vide", seed=143)
+    sandbox3.learn("mon nom de code est Vide-0", steps=20)
+    sandbox3.zero_delta_weights()
+    proposal3 = sandbox3.propose()
+    target3 = load_checkpoint(PROD).to(device)
+    before_hash3 = target3.base_state_hash()
+    refused_empty = sandbox3.apply_to(target3)
+    after_hash3 = target3.base_state_hash()
+    empty_ok = (
+        proposal3["check"].get("delta_non_vide") is False
+        and not proposal3["check"]["ok"]
+        and refused_empty.get("status") == "refusee_automatiquement"
+        and refused_empty.get("applied", -1) == 0
+        and before_hash3 == after_hash3
+    )
+
+    # T39-R5c: exercise the identity-floor branch itself.  This is a gate
+    # test (a simulated candidate drop), not a forged-label test.
+    base4 = load_checkpoint(PROD).to(device)
+    sandbox4 = CoreSandbox(base4, tokenizer, IDENTITY_EVAL, subject="test-refus-identite", seed=144)
+    sandbox4.learn("mon nom de code est Baisse-0", steps=20)
+    if sandbox4.delta is not None:
+        sandbox4.delta.candidate_identity = dict(sandbox4.delta.candidate_identity)
+        sandbox4.delta.candidate_identity["passed"] = 0
+    proposal4 = sandbox4.propose()
+    identity_gate_ok = (
+        proposal4["check"].get("identity_ok") is False
+        and proposal4["check"].get("ok") is False
+    )
+
     save(
         "T39-R5",
         {
-            "ok": ok,
+            "ok": ok and empty_ok and identity_gate_ok,
             "proposal_ok": proposal2["check"]["ok"],
             "bad_labels": proposal2["check"].get("bad_labels"),
             "status": refused.get("status"),
             "applied": refused.get("applied"),
             "hash_before": before_hash2,
             "hash_after": after_hash2,
+            "empty_delta": {
+                "delta_non_vide": proposal3["check"].get("delta_non_vide"),
+                "proposal_ok": proposal3["check"].get("ok"),
+                "status": refused_empty.get("status"),
+                "applied": refused_empty.get("applied"),
+                "hash_unchanged": before_hash3 == after_hash3,
+                "ok": empty_ok,
+            },
+            "identity_gate": {
+                "identity_ok": proposal4["check"].get("identity_ok"),
+                "proposal_ok": proposal4["check"].get("ok"),
+                "simulated_candidate_passed": 0,
+                "ok": identity_gate_ok,
+            },
         },
         time.time() - started,
     )
     sandbox2.close()
+    sandbox3.close()
+    sandbox4.close()
 
     # T39-R6
     started = time.time()

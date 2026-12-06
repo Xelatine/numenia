@@ -55,6 +55,8 @@ def train_stage(
     output_path: str | Path,
     log_path: str | Path,
     metadata: dict | None = None,
+    epoch_steps: int | None = None,
+    epoch_callback: Callable[[int, UnifiedNumenia, int, int, float], dict] | None = None,
 ) -> dict:
     device = torch.device(config.resolve_device())
     model.to(device)
@@ -71,6 +73,7 @@ def train_stage(
     started = time.time()
     tokens_seen = 0
     last_loss = float("nan")
+    epoch_records: list[dict] = []
     try:
         for step in range(int(steps)):
             lr = lr_at(step, config, int(steps))
@@ -91,6 +94,24 @@ def train_stage(
             torch.nn.utils.clip_grad_norm_(model.parameters(), config.grad_clip)
             optimizer.step()
             last_loss = accum_loss / max(1, config.grad_accum)
+            if epoch_steps and (step + 1) % int(epoch_steps) == 0:
+                epoch_index = (step + 1) // int(epoch_steps)
+                elapsed = time.time() - started
+                if epoch_callback is not None:
+                    evaluation = epoch_callback(epoch_index, model, step + 1, tokens_seen, elapsed)
+                else:
+                    evaluation = {}
+                epoch_record = {
+                    "stage": stage,
+                    "epoch": epoch_index,
+                    "step": step + 1,
+                    "tokens_seen": tokens_seen,
+                    "seconds": round(elapsed, 3),
+                    **evaluation,
+                }
+                epoch_records.append(epoch_record)
+                log.write(json.dumps({"epoch_end": epoch_record}, ensure_ascii=False) + "\n")
+                log.flush()
             if step % max(1, config.log_interval) == 0 or step == int(steps) - 1:
                 elapsed = time.time() - started
                 record = {
@@ -104,6 +125,8 @@ def train_stage(
                     "seconds": round(elapsed, 3),
                     "tokens_per_second": round(tokens_seen / elapsed, 1) if elapsed > 0 else 0.0,
                 }
+                if epoch_steps:
+                    record["epoch"] = min((step // int(epoch_steps)) + 1, int(steps) // int(epoch_steps))
                 log.write(json.dumps(record, ensure_ascii=False) + "\n")
                 log.flush()
                 print(json.dumps(record, ensure_ascii=False), flush=True)
@@ -137,6 +160,7 @@ def train_stage(
         "checkpoint": str(output_path),
         "checkpoint_sha256": digest,
         "origin": model.origin.summary(),
+        "epochs": epoch_records,
     }
 
 
@@ -176,6 +200,8 @@ def train_general(
     output_path: str | Path,
     *,
     steps: int,
+    epoch_steps: int | None = None,
+    identity_eval_path: str | Path | None = None,
 ) -> dict:
     general = TokenDataset(general_train, model.config.context, seed=config.seed)
     identity = IdentityQADataset(identity_path, tokenizer, context=model.config.context, seed=config.seed)
@@ -183,6 +209,39 @@ def train_general(
 
     def provider(batch_size: int):
         return mixed.batch(batch_size)
+
+    val_dataset = TokenDataset(general_val, model.config.context, seed=config.seed)
+    epoch_records: list[dict] = []
+    # A rerun must not inherit the previous run's epoch lines.
+    (Path(output_path).parent / "general_epochs.jsonl").write_text("", encoding="utf-8")
+
+    def on_epoch(epoch: int, current: UnifiedNumenia, step: int, tokens: int, elapsed: float) -> dict:
+        from .eval import evaluate_identity, evaluate_loss
+
+        was_training = current.training
+        current.eval()
+        with torch.no_grad():
+            validation = evaluate_loss(current, val_dataset, windows=32, batch_size=8)
+            identity = (
+                evaluate_identity(current, tokenizer, identity_eval_path)
+                if identity_eval_path is not None
+                else None
+            )
+        if was_training:
+            current.train()
+        record = {
+            "epoch": int(epoch),
+            "step": int(step),
+            "tokens_seen": int(tokens),
+            "seconds": round(float(elapsed), 3),
+            "validation": validation,
+            "identity": identity,
+        }
+        epoch_records.append(record)
+        epoch_log = Path(output_path).parent / "general_epochs.jsonl"
+        with epoch_log.open("a", encoding="utf-8") as handle:
+            handle.write(json.dumps(record, ensure_ascii=False) + "\n")
+        return {"validation": validation, "identity": identity}
 
     result = train_stage(
         model,
@@ -192,6 +251,8 @@ def train_general(
         steps=steps,
         output_path=output_path,
         log_path=Path(output_path).parent / "general_log.jsonl",
+        epoch_steps=epoch_steps,
+        epoch_callback=on_epoch,
         metadata={
             "general_tokens": len(general),
             "general_steps": int(steps),
@@ -200,4 +261,5 @@ def train_general(
         },
     )
     result["general_tokens"] = len(general)
+    result["epochs"] = epoch_records
     return result

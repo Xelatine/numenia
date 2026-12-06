@@ -20,7 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from flask import Flask, Response, jsonify, request  # noqa: E402
+from flask import Flask, jsonify, request  # noqa: E402
 
 from mycelia.core.chat import CoreEngine  # noqa: E402
 

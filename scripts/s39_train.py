@@ -119,6 +119,8 @@ def main() -> None:
             identity_path,
             general_ckpt,
             steps=steps,
+            epoch_steps=None if args.smoke else steps_per_epoch,
+            identity_eval_path=identity_eval,
         )
         timing["general_seconds"] = round(time.time() - started, 3)
         identity_metrics = evaluate_identity(model, tokenizer, identity_eval)

@@ -16,7 +16,7 @@ from typing import Any
 
 import torch
 
-from .config import ModelConfig, load_json, save_json
+from .config import load_json, save_json
 from .eval import evaluate_identity, generate_answer
 from .model import UnifiedNumenia, load_checkpoint, save_checkpoint
 from .sandbox import CoreSandbox
