@@ -42,6 +42,7 @@ PROBE_LATENCY: dict | None = None
 COMPANION: MotorCompanion | None = None
 ROBOT: RobotDemo | None = None
 MOTOR_SANDBOX = None
+MOTOR_LOCK = threading.Lock()
 FLOORS_CACHE: dict = {"at": 0.0, "data": None}
 
 
@@ -240,10 +241,15 @@ def motor_fusion_propose():
     with LOCK:
         if COMPANION is None:
             return jsonify({"ok": False, "error": "compagnon moteur absent"}), 503
-        sandbox = MotorSandbox(COMPANION.branch, subject="commanditaire", seed=5400)
-        result = sandbox.learn("slope", episodes=24, seconds=40)
-        MOTOR_SANDBOX = sandbox
-        return jsonify({"ok": True, "learned": result, **sandbox.propose()})
+        # Training runs outside the request LOCK so /robot/state keeps
+        # answering; a dedicated motor lock serialises fusion proposals.
+        with MOTOR_LOCK:
+            sandbox = MotorSandbox(COMPANION.branch, subject="commanditaire", seed=5400)
+            result = sandbox.learn("slope", episodes=24, seconds=40)
+            proposal = sandbox.propose()
+        with LOCK:
+            MOTOR_SANDBOX = sandbox
+        return jsonify({"ok": True, "acceptable": proposal["check"]["acceptable"], "learned": result, **proposal})
 
 
 @APP.post("/api/motor/fusion/verdict")

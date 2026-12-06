@@ -34,7 +34,6 @@ a{color:var(--accent)}
 <div class="panel"><div class="row">
 <span class="tag" id="f-rest">restitution —</span>
 <span class="tag" id="f-gen">généralisation —</span>
-<span class="tag" id="f-holdout">holdout —</span>
 <span class="tag" id="f-skill">compétence —</span>
 <span class="tag warn" id="f-partial">—</span>
 </div>
@@ -50,7 +49,6 @@ const scale=Math.min((W-PAD*2)/(X1-X0),(H-PAD*2)/(Y1-Y0));
 const sx=x=>PAD+(x-X0)*scale, sy=y=>H-PAD-(y-Y0)*scale;
 function line(a,b,color,width){ctx.strokeStyle=color;ctx.lineWidth=width||1;ctx.beginPath();ctx.moveTo(sx(a[0]),sy(a[1]));ctx.lineTo(sx(b[0]),sy(b[1]));ctx.stroke();}
 function drawRect(p,fill,stroke){ctx.save();ctx.translate(sx(p.x),sy(p.y));ctx.rotate(-p.angle);const w=p.w*scale,h=p.h*scale;ctx.fillStyle=fill;ctx.strokeStyle=stroke;ctx.lineWidth=1.5;ctx.fillRect(-w/2,-h/2,w,h);ctx.strokeRect(-w/2,-h/2,w,h);ctx.restore();}
-let last=null;
 function draw(s){
   ctx.clearRect(0,0,W,H);
   const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#0a1320');sky.addColorStop(1,'#0a1017');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
@@ -84,7 +82,7 @@ async function poll(){
   try{
     const r=await fetch('/robot/state',{cache:'no-store'});const s=await r.json();
     if(s.ok===false){$('status').textContent='erreur';$('status').className='no';$('log').textContent=s.error||'démo indisponible';return;}
-    last=s;draw(s);
+    draw(s);
     $('episode').textContent=s.episode??'—';
     $('time').textContent=(s.time??0).toFixed(2);
     $('distance').textContent=(s.distance??0).toFixed(3);
@@ -94,7 +92,6 @@ async function poll(){
     const f=s.floors||{};
     setTag('f-rest','restitution '+(f.restitution||'—'),f.restitution_stale?'warn':'');
     setTag('f-gen','généralisation '+(f.generalization||'—'),f.holdout_stale?'warn':'');
-    setTag('f-holdout','holdout '+(f.generalization||'—'),f.holdout_stale?'warn':'');
     const skill=(s.skills||[]).find(x=>x.name==='marcher');
     setTag('f-skill',skill?('compétence : '+skill.label):'compétence : —',skill?'':'warn');
     const partial=(s.skills||[]).find(x=>x.status==='partielle');

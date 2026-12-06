@@ -1,0 +1,178 @@
+{
+  "schema": "numenia.s41.fusion-120/1",
+  "subject": "residu 120 episodes, mesure de non-regression",
+  "episodes": 120,
+  "sessions": "53000-53119",
+  "label": "adaptation motrice, appris en simu, sessions 53000-53119",
+  "preflight_ok": true,
+  "behavior": {
+    "flat": {
+      "base": {
+        "passed": 4,
+        "total": 4,
+        "mean_distance": 1.7718,
+        "falls": 0
+      },
+      "fused": {
+        "passed": 3,
+        "total": 4,
+        "mean_distance": 0.969,
+        "falls": 1
+      },
+      "episodes": [
+        {
+          "seed": 97500,
+          "reward": 88.1387,
+          "distance": -0.7321,
+          "fell": true,
+          "steps": 106,
+          "seconds": 1.7667,
+          "contacts_end": [
+            true,
+            false
+          ],
+          "height_end": 0.4838,
+          "kind": "eval",
+          "terrain": "flat"
+        },
+        {
+          "seed": 97501,
+          "reward": 421.8438,
+          "distance": 1.3134,
+          "fell": false,
+          "steps": 240,
+          "seconds": 4.0,
+          "contacts_end": [
+            true,
+            true
+          ],
+          "height_end": 0.876,
+          "kind": "eval",
+          "terrain": "flat"
+        },
+        {
+          "seed": 97502,
+          "reward": 476.7389,
+          "distance": 1.6004,
+          "fell": false,
+          "steps": 240,
+          "seconds": 4.0,
+          "contacts_end": [
+            true,
+            false
+          ],
+          "height_end": 0.8853,
+          "kind": "eval",
+          "terrain": "flat"
+        },
+        {
+          "seed": 97503,
+          "reward": 499.6172,
+          "distance": 1.6945,
+          "fell": false,
+          "steps": 240,
+          "seconds": 4.0,
+          "contacts_end": [
+            true,
+            false
+          ],
+          "height_end": 0.8543,
+          "kind": "eval",
+          "terrain": "flat"
+        }
+      ]
+    },
+    "slope": {
+      "base": {
+        "passed": 2,
+        "total": 4,
+        "mean_distance": 0.6718,
+        "falls": 1
+      },
+      "fused": {
+        "passed": 2,
+        "total": 4,
+        "mean_distance": 0.3601,
+        "falls": 2
+      },
+      "episodes": [
+        {
+          "seed": 97510,
+          "reward": 443.2273,
+          "distance": 1.3558,
+          "fell": false,
+          "steps": 240,
+          "seconds": 4.0,
+          "contacts_end": [
+            true,
+            false
+          ],
+          "height_end": 0.8915,
+          "kind": "eval",
+          "terrain": "slope"
+        },
+        {
+          "seed": 97511,
+          "reward": 87.3684,
+          "distance": -0.7179,
+          "fell": true,
+          "steps": 110,
+          "seconds": 1.8333,
+          "contacts_end": [
+            true,
+            false
+          ],
+          "height_end": 0.5087,
+          "kind": "eval",
+          "terrain": "slope"
+        },
+        {
+          "seed": 97512,
+          "reward": 476.0578,
+          "distance": 1.5193,
+          "fell": false,
+          "steps": 240,
+          "seconds": 4.0,
+          "contacts_end": [
+            true,
+            true
+          ],
+          "height_end": 0.8413,
+          "kind": "eval",
+          "terrain": "slope"
+        },
+        {
+          "seed": 97513,
+          "reward": 96.5655,
+          "distance": -0.7168,
+          "fell": true,
+          "steps": 122,
+          "seconds": 2.0333,
+          "contacts_end": [
+            false,
+            false
+          ],
+          "height_end": 0.5177,
+          "kind": "eval",
+          "terrain": "slope"
+        }
+      ]
+    },
+    "action_delta_at_spawn": 0.139263,
+    "regression_on_reference": true,
+    "flat_seeds": [
+      97500,
+      97501,
+      97502,
+      97503
+    ],
+    "slope_seeds": [
+      97510,
+      97511,
+      97512,
+      97513
+    ],
+    "criterion": "la politique fusionnée s'exécute, change l'action au spawn, et ses distances sont publiées ; aucune amélioration n'est promise"
+  },
+  "verdict": "refusee si la porte de regression est appliquee (plat 3/4 < 4/4)"
+}

@@ -101,6 +101,7 @@ class MotorSandbox:
         self.residual.mark_birth()
         self.fused = FusedMotor(production, self.residual)
         self.delta: MotorDelta | None = None
+        self._behavior: dict | None = None
         self.status = "ouverte"
         self.journal: list[dict] = []
         self.session_id = f"S41-{seed}-{int(time.time()) % 100000:05d}"
@@ -151,6 +152,7 @@ class MotorSandbox:
             },
             training=result,
         )
+        self._behavior = None
         self.status = "delta_prêt"
         self.journal.append({"event": "delta", "at": _now(), "episodes": result["episodes"], "terrain": terrain})
         return result
@@ -182,6 +184,7 @@ class MotorSandbox:
         flat_seeds: tuple[int, ...] = (97500, 97501, 97502, 97503),
         slope_seeds: tuple[int, ...] = (97510, 97511, 97512, 97513),
         max_seconds: float = 4.0,
+        refresh: bool = False,
     ) -> dict:
         """Measure what the residual does, instead of asserting that it exists.
 
@@ -190,6 +193,8 @@ class MotorSandbox:
         spawn, and the four distances per terrain are published even when the
         residual makes the gait worse.
         """
+        if self._behavior is not None and not refresh:
+            return self._behavior
         from .ars import evaluate
 
         flat_base = evaluate(self.production, "flat", list(flat_seeds), max_seconds=max_seconds)
@@ -208,7 +213,7 @@ class MotorSandbox:
         probe = BipedBody("flat", seed=97520)
         observation = probe.observe()
         action_delta = float(torch.mean(torch.abs(self.fused.act(observation) - self.production.act(observation))).item())
-        return {
+        result = {
             "flat": {"base": summary(flat_base), "fused": summary(flat_fused), "episodes": flat_fused["episodes"]},
             "slope": {"base": summary(slope_base), "fused": summary(slope_fused), "episodes": slope_fused["episodes"]},
             "action_delta_at_spawn": round(action_delta, 6),
@@ -219,11 +224,23 @@ class MotorSandbox:
             "slope_seeds": list(slope_seeds),
             "criterion": "la politique fusionnée s'exécute, change l'action au spawn, et ses distances sont publiées ; aucune amélioration n'est promise",
         }
+        self._behavior = result
+        return result
 
     def propose(self) -> dict:
         check = self.preflight()
-        self.journal.append({"event": "proposition", "at": _now(), "ok": check["ok"]})
-        return {"session_id": self.session_id, "check": check, "delta": None if self.delta is None else {
+        # The commanditaire must see the measured behaviour before approving:
+        # a structural green is not a competent residual.
+        behavior = self.behavior() if self.delta is not None else None
+        regression = bool(behavior and behavior.get("regression_on_reference"))
+        proposal_check = {
+            **check,
+            "behavior": behavior,
+            "regression_on_reference": regression,
+            "acceptable": bool(check["ok"] and not regression),
+        }
+        self.journal.append({"event": "proposition", "at": _now(), "ok": check["ok"], "acceptable": proposal_check["acceptable"]})
+        return {"session_id": self.session_id, "check": proposal_check, "delta": None if self.delta is None else {
             "label": self.delta.label,
             "sessions": self.delta.sessions,
             "episodes": self.delta.episodes,
@@ -301,6 +318,7 @@ class MotorSandbox:
         name = self.residual.parameter_names()[0]
         self.residual._buffer(name).fill_(0)
         self.delta.origins[name] = [0]
+        self._behavior = None
 
     def zero_delta(self) -> None:
         if self.delta is None:
@@ -314,6 +332,7 @@ class MotorSandbox:
             for name, tensor in self.delta.state.items():
                 if "_origin_" not in name:
                     tensor.zero_()
+        self._behavior = None
 
     def save_fused(self, path: str | Path, meta: dict | None = None) -> str:
         path = Path(path)
@@ -373,6 +392,10 @@ class MotorSandbox:
 
         base_branch = rebuild(blob["base"], blob.get("base_events", {}))
         residual = rebuild(blob["residual"], blob.get("residual_events", {}))
+        for branch, name in ((base_branch, "base"), (residual, "résidu")):
+            origins = branch.validate_origins()
+            if not origins["ok"]:
+                raise ValueError(f"origines loi 9 invalides dans le {name}: {origins['bad'][:4]}")
         fused = FusedMotor(base_branch, residual)
         meta = dict(blob.get("meta", {}))
         if meta.get("base_hash") != base_branch.state_hash():

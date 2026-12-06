@@ -19,6 +19,7 @@ from __future__ import annotations
 import json
 import math
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -430,7 +431,7 @@ def test_r7() -> dict:
     fused = MotorSandbox(base, subject="test-fusion", seed=5313)
     fused.learn("slope", episodes=12, seconds=40)
     fusion = fused.apply_to(base, approved=True)
-    artifact_path = TESTS / "branch_fused.pt"
+    artifact_path = Path(tempfile.mkdtemp(prefix="s41-fused-")) / "branch_fused.pt"
     fused_hash = fused.save_fused(artifact_path, meta={"test": "T41-R7"})
     loaded, loaded_meta = MotorSandbox.load_fused(artifact_path, base=base)
     original_probe = evaluate(fused.fused, "flat", [97500, 97501])

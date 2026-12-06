@@ -75,14 +75,14 @@ mesure officielle, publiée dans `juges.md`).
 
 | Test | Objet | Budget | Mesuré | Vert |
 |---|---|---|---|---|
-| T41-R1 | gravité, chute, contacts, servo, rayons, déterminisme | 60 s | 0,23 s | oui |
-| T41-R2 | planchers S40 après attache motrice | 120 s | 7,98 s | oui |
-| T41-R3 | T41-A rejoué, graines officielles | 120 s | 0,77 s | oui |
-| T41-R4 | T41-B **réentraîné** (120 épisodes), même arrêt, mêmes distances | 180 s | 12,04 s | oui |
-| T41-R5 | T41-C degré + caisse, 12 graines rejouées | 120 s | 1,12 s | oui |
-| T41-R6 | rechargement strict, hash, distances, loi 9 | 120 s | 0,36 s | oui |
-| T41-R7 | fusion mesurée, loader, refus, identité | 240 s | 10,92 s | oui |
-| T41-R8 | balle mobile, détection, latence, réaction | 120 s | 0,41 s | oui |
+| T41-R1 | gravité, chute, contacts, servo, rayons, déterminisme | 60 s | 0,20 s | oui |
+| T41-R2 | planchers S40 après attache motrice | 120 s | 7,31 s | oui |
+| T41-R3 | T41-A rejoué, graines officielles | 120 s | 0,65 s | oui |
+| T41-R4 | T41-B **réentraîné** (120 épisodes), même arrêt, mêmes distances | 180 s | 10,59 s | oui |
+| T41-R5 | T41-C degré + caisse, 12 graines rejouées | 120 s | 0,97 s | oui |
+| T41-R6 | rechargement strict, hash, distances, loi 9 | 120 s | 0,33 s | oui |
+| T41-R7 | fusion mesurée, loader, refus, identité | 240 s | 10,33 s | oui |
+| T41-R8 | balle mobile, détection, latence, réaction | 120 s | 0,40 s | oui |
 
 **8/8 verts**, tous sous budget (`data/lab/s41/tests/suite.json`). T41-R1
 mesure la gravité à 9,7691 m/s² (erreur 0,42 %), la chute sous gravité, les
@@ -120,15 +120,18 @@ Mesures du test T41-R7 (12 épisodes de résidu, graines 53000–53011) :
 Écart d'action au spawn : 0,069255 ; 198 paramètres appliqués ; hash de base
 inchangé. Le résidu ne dégrade pas la référence plate, mais il n'améliore pas
 la pente : la fusion est réelle et rechargeable, pas une amélioration promise.
-L'artefact `tests/branch_fused.pt` est relu par `load_fused`, qui vérifie les
-deux hashs (hash fusionné `971bef5d…`) et rejoue deux graines identiques.
+L'artefact temporaire de T41-R7 est relu par `load_fused`, qui vérifie les deux
+hashs (hash fusionné `971bef5d…`), valide les origines loi 9 des deux branches
+et rejoue deux graines identiques. Il n'est pas versionné : la suite ne salit
+pas le dépôt avec un fichier horodaté.
 
-Côté serveur, `POST /api/motor/fusion/propose` entraîne 24 épisodes et
-`POST /api/motor/fusion/verdict` applique ou refuse. Une proposition de 24
-épisodes a été **refusée par la porte de régression** : plat fusionné 1/4
-(1,2955 m, 2 chutes) contre 4/4 (1,7718 m, 0 chute) pour la base, 0 paramètre
-appliqué. C'est le comportement voulu : un verdict approuve une compétence,
-pas une régression.
+Côté serveur, `POST /api/motor/fusion/propose` entraîne 24 épisodes **hors du
+verrou de requête** (la page continue de répondre), mesure le comportement et
+publie `acceptable=false` avant tout verdict. Une proposition de 24 épisodes :
+plat fusionné 1/4 (1,2955 m, 2 chutes) contre 4/4 (1,7718 m, 0 chute) pour la
+base. `POST /api/motor/fusion/verdict` avec `approve=true` la refuse encore
+(`regression_sur_la_marche`, 0 paramètre appliqué). C'est le comportement
+voulu : un verdict approuve une compétence, pas une régression.
 
 La provenance répond depuis le registre des compétences, jamais inventée par le
 modèle de langue :
@@ -185,9 +188,14 @@ la session ; aucun ne baisse.
    entre 6,85 s et 13,80 s. Le 8/8 est un juge de 4 s, pas une promesse
    d'endurance ; aucune politique 30 s n'a été entraînée.
 10. **La fusion motrice peut régresser** : la porte automatique a refusé le
-    résidu de 24 épisodes (plat 1/4 contre 4/4). Le test de 12 épisodes passe
-    la porte mais n'améliore pas la pente (0/4 contre 2/4). Une fusion
-    approuvée n'est pas une fusion utile ; les deux mesures sont publiées.
+    résidu de 24 épisodes (plat 1/4 contre 4/4) comme le résidu de 120 épisodes
+    (plat 3/4, 1 chute, contre 4/4). Le test de 12 épisodes passe la porte mais
+    n'améliore pas la pente (0/4 contre 2/4). Une fusion approuvée n'est pas
+    une fusion utile ; les trois mesures sont publiées.
+11. **Une proposition de fusion bloque la boucle Python** environ 2,5–3 s
+    (l'entraînement tient le GIL même hors du verrou de requête) ; la page
+    reprend ensuite et son état ne prend que quelques millisecondes. C'est une
+    limite du serveur de laboratoire, pas du banc.
 
 ## Reproduire
 
