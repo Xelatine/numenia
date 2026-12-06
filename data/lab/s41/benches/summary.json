@@ -1,0 +1,77 @@
+{
+  "schema": "numenia.s41.bench-summary/1",
+  "at": "2026-12-06T20:44:50.602341+00:00",
+  "branch_flat_sha256": "2312fc39517f51fe3517740ddf92549766aa2f3d830b4ffc82b43ceab065e42a",
+  "policy_hash": "3cd7d9520a9877bd148928c9f16fbbad1e29c8da280b58cd2abca99e5e8a4a38",
+  "A": {
+    "ok": true,
+    "judge": {
+      "rule": "au moins 6/8 épisodes avec distance >= 1,0 m et aucune chute",
+      "passed": 8,
+      "total": 8,
+      "mean_distance": 1.6633,
+      "median_distance": 1.7122,
+      "falls": 0,
+      "threshold_m": 1.0
+    }
+  },
+  "B": {
+    "ok": true,
+    "status": "partielle",
+    "generalization_ok": false,
+    "zero_shot": {
+      "passed": 0,
+      "total": 4
+    },
+    "episodes_to_recover": 120,
+    "final": {
+      "passed": 2,
+      "total": 4,
+      "mean_distance": 0.9723
+    },
+    "adaptation_episodes": 120
+  },
+  "C": {
+    "step": "0/6",
+    "box": "6/6",
+    "ok": true
+  },
+  "D": {
+    "ok": true,
+    "hashes_equal": true,
+    "distances_equal": true,
+    "skill_label_persisted": true
+  },
+  "E": {
+    "ok": true,
+    "detected": 2,
+    "mean_action_delta": 0.174438
+  },
+  "floors_before": {
+    "at": "2026-12-06T20:44:32.657908+00:00",
+    "stage": "avant banc d'essai",
+    "restitution_passed": 8,
+    "restitution_questions": 8,
+    "restitution_floor_ok": true,
+    "holdout_passed": 6,
+    "holdout_questions": 8,
+    "holdout_hash_current": true,
+    "model_all_state_hash": "c90959d1a47384d8211f6f4e13138cec6e606d73a71cd15b061e87c819ac3c7b",
+    "text_parameters": 42099712,
+    "ok": true
+  },
+  "floors_after": {
+    "at": "2026-12-06T20:44:50.597790+00:00",
+    "stage": "après banc d'essai",
+    "restitution_passed": 8,
+    "restitution_questions": 8,
+    "restitution_floor_ok": true,
+    "holdout_passed": 6,
+    "holdout_questions": 8,
+    "holdout_hash_current": true,
+    "model_all_state_hash": "c90959d1a47384d8211f6f4e13138cec6e606d73a71cd15b061e87c819ac3c7b",
+    "text_parameters": 42099712,
+    "ok": true
+  },
+  "all_ok": false
+}

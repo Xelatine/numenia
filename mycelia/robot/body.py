@@ -112,11 +112,11 @@ class BipedBody:
             return [((-3.0, -3.0 * t), (16.0, 16.0 * t))]
         if self.terrain == "step":
             return [
-                ((-3.0, 0.0), (2.8, 0.0)),
-                ((2.8, 0.0), (2.8, 0.08)),
-                ((2.8, 0.08), (3.4, 0.08)),
-                ((3.4, 0.08), (3.4, 0.0)),
-                ((3.4, 0.0), (16.0, 0.0)),
+                ((-3.0, 0.0), (1.4, 0.0)),
+                ((1.4, 0.0), (1.4, 0.07)),
+                ((1.4, 0.07), (1.75, 0.07)),
+                ((1.75, 0.07), (1.75, 0.0)),
+                ((1.75, 0.0), (16.0, 0.0)),
             ]
         return [((-3.0, 0.0), (16.0, 0.0))]
 
@@ -124,7 +124,7 @@ class BipedBody:
         if self.terrain == "slope":
             return x * math.tan(self.slope_angle)
         if self.terrain == "step":
-            return 0.08 if 2.8 <= x <= 3.4 else 0.0
+            return 0.07 if 1.4 <= x <= 1.75 else 0.0
         return 0.0
 
     def _make_box(
@@ -172,33 +172,45 @@ class BipedBody:
             self.ground_shapes.add(id(segment))
             self.ground_segments.append((start, end))
 
-        base = self.slope_angle
-        clearance = 0.02
+        # The body stands upright on every terrain; only the feet are rotated
+        # to lie flat on the slope.  Rotating the whole body (the first S41
+        # attempt) put the centre of mass behind the heels and it tipped over
+        # with locked joints -- a spawn bug, not a walking failure.
+        clearance = 0.012
+        theta = self.slope_angle
+        ankle_x = 0.0
+        ground_at_ankle = self.ground_height(ankle_x)
+        foot_center = (
+            ankle_x + FOOT_X * math.cos(theta) + (FOOT_SIZE[1] / 2) * math.sin(theta),
+            ground_at_ankle + (FOOT_SIZE[1] / 2) / math.cos(theta) + clearance,
+        )
+        foot_offset = _rot(FOOT_X, -FOOT_SIZE[1] / 2, theta)
+        ankle_y = foot_center[1] - foot_offset[1]
+        knee_y = ankle_y + (KNEE_Y - ANKLE_Y)
+        hip_y = ankle_y + (HIP_Y - ANKLE_Y)
+        torso_y = ankle_y + (TORSO_Y - ANKLE_Y)
+        lift = self.spawn_height
 
-        def pose(x: float, y: float) -> tuple[float, float]:
-            rx, ry = _rot(x, y, base)
-            return rx + clearance * math.sin(base), ry + clearance * math.cos(base) + self.spawn_height
-
-        torso, _ = self._make_box("torso", MASSES["torso"], TORSO_SIZE, pose(0.0, TORSO_Y), base)
-        thigh_l, _ = self._make_box("thigh_l", MASSES["thigh"], THIGH_SIZE, pose(0.0, (HIP_Y + KNEE_Y) / 2), base)
-        shin_l, _ = self._make_box("shin_l", MASSES["shin"], SHIN_SIZE, pose(0.0, (KNEE_Y + ANKLE_Y) / 2), base)
-        foot_l, _ = self._make_box("foot_l", MASSES["foot"], FOOT_SIZE, pose(FOOT_X, ANKLE_Y - FOOT_SIZE[1] / 2), base)
-        thigh_r, _ = self._make_box("thigh_r", MASSES["thigh"], THIGH_SIZE, pose(0.0, (HIP_Y + KNEE_Y) / 2), base)
-        shin_r, _ = self._make_box("shin_r", MASSES["shin"], SHIN_SIZE, pose(0.0, (KNEE_Y + ANKLE_Y) / 2), base)
-        foot_r, _ = self._make_box("foot_r", MASSES["foot"], FOOT_SIZE, pose(FOOT_X, ANKLE_Y - FOOT_SIZE[1] / 2), base)
+        torso, _ = self._make_box("torso", MASSES["torso"], TORSO_SIZE, (0.0, torso_y + lift), 0.0)
+        thigh_l, _ = self._make_box("thigh_l", MASSES["thigh"], THIGH_SIZE, (0.0, (hip_y + knee_y) / 2 + lift), 0.0)
+        shin_l, _ = self._make_box("shin_l", MASSES["shin"], SHIN_SIZE, (0.0, (knee_y + ankle_y) / 2 + lift), 0.0)
+        foot_l, _ = self._make_box("foot_l", MASSES["foot"], FOOT_SIZE, (foot_center[0], foot_center[1] + lift), theta)
+        thigh_r, _ = self._make_box("thigh_r", MASSES["thigh"], THIGH_SIZE, (0.0, (hip_y + knee_y) / 2 + lift), 0.0)
+        shin_r, _ = self._make_box("shin_r", MASSES["shin"], SHIN_SIZE, (0.0, (knee_y + ankle_y) / 2 + lift), 0.0)
+        foot_r, _ = self._make_box("foot_r", MASSES["foot"], FOOT_SIZE, (foot_center[0], foot_center[1] + lift), theta)
 
         self.torso = torso
         self.joints: dict[str, tuple[pymunk.Body, pymunk.Body, pymunk.PivotJoint, pymunk.RotaryLimitJoint]] = {}
         self.motors: dict[str, pymunk.SimpleMotor] = {}
         anchors = {
-            "hip_l": (torso, thigh_l, pose(0.0, HIP_Y), (-1.1, 1.1)),
+            "hip_l": (torso, thigh_l, (0.0, hip_y + lift), (-1.1, 1.1)),
             # Knee flexion moves the shin backwards (negative relative angle),
             # like a human knee; the 0.05 margin avoids hyperextension.
-            "knee_l": (thigh_l, shin_l, pose(0.0, KNEE_Y), (-2.2, 0.05)),
-            "ankle_l": (shin_l, foot_l, pose(0.0, ANKLE_Y), (-0.7, 0.7)),
-            "hip_r": (torso, thigh_r, pose(0.0, HIP_Y), (-1.1, 1.1)),
-            "knee_r": (thigh_r, shin_r, pose(0.0, KNEE_Y), (-2.2, 0.05)),
-            "ankle_r": (shin_r, foot_r, pose(0.0, ANKLE_Y), (-0.7, 0.7)),
+            "knee_l": (thigh_l, shin_l, (0.0, knee_y + lift), (-2.2, 0.05)),
+            "ankle_l": (shin_l, foot_l, (0.0, ankle_y + lift), (-0.7, 0.7)),
+            "hip_r": (torso, thigh_r, (0.0, hip_y + lift), (-1.1, 1.1)),
+            "knee_r": (thigh_r, shin_r, (0.0, knee_y + lift), (-2.2, 0.05)),
+            "ankle_r": (shin_r, foot_r, (0.0, ankle_y + lift), (-0.7, 0.7)),
         }
         for index, (name, (parent, child, anchor, limits)) in enumerate(anchors.items()):
             pivot = pymunk.PivotJoint(parent, child, anchor)
@@ -213,7 +225,7 @@ class BipedBody:
         if self.pushable:
             mass = 2.0
             self.box_body = pymunk.Body(mass, pymunk.moment_for_box(mass, (0.35, 0.35)))
-            self.box_body.position = (2.4, 0.175)
+            self.box_body.position = (1.6, 0.175)
             box_shape = pymunk.Poly.create_box(self.box_body, (0.35, 0.35))
             box_shape.friction = 0.8
             box_shape.elasticity = 0.0
@@ -223,10 +235,10 @@ class BipedBody:
 
         self.ball_body: pymunk.Body | None = None
         if self.terrain == "moving":
-            self.ball_body = pymunk.Body(1.0, pymunk.moment_for_circle(1.0, 0.0, 0.12), body_type=pymunk.Body.KINEMATIC)
-            self.ball_body.position = (3.4, 1.0)
+            self.ball_body = pymunk.Body(1.0, pymunk.moment_for_circle(1.0, 0.0, 0.15), body_type=pymunk.Body.KINEMATIC)
+            self.ball_body.position = (5.0, 1.35)
             self.ball_body.velocity = (-1.1, 0.0)
-            ball_shape = pymunk.Circle(self.ball_body, 0.12)
+            ball_shape = pymunk.Circle(self.ball_body, 0.15)
             ball_shape.friction = 0.0
             ball_shape.elasticity = 0.0
             # Collides with nothing (mask 0), but the rays see it (bit 16).
@@ -235,15 +247,19 @@ class BipedBody:
             self.ball_shape = ball_shape
 
         # Small reproducible jitter: identical seeds give identical episodes.
-        torso.angle += float(self.rng.uniform(-0.004, 0.004))
-        torso.velocity = (float(self.rng.uniform(-0.01, 0.01)), 0.0)
+        # A gait that only survives one exact initial pose is not a walk.
+        # Every episode starts from a slightly different upright pose, so the
+        # learned limit cycle must attract, not balance on a knife edge.
+        torso.angle += float(self.rng.uniform(-0.02, 0.02))
+        torso.velocity = (float(self.rng.uniform(-0.08, 0.08)), 0.0)
 
         self.start_x = float(torso.position.x)
         self.steps = 0
         self.time = 0.0
         self._prev_tau = np.zeros(self.action_size, dtype=np.float64)
         self._rays = np.ones(self.vision_rays, dtype=np.float64)
-        self._ray_state: list[dict[str, float]] = [{"angle": 0.0, "distance": self.vision_range} for _ in range(self.vision_rays)]
+        self._ray_state: list[dict[str, float]] = [{"angle": 0.0, "distance": self.vision_range, "ball": False} for _ in range(self.vision_rays)]
+        self._ray_ball_hits = [False] * self.vision_rays
         self.contacts = [False, False]
         self.fallen = False
         self.total_reward = 0.0
@@ -257,7 +273,6 @@ class BipedBody:
 
     # ------------------------------------------------------------------ sensors
     def _update_joint_angles(self) -> None:
-        base = self.slope_angle
         values = []
         for side in ("l", "r"):
             hip = self.joints[f"hip_{side}"][1].angle - self.torso.angle
@@ -265,8 +280,9 @@ class BipedBody:
             ankle = self.joints[f"ankle_{side}"][1].angle - self.joints[f"knee_{side}"][1].angle
             values.extend([hip, knee, ankle])
         self.joint_angles = np.asarray(values, dtype=np.float64)
-        # Order: hip_l, knee_l, ankle_l, hip_r, knee_r, ankle_r.
-        self._base_angle = base
+        # Order: hip_l, knee_l, ankle_l, hip_r, knee_r, ankle_r.  The torso is
+        # upright on every terrain, so the reference pitch is zero.
+        self._base_angle = 0.0
 
     def _observe_contacts(self) -> None:
         contact = [False, False]
@@ -282,8 +298,11 @@ class BipedBody:
         head_x, head_y = self.torso.position
         hx, hy = _rot(0.02, 0.26, self.torso.angle)
         origin = (head_x + hx, head_y + hy)
-        offsets = np.linspace(-1.35, 0.30, self.vision_rays)
+        # Dense around the horizon so a forward object is actually visible;
+        # the downward rays still read the ground 1-3 m ahead.
+        offsets = np.linspace(-0.80, 0.35, self.vision_rays)
         rays: list[dict[str, float]] = []
+        ball_hits = [False] * self.vision_rays
         values = np.ones(self.vision_rays, dtype=np.float64)
         for index, offset in enumerate(offsets):
             angle = self.torso.angle + float(offset)
@@ -297,9 +316,12 @@ class BipedBody:
                 distance = float(hit.alpha) * self.vision_range
             distance = max(0.0, min(self.vision_range, distance))
             values[index] = distance / self.vision_range
-            rays.append({"angle": round(math.degrees(angle), 2), "distance": round(distance, 4)})
+            is_ball = hit is not None and hit.shape is not None and self.ball_body is not None and hit.shape is self.ball_shape
+            ball_hits[index] = bool(is_ball)
+            rays.append({"angle": round(math.degrees(angle), 2), "distance": round(distance, 4), "ball": bool(is_ball)})
         self._rays = values
         self._ray_state = rays
+        self._ray_ball_hits = ball_hits
 
     def observe(self) -> np.ndarray:
         torso = self.torso
@@ -392,16 +414,19 @@ class BipedBody:
         # slow shuffle must not outscore a real walk.  Alternating contacts
         # (one foot down, one foot up) reward stepping instead of sliding.
         stepping = 1.0 if self.contacts[0] != self.contacts[1] else 0.0
+        # The judge is "distance without falling", so the reward must pay for
+        # distance first; survival alone must not outscore a real walk.
         reward = (
             0.5 * alive
-            + 2.0 * forward
-            + 0.3 * upright
-            + 0.3 * stepping
+            + 3.0 * forward
+            + 0.2 * upright
+            + 0.2 * stepping
             - 0.02 * float(np.mean(action**2))
         )
         if self.fallen:
-            # Diving forward is not walking: ending the episode early costs.
-            reward -= 10.0
+            # Diving forward is not walking: a fall costs more than any
+            # distance gained before it, so a stable walk beats a fast stumble.
+            reward -= 20.0
         self.total_reward += reward
         info = {
             "distance": self.distance,
@@ -438,6 +463,7 @@ class BipedBody:
             "parts": parts,
             "ground": [[[round(x, 4), round(y, 4)] for x, y in segment] for segment in self.ground_segments],
             "rays": self._ray_state,
+            "ball_in_view": bool(any(self._ray_ball_hits)),
             "reward": round(self.total_reward, 4),
         }
         if self.box_body is not None:

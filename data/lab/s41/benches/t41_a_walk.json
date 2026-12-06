@@ -1,11 +1,19 @@
 {
-  "kind": "eval_flat",
-  "terrain": "flat",
+  "schema": "numenia.s41.t41-a/1",
+  "judge": {
+    "rule": "au moins 6/8 épisodes avec distance >= 1,0 m et aucune chute",
+    "passed": 8,
+    "total": 8,
+    "mean_distance": 1.6633,
+    "median_distance": 1.7122,
+    "falls": 0,
+    "threshold_m": 1.0
+  },
   "episodes": [
     {
-      "seed": 91000,
-      "reward": 422.6341,
-      "distance": 1.6136,
+      "seed": 97000,
+      "reward": 483.5354,
+      "distance": 1.5541,
       "fell": false,
       "steps": 240,
       "seconds": 4.0,
@@ -13,29 +21,29 @@
         true,
         true
       ],
-      "height_end": 0.796,
-      "kind": "eval_flat",
+      "height_end": 0.8782,
+      "kind": "T41-A",
       "terrain": "flat"
     },
     {
-      "seed": 91001,
-      "reward": 417.6142,
-      "distance": 1.5629,
+      "seed": 97001,
+      "reward": 491.5071,
+      "distance": 1.6823,
       "fell": false,
       "steps": 240,
       "seconds": 4.0,
       "contacts_end": [
         true,
-        true
+        false
       ],
-      "height_end": 0.7872,
-      "kind": "eval_flat",
+      "height_end": 0.8341,
+      "kind": "T41-A",
       "terrain": "flat"
     },
     {
-      "seed": 91002,
-      "reward": 433.136,
-      "distance": 1.7168,
+      "seed": 97002,
+      "reward": 508.2156,
+      "distance": 1.7421,
       "fell": false,
       "steps": 240,
       "seconds": 4.0,
@@ -43,14 +51,14 @@
         true,
         true
       ],
-      "height_end": 0.7855,
-      "kind": "eval_flat",
+      "height_end": 0.81,
+      "kind": "T41-A",
       "terrain": "flat"
     },
     {
-      "seed": 91003,
-      "reward": 400.1789,
-      "distance": 1.4097,
+      "seed": 97003,
+      "reward": 521.7635,
+      "distance": 1.7727,
       "fell": false,
       "steps": 240,
       "seconds": 4.0,
@@ -58,77 +66,81 @@
         true,
         true
       ],
-      "height_end": 0.7905,
-      "kind": "eval_flat",
+      "height_end": 0.8278,
+      "kind": "T41-A",
       "terrain": "flat"
     },
     {
-      "seed": 91004,
-      "reward": 434.764,
-      "distance": 1.7272,
+      "seed": 97004,
+      "reward": 538.9135,
+      "distance": 1.9271,
       "fell": false,
       "steps": 240,
       "seconds": 4.0,
       "contacts_end": [
         true,
-        true
+        false
       ],
-      "height_end": 0.7741,
-      "kind": "eval_flat",
+      "height_end": 0.8228,
+      "kind": "T41-A",
       "terrain": "flat"
     },
     {
-      "seed": 91005,
-      "reward": 426.0092,
-      "distance": 1.5907,
+      "seed": 97005,
+      "reward": 443.6598,
+      "distance": 1.2534,
       "fell": false,
       "steps": 240,
       "seconds": 4.0,
       "contacts_end": [
         true,
-        true
+        false
       ],
-      "height_end": 0.7972,
-      "kind": "eval_flat",
+      "height_end": 0.8661,
+      "kind": "T41-A",
       "terrain": "flat"
     },
     {
-      "seed": 91006,
-      "reward": 403.7153,
-      "distance": 1.4445,
+      "seed": 97006,
+      "reward": 539.2932,
+      "distance": 1.9082,
       "fell": false,
       "steps": 240,
       "seconds": 4.0,
       "contacts_end": [
         true,
-        true
+        false
       ],
-      "height_end": 0.7926,
-      "kind": "eval_flat",
+      "height_end": 0.7301,
+      "kind": "T41-A",
       "terrain": "flat"
     },
     {
-      "seed": 91007,
-      "reward": 430.0105,
-      "distance": 1.6851,
+      "seed": 97007,
+      "reward": 477.8089,
+      "distance": 1.4668,
       "fell": false,
       "steps": 240,
       "seconds": 4.0,
       "contacts_end": [
         true,
-        true
+        false
       ],
-      "height_end": 0.7863,
-      "kind": "eval_flat",
+      "height_end": 0.8809,
+      "kind": "T41-A",
       "terrain": "flat"
     }
   ],
-  "mean_distance": 1.5938,
-  "best_distance": 1.7272,
-  "falls": 0,
-  "passed": 8,
-  "total": 8,
-  "threshold_m": 1.0,
-  "success_rule": "distance >= 1,0 m ET aucune chute ; 8 épisodes publiés",
-  "judged_before": "budget.json training.walk.seuil_a_apprendre_m"
+  "ok": true,
+  "seeds": [
+    97000,
+    97001,
+    97002,
+    97003,
+    97004,
+    97005,
+    97006,
+    97007
+  ],
+  "reference": "compétence entraînée sur sol plat, sessions 1-1400"
 }
