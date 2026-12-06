@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "judge": "≥ 6/8 dont un nom, décodage glouton, aucun system prompt",
+  "judge": "≥ 6/8 de référence dont un nom, et ≥ 2/8 sur le holdout disjoint ; décodage glouton, aucun system prompt",
   "identity": {
     "schema": "numenia.s39.identity-result/1",
     "questions": 8,
@@ -218,8 +218,10 @@
     "no_system_prompt": true
   },
   "holdout_diagnostic": "2/8 paraphrases inédites",
-  "plancher_atteint": "8/8",
-  "budget_mesure": 4.769,
+  "holdout_floor": 2,
+  "plancher_restitution": "8/8",
+  "plancher_officiel_generalisation": "2/8",
+  "budget_mesure": 3.701,
   "budget_declare": 60,
   "budget_tenu": true
 }

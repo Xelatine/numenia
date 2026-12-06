@@ -88,6 +88,8 @@ def main() -> None:
         started = time.time()
         result = train_identity(model, config, tokenizer, identity_path, identity_ckpt, steps=identity_steps)
         timing["identity_seconds"] = round(time.time() - started, 3)
+        timing["identity_wall_seconds"] = timing["identity_seconds"]
+        timing["identity_training_seconds"] = result["seconds"]
         identity_metrics = evaluate_identity(model, tokenizer, identity_eval)
         save_json(OUT / "identity_eval_identity.json", identity_metrics)
         val = TokenDataset(OUT / "general_val.bin", model_config.context, seed=args.seed)
@@ -123,6 +125,7 @@ def main() -> None:
             identity_eval_path=identity_eval,
         )
         timing["general_seconds"] = round(time.time() - started, 3)
+        timing["general_wall_seconds"] = timing["general_seconds"]
         timing["general_training_seconds"] = result["seconds"]
         identity_metrics = evaluate_identity(model, tokenizer, identity_eval)
         save_json(OUT / "identity_eval_general.json", identity_metrics)
@@ -152,7 +155,12 @@ def main() -> None:
         merged_timing.setdefault("general_training_seconds", timing.get("general_training_seconds"))
         if merged_timing.get("general_training_seconds") is not None:
             merged_timing["total_training_seconds"] = round(
-                merged_timing["identity_seconds"] + merged_timing["general_training_seconds"], 3
+                merged_timing.get("identity_training_seconds", 0.0)
+                + merged_timing["general_training_seconds"], 3
+            )
+            merged_timing["total_wall_seconds"] = round(
+                merged_timing.get("identity_wall_seconds", 0.0)
+                + merged_timing.get("general_wall_seconds", 0.0), 3
             )
     save_json(OUT / "training_complete.json", {"machine": machine.to_dict(), "timing": merged_timing, "args": vars(args)})
 

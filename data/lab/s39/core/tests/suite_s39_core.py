@@ -54,13 +54,17 @@ def main() -> None:
     identity = evaluate_identity(production, tokenizer, IDENTITY_EVAL)
     holdout = evaluate_identity(production, tokenizer, HOLDOUT_EVAL) if HOLDOUT_EVAL.exists() else None
     name_pass = any(item["id"] in {"nom", "nom_2"} and item["passed"] for item in identity["results"])
+    holdout_floor = 2
+    holdout_ok = holdout is not None and holdout["passed"] >= holdout_floor
     payload = {
-        "ok": identity["passed"] >= 6 and identity["floor"] >= 0.75 and name_pass,
-        "judge": "≥ 6/8 dont un nom, décodage glouton, aucun system prompt",
+        "ok": identity["passed"] >= 6 and identity["floor"] >= 0.75 and name_pass and holdout_ok,
+        "judge": "≥ 6/8 de référence dont un nom, et ≥ 2/8 sur le holdout disjoint ; décodage glouton, aucun system prompt",
         "identity": identity,
         "holdout": holdout,
         "holdout_diagnostic": f"{holdout['passed']}/{holdout['questions']} paraphrases inédites" if holdout else "absent",
-        "plancher_atteint": f"{identity['passed']}/{identity['questions']}",
+        "holdout_floor": holdout_floor,
+        "plancher_restitution": f"{identity['passed']}/{identity['questions']}",
+        "plancher_officiel_generalisation": f"{holdout['passed']}/{holdout['questions']}" if holdout else "absent",
     }
     save("T39-R1", payload, time.time() - started)
 

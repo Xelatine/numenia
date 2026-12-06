@@ -241,15 +241,7 @@ class UnifiedNumenia(nn.Module):
         return digest.hexdigest()
 
     def count_parameters(self, trainable_only: bool = False) -> int:
-        seen: set[int] = set()
-        total = 0
-        for parameter in self.parameters():
-            if id(parameter) in seen:
-                continue
-            seen.add(id(parameter))
-            if not trainable_only or parameter.requires_grad:
-                total += parameter.numel()
-        return total
+        return count_parameters(self, trainable_only)
 
     def layer_summary(self) -> list[dict[str, Any]]:
         rows: list[dict[str, Any]] = []

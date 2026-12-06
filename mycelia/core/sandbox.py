@@ -226,7 +226,12 @@ class CoreSandbox:
                 examples.append(self._make_example(fact.question, fact.answer))
         # Replay a few identity answers so the delta does not casually erase the
         # name.  This is training material, not a system prompt.
-        identity_path = Path("data/lab/s39/core/identity_corpus.txt")
+        # Resolve from the package, not from the caller's cwd: the identity
+        # replay must not silently disappear when the server starts elsewhere.
+        identity_path = (
+            Path(__file__).resolve().parents[2]
+            / "data" / "lab" / "s39" / "core" / "identity_corpus.txt"
+        )
         if identity_path.exists():
             text = identity_path.read_text(encoding="utf-8")
             pairs = re.findall(r"Question\s*:\s*(.*?)\s*\n\s*Réponse\s*:\s*(.*?)(?=\n\s*Question\s*:|\Z)", text, flags=re.S)
