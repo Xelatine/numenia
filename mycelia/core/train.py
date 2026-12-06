@@ -16,9 +16,8 @@ from typing import Callable
 
 import numpy as np
 import torch
-import torch.nn.functional as F
 
-from .config import ModelConfig, TrainConfig, set_seed
+from .config import TrainConfig
 from .data import IdentityQADataset, MixedDataset, TokenDataset
 from .model import UnifiedNumenia, save_checkpoint
 from .tokenizer import CoreTokenizer

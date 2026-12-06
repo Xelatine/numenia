@@ -186,17 +186,24 @@ def main() -> None:
         and before_hash3 == after_hash3
     )
 
-    # T39-R5c: exercise the identity-floor branch itself.  This is a gate
-    # test (a simulated candidate drop), not a forged-label test.
+    # T39-R5c: exercise the identity-floor branch with a real degraded
+    # candidate.  Scramble the adapter weights, let the real identity judge
+    # score the resulting model, and make the delta carry those weights.
     base4 = load_checkpoint(PROD).to(device)
     sandbox4 = CoreSandbox(base4, tokenizer, IDENTITY_EVAL, subject="test-refus-identite", seed=144)
     sandbox4.learn("mon nom de code est Baisse-0", steps=20)
+    with torch.no_grad():
+        for parameter in sandbox4.adapter.parameters():
+            parameter.copy_(torch.randn_like(parameter) * 1.5)
+    sandbox4.model.eval()
+    degraded_identity = evaluate_identity(sandbox4.model, tokenizer, IDENTITY_EVAL)
     if sandbox4.delta is not None:
-        sandbox4.delta.candidate_identity = dict(sandbox4.delta.candidate_identity)
-        sandbox4.delta.candidate_identity["passed"] = 0
+        sandbox4.delta.state = sandbox4.model.adapter_state()
+        sandbox4.delta.candidate_identity = degraded_identity
     proposal4 = sandbox4.propose()
     identity_gate_ok = (
-        proposal4["check"].get("identity_ok") is False
+        degraded_identity["passed"] < sandbox4.base_identity["passed"]
+        and proposal4["check"].get("identity_ok") is False
         and proposal4["check"].get("ok") is False
     )
 
@@ -221,7 +228,8 @@ def main() -> None:
             "identity_gate": {
                 "identity_ok": proposal4["check"].get("identity_ok"),
                 "proposal_ok": proposal4["check"].get("ok"),
-                "simulated_candidate_passed": 0,
+                "candidate_passed": degraded_identity["passed"],
+                "base_passed": sandbox4.base_identity["passed"],
                 "ok": identity_gate_ok,
             },
         },

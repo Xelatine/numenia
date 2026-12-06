@@ -123,6 +123,7 @@ def main() -> None:
             identity_eval_path=identity_eval,
         )
         timing["general_seconds"] = round(time.time() - started, 3)
+        timing["general_training_seconds"] = result["seconds"]
         identity_metrics = evaluate_identity(model, tokenizer, identity_eval)
         save_json(OUT / "identity_eval_general.json", identity_metrics)
         val = TokenDataset(OUT / "general_val.bin", model_config.context, seed=args.seed)
@@ -141,7 +142,19 @@ def main() -> None:
         )
         save_checkpoint(model, checkpoint_dir / "production.pt", {"stage": "production", "source": str(general_ckpt)})
         print(json.dumps({"stage": "general", "steps": steps, "identity": identity_metrics["passed"], "floor": identity_metrics["floor"], "val_ppl": coherence["validation"]["perplexity"]}, ensure_ascii=False), flush=True)
-    save_json(OUT / "training_complete.json", {"machine": machine.to_dict(), "timing": timing, "args": vars(args)})
+    # A general-only rerun must not erase the identity stage timing.  The
+    # summary distinguishes training time from wall time around evaluation.
+    identity_summary = OUT / "identity_stage_metrics.json"
+    previous = json.loads(identity_summary.read_text(encoding="utf-8")) if identity_summary.exists() else {}
+    merged_timing = dict(previous.get("timing", {}))
+    merged_timing.update(timing)
+    if "identity_seconds" in merged_timing and "general_seconds" in merged_timing:
+        merged_timing.setdefault("general_training_seconds", timing.get("general_training_seconds"))
+        if merged_timing.get("general_training_seconds") is not None:
+            merged_timing["total_training_seconds"] = round(
+                merged_timing["identity_seconds"] + merged_timing["general_training_seconds"], 3
+            )
+    save_json(OUT / "training_complete.json", {"machine": machine.to_dict(), "timing": merged_timing, "args": vars(args)})
 
 
 if __name__ == "__main__":

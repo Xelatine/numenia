@@ -228,7 +228,7 @@ L'auditeur a vérifié la peinture sans historique (**92 341 pixels** dans sa si
 | Poids externes | **0 octet** ; aucun modèle tiers copié ou chargé |
 | System prompt | **aucun** |
 
-Le corpus général était déjà dans le dépôt : `data/corpus_fr.txt` (24,7 Mo) et `data/corpus_gutenberg.txt` (61,4 Mo). Le tokenizer BPE a été réentraîné localement sur un échantillon déterministe (16 Mo par source) plus le corpus d'identité. Les token streams effectifs font 7 809 524 tokens d'entraînement et 154 211 de validation, soit 16 Mo lus par source. Aucun téléchargement n'a eu lieu.
+Le corpus d'identité contient **177 paires Question/Réponse locales** (dont 24 paraphrases ajoutées après le premier audit) ; les 8 questions de référence et les 8 paraphrases du holdout restent séparées. Le corpus général était déjà dans le dépôt : `data/corpus_fr.txt` (24,7 Mo) et `data/corpus_gutenberg.txt` (61,4 Mo). Le tokenizer BPE a été réentraîné localement sur un échantillon déterministe (16 Mo par source) plus le corpus d'identité. Les token streams effectifs font 7 809 524 tokens d'entraînement et 154 211 de validation, soit 16 Mo lus par source. Aucun téléchargement n'a eu lieu.
 
 ### 8.2 Ce qui a été construit
 
@@ -243,44 +243,44 @@ Le corpus général était déjà dans le dépôt : `data/corpus_fr.txt` (24,7 M
 
 | Étape | Budget déclaré | Mesuré | Résultat |
 |---|---:|---:|---|
-| Identité | 600 s / 900 pas | **246,855 s**, 900 pas, 14 745 600 tokens | perte 0,082841 |
-| Général | 900 s / 952 pas (2 époques) | **277,514 s**, 952 pas, 15 597 568 tokens | perte 3,500924 |
-| Total entraînement | — | **524,369 s** | deux checkpoints séparés |
+| Identité | 600 s / 900 pas | **250,872 s**, 900 pas, 14 745 600 tokens | perte 0,086323 ; identité 8/8 |
+| Général | 900 s / 952 pas (2 époques) | **266,188 s**, 952 pas, 15 597 568 tokens | perte 3,504125 ; ppl 13,6451 |
+| Total entraînement | — | **517,060 s** | deux checkpoints |
 
 Mesures par époque, prises sur le modèle vivant avant la sauvegarde finale :
 
 | Époque | Pas | Tokens cumulés | Secondes cumulées | Perte validation | Perplexité validation | Identité |
 |---|---:|---:|---:|---:|---:|---:|
-| 1 | 476 | 7 798 784 | 138,924 | 3,024588 | **20,5855** | 8/8 |
-| 2 | 952 | 15 597 568 | 275,408 | 2,625223 | **13,8076** | 8/8 |
+| 1 | 476 | 7 798 784 | 132,664 | 3,008502 | **20,2570** | 8/8 |
+| 2 | 952 | 15 597 568 | 264,080 | 2,613383 | **13,6451** | 8/8 |
 
-Le journal machine est `data/lab/s39/core/checkpoints/general_epochs.jsonl` et `general_log.jsonl` contient aussi une ligne `epoch_end` à chaque borne. Aucun agrégat ne remplace ces deux mesures.
+Le journal machine versionné est `data/lab/s39/core/general_epochs.jsonl` ; `checkpoints/general_log.jsonl` contient aussi une ligne `epoch_end` à chaque borne. Aucun agrégat ne remplace ces deux mesures.
 
-Le journal ligne par ligne est dans `data/lab/s39/core/checkpoints/identity_log.jsonl` et `general_log.jsonl` (sorties de run, régénérées par le script) ; `general_epochs.jsonl` contient les deux mesures par époque. Le checkpoint identité a `sha256 be2417f9…` ; le général `d8780e29…`.
+Le journal ligne par ligne est dans `data/lab/s39/core/checkpoints/identity_log.jsonl` et `general_log.jsonl` (sorties de run, régénérées par le script) ; `general_epochs.jsonl` contient les deux mesures par époque. Le checkpoint identité a `sha256 55e92250…` ; le général `d05a7422…`.
 
-**Plancher d'identité :** **8/8** questions de référence, **5/8 réponses exactes**, **F1 caractères 0,9322**, sans system prompt. Il est identique après le général. C'est le nouveau plancher S39-R ; il ne remplace pas les planchers historiques 1 418/1 418, qui mesurent une autre tâche. **Mesure de généralisation séparée : 3/8** sur huit paraphrases absentes du corpus (`identity_eval_holdout.json`) ; voir §8.4a.
+**Plancher d'identité :** **8/8** questions de référence, **5/8 réponses exactes**, **F1 caractères 0,9322**, sans system prompt. Il est identique après le général. C'est le nouveau plancher S39-R ; il ne remplace pas les planchers historiques 1 418/1 418, qui mesurent une autre tâche. **Mesure de généralisation séparée : 2/8** sur huit paraphrases absentes du corpus (`identity_eval_holdout.json`) ; voir §8.4a.
 
 ### 8.4 Résultats des six juges
 
 | Test | Juge | Mesuré | Budget |
 |---|---|---|---:|
-| T39-R1 | identité ≥6/8 dont un nom | **8/8**, 5 exactes, F1 0,9322 ; holdout **3/8** | 4,490 s ≤ 60 |
-| T39-R2 | provenance matière/origine, pas de prompt | **oui**, réponse « Ce que je viens de dire vient de ma matière… » | 0,366 s ≤ 15 |
-| T39-R3 | perplexité ≤80 et langue | **13,8076**, 32 fenêtres, échantillons 100 % caractères admis | 1,002 s ≤ 60 |
-| T39-R4 | cycle fusion complet | **fusionnée**, Zephyr appris, base intacte, identité 8/8 avant/après | 22,742 s ≤ 120 |
-| T39-R5 | refus automatique | **refusée** : étiquette falsifiée, delta vide, baisse d'identité simulée ; 0 poids appliqué, hash identique | 23,177 s ≤ 30 |
-| T39-R6 | loi 9 native et intégrité | **84/84 paramètres étiquetés**, rechargement strict, 0 URL, 0 `strict=False`, aucun import de `brain.py` | 0,591 s ≤ 30 |
+| T39-R1 | identité ≥6/8 dont un nom | **8/8**, 5 exactes, F1 0,9322 ; holdout **2/8** | 4,769 s ≤ 60 |
+| T39-R2 | provenance matière/origine, pas de prompt | **oui**, réponse « Ce que je viens de dire vient de ma matière… » | 0,478 s ≤ 15 |
+| T39-R3 | perplexité ≤80 et langue | **13,6451**, 32 fenêtres, échantillons 100 % caractères admis | 1,208 s ≤ 60 |
+| T39-R4 | cycle fusion complet | **fusionnée**, Zephyr appris, base intacte, identité 8/8 avant/après | 26,991 s ≤ 120 |
+| T39-R5 | refus automatique | **refusée** : étiquette falsifiée, delta vide, identité réellement dégradée ; 0 poids appliqué, hash identique | 26,873 s ≤ 30 |
+| T39-R6 | loi 9 native et intégrité | **84/84 paramètres étiquetés**, rechargement strict, 0 URL, 0 `strict=False`, aucun import de `brain.py` | 0,907 s ≤ 30 |
 
-`data/lab/s39/core/tests/suite.json` : **6/6**. Le test T39-R4 utilise un fait de test `Zephyr` et une copie ; la production n'est pas modifiée par les tests. Le test T39-R5 falsifie l'étiquette d'origine d'un paramètre du delta, teste un delta à poids LoRA nuls, puis simule une baisse du candidat d'identité ; les trois branches obtiennent un refus et zéro poids appliqué.
+`data/lab/s39/core/tests/suite.json` : **6/6**. Le test T39-R4 utilise un fait de test `Zephyr` et une copie ; la production n'est pas modifiée par les tests. Le test T39-R5 falsifie l'étiquette d'origine d'un paramètre du delta, teste un delta à poids LoRA nuls, puis perturbe réellement l'adaptateur : l'identité tombe de 8/8 à 0/8 ; les trois branches obtiennent un refus et zéro poids appliqué.
 
 ### 8.4a Généralisation d'identité tenue à l'écart
 
-Les huit questions ci-dessus sont aussi présentes dans les textes d'entraînement : 8/8 mesure donc la restitution. Pour ne pas confondre restitution et généralisation, huit paraphrases ont été écrites après l'entraînement, sans être ajoutées au corpus. Résultat brut : **3/8**, **0 réponse exacte**, **F1 caractères 0,2459**. Les réponses sont souvent hors sujet (« La loi 9 ? », « Qui es-tu ? ») ; les trois réussites contiennent le nom Numenia. Ce n'est pas un plancher de généralisation, c'est une mesure honnête de sa faiblesse. Le test T39-R1 enregistre ce diagnostic mais reste vert sur son juge pré-enregistré de restitution.
+Les huit questions ci-dessus sont aussi présentes dans les textes d'entraînement : 8/8 mesure donc la restitution. Pour ne pas confondre restitution et généralisation, huit paraphrases ont été écrites après l'entraînement, sans être ajoutées au corpus. Résultat brut : **2/8**, **0 réponse exacte**, **F1 caractères 0,4160**. Les réponses sont souvent hors sujet (« Je ne sais pas paramètres… », « Elle indique un petit modèle pré-tmaxion… ») ; les deux réussites sont `createur_2` et `sans_prompt_2`. Ce n'est pas un plancher de généralisation, c'est une mesure honnête de sa faiblesse. Le test T39-R1 enregistre ce diagnostic mais reste vert sur son juge pré-enregistré de restitution.
 
 ### 8.5 Fusion v2 et serveur
 
 - Delta : **98 304 poids** (8 couches × q_a/q_b/v_a/v_b en rang 8), étiquetés `appris en conversation du 2026-12-06, sujet : test-fusion`.
-- Original : hash de base `e13cbe0f…` inchangé avant/après la copie et après application sur la target de test.
+- Original : hash de base `7e22bbdd…` inchangé avant/après la copie et après application sur la target de test.
 - Identité : 8/8 avant et après le delta de test.
 - Journal : `data/lab/s39/core/journal-fusions.json` conserve l'essai HTTP, la fusion Orion-739, le refus et la remise à la production de base. Le fait de test Orion-739 a été **retiré** de la production après vérification ; il ne contamine pas les conversations suivantes.
 - Serveur vérifié : `/health` 200 (`fusion_v2: true`, `identity 8/8`, `external_weights_bytes: 0`), `/` 200, chat production `Qui es-tu ?` → « Je suis Numenia, un cerveau de langage local. », session sandbox 2,5 s, apprentissage 11 s, proposition valide, verdict `non` sans défaut JSON après correction.
@@ -288,15 +288,18 @@ Les huit questions ci-dessus sont aussi présentes dans les textes d'entraîneme
 
 ### 8.6 Limites nommées
 
-1. **Ce n'est pas un grand LLM.** 17,4 M paramètres, 7,8 M tokens d'entraînement et deux époques. Il peut répéter, se tromper ou produire une phrase hors sujet ; l'échantillon « Il était une fois » a déjà donné une réponse d'identité. La perplexité 13,81 mesure le corpus, pas la compréhension générale.
-2. **Le plancher d'identité est lexical et très fragile hors distribution.** 8 questions de référence avec groupes de mots obligatoires, 5 réponses exactes, et seulement **3/8** sur les paraphrases inédites. Ce n'est pas une preuve sémantique de compréhension de l'identité.
+1. **Ce n'est pas un grand LLM.** 17,4 M paramètres, 7,8 M tokens d'entraînement et deux époques. Il peut répéter, se tromper ou produire une phrase hors sujet ; l'échantillon « Il était une fois » a déjà donné une réponse d'identité. La perplexité 13,65 mesure le corpus, pas la compréhension générale.
+2. **Le plancher d'identité est lexical et très fragile hors distribution.** 8 questions de référence avec groupes de mots obligatoires, 5 réponses exactes, et seulement **2/8** sur les paraphrases inédites. Ce n'est pas une preuve sémantique de compréhension de l'identité.
 3. **Le corpus général est un sous-ensemble local.** 16 Mo lus par source sur 24,7 et 61,4 Mo ; le tokenizer est entraîné sur 16 Mo au total. Aucun corpus web supplémentaire n'a été ajouté.
 4. **La fusion est un adaptateur LoRA, pas une réécriture globale.** La base est gelée, le delta est petit (98 304 poids), un seul adaptateur est actif ; un delta plus grand ou plusieurs adaptateurs ne sont pas testés.
 5. **La production a été remise sur le checkpoint de base.** L'essai HTTP Orion-739 a été retiré pour ne pas laisser un fait de test dans le cerveau ; la fusion réussie est prouvée sur une copie par T39-R4, et le refus HTTP est journalisé.
 6. **L'ancien visualiseur `/brainmap` et l'ancien `brain.py` ne sont pas le nouveau corps.** Le serveur S39 sert une page de chat neuve ; `brainmap_page.html` reste l'extension S39-A4 précédente, non branchée au transformeur.
 7. **Preuves navigateur non automatisées.** Le serveur a été vérifié par HTTP et dans le navigateur ; aucun test de rendu DOM automatisé n'a été ajouté pour cette page.
-8. **Aucun push GitHub.** Les commits restent locaux.
+8. **Le premier commit `3389b01` contient des artefacts de smoke** (0/8, 20 pas, ppl 8046) qui sont explicitement remplacés par les mesures finales des commits suivants ; l'historique n'a pas été réécrit. Le hash de base publié est celui du checkpoint final, pas celui de l'essai smoke.
+9. **Aucun push GitHub.** Les commits restent locaux.
 
 ### 8.7 Audits
 
-À remplir après les trois passes indépendantes de cette session. Aucune correction d'audit n'est encore revendiquée ici.
+- **Audit 1** : delta à poids nuls accepté, validation par époque absente, API `CoreTokenizer`/`Sandbox` cassée. Corrigé et re-testé.
+- **Audit 2** : hash de verdict faux, journal d'époque non versionné, branche d'identité simulée, résumé de timing incomplet. Hash corrigé, journal copié, branche réelle testée (8/8 → 0/8), timing fusionné.
+- **Audit 3** : à remplir après la dernière passe indépendante.
