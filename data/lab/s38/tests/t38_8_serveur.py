@@ -18,9 +18,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[4]
 LAB = ROOT / "data" / "lab" / "s38"
 BASE = "http://127.0.0.1:8768"
-FACT = "je m'appelle S38-commissaire"
+STAMP = time.strftime("%Y%m%dT%H%M%S")
+EXPECTED = f"S38-{STAMP}"
+FACT = f"je m'appelle {EXPECTED}"
 QUESTION = "comment je m'appelle ?"
-EXPECTED = "S38-commissaire"
 
 
 def call(path: str, body: dict | None = None, timeout: float = 10.0):
@@ -56,6 +57,17 @@ def main() -> int:
         "quand": time.strftime("%Y-%m-%dT%H:%M:%S"),
         "graine": 42,
         "base_url": BASE,
+        "fait": FACT,
+        "attendu": EXPECTED,
+        "premiere_mesure": {
+            "quand": "2026-12-06T00:16:05",
+            "verdict": "ÉCARTÉE",
+            "raison": "une question « comment je m'appelle ? » apprenait la valeur « ? » ; le prétest a refusé la fusion",
+            "delta": 2,
+            "statut_verdict": "refusee_automatiquement",
+            "source": "log de session, JSON final écrasé par la re-mesure ; le défaut n°1 le documente",
+            "correction": "parse_facts refuse toute chaîne contenant « ? » ; fait unique par exécution ensuite",
+        },
     }
     try:
         health_status, health = call("/health")
@@ -112,6 +124,7 @@ def main() -> int:
                 "limites": [
                     "un seul cycle HTTP, une seule session de test",
                     "le test laisse volontairement une entrée réelle dans le journal",
+                    "le fait est unique par exécution (timestamp) pour rester rejouable",
                 ],
             }
         )

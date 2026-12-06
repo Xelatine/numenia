@@ -35,21 +35,21 @@
 
 | Test | Juge pré-enregistré | Résultat | Budget mesuré |
 |---|---|---|---:|
-| **T38-0** | 5 greffes, 5 planchers, retrait sans toucher le noyau | **FERME** — 5/5, signatures du noyau identiques avant/après | 0,294 s |
+| **T38-0** | 5 greffes, 5 planchers, retrait sans toucher le noyau | **FERME** — 5/5, signatures du noyau identiques avant/après, assemblage `isinstance(Brain)`, fail-closed testé | 17,132 s (dont 16,845 s d'entraînement) |
 | **T38-1** | 1 418 réponses exactes | **FERME** — 1 418/1 418 | 0,193 s |
 | **T38-2** | nativité sans system prompt | **FERME** — nom de `self.json`, origine identité, `no_system_prompt=true` | 0,252 s |
-| **T38-3** | copie 3/3, original 0/3, ≤64, ≤5 ms | **FERME** — 3/3, original 0/3, **0,050 ms** médian, 3 connexions | 0,487 s |
+| **T38-3** | copie 3/3, original 0/3, ≤64, ≤5 ms | **FERME** — 3/3, original 0/3, **0,078 ms** médian, 3 connexions | 0,555 s |
 | **T38-4** | 6/6 origines correctes, aucune inventée | **FERME** — 8/8 contrôles (3 base + 3 locales + naissance + inconnu) | 0,756 s |
 | **T38-5** | cycle complet, delta 3, original 3/3, étiquettes | **FERME** — 3 transférées, 3/3, noyau et identité intacts, copie détruite | 0,421 s |
-| **T38-6** | refus automatique, original intact | **FERME** — 0 transfert, hashes inchangés, défaut + journal présents | 0,576 s |
+| **T38-6** | refus automatique, original intact | **FERME** — 0 transfert, hashes inchangés, 3 branches (étiquette, rappel, plancher) + écriture disque simulée | 1,594 s |
 | **T38-7** | jamais de fusion sans verdict | **FERME** — proposition sans transfert, verdict invalide refusé, `non` = 0 | 0,822 s |
-| **T38-8** | serveur 8768, cycle HTTP | **FERME** — health 200, chat, proposition, `oui`, rappel original avec étiquette | 0,459 s |
+| **T38-8** | serveur 8768, cycle HTTP, rejouable | **FERME** — health 200, chat, proposition, `oui`, rappel original avec étiquette, fait unique par exécution | 0,460 s |
 | **T38-9** | 10 naissances `PLANTÉ` | **FERME** — 10/10 | 0,309 s |
-| **T38-10** | tête d'alignement inspectable | **FERME** — 2 couches × 4 têtes, causalité 0,0, lignes à 2,4e-7, ablation Δ 7,7596 | 0,183 s |
+| **T38-10** | tête d'alignement inspectable | **FERME** — 2 couches × 4 têtes, causalité 0,0, lignes à 2,4e-7, ablation Δ 7,7596 | 0,196 s |
 
 ### T38-3 — la latence qui compte
 
-La première version mesurait 21–31 ms : `MemoryStore.add` balayait les 1 428 graines pour dédupliquer. Le défaut a été corrigé par un index de clés O(1), sans changer la sémantique. La mesure finale est **0,050 ms** (médiane de 3 écritures), très en dessous de 5 ms. Le budget de 20 s est tenu.
+La première version mesurait 21–31 ms : `MemoryStore.add` balayait les 1 428 graines pour dédupliquer. Le défaut a été corrigé par un index de clés O(1), sans changer la sémantique. La mesure finale est **0,078 ms** (médiane de 3 écritures), très en dessous de 5 ms. Le budget de 20 s est tenu.
 
 ### T38-4 — huit contrôles pour un juge de six
 
@@ -57,7 +57,7 @@ Le juge pré-enregistré demandait 6/6 (3 base + 3 locaux). Deux contrôles supp
 
 ### T38-8 — le serveur réel
 
-Le test parle à `http://127.0.0.1:8768`, pas à un client Flask en mémoire. La session de test a appris `S38-commissaire`, le prétest a tenu (plancher 1 418, rappel 1/1, étiquettes), le verdict `oui` a transféré **1** connexion, et une nouvelle session originale a répondu `S38-commissaire` avec l'origine `conversation du 2026-12-06`. Le journal contient cette entrée, budget **159,572 ms** pour 2 000 ms déclarés. Le serveur tourne encore à la fin de la session.
+Le test parle à `http://127.0.0.1:8768`, pas à un client Flask en mémoire. Chaque exécution utilise un fait unique (`S38-<timestamp>`), apprend en copie, vérifie le prétest (plancher 1 418, rappel 1/1, étiquettes), verdict `oui`, transfère **1** connexion, puis une nouvelle session originale rappelle le fait avec l'origine `conversation du 2026-12-06`. L'entrée de journal la plus récente mesure **157,226 ms** pour 2 000 ms déclarés. La première mesure T38-8, perdue par écrasement du JSON, est reconstituée dans `premiere_mesure` depuis le log : la question avait appris `?`, le prétest avait refusé, l'original était resté intact.
 
 ### T38-10 — ce que le test vérifie, et ce qu'il ne vérifie pas
 
@@ -77,7 +77,7 @@ Cinq greffes, dans l'ordre, avec un plancher après chacune :
 | `tete-alignement` | S37 T15 / LA7 | installée | 1 418/1 418 |
 | `ecriture-locale-b3` | S37 T05 / B3 | installée | 1 418/1 418 |
 
-Le test T38-0 retire chaque greffe, compare le `state_dict` du noyau, puis la réinstalle. Les cinq signatures sont identiques. Le point d'extension est dans `brain.py` : `install_b4`, `uninstall_b4`, `b4_graft`, `b4_status`. **Aucun chemin du `forward` du noyau ne lit une greffe par défaut** ; le noyau reste bit pour bit celui de S37.
+Le test T38-0 retire chaque greffe, compare le `state_dict` du noyau, puis la réinstalle. Les cinq signatures sont identiques. Le point d'extension est dans `brain.py` : `install_b4`, `uninstall_b4`, `b4_graft`, `b4_status`. **Aucun chemin du `forward` du noyau ne lit une greffe par défaut** ; le noyau reste bit pour bit celui de S37. `AssembledNumenia` **est** un `Brain` (héritage), pas un conteneur : le cortex et le tokeniseur sont rangés hors du registre `nn.Module`, donc `state_dict()` et `parameters()` du noyau ne les voient pas. `install_b4` est fail-closed : une exception du plancher retire la greffe avant de propager.
 
 ### Ce que le cortex est, et n'est pas
 
@@ -130,6 +130,7 @@ Le détail est dans `data/lab/s38/defauts-instrument.json`. Aucun défaut n'est 
 8. **T38-10 ne revalide pas LA7.** Il vérifie l'implantation de l'organe, pas les 86,8 % de S37.
 9. **Une graine (42),** un monde S27, pas de campagne multi-graines.
 10. **Aucun push GitHub.** Le commit est local ; le push attend un ordre explicite.
+11. **Un test historique reste rouge** (`tests/test_lifecycle.py::test_birth`, 95 passed / 1 failed) : il est antérieur à S38, ne touche pas le chemin B4, et n'est pas masqué. Les dettes de structure (module `assembly.py` de 1 000 lignes, deux mémoires) sont nommées, pas corrigées dans cette session.
 
 ---
 
@@ -147,4 +148,18 @@ Le détail est dans `data/lab/s38/defauts-instrument.json`. Aucun défaut n'est 
 
 ## 7. Audits
 
-**En attente d'exécution.** Les trois audits seront passés seuls, dans l'ordre, et chaque point valable sera corrigé avant le commit final.
+### Audit 1 — 2026-12-06
+
+Scores de l'auditeur : SPEC 6/10, DESIGN 4/10, CORRECTNESS 5/10, QUALITY 4/10. Points corrigés :
+
+| Point | Correction | Preuve |
+|---|---|---|
+| l'assemblage contenait un `Brain` au lieu d'en être un | `AssembledNumenia(Brain)` ; le cortex est rangé hors du registre `nn.Module` ; `engine.brain` renvoie `self` | T38-0 `assemblage_est_brain=true` ; `isinstance(engine, Brain)` |
+| plancher qui lève laissait la greffe installée | `B4Registry.install` est fail-closed (`try/except BaseException`, retrait, historique, re-raise) | T38-0 `fail_closed=true` |
+| serveur « prêt » avec plancher cassé | gate de démarrage : 1 418/1 418, 5/5 greffes vertes, sinon refus + défaut + sortie 1 | `scripts/s38_server.py` |
+| budget d'entraînement hors T38-0 | T38-0 compte 16,845 s et 1 200 pas, temps de greffes conservé séparément | `t38_0.json` 17,132 s |
+| T38-8 non rejouable, première mesure perdue | fait unique horodaté ; `premiere_mesure` reconstituée et nommée comme telle | `t38_8_serveur.py` |
+| refus testé seulement par étiquette | branches rappel, plancher et écriture disque en plus | `t38_6.json` 3 branches |
+| transfert non transactionnel | rollback mémoire + hash + troncature du delta si `save_fused` échoue | branche `ecriture` de T38-6 |
+
+Non retenus, car dettes de structure sans effet sur le contrat S38 : découpage de `assembly.py` en trois modules, fusion de `EpisodicMemory` et `MemoryStore`, factorisation des trois helpers de test. Ils restent nommés comme dette dans la limite 11. Le test historique `tests/test_lifecycle.py::test_birth` reste rouge ; il est **antérieur à S38** et le noyau n'est pas sur ce chemin (les 45 lignes B4 sont hors `forward`).

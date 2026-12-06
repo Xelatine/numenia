@@ -9,9 +9,9 @@ qu'à la fin et n'est exécutée qu'après un `oui` explicite.
 from __future__ import annotations
 
 import argparse
-import json
 import sys
 import threading
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -19,7 +19,7 @@ sys.path.insert(0, str(ROOT))
 
 from flask import Flask, jsonify, request  # noqa: E402
 
-from mycelia.assembly import AssembledNumenia, JOURNAL  # noqa: E402
+from mycelia.assembly import AssembledNumenia  # noqa: E402
 
 HOST = "127.0.0.1"
 PORT = 8768
@@ -195,6 +195,36 @@ def main() -> int:
     print("S38 — assemblage du cerveau…", flush=True)
     ENGINE = build()
     status_blob = ENGINE.status()
+    records = ENGINE.installations
+    floor = status_blob["floor"]
+    greffes_vertes = len(records) == 5 and all(
+        row.get("etat") == "installée_et_plancher_tenu"
+        and row.get("plancher", {}).get("justes") == 1418
+        for row in records
+    )
+    if not floor.get("tenu") or floor.get("justes") != 1418 or not greffes_vertes:
+        # Un serveur qui annonce « prêt » avec un plancher cassé serait pire
+        # qu'un serveur qui ne démarre pas : on refuse, on note, on sort.
+        ENGINE.journal.record_defect(
+            {
+                "n": 4,
+                "quand": time.strftime("%Y-%m-%d"),
+                "ou": "démarrage serveur S38",
+                "symptome": "plancher ou greffes non verts au démarrage",
+                "cause": "assemblage incomplet",
+                "cout": "aucune session servie",
+                "correction": "refus de démarrer",
+                "resultat": "serveur arrêté avant toute réponse",
+                "fichiers": ["scripts/s38_server.py"],
+            }
+        )
+        print(
+            "S38 REFUS : plancher %(f)d/1418, greffes vertes %(g)d/5 — serveur non démarré"
+            % {"f": floor.get("justes", -1), "g": len(records)},
+            file=sys.stderr,
+            flush=True,
+        )
+        return 1
     print(
         "S38 prêt : noyau %(n)d nœuds, cortex %(p)d paramètres, plancher %(f)d/%(f)d"
         % {

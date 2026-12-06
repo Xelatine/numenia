@@ -76,7 +76,18 @@ class B4Registry:
         self.installed[spec.name] = spec
         record = {"nom": spec.name, "etat": "installée", "origine": spec.origin.to_dict()}
         if floor_check is not None:
-            floor = floor_check()
+            # B4 est fail-closed : un plancher qui lève doit retirer la greffe
+            # exactement comme un plancher qui retourne tenu=False.  Sans ce
+            # try/except, une exception laissait l'organe installé sans preuve.
+            try:
+                floor = floor_check()
+            except BaseException as exc:
+                brain.uninstall_b4(spec.name)
+                self.installed.pop(spec.name, None)
+                record["etat"] = "retirée"
+                record["raison"] = f"plancher a levé : {type(exc).__name__}"
+                self.history.append(record)
+                raise
             record["plancher"] = floor
             if not floor.get("tenu", False):
                 brain.uninstall_b4(spec.name)

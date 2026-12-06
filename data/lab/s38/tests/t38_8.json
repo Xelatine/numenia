@@ -3,9 +3,20 @@
   "test": "T38-8",
   "titre": "Serveur local 127.0.0.1:8768",
   "juge": "health 200, chat avec fait, proposition, verdict oui, rappel original avec étiquette",
-  "quand": "2026-12-06T01:19:42",
+  "quand": "2026-12-06T01:30:30",
   "graine": 42,
   "base_url": "http://127.0.0.1:8768",
+  "fait": "je m'appelle S38-20261206T013030",
+  "attendu": "S38-20261206T013030",
+  "premiere_mesure": {
+    "quand": "2026-12-06T00:16:05",
+    "verdict": "ÉCARTÉE",
+    "raison": "une question « comment je m'appelle ? » apprenait la valeur « ? » ; le prétest a refusé la fusion",
+    "delta": 2,
+    "statut_verdict": "refusee_automatiquement",
+    "source": "log de session, JSON final écrasé par la re-mesure ; le défaut n°1 le documente",
+    "correction": "parse_facts refuse toute chaîne contenant « ? » ; fait unique par exécution ensuite"
+  },
   "plancher_1418": {
     "justes": 1418,
     "n": 1418,
@@ -41,52 +52,52 @@
         "ok": true,
         "original_moved": false,
         "sandbox": true,
-        "session_id": "20261206T001942-001",
+        "session_id": "20261206T003030-001",
         "subject": "commanditaire"
       }
     },
     "chat_fait": {
       "status": 200,
       "body": {
-        "answer": "S38-commissaire",
+        "answer": "S38-20261206T013030",
         "appris": 1,
         "connexions": [
           {
-            "created_at": "2026-12-06T00:19:42+00:00",
-            "id": "conv:20261206T001942-001:1",
+            "created_at": "2026-12-06T00:30:30+00:00",
+            "id": "conv:20261206T003030-001:1",
             "kind": "conversation",
             "label": "appris en conversation du 2026-12-06, avec le commanditaire, sujet : commanditaire",
-            "origin": "conversation du 2026-12-06 (session 20261206T001942-001)",
+            "origin": "conversation du 2026-12-06 (session 20261206T003030-001)",
             "question": "comment s'appelle commanditaire ?",
             "relation": "nom",
             "subject": "commanditaire",
-            "value": "S38-commissaire"
+            "value": "S38-20261206T013030"
           }
         ],
         "delta": 1,
-        "latency_ms": 0.2576000115368515,
+        "latency_ms": 0.31680001120548695,
         "memory": true,
         "no_system_prompt": true,
         "ok": true,
-        "origin": "conversation du 2026-12-06 (session 20261206T001942-001)",
+        "origin": "conversation du 2026-12-06 (session 20261206T003030-001)",
         "refusees": [],
-        "session_id": "20261206T001942-001"
+        "session_id": "20261206T003030-001"
       }
     },
     "chat_question": {
       "status": 200,
       "body": {
-        "answer": "S38-commissaire",
+        "answer": "S38-20261206T013030",
         "appris": 0,
         "connexions": [],
         "delta": 1,
-        "latency_ms": 0.21939999714959413,
+        "latency_ms": 0.2911000046879053,
         "memory": true,
         "no_system_prompt": true,
         "ok": true,
-        "origin": "conversation du 2026-12-06 (session 20261206T001942-001)",
+        "origin": "conversation du 2026-12-06 (session 20261206T003030-001)",
         "refusees": [],
-        "session_id": "20261206T001942-001"
+        "session_id": "20261206T003030-001"
       }
     },
     "proposition": {
@@ -94,25 +105,25 @@
       "body": {
         "connexions": [
           {
-            "created_at": "2026-12-06T00:19:42+00:00",
-            "id": "conv:20261206T001942-001:1",
+            "created_at": "2026-12-06T00:30:30+00:00",
+            "id": "conv:20261206T003030-001:1",
             "kind": "conversation",
             "label": "appris en conversation du 2026-12-06, avec le commanditaire, sujet : commanditaire",
-            "origin": "conversation du 2026-12-06 (session 20261206T001942-001)",
+            "origin": "conversation du 2026-12-06 (session 20261206T003030-001)",
             "question": "comment s'appelle commanditaire ?",
             "relation": "nom",
             "subject": "commanditaire",
-            "value": "S38-commissaire"
+            "value": "S38-20261206T013030"
           }
         ],
         "delta": 1,
         "fusion_effectuee": false,
         "ok": true,
-        "session_id": "20261206T001942-001",
+        "session_id": "20261206T003030-001",
         "tests": {
           "base_intacte_avant_transfert": true,
           "delta_dans_la_limite": true,
-          "duree_ms": 26.413,
+          "duree_ms": 23.032,
           "etiquettes": {
             "delta_invalides": [],
             "invalides": [],
@@ -128,11 +139,11 @@
           "rappel": {
             "detail": [
               {
-                "attendu": "S38-commissaire",
+                "attendu": "S38-20261206T013030",
                 "etiquette": "appris en conversation du 2026-12-06, avec le commanditaire, sujet : commanditaire",
-                "id": "conv:20261206T001942-001:1",
+                "id": "conv:20261206T003030-001:1",
                 "meme_connexion": true,
-                "obtenu": "S38-commissaire",
+                "obtenu": "S38-20261206T013030",
                 "ok": true
               }
             ],
@@ -149,25 +160,25 @@
       "body": {
         "budget": {
           "declare_ms": 2000,
-          "mesure_ms": 159.572,
+          "mesure_ms": 157.226,
           "regle": "budget par entrée ; aucun agrégat"
         },
         "connexions": [
           {
-            "created_at": "2026-12-06T00:19:42+00:00",
-            "id": "conv:20261206T001942-001:1",
+            "created_at": "2026-12-06T00:30:30+00:00",
+            "id": "conv:20261206T003030-001:1",
             "kind": "conversation",
             "label": "appris en conversation du 2026-12-06, avec le commanditaire, sujet : commanditaire",
-            "origin": "conversation du 2026-12-06 (session 20261206T001942-001)",
+            "origin": "conversation du 2026-12-06 (session 20261206T003030-001)",
             "question": "comment s'appelle commanditaire ?",
             "relation": "nom",
             "subject": "commanditaire",
-            "value": "S38-commissaire"
+            "value": "S38-20261206T013030"
           }
         ],
-        "date": "2026-12-06T00:19:42+00:00",
+        "date": "2026-12-06T00:30:30+00:00",
         "delta_propose": 1,
-        "id": "fusion:20261206T001942-001",
+        "id": "fusion:20261206T003030-001",
         "nb_connexions_transferees": 1,
         "note": "verdict HTTP explicite",
         "ok": true,
@@ -176,7 +187,7 @@
         "rappel_original": {
           "detail": [
             {
-              "id": "conv:20261206T001942-001:1",
+              "id": "conv:20261206T003030-001:1",
               "ok": true
             }
           ],
@@ -184,12 +195,12 @@
           "n": 1
         },
         "sandbox_detruit": true,
-        "session_id": "20261206T001942-001",
+        "session_id": "20261206T003030-001",
         "statut": "fusionnee",
         "tests_apres_copie": {
           "base_intacte_avant_transfert": true,
           "delta_dans_la_limite": true,
-          "duree_ms": 22.507,
+          "duree_ms": 22.368,
           "etiquettes": {
             "delta_invalides": [],
             "invalides": [],
@@ -205,11 +216,11 @@
           "rappel": {
             "detail": [
               {
-                "attendu": "S38-commissaire",
+                "attendu": "S38-20261206T013030",
                 "etiquette": "appris en conversation du 2026-12-06, avec le commanditaire, sujet : commanditaire",
-                "id": "conv:20261206T001942-001:1",
+                "id": "conv:20261206T003030-001:1",
                 "meme_connexion": true,
-                "obtenu": "S38-commissaire",
+                "obtenu": "S38-20261206T013030",
                 "ok": true
               }
             ],
@@ -221,7 +232,7 @@
         "tests_avant": {
           "base_intacte_avant_transfert": true,
           "delta_dans_la_limite": true,
-          "duree_ms": 81.408,
+          "duree_ms": 21.637,
           "etiquettes": {
             "delta_invalides": [],
             "invalides": [],
@@ -237,11 +248,11 @@
           "rappel": {
             "detail": [
               {
-                "attendu": "S38-commissaire",
+                "attendu": "S38-20261206T013030",
                 "etiquette": "appris en conversation du 2026-12-06, avec le commanditaire, sujet : commanditaire",
-                "id": "conv:20261206T001942-001:1",
+                "id": "conv:20261206T003030-001:1",
                 "meme_connexion": true,
-                "obtenu": "S38-commissaire",
+                "obtenu": "S38-20261206T013030",
                 "ok": true
               }
             ],
@@ -259,37 +270,38 @@
         "ok": true,
         "original_moved": false,
         "sandbox": true,
-        "session_id": "20261206T001942-002",
+        "session_id": "20261206T003030-002",
         "subject": "commanditaire"
       }
     },
     "chat_apres": {
       "status": 200,
       "body": {
-        "answer": "S38-commissaire",
+        "answer": "S38-20261206T013030",
         "appris": 0,
         "connexions": [],
         "delta": 0,
-        "latency_ms": 0.26760000037029386,
+        "latency_ms": 0.4102000093553215,
         "memory": true,
         "no_system_prompt": true,
         "ok": true,
-        "origin": "conversation du 2026-12-06 (session 20261206T001942-001)",
+        "origin": "conversation du 2026-12-06 (session 20261206T003030-001)",
         "refusees": [],
-        "session_id": "20261206T001942-002"
+        "session_id": "20261206T003030-002"
       }
     },
     "journal": {
       "status": 200,
-      "entries": 1
+      "entries": 2
     }
   },
   "limites": [
     "un seul cycle HTTP, une seule session de test",
-    "le test laisse volontairement une entrée réelle dans le journal"
+    "le test laisse volontairement une entrée réelle dans le journal",
+    "le fait est unique par exécution (timestamp) pour rester rejouable"
   ],
   "budget_mesure": {
-    "secondes": 0.459,
+    "secondes": 0.46,
     "pas": 0,
     "parametres": 0,
     "telecharges_octets": 0

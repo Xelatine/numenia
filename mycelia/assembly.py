@@ -15,11 +15,10 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
-import math
 import re
 import time
 import unicodedata
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Iterable, Sequence
@@ -696,10 +695,46 @@ class ConversationSandbox:
             self.destroy()
             return entry
 
-        self.engine.base_store = candidate
-        self.engine.base_hash_at_start = candidate.hash()
-        self.engine.fused_edges.extend(self.new_edges)
-        self.engine.save_fused()
+        # Transfert réversible : si l'écriture disque échoue, on remet la
+        # mémoire et le hash de départ, et on note le refus.  L'original ne
+        # doit pas bouger avant que le journal et le fichier soient écrits.
+        old_store = self.engine.base_store
+        old_hash = self.engine.base_hash_at_start
+        old_fused = len(self.engine.fused_edges)
+        try:
+            self.engine.base_store = candidate
+            self.engine.base_hash_at_start = candidate.hash()
+            self.engine.fused_edges.extend(self.new_edges)
+            self.engine.save_fused()
+        except BaseException as exc:
+            self.engine.base_store = old_store
+            self.engine.base_hash_at_start = old_hash
+            del self.engine.fused_edges[old_fused:]
+            entry.update(
+                {
+                    "statut": "refusee_automatiquement",
+                    "raison": f"écriture de la mémoire fusionnée impossible : {type(exc).__name__}",
+                    "nb_connexions_transferees": 0,
+                    "original_intact": self.engine.base_store.hash() == before_hash,
+                    "sandbox_detruit": True,
+                }
+            )
+            entry["budget"]["mesure_ms"] = round(
+                (time.perf_counter() - started) * 1000.0, 3
+            )
+            self.engine.journal.record_defect(
+                {
+                    "n": len(self.engine.journal.read().get("entries", [])) + 1,
+                    "quand": now_iso(),
+                    "ou": f"fusion {self.session_id}",
+                    "symptome": "écriture disque échouée après copie candidate",
+                    "cause": type(exc).__name__,
+                    "correction": "rollback mémoire + hash, aucun transfert",
+                }
+            )
+            self.destroy()
+            self.engine.journal.append(entry)
+            return entry
         recall_after = []
         for edge in self.new_edges:
             hit = self.engine.base_store.query(
@@ -761,7 +796,7 @@ class OrganRef:
     origin: OrganOrigin
 
 
-class AssembledNumenia:
+class AssembledNumenia(Brain):
     """Noyau sparse + greffe corticale + mémoire étiquetée + fusion."""
 
     def __init__(
@@ -769,18 +804,25 @@ class AssembledNumenia:
         *,
         tokenizer: SubwordTokenizer,
         cortex: AssembledCortex,
-        brain: Brain,
         base_store: MemoryStore,
         identity: Identity,
         floor_answers: Sequence[str],
         journal: FusionJournal | None = None,
         fused_edges: Iterable[LabeledEdge] | None = None,
         fused_path: str | Path = FUSED,
-        session_factory=None,
+        brain_nodes: int = 512,
     ) -> None:
-        self.tokenizer = tokenizer
-        self.cortex = cortex
-        self.brain = brain
+        super().__init__(
+            n_nodes=int(brain_nodes),
+            dim=32,
+            vocab=tokenizer.vocab_size,
+            max_edges=20_000,
+        )
+        # Le cortex est un organe B4, pas un sous-module du noyau : il ne doit
+        # pas apparaître dans state_dict/parameters du noyau.  On le range donc
+        # hors du registre nn.Module.
+        object.__setattr__(self, "tokenizer", tokenizer)
+        object.__setattr__(self, "cortex", cortex)
         self.base_store = base_store
         self.identity = identity
         self.floor_answers = list(floor_answers)
@@ -793,7 +835,11 @@ class AssembledNumenia:
         self.base_hash_at_start = self.base_store.hash()
         self.identity_hash_at_start = self.identity_hash()
         self._session_counter = 0
-        self._lock = None
+
+    @property
+    def brain(self) -> "AssembledNumenia":
+        """Compatibilité : l'assemblage *est* le cerveau, pas un conteneur."""
+        return self
 
     # -- identité -------------------------------------------------------
     def identity_hash(self) -> str:
@@ -979,22 +1025,16 @@ class AssembledNumenia:
             base.add(edge)
         base.rebuild_keys()
         identity = Identity.load(identity_path) if Path(identity_path).exists() else Identity()
-        brain = Brain(
-            n_nodes=int(brain_nodes),
-            dim=32,
-            vocab=tokenizer.vocab_size,
-            max_edges=20_000,
-        )
         engine = cls(
             tokenizer=tokenizer,
             cortex=cortex,
-            brain=brain,
             base_store=base,
             identity=identity,
             floor_answers=floor_answers,
             journal=FusionJournal(journal_path, defects_path),
             fused_edges=fused_store.edges,
             fused_path=fused_path,
+            brain_nodes=brain_nodes,
         )
         engine.install_organs()
         return engine

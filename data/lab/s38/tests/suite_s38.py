@@ -28,6 +28,7 @@ from mycelia.assembly import (  # noqa: E402
     MemoryStore,
 )
 from mycelia.b4 import GraftSpec, OrganOrigin  # noqa: E402
+from mycelia.brain import Brain  # noqa: E402
 
 LAB = ROOT / "data" / "lab" / "s38"
 TESTS = LAB / "tests"
@@ -163,14 +164,33 @@ def test_0_assembly() -> dict:
             )
         b4 = engine.brain.b4_status()
         after = core_signature(engine.brain)
+        class _BoomFloor:
+            def __call__(self):
+                raise RuntimeError("plancher boom")
+
+        fail_closed = False
+        try:
+            engine.registry.install(
+                engine.brain,
+                GraftSpec("test-fail-closed", object(), OrganOrigin("test", "test")),
+                floor_check=_BoomFloor(),
+            )
+        except RuntimeError:
+            fail_closed = (
+                "test-fail-closed" not in engine.registry.installed
+                and all(row["nom"] != "test-fail-closed" for row in engine.brain.b4_status())
+                and engine.registry.history[-1]["etat"] == "retirée"
+            )
         ok = (
             len(records) == 5
             and floor["justes"] == 1418
             and len(b4) == 5
             and all(signatures.values())
             and after == before
+            and isinstance(engine, Brain)
+            and fail_closed
         )
-        return finish(
+        result = finish(
             "T38-0",
             "Assemblage B4 — cinq greffes, plancher après chacune",
             "5 planchers 1418, 5 greffes réversibles, state_dict du noyau inchangé",
@@ -185,7 +205,34 @@ def test_0_assembly() -> dict:
             reversibilite=signatures,
             noyau_signature_avant=before,
             noyau_signature_apres=after,
+            assemblage_est_brain=isinstance(engine, Brain),
+            fail_closed=fail_closed,
         )
+        # Le budget de l'assemblage inclut l'entraînement réel du cortex, pas
+        # seulement les cinq greffes.  Le temps de greffes reste séparé.
+        report = json.loads((LAB / "assembly-report.json").read_text(encoding="utf-8"))
+        train = float(report["budget_mesure"]["secondes"])
+        result["budget_mesure"] = {
+            "secondes": round(result["budget_mesure"]["secondes"] + train, 3),
+            "assemblage_greffes_secondes": result["budget_mesure"]["secondes"],
+            "entrainement_cortex_secondes": round(train, 3),
+            "pas": int(report["cortex"]["pas"]),
+            "parametres": result["budget_mesure"]["parametres"],
+            "telecharges_octets": 0,
+            "note": "inclut l'entraînement du cortex ; temps de greffes conservé séparément",
+        }
+        save_json(TESTS / "t38_0.json", result)
+        record_budget(
+            "T38-0",
+            {
+                "ok": result["verdict"] != "ÉCARTÉE",
+                "secondes": result["budget_mesure"]["secondes"],
+                "pas": int(report["cortex"]["pas"]),
+                "parametres": result["budget_mesure"]["parametres"],
+                "telecharges_octets": 0,
+            },
+        )
+        return result
 
 
 def test_1_floor() -> dict:
@@ -382,6 +429,48 @@ def test_5_fusion() -> dict:
 
 def test_6_refusal() -> dict:
     started = time.perf_counter()
+    def refusal_case(kind: str) -> dict:
+        with tempfile.TemporaryDirectory() as tmp2:
+            engine2 = build_engine(Path(tmp2))
+            sandbox2 = engine2.open_session()
+            learn_three(sandbox2)
+            before = engine2.base_store.hash()
+            if kind == "rappel":
+                # La copie perd ses connexions : le rappel ne peut plus prouver
+                # le delta, le prétest doit refuser, l'original rester intact.
+                sandbox2.local.edges.clear()
+            elif kind == "ecriture":
+                def _boom(path=None):
+                    raise OSError("disque simulé")
+
+                engine2.save_fused = _boom
+            else:
+                # Plancher simulé à 1 417 : le refus doit être aussi net qu'un
+                # plancher réellement cassé, sans toucher le noyau.
+                engine2.floor = lambda: {
+                    "n": 1418,
+                    "justes": 1417,
+                    "tenu": False,
+                    "pertes": ["plancher simulé"],
+                }
+            entry2 = sandbox2.commit("oui")
+            defects2 = json.loads(
+                engine2.journal.defects_path.read_text(encoding="utf-8")
+            )["defauts"]
+            return {
+                "branche": kind,
+                "statut": entry2["statut"],
+                "transferees": entry2["nb_connexions_transferees"],
+                "original_intact": engine2.base_store.hash() == before,
+                "copie_detruite": sandbox2._destroyed and sandbox2.local is None,
+                "defaut_note": len(defects2) == 1,
+            }
+
+    branches = [
+        refusal_case("rappel"),
+        refusal_case("plancher"),
+        refusal_case("ecriture"),
+    ]
     with tempfile.TemporaryDirectory() as tmp:
         engine = build_engine(Path(tmp))
         floor = engine.floor()
@@ -405,6 +494,14 @@ def test_6_refusal() -> dict:
             and journal[0]["statut"] == "refusee_automatiquement"
             and len(defects) == 1
             and sandbox._destroyed
+            and all(
+                row["statut"] == "refusee_automatiquement"
+                and row["transferees"] == 0
+                and row["original_intact"]
+                and row["copie_detruite"]
+                and row["defaut_note"]
+                for row in branches
+            )
         )
         return finish(
             "T38-6",
@@ -422,6 +519,7 @@ def test_6_refusal() -> dict:
             base_hash_apres=engine.base_store.hash(),
             journal=journal,
             defauts=defects,
+            branches=branches,
         )
 
 
