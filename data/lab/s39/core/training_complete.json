@@ -1,0 +1,35 @@
+{
+  "machine": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "cpu_count": 16,
+    "ram_gb": 33.55,
+    "cuda": true,
+    "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+    "vram_gb": 8.59,
+    "torch": "2.14.0+cu126",
+    "chosen": {
+      "n_layers": 8,
+      "d_model": 384,
+      "n_heads": 6,
+      "context": 256,
+      "vocab_size": 8192
+    },
+    "rationale": "8 couches / 384 / 6 têtes : tient en bf16 avec marge sur 8 Go.",
+    "notes": []
+  },
+  "timing": {
+    "identity_seconds": 250.226
+  },
+  "args": {
+    "stage": "identity",
+    "identity_steps": 900,
+    "general_epochs": 2.0,
+    "general_max_steps": 1200,
+    "batch_size": 16,
+    "grad_accum": 4,
+    "lr": 0.0003,
+    "seed": 42,
+    "smoke": false
+  }
+}

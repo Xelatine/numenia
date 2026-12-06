@@ -1,0 +1,203 @@
+"""Local training loops for the unified transformer.
+
+Order is part of the contract: identity first, then general.  General training
+replays a fixed fraction of complete identity QA sequences so the identity is
+not washed away by the larger corpus.  Every epoch/budget line is logged
+separately in JSONL; there is no single aggregate that hides a failed epoch.
+"""
+
+from __future__ import annotations
+
+import json
+import math
+import time
+from pathlib import Path
+from typing import Callable
+
+import numpy as np
+import torch
+import torch.nn.functional as F
+
+from .config import ModelConfig, TrainConfig, set_seed
+from .data import IdentityQADataset, MixedDataset, TokenDataset
+from .model import UnifiedNumenia, save_checkpoint
+from .tokenizer import CoreTokenizer
+
+
+def _autocast(device: str, dtype: str):
+    if device == "cuda":
+        return torch.autocast(device_type="cuda", dtype=torch.bfloat16 if dtype == "bf16" else torch.float16)
+    return torch.autocast(device_type="cpu", enabled=False)
+
+
+def lr_at(step: int, config: TrainConfig, total_steps: int) -> float:
+    if step < config.warmup:
+        return config.lr * (step + 1) / max(1, config.warmup)
+    progress = (step - config.warmup) / max(1, total_steps - config.warmup)
+    cosine = 0.5 * (1.0 + math.cos(math.pi * min(1.0, progress)))
+    return config.min_lr + (config.lr - config.min_lr) * cosine
+
+
+def _to_tensor(x: np.ndarray, y: np.ndarray, device: torch.device):
+    return (
+        torch.tensor(x, dtype=torch.long, device=device),
+        torch.tensor(y, dtype=torch.long, device=device),
+    )
+
+
+def train_stage(
+    model: UnifiedNumenia,
+    config: TrainConfig,
+    *,
+    stage: str,
+    batch_provider: Callable[[int], tuple[np.ndarray, np.ndarray]],
+    steps: int,
+    output_path: str | Path,
+    log_path: str | Path,
+    metadata: dict | None = None,
+) -> dict:
+    device = torch.device(config.resolve_device())
+    model.to(device)
+    model.train()
+    optimizer = torch.optim.AdamW(
+        [parameter for parameter in model.parameters() if parameter.requires_grad],
+        lr=config.lr,
+        betas=(0.9, 0.95),
+        weight_decay=config.weight_decay,
+    )
+    log_path = Path(log_path)
+    log_path.parent.mkdir(parents=True, exist_ok=True)
+    log = log_path.open("w", encoding="utf-8")
+    started = time.time()
+    tokens_seen = 0
+    last_loss = float("nan")
+    try:
+        for step in range(int(steps)):
+            lr = lr_at(step, config, int(steps))
+            for group in optimizer.param_groups:
+                group["lr"] = lr
+            optimizer.zero_grad(set_to_none=True)
+            accum_loss = 0.0
+            for _ in range(max(1, config.grad_accum)):
+                x, y = batch_provider(config.batch_size)
+                xb, yb = _to_tensor(x, y, device)
+                with _autocast(str(device), config.dtype):
+                    _, loss = model(xb, yb)
+                assert loss is not None
+                scaled = loss / max(1, config.grad_accum)
+                scaled.backward()
+                accum_loss += float(loss.detach().cpu())
+                tokens_seen += int(xb.numel())
+            torch.nn.utils.clip_grad_norm_(model.parameters(), config.grad_clip)
+            optimizer.step()
+            last_loss = accum_loss / max(1, config.grad_accum)
+            if step % max(1, config.log_interval) == 0 or step == int(steps) - 1:
+                elapsed = time.time() - started
+                record = {
+                    "stage": stage,
+                    "step": step,
+                    "steps": int(steps),
+                    "loss": round(last_loss, 6),
+                    "perplexity": round(math.exp(last_loss), 4) if last_loss < 20 else None,
+                    "lr": round(lr, 8),
+                    "tokens_seen": tokens_seen,
+                    "seconds": round(elapsed, 3),
+                    "tokens_per_second": round(tokens_seen / elapsed, 1) if elapsed > 0 else 0.0,
+                }
+                log.write(json.dumps(record, ensure_ascii=False) + "\n")
+                log.flush()
+                print(json.dumps(record, ensure_ascii=False), flush=True)
+    finally:
+        log.close()
+    elapsed = time.time() - started
+    # The optimizer has touched every trainable parameter in this stage.  The
+    # origin buffer records the stage at which the current value was learned.
+    # Adapters are not part of this path; the base stage marks foundation only.
+    model.origin.mark_foundation(1 if stage.startswith("identite") else 2)
+    digest = save_checkpoint(
+        model,
+        output_path,
+        {
+            "stage": stage,
+            "steps": int(steps),
+            "tokens_seen": tokens_seen,
+            "seconds": round(elapsed, 3),
+            "last_loss": round(last_loss, 6),
+            "config": config.to_dict(),
+            "identity_replay": config.identity_replay,
+            **(metadata or {}),
+        },
+    )
+    return {
+        "stage": stage,
+        "steps": int(steps),
+        "tokens_seen": tokens_seen,
+        "seconds": round(elapsed, 3),
+        "last_loss": round(last_loss, 6),
+        "checkpoint": str(output_path),
+        "checkpoint_sha256": digest,
+        "origin": model.origin.summary(),
+    }
+
+
+def train_identity(
+    model: UnifiedNumenia,
+    config: TrainConfig,
+    tokenizer: CoreTokenizer,
+    identity_path: str | Path,
+    output_path: str | Path,
+    *,
+    steps: int = 900,
+) -> dict:
+    dataset = IdentityQADataset(identity_path, tokenizer, context=model.config.context, seed=config.seed)
+    # Full sequences, not random cuts: the answer must be present in the loss.
+    def provider(batch_size: int):
+        return dataset.batch(batch_size)
+
+    return train_stage(
+        model,
+        config,
+        stage="identite",
+        batch_provider=provider,
+        steps=steps,
+        output_path=output_path,
+        log_path=Path(output_path).parent / "identity_log.jsonl",
+        metadata={"examples": len(dataset.x), "corpus": str(identity_path)},
+    )
+
+
+def train_general(
+    model: UnifiedNumenia,
+    config: TrainConfig,
+    tokenizer: CoreTokenizer,
+    general_train: str | Path,
+    general_val: str | Path,
+    identity_path: str | Path,
+    output_path: str | Path,
+    *,
+    steps: int,
+) -> dict:
+    general = TokenDataset(general_train, model.config.context, seed=config.seed)
+    identity = IdentityQADataset(identity_path, tokenizer, context=model.config.context, seed=config.seed)
+    mixed = MixedDataset(general, identity, identity_ratio=config.identity_replay, seed=config.seed)
+
+    def provider(batch_size: int):
+        return mixed.batch(batch_size)
+
+    result = train_stage(
+        model,
+        config,
+        stage="general",
+        batch_provider=provider,
+        steps=steps,
+        output_path=output_path,
+        log_path=Path(output_path).parent / "general_log.jsonl",
+        metadata={
+            "general_tokens": len(general),
+            "general_steps": int(steps),
+            "validation": str(general_val),
+            "identity_replay": config.identity_replay,
+        },
+    )
+    result["general_tokens"] = len(general)
+    return result

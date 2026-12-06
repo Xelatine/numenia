@@ -1,0 +1,49 @@
+{
+  "schema": "numenia.s39.cadrage/1",
+  "date": "2026-12-06",
+  "architecture": {
+    "kind": "decoder-only transformer from scratch",
+    "layers": 8,
+    "d_model": 384,
+    "heads": 6,
+    "context": 256,
+    "vocab_size": 8192,
+    "d_ff": 1536,
+    "objective": "next-token prediction",
+    "norm": "pre-norm",
+    "residual": "full",
+    "attention": "causal multi-head"
+  },
+  "corpora": {
+    "general": [
+      {
+        "path": "data\\corpus_fr.txt",
+        "bytes": 24719274,
+        "sha256": "6b73d605171672943a2525a946fef6682aa0e9f47ceccdc86d8a4c78bd2d739f",
+        "role": "corpus général local"
+      },
+      {
+        "path": "data\\corpus_gutenberg.txt",
+        "bytes": 61360803,
+        "sha256": "a6ff85543c0c3f58ca18f7aca0ec127fda899abdd62087273cc929f7de5e66e6",
+        "role": "corpus général local"
+      }
+    ],
+    "identity": {
+      "path": "data/lab/s39/core/identity_corpus.txt",
+      "bytes": 32926,
+      "sha256": "04f54a5cf26efa0567cc030567c44b3482cd0c16a0a6225fcc082e21fab52bf1",
+      "sources": [
+        "data/lab/s33/identite.json",
+        "data/lab/s37/verdicts.md",
+        "data/lab/s38/verdicts.md",
+        "data/lab/LOIS-NUMENIA.md",
+        "README.md"
+      ]
+    }
+  },
+  "weights_downloaded_bytes": 0,
+  "external_models": 0,
+  "system_prompt": false,
+  "note": "Le corpus général était déjà local ; le corpus d'identité est dérivé des décisions fondatrices déjà présentes."
+}
