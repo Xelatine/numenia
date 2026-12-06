@@ -188,5 +188,5 @@ Trois passes `freebuff-auditor` sont lancées après les mesures. Les défauts t
 - `1e3282d` loi 9 relabellisée + L1 v1 conservé.
 - `7949000` L1 v2 7/8, 8,8761.
 - `3880572` L2, 7/8 dev, 7,4199.
-- Le commit L3 + carte + sonde + tests + verdict suit.
+- `edd9e63` L3, carte, sonde, serveur, tests et verdict.
 - **Aucun push GitHub** : en attente d'un ordre explicite du commanditaire.
