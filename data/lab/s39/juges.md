@@ -53,3 +53,11 @@ Le juge T39-3 disait « une seule mesure par couple » ; le code mesurait déjà
 - Ils ne prouvent pas la beauté ni l'ergonomie ; le rendu est vérifié par inspection DOM/canvas et capture, pas par un test utilisateur.
 - Le cortex est agrégé par couche et par tête : 177 408 points individuels ne sont pas affichés, c'est nommé.
 - Une seule graine (42), un seul monde S27, un seul serveur mono-processus.
+
+## Amendement S39-A4 — 2026-12-06, extension demandée après S39
+
+**Demande.** Ajouter un tchat pour parler à Numenia et voir quelles informations chaque réponse utilise, plus un onglet des paramètres des couches.
+
+**Décision de mesure, posée avant le nouveau passage de T39-7.** Le juge T39-7 « Interface » est étendu, sans changer ses seuils ni effacer sa mesure précédente : la page doit maintenant contenir le formulaire de tchat (`chatInput`, `chatForm`), l'onglet `Couches` (`layersList`, `renderLayers`), la corrélation réponse→sources (`enrichChatMessage`, `shortSourceId`) et les 15 zones agrégées avec leurs paramètres et leurs actifs. Le backend du tchat reste couvert par T39-6 (`POST /api/chat` + SSE) ; T39-7 ne prétend pas piloter un navigateur, il vérifie le contrat de la page.
+
+**Limite explicite.** La preuve d'utilisation réelle (saisie, réponse, clic sur une source, bascule vers la couche) est faite dans le navigateur et publiée dans `verdicts.md`, pas automatisée par ce test Python. Aucun nouveau poids, aucune nouvelle greffe, aucun téléchargement.

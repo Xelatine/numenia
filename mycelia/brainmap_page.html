@@ -25,7 +25,7 @@ header .grow{flex:1}
 #canvasWrap{position:relative;flex:1;min-width:0}
 canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
 canvas.dragging{cursor:grabbing}
-#toolbar{position:absolute;top:12px;left:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;z-index:2}
+#toolbar{position:absolute;top:12px;left:12px;right:8px;max-width:calc(100% - 16px);display:flex;gap:8px;flex-wrap:wrap;align-items:center;z-index:2}
 button,select{background:#17212d;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:7px 11px;font:inherit;font-size:12px;cursor:pointer}
 button:hover,select:hover{border-color:#3b5a78}
 button.on{background:#24405c;border-color:#4a7ba6;color:#dff1ff}
@@ -39,9 +39,39 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .sw{width:11px;height:11px;border-radius:3px;flex:0 0 auto;box-shadow:0 0 0 1px #0008 inset}
 .leg .name{font-size:11.5px}
 .leg .count{margin-left:auto;color:var(--muted);font-size:10.5px}
-#panel{width:318px;border-left:1px solid var(--line);background:#0b1118;padding:14px 16px;overflow:auto}
-#panel h2{font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:0 0 10px;font-weight:600}
-#panelClose{display:none;position:absolute;right:8px;top:8px;padding:2px 8px;font-size:16px;line-height:1.2;background:#17212d;color:var(--muted)}
+#panel{width:340px;border-left:1px solid var(--line);background:#0b1118;padding:12px 14px;overflow:auto;position:relative}
+#panelHead{position:sticky;top:0;z-index:3;background:#0b1118;padding-top:2px}
+#tabs{display:flex;gap:4px;margin:0 0 10px;padding-right:24px}
+.tabBtn{flex:1;padding:5px 4px;font-size:11px;background:transparent;border:1px solid transparent;border-bottom:1px solid var(--line);border-radius:7px 7px 0 0;color:var(--muted)}
+.tabBtn.on{background:#101a24;color:var(--ink);border-color:var(--line);border-bottom-color:#101a24}
+.tabPanel{display:none}
+.tabPanel.on{display:block}
+#layersSummary{font-size:11.5px;color:var(--muted);line-height:1.5;margin:0 0 10px;padding:8px;background:#101a24;border:1px solid var(--line);border-radius:8px}
+.layerGroup{margin:12px 0 4px;font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.layerRow{display:grid;grid-template-columns:1fr auto auto;gap:8px;width:100%;text-align:left;padding:7px 8px;margin:3px 0;background:#0e1620;border:1px solid #1d2a37;border-radius:8px}
+.layerRow:hover{border-color:#3b5a78}
+.layerRow .lname{font-size:11.5px;color:var(--ink);min-width:0}
+.layerRow .lname small{display:block;color:var(--muted);font-size:9.5px;margin-top:2px}
+.layerRow .lnum{font-size:10.5px;color:#a9d1f5;white-space:nowrap;text-align:right}
+.layerRow .lact{font-size:10px;color:var(--muted);white-space:nowrap;text-align:right}
+.chatLog{height:300px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:2px 2px 6px}
+.chatIntro{font-size:11.5px;color:var(--muted);line-height:1.5;border-left:2px solid var(--line);padding-left:8px}
+.msg{display:flex;flex-direction:column;gap:3px;font-size:12px}
+.msg .who{font-size:9.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.msg .text{line-height:1.45;padding:7px 9px;border-radius:8px;background:#101a24;word-break:break-word}
+.msg.user .text{background:#17212d;border:1px solid #24313f}
+.msg.bot .text{border-left:2px solid var(--blue)}
+.msg .meta{font-size:10px;color:var(--muted);line-height:1.4}
+.msg .sources{display:flex;flex-wrap:wrap;gap:4px}
+.chip{border:1px solid #34506a;background:#0d1824;color:#a9d1f5;border-radius:999px;padding:2px 7px;font-size:9.5px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.chip:hover{border-color:#5a8bb5}
+.chip.zone{border-color:#5b477e;color:#cdbdff}
+.chip.muted{border-color:#334455;color:var(--muted)}
+#chatForm{display:flex;gap:5px;margin-top:8px}
+#chatInput{flex:1;min-width:0;background:#101a24;border:1px solid var(--line);border-radius:8px;padding:7px 8px;color:var(--ink);font:inherit;font-size:12px}
+#chatInput:focus{outline:1px solid #3f719b;border-color:#3f719b}
+.chatState{font-size:10px;color:var(--muted);margin-top:6px;line-height:1.4}
+#panelClose{display:none;position:absolute;right:0;top:2px;padding:2px 8px;font-size:16px;line-height:1.2;background:#17212d;color:var(--muted)}
 #panel .empty{color:var(--muted);font-size:12.5px}
 #panel .row{display:flex;gap:8px;align-items:baseline;margin:7px 0;font-size:12.5px}
 #panel .k{color:var(--muted);min-width:84px;font-size:11.5px}
@@ -55,12 +85,19 @@ button:disabled{opacity:.45;cursor:not-allowed}
 #answerBox .a{margin:4px 0 6px;line-height:1.45}
 #answerBox .o{color:#f0c674;font-size:11px}
 #answerBox .m{color:var(--muted);font-size:11px;margin-top:4px}
-#history{display:flex;gap:6px;align-items:center}
-#history select{max-width:230px}
+#history{display:flex;gap:6px;align-items:center;flex-wrap:wrap;max-width:100%}
+#history select{max-width:230px;min-width:0}
 .hint{position:absolute;left:50%;bottom:56px;transform:translateX(-50%);color:#7f93a9;font-size:11.5px;z-index:1;pointer-events:none;white-space:nowrap}
 @media (max-width:1000px){#probePill,#corePill{display:none}header h1{font-size:14px}}
+@media (max-width:520px){
+  header{gap:6px;padding:0 8px}
+  header h1{font-size:12px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  #pills{display:none}
+  .pill{padding:3px 7px;font-size:10px}
+}
 @media (max-width:900px){
-  #panel{display:none;position:absolute;right:8px;top:8px;bottom:auto;max-height:45%;width:min(290px,82vw);z-index:4;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px #0008}
+  #panel{display:none;position:absolute;right:8px;top:8px;bottom:auto;max-height:58%;width:min(310px,88vw);z-index:4;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px #0008}
+  .chatLog{height:190px}
   #panel.open{display:block}
   #panelClose{display:block}
   #legend{max-width:300px}
@@ -91,6 +128,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
         <option value="origines">Origines seules</option>
         <option value="trajet">Trajet seul</option>
       </select>
+      <button id="chatBtn" class="primary" title="Parler à Numenia et voir les informations utilisées">Tchat</button>
       <span id="history">
         <select id="replaySelect" title="Réponses conservées"></select>
         <button id="replayBtn" title="Rejouer la réponse choisie">Rejouer</button>
@@ -111,9 +149,31 @@ button:disabled{opacity:.45;cursor:not-allowed}
     </div>
   </div>
   <aside id="panel">
-    <button id="panelClose" title="Fermer le panneau">×</button>
-    <h2>Étiquette d'origine</h2>
-    <div id="panelBody" class="empty">Clique un nœud de mémoire, une zone du cortex ou un nœud du noyau. Le panneau montre l'étiquette réelle lue dans la matière — jamais une estimation.</div>
+    <div id="panelHead">
+      <button id="panelClose" title="Fermer le panneau">×</button>
+      <div id="tabs" role="tablist" aria-label="Panneau de la carte">
+        <button class="tabBtn on" data-tab="label" role="tab" aria-selected="true" aria-controls="tabLabel" id="tabButtonLabel">Étiquette</button>
+        <button class="tabBtn" data-tab="layers" role="tab" aria-selected="false" aria-controls="tabLayers" id="tabButtonLayers">Couches</button>
+        <button class="tabBtn" data-tab="chat" role="tab" aria-selected="false" aria-controls="tabChat" id="tabButtonChat">Tchat</button>
+      </div>
+    </div>
+    <div class="tabPanel on" id="tabLabel" role="tabpanel" aria-labelledby="tabButtonLabel">
+      <div id="panelBody" class="empty">Clique un nœud de mémoire, une zone du cortex ou un nœud du noyau. Le panneau montre l'étiquette réelle lue dans la matière — jamais une estimation.</div>
+    </div>
+    <div class="tabPanel" id="tabLayers" role="tabpanel" aria-labelledby="tabButtonLayers">
+      <div id="layersSummary"></div>
+      <div id="layersList"></div>
+    </div>
+    <div class="tabPanel" id="tabChat" role="tabpanel" aria-labelledby="tabButtonChat">
+      <div id="chatLog" class="chatLog" aria-live="polite">
+        <div class="chatIntro">Parle à Numenia. Chaque réponse montre son origine et les informations réellement lues dans la matière : clique une source pour la retrouver sur la carte.</div>
+      </div>
+      <form id="chatForm">
+        <input id="chatInput" type="text" autocomplete="off" placeholder="Écris à Numenia…" aria-label="Message à Numenia">
+        <button id="chatSend" type="submit" class="primary">Envoyer</button>
+      </form>
+      <div id="chatState" class="chatState">session neuve · copie sandbox</div>
+    </div>
   </aside>
 </div>
 
@@ -138,6 +198,9 @@ let MODE = "complet";
 let HIDDEN = new Set();
 let FOLLOW_DIRECT = true;
 let SELECTED = null;
+let TAB = "label";
+let CHAT_SESSION = null;
+let LAYERS_SNAPSHOT = null;
 
 const view = { scale: 1, panX: 0, panY: 0, cx: 0, cy: 0, fitted: false };
 const anim = { start: 0, duration: 1, snapshot: null, playing: false, raf: 0, fadeUntil: 0 };
@@ -331,8 +394,9 @@ function zoneShort(z) {
   if (z.group === "attention") return "L" + (Number(z.layer) + 1) + "·T" + (Number(z.head) + 1);
   if (z.group === "mlp") return "L" + (Number(z.layer) + 1) + "·MLP";
   if (z.id === "embed") return "embeddings";
-  if (z.id === "sortie.head") return "lecture";
   if (z.id === "sortie.norm") return "norme";
+  if (z.id === "sortie.head") return "lecture";
+  if (z.group === "norm" && z.layer !== undefined) return "L" + (Number(z.layer) + 1) + "·norme";
   return "";
 }
 
@@ -429,10 +493,15 @@ function pathTimes(points) {
   return points.map((point) => Number(point.t || 0));
 }
 
+function setCurrent(snapshot) {
+  CURRENT = snapshot;
+  updateAnswerBox(snapshot);
+  if (TAB === "layers" && !LAYERS_SNAPSHOT) renderLayers();
+}
+
 function play(snapshot) {
   if (!snapshot) return;
   if (anim.raf) { clearTimeout(anim.raf); anim.raf = 0; }
-  CURRENT = snapshot;
   anim.snapshot = snapshot;
   anim.start = performance.now();
   anim.duration = snapshotDuration(snapshot);
@@ -440,7 +509,7 @@ function play(snapshot) {
   // Le contour blanc doit s'estomper après l'animation : on garde la boucle
   // jusqu'à la fin du fondu, pas seulement jusqu'à la fin du trajet.
   anim.fadeUntil = anim.start + anim.duration + 2800;
-  updateAnswerBox(snapshot);
+  setCurrent(snapshot);
   ensureVisible();
   // Peint tout de suite, puis anime par minuterie : requestAnimationFrame
   // peut être suspendu quand l'onglet n'est pas composité (aperçu, arrière-plan).
@@ -608,12 +677,21 @@ function purgeSessionNodes() {
   SELECTED = null;
 }
 
+function resetRunState() {
+  SNAPS = [];
+  CURRENT = null;
+  anim.snapshot = null;
+  LIVE = null;
+  LAYERS_SNAPSHOT = null;
+  if (TAB === "layers") renderLayers();
+}
+
 function addSnapshot(snapshot) {
   if (!snapshot || !snapshot.seq) return;
   if (RUN_ID && snapshot.run_id && snapshot.run_id !== RUN_ID) {
     // Nouveau processus serveur : les anciens snapshots et les connexions de
     // session ne sont plus servis par /history.
-    SNAPS = []; CURRENT = null; anim.snapshot = null; LIVE = null;
+    resetRunState();
     purgeSessionNodes();
   }
   if (snapshot.run_id) RUN_ID = snapshot.run_id;
@@ -630,6 +708,7 @@ function addSnapshot(snapshot) {
   });
   ensureVisible();
   drawStatic();
+  enrichChatForSnapshot(snapshot);
 }
 
 function liveStage(payload) {
@@ -715,7 +794,325 @@ function renderLegend() {
 function showPanel(html) {
   $("panelBody").innerHTML = html;
   $("panelBody").classList.remove("empty");
+  setTab("label");
+}
+
+const TAB_PANELS = { label: "tabLabel", layers: "tabLayers", chat: "tabChat" };
+
+function setTab(name) {
+  TAB = name;
+  document.querySelectorAll(".tabBtn").forEach((button) => {
+    button.classList.toggle("on", button.dataset.tab === name);
+    button.setAttribute("aria-selected", button.dataset.tab === name ? "true" : "false");
+  });
+  Object.entries(TAB_PANELS).forEach(([key, id]) => {
+    $(id).classList.toggle("on", key === name);
+  });
   $("panel").classList.add("open");
+  if (name === "layers") renderLayers();
+  if (name === "chat") {
+    const log = $("chatLog");
+    log.scrollTop = log.scrollHeight;
+    $("chatInput").focus();
+  }
+}
+
+function fmtNumber(value) {
+  return Number(value || 0).toLocaleString("fr-FR");
+}
+
+function cortexConfig() {
+  return (MAP && MAP.meta && MAP.meta.cortex_config) || {
+    vocab_size: 512, dim: 64, heads: 4, layers: 2, seq_len: 192,
+  };
+}
+
+function zoneShape(zone) {
+  const config = cortexConfig();
+  const dim = Number(config.dim) || 64;
+  const vocab = Number(config.vocab_size) || 512;
+  const seq = Number(config.seq_len) || 192;
+  const heads = Number(config.heads) || 4;
+  const hidden = 4 * dim;
+  if (zone.id === "embed") return "tokens " + vocab + "×" + dim + " + positions " + seq + "×" + dim;
+  if (zone.group === "attention") return "4 matrices " + dim + "×" + (dim / heads) + " par tête";
+  if (zone.group === "mlp") return dim + "→" + hidden + "→" + dim + " (+ biais)";
+  if (zone.group === "norm") return zone.layer === undefined ? "2×" + dim : "2 normes × 2×" + dim;
+  if (zone.id === "sortie.head") return vocab + "×" + dim;
+  return "";
+}
+
+function renderLayers() {
+  if (!MAP || !$("layersList")) return;
+  const source = LAYERS_SNAPSHOT || CURRENT;
+  const active = (source && source.zones) || {};
+  const actifs = Object.values(active).reduce((sum, zone) => sum + Number(zone.actifs || 0), 0);
+  const config = cortexConfig();
+  const horsDirect = LAYERS_SNAPSHOT && CURRENT && LAYERS_SNAPSHOT.seq !== CURRENT.seq;
+  $("layersSummary").innerHTML =
+    "<b>" + MAP.zones.length + " zones</b> · " + fmtNumber(MAP.meta.zones_params) +
+    " paramètres · " + fmtNumber(actifs) + " actifs cortex sur " +
+    (source ? "la réponse #" + source.seq + " (" + escapeHtml(source.origin || "—") + ")" : "aucune réponse") +
+    (horsDirect ? " · inspection hors direct" : "") +
+    "<br>Les valeurs sont agrégées par couche/tête ; les " + fmtNumber(MAP.meta.zones_params) +
+    " poids ne sont jamais dessinés individuellement.";
+  const groups = [
+    { label: "Entrée", filter: (zone) => zone.id === "embed" },
+    ...Array.from({ length: Math.max(1, Number(config.layers) || 1) }, (_, layer) => ({
+      label: "Couche " + (layer + 1),
+      filter: (zone) => zone.layer === layer,
+    })),
+    { label: "Sortie", filter: (zone) => zone.layer === undefined && zone.id !== "embed" },
+  ];
+  let html = "";
+  groups.forEach((group) => {
+    const zones = MAP.zones.filter(group.filter);
+    if (!zones.length) return;
+    html += '<div class="layerGroup">' + escapeHtml(group.label) + "</div>";
+    zones.forEach((zone) => {
+      const state = active[zone.id];
+      const actif = state && state.actifs != null ? fmtNumber(state.actifs) + " actifs" : "—";
+      const focus = state && state.focus != null ? " · focus " + state.focus.toFixed(3) : "";
+      html +=
+        '<button class="layerRow" data-zone="' + escapeHtml(zone.id) + '" title="' + escapeHtml(zone.label + " · " + fmtNumber(zone.params) + " paramètres") + '">' +
+        '<span class="lname">' + escapeHtml(zoneShort(zone) || zone.id) +
+        '<small>' + escapeHtml(zoneShape(zone)) + "</small></span>" +
+        '<span class="lnum">' + fmtNumber(zone.params) + "</span>" +
+        '<span class="lact">' + actif + focus + "</span></button>";
+    });
+  });
+  $("layersList").innerHTML = html;
+  $("layersList").querySelectorAll(".layerRow").forEach((button) => {
+    button.addEventListener("click", () => selectZoneById(button.dataset.zone, source));
+  });
+}
+
+function inspectSnapshotLayers(snapshot) {
+  LAYERS_SNAPSHOT = snapshot || null;
+  setTab("layers");
+  renderLayers();
+}
+
+function centerOnPoint(worldX, worldY) {
+  view.panX = -worldX * view.scale;
+  view.panY = -worldY * view.scale;
+  drawStatic();
+  if (CURRENT) render(performance.now());
+}
+
+function selectNodeById(id, sourceSnapshot) {
+  const node = BY_ID.get(id);
+  if (!node) return;
+  SELECTED = node;
+  centerOnPoint(node.x, node.y);
+  showMemory(node, sourceSnapshot);
+  drawStatic();
+  if (CURRENT) render(performance.now());
+}
+
+function selectZoneById(id, sourceSnapshot) {
+  const zone = ZONE_BY_ID.get(id);
+  if (!zone) return;
+  SELECTED = zone;
+  centerOnPoint(zone.rect.x + zone.rect.w / 2, zone.rect.y + zone.rect.h / 2);
+  showZone(zone, sourceSnapshot);
+  drawStatic();
+  if (CURRENT) render(performance.now());
+}
+
+function addChat(role, text) {
+  const element = document.createElement("div");
+  element.className = "msg " + role;
+  const who = document.createElement("div");
+  who.className = "who";
+  who.textContent = role === "user" ? "moi" : "Numenia";
+  const body = document.createElement("div");
+  body.className = "text";
+  body.textContent = text;
+  const meta = document.createElement("div");
+  meta.className = "meta";
+  const sources = document.createElement("div");
+  sources.className = "sources";
+  element.append(who, body, meta, sources);
+  $("chatLog").append(element);
+  $("chatLog").scrollTop = $("chatLog").scrollHeight;
+  const handle = { element, body, meta, sources, role };
+  element._chat = handle;
+  return handle;
+}
+
+function addSourceChip(container, label, title, onClick, extraClass) {
+  const chip = document.createElement("button");
+  chip.type = "button";
+  chip.className = "chip" + (extraClass ? " " + extraClass : "");
+  chip.textContent = label;
+  chip.title = title || label;
+  chip.addEventListener("click", onClick);
+  container.append(chip);
+}
+
+function shortSourceId(id) {
+  const text = String(id);
+  if (text.startsWith("conv:")) {
+    const parts = text.split(":");
+    const session = parts[1] || "";
+    return (session.split("T").pop() || session) + ":" + (parts[2] || "?");
+  }
+  return text.includes(":") ? text.split(":").pop() : text;
+}
+
+function enrichChatMessage(handle, snapshot) {
+  if (!handle || !snapshot) return;
+  handle.element.dataset.session = snapshot.session_id || "";
+  handle.element.dataset.seq = String(snapshot.seq);
+  handle.body.textContent = snapshot.answer || handle.body.textContent;
+  const sources = handle.sources;
+  sources.innerHTML = "";
+  const seen = new Set();
+  const active = (snapshot.memory_active || []).slice().sort((a, b) => b[1] - a[1]);
+  const cortex = (snapshot.cortex_steps || []).length > 0;
+  const memoryChip = (id, score, winner) => {
+    const node = BY_ID.get(id);
+    const short = shortSourceId(id);
+    const value = node && node.value ? node.value : node ? node.subject : id;
+    addSourceChip(
+      sources,
+      (winner ? "gagnant · " : "") + short + " · " + value,
+      (node ? node.label + " · " : "") + "score " + Number(score || 0).toFixed(2),
+      () => selectNodeById(id, snapshot)
+    );
+  };
+  if (!cortex) {
+    if (snapshot.winner) {
+      seen.add(snapshot.winner.id);
+      memoryChip(snapshot.winner.id, snapshot.winner.score, true);
+    }
+    const shown = active.filter(([id]) => !seen.has(id)).slice(0, 7);
+    const rest = active.filter(([id]) => !seen.has(id) && !shown.some(([shownId]) => shownId === id));
+    shown.forEach(([id, score]) => memoryChip(id, score));
+    if (rest.length) {
+      addSourceChip(
+        sources,
+        "+" + rest.length + " autres actives",
+        rest.map(([id]) => id).join(" · "),
+        (event) => {
+          const button = event.currentTarget;
+          rest.forEach(([id, score]) => memoryChip(id, score));
+          button.remove();
+        }
+      );
+    }
+  } else {
+    Object.entries(snapshot.zones || {})
+      .filter(([, zone]) => zone.focus != null)
+      .sort((a, b) => b[1].focus - a[1].focus)
+      .slice(0, 5)
+      .forEach(([id, zone]) => {
+        addSourceChip(
+          sources,
+          id + " · focus " + Number(zone.focus).toFixed(2),
+          "Zone cortex réellement lue dans le forward",
+          () => selectZoneById(id, snapshot),
+          "zone"
+        );
+      });
+    addSourceChip(
+      sources,
+      "cortex · " + Object.keys(snapshot.zones || {}).length + " zones · " +
+        fmtNumber(Object.values(snapshot.zones || {}).reduce((sum, zone) => sum + Number(zone.actifs || 0), 0)) + " actifs",
+      "Voir les paramètres des couches de cette réponse",
+      () => inspectSnapshotLayers(snapshot),
+      "zone"
+    );
+    if (active.length) {
+      const candidates = active.slice();
+      addSourceChip(
+        sources,
+        active.length + " candidates mémoire examinées",
+        "Ces connexions ont été examinées mais le cortex a produit la réponse",
+        (event) => {
+          event.currentTarget.remove();
+          candidates.slice(0, 7).forEach(([id, score]) => memoryChip(id, score));
+          const rest = candidates.slice(7);
+          if (rest.length) {
+            addSourceChip(
+              sources,
+              "+" + rest.length + " autres candidates",
+              rest.map(([id]) => id).join(" · "),
+              (moreEvent) => {
+                moreEvent.currentTarget.remove();
+                rest.forEach(([id, score]) => memoryChip(id, score));
+              },
+              "muted"
+            );
+          }
+        },
+        "muted"
+      );
+    }
+  }
+  handle.meta.textContent =
+    "origine : " + (snapshot.origin || "—") + " · " + Number(snapshot.latency_ms || 0).toFixed(2) +
+    " ms · " + fmtNumber(snapshot.memory_scanned) + " examinées · " +
+    (snapshot.memory_active || []).length + " candidates mémoire · " +
+    (cortex ? (snapshot.cortex_steps || []).length + " pas cortex · " + fmtNumber(Object.values(snapshot.zones || {}).reduce((sum, zone) => sum + Number(zone.actifs || 0), 0)) + " actifs cortex" : "0 pas cortex") +
+    (snapshot.probe_ms !== undefined ? " · sonde " + Number(snapshot.probe_ms).toFixed(2) + " ms" : "");
+}
+
+function enrichChatForSnapshot(snapshot) {
+  if (!snapshot || !snapshot.session_id) return;
+  document.querySelectorAll("#chatLog .msg").forEach((element) => {
+    // Ne jamais réécrire une réponse déjà corrélée à son snapshot : une
+    // session peut contenir plusieurs réponses, chacune avec ses sources.
+    // Si le serveur a annoncé un seq, seule cette réponse exacte est acceptée.
+    if (element.dataset.wantSeq && element.dataset.wantSeq !== String(snapshot.seq)) return;
+    if (!element.dataset.seq && element.dataset.session === String(snapshot.session_id) && element._chat) {
+      enrichChatMessage(element._chat, snapshot);
+    }
+  });
+}
+
+async function sendChat(text) {
+  const message = String(text || "").trim();
+  if (!message) return;
+  $("chatInput").value = "";
+  addChat("user", message);
+  const pending = addChat("bot", "calcul mesuré…");
+  pending.element.classList.add("pending");
+  $("chatSend").disabled = true;
+  $("chatInput").disabled = true;
+  try {
+    const response = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message, session_id: CHAT_SESSION || undefined }),
+    });
+    const data = await response.json();
+    if (!response.ok || !data.ok) throw new Error(data.error || "réponse serveur " + response.status);
+    if (data.session_id) {
+      CHAT_SESSION = data.session_id;
+      $("chatState").textContent = "session " + CHAT_SESSION + " · copie sandbox";
+    }
+    pending.element.dataset.session = CHAT_SESSION || "";
+    pending.element.dataset.wantSeq = data.seq == null ? "" : String(data.seq);
+    pending.body.textContent = data.answer || "(réponse vide)";
+    pending.meta.textContent = "origine : " + (data.origin || "—") + " · " +
+      Number(data.latency_ms || 0).toFixed(2) + " ms" +
+      (data.appris ? " · " + data.appris + " apprentissage(s)" : "");
+    const snapshot = data.seq == null ? null : SNAPS.find(
+      (item) => item.seq === data.seq && (!data.run_id || item.run_id === data.run_id)
+    );
+    if (snapshot) enrichChatMessage(pending, snapshot);
+  } catch (error) {
+    pending.body.textContent = "erreur : " + error.message;
+    pending.meta.textContent = "le tchat n'a pas reçu de réponse";
+  } finally {
+    pending.element.classList.remove("pending");
+    $("chatSend").disabled = false;
+    $("chatInput").disabled = false;
+    $("chatInput").focus();
+    $("chatLog").scrollTop = $("chatLog").scrollHeight;
+  }
 }
 
 function escapeHtml(text) {
@@ -724,7 +1121,7 @@ function escapeHtml(text) {
   }[ch]));
 }
 
-function showMemory(node) {
+function showMemory(node, sourceSnapshot) {
   SELECTED = node;
   const cat = PALETTE.get(node.cat) || { label: node.cat, color: "#8a8f98" };
   const verdict = node.verdict
@@ -739,20 +1136,24 @@ function showMemory(node) {
     '<div class="row"><span class="k">valeur</span><span class="v">' + escapeHtml(node.value) + "</span></div>" +
     '<div class="row"><span class="k">créée</span><span class="v">' + escapeHtml(node.created_at) + "</span></div>" +
     '<div class="row"><span class="k">type</span><span class="v">' + escapeHtml(node.kind) + "</span></div>" +
+    (sourceSnapshot ? '<div class="row"><span class="k">source</span><span class="v">réponse #' + sourceSnapshot.seq + "</span></div>" : "") +
     '<div class="label">' + escapeHtml(node.label) + "</div>" + verdict
   );
 }
 
-function showZone(zone) {
+function showZone(zone, sourceSnapshot) {
   SELECTED = zone;
-  const active = CURRENT && CURRENT.zones ? CURRENT.zones[zone.id] : null;
+  const source = sourceSnapshot || CURRENT;
+  const active = source && source.zones ? source.zones[zone.id] : null;
   showPanel(
     '<div class="row"><span class="k">zone</span><span class="v">' + escapeHtml(zone.label) + "</span></div>" +
     '<div class="row"><span class="k">groupe</span><span class="v">' + escapeHtml(zone.group) + "</span></div>" +
+    '<div class="row"><span class="k">forme</span><span class="v">' + escapeHtml(zoneShape(zone) || "—") + "</span></div>" +
     '<div class="row"><span class="k">paramètres</span><span class="v">' + zone.params.toLocaleString("fr-FR") + "</span></div>" +
     (active ? '<div class="row"><span class="k">actifs</span><span class="v">' + (active.actifs == null ? "—" : active.actifs.toLocaleString("fr-FR")) + " paramètres · " + active.steps + " pas</span></div>" : "") +
     (active && active.focus != null ? '<div class="row"><span class="k">focus mesuré</span><span class="v">' + active.focus.toFixed(4) + "</span></div>" : "") +
-    '<div class="label">Zone agrégée : le cortex expose ses paramètres par couche et par tête, jamais comme 177 408 points individuels. Le focus est la masse d’attention maximale de la dernière position, lue dans le forward réel.</div>' +
+    (sourceSnapshot ? '<div class="row"><span class="k">source</span><span class="v">réponse #' + sourceSnapshot.seq + (sourceSnapshot.seq !== (CURRENT && CURRENT.seq) ? " · hors direct" : "") + "</span></div>" : "") +
+    '<div class="label">Zone agrégée : le cortex expose ses paramètres par couche et par tête, jamais comme ' + fmtNumber(MAP.meta.zones_params) + ' points individuels. Le focus est la masse d’attention maximale de la dernière position, lue dans le forward réel.</div>' +
     '<div class="row"><span class="k">origine</span><span class="v"><span class="tag" style="border-color:' + catColor("organ") + ';color:' + catColor("organ") + '">organe greffé S38 · attention dense / tête d’alignement</span></span></div>'
   );
 }
@@ -873,6 +1274,26 @@ function wire() {
   });
   $("replaySelect").addEventListener("change", () => { FOLLOW_DIRECT = false; });
   $("panelClose").addEventListener("click", () => $("panel").classList.remove("open"));
+  document.querySelectorAll(".tabBtn").forEach((button) => {
+    button.addEventListener("click", () => {
+      if (button.dataset.tab === "layers") LAYERS_SNAPSHOT = null;
+      setTab(button.dataset.tab);
+    });
+    button.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+      event.preventDefault();
+      const buttons = [...document.querySelectorAll(".tabBtn")];
+      const index = buttons.indexOf(button);
+      const next = buttons[(index + (event.key === "ArrowRight" ? 1 : -1) + buttons.length) % buttons.length];
+      next.focus();
+      next.click();
+    });
+  });
+  $("chatBtn").addEventListener("click", () => setTab("chat"));
+  $("chatForm").addEventListener("submit", (event) => {
+    event.preventDefault();
+    sendChat($("chatInput").value);
+  });
   setInterval(() => {
     if (!PAUSED && FOLLOW_DIRECT && SNAPS.length && !anim.playing) {
       const last = SNAPS[SNAPS.length - 1];
@@ -915,7 +1336,7 @@ async function loadHistory() {
   const history = await fetch("/brainmap/history").then((response) => response.json());
   const runId = history.run_id || null;
   if (RUN_ID && runId && runId !== RUN_ID) {
-    SNAPS = []; CURRENT = null; anim.snapshot = null; LIVE = null;
+    resetRunState();
     purgeSessionNodes();
   }
   if (runId) RUN_ID = runId;
@@ -923,7 +1344,13 @@ async function loadHistory() {
   ensureVisible();
   drawStatic();
   const last = SNAPS[SNAPS.length - 1];
-  if (!PAUSED && FOLLOW_DIRECT && last && (!CURRENT || snapKey(CURRENT) !== snapKey(last))) play(last);
+  if (!PAUSED && FOLLOW_DIRECT && last && (!CURRENT || snapKey(CURRENT) !== snapKey(last))) {
+    play(last);
+  } else if (!CURRENT && last) {
+    // En pause ou en rejeu après une reconnexion, l'historique doit rester
+    // inspectable même si l'animation ne doit pas repartir.
+    setCurrent(last);
+  }
 }
 
 async function boot() {

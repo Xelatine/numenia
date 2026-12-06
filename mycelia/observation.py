@@ -620,6 +620,7 @@ class ObservationProbe:
                 "core_params": core["params"],
                 "cortex_params": int(target.cortex.n_parameters),
                 "zones_params": zone_total(zones),
+                "cortex_config": target.cortex.config.to_dict(),
                 "floor": target.floor(),
                 "no_system_prompt": True,
                 "external_weights": 0,

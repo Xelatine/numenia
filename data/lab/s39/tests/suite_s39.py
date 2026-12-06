@@ -646,10 +646,15 @@ def t39_6() -> dict:
         and zone_total(zones) == 177408
         and chat_response.status == 200
         and chat_blob.get("ok") is True
+        and chat_blob.get("seq") == (event_snapshot.get("seq") if event_snapshot else None)
+        and chat_blob.get("run_id") == (event_snapshot.get("run_id") if event_snapshot else None)
         and event_snapshot is not None
         and event_snapshot.get("schema") == "numenia.s39.snapshot/1"
         and event_snapshot.get("stages")
         and bool(stage_events)
+        and data.get("meta", {}).get("cortex_config", {}).get("dim") == 64
+        and data.get("meta", {}).get("cortex_config", {}).get("layers") == 2
+        and data.get("meta", {}).get("cortex_config", {}).get("heads") == 4
         and event_snapshot.get("run_id") == history.get("run_id")
         and any(item.get("seq") == event_snapshot.get("seq") for item in history.get("snapshots", []))
     )
@@ -668,7 +673,15 @@ def t39_6() -> dict:
                 "zones_params": zone_total(zones),
                 "cortex_params": data["meta"]["cortex_params"],
             },
-            "chat": {"status": chat_response.status, "ok": chat_blob.get("ok"), "origin": chat_blob.get("origin")},
+            "chat": {
+                "status": chat_response.status,
+                "ok": chat_blob.get("ok"),
+                "origin": chat_blob.get("origin"),
+                "seq": chat_blob.get("seq"),
+                "run_id": chat_blob.get("run_id"),
+                "correle_sse": chat_blob.get("seq") == (event_snapshot.get("seq") if event_snapshot else None),
+            },
+            "cortex_config": data.get("meta", {}).get("cortex_config"),
             "sse": {
                 "status": sse_response.status,
                 "recu": event_snapshot is not None,
@@ -707,6 +720,10 @@ def t39_7() -> dict:
         "LÉGENDE", "Pause", "Recentrer", "Origines seules", "Trajet seul",
         "Rejouer", "Direct", "EventSource", "canvas", 'addEventListener("stage"',
         "liveStage", "run_id", "replaySelect", "snapKey", "function paint(", "paint();",
+        "Tchat", "Couches", 'id="chatInput"', 'id="chatForm"', 'id="layersList"',
+        'id="chatLog"', "renderLayers", "enrichChatMessage", "shortSourceId",
+        "cortexConfig", "zoneShape", "informations réellement lues",
+        'class="layerRow" data-zone="',
     ]
     missing = [word for word in required if word.lower() not in page.lower()]
     probe = ObservationProbe()
@@ -726,6 +743,9 @@ def t39_7() -> dict:
         and actifs == 177408
         and len(data["palette"]) >= 5
         and zone_total(data["zones"]) == 177408
+        and page.count('data-tab="chat"') == 1
+        and page.count('data-tab="layers"') == 1
+        and page.count('class="layerRow" data-zone="') == 1
     )
     return {
         "ok": ok,
@@ -742,7 +762,13 @@ def t39_7() -> dict:
             },
             "zones_params": zone_total(data["zones"]),
         },
-        "mesure": {"mots_manquants": len(missing), "palette": len(palette), "stages": len(snapshot.get("stages", []))},
+        "mesure": {
+            "mots_manquants": len(missing),
+            "palette": len(palette),
+            "stages": len(snapshot.get("stages", [])),
+            "tchat": 'id="chatInput"' in page and "enrichChatMessage" in page,
+            "couches": "renderLayers" in page and "zoneShape" in page,
+        },
     }
 
 

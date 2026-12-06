@@ -137,10 +137,19 @@ def chat():
             sandbox = current.open_session()
         write = sandbox.learn(message)
         answer = sandbox.ask(message)
+        snapshot = None
+        observer = getattr(current, "observer", None)
+        if observer is not None:
+            try:
+                snapshot = observer.last()
+            except Exception:
+                snapshot = None
     return jsonify(
         {
             "ok": True,
             "session_id": sandbox.session_id,
+            "seq": snapshot.get("seq") if snapshot else None,
+            "run_id": snapshot.get("run_id") if snapshot else None,
             "answer": answer["answer"],
             "origin": answer["origin"],
             "memory": bool(answer.get("memory", False)),
