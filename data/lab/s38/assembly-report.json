@@ -1,0 +1,53 @@
+{
+  "schema": "numenia.s38.assembly-report/1",
+  "statut": "assemble",
+  "date": "2026-12-06",
+  "graine": 42,
+  "tokenizer": {
+    "origine": "S37 cache local (mêmes 256 fusions)",
+    "fusions": 256,
+    "vocab_size": 512,
+    "plancher_1418": {
+      "n": 1418,
+      "justes": 1418,
+      "tenu": true,
+      "pertes": []
+    }
+  },
+  "cortex": {
+    "config": {
+      "vocab_size": 512,
+      "dim": 64,
+      "heads": 4,
+      "layers": 2,
+      "seq_len": 192,
+      "dropout": 0.0
+    },
+    "parametres": 177408,
+    "pas": 1200,
+    "perte_finale": 1.0018923223018645,
+    "perte_validation": 1.0292659178376198,
+    "bpc_validation": 1.4849168354203615,
+    "checkpoint": "data\\lab\\s38\\cortex.pt",
+    "checkpoint_sha256": "00a015b7bbbc8f5c5e6de7b95e413d98071c80d15ef295f564498e9bcec7d4f6"
+  },
+  "split": {
+    "train": 1134,
+    "val": 284,
+    "regle": "sha256(id), 284 val"
+  },
+  "budget_mesure": {
+    "secondes": 16.845163799996953,
+    "pas": 1200,
+    "parametres": 177408,
+    "telecharges_octets": 0,
+    "device": "cuda"
+  },
+  "telecharges_octets": 0,
+  "poids_externes": 0,
+  "limites": [
+    "cortex 2 couches / 4 tetes, pas un LLM",
+    "monde S27 seulement, 1134 documents d'entrainement",
+    "une graine (42)"
+  ]
+}

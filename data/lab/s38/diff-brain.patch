@@ -1,0 +1,56 @@
+diff --git a/mycelia/brain.py b/mycelia/brain.py
+index 47bb565..1e39609 100644
+--- a/mycelia/brain.py
++++ b/mycelia/brain.py
+@@ -1221,6 +1221,51 @@ class Brain(nn.Module):
+         return token, new_state[0]
+ 
+ 
++    # ------------------------------------------------------------------
++    # B4 extension point (S38) — no core path reads this by default.
++    # ------------------------------------------------------------------
++    def install_b4(self, name: str, graft, origin: dict | None = None) -> None:
++        """Attach an external, reversible organ without touching the core.
++
++        B4 is an *extension* contract, not a second forward: the sparse core
++        keeps its own forward and state_dict bit for bit.  A graft is stored in
++        a plain host dictionary, never as a registered module, so installing or
++        removing one cannot change the core's parameters or checkpoint format.
++
++        The caller validates the graft and its floor; this method only guards
++        the local namespace.  ``origin`` is provenance for the status, not a
++        tensor and not a training signal.
++        """
++        if not name or not isinstance(name, str):
++            raise ValueError("une greffe B4 doit avoir un nom non vide")
++        if not hasattr(self, "_b4_grafts"):
++            self._b4_grafts: dict[str, object] = {}
++        if name in self._b4_grafts:
++            raise ValueError(f"greffe B4 déjà installée : {name}")
++        self._b4_grafts[name] = {"graft": graft, "origin": dict(origin or {})}
++
++    def uninstall_b4(self, name: str) -> object:
++        """Remove a graft; the core is untouched, only the host entry goes."""
++        grafts = getattr(self, "_b4_grafts", {})
++        if name not in grafts:
++            raise KeyError(f"greffe B4 absente : {name}")
++        return grafts.pop(name)["graft"]
++
++    def b4_graft(self, name: str):
++        grafts = getattr(self, "_b4_grafts", {})
++        if name not in grafts:
++            raise KeyError(f"greffe B4 absente : {name}")
++        return grafts[name]["graft"]
++
++    def b4_status(self) -> list[dict]:
++        """Host-side provenance of installed organs, safe to serialize."""
++        grafts = getattr(self, "_b4_grafts", {})
++        return [
++            {"nom": name, "origine": dict(entry.get("origin", {}))}
++            for name, entry in grafts.items()
++        ]
++
++
+ # ----------------------------------------------------------------------
+ # Sampling helpers (kept out of the model: generation policy, not anatomy)
+ # ----------------------------------------------------------------------
