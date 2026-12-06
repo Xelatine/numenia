@@ -32,9 +32,12 @@ from mycelia.cortex import AssembledCortex  # noqa: E402
 from mycelia.observation import (  # noqa: E402
     ObservationProbe,
     _hex_to_hsv,
+    category_for_edge,
+    fusion_key,
     hue_distance_degrees,
     zone_total,
 )
+from types import SimpleNamespace  # noqa: E402
 
 LAB = ROOT / "data" / "lab" / "s39"
 TESTS = LAB / "tests"
@@ -198,8 +201,20 @@ def t39_1() -> dict:
         if not categorised(edge)
     ]
     fusions = sorted({edge["cat"] for edge in memory if edge["kind"] == "conversation"})
-    fusions_ok = len(fusions) == len(set(fusions)) and all(
-        category == "fused" or category.startswith("fusion:") for category in fusions
+    # Deux fusions distinctes doivent recevoir deux clés et deux couleurs
+    # distinctes ; la première garde l'orange historique, la seconde est auto.
+    fake_a = SimpleNamespace(kind="conversation", origin="savoir fusionné (session A)")
+    fake_b = SimpleNamespace(kind="conversation", origin="savoir fusionné (session B)")
+    key_a = fusion_key(fake_a)
+    key_b = fusion_key(fake_b)
+    color_a = probe.palette.ensure(key_a, fake_a.origin)["color"]
+    color_b = probe.palette.ensure(key_b, fake_b.origin)["color"]
+    fusions_ok = (
+        key_a != key_b
+        and color_a != color_b
+        and category_for_edge(fake_a, production=True) == key_a
+        and category_for_edge(fake_b, production=True) == key_b
+        and all(category == "fused" or category.startswith("fusion:") for category in fusions)
     )
     palette = data["palette"]
     collisions = []
@@ -232,6 +247,7 @@ def t39_1() -> dict:
             "connexions": len(memory),
             "categories_attendues": expected,
             "fusions_distinctes": fusions,
+            "fusions_test": {"a": [key_a, color_a], "b": [key_b, color_b]},
             "fusions_ok": fusions_ok,
             "mal_categorisees": wrong[:20],
             "palette": palette,

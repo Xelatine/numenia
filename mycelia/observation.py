@@ -378,11 +378,32 @@ class ObservationProbe:
             }
         )
         self._mark(started)
+        extra = {"best": best}
+        if len(answer["steps"]) == 1:
+            # Premier pas mesuré : publier les 15 zones avec leurs actifs, pour
+            # que le contour cortex s'allume pendant le calcul, pas après.
+            if self._zones_cache is None and self.engine is not None:
+                self._zones_cache = build_zones(self.engine.cortex)
+            live_zones: dict[str, dict] = {}
+            for zone in self._zones_cache or []:
+                if zone["group"] == "attention":
+                    focus = float(focus_layers[int(zone["layer"])][int(zone["head"])])
+                elif zone["group"] in ("embed", "mlp", "norm", "head"):
+                    focus = None
+                else:
+                    continue
+                live_zones[zone["id"]] = {
+                    "focus": focus,
+                    "steps": 1,
+                    "params": int(zone["params"]),
+                    "actifs": int(zone["params"]),
+                }
+            extra["zones"] = live_zones
         self.stage(
             "cortex.step",
             f"forward cortex · token {int(step) + 1}",
             detail={"token": int(token)},
-            best=best,
+            **extra,
         )
 
     def abort(self) -> None:
@@ -586,6 +607,9 @@ class ObservationProbe:
             "forward": False,
         }
         zones = build_zones(target.cortex)
+        organ_color = self.palette.ensure("organ")["color"]
+        for zone in zones:
+            zone["color"] = organ_color
         return {
             "schema": "numenia.s39.map/1",
             "generated_at": _now_iso(),

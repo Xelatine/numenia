@@ -41,6 +41,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .leg .count{margin-left:auto;color:var(--muted);font-size:10.5px}
 #panel{width:318px;border-left:1px solid var(--line);background:#0b1118;padding:14px 16px;overflow:auto}
 #panel h2{font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:0 0 10px;font-weight:600}
+#panelClose{display:none;position:absolute;right:8px;top:8px;padding:2px 8px;font-size:16px;line-height:1.2;background:#17212d;color:var(--muted)}
 #panel .empty{color:var(--muted);font-size:12.5px}
 #panel .row{display:flex;gap:8px;align-items:baseline;margin:7px 0;font-size:12.5px}
 #panel .k{color:var(--muted);min-width:84px;font-size:11.5px}
@@ -59,7 +60,9 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .hint{position:absolute;left:50%;bottom:56px;transform:translateX(-50%);color:#7f93a9;font-size:11.5px;z-index:1;pointer-events:none;white-space:nowrap}
 @media (max-width:1000px){#probePill,#corePill{display:none}header h1{font-size:14px}}
 @media (max-width:900px){
-  #panel{display:block;position:absolute;right:8px;top:8px;bottom:auto;max-height:45%;width:min(290px,82vw);z-index:4;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px #0008}
+  #panel{display:none;position:absolute;right:8px;top:8px;bottom:auto;max-height:45%;width:min(290px,82vw);z-index:4;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px #0008}
+  #panel.open{display:block}
+  #panelClose{display:block}
   #legend{max-width:300px}
   #hint{display:none}
 }
@@ -108,6 +111,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
     </div>
   </div>
   <aside id="panel">
+    <button id="panelClose" title="Fermer le panneau">×</button>
     <h2>Étiquette d'origine</h2>
     <div id="panelBody" class="empty">Clique un nœud de mémoire, une zone du cortex ou un nœud du noyau. Le panneau montre l'étiquette réelle lue dans la matière — jamais une estimation.</div>
   </aside>
@@ -596,12 +600,21 @@ function ensureVisible() {
   list.value = snapKey(CURRENT);
 }
 
+function purgeSessionNodes() {
+  if (!MAP) return;
+  const base = new Set((MAP.memory || []).map((edge) => edge.id));
+  NODES = NODES.filter((node) => node.group !== "memory" || base.has(node.id));
+  BY_ID = new Map(NODES.map((node) => [node.id, node]));
+  SELECTED = null;
+}
+
 function addSnapshot(snapshot) {
   if (!snapshot || !snapshot.seq) return;
   if (RUN_ID && snapshot.run_id && snapshot.run_id !== RUN_ID) {
-    // Nouveau processus serveur : les anciens snapshots ne sont plus servis
-    // par /history et leurs numéros de séquence se répètent.
+    // Nouveau processus serveur : les anciens snapshots et les connexions de
+    // session ne sont plus servis par /history.
     SNAPS = []; CURRENT = null; anim.snapshot = null; LIVE = null;
+    purgeSessionNodes();
   }
   if (snapshot.run_id) RUN_ID = snapshot.run_id;
   const key = snapKey(snapshot);
@@ -645,10 +658,13 @@ function liveStage(payload) {
     active.set(stage.detail.id, stage.detail.score);
     LIVE.memory_active = Array.from(active.entries());
   }
+  if (stage.zones) LIVE.zones = stage.zones;
   if (stage.zone === "cortex.step") {
     LIVE.cortex_steps.push(stage);
     (stage.best || []).forEach((head, layer) => {
-      LIVE.zones["L" + layer + ".H" + head] = { focus: 1, steps: 1 };
+      const key = "L" + layer + ".H" + head;
+      const previous = LIVE.zones[key] || {};
+      LIVE.zones[key] = { ...previous, focus: 1, steps: 1 };
     });
   }
   if (PAUSED) return;
@@ -699,6 +715,7 @@ function renderLegend() {
 function showPanel(html) {
   $("panelBody").innerHTML = html;
   $("panelBody").classList.remove("empty");
+  $("panel").classList.add("open");
 }
 
 function escapeHtml(text) {
@@ -855,6 +872,7 @@ function wire() {
     if (SNAPS.length) play(SNAPS[SNAPS.length - 1]);
   });
   $("replaySelect").addEventListener("change", () => { FOLLOW_DIRECT = false; });
+  $("panelClose").addEventListener("click", () => $("panel").classList.remove("open"));
   setInterval(() => {
     if (!PAUSED && FOLLOW_DIRECT && SNAPS.length && !anim.playing) {
       const last = SNAPS[SNAPS.length - 1];
@@ -898,6 +916,7 @@ async function loadHistory() {
   const runId = history.run_id || null;
   if (RUN_ID && runId && runId !== RUN_ID) {
     SNAPS = []; CURRENT = null; anim.snapshot = null; LIVE = null;
+    purgeSessionNodes();
   }
   if (runId) RUN_ID = runId;
   (history.snapshots || []).forEach(addSnapshot);

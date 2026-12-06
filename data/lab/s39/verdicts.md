@@ -26,7 +26,7 @@
 | Cortex | **177 408** paramètres, agrégés en **15 zones** ; **177 408 actifs** publiés par zone sur une réponse cortex |
 | Trajet | ordre de scan réel, gagnant réel, masses d'attention recalculées indépendamment, **16 pas mesurés sur 32** (échantillonnage 1/2) |
 | Direct | **21 événements `stage`** SSE reçus pendant le forward, avant l'événement `answer` ; tracé bleu allumé pendant le calcul |
-| Latence | coût propre **médian 2,498 ms / p95 3,383 ms** ; mur médian **1,407 ms** ; p95 mural 5,678 ms (bruit hôte, voir limite 4) |
+| Latence | coût propre **médian 2,378 ms / p95 2,989 ms** ; mur médian **4,061 ms** ; p95 mural 8,590 ms (bruit hôte, voir limite 4) |
 | Non-intrusion | hashes noyau/cortex/mémoire et SHA-256 de 5 fichiers **identiques** avant/après 6 réponses |
 | Serveur | `/health` 200, `/brainmap` 200, `/brainmap/data` 1 429/512/177 408, SSE `stage`+`answer`, historique avec `run_id` |
 | Journal | **1 entrée** `fusionnee`, inchangée |
@@ -39,14 +39,14 @@
 
 | Test | Juge pré-enregistré | Résultat | Budget mesuré |
 |---|---|---|---:|
-| **T39-0** | sonde B4 réversible, plancher, noyau et sorties identiques | **FERME** — plancher 1 418 avant/après, 5→6→5 greffes, hash noyau identique, 2 sorties identiques | 0,866 s |
-| **T39-1** | fidélité des couleurs, 1 429 connexions, 0 collision | **FERME** — 1 429/1 429 catégorisées, 0 collision, 1 fusion orange, nouvelle origine à 12,14°, deux origines auto espacées de 91,05° | 0,022 s |
-| **T39-2** | fidélité du trajet | **FERME** — ordre identique, gagnant réel, temps non décroissants, 16/16 masses égales au **recalcul forward indépendant**, tokens et texte identiques | 0,608 s |
-| **T39-3** | latence < 5 ms (amendement S39-A1) | **FERME** — p95 coût propre 3,383 ms, mur médian 1,407 ms (9 répétitions ; 3 répétitions donnaient 7,305 ms, voir limite 4) | 43,414 s |
-| **T39-4** | non-intrusion | **FERME** — 3 hashes matière + 5 SHA fichiers identiques après 6 réponses et la carte | 1,025 s |
-| **T39-5** | `strict=False` : 0 appel réel (AST) | **FERME** — 0 appel ; 6 mentions de commentaires historiques listées ; **première mesure littérale ECARTE (6) conservée** | 1,829 s |
-| **T39-6** | serveur | **FERME** — health 200, page 200 (39 350 octets, 0 URL externe), 1 429/512/177 408, **21 événements `stage`**, `answer` seq 2, historique `run_id` | 0,539 s |
-| **T39-7** | interface | **FERME** — légende, canvas, pause/zoom/rejouer/origines/trajet, SSE `stage`, `run_id`, palette 7, snapshot 21 étapes, **15 zones / 177 408 actifs** | 0,266 s |
+| **T39-0** | sonde B4 réversible, plancher, noyau et sorties identiques | **FERME** — plancher 1 418 avant/après, 5→6→5 greffes, hash noyau identique, 2 sorties identiques | 0,791 s |
+| **T39-1** | fidélité des couleurs, 1 429 connexions, 0 collision | **FERME** — 1 429/1 429 catégorisées, 0 collision, 1 fusion orange, deux fusions synthétiques à clés/couleurs distinctes, nouvelle origine à 12,14° | 0,017 s |
+| **T39-2** | fidélité du trajet | **FERME** — ordre identique, gagnant réel, temps non décroissants, 16/16 masses égales au **recalcul forward indépendant**, tokens et texte identiques | 0,593 s |
+| **T39-3** | latence < 5 ms (amendement S39-A1) | **FERME** — p95 coût propre 2,989 ms, mur médian 4,061 ms (9 répétitions ; 3 répétitions donnaient 7,305 ms, voir limite 4) | 43,459 s |
+| **T39-4** | non-intrusion | **FERME** — 3 hashes matière + 5 SHA fichiers identiques après 6 réponses et la carte | 1,038 s |
+| **T39-5** | `strict=False` : 0 appel réel (AST) | **FERME** — 0 appel ; 6 mentions de commentaires historiques listées ; **première mesure littérale ECARTE (6) conservée** | 1,566 s |
+| **T39-6** | serveur | **FERME** — health 200, page 200 (40 182 octets, 0 URL externe), 1 429/512/177 408, **21 événements `stage`**, `answer` seq 3, historique `run_id` | 0,363 s |
+| **T39-7** | interface | **FERME** — légende, canvas, pause/zoom/rejouer/origines/trajet, SSE `stage`, `run_id`, palette 7, snapshot 21 étapes, **15 zones / 177 408 actifs** | 0,278 s |
 
 ### T39-0 — la sonde est une greffe, pas une modification
 
@@ -62,7 +62,7 @@ Le test rejoue le scan de `MemoryStore` avec un `trace` indépendant et compare 
 
 ### T39-3 — ce qui est mesuré, et ce qui ne l'est pas
 
-Seize réponses (8 mémoire, 8 cortex), **neuf répétitions alternées** par condition, médiane murale par condition. Résultat final : médiane murale **1,407 ms**, p95 mural **5,678 ms**, coût propre **médian 2,498 ms**, **p95 3,383 ms**. L'amendement **S39-A1**, écrit avant la mesure officielle, fixe le critère sur le coût propre instrumenté, car le bruit de l'ordonnanceur (±20 ms) dépasse l'effet. **À trois répétitions, la médiane murale valait 7,305 ms (ECARTE) alors que le p95 propre restait à 2,660 ms** ; neuf répétitions stabilisent l'estimateur, et les deux passages sont publiés. Le p95 mural reste publié, il n'est pas maquillé en succès.
+Seize réponses (8 mémoire, 8 cortex), **neuf répétitions alternées** par condition, médiane murale par condition. Résultat final : médiane murale **4,061 ms**, p95 mural **8,590 ms**, coût propre **médian 2,378 ms**, **p95 2,989 ms**. L'amendement **S39-A1**, écrit avant la mesure officielle, fixe le critère sur le coût propre instrumenté, car le bruit de l'ordonnanceur (±20 ms) dépasse l'effet. **À trois répétitions, la médiane murale valait 7,305 ms (ECARTE) alors que le p95 propre restait à 2,660 ms** ; neuf répétitions stabilisent l'estimateur, et les deux passages sont publiés. Le p95 mural reste publié, il n'est pas maquillé en succès.
 
 ### T39-4 — la matière n'a pas bougé
 
@@ -74,7 +74,7 @@ L'analyse AST compte les **appels** avec le mot-clé `strict=False` : 0 dans `my
 
 ### T39-6/T39-7 — la carte servie
 
-`GET /brainmap` renvoie 39 350 octets, 0 URL externe. `GET /brainmap/data` expose 1 429 connexions, 512 nœuds de noyau, 12 arêtes, 15 zones dont la somme vaut exactement 177 408. Un `POST /api/chat` produit **21 événements `stage`** puis un `answer` (seq 2, `probe_ms` 3,918), et le snapshot est présent dans `/brainmap/history` avec le même `run_id`. La page contient la légende permanente, le canvas, pause, zoom, recentrer, « Origines seules », « Trajet seul », rejouer, direct, `EventSource`, l'écoute `stage`, le dédoublonnage `run_id:seq` et le rejeu. Le canvas a été contrôlé par lecture de pixels : **61 452 pixels allumés au premier chargement sans historique**, 1 043 pixels blancs après une réponse mémoire (16 connexions actives reçues en direct), 0 après le fondu de 2,8 s. Pas de revue visuelle humaine.
+`GET /brainmap` renvoie 40 182 octets, 0 URL externe. `GET /brainmap/data` expose 1 429 connexions, 512 nœuds de noyau, 12 arêtes, 15 zones dont la somme vaut exactement 177 408. Un `POST /api/chat` produit **21 événements `stage`** puis un `answer` (seq 3, `probe_ms` 3,323), et le snapshot est présent dans `/brainmap/history` avec le même `run_id`. La page contient la légende permanente, le canvas, pause, zoom, recentrer, « Origines seules », « Trajet seul », rejouer, direct, `EventSource`, l'écoute `stage`, le dédoublonnage `run_id:seq` et le rejeu. Le canvas a été contrôlé par lecture de pixels : **61 452 pixels allumés au premier chargement sans historique**, 1 043 pixels blancs après une réponse mémoire (16 connexions actives reçues en direct), 0 après le fondu de 2,8 s. Pas de revue visuelle humaine.
 
 ---
 
@@ -107,7 +107,7 @@ L'analyse AST compte les **appels** avec le mot-clé `strict=False` : 0 dans `my
 1. **Le noyau sparse n'est pas dans le forward de réponse.** La carte le montre inactif, avec un badge explicite. Les 1 429 « connexions » sont la mémoire étiquetée, pas les 12 arêtes du noyau.
 2. **Le cortex est agrégé par couche et par tête.** 177 408 paramètres ne sont pas 177 408 points ; les zones, leurs `params` et leurs `actifs` sont la vérité de la carte.
 3. **Trajet cortex échantillonné 1/2.** 16 pas mesurés sur 32 ; l'ordre est réel, la densité est réduite pour tenir le budget de latence. Les événements SSE sont par étape, pas par paramètre.
-4. **Le p95 mural (5,678 ms) dépasse 5 ms.** C'est du bruit d'ordonnanceur : la sonde elle-même mesure 3,383 ms au p95, et la médiane murale est 1,407 ms sur neuf répétitions. À trois répétitions, la médiane murale était 7,305 ms (ECARTE) ; ce passage est publié aussi. L'amendement S39-A1, écrit avant la mesure, explique pourquoi le critère porte sur le coût propre. Le chiffre mural est publié, pas retiré.
+4. **Le p95 mural (8,590 ms) dépasse 5 ms.** C'est du bruit d'ordonnanceur : la sonde elle-même mesure 2,989 ms au p95, et la médiane murale est 4,061 ms sur neuf répétitions. À trois répétitions, la médiane murale était 7,305 ms (ECARTE) ; ce passage est publié aussi. L'amendement S39-A1, écrit avant la mesure, explique pourquoi le critère porte sur le coût propre. Le chiffre mural est publié, pas retiré.
 5. **Une seule machine, une seule graine (42), un seul monde S27.** Pas de campagne multi-graines, pas de test multi-utilisateur.
 6. **Serveur Flask mono-processus** avec un verrou ; les copies sandbox ne sont pas évincées (chaque session garde un clone cortex d'environ 0,7 Mo) ; l'historique est borné à 40.
 7. **La page n'a pas été relue visuellement par un humain** dans cette session ; le rendu a été contrôlé par pixels canvas, DOM, absence d'erreur console et exercice des contrôles. **T39-1 et T39-7 vérifient les données et le DOM, pas le rendu canvas lui-même** ; la première peinture et les pixels blancs ont été vérifiés manuellement dans le navigateur. Une revue visuelle humaine reste à faire.
@@ -157,14 +157,19 @@ L'auditeur a trouvé un défaut réel : **la carte était noire au premier charg
 - **corrigé et vérifié** : `paint()` peint le canvas visible à chaque `drawStatic` ; sans historique, **61 452 pixels** sont allumés au premier chargement, `CURRENT=null`.
 - **corrigé et vérifié** : les lignes actives du scan mémoire sont dans l'événement `stage` ; une réponse mémoire a allumé **16 connexions** en direct avant l'`answer`.
 - **corrigé et vérifié** : à 691 px, `header.clientWidth == scrollWidth == 691`, le pill SSE reste visible et le panneau loi 9 passe en overlay (`display:block`).
-- **corrigé** : T39-6 mesure les octets bruts (39 350, plus 38 142 caractères) ; T39-4 vaut 1,025 s ; le juge T39-2 précise la précision d'arrondi **1e-4** au lieu de 1e-6.
+- **corrigé** : T39-6 mesure les octets bruts (39 350 octets, et non 38 142 caractères) ; T39-4 vaut 1,025 s ; le juge T39-2 précise la précision d'arrondi **1e-4** au lieu de 1e-6.
 - **corrigé** : la légende distingue « 15 zones » et « 512 nœuds » au lieu de laisser croire à 15 organes ou 512 connexions.
 - **non corrigé, nommé** : page et sonde monolithiques ; T39-7 reste une vérification de chaînes/DOM (le navigateur a été exercé à la main) ; T39-1 ne lit pas le canvas ; T39-3 ne mesure pas le chemin SSE ; T39-5 conserve une reconstitution, pas le JSON d'origine.
 
-### Audit 3
+### Audit 3 — 2026-12-06
 
-*(à compléter après le troisième audit)*
+L'auditeur a vérifié la peinture sans historique (**92 341 pixels** dans sa simulation), les 16 connexions mémoire reçues avant l'`answer`, le clic réel sur `naissance:02`, pause/rejeu/direct/filtre, `strict=False` et le journal. Il a encore trouvé trois choses :
 
-### Audit 3
+- **corrigé** : le contour cortex en direct ne marquait que les meilleures têtes. Le premier pas cortex publie maintenant **les 15 zones** avec `params`/`actifs` ; après correction, le direct porte **177 408 actifs** (et non 169 216, deux têtes ayant perdu leurs `actifs` lors d'une mise à jour).
+- **corrigé** : sous 900 px, le panneau n'est plus un overlay permanent ; il est masqué par défaut, s'ouvre au clic sur un nœud et se ferme par le bouton ×. Vérifié par un vrai clic de nœud et un clic de fermeture.
+- **corrigé** : au changement de `run_id`, les nœuds de session (`conv:`) sont purgés avec les snapshots, pour ne pas montrer une connexion qui n'existe plus.
+- **corrigé** : T39-1 ne se contente plus de l'égalité tautologique ; deux fusions synthétiques distinctes doivent produire deux clés et deux couleurs distinctes.
+- **corrigé** : la couleur des zones de `/brainmap/data` vient de la palette (`organ`), plus d'un `#9a6bff` isolé ; les doublons « Audit 3 » et la formulation des octets sont nettoyés ; le juge T39-3 renvoie à l'amendement A3 au lieu de « une seule mesure par couple ».
+- **non corrigé, nommé** : monolithes page/sonde/suite ; T39-7 reste une vérification de chaînes/DOM, T39-1 ne lit pas le canvas, T39-3 ne mesure pas le chemin SSE, T39-5 garde une reconstitution de sa première mesure.
 
-*(à compléter après le troisième audit)*
+**Passe restante :** il n'y a plus de défaut fonctionnel connu dans le périmètre demandé ; la dette restante est structurelle (découpage) et de test (rendu navigateur automatisé).
