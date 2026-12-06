@@ -23,7 +23,7 @@ from __future__ import annotations
 import hashlib
 import math
 from pathlib import Path
-from typing import Any, Iterable
+from typing import Any, Callable, Iterable
 
 import torch
 import torch.nn as nn
@@ -270,6 +270,8 @@ class UnifiedNumenia(nn.Module):
         repetition_penalty: float = 1.05,
         stop_ids: set[int] | None = None,
         device: str | torch.device | None = None,
+        probe: Any | None = None,
+        on_step: Callable[[int, int, dict | None], None] | None = None,
     ) -> list[int]:
         if temperature < 0:
             raise ValueError("temperature must be >= 0")
@@ -281,9 +283,12 @@ class UnifiedNumenia(nn.Module):
         generated: list[int] = []
         was_training = self.training
         self.eval()
-        for _ in range(int(max_new_tokens)):
+        for step_index in range(int(max_new_tokens)):
             window = torch.tensor([ids[-self.config.context :]], dtype=torch.long, device=device)
+            if probe is not None:
+                probe.begin()
             logits, _ = self(window)
+            snapshot = probe.end() if probe is not None else None
             next_logits = logits[0, -1].float()
             if repetition_penalty != 1.0 and generated:
                 seen = set(generated[-32:])
@@ -304,6 +309,8 @@ class UnifiedNumenia(nn.Module):
                     next_id = int(torch.multinomial(torch.softmax(scaled, dim=-1), 1).item())
             generated.append(next_id)
             ids.append(next_id)
+            if on_step is not None:
+                on_step(step_index, next_id, snapshot)
             if next_id in stop or next_id == 3:  # EOS
                 break
         if was_training:

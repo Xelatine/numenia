@@ -1,0 +1,35 @@
+{
+  "schema": "numenia.s40.final-selection/1",
+  "selected_at": "2026-12-06T17:58:03.402156+00:00",
+  "selected_level": 3,
+  "parameters": 42099712,
+  "reference": "8/8",
+  "dev": "8/8",
+  "validation_ppl": 7.1684,
+  "rule": "max dev generalization, then min validation perplexity, then smaller model; reference 8/8 required when available",
+  "candidates": [
+    {
+      "level": 1,
+      "parameters": 17412864,
+      "reference": "8/8",
+      "dev": "7/8",
+      "validation_ppl": 8.8761
+    },
+    {
+      "level": 2,
+      "parameters": 35804160,
+      "reference": "8/8",
+      "dev": "7/8",
+      "validation_ppl": 7.4199
+    },
+    {
+      "level": 3,
+      "parameters": 42099712,
+      "reference": "8/8",
+      "dev": "8/8",
+      "validation_ppl": 7.1684
+    }
+  ],
+  "official_holdout_read": false,
+  "production": "data\\lab\\s40\\core\\checkpoints\\production.pt"
+}

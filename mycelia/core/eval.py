@@ -81,6 +81,8 @@ def generate_answer(
     question: str,
     *,
     max_new_tokens: int = 64,
+    probe=None,
+    on_step=None,
 ) -> str:
     prompt = f"Question : {question.strip()}\nRéponse :"
     ids = tokenizer.encode(prompt, add_eos=False)
@@ -91,6 +93,8 @@ def generate_answer(
         top_k=1,
         repetition_penalty=1.0,
         stop_ids={tokenizer.eos_id},
+        probe=probe,
+        on_step=on_step,
     )
     answer = _clean_answer(tokenizer.decode(out, skip_special_tokens=True))
     return answer

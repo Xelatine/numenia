@@ -51,7 +51,7 @@ class Fact:
 _FACT_PATTERNS: list[tuple[str, str]] = [
     (r"\bje m'appelle\s+([\wÀ-ÿ' -]{2,40})", "nom"),
     (r"\bmon nom est\s+([\wÀ-ÿ' -]{2,40})", "nom"),
-    (r"\bmon nom de code est\s+([\wÀ-ÿ' -]{2,40})", "nom"),
+    (r"\bmon nom de code est\s+([\wÀ-ÿ' -]{2,40})", "nom de code"),
     (r"\bma couleur (?:préférée|fétiche|fetiche) est\s+([\wÀ-ÿ' -]{2,30})", "couleur"),
     (r"\bmon projet est\s+([\wÀ-ÿ' -]{2,40})", "projet"),
     (r"\bmon mot de passe est\s+([\wÀ-ÿ' -]{2,40})", "mot de passe"),
@@ -66,7 +66,12 @@ def parse_facts(message: str) -> list[Fact]:
             value = " ".join(match.group(1).split()).strip(" .,;:!?'\"")
             if not value or "?" in value:
                 continue
-            if relation == "nom":
+            if relation == "nom de code":
+                # A code name is an alias, not the identity name.  Asking the
+                # identity question here would teach the delta to overwrite
+                # "Comment tu t'appelles ?" with the alias.
+                question = "Quel est mon nom de code ?"
+            elif relation == "nom":
                 question = "Comment je m'appelle ?"
             elif relation == "couleur":
                 question = "Quelle est ma couleur préférée ?"
@@ -149,10 +154,18 @@ class CoreSandbox:
         subject: str = "commanditaire",
         session_id: str | None = None,
         seed: int = 142,
+        identity_corpus_path: str | Path | None = None,
     ) -> None:
         self.production = production
         self.tokenizer = tokenizer
         self.identity_eval_path = Path(identity_eval_path)
+        if identity_corpus_path is None:
+            candidates = [
+                Path(__file__).resolve().parents[2] / "data" / "lab" / "s40" / "core" / "identity_corpus.txt",
+                Path(__file__).resolve().parents[2] / "data" / "lab" / "s39" / "core" / "identity_corpus.txt",
+            ]
+            identity_corpus_path = next((path for path in candidates if path.exists()), candidates[-1])
+        self.identity_corpus_path = Path(identity_corpus_path)
         self.subject = subject
         self.session_id = session_id or f"S39-{uuid.uuid4().hex[:12]}"
         self.seed = int(seed)
@@ -228,15 +241,20 @@ class CoreSandbox:
         # name.  This is training material, not a system prompt.
         # Resolve from the package, not from the caller's cwd: the identity
         # replay must not silently disappear when the server starts elsewhere.
-        identity_path = (
-            Path(__file__).resolve().parents[2]
-            / "data" / "lab" / "s39" / "core" / "identity_corpus.txt"
-        )
+        identity_path = self.identity_corpus_path
         if identity_path.exists():
             text = identity_path.read_text(encoding="utf-8")
             pairs = re.findall(r"Question\s*:\s*(.*?)\s*\n\s*Réponse\s*:\s*(.*?)(?=\n\s*Question\s*:|\Z)", text, flags=re.S)
-            for question, answer in pairs[:8]:
-                examples.append(self._make_example(" ".join(question.split()), " ".join(answer.split())))
+            # Replay is spread over the whole corpus: the first eight pairs only
+            # cover the name, creator and origin, and a delta trained without
+            # the rest (history, law 9, provenance) rewrites them.
+            if pairs:
+                wanted = min(48, len(pairs))
+                span = max(wanted - 1, 1)
+                indices = sorted({round(i * (len(pairs) - 1) / span) for i in range(wanted)})
+                for index in indices:
+                    question, answer = pairs[index]
+                    examples.append(self._make_example(" ".join(question.split()), " ".join(answer.split())))
         device = next(self.model.parameters()).device
         optimizer = torch.optim.AdamW(
             [p for p in self.adapter.parameters() if p.requires_grad], lr=lr, weight_decay=0.0

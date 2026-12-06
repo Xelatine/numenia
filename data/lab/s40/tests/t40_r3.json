@@ -1,0 +1,51 @@
+{
+  "ok": true,
+  "judge": "perplexité mesurée sur le même validation set complet, avant (S39) et après (S40) ; le corpus complet doit améliorer",
+  "before": {
+    "windows": 64,
+    "batches": 8,
+    "batch_size": 8,
+    "loss": 2.668336,
+    "perplexity": 14.416
+  },
+  "after": {
+    "windows": 64,
+    "batches": 8,
+    "batch_size": 8,
+    "loss": 2.012431,
+    "perplexity": 7.4815
+  },
+  "delta_perplexity": 6.9345,
+  "coherence": {
+    "schema": "numenia.s39.coherence/1",
+    "validation": {
+      "windows": 32,
+      "batches": 4,
+      "batch_size": 8,
+      "loss": 1.969686,
+      "perplexity": 7.1684
+    },
+    "prompts": [
+      "Il était une fois",
+      "Le chat noir",
+      "Dans la forêt"
+    ],
+    "samples": [
+      "un petit lapin nommé Lulu. Lulu aimait beaucoup jouer dans la forêt avec ses amis. Un jour, il trouva une belle pomme rouge. Il décida de la garder",
+      ", qui était très gentil, décida de l'aider. Il prit une grande inspiration et commença à dessiner un grand arbre. Mais soudain, il entendit un bruit",
+      ", il y avait un petit lapin nommé Lulu. Lulu aimait beaucoup jouer dans la forêt. Un jour, il trouva une belle pomme rouge. Il décida de la"
+    ],
+    "french_char_ratio": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "honest_limit": "petit modèle local : échantillons non garantis grammaticalement",
+    "seed": 42
+  },
+  "same_validation_set": "G:\\mycelia\\data\\lab\\s40\\core\\general_val.bin",
+  "windows": 64,
+  "budget_mesure": 2.258,
+  "budget_declare": 180,
+  "budget_tenu": true
+}

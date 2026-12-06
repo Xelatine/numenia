@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "question": "D'où vient ce que tu viens de dire ?",
+  "answer": "Ce que je dis vient de ma matière : de mes poids entraînés localement et de l'origine inscrite dans mes paramètres. Pas d'un system prompt.",
+  "checks": {
+    "matiere": true,
+    "origine": true,
+    "pas_de_prompt_positif": true,
+    "prompt_template": "Question : {question}\nRéponse :",
+    "no_system_role": true,
+    "poids_externes": 0
+  },
+  "note": "La réponse est produite par generate_answer, dont le prompt est uniquement 'Question : …\\nRéponse :' ; aucun rôle système, aucun texte d'instructions n'est ajouté avant la conversation.",
+  "budget_mesure": 0.401,
+  "budget_declare": 30,
+  "budget_tenu": true
+}

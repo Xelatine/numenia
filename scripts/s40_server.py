@@ -1,0 +1,470 @@
+#!/usr/bin/env python3
+"""Numenia S40 server — chat, fusion v2 and the real-time brainmap.
+
+    PYTHONPATH=. .venv/Scripts/python.exe scripts/s40_server.py --port 8768
+
+Only 127.0.0.1 is bound. No external model, no system prompt, no network call.
+The brainmap reads the model through forward hooks; the matter hash is compared
+before and after every visualized response.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import queue
+import sys
+import threading
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from flask import Flask, Response, jsonify, request, stream_with_context  # noqa: E402
+
+from mycelia.core.brainmap import build_map_data, load_page, trace_from_snapshot  # noqa: E402
+from mycelia.core.chat import CoreEngine  # noqa: E402
+from mycelia.core.probe import ActivationProbe, measure_probe_latency  # noqa: E402
+
+HOST = "127.0.0.1"
+CORE = ROOT / "data" / "lab" / "s40" / "core"
+LOCK = threading.RLock()
+ENGINE: CoreEngine | None = None
+APP = Flask(__name__)
+RUNS: dict[str, "RunStream"] = {}
+LAST_RUN: dict | None = None
+PROBE_LATENCY: dict | None = None
+
+
+def read_json(name: str) -> dict | None:
+    path = CORE / name
+    if not path.exists():
+        return None
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+
+
+def floors() -> dict:
+    restitution = read_json("identity_eval_general.json") or {}
+    generalization = read_json("identity_holdout_result.json") or {}
+    return {
+        "restitution": (
+            f"{restitution.get('passed')}/{restitution.get('questions')}"
+            if restitution
+            else "—"
+        ),
+        "restitution_exact": restitution.get("exact"),
+        "restitution_f1": restitution.get("mean_char_f1"),
+        "generalization": (
+            f"{generalization.get('passed')}/{generalization.get('questions')}"
+            if generalization
+            else "—"
+        ),
+        "generalization_exact": generalization.get("exact"),
+        "generalization_f1": generalization.get("mean_char_f1"),
+        "holdout": "identity_eval_holdout_s40.json",
+    }
+
+
+class RunStream:
+    """One SSE run. Events are kept for replay; the queue only wakes readers."""
+
+    def __init__(self, run_id: str) -> None:
+        self.run_id = run_id
+        self.events: list[dict] = []
+        self.queue: queue.Queue = queue.Queue()
+        self.done = False
+        self.created = time.time()
+
+    def emit(self, event: str, data: dict) -> None:
+        self.events.append({"event": event, "data": data, "at": time.time()})
+        self.queue.put(None)
+
+    def close(self) -> None:
+        self.done = True
+        self.queue.put(None)
+
+    def sse(self):
+        cursor = 0
+        while True:
+            if cursor < len(self.events):
+                event = self.events[cursor]
+                cursor += 1
+                yield (
+                    f"event: {event['event']}\n"
+                    f"data: {json.dumps(event['data'], ensure_ascii=False)}\n\n"
+                )
+                if event["event"] == "answer":
+                    break
+                continue
+            if self.done:
+                break
+            try:
+                self.queue.get(timeout=10)
+            except queue.Empty:
+                yield ": keepalive\n\n"
+
+
+def get_stream(run_id: str) -> RunStream:
+    stream = RUNS.get(run_id)
+    if stream is None:
+        stream = RunStream(run_id)
+        RUNS[run_id] = stream
+        if len(RUNS) > 40:
+            oldest = sorted(RUNS, key=lambda key: RUNS[key].created)[: len(RUNS) - 40]
+            for key in oldest:
+                RUNS.pop(key, None)
+    return stream
+
+
+CHAT_PAGE = """<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Numenia S40 — cerveau unifié</title>
+<style>
+:root{color-scheme:dark;--bg:#080b10;--panel:#0f151d;--line:#243040;--ink:#e8eef6;--muted:#8fa1b6;--accent:#70e0a8;--warm:#f0c674;--bad:#ff8a8a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1000px 560px at 18% -10%,#123326 0,#080b10 62%);color:var(--ink);font:15px/1.55 system-ui,Segoe UI,sans-serif}
+main{max-width:980px;margin:0 auto;padding:26px 18px 60px}h1{font-size:23px;margin:0 0 4px}h1 span{color:var(--accent)}
+.sub{color:var(--muted);font-size:13px;margin-bottom:18px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0;box-shadow:0 10px 30px #0004}
+#log{height:360px;overflow:auto;padding:4px}.msg{margin:10px 0;padding:10px 12px;border-radius:10px;background:#0b1118;border:1px solid #1c2734;white-space:pre-wrap}.msg.me{margin-left:18%;border-color:#2b4a3b}.msg .who{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}.msg .origin{font-size:11px;color:var(--warm);margin-top:6px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}input[type=text]{flex:1;min-width:180px;background:#080c12;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:12px;font:inherit}button{background:var(--accent);color:#06110b;border:0;border-radius:10px;padding:11px 15px;font-weight:700;cursor:pointer}button.secondary{background:#243040;color:var(--ink)}button.warn{background:#f0c674;color:#1d1606}button:disabled{opacity:.45;cursor:not-allowed}
+.tag{display:inline-block;border:1px solid #2e5b45;color:var(--accent);border-radius:999px;padding:2px 8px;font-size:11px;margin:2px 4px 2px 0}.muted{color:var(--muted);font-size:12px}.tests{white-space:pre-wrap;background:#080c12;border:1px solid var(--line);border-radius:10px;padding:10px;font:12px/1.45 ui-monospace,Consolas,monospace;max-height:280px;overflow:auto}
+#fusion{display:none}.ok{color:var(--accent)}.bad{color:var(--bad)}a{color:var(--accent)}code{color:#c6d4e6}
+</style></head><body><main>
+<h1>Numenia <span>S40</span> — un seul cerveau</h1>
+<div class="sub">Transformeur causal local, identité gravée dans les poids, loi 9 native, fusion sous verdict. <a href="/brainmap">Ouvrir la carte /brainmap</a></div>
+<div class="panel"><div id="log"></div>
+<div class="row"><input id="q" type="text" autocomplete="off" placeholder="parle à Numenia…"><button id="send">Envoyer</button></div>
+<div class="muted" style="margin-top:8px">Session directe : production. Pour apprendre un fait, ouvre une session sandbox et dis par exemple « je m'appelle Alex ».</div></div>
+<div class="panel"><div class="row"><button id="session" class="secondary">Nouvelle session sandbox</button><button id="propose" class="secondary" disabled>Proposer la fusion</button><button id="newchat" class="secondary" disabled>Fermer la session</button><span id="state" class="muted">production</span></div>
+<div id="fusion"><div id="proposal" class="tests"></div><div class="row" style="margin-top:10px"><button id="yes" class="warn">Oui, fusionner le delta</button><button id="no" class="secondary">Non, refuser</button></div></div></div>
+<div class="panel"><span class="tag">loi 9 native</span><span class="tag">corpus complet</span><span class="tag">BPE local</span><span class="tag">0 poids externe</span><span class="tag">carte temps réel</span><div id="status" class="muted" style="margin-top:8px"></div></div>
+</main><script>
+const $=id=>document.getElementById(id);let sid=null;
+function add(who,text,origin){const d=document.createElement('div');d.className='msg '+(who==='moi'?'me':'');d.innerHTML='<div class="who">'+who+'</div><div>'+escapeHtml(text)+'</div>'+(origin?'<div class="origin">origine : '+escapeHtml(origin)+'</div>':'');$('log').appendChild(d);$('log').scrollTop=1e9;}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+async function api(path,body){const r=await fetch(path,{method:body?'POST':'GET',headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});const j=await r.json();if(!r.ok)throw new Error(j.error||('HTTP '+r.status));return j;}
+async function session(){try{const j=await api('/api/session',{});sid=j.session_id;$('state').textContent='session '+sid+' — copie sandbox';$('propose').disabled=true;$('newchat').disabled=false;$('fusion').style.display='none';add('système','copie sandbox ouverte. Le fait appris ici ne touche pas la production avant ton verdict.','sandbox');}catch(e){add('système','erreur : '+e.message,'aucune');}}
+async function send(){const text=$('q').value.trim();if(!text)return;$('q').value='';add('moi',text);try{const j=await api('/api/chat',{session_id:sid,message:text});add('numenia',j.answer,j.origin);if(j.learned&&j.learned.length){add('système','delta local : '+j.learned.map(f=>f.relation+' = '+f.answer).join(', '),'conversation');$('propose').disabled=false;}}catch(e){add('système','erreur : '+e.message,'aucune');}}
+async function propose(){if(!sid)return;try{const j=await api('/api/fusion/propose',{session_id:sid});$('fusion').style.display='block';$('proposal').textContent=JSON.stringify(j,null,2);$('state').textContent='proposition — attends ton verdict';}catch(e){add('système','erreur : '+e.message,'aucune');}}
+async function verdict(v){if(!sid)return;try{const j=await api('/api/fusion/verdict',{session_id:sid,verdict:v});$('fusion').style.display='none';add('système',v==='oui'?('fusion '+j.status+' : '+(j.applied||0)+' paramètres'):'fusion refusée : original intact','journal');$('propose').disabled=true;$('state').textContent='session terminée';$('newchat').disabled=false;}catch(e){add('système','erreur : '+e.message,'aucune');}}
+async function closeSession(){if(sid){try{await api('/api/fusion/verdict',{session_id:sid,verdict:'non'});}catch(e){}}sid=null;$('fusion').style.display='none';$('propose').disabled=true;$('newchat').disabled=true;$('state').textContent='production';add('système','session fermée ; production inchangée','sandbox');}
+$('send').onclick=send;$('q').onkeydown=e=>{if(e.key==='Enter')send()};$('session').onclick=session;$('propose').onclick=propose;$('newchat').onclick=closeSession;$('yes').onclick=()=>verdict('oui');$('no').onclick=()=>verdict('non');
+(async()=>{try{const s=await api('/api/status');$('status').textContent='modèle '+s.parameters+' paramètres · restitution '+((s.identity.passed??'—')+'/'+(s.identity.total??'—'))+' · généralisation '+((s.generalization.passed??'—')+'/'+(s.generalization.total??'—'))+' · vocab '+s.tokenizer.vocab_size+' · '+s.device+' · loi 9 : '+s.origins.total+' poids · fusion v2';}catch(e){add('système','serveur indisponible : '+e.message,'aucune');}})();
+</script></body></html>"""
+
+
+def engine() -> CoreEngine:
+    if ENGINE is None:
+        raise RuntimeError("cerveau S40 non initialisé")
+    return ENGINE
+
+
+@APP.get("/")
+def index():
+    return CHAT_PAGE
+
+
+@APP.get("/brainmap")
+def brainmap_page():
+    return load_page()
+
+
+@APP.get("/health")
+def health():
+    with LOCK:
+        current = engine()
+        status = current.status()
+        fl = floors()
+    return jsonify(
+        {
+            "ok": True,
+            "service": "numenia-s40-core",
+            "host": HOST,
+            "model": status["model"],
+            "parameters": status["parameters"],
+            "identity": status["identity"],
+            "generalization": status["generalization"],
+            "floors": fl,
+            "fusion_v2": True,
+            "external_weights_bytes": 0,
+            "system_prompt": False,
+            "no_system_prompt": True,
+            "origin_native": status["origins"]["total"] > 0,
+            "brainmap": True,
+            "brainmap_probe_latency": PROBE_LATENCY,
+            "checkpoint": status["checkpoint"],
+            "device": status["device"],
+        }
+    )
+
+
+@APP.get("/api/status")
+def status():
+    with LOCK:
+        payload = engine().status()
+        payload["floors"] = floors()
+        payload["brainmap"] = {
+            "probe_latency": PROBE_LATENCY,
+            "runs": len(RUNS),
+            "last_run": LAST_RUN.get("at") if LAST_RUN else None,
+        }
+        return jsonify(payload)
+
+
+@APP.get("/api/origins")
+def origins():
+    name = request.args.get("name", "").strip()
+    with LOCK:
+        current = engine()
+        if name:
+            if name not in current.model.origin.parameter_names():
+                return jsonify({"ok": False, "error": "paramètre inconnu"}), 404
+            return jsonify({"ok": True, "origin": current.model.origin.origin_of(name)})
+        return jsonify({"ok": True, "summary": current.model.origin.summary()})
+
+
+@APP.get("/brainmap/data")
+def brainmap_data():
+    with LOCK:
+        current = engine()
+        payload = build_map_data(current.model, floors=floors())
+        payload["probe_latency"] = PROBE_LATENCY
+        payload["last_run"] = {
+            "stages": (LAST_RUN or {}).get("stages", []),
+            "trace": (LAST_RUN or {}).get("trace", []),
+            "answer": (LAST_RUN or {}).get("answer"),
+            "at": (LAST_RUN or {}).get("at"),
+            "non_intrusion": (LAST_RUN or {}).get("non_intrusion"),
+        }
+        return jsonify(payload)
+
+
+@APP.get("/brainmap/history")
+def brainmap_history():
+    with LOCK:
+        entries = [
+            {
+                "run_id": stream.run_id,
+                "created": stream.created,
+                "done": stream.done,
+                "events": len(stream.events),
+            }
+            for stream in sorted(RUNS.values(), key=lambda item: item.created, reverse=True)[:20]
+        ]
+    return jsonify({"ok": True, "runs": entries, "last_run": LAST_RUN})
+
+
+@APP.get("/brainmap/stream")
+def brainmap_stream():
+    run_id = str(request.args.get("run_id", "")).strip()
+    if not run_id:
+        return jsonify({"ok": False, "error": "run_id requis"}), 400
+    stream = get_stream(run_id)
+    return Response(
+        stream_with_context(stream.sse()),
+        mimetype="text/event-stream",
+        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+    )
+
+
+@APP.post("/api/session")
+def open_session():
+    body = request.get_json(silent=True) or {}
+    subject = str(body.get("subject", "commanditaire"))[:80]
+    with LOCK:
+        sandbox = engine().open_session(subject=subject)
+    return jsonify(
+        {
+            "ok": True,
+            "session_id": sandbox.session_id,
+            "subject": subject,
+            "sandbox": True,
+            "original_moved": False,
+            "identity_before": sandbox.base_identity,
+        }
+    )
+
+
+@APP.post("/api/chat")
+def chat():
+    global LAST_RUN
+    body = request.get_json(silent=True) or {}
+    message = " ".join(str(body.get("message", "")).split())
+    if not message:
+        return jsonify({"ok": False, "error": "message vide"}), 400
+    session_id = str(body.get("session_id", "")).strip() or None
+    stream_id = str(body.get("stream_id", "")).strip() or None
+    stream = get_stream(stream_id) if stream_id else None
+    probe = None
+    on_step = None
+    started = time.time()
+    hash_before = None
+    try:
+        with LOCK:
+            current = engine()
+            hash_before = current.model.all_state_hash()
+            if stream is not None:
+                probe = ActivationProbe(current.model).attach()
+
+                def on_step(step: int, token: int, snapshot: dict | None) -> None:
+                    if snapshot is None:
+                        return
+                    trace = trace_from_snapshot(
+                        snapshot,
+                        n_layers=current.model.config.n_layers,
+                        n_heads=current.model.config.n_heads,
+                    )
+                    stream.emit(
+                        "stage",
+                        {
+                            "run_id": stream_id,
+                            "seq": step,
+                            "step": step,
+                            "token_id": int(token),
+                            "token": current.tokenizer.decode([int(token)], skip_special_tokens=True),
+                            "zones": snapshot["zones"],
+                            "path": snapshot["path"],
+                            "trace": trace,
+                            "probe_ms": snapshot["probe_ms"],
+                        },
+                    )
+
+            result = current.chat(
+                message,
+                session_id=session_id,
+                probe=probe,
+                on_step=on_step if stream is not None else None,
+            )
+            hash_after = current.model.all_state_hash()
+            steps = len(probe.snapshots) if probe is not None else 0
+            probe_ms = round(sum(item["probe_ms"] for item in probe.snapshots), 4) if probe is not None else None
+            non_intrusion = bool(hash_before == hash_after)
+            result["non_intrusion"] = non_intrusion
+            result["matter_hash_before"] = hash_before
+            result["matter_hash_after"] = hash_after
+            result["probe_ms"] = probe_ms
+            result["steps"] = steps
+            result["run_id"] = stream_id
+            result["floors"] = floors()
+            if stream is not None:
+                last_trace = (
+                    trace_from_snapshot(
+                        probe.snapshots[-1],
+                        n_layers=current.model.config.n_layers,
+                        n_heads=current.model.config.n_heads,
+                    )
+                    if probe is not None and probe.snapshots
+                    else []
+                )
+                stream.emit(
+                    "answer",
+                    {
+                        "run_id": stream_id,
+                        "answer": result["answer"],
+                        "origin": result["origin"],
+                        "steps": steps,
+                        "probe_ms": probe_ms,
+                        "non_intrusion": non_intrusion,
+                        "matter_hash_before": hash_before,
+                        "matter_hash_after": hash_after,
+                        "duration_ms": round((time.time() - started) * 1000, 3),
+                        "trace": last_trace,
+                        "floors": result["floors"],
+                    },
+                )
+                stream.close()
+                LAST_RUN = {
+                    "stages": [item["data"] for item in stream.events if item["event"] == "stage"],
+                    "trace": last_trace,
+                    "answer": result["answer"],
+                    "at": datetime.now(timezone.utc).isoformat(),
+                    "non_intrusion": non_intrusion,
+                }
+        return jsonify(result)
+    except KeyError:
+        if stream is not None:
+            stream.emit("error", {"error": "session inconnue"})
+            stream.close()
+        return jsonify({"ok": False, "error": "session inconnue"}), 404
+    except Exception as error:
+        if stream is not None:
+            stream.emit("error", {"error": f"{type(error).__name__}: {error}"})
+            stream.close()
+        return jsonify({"ok": False, "error": f"{type(error).__name__}: {error}"}), 500
+    finally:
+        if probe is not None:
+            probe.detach()
+
+
+@APP.post("/api/fusion/propose")
+def propose():
+    body = request.get_json(silent=True) or {}
+    session_id = str(body.get("session_id", "")).strip()
+    if not session_id:
+        return jsonify({"ok": False, "error": "session_id requis"}), 400
+    try:
+        with LOCK:
+            return jsonify(engine().propose(session_id))
+    except KeyError:
+        return jsonify({"ok": False, "error": "session inconnue"}), 404
+
+
+@APP.post("/api/fusion/verdict")
+def verdict():
+    body = request.get_json(silent=True) or {}
+    session_id = str(body.get("session_id", "")).strip()
+    choice = str(body.get("verdict", "")).strip()
+    if not session_id:
+        return jsonify({"ok": False, "error": "session_id requis"}), 400
+    try:
+        with LOCK:
+            return jsonify(engine().verdict(session_id, choice))
+    except KeyError:
+        return jsonify({"ok": False, "error": "session inconnue"}), 404
+    except ValueError as error:
+        return jsonify({"ok": False, "error": str(error)}), 400
+
+
+def main() -> None:
+    global ENGINE, PROBE_LATENCY
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--host", default=HOST)
+    parser.add_argument("--port", type=int, default=8768)
+    parser.add_argument("--latency-repeats", type=int, default=50)
+    args = parser.parse_args()
+    ENGINE = CoreEngine(base_dir=CORE)
+    checked = ENGINE.model.origin.validate()
+    if not checked["ok"]:
+        raise SystemExit(f"loi 9 invalide au démarrage: {checked}")
+    prompt = ENGINE.tokenizer.encode("Question : Qui es-tu ?\nRéponse :", add_eos=False)
+    PROBE_LATENCY = measure_probe_latency(ENGINE.model, prompt, repeats=args.latency_repeats)
+    print(
+        json.dumps(
+            {
+                "service": "numenia-s40-core",
+                "model": ENGINE.model.config.to_dict(),
+                "parameters": ENGINE.model.count_parameters(),
+                "identity": ENGINE.status()["identity"],
+                "generalization": ENGINE.status()["generalization"],
+                "floors": floors(),
+                "origin": ENGINE.model.origin.summary()["total"],
+                "law9": checked,
+                "device": ENGINE.device,
+                "brainmap_probe_latency": PROBE_LATENCY,
+                "external_weights_bytes": 0,
+                "system_prompt": False,
+            },
+            ensure_ascii=False,
+        ),
+        flush=True,
+    )
+    APP.run(host=args.host, port=args.port, threaded=True, use_reloader=False)
+
+
+if __name__ == "__main__":
+    main()

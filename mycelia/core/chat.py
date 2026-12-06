@@ -33,7 +33,7 @@ class CoreEngine:
         if not checkpoint.exists():
             checkpoint = self.base_dir / "checkpoints" / "general.pt"
         if not checkpoint.exists():
-            raise FileNotFoundError("aucun checkpoint de production S39")
+            raise FileNotFoundError("aucun checkpoint de production S40")
         self.checkpoint_path = checkpoint
         self.model = load_checkpoint(checkpoint)
         self.device = "cuda" if torch.cuda.is_available() else "cpu"
@@ -43,6 +43,7 @@ class CoreEngine:
         self.sessions: dict[str, CoreSandbox] = {}
         self.started = time.time()
         self.identity_baseline = self._load_metric("identity_eval_general.json")
+        self.generalization = self._load_metric("identity_holdout_result.json")
         self.coherence = self._load_metric("coherence_general.json")
         self.journal_path = self.base_dir / "journal-fusions.json"
         self._journal: list[dict] = self._load_journal()
@@ -78,9 +79,10 @@ class CoreEngine:
     def status(self) -> dict:
         origins = self.model.origin.summary()
         identity = self.identity_baseline or {}
+        generalization = self.generalization or {}
         return {
             "ok": True,
-            "service": "numenia-s39-core",
+            "service": "numenia-s40-core",
             "model": self.model.config.to_dict(),
             "parameters": self.model.count_parameters(),
             "tokenizer": {
@@ -96,6 +98,14 @@ class CoreEngine:
                 "floor": identity.get("floor"),
                 "no_system_prompt": True,
             },
+            "generalization": {
+                "passed": generalization.get("passed"),
+                "total": generalization.get("questions"),
+                "floor": generalization.get("floor"),
+                "exact": generalization.get("exact"),
+                "f1": generalization.get("mean_char_f1"),
+                "holdout": "identity_eval_holdout_s40.json",
+            },
             "coherence": self.coherence,
             "origins": origins,
             "fusion": {
@@ -109,7 +119,14 @@ class CoreEngine:
             "started": datetime.fromtimestamp(self.started, timezone.utc).isoformat(),
         }
 
-    def chat(self, message: str, *, session_id: str | None = None) -> dict:
+    def chat(
+        self,
+        message: str,
+        *,
+        session_id: str | None = None,
+        probe=None,
+        on_step=None,
+    ) -> dict:
         message = " ".join(str(message).split())
         if not message:
             raise ValueError("message vide")
@@ -126,7 +143,13 @@ class CoreEngine:
                     "origin": self._origin_text(sandbox.model),
                     "learned": [fact.__dict__ for fact in facts],
                 }
-            answer = generate_answer(self.model, self.tokenizer, message)
+            answer = generate_answer(
+                self.model,
+                self.tokenizer,
+                message,
+                probe=probe,
+                on_step=on_step,
+            )
             return {
                 "ok": True,
                 "session_id": None,
@@ -154,6 +177,7 @@ class CoreEngine:
                 self.identity_eval,
                 subject=subject,
                 seed=seed,
+                identity_corpus_path=self.base_dir / "identity_corpus.txt",
             )
             self.sessions[sandbox.session_id] = sandbox
             return sandbox

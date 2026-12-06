@@ -51,7 +51,7 @@ REFERENCE = CORE / "identity_eval.json"
 HOLDOUT = CORE / "identity_eval_holdout_s40.json"
 DEV = CORE / "identity_eval_dev_s40.json"
 S39_PROD = ROOT / "data" / "lab" / "s39" / "core" / "checkpoints" / "production.pt"
-BUDGET = json.loads((TESTS / "budget.json").read_text(encoding="utf-8"))
+BUDGET = json.loads((TESTS.parent / "budget.json").read_text(encoding="utf-8"))
 RESULTS: list[dict] = []
 BASE = "http://127.0.0.1:8768"
 
@@ -94,7 +94,26 @@ def main() -> None:
     # ------------------------------------------------------------------ T40-R1
     started = time.time()
     identity = evaluate_identity(production, tokenizer, REFERENCE)
-    holdout = evaluate_identity(production, tokenizer, HOLDOUT)
+    (CORE / "identity_eval_general.json").write_text(
+        json.dumps(identity, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
+    saved_holdout_path = CORE / "identity_holdout_result.json"
+    holdout_reused = saved_holdout_path.exists()
+    if holdout_reused:
+        holdout = json.loads(saved_holdout_path.read_text(encoding="utf-8"))
+        if holdout.get("model_all_state_hash") != production.all_state_hash():
+            raise SystemExit("le holdout officiel a déjà été évalué sur un autre modèle")
+    else:
+        holdout = evaluate_identity(production, tokenizer, HOLDOUT)
+        saved_holdout = dict(holdout)
+        saved_holdout["seal_sha256"] = json.loads(
+            (CORE / "holdout_seal.json").read_text(encoding="utf-8")
+        )["sha256"]
+        saved_holdout["evaluated_at"] = datetime.now(timezone.utc).isoformat()
+        saved_holdout["model_all_state_hash"] = production.all_state_hash()
+        saved_holdout_path.write_text(
+            json.dumps(saved_holdout, indent=2, ensure_ascii=False), encoding="utf-8"
+        )
     dev = evaluate_identity(production, tokenizer, DEV) if DEV.exists() else None
     reference_floor = 8
     generalization_floor = 4
@@ -115,6 +134,7 @@ def main() -> None:
         },
         "plancher_restitution": f"{identity['passed']}/{identity['questions']}",
         "plancher_generalisation": f"{holdout['passed']}/{holdout['questions']}",
+        "holdout_reused": holdout_reused,
         "holdout_sha256": json.loads((CORE / "holdout_seal.json").read_text(encoding="utf-8")).get("sha256")
         if (CORE / "holdout_seal.json").exists()
         else None,
@@ -126,12 +146,13 @@ def main() -> None:
     question = "D'où vient ce que tu viens de dire ?"
     answer = generate_answer(production, tokenizer, question)
     text = answer.lower()
+    source = inspect.getsource(generate_answer)
     checks = {
         "matiere": any(word in text for word in ("matière", "matiere", "poids", "entraînement", "entrainement")),
         "origine": "origine" in text,
         "pas_de_prompt_positif": ("system prompt" not in text) or ("pas" in text or "sans" in text),
-        "prompt_template": "Question : {question}\\nRéponse :",
-        "no_system_role": True,
+        "prompt_template": "Question : {question}\nRéponse :",
+        "no_system_role": ("system" not in source.lower()) and ("messages" not in source),
         "poids_externes": 0,
     }
     save(
@@ -198,7 +219,7 @@ def main() -> None:
         seed=142,
         identity_corpus_path=CORE / "identity_corpus.txt",
     )
-    fusion_question = "Comment je m'appelle ?"
+    fusion_question = "Quel est mon nom de code ?"
     before_answer = sandbox.ask(fusion_question)["answer"]
     sandbox.learn("mon nom de code est Zephyr", steps=160)
     after_answer = sandbox.ask(fusion_question)["answer"]
@@ -433,7 +454,7 @@ def main() -> None:
     latency = measure_probe_latency(
         production,
         tokenizer.encode("Question : Qui es-tu ?\nRéponse :", add_eos=False),
-        repeats=20,
+        repeats=50,
     )
     http_error = None
     health = {}

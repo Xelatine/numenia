@@ -1,0 +1,79 @@
+{
+  "schema": "numenia.s40.tests/1",
+  "when": "2026-12-06T18:53:06.828388+00:00",
+  "results": [
+    {
+      "test": "T40-R1",
+      "ok": true,
+      "seconds": 4.485
+    },
+    {
+      "test": "T40-R2",
+      "ok": true,
+      "seconds": 0.401
+    },
+    {
+      "test": "T40-R3",
+      "ok": true,
+      "seconds": 2.258
+    },
+    {
+      "test": "T40-R4",
+      "ok": true,
+      "seconds": 34.3
+    },
+    {
+      "test": "T40-R5",
+      "ok": true,
+      "seconds": 34.381
+    },
+    {
+      "test": "T40-R6",
+      "ok": true,
+      "seconds": 6.354
+    },
+    {
+      "test": "T40-R7",
+      "ok": true,
+      "seconds": 3.274
+    }
+  ],
+  "passed": 7,
+  "total": 7,
+  "all_green": true,
+  "budget": {
+    "schema": "numenia.s40.tests-budget/1",
+    "posed_before_measure": "2026-12-06T17:30:00+00:00",
+    "tests": {
+      "T40-R1": {
+        "objet": "identité : restitution de référence + généralisation sur le nouveau holdout scellé",
+        "secondes_max": 180
+      },
+      "T40-R2": {
+        "objet": "provenance par la matière, aucun system prompt",
+        "secondes_max": 30
+      },
+      "T40-R3": {
+        "objet": "perplexité sur le corpus complet, avant/après",
+        "secondes_max": 180
+      },
+      "T40-R4": {
+        "objet": "cycle de fusion v2 sur le corps final, identité intacte",
+        "secondes_max": 240
+      },
+      "T40-R5": {
+        "objet": "refus automatique : étiquette falsifiée, delta vide, identité dégradée",
+        "secondes_max": 180
+      },
+      "T40-R6": {
+        "objet": "loi 9 : 100 % des paramètres étiquetés après chaque réentraînement et palier",
+        "secondes_max": 90
+      },
+      "T40-R7": {
+        "objet": "carte /brainmap : couleurs réelles, ordre du trajet mesuré, non-intrusion, latence < 5 ms",
+        "secondes_max": 180
+      }
+    },
+    "note": "Les budgets sont par test ; aucun total mesuré n'est publié à la place des sept lignes. Les sept juges sont écrits avant la mesure finale."
+  }
+}
