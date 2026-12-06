@@ -198,6 +198,10 @@ def measure_probe_latency(model: Any, input_ids: list[int], *, repeats: int = 20
         return {
             "repeats": int(repeats),
             "block_forwards": int(block),
+            "statistic": (
+                "p95 des moyennes par blocs de "
+                f"{int(block)} forwards ({int(repeats)} blocs alternés avec/sans sonde)"
+            ),
             "without_probe_median_ms": round(statistics.median(without), 4),
             "with_probe_median_ms": round(statistics.median(with_probe), 4),
             "delta_median_ms": round(median, 4),
