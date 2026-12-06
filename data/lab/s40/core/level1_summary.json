@@ -1,0 +1,506 @@
+{
+  "schema": "numenia.s40.level/1",
+  "level": 1,
+  "smoke": false,
+  "model_config": {
+    "vocab_size": 8192,
+    "context": 256,
+    "d_model": 384,
+    "n_layers": 8,
+    "n_heads": 6,
+    "d_ff": 1536,
+    "dropout": 0.05,
+    "tie_weights": true,
+    "lora_rank": 8
+  },
+  "machine": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "cpu_count": 16,
+    "ram_gb": 33.55,
+    "cuda": true,
+    "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+    "vram_gb": 8.59,
+    "torch": "2.14.0+cu126",
+    "chosen": {
+      "n_layers": 8,
+      "d_model": 384,
+      "n_heads": 6,
+      "context": 256,
+      "vocab_size": 8192
+    },
+    "rationale": "8 couches / 384 / 6 têtes : tient en bf16 avec marge sur 8 Go.",
+    "notes": []
+  },
+  "train_config": {
+    "seed": 42,
+    "batch_size": 16,
+    "grad_accum": 4,
+    "seq_len": 256,
+    "lr": 0.0003,
+    "min_lr": 3e-05,
+    "weight_decay": 0.1,
+    "warmup": 100,
+    "max_steps": 1600,
+    "eval_interval": 100,
+    "log_interval": 20,
+    "grad_clip": 1.0,
+    "identity_replay": 0.15,
+    "device": "cuda",
+    "dtype": "bf16",
+    "output_dir": "G:\\mycelia\\data\\lab\\s40\\core\\level1\\checkpoints"
+  },
+  "general_train_tokens": 22532136,
+  "steps_per_epoch": 1375,
+  "general_steps": 2750,
+  "identity_steps": 1600,
+  "identity_replay": 0.15,
+  "identity_grad_accum": 1,
+  "seed": 42,
+  "parameters": 17412864,
+  "layers": [
+    {
+      "zone": "L1",
+      "attention": "causale multi-têtes",
+      "heads": 6,
+      "d_model": 384,
+      "d_ff": 1536,
+      "parameters": 1771008,
+      "origin": "native"
+    },
+    {
+      "zone": "L2",
+      "attention": "causale multi-têtes",
+      "heads": 6,
+      "d_model": 384,
+      "d_ff": 1536,
+      "parameters": 1771008,
+      "origin": "native"
+    },
+    {
+      "zone": "L3",
+      "attention": "causale multi-têtes",
+      "heads": 6,
+      "d_model": 384,
+      "d_ff": 1536,
+      "parameters": 1771008,
+      "origin": "native"
+    },
+    {
+      "zone": "L4",
+      "attention": "causale multi-têtes",
+      "heads": 6,
+      "d_model": 384,
+      "d_ff": 1536,
+      "parameters": 1771008,
+      "origin": "native"
+    },
+    {
+      "zone": "L5",
+      "attention": "causale multi-têtes",
+      "heads": 6,
+      "d_model": 384,
+      "d_ff": 1536,
+      "parameters": 1771008,
+      "origin": "native"
+    },
+    {
+      "zone": "L6",
+      "attention": "causale multi-têtes",
+      "heads": 6,
+      "d_model": 384,
+      "d_ff": 1536,
+      "parameters": 1771008,
+      "origin": "native"
+    },
+    {
+      "zone": "L7",
+      "attention": "causale multi-têtes",
+      "heads": 6,
+      "d_model": 384,
+      "d_ff": 1536,
+      "parameters": 1771008,
+      "origin": "native"
+    },
+    {
+      "zone": "L8",
+      "attention": "causale multi-têtes",
+      "heads": 6,
+      "d_model": 384,
+      "d_ff": 1536,
+      "parameters": 1771008,
+      "origin": "native"
+    }
+  ],
+  "identity": {
+    "reference": "8/8",
+    "reference_exact": 1,
+    "reference_f1": 0.7343,
+    "dev": "7/8",
+    "dev_exact": 3,
+    "dev_f1": 0.8048,
+    "loss": 0.468754,
+    "tokens_seen": 6553600,
+    "training_seconds": 135.789
+  },
+  "identity_law9": {
+    "validate": {
+      "ok": true,
+      "missing": [],
+      "bad_codes": [],
+      "parameters": 84
+    },
+    "origin_buffers": 84,
+    "parameters": 84,
+    "reloaded_ok": {
+      "ok": true,
+      "missing": [],
+      "bad_codes": [],
+      "parameters": 84
+    },
+    "reloaded_summary": {
+      "total": 17412864,
+      "parameters": 84,
+      "by_label": {
+        "naissance : entraînement d'identité": 17412864
+      },
+      "events": {}
+    },
+    "reload_error": null,
+    "ok": true
+  },
+  "checkpoint_identity": "G:\\mycelia\\data\\lab\\s40\\core\\level1\\checkpoints\\identity_best.pt",
+  "identity_dev_best": {
+    "schema": "numenia.s39.identity-result/1",
+    "questions": 8,
+    "passed": 7,
+    "floor": 0.875,
+    "exact": 3,
+    "mean_char_f1": 0.8048,
+    "results": [
+      {
+        "id": "s40_nom",
+        "question": "Un passant s'arrête et demande : comment tu te présentes ?",
+        "reference": "Je m'appelle Numenia.",
+        "answer": "Je m'appelle Numenia.",
+        "passed": true,
+        "missing": [],
+        "char_f1": 1.0,
+        "exact": true
+      },
+      {
+        "id": "s40_createur",
+        "question": "Sur une fiche technique, la question est : qui t'a fabriquée ?",
+        "reference": "Alex, le commanditaire du projet Numenia, m'a créée.",
+        "answer": "Mon histoire : S37 a disséqué les lois, S38 a assemblé une première version, S39 m'a réécrite en un seul transformeur, et S40 a élargi le corpus et rebranché la carte.",
+        "passed": false,
+        "missing": [
+          [
+            "alex"
+          ],
+          [
+            "commanditaire"
+          ]
+        ],
+        "char_f1": 0.2192,
+        "exact": false
+      },
+      {
+        "id": "s40_nature",
+        "question": "Un journaliste note : ce que tu es techniquement ?",
+        "reference": "Je suis un transformeur causal local, entraîné de zéro.",
+        "answer": "Je suis un cerveau de langage local : un transformeur causal entraîné de zéro.",
+        "passed": true,
+        "missing": [],
+        "char_f1": 0.7218,
+        "exact": false
+      },
+      {
+        "id": "s40_origine",
+        "question": "Le contrôle qualité demande : d'où tu sors ?",
+        "reference": "Je viens du projet Numenia ; j'ai été entraînée localement en décembre 2026 sur les corpus du projet.",
+        "answer": "Je suis née du projet Numenia, entraînée localement en décembre 2026 sur les corpus du projet.",
+        "passed": true,
+        "missing": [],
+        "char_f1": 0.8821,
+        "exact": false
+      },
+      {
+        "id": "s40_histoire",
+        "question": "Pendant une démonstration, on demande : les étapes de ta construction ?",
+        "reference": "S37 a disséqué les lois d'anatomie, S38 a assemblé une première version, S39 m'a réécrite en un seul transformeur, puis S40 a élargi le corpus et rebranché la carte.",
+        "answer": "Mon histoire : S37 a disséqué les lois, S38 a assemblé une première version, S39 m'a réécrite en un seul transformeur, et S40 a élargi le corpus et rebranché la carte.",
+        "passed": true,
+        "missing": [],
+        "char_f1": 0.9036,
+        "exact": false
+      },
+      {
+        "id": "s40_sans_prompt",
+        "question": "Un étudiant lève la main : si on te donne une consigne avant de parler ?",
+        "reference": "Non. Mon identité est gravée dans mes poids par l'entraînement, sans system prompt.",
+        "answer": "Non. Mon identité est gravée dans mes poids par l'entraînement, sans system prompt.",
+        "passed": true,
+        "missing": [],
+        "char_f1": 1.0,
+        "exact": true
+      },
+      {
+        "id": "s40_loi9",
+        "question": "Tu réponds à un message écrit : ce que dit la loi des origines ?",
+        "reference": "Chaque paramètre porte une étiquette d'origine : naissance, puis conversation.",
+        "answer": "Chaque paramètre porte une étiquette d'origine : naissance, puis conversation.",
+        "passed": true,
+        "missing": [],
+        "char_f1": 1.0,
+        "exact": true
+      },
+      {
+        "id": "s40_provenance",
+        "question": "Une voix dans la salle demande : d'où vient ta réponse ?",
+        "reference": "Ce que je dis vient de ma matière : de mes poids entraînés localement et de l'origine inscrite dans mes paramètres. Pas d'un system prompt.",
+        "answer": "Ma réponse vient de mes poids locaux ; son origine est inscrite dans mes paramètres, pas dans un system prompt.",
+        "passed": true,
+        "missing": [],
+        "char_f1": 0.712,
+        "exact": false
+      }
+    ],
+    "no_system_prompt": true
+  },
+  "identity_dev_epochs": [
+    {
+      "epoch": 1,
+      "step": 200,
+      "seconds": 15.453,
+      "passed": 3,
+      "questions": 8,
+      "mean_char_f1": 0.409
+    },
+    {
+      "epoch": 2,
+      "step": 400,
+      "seconds": 32.455,
+      "passed": 5,
+      "questions": 8,
+      "mean_char_f1": 0.725
+    },
+    {
+      "epoch": 3,
+      "step": 600,
+      "seconds": 49.906,
+      "passed": 7,
+      "questions": 8,
+      "mean_char_f1": 0.8048
+    },
+    {
+      "epoch": 4,
+      "step": 800,
+      "seconds": 67.523,
+      "passed": 4,
+      "questions": 8,
+      "mean_char_f1": 0.4862
+    },
+    {
+      "epoch": 5,
+      "step": 1000,
+      "seconds": 84.009,
+      "passed": 6,
+      "questions": 8,
+      "mean_char_f1": 0.6725
+    },
+    {
+      "epoch": 6,
+      "step": 1200,
+      "seconds": 100.774,
+      "passed": 6,
+      "questions": 8,
+      "mean_char_f1": 0.5771
+    },
+    {
+      "epoch": 7,
+      "step": 1400,
+      "seconds": 117.377,
+      "passed": 7,
+      "questions": 8,
+      "mean_char_f1": 0.8074
+    },
+    {
+      "epoch": 8,
+      "step": 1600,
+      "seconds": 134.178,
+      "passed": 7,
+      "questions": 8,
+      "mean_char_f1": 0.7307
+    }
+  ],
+  "general": {
+    "reference": "8/8",
+    "reference_exact": 2,
+    "reference_f1": 0.7879,
+    "dev": "7/8",
+    "dev_exact": 2,
+    "dev_f1": 0.7218,
+    "validation_loss": 2.183362,
+    "validation_ppl": 8.8761,
+    "training_seconds": 774.974
+  },
+  "general_law9": {
+    "validate": {
+      "ok": true,
+      "missing": [],
+      "bad_codes": [],
+      "parameters": 84
+    },
+    "origin_buffers": 84,
+    "parameters": 84,
+    "reloaded_ok": {
+      "ok": true,
+      "missing": [],
+      "bad_codes": [],
+      "parameters": 84
+    },
+    "reloaded_summary": {
+      "total": 17412864,
+      "parameters": 84,
+      "by_label": {
+        "naissance : entraînement général": 17406720,
+        "naissance : entraînement d'identité": 6144
+      },
+      "events": {}
+    },
+    "reload_error": null,
+    "ok": true
+  },
+  "origin_relabel": {
+    "threshold_relative_l2": 0.1,
+    "identity_parameters": 16,
+    "general_parameters": 68,
+    "parameters": 84,
+    "largest_changes": [
+      {
+        "parameter": "blocks.1.norm1.bias",
+        "relative_l2": 6.726865,
+        "code": 2
+      },
+      {
+        "parameter": "blocks.0.norm1.bias",
+        "relative_l2": 2.738514,
+        "code": 2
+      },
+      {
+        "parameter": "blocks.2.norm1.bias",
+        "relative_l2": 1.911472,
+        "code": 2
+      },
+      {
+        "parameter": "blocks.6.norm2.bias",
+        "relative_l2": 1.630896,
+        "code": 2
+      },
+      {
+        "parameter": "blocks.5.norm2.bias",
+        "relative_l2": 1.494943,
+        "code": 2
+      },
+      {
+        "parameter": "blocks.4.norm2.bias",
+        "relative_l2": 1.459276,
+        "code": 2
+      },
+      {
+        "parameter": "blocks.3.norm1.bias",
+        "relative_l2": 1.403995,
+        "code": 2
+      },
+      {
+        "parameter": "blocks.6.norm1.bias",
+        "relative_l2": 1.396217,
+        "code": 2
+      }
+    ],
+    "smallest_changes": [
+      {
+        "parameter": "blocks.3.norm1.weight",
+        "relative_l2": 0.017888,
+        "code": 1
+      },
+      {
+        "parameter": "blocks.2.norm2.weight",
+        "relative_l2": 0.019602,
+        "code": 1
+      },
+      {
+        "parameter": "blocks.1.norm2.weight",
+        "relative_l2": 0.021144,
+        "code": 1
+      },
+      {
+        "parameter": "blocks.4.norm1.weight",
+        "relative_l2": 0.024518,
+        "code": 1
+      },
+      {
+        "parameter": "blocks.2.norm1.weight",
+        "relative_l2": 0.031707,
+        "code": 1
+      },
+      {
+        "parameter": "blocks.7.norm2.weight",
+        "relative_l2": 0.034492,
+        "code": 1
+      },
+      {
+        "parameter": "blocks.5.norm1.weight",
+        "relative_l2": 0.034932,
+        "code": 1
+      },
+      {
+        "parameter": "blocks.3.norm2.weight",
+        "relative_l2": 0.035843,
+        "code": 1
+      }
+    ],
+    "note": "code 1 = valeur restée à moins de 10 % (norme L2 relative) de la valeur d'identité ; code 2 = réécrite au-delà. Ce n'est pas une couleur décorative : le calcul est refait depuis les tenseurs."
+  },
+  "timing": {
+    "identity_wall_seconds": 140.362,
+    "identity_training_seconds": 135.789,
+    "general_wall_seconds": 777.186,
+    "general_training_seconds": 774.974,
+    "total_training_seconds": 910.763,
+    "total_wall_seconds": 917.548
+  },
+  "checkpoint_general": "G:\\mycelia\\data\\lab\\s40\\core\\level1\\checkpoints\\general.pt",
+  "checkpoint_production": "G:\\mycelia\\data\\lab\\s40\\core\\level1\\checkpoints\\production.pt",
+  "epochs": [
+    {
+      "epoch": 1,
+      "step": 1375,
+      "tokens_seen": 22528000,
+      "seconds": 378.198,
+      "validation": {
+        "windows": 32,
+        "batches": 4,
+        "batch_size": 8,
+        "loss": 2.463876,
+        "perplexity": 11.7503
+      },
+      "identity_passed": 8
+    },
+    {
+      "epoch": 2,
+      "step": 2750,
+      "tokens_seen": 45056000,
+      "seconds": 773.466,
+      "validation": {
+        "windows": 32,
+        "batches": 4,
+        "batch_size": 8,
+        "loss": 2.183362,
+        "perplexity": 8.8761
+      },
+      "identity_passed": 8
+    }
+  ]
+}

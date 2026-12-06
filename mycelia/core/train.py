@@ -163,6 +163,72 @@ def train_stage(
     }
 
 
+def relabel_after_general(
+    model: UnifiedNumenia,
+    identity_state: dict,
+    *,
+    threshold: float = 0.10,
+) -> dict:
+    """Mesure la dernière réécriture au-delà d'un seuil relatif.
+
+    La loi 9 stocke un code par paramètre. Après l'entraînement général, tous
+    les paramètres ont été *touchés* par l'optimiseur ; les étiqueter tous
+    « général » effacerait la distinction visuelle entre ce qui a réellement
+    été réécrit et ce qui est resté, à 10 % près, la valeur de l'identité. Ce
+    n'est pas une table décorative : on compare les tenseurs avant/après et on
+    publie le seuil, les normes et les comptes. Un paramètre dont la valeur a
+    bougé de moins de 10 % en norme L2 relative garde le code identité ; au-delà,
+    il reçoit le code général.
+    """
+    if not 0.0 <= threshold < 1.0:
+        raise ValueError("threshold must be in [0, 1)")
+    counts = {1: 0, 2: 0}
+    changes: list[dict] = []
+    for name, parameter in model.named_parameters():
+        if name not in model.origin.parameter_names():
+            continue
+        before = identity_state.get(name)
+        after = parameter.detach().cpu().float()
+        if before is None:
+            code = 2
+            relative = None
+        else:
+            before = before.detach().cpu().float()
+            delta = float((after - before).norm().item())
+            base = float(before.norm().item())
+            relative = delta / max(base, 1e-8)
+            code = 1 if relative < threshold else 2
+        model.origin.buffer_for(name).fill_(code)
+        counts[code] += 1
+        changes.append(
+            {
+                "parameter": name,
+                "relative_l2": round(relative, 6) if relative is not None else None,
+                "code": code,
+            }
+        )
+    return {
+        "threshold_relative_l2": threshold,
+        "identity_parameters": counts[1],
+        "general_parameters": counts[2],
+        "parameters": counts[1] + counts[2],
+        "largest_changes": sorted(
+            changes,
+            key=lambda item: item["relative_l2"] if item["relative_l2"] is not None else 1e9,
+            reverse=True,
+        )[:8],
+        "smallest_changes": sorted(
+            changes,
+            key=lambda item: item["relative_l2"] if item["relative_l2"] is not None else 1e9,
+        )[:8],
+        "note": (
+            "code 1 = valeur restée à moins de 10 % (norme L2 relative) de la valeur "
+            "d'identité ; code 2 = réécrite au-delà. Ce n'est pas une couleur "
+            "décorative : le calcul est refait depuis les tenseurs."
+        ),
+    }
+
+
 def train_identity(
     model: UnifiedNumenia,
     config: TrainConfig,
@@ -171,13 +237,64 @@ def train_identity(
     output_path: str | Path,
     *,
     steps: int = 900,
+    dev_path: str | Path | None = None,
+    eval_every: int = 200,
 ) -> dict:
     dataset = IdentityQADataset(identity_path, tokenizer, context=model.config.context, seed=config.seed)
     # Full sequences, not random cuts: the answer must be present in the loss.
     def provider(batch_size: int):
         return dataset.batch(batch_size)
 
-    return train_stage(
+    best_path = Path(output_path).with_name("identity_best.pt")
+    best_dev: dict | None = None
+    dev_epochs: list[dict] = []
+    Path(output_path).parent.mkdir(parents=True, exist_ok=True)
+    (Path(output_path).parent / "identity_dev.jsonl").write_text("", encoding="utf-8")
+
+    def on_dev(epoch: int, current: UnifiedNumenia, step: int, tokens: int, elapsed: float) -> dict:
+        from .eval import evaluate_identity
+
+        was_training = current.training
+        current.eval()
+        with torch.no_grad():
+            dev = evaluate_identity(current, tokenizer, dev_path)
+        if was_training:
+            current.train()
+        nonlocal best_dev
+        record = {
+            "epoch": int(epoch),
+            "step": int(step),
+            "seconds": round(float(elapsed), 3),
+            "passed": int(dev["passed"]),
+            "questions": int(dev["questions"]),
+            "mean_char_f1": dev["mean_char_f1"],
+        }
+        dev_epochs.append(record)
+        with (Path(output_path).parent / "identity_dev.jsonl").open("a", encoding="utf-8") as handle:
+            handle.write(json.dumps(record, ensure_ascii=False) + "\n")
+        score = (int(dev["passed"]), float(dev["mean_char_f1"]))
+        best_score = (
+            (int(best_dev["passed"]), float(best_dev["mean_char_f1"]))
+            if best_dev is not None
+            else (-1, -1.0)
+        )
+        if score > best_score:
+            best_dev = dev
+            current.origin.mark_foundation(1)
+            save_checkpoint(
+                current,
+                best_path,
+                {
+                    "stage": "identite_best_dev",
+                    "epoch": int(epoch),
+                    "step": int(step),
+                    "dev": record,
+                    "corpus": str(identity_path),
+                },
+            )
+        return {"dev": record}
+
+    result = train_stage(
         model,
         config,
         stage="identite",
@@ -185,8 +302,15 @@ def train_identity(
         steps=steps,
         output_path=output_path,
         log_path=Path(output_path).parent / "identity_log.jsonl",
+        epoch_steps=eval_every if dev_path is not None else None,
+        epoch_callback=on_dev if dev_path is not None else None,
         metadata={"examples": len(dataset.x), "corpus": str(identity_path)},
     )
+    if dev_path is not None:
+        result["dev_best"] = best_dev
+        result["dev_epochs"] = dev_epochs
+        result["best_checkpoint"] = str(best_path)
+    return result
 
 
 def train_general(

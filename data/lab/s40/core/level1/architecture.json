@@ -1,0 +1,110 @@
+{
+  "model_config": {
+    "vocab_size": 8192,
+    "context": 256,
+    "d_model": 384,
+    "n_layers": 8,
+    "n_heads": 6,
+    "d_ff": 1536,
+    "dropout": 0.05,
+    "tie_weights": true,
+    "lora_rank": 8
+  },
+  "parameter_estimate": 17412864,
+  "parameters": 17412864,
+  "machine": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "cpu_count": 16,
+    "ram_gb": 33.55,
+    "cuda": true,
+    "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+    "vram_gb": 8.59,
+    "torch": "2.14.0+cu126",
+    "chosen": {
+      "n_layers": 8,
+      "d_model": 384,
+      "n_heads": 6,
+      "context": 256,
+      "vocab_size": 8192
+    },
+    "rationale": "8 couches / 384 / 6 têtes : tient en bf16 avec marge sur 8 Go.",
+    "notes": []
+  },
+  "layers": [
+    {
+      "zone": "L1",
+      "attention": "causale multi-têtes",
+      "heads": 6,
+      "d_model": 384,
+      "d_ff": 1536,
+      "parameters": 1771008,
+      "origin": "native"
+    },
+    {
+      "zone": "L2",
+      "attention": "causale multi-têtes",
+      "heads": 6,
+      "d_model": 384,
+      "d_ff": 1536,
+      "parameters": 1771008,
+      "origin": "native"
+    },
+    {
+      "zone": "L3",
+      "attention": "causale multi-têtes",
+      "heads": 6,
+      "d_model": 384,
+      "d_ff": 1536,
+      "parameters": 1771008,
+      "origin": "native"
+    },
+    {
+      "zone": "L4",
+      "attention": "causale multi-têtes",
+      "heads": 6,
+      "d_model": 384,
+      "d_ff": 1536,
+      "parameters": 1771008,
+      "origin": "native"
+    },
+    {
+      "zone": "L5",
+      "attention": "causale multi-têtes",
+      "heads": 6,
+      "d_model": 384,
+      "d_ff": 1536,
+      "parameters": 1771008,
+      "origin": "native"
+    },
+    {
+      "zone": "L6",
+      "attention": "causale multi-têtes",
+      "heads": 6,
+      "d_model": 384,
+      "d_ff": 1536,
+      "parameters": 1771008,
+      "origin": "native"
+    },
+    {
+      "zone": "L7",
+      "attention": "causale multi-têtes",
+      "heads": 6,
+      "d_model": 384,
+      "d_ff": 1536,
+      "parameters": 1771008,
+      "origin": "native"
+    },
+    {
+      "zone": "L8",
+      "attention": "causale multi-têtes",
+      "heads": 6,
+      "d_model": 384,
+      "d_ff": 1536,
+      "parameters": 1771008,
+      "origin": "native"
+    }
+  ],
+  "objective": "next-token prediction",
+  "external_weights": 0
+}

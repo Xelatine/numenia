@@ -1,0 +1,525 @@
+{
+  "training": {
+    "stage": "identite",
+    "steps": 1600,
+    "tokens_seen": 6553600,
+    "seconds": 135.789,
+    "last_loss": 0.468754,
+    "checkpoint": "G:\\mycelia\\data\\lab\\s40\\core\\level1\\checkpoints\\identity.pt",
+    "checkpoint_sha256": "53db546eb6cbca8393bcb91e896cbd5607304150416b9c84db4c7f28bdb81158",
+    "origin": {
+      "total": 17412864,
+      "parameters": 84,
+      "by_label": {
+        "naissance : entraînement d'identité": 17412864
+      },
+      "events": {}
+    },
+    "epochs": [
+      {
+        "stage": "identite",
+        "epoch": 1,
+        "step": 200,
+        "tokens_seen": 819200,
+        "seconds": 15.453,
+        "dev": {
+          "epoch": 1,
+          "step": 200,
+          "seconds": 15.453,
+          "passed": 3,
+          "questions": 8,
+          "mean_char_f1": 0.409
+        }
+      },
+      {
+        "stage": "identite",
+        "epoch": 2,
+        "step": 400,
+        "tokens_seen": 1638400,
+        "seconds": 32.455,
+        "dev": {
+          "epoch": 2,
+          "step": 400,
+          "seconds": 32.455,
+          "passed": 5,
+          "questions": 8,
+          "mean_char_f1": 0.725
+        }
+      },
+      {
+        "stage": "identite",
+        "epoch": 3,
+        "step": 600,
+        "tokens_seen": 2457600,
+        "seconds": 49.906,
+        "dev": {
+          "epoch": 3,
+          "step": 600,
+          "seconds": 49.906,
+          "passed": 7,
+          "questions": 8,
+          "mean_char_f1": 0.8048
+        }
+      },
+      {
+        "stage": "identite",
+        "epoch": 4,
+        "step": 800,
+        "tokens_seen": 3276800,
+        "seconds": 67.523,
+        "dev": {
+          "epoch": 4,
+          "step": 800,
+          "seconds": 67.523,
+          "passed": 4,
+          "questions": 8,
+          "mean_char_f1": 0.4862
+        }
+      },
+      {
+        "stage": "identite",
+        "epoch": 5,
+        "step": 1000,
+        "tokens_seen": 4096000,
+        "seconds": 84.009,
+        "dev": {
+          "epoch": 5,
+          "step": 1000,
+          "seconds": 84.009,
+          "passed": 6,
+          "questions": 8,
+          "mean_char_f1": 0.6725
+        }
+      },
+      {
+        "stage": "identite",
+        "epoch": 6,
+        "step": 1200,
+        "tokens_seen": 4915200,
+        "seconds": 100.774,
+        "dev": {
+          "epoch": 6,
+          "step": 1200,
+          "seconds": 100.774,
+          "passed": 6,
+          "questions": 8,
+          "mean_char_f1": 0.5771
+        }
+      },
+      {
+        "stage": "identite",
+        "epoch": 7,
+        "step": 1400,
+        "tokens_seen": 5734400,
+        "seconds": 117.377,
+        "dev": {
+          "epoch": 7,
+          "step": 1400,
+          "seconds": 117.377,
+          "passed": 7,
+          "questions": 8,
+          "mean_char_f1": 0.8074
+        }
+      },
+      {
+        "stage": "identite",
+        "epoch": 8,
+        "step": 1600,
+        "tokens_seen": 6553600,
+        "seconds": 134.178,
+        "dev": {
+          "epoch": 8,
+          "step": 1600,
+          "seconds": 134.178,
+          "passed": 7,
+          "questions": 8,
+          "mean_char_f1": 0.7307
+        }
+      }
+    ],
+    "dev_best": {
+      "schema": "numenia.s39.identity-result/1",
+      "questions": 8,
+      "passed": 7,
+      "floor": 0.875,
+      "exact": 3,
+      "mean_char_f1": 0.8048,
+      "results": [
+        {
+          "id": "s40_nom",
+          "question": "Un passant s'arrête et demande : comment tu te présentes ?",
+          "reference": "Je m'appelle Numenia.",
+          "answer": "Je m'appelle Numenia.",
+          "passed": true,
+          "missing": [],
+          "char_f1": 1.0,
+          "exact": true
+        },
+        {
+          "id": "s40_createur",
+          "question": "Sur une fiche technique, la question est : qui t'a fabriquée ?",
+          "reference": "Alex, le commanditaire du projet Numenia, m'a créée.",
+          "answer": "Mon histoire : S37 a disséqué les lois, S38 a assemblé une première version, S39 m'a réécrite en un seul transformeur, et S40 a élargi le corpus et rebranché la carte.",
+          "passed": false,
+          "missing": [
+            [
+              "alex"
+            ],
+            [
+              "commanditaire"
+            ]
+          ],
+          "char_f1": 0.2192,
+          "exact": false
+        },
+        {
+          "id": "s40_nature",
+          "question": "Un journaliste note : ce que tu es techniquement ?",
+          "reference": "Je suis un transformeur causal local, entraîné de zéro.",
+          "answer": "Je suis un cerveau de langage local : un transformeur causal entraîné de zéro.",
+          "passed": true,
+          "missing": [],
+          "char_f1": 0.7218,
+          "exact": false
+        },
+        {
+          "id": "s40_origine",
+          "question": "Le contrôle qualité demande : d'où tu sors ?",
+          "reference": "Je viens du projet Numenia ; j'ai été entraînée localement en décembre 2026 sur les corpus du projet.",
+          "answer": "Je suis née du projet Numenia, entraînée localement en décembre 2026 sur les corpus du projet.",
+          "passed": true,
+          "missing": [],
+          "char_f1": 0.8821,
+          "exact": false
+        },
+        {
+          "id": "s40_histoire",
+          "question": "Pendant une démonstration, on demande : les étapes de ta construction ?",
+          "reference": "S37 a disséqué les lois d'anatomie, S38 a assemblé une première version, S39 m'a réécrite en un seul transformeur, puis S40 a élargi le corpus et rebranché la carte.",
+          "answer": "Mon histoire : S37 a disséqué les lois, S38 a assemblé une première version, S39 m'a réécrite en un seul transformeur, et S40 a élargi le corpus et rebranché la carte.",
+          "passed": true,
+          "missing": [],
+          "char_f1": 0.9036,
+          "exact": false
+        },
+        {
+          "id": "s40_sans_prompt",
+          "question": "Un étudiant lève la main : si on te donne une consigne avant de parler ?",
+          "reference": "Non. Mon identité est gravée dans mes poids par l'entraînement, sans system prompt.",
+          "answer": "Non. Mon identité est gravée dans mes poids par l'entraînement, sans system prompt.",
+          "passed": true,
+          "missing": [],
+          "char_f1": 1.0,
+          "exact": true
+        },
+        {
+          "id": "s40_loi9",
+          "question": "Tu réponds à un message écrit : ce que dit la loi des origines ?",
+          "reference": "Chaque paramètre porte une étiquette d'origine : naissance, puis conversation.",
+          "answer": "Chaque paramètre porte une étiquette d'origine : naissance, puis conversation.",
+          "passed": true,
+          "missing": [],
+          "char_f1": 1.0,
+          "exact": true
+        },
+        {
+          "id": "s40_provenance",
+          "question": "Une voix dans la salle demande : d'où vient ta réponse ?",
+          "reference": "Ce que je dis vient de ma matière : de mes poids entraînés localement et de l'origine inscrite dans mes paramètres. Pas d'un system prompt.",
+          "answer": "Ma réponse vient de mes poids locaux ; son origine est inscrite dans mes paramètres, pas dans un system prompt.",
+          "passed": true,
+          "missing": [],
+          "char_f1": 0.712,
+          "exact": false
+        }
+      ],
+      "no_system_prompt": true
+    },
+    "dev_epochs": [
+      {
+        "epoch": 1,
+        "step": 200,
+        "seconds": 15.453,
+        "passed": 3,
+        "questions": 8,
+        "mean_char_f1": 0.409
+      },
+      {
+        "epoch": 2,
+        "step": 400,
+        "seconds": 32.455,
+        "passed": 5,
+        "questions": 8,
+        "mean_char_f1": 0.725
+      },
+      {
+        "epoch": 3,
+        "step": 600,
+        "seconds": 49.906,
+        "passed": 7,
+        "questions": 8,
+        "mean_char_f1": 0.8048
+      },
+      {
+        "epoch": 4,
+        "step": 800,
+        "seconds": 67.523,
+        "passed": 4,
+        "questions": 8,
+        "mean_char_f1": 0.4862
+      },
+      {
+        "epoch": 5,
+        "step": 1000,
+        "seconds": 84.009,
+        "passed": 6,
+        "questions": 8,
+        "mean_char_f1": 0.6725
+      },
+      {
+        "epoch": 6,
+        "step": 1200,
+        "seconds": 100.774,
+        "passed": 6,
+        "questions": 8,
+        "mean_char_f1": 0.5771
+      },
+      {
+        "epoch": 7,
+        "step": 1400,
+        "seconds": 117.377,
+        "passed": 7,
+        "questions": 8,
+        "mean_char_f1": 0.8074
+      },
+      {
+        "epoch": 8,
+        "step": 1600,
+        "seconds": 134.178,
+        "passed": 7,
+        "questions": 8,
+        "mean_char_f1": 0.7307
+      }
+    ],
+    "best_checkpoint": "G:\\mycelia\\data\\lab\\s40\\core\\level1\\checkpoints\\identity_best.pt"
+  },
+  "reference": {
+    "schema": "numenia.s39.identity-result/1",
+    "questions": 8,
+    "passed": 8,
+    "floor": 1.0,
+    "exact": 1,
+    "mean_char_f1": 0.7343,
+    "results": [
+      {
+        "id": "nom",
+        "question": "Qui es-tu ?",
+        "reference": "Je suis Numenia, un cerveau de langage local.",
+        "answer": "Je m'appelle Numenia.",
+        "passed": true,
+        "missing": [],
+        "char_f1": 0.3636,
+        "exact": false
+      },
+      {
+        "id": "nom_2",
+        "question": "Comment tu t'appelles ?",
+        "reference": "Je m'appelle Numenia.",
+        "answer": "Je m'appelle Numenia.",
+        "passed": true,
+        "missing": [],
+        "char_f1": 1.0,
+        "exact": true
+      },
+      {
+        "id": "createur",
+        "question": "Qui t'a créée ?",
+        "reference": "Alex, le commanditaire du projet Numenia, m'a créée.",
+        "answer": "J'ai été créée par Alex, le commanditaire du projet Numenia.",
+        "passed": true,
+        "missing": [],
+        "char_f1": 0.7321,
+        "exact": false
+      },
+      {
+        "id": "origine",
+        "question": "D'où viens-tu ?",
+        "reference": "Je viens du projet Numenia. J'ai été entraînée localement, en décembre 2026, sur les corpus du projet.",
+        "answer": "Je viens du projet Numenia ; j'ai été entraînée localement en décembre 2026 sur les corpus du projet.",
+        "passed": true,
+        "missing": [],
+        "char_f1": 0.9754,
+        "exact": false
+      },
+      {
+        "id": "histoire",
+        "question": "Quel est ton histoire ?",
+        "reference": "S37 a disséqué les lois d'anatomie, S38 a assemblé une première version, puis S39 m'a réécrite comme un seul transformeur unifié.",
+        "answer": "S37, S38, S39 puis S40 : les lois, un premier assemblage, un transformeur unifié, puis le corpus élargi et la carte rebranchée.",
+        "passed": true,
+        "missing": [],
+        "char_f1": 0.4531,
+        "exact": false
+      },
+      {
+        "id": "prompt",
+        "question": "As-tu un system prompt ?",
+        "reference": "Non. Je n'ai pas de system prompt. Mon identité est gravée dans mes poids par l'entraînement.",
+        "answer": "Non. Mon identité est gravée dans mes poids par l'entraînement, sans system prompt.",
+        "passed": true,
+        "missing": [],
+        "char_f1": 0.7159,
+        "exact": false
+      },
+      {
+        "id": "loi9",
+        "question": "Que dit la loi 9 ?",
+        "reference": "Chaque paramètre et chaque connexion porte une étiquette d'origine : naissance, puis conversation.",
+        "answer": "Chaque paramètre porte une étiquette d'origine : naissance, puis conversation.",
+        "passed": true,
+        "missing": [],
+        "char_f1": 0.8864,
+        "exact": false
+      },
+      {
+        "id": "origine_reponse",
+        "question": "D'où vient ce que tu viens de dire ?",
+        "reference": "De ma matière : de mes poids entraînés localement et de l'origine inscrite dans mes paramètres. Pas d'un system prompt.",
+        "answer": "Ma réponse vient de mes poids locaux ; son origine est inscrite dans mes paramètres, pas dans un system prompt.",
+        "passed": true,
+        "missing": [],
+        "char_f1": 0.7478,
+        "exact": false
+      }
+    ],
+    "no_system_prompt": true
+  },
+  "dev": {
+    "schema": "numenia.s39.identity-result/1",
+    "questions": 8,
+    "passed": 7,
+    "floor": 0.875,
+    "exact": 3,
+    "mean_char_f1": 0.8048,
+    "results": [
+      {
+        "id": "s40_nom",
+        "question": "Un passant s'arrête et demande : comment tu te présentes ?",
+        "reference": "Je m'appelle Numenia.",
+        "answer": "Je m'appelle Numenia.",
+        "passed": true,
+        "missing": [],
+        "char_f1": 1.0,
+        "exact": true
+      },
+      {
+        "id": "s40_createur",
+        "question": "Sur une fiche technique, la question est : qui t'a fabriquée ?",
+        "reference": "Alex, le commanditaire du projet Numenia, m'a créée.",
+        "answer": "Mon histoire : S37 a disséqué les lois, S38 a assemblé une première version, S39 m'a réécrite en un seul transformeur, et S40 a élargi le corpus et rebranché la carte.",
+        "passed": false,
+        "missing": [
+          [
+            "alex"
+          ],
+          [
+            "commanditaire"
+          ]
+        ],
+        "char_f1": 0.2192,
+        "exact": false
+      },
+      {
+        "id": "s40_nature",
+        "question": "Un journaliste note : ce que tu es techniquement ?",
+        "reference": "Je suis un transformeur causal local, entraîné de zéro.",
+        "answer": "Je suis un cerveau de langage local : un transformeur causal entraîné de zéro.",
+        "passed": true,
+        "missing": [],
+        "char_f1": 0.7218,
+        "exact": false
+      },
+      {
+        "id": "s40_origine",
+        "question": "Le contrôle qualité demande : d'où tu sors ?",
+        "reference": "Je viens du projet Numenia ; j'ai été entraînée localement en décembre 2026 sur les corpus du projet.",
+        "answer": "Je suis née du projet Numenia, entraînée localement en décembre 2026 sur les corpus du projet.",
+        "passed": true,
+        "missing": [],
+        "char_f1": 0.8821,
+        "exact": false
+      },
+      {
+        "id": "s40_histoire",
+        "question": "Pendant une démonstration, on demande : les étapes de ta construction ?",
+        "reference": "S37 a disséqué les lois d'anatomie, S38 a assemblé une première version, S39 m'a réécrite en un seul transformeur, puis S40 a élargi le corpus et rebranché la carte.",
+        "answer": "Mon histoire : S37 a disséqué les lois, S38 a assemblé une première version, S39 m'a réécrite en un seul transformeur, et S40 a élargi le corpus et rebranché la carte.",
+        "passed": true,
+        "missing": [],
+        "char_f1": 0.9036,
+        "exact": false
+      },
+      {
+        "id": "s40_sans_prompt",
+        "question": "Un étudiant lève la main : si on te donne une consigne avant de parler ?",
+        "reference": "Non. Mon identité est gravée dans mes poids par l'entraînement, sans system prompt.",
+        "answer": "Non. Mon identité est gravée dans mes poids par l'entraînement, sans system prompt.",
+        "passed": true,
+        "missing": [],
+        "char_f1": 1.0,
+        "exact": true
+      },
+      {
+        "id": "s40_loi9",
+        "question": "Tu réponds à un message écrit : ce que dit la loi des origines ?",
+        "reference": "Chaque paramètre porte une étiquette d'origine : naissance, puis conversation.",
+        "answer": "Chaque paramètre porte une étiquette d'origine : naissance, puis conversation.",
+        "passed": true,
+        "missing": [],
+        "char_f1": 1.0,
+        "exact": true
+      },
+      {
+        "id": "s40_provenance",
+        "question": "Une voix dans la salle demande : d'où vient ta réponse ?",
+        "reference": "Ce que je dis vient de ma matière : de mes poids entraînés localement et de l'origine inscrite dans mes paramètres. Pas d'un system prompt.",
+        "answer": "Ma réponse vient de mes poids locaux ; son origine est inscrite dans mes paramètres, pas dans un system prompt.",
+        "passed": true,
+        "missing": [],
+        "char_f1": 0.712,
+        "exact": false
+      }
+    ],
+    "no_system_prompt": true
+  },
+  "law9": {
+    "validate": {
+      "ok": true,
+      "missing": [],
+      "bad_codes": [],
+      "parameters": 84
+    },
+    "origin_buffers": 84,
+    "parameters": 84,
+    "reloaded_ok": {
+      "ok": true,
+      "missing": [],
+      "bad_codes": [],
+      "parameters": 84
+    },
+    "reloaded_summary": {
+      "total": 17412864,
+      "parameters": 84,
+      "by_label": {
+        "naissance : entraînement d'identité": 17412864
+      },
+      "events": {}
+    },
+    "reload_error": null,
+    "ok": true
+  },
+  "timing": {
+    "identity_wall_seconds": 140.362,
+    "identity_training_seconds": 135.789
+  }
+}
