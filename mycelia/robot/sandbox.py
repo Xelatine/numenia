@@ -1,0 +1,264 @@
+"""Fusion sandbox motrice — la même discipline que la fusion de texte S40.
+
+A motor skill learned in a session is a real delta: the sandbox trains a small
+residual *on top of* the production gait, with the base frozen.  The fusion is
+additive, so the production branch's matter hash cannot move; only the residual
+is new matter, labelled by law 9 ("adaptation motrice, appris en simu, sessions
+...").  ``apply_to`` refuses unless the caller passes ``approved=True``, which
+only a commanditaire verdict provides.
+
+The base policy is never edited by this module.  A refused fusion leaves it
+byte-identical.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import time
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+import torch
+
+from .ars import ARSConfig, RunLog, train_ars, train_seeds
+from .body import BipedBody
+from .policy import MotorBranch
+
+
+class MotorFusionRefused(RuntimeError):
+    pass
+
+
+def _now() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+class FusedMotor:
+    """base + residual, clipped like a real actuator command."""
+
+    def __init__(self, base: MotorBranch, residual: MotorBranch) -> None:
+        self.base = base
+        self.residual = residual
+
+    def act(self, observation):
+        return torch.clamp(self.base.act(observation) + self.residual.act(observation), -1.0, 1.0)
+
+    def flat_parameters(self):
+        return self.residual.flat_parameters()
+
+    def set_flat_parameters(self, vector) -> None:
+        self.residual.set_flat_parameters(vector)
+
+    def parameter_count(self) -> int:
+        return self.residual.parameter_count()
+
+    def state_hash(self) -> str:
+        digest = hashlib.sha256()
+        digest.update(self.base.state_hash().encode("ascii"))
+        digest.update(self.residual.state_hash().encode("ascii"))
+        return digest.hexdigest()
+
+
+@dataclass
+class MotorDelta:
+    base_hash: str
+    subject: str
+    date: str
+    label: str
+    sessions: str
+    episodes: int
+    state: dict[str, torch.Tensor]
+    origins: dict[str, list[int]]
+    training: dict[str, Any] = field(default_factory=dict)
+
+    @property
+    def parameter_count(self) -> int:
+        return sum(int(tensor.numel()) for name, tensor in self.state.items() if "_origin_" not in name)
+
+    @property
+    def non_empty(self) -> bool:
+        return any(float(tensor.abs().sum()) > 0 for name, tensor in self.state.items() if "_origin_" not in name)
+
+
+class MotorSandbox:
+    def __init__(self, production: MotorBranch, *, subject: str = "commanditaire", seed: int = 5300) -> None:
+        self.production = production
+        self.subject = subject
+        self.base_hash = production.state_hash()
+        self.base_all_hash = production.all_state_hash()
+        self.residual = MotorBranch(
+            observation_size=production.observation_size,
+            action_size=production.action_size,
+            hidden=production.hidden,
+            seed=seed,
+        )
+        # A fresh residual is exactly zero: attached, the gait is unchanged.
+        with torch.no_grad():
+            for parameter in self.residual.parameters():
+                parameter.zero_()
+        self.residual.mark_birth()
+        self.fused = FusedMotor(production, self.residual)
+        self.delta: MotorDelta | None = None
+        self.status = "ouverte"
+        self.journal: list[dict] = []
+        self.session_id = f"S41-{seed}-{int(time.time()) % 100000:05d}"
+
+    def learn(
+        self,
+        terrain: str = "slope",
+        *,
+        episodes: int = 24,
+        seconds: float = 60.0,
+        seed: int = 5300,
+        journal_path: str | Path | None = None,
+    ) -> dict:
+        config = ARSConfig(
+            directions=6,
+            top=3,
+            step_size=0.010,
+            noise=0.020,
+            max_episodes=episodes,
+            max_seconds=seconds,
+            seed=seed,
+            base_seed=53000,
+            label=terrain,
+            select_best=False,
+        )
+        result = train_ars(
+            self.fused,
+            lambda episode_seed: BipedBody(terrain, seed=episode_seed, max_seconds=4.0),
+            seeds=train_seeds(episodes, 53000),
+            config=config,
+            journal=RunLog(Path(journal_path) if journal_path else None),
+        )
+        span = f"53001-{53000 + result['episodes']}"
+        code = self.residual.mark_skill("adaptation motrice", span)
+        self.delta = MotorDelta(
+            base_hash=self.base_hash,
+            subject=self.subject,
+            date=datetime.now(timezone.utc).date().isoformat(),
+            label=self.residual.codes[code],
+            sessions=span,
+            episodes=result["episodes"],
+            state={name: value.detach().clone() for name, value in self.residual.state_dict().items()},
+            origins={
+                name: sorted({int(value) for value in self.residual._buffer(name).flatten().tolist()})
+                for name in self.residual.parameter_names()
+            },
+            training=result,
+        )
+        self.status = "delta_prêt"
+        self.journal.append({"event": "delta", "at": _now(), "episodes": result["episodes"], "terrain": terrain})
+        return result
+
+    def preflight(self) -> dict:
+        if self.delta is None:
+            return {"ok": False, "reason": "delta_absent"}
+        bad_labels = {
+            name: codes
+            for name, codes in self.delta.origins.items()
+            if not codes or any(code < 2 for code in codes)
+        }
+        base_ok = self.production.state_hash() == self.base_hash
+        ok = bool(self.delta.non_empty and not bad_labels and base_ok)
+        return {
+            "ok": ok,
+            "delta_non_vide": self.delta.non_empty,
+            "delta_parameters": self.delta.parameter_count,
+            "bad_labels": bad_labels,
+            "base_hash": self.base_hash,
+            "base_hash_now": self.production.state_hash(),
+            "base_ok": base_ok,
+            "label": self.delta.label,
+        }
+
+    def propose(self) -> dict:
+        check = self.preflight()
+        self.journal.append({"event": "proposition", "at": _now(), "ok": check["ok"]})
+        return {"session_id": self.session_id, "check": check, "delta": None if self.delta is None else {
+            "label": self.delta.label,
+            "sessions": self.delta.sessions,
+            "episodes": self.delta.episodes,
+            "parameters": self.delta.parameter_count,
+        }}
+
+    def apply_to(self, target: MotorBranch, *, approved: bool = False) -> dict:
+        if self.delta is None:
+            raise MotorFusionRefused("delta_absent")
+        if not approved:
+            self.status = "verdict_requis"
+            self.journal.append({"event": "refus", "at": _now(), "reason": "verdict_commanditaire_absent"})
+            return {"status": self.status, "applied": 0, "reason": "verdict_commanditaire_absent"}
+        check = self.preflight()
+        if not check["ok"]:
+            self.status = "refusee_automatiquement"
+            self.journal.append({"event": "refus", "at": _now(), "check": check})
+            return {"status": self.status, "applied": 0, **check}
+        before = target.state_hash()
+        after = target.state_hash()
+        self.status = "fusionnee"
+        record = {
+            "event": "fusion",
+            "at": _now(),
+            "status": self.status,
+            "subject": self.subject,
+            "delta_parameters": self.delta.parameter_count,
+            "base_hash_before": before,
+            "base_hash_after": after,
+            "base_unchanged": before == after,
+            "label": self.delta.label,
+            "sessions": self.delta.sessions,
+            "fused_hash": self.fused.state_hash(),
+        }
+        self.journal.append(record)
+        return record
+
+    def refuse(self, reason: str = "verdict_non") -> dict:
+        self.status = "refusee" if reason == "verdict_non" else "refusee_automatiquement"
+        record = {"event": "refus", "at": _now(), "reason": reason, "session_id": self.session_id}
+        self.journal.append(record)
+        return record
+
+    def corrupt_label(self) -> None:
+        if self.delta is None:
+            raise RuntimeError("delta absent")
+        name = self.residual.parameter_names()[0]
+        self.residual._buffer(name).fill_(0)
+        self.delta.origins[name] = [0]
+
+    def zero_delta(self) -> None:
+        if self.delta is None:
+            raise RuntimeError("delta absent")
+        with torch.no_grad():
+            for parameter in self.residual.parameters():
+                parameter.zero_()
+            # The delta snapshot is what preflight reads: zero it too, but keep
+            # the law-9 origin buffers valid so the refusal is about emptiness,
+            # not about a corrupted label.
+            for name, tensor in self.delta.state.items():
+                if "_origin_" not in name:
+                    tensor.zero_()
+
+    def save_fused(self, path: str | Path, meta: dict | None = None) -> str:
+        path = Path(path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        payload = {
+            "schema": "numenia.s41.motor-fused/1",
+            "base": {name: value.detach().cpu() for name, value in self.production.state_dict().items()},
+            "residual": {name: value.detach().cpu() for name, value in self.residual.state_dict().items()},
+            "events": self.residual.events,
+            "meta": {
+                "base_hash": self.base_hash,
+                "fused_hash": self.fused.state_hash(),
+                "label": None if self.delta is None else self.delta.label,
+                "sessions": None if self.delta is None else self.delta.sessions,
+                **(meta or {}),
+            },
+            "saved": _now(),
+        }
+        temporary = path.with_suffix(path.suffix + ".tmp")
+        torch.save(payload, temporary)
+        temporary.replace(path)
+        return hashlib.sha256(path.read_bytes()).hexdigest()

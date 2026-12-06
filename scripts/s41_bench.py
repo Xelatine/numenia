@@ -134,7 +134,8 @@ def bench_b(policy: MotorBranch, log: RunLog) -> dict:
     skill = None
     branch_sha = None
     if first is not None:
-        span = f"{52000 + 1}-{52000 + adaptation['episodes']}"
+        # ARS seeds are 52000 .. 52000 + episodes - 1; the span says so.
+        span = f"52000-{52000 + adaptation['episodes'] - 1}"
         code = adapted.mark_skill(
             "marcher en pente",
             span,
@@ -146,8 +147,8 @@ def bench_b(policy: MotorBranch, log: RunLog) -> dict:
             "code": code,
             "sessions": span,
             "episodes": adaptation["episodes"],
-            "first_seed": 52001,
-            "last_seed": 52000 + adaptation["episodes"],
+            "first_seed": 52000,
+            "last_seed": 52000 + adaptation["episodes"] - 1,
             "date": datetime.now(timezone.utc).date().isoformat(),
             "terrain": "slope 8,021°",
             "status": status,

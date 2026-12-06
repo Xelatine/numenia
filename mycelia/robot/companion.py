@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import re
+import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -104,7 +105,7 @@ class MotorCompanion:
     # ------------------------------------------------------------- provenance
     def skill(self, name: str = "marcher") -> dict | None:
         for row in reversed(self.skills):
-            if str(row.get("name", "")).lower() == name.lower() and row.get("status", "acquis") != "refuse":
+            if str(row.get("name", "")).lower() == name.lower() and row.get("status", "acquis") not in {"refuse", "echec"}:
                 return row
         return None
 
@@ -122,19 +123,33 @@ class MotorCompanion:
         first = row.get("first_seed")
         last = row.get("last_seed")
         threshold = row.get("threshold_m")
+        status = row.get("status", "acquis")
+        terrain_raw = str(row.get("terrain", "flat"))
+        if terrain_raw == "flat":
+            terrain_label = "sol plat"
+        elif terrain_raw.startswith("slope"):
+            terrain_label = "sol penché 8,021°"
+        else:
+            terrain_label = terrain_raw
         answer = (
             f"Je sais {name} parce que je l'ai appris en simulation, sessions {sessions} "
-            f"({episodes} épisodes, graines {first}–{last}), sur {row.get('terrain', 'sol plat')}. "
+            f"({episodes} épisodes, graines {first}–{last}), sur {terrain_label}. "
             f"La compétence porte l'étiquette loi 9 « {row.get('label')} » et vit dans la branche "
             f"motrice née en S41, pas dans le modèle de langue. "
             f"Mesure : {evaluation.get('mean_distance')} m de distance moyenne, "
             f"{evaluation.get('falls')} chute(s) sur {evaluation.get('total')} épisodes, "
             f"seuil {threshold} m."
         )
+        if status == "partielle":
+            answer += (
+                " Statut honnête : adaptation PARTIELLE — elle repasse le seuil sur les graines "
+                "de surveillance mais pas sur les graines de mesure fraîches (2/4)."
+            )
         return {
             "ok": True,
             "skill": name,
             "answer": answer,
+            "status": status,
             "label": row.get("label"),
             "code": row.get("code"),
             "sessions": sessions,
@@ -147,20 +162,29 @@ class MotorCompanion:
         }
 
     _PROVENANCE = re.compile(
-        r"(d'?où (?:vient|viens)|comment (?:as[- ]tu|tu as) appris|"
-        r"provenance (?:de|du|des)|depuis quand (?:sais|tu sais)|"
-        r"qui t'?a appris|où as[- ]tu appris|explique.*compétence)",
+        r"(d ?ou (?:vient|viens)|comment (?:as[- ]?tu|tu as) appris|"
+        r"provenance|depuis quand|qui t ?a appris|ou as[- ]?tu appris|"
+        r"explique.*competence)",
         re.IGNORECASE,
     )
 
+    @staticmethod
+    def _normalize(text: str) -> str:
+        return (
+            unicodedata.normalize("NFD", str(text))
+            .encode("ascii", "ignore")
+            .decode("ascii")
+            .lower()
+        )
+
     def match(self, message: str) -> dict | None:
         """Only motor-skill provenance questions are answered from the registry."""
-        if not self._PROVENANCE.search(message):
+        text = self._normalize(message)
+        if not self._PROVENANCE.search(text):
             return None
-        lowered = message.lower()
         skill = None
         for name in {row.get("name", "") for row in self.skills} | {"marcher"}:
-            if name and name.lower() in lowered:
+            if name and self._normalize(name) in text:
                 skill = name
                 break
         if skill is None:

@@ -1,0 +1,82 @@
+{
+  "schema": "numenia.s41.suite/1",
+  "passed": 8,
+  "total": 8,
+  "all_green": true,
+  "results": [
+    {
+      "test": "T41-R1",
+      "ok": true,
+      "seconds": 0.167
+    },
+    {
+      "test": "T41-R2",
+      "ok": true,
+      "seconds": 7.057
+    },
+    {
+      "test": "T41-R3",
+      "ok": true,
+      "seconds": 0.604
+    },
+    {
+      "test": "T41-R4",
+      "ok": true,
+      "seconds": 0.327
+    },
+    {
+      "test": "T41-R5",
+      "ok": true,
+      "seconds": 0.33
+    },
+    {
+      "test": "T41-R6",
+      "ok": true,
+      "seconds": 0.341
+    },
+    {
+      "test": "T41-R7",
+      "ok": true,
+      "seconds": 7.155
+    },
+    {
+      "test": "T41-R8",
+      "ok": true,
+      "seconds": 0.324
+    }
+  ],
+  "budget": {
+    "T41-R1": {
+      "objet": "simulateur : gravité, chute, contacts, couples, rayons, déterminisme",
+      "secondes_max": 60
+    },
+    "T41-R2": {
+      "objet": "planchers S40 après attache de la branche motrice (restitution + holdout)",
+      "secondes_max": 120
+    },
+    "T41-R3": {
+      "objet": "T41-A marche plate : chaque épisode publié, seuil 1,0 m sans chute",
+      "secondes_max": 120
+    },
+    "T41-R4": {
+      "objet": "T41-B réadaptation au sol penché : épisodes avant réussite, deux seuils affichés",
+      "secondes_max": 180
+    },
+    "T41-R5": {
+      "objet": "T41-C transfert : degré et poussée d'objet, jamais entraînés, résultat réel",
+      "secondes_max": 120
+    },
+    "T41-R6": {
+      "objet": "T41-D mémoire motrice : rechargement strict, hash, distances identiques, étiquettes",
+      "secondes_max": 120
+    },
+    "T41-R7": {
+      "objet": "provenance + fusion sandbox motrice : refus sans verdict, fusion avec verdict, identité S40 intacte",
+      "secondes_max": 240
+    },
+    "T41-R8": {
+      "objet": "T41-E objet en mouvement : détection par les rayons, latence, changement d'action",
+      "secondes_max": 120
+    }
+  }
+}

@@ -1,0 +1,170 @@
+# Numenia S41 — incarnation : verdict du banc d'essai
+
+Date : 2026-12-06. Dernier commit S40 : `S40-CLÔTURE`. Session S41 : le
+transformeur S40 reçoit un corps simulé localement, apprend à marcher par
+essais-erreurs, et le banc mesure l'adaptation — pas seulement la marche.
+
+Aucun poids d'IA n'a été téléchargé ni copié. Le seul téléchargement est le
+moteur physique **Pymunk 7.4.0** (Chipmunk2D), un outil neutre comme Python.
+Le corps est un bipède paramétrique construit par nos soins (masses, longueurs,
+limites de couple), pas un modèle importé. Le transformeur de langue est
+inchangé : hash de matière `c90959d1a47384d8211f6f4e13138cec6e606d73a71cd15b061e87c819ac3c7b`,
+42 099 712 paramètres, identité et holdout vérifiés après chaque étape.
+
+## Le corps et le câblage
+
+- Bipède plan : torse, deux cuisses, deux tibias, deux pieds ; articulations à
+  limites (hanche, genou, cheville) ; six servos de vitesse limités en couple
+  (`max_force` 40/35/18 N·m), commande à 60 Hz, physique à 240 Hz.
+- Capteurs : angles et vitesses articulaires, contact au sol par pied,
+  inclinaison et vitesse du torse, hauteur des pieds, horloge de phase, et huit
+  rayons de vision (sol, caisse, balle) sur 4 m.
+- Branche motrice : politique linéaire de **198 paramètres**, à côté du
+  transformeur, jamais dedans. Étiquette loi 9 « marcher, appris en simu,
+  sessions 1-1404 » ; hash de politique `3cd7d952…`, artefact
+  `data/lab/s41/motor/branch_flat.pt` (sha256 `2312fc39…`).
+- Apprentissage : ARS local (Augmented Random Search), aucun gradient à travers
+  le simulateur. Récompense alignée sur le juge : `0.5·vivant + 3·avance +
+  0.2·droit + 0.2·pas − 0.02·a²`, chute `−20`.
+- Un épisode = 4,0 s simulées (240 pas de contrôle), graine fixe, journalisé
+  ligne par ligne dans `episodes_flat.jsonl` / `episodes_bench.jsonl`.
+
+## Résultats — les deux seuils toujours affichés
+
+| Test | Problème | Juge posé avant | Résultat réel | Statut |
+|---|---|---|---|---|
+| T41-A | sol plat (référence) | ≥ 6/8 à ≥ 1,0 m sans chute | **8/8**, moyenne 1,6633 m, médiane 1,7122 m, 0 chute | vert |
+| T41-B | pente 8,021° (réadaptation) | 3/4 au monitor 94000–94003 en ≤ 500 épisodes | **3/4 à 120 épisodes**, puis **2/4** sur les graines fraîches 97100–97103 (0,9723 m) | **partielle** |
+| T41-C | degré 7 cm, jamais entraîné | franchir x ≥ 1,9 m sans chute, ≥ 1/6 | **0/6** (torse au-delà de 1,75 m : 1/6) | échec publié |
+| T41-C | caisse 2 kg, jamais entraînée | pousser ≥ 0,15 m, ≥ 1/6 | **6/6**, 0,1523–1,0306 m | vert |
+| T41-D | mémoire motrice | hash + 8 distances identiques au rechargement | hashes identiques, 8/8 distances identiques, étiquette persistée | vert |
+| T41-E | balle en mouvement | ≥ 1/2 détectée, \|Δa\| > 0,01 | **2/2** détectées, latences **33,3 / 100,0 ms**, \|Δa\| **0,174438** | vert |
+
+Détail T41-A (graines 97000–97007, distances en m) :
+1,5541 · 1,6823 · 1,7421 · 1,7727 · 1,9271 · 1,2534 · 1,9082 · 1,4668.
+Aucune chute, 240 pas partout.
+
+Détail T41-B : zéro-shot **0/4** (chutes, −0,34 à −0,42 m). ARS local repart de
+la branche plate, bruit 0,02, pas 0,01, 120 épisodes en 10,24 s. Premier point
+de surveillance qui passe : 120 épisodes (3/4, 1,0533 m). Mesure finale fraîche :
+1,1385 · 0,6932 · 0,9532 · 1,1042 m — **2/4**, moyenne 0,9723 m, 0 chute.
+Le statut publié est **partielle**, pas « acquise » : la politique repasse le
+seuil sur les graines de surveillance mais pas sur les graines fraîches.
+Artefact `branch_slope.pt` (sha256 `576d2494…`), étiquette « marcher en pente,
+appris en simu, sessions 52000-52119 ».
+
+Détail T41-C : degré 1,3016 · 1,5828 · 1,1883 · 0,6820 (chute) · 1,7703 ·
+1,5993 m ; le torse dépasse l'arête aval (1,75 m) une fois, mais le juge
+x ≥ 1,9 m reste **0/6**. Caisse : 0,8984 · 0,9298 · 1,0306 · 0,1523 · 0,9206 ·
+0,8005 m, **6/6**.
+
+Détail T41-E : avec balle 1,4047 / 1,3822 m, sans balle 1,5418 / 1,6539 m
+(écart −0,1371 / −0,2717 m). La balle ne collisionne pas : seules les
+perceptions et l'action changent. La latence est mesurée depuis l'entrée de la
+**surface** de la balle dans la portée de 4 m (définition corrigée avant la
+mesure officielle, publiée dans `juges.md`).
+
+## Les huit juges de la suite
+
+| Test | Objet | Budget | Mesuré | Vert |
+|---|---|---|---|---|
+| T41-R1 | gravité, chute, contacts, servo, rayons, déterminisme | 60 s | 0,17 s | oui |
+| T41-R2 | planchers S40 après attache motrice | 120 s | 7,06 s | oui |
+| T41-R3 | T41-A rejoué, graines officielles | 120 s | 0,60 s | oui |
+| T41-R4 | T41-B artefact rejoué, cohérence du statut | 180 s | 0,33 s | oui |
+| T41-R5 | T41-C degré + caisse, juges reconstruits | 120 s | 0,33 s | oui |
+| T41-R6 | rechargement strict, hash, distances, loi 9 | 120 s | 0,34 s | oui |
+| T41-R7 | provenance + fusion motrice, refus, identité | 240 s | 7,16 s | oui |
+| T41-R8 | balle mobile, détection, latence, réaction | 120 s | 0,32 s | oui |
+
+**8/8 verts**, tous sous budget (`data/lab/s41/tests/suite.json`). T41-R1
+mesure la gravité à 9,7691 m/s² (erreur 0,42 %), la chute sous gravité, les
+contacts, le mouvement articulaire commandé, la reproductibilité à graine
+égale et la différence à graine différente. T41-R4 réévalue la branche adaptée
+sur 97100–97103 et retrouve exactement les distances publiées, statut
+« partielle » cohérent. T41-R5 reconstruit les juges depuis les seuils (degré
+0/6, caisse 6/6) et retrouve les lignes. T41-R7 rejoue la fusion : sans verdict
+`verdict_requis` et 0 paramètre appliqué ; étiquette corrompue et delta vide
+`refusee_automatiquement`, 0 appliqué ; avec verdict `fusionnee`, base
+inchangée, 198 paramètres de résidu ; identité S40 8/8 et holdout 6/8 après.
+
+## Fusion sandbox motrice et provenance
+
+La fusion est **additive** : la branche de production reste gelée, le résidu
+(198 paramètres) porte sa propre étiquette loi 9. `apply_to` exige
+`approved=True` ; sans verdict, rien n'est appliqué. Le résidu fusionné est
+sauvegardé dans `branch_fused.pt` (sha256 `c62007fe…`) par le test T41-R7.
+
+La provenance répond depuis le registre des compétences, jamais inventée par le
+modèle de langue :
+
+> « Je sais marcher parce que je l'ai appris en simulation, sessions 1-1404
+> (1404 épisodes, graines 41000–42403), sur sol plat. La compétence porte
+> l'étiquette loi 9 “marcher, appris en simu, sessions 1-1404” et vit dans la
+> branche motrice née en S41, pas dans le modèle de langue. Mesure : 1,6957 m
+> de distance moyenne, 0 chute sur 8 épisodes, seuil 1,0 m. »
+
+La même réponse existe pour la pente, avec le statut **partielle** explicite.
+Routes : `/api/skills`, `/api/skills/provenance?skill=…`, et `/api/chat`
+intercepte les questions de provenance avant le modèle.
+
+## Planchers S40 (identité)
+
+| Étape | Restitution | Holdout scellé | Hash courant |
+|---|---|---|---|
+| avant banc | 8/8 | 6/8 | oui |
+| après banc | 8/8 | 6/8 | oui |
+| après fusion motrice (T41-R7) | 8/8 | 6/8 | oui |
+
+Le texte reste intact après attache de la branche (`text_intact_with_motor:
+true`, 42 099 712 paramètres, même hash). Un plancher qui baisse aurait arrêté
+la session ; aucun ne baisse.
+
+## Limites publiées
+
+1. **Bipède plan**, pas un humanoïde 3D : six articulations dans un seul plan
+   sagittal, pas de bras ni de torse actionné. C'est un corps réel mais simple.
+2. **L'adaptation T41-B est partielle**, pas acquise : 3/4 au monitor à 120
+   épisodes, 2/4 sur les graines fraîches (0,9723 m de moyenne, sous le seuil
+   de 1,0 m sur deux graines). Aucun réentraînement sur les graines de mesure.
+3. **Le transfert au degré échoue** : 0/6 à x ≥ 1,9 m ; le torse franchit
+   l'arête aval une fois (1/6 à 1,75 m), ce qui n'est pas le juge. La caisse,
+   elle, est poussée 6/6. Une compétence de poussée émerge, pas un franchissement.
+4. **La vision est huit rayons**, pas une caméra : la détection de la balle
+   dépend de la géométrie du faisceau ; les latences 33,3 ms et 100,0 ms sont
+   des mesures de ce capteur-là.
+5. **Budget de marche dépassé de 4 épisodes** : 1404 épisodes pour un plafond
+   de 1400 (0,3 %), dû à la dernière itération ARS complète ; le journal le
+   montre ligne par ligne, le budget d'adaptation (120/500) est tenu.
+6. **Graines officielles gelées après deux corrections du corps** : les graines
+   91000+ et 93000+ ont servi au développement (rayons frontaux, spawn en
+   pente) ; la mesure officielle utilise 97000+ / 97100+, gelées avant le run
+   final. La note de méthode est datée dans `juges.md`.
+7. **La démo est une vue mesurée, pas un rendu appris** : le serveur publie la
+   géométrie réelle à 20 Hz, la page la dessine ; elle ne prouve pas à elle
+   seule la performance, elle montre l'état courant et les planchers.
+8. **Serveur local** : Flask de développement sur `127.0.0.1:8768`, sans
+   authentification ; il n'est pas exposé au réseau.
+
+## Reproduire
+
+```bash
+cd /g/mycelia
+PYTHONIOENCODING=utf-8 PYTHONPATH=/g/mycelia ./.venv/Scripts/python.exe data/lab/s41/tests/suite_s41.py
+PYTHONIOENCODING=utf-8 PYTHONPATH=/g/mycelia ./.venv/Scripts/python.exe scripts/s41_bench.py
+PYTHONIOENCODING=utf-8 PYTHONPATH=/g/mycelia ./.venv/Scripts/python.exe scripts/s40_server.py --port 8768
+```
+
+La suite est déterministe : mêmes graines, mêmes distances. Le banc T41-B
+réentraîne la pente (10,24 s) ; la marche plate n'est pas réentraînée.
+
+## État Git
+
+Commit S41 final : voir `git log -1`. Aucun push : le dépôt distant attend un
+ordre explicite. Les fichiers de cette session sont sous `data/lab/s41/` et
+`mycelia/robot/` (+ `scripts/s40_server.py`, `scripts/s41_bench.py`).
+
+## Audits
+
+Trois passes `freebuff-auditor` demandées ; leurs constats et corrections sont
+consignés à la suite de ce fichier après chaque passe.

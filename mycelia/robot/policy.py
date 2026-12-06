@@ -252,5 +252,16 @@ def save_skill(path: str | Path, skill: dict[str, Any]) -> None:
 
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("a", encoding="utf-8") as handle:
-        handle.write(json.dumps(skill, ensure_ascii=False) + "\n")
+    rows: list[dict] = []
+    if path.exists():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                try:
+                    rows.append(json.loads(line))
+                except json.JSONDecodeError:
+                    continue
+    # One record per skill name: a rerun replaces its own record instead of
+    # accumulating duplicate competences.
+    rows = [row for row in rows if str(row.get("name")) != str(skill.get("name"))]
+    rows.append(skill)
+    path.write_text("\n".join(json.dumps(row, ensure_ascii=False) for row in rows) + "\n", encoding="utf-8")

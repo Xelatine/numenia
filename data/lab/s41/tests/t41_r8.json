@@ -1,0 +1,36 @@
+{
+  "schema": "numenia.s41.t41-r8/1",
+  "judge": {
+    "detection": "au moins un rayon touche la balle sur au moins 1/2 épisodes",
+    "reaction": "écart moyen des actions |Δa| > 0,01",
+    "latency_reported_ms": true
+  },
+  "episodes": [
+    {
+      "seed": 96000,
+      "detected": true,
+      "latency_ms": 33.3,
+      "mean_action_delta": 0.176843,
+      "recorded_latency_ms": 33.3,
+      "recorded_action_delta": 0.176843,
+      "latency_matches": true,
+      "delta_matches": true
+    },
+    {
+      "seed": 96001,
+      "detected": true,
+      "latency_ms": 100.0,
+      "mean_action_delta": 0.172034,
+      "recorded_latency_ms": 100.0,
+      "recorded_action_delta": 0.172034,
+      "latency_matches": true,
+      "delta_matches": true
+    }
+  ],
+  "detected": 2,
+  "mean_action_delta": 0.174438,
+  "ok": true,
+  "budget_mesure": 0.324,
+  "budget_declare": 120,
+  "budget_tenu": true
+}

@@ -27,6 +27,8 @@ from flask import Flask, Response, jsonify, request, stream_with_context  # noqa
 from mycelia.core.brainmap import build_map_data, load_page, trace_from_snapshot  # noqa: E402
 from mycelia.core.chat import CoreEngine, metric_is_current  # noqa: E402
 from mycelia.core.probe import ActivationProbe, measure_probe_latency  # noqa: E402
+from mycelia.robot.companion import MotorCompanion  # noqa: E402
+from mycelia.robot.demo import RobotDemo  # noqa: E402
 
 HOST = "127.0.0.1"
 CORE = ROOT / "data" / "lab" / "s40" / "core"
@@ -36,6 +38,8 @@ APP = Flask(__name__)
 RUNS: dict[str, "RunStream"] = {}
 LAST_RUN: dict | None = None
 PROBE_LATENCY: dict | None = None
+COMPANION: MotorCompanion | None = None
+ROBOT: RobotDemo | None = None
 
 
 def read_json(name: str) -> dict | None:
@@ -192,6 +196,40 @@ def brainmap_page():
     return load_page()
 
 
+@APP.get("/robot")
+def robot_page():
+    return (ROOT / "mycelia" / "robot" / "page.html").read_text(encoding="utf-8")
+
+
+@APP.get("/robot/state")
+def robot_state():
+    with LOCK:
+        payload = ROBOT.state() if ROBOT is not None else {"ok": False, "error": "démo non démarrée"}
+        payload.setdefault("ok", True)
+        payload["floors"] = floors()
+        payload["skills"] = COMPANION.skills if COMPANION is not None else []
+        payload["law9"] = COMPANION.branch.validate_origins()["ok"] if COMPANION is not None else None
+        payload["robot"] = ROBOT.status() if ROBOT is not None else None
+    return jsonify(payload)
+
+
+@APP.get("/api/skills")
+def skills():
+    with LOCK:
+        if COMPANION is None:
+            return jsonify({"ok": False, "error": "compagnon moteur absent"}), 503
+        return jsonify({"ok": True, **COMPANION.status()})
+
+
+@APP.get("/api/skills/provenance")
+def skill_provenance():
+    name = request.args.get("skill", "marcher").strip() or "marcher"
+    with LOCK:
+        if COMPANION is None:
+            return jsonify({"ok": False, "error": "compagnon moteur absent"}), 503
+        return jsonify(COMPANION.provenance(name))
+
+
 @APP.get("/health")
 def health():
     with LOCK:
@@ -218,6 +256,10 @@ def health():
             "brainmap_probe_latency": PROBE_LATENCY,
             "checkpoint": status["checkpoint"],
             "device": status["device"],
+            "robot": ROBOT.status() if ROBOT is not None else None,
+            "motor_branch": COMPANION.status()["branch_state_hash"] if COMPANION is not None else None,
+            "motor_skills": len(COMPANION.skills) if COMPANION is not None else 0,
+            "text_intact_with_motor": COMPANION.text_is_intact() if COMPANION is not None else None,
         }
     )
 
@@ -317,6 +359,25 @@ def chat():
     if not message:
         return jsonify({"ok": False, "error": "message vide"}), 400
     session_id = str(body.get("session_id", "")).strip() or None
+    # Motor-skill provenance is answered from the skill registry, never
+    # invented by the language model.  Sandbox sessions keep their own path.
+    if session_id is None and COMPANION is not None:
+        provenance = COMPANION.match(message)
+        if provenance is not None:
+            with LOCK:
+                return jsonify(
+                    {
+                        "ok": True,
+                        "session_id": None,
+                        "sandbox": False,
+                        "answer": provenance["answer"],
+                        "origin": "registre des compétences motrices",
+                        "learned": [],
+                        "answer_source": provenance["source"],
+                        "skill": provenance,
+                        "floors": floors(),
+                    }
+                )
     stream_id = str(body.get("stream_id", "")).strip() or None
     stream = get_stream(stream_id) if stream_id else None
     probe = None
@@ -456,7 +517,7 @@ def verdict():
 
 
 def main() -> None:
-    global ENGINE, PROBE_LATENCY
+    global ENGINE, PROBE_LATENCY, COMPANION, ROBOT
     parser = argparse.ArgumentParser()
     parser.add_argument("--host", default=HOST)
     parser.add_argument("--port", type=int, default=8768)
@@ -468,6 +529,10 @@ def main() -> None:
         raise SystemExit(f"loi 9 invalide au démarrage: {checked}")
     prompt = ENGINE.tokenizer.encode("Question : Qui es-tu ?\nRéponse :", add_eos=False)
     PROBE_LATENCY = measure_probe_latency(ENGINE.model, prompt, repeats=args.latency_repeats)
+    COMPANION = MotorCompanion(ENGINE)
+    attached = COMPANION.attach()
+    ROBOT = RobotDemo()
+    ROBOT.start()
     print(
         json.dumps(
             {
@@ -483,6 +548,10 @@ def main() -> None:
                 "brainmap_probe_latency": PROBE_LATENCY,
                 "external_weights_bytes": 0,
                 "system_prompt": False,
+                "robot": ROBOT.status(),
+                "motor_branch": COMPANION.status()["branch_state_hash"],
+                "motor_skills": len(COMPANION.skills),
+                "text_intact_with_motor": attached["ok"],
             },
             ensure_ascii=False,
         ),

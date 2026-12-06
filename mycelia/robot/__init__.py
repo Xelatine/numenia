@@ -8,6 +8,7 @@ another AI or a network resource.
 from .body import BipedBody, GRAVITY, TERRAIN_KINDS, TORQUE_LIMITS
 from .policy import MotorBranch, MOTOR_BIRTH_LABELS
 from .ars import ARSConfig, RunLog, evaluate, rollout, train_ars
+from .sandbox import FusedMotor, MotorSandbox
 
 __all__ = [
     "BipedBody",
@@ -21,4 +22,6 @@ __all__ = [
     "evaluate",
     "rollout",
     "train_ars",
+    "FusedMotor",
+    "MotorSandbox",
 ]
