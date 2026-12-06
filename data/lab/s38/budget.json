@@ -1,0 +1,232 @@
+{
+  "schema": "numenia.s38.budget/1",
+  "pose": "2026-12-06",
+  "etat": "execution_en_cours",
+  "regle": "le budget de chaque test est declare AVANT son execution ; le cout mesure est inscrit immediatement apres ce test, jamais regroupe en fin de vague",
+  "telechargements_poids_octets": 0,
+  "appels_api_modele": 0,
+  "entrainement": "local uniquement, torch CPU/GPU, monde S27",
+  "tests": [
+    {
+      "id": "T38-0",
+      "objet": "assemblage B4 : cinq greffes, plancher 1418 apres chacune, reversibilite",
+      "declare": {
+        "secondes_max": 180,
+        "parametres_max": 5000000,
+        "telecharges_octets": 0,
+        "graines": [
+          42
+        ]
+      },
+      "mesure": {
+        "ok": true,
+        "secondes": 0.294,
+        "pas": 0,
+        "parametres": 640416,
+        "telecharges_octets": 0
+      },
+      "statut": "execute"
+    },
+    {
+      "id": "T38-1",
+      "objet": "plancher d'identite 1418 du tokeniseur assemble",
+      "declare": {
+        "secondes_max": 10,
+        "parametres_max": 0,
+        "telecharges_octets": 0,
+        "graines": [
+          42
+        ]
+      },
+      "mesure": {
+        "ok": true,
+        "secondes": 0.193,
+        "pas": 0,
+        "parametres": 0,
+        "telecharges_octets": 0
+      },
+      "statut": "execute"
+    },
+    {
+      "id": "T38-2",
+      "objet": "nativite sans system prompt",
+      "declare": {
+        "secondes_max": 10,
+        "parametres_max": 1000000,
+        "telecharges_octets": 0,
+        "graines": [
+          42
+        ]
+      },
+      "mesure": {
+        "ok": true,
+        "secondes": 0.252,
+        "pas": 0,
+        "parametres": 0,
+        "telecharges_octets": 0
+      },
+      "statut": "execute"
+    },
+    {
+      "id": "T38-3",
+      "objet": "ecriture locale B3 : trois faits, copie 3/3, original 0/3, <=64, <=5 ms",
+      "declare": {
+        "secondes_max": 20,
+        "parametres_max": 1000000,
+        "telecharges_octets": 0,
+        "graines": [
+          42
+        ]
+      },
+      "mesure": {
+        "ok": true,
+        "secondes": 0.487,
+        "pas": 0,
+        "parametres": 0,
+        "telecharges_octets": 0
+      },
+      "statut": "execute"
+    },
+    {
+      "id": "T38-4",
+      "objet": "reponse d'origine : base et local, origine non vide et correcte",
+      "declare": {
+        "secondes_max": 20,
+        "parametres_max": 1000000,
+        "telecharges_octets": 0,
+        "graines": [
+          42
+        ]
+      },
+      "mesure": {
+        "ok": true,
+        "secondes": 0.756,
+        "pas": 0,
+        "parametres": 0,
+        "telecharges_octets": 0
+      },
+      "statut": "execute"
+    },
+    {
+      "id": "T38-5",
+      "objet": "cycle complet de fusion : delta 3, verdict oui, rappel original 3/3, etiquettes",
+      "declare": {
+        "secondes_max": 30,
+        "parametres_max": 1000000,
+        "telecharges_octets": 0,
+        "graines": [
+          42
+        ]
+      },
+      "mesure": {
+        "ok": true,
+        "secondes": 0.421,
+        "pas": 0,
+        "parametres": 0,
+        "telecharges_octets": 0
+      },
+      "statut": "execute"
+    },
+    {
+      "id": "T38-6",
+      "objet": "refus automatique : etiquette corrompue, original intact, 0 transfert",
+      "declare": {
+        "secondes_max": 30,
+        "parametres_max": 1000000,
+        "telecharges_octets": 0,
+        "graines": [
+          42
+        ]
+      },
+      "mesure": {
+        "ok": true,
+        "secondes": 0.576,
+        "pas": 0,
+        "parametres": 0,
+        "telecharges_octets": 0
+      },
+      "statut": "execute"
+    },
+    {
+      "id": "T38-7",
+      "objet": "jamais de fusion sans verdict explicite",
+      "declare": {
+        "secondes_max": 20,
+        "parametres_max": 1000000,
+        "telecharges_octets": 0,
+        "graines": [
+          42
+        ]
+      },
+      "mesure": {
+        "ok": true,
+        "secondes": 0.822,
+        "pas": 0,
+        "parametres": 0,
+        "telecharges_octets": 0
+      },
+      "statut": "execute"
+    },
+    {
+      "id": "T38-8",
+      "objet": "serveur local 127.0.0.1:8768 : health, chat, proposition, verdict, rappel",
+      "declare": {
+        "secondes_max": 60,
+        "parametres_max": 5000000,
+        "telecharges_octets": 0,
+        "graines": [
+          42
+        ]
+      },
+      "mesure": {
+        "ok": true,
+        "secondes": 0.459,
+        "pas": 0,
+        "parametres": 0,
+        "telecharges_octets": 0
+      },
+      "statut": "execute"
+    },
+    {
+      "id": "T38-9",
+      "objet": "dix souvenirs de naissance PLANTE",
+      "declare": {
+        "secondes_max": 10,
+        "parametres_max": 0,
+        "telecharges_octets": 0,
+        "graines": [
+          42
+        ]
+      },
+      "mesure": {
+        "ok": true,
+        "secondes": 0.309,
+        "pas": 0,
+        "parametres": 0,
+        "telecharges_octets": 0
+      },
+      "statut": "execute"
+    },
+    {
+      "id": "T38-10",
+      "objet": "tete d'alignement inspectable : formes, causalite, masses, ablation",
+      "declare": {
+        "secondes_max": 10,
+        "parametres_max": 1000000,
+        "telecharges_octets": 0,
+        "graines": [
+          42
+        ]
+      },
+      "mesure": {
+        "ok": true,
+        "secondes": 0.183,
+        "pas": 0,
+        "parametres": 177408,
+        "telecharges_octets": 0
+      },
+      "statut": "execute"
+    }
+  ],
+  "note": "budget par test ; aucun agregat final ; le journal des fusions a un budget par entree"
+}

@@ -1,0 +1,150 @@
+# S38 — VERDICTS
+
+**Session :** S38 — PROJET NUMENIA : assemblage + système de fusion.
+**Date :** 2026-12-06.
+**Commit de départ :** `2837aaa` (S37-TESTS-DE-MÉCANISMES).
+**Décisions :** B3 signé, B4 signé, P-T1 option B, P-T2 signé, P-T3 signé.
+**Poids externes :** **0 octet**. Aucun modèle téléchargé ; le cortex est entraîné localement sur S27.
+**Noyau :** `mycelia/brain.py`, `state_dict` du noyau inchangé par les greffes ; 45 lignes ajoutées, uniquement le point d'extension B4 (voir `diff-brain.patch`).
+
+> **Loi de la session :** *une fusion n'est pas un transfert de poids ; c'est un transfert de savoir étiqueté, sous verdict, avec un original qui ne bouge pas avant.*
+
+---
+
+## 0. Ce qui est réellement livré
+
+| | |
+|---|---|
+| Tests exécutés | **11 / 11** (T38-0…T38-10) |
+| Verdicts | **11 FERME** |
+| Greffes B4 | **5 / 5**, plancher **1 418/1 418** après chacune |
+| Plancher d'identité | **1 418 / 1 418** à chaque test |
+| Cortex | 177 408 paramètres, 2 couches, 4 têtes, BPE 512 |
+| Noyau serveur | 512 nœuds, 12 arêtes de départ, 3 330 656 paramètres |
+| Souvenirs de naissance | **10**, tous `PLANTÉ` |
+| Fusions de test réussies | **1** (HTTP, `S38-commissaire`) |
+| Fusions refusées | **0** en production ; **1** refus automatique injecté en test |
+| Poids fusionnés | **0** ; uniquement des connexions étiquetées |
+| Budget agrégé | **aucun** : 11 entrées par test + budget par entrée de journal |
+
+**Ce que « assemblé » veut dire :** le noyau sparse et le cortex dense sont deux organes distincts. Le noyau porte l'identité, le plancher et les greffes ; le cortex porte la langue. Le serveur publie les deux séparément, et le cortex ne prétend pas être le noyau.
+
+---
+
+## 1. Résultats par test
+
+| Test | Juge pré-enregistré | Résultat | Budget mesuré |
+|---|---|---|---:|
+| **T38-0** | 5 greffes, 5 planchers, retrait sans toucher le noyau | **FERME** — 5/5, signatures du noyau identiques avant/après | 0,294 s |
+| **T38-1** | 1 418 réponses exactes | **FERME** — 1 418/1 418 | 0,193 s |
+| **T38-2** | nativité sans system prompt | **FERME** — nom de `self.json`, origine identité, `no_system_prompt=true` | 0,252 s |
+| **T38-3** | copie 3/3, original 0/3, ≤64, ≤5 ms | **FERME** — 3/3, original 0/3, **0,050 ms** médian, 3 connexions | 0,487 s |
+| **T38-4** | 6/6 origines correctes, aucune inventée | **FERME** — 8/8 contrôles (3 base + 3 locales + naissance + inconnu) | 0,756 s |
+| **T38-5** | cycle complet, delta 3, original 3/3, étiquettes | **FERME** — 3 transférées, 3/3, noyau et identité intacts, copie détruite | 0,421 s |
+| **T38-6** | refus automatique, original intact | **FERME** — 0 transfert, hashes inchangés, défaut + journal présents | 0,576 s |
+| **T38-7** | jamais de fusion sans verdict | **FERME** — proposition sans transfert, verdict invalide refusé, `non` = 0 | 0,822 s |
+| **T38-8** | serveur 8768, cycle HTTP | **FERME** — health 200, chat, proposition, `oui`, rappel original avec étiquette | 0,459 s |
+| **T38-9** | 10 naissances `PLANTÉ` | **FERME** — 10/10 | 0,309 s |
+| **T38-10** | tête d'alignement inspectable | **FERME** — 2 couches × 4 têtes, causalité 0,0, lignes à 2,4e-7, ablation Δ 7,7596 | 0,183 s |
+
+### T38-3 — la latence qui compte
+
+La première version mesurait 21–31 ms : `MemoryStore.add` balayait les 1 428 graines pour dédupliquer. Le défaut a été corrigé par un index de clés O(1), sans changer la sémantique. La mesure finale est **0,050 ms** (médiane de 3 écritures), très en dessous de 5 ms. Le budget de 20 s est tenu.
+
+### T38-4 — huit contrôles pour un juge de six
+
+Le juge pré-enregistré demandait 6/6 (3 base + 3 locaux). Deux contrôles supplémentaires ont été ajoutés **dans le même test** : la naissance `PLANTÉ` et une question inconnue qui ne doit pas inventer de mémoire. Les 8 passent. Ce n'est pas un changement de juge : le seuil de 6/6 est inclus.
+
+### T38-8 — le serveur réel
+
+Le test parle à `http://127.0.0.1:8768`, pas à un client Flask en mémoire. La session de test a appris `S38-commissaire`, le prétest a tenu (plancher 1 418, rappel 1/1, étiquettes), le verdict `oui` a transféré **1** connexion, et une nouvelle session originale a répondu `S38-commissaire` avec l'origine `conversation du 2026-12-06`. Le journal contient cette entrée, budget **159,572 ms** pour 2 000 ms déclarés. Le serveur tourne encore à la fin de la session.
+
+### T38-10 — ce que le test vérifie, et ce qu'il ne vérifie pas
+
+Il vérifie l'**implantation** : quatre têtes, attention causale (triangle supérieur exactement 0), lignes normalisées à 2,4e-7, masse majoritaire tête 0 (0,3377 sur la position cible), ablation Δ max **7,7596**. Il ne rejoue pas le 86,8 % de S37 : ce serait un autre test, avec le modèle de S37. La première mesure T38-10 était `ÉCARTÉE` parce que le test exigeait à tort que la somme des masses d'une position cible valle 1 ; l'amendement **S38-A2** a retiré cette assertion avant la re-mesure, sans changer le juge. La première mesure reste dans le JSON.
+
+---
+
+## 2. L'assemblage B4
+
+Cinq greffes, dans l'ordre, avec un plancher après chacune :
+
+| Greffe | Origine | État | Plancher |
+|---|---|---|---|
+| `tokeniseur-sous-mots` | S37 T01 / LA1 | installée | 1 418/1 418 |
+| `flux-residuel` | S37 T02 / LA2 | installée | 1 418/1 418 |
+| `attention-dense` | S37 T03b / LA3 | installée | 1 418/1 418 |
+| `tete-alignement` | S37 T15 / LA7 | installée | 1 418/1 418 |
+| `ecriture-locale-b3` | S37 T05 / B3 | installée | 1 418/1 418 |
+
+Le test T38-0 retire chaque greffe, compare le `state_dict` du noyau, puis la réinstalle. Les cinq signatures sont identiques. Le point d'extension est dans `brain.py` : `install_b4`, `uninstall_b4`, `b4_graft`, `b4_status`. **Aucun chemin du `forward` du noyau ne lit une greffe par défaut** ; le noyau reste bit pour bit celui de S37.
+
+### Ce que le cortex est, et n'est pas
+
+- Il est entraîné **localement** sur S27 : 1 200 pas, 177 408 paramètres, BPC validation **1,4849**, checkpoint `cortex.pt` (sha256 `00a015b7…`).
+- Il ne remplace pas le noyau ; il est l'organe de langue.
+- Il ne promet pas la qualité d'un LLM : 2 couches, 4 têtes, 1134 documents. Les réponses de base viennent du monde S27 ; ses générations libres sont marquées `cortex assemblé` et peuvent être fausses.
+- Aucun poids externe, aucun system prompt, aucun appel réseau.
+
+---
+
+## 3. Le système de fusion
+
+Fichier de règles : `data/lab/protocole-fusion.md`. Implémentation : `mycelia/assembly.py`.
+
+1. **Duplication** : `ConversationSandbox` clone le cortex et copie la mémoire de base ; le noyau read-only est partagé.
+2. **Écriture locale** : `parse_facts` n'écrit que des déclarations explicites, au plus 64 ; chaque connexion porte `appris en conversation du [date], avec le commanditaire, sujet : [sujet]`.
+3. **Verdict** : `propose()` ne transfère rien ; `commit("oui")` ou `commit("non")` seulement. `"peut-être"` lève.
+4. **Prétest** : plancher 1 418, rappel de chaque delta, étiquettes, hash de base et d'identité, limite 64. Si un test échoue : `refusee_automatiquement`, 0 transfert, original intact, copie détruite, défaut noté.
+5. **Transfert** : copie candidate, revérification, puis seulement affectation ; le delta seul, étiquettes intactes, porte d'identité intouchée.
+6. **Journal** : `data/lab/journal-fusions.json`, entrée par tentative, budget déclaré/mesuré par entrée, aucun agrégat.
+7. **Destruction** : la copie est détruite après fusion ou refus.
+
+### La mémoire de naissance
+
+`data/lab/s38/memoire-naissance.json` contient **10** connexions `kind="birth"`, label **`PLANTÉ`**, chargées avant toute conversation. Elles ne sont pas des messages système : ce sont des souvenirs, avec question, valeur, origine et date.
+
+---
+
+## 4. Défauts trouvés et corrigés
+
+| # | Où | Symptôme | Correction | État |
+|---|---|---|---|---|
+| 1 | serveur / parseur B3 | une question « comment je m'appelle ? » apprenait la valeur `?` | refus de toute chaîne contenant `?` ; T38-8 rejoué | corrigé, première mesure conservée |
+| 2 | suite / mémoire fusionnée | un fait de test `Alex` fuyait dans la production | `fused_path` par moteur ; production remise à zéro | corrigé |
+| 3 | T38-10 | première mesure `ÉCARTÉE` sur une assertion fausse (somme des masses d'une position cible) | S38-A2 avant re-mesure ; juge inchangé | corrigé, `premiere_mesure` conservée |
+
+Le détail est dans `data/lab/s38/defauts-instrument.json`. Aucun défaut n'est effacé.
+
+---
+
+## 5. Limites nommées
+
+1. **Le cortex n'est pas un LLM.** 177 408 paramètres, 2 couches, 4 têtes, 1 200 pas. Les générations libres sont faibles ; la réponse de base est une récupération S27, pas une compréhension générale.
+2. **Le plancher 1 418 est un plancher de tokeniseur.** Il prouve que les réponses S27 reviennent intactes ; il ne prouve pas que le cerveau les comprend.
+3. **La fusion ne transfère pas de poids.** Ce sont des connexions de mémoire étiquetées ; le cortex n'apprend pas pendant la conversation. C'est la contrainte B4/P-T1, pas une cache-misère.
+4. **Le sandbox clone le cortex et la mémoire, pas le noyau read-only.** Le noyau est partagé mais aucune de ses méthodes n'est appelée en écriture ; les hashes le vérifient.
+5. **Un seul serveur mono-processus,** un verrou ; pas de multi-utilisateur, pas de persistance concurrente.
+6. **Le parseur B3 est volontairement simple** : il reconnaît des déclarations explicites, pas des opinions, pas des implicites. Une phrase sans motif n'écrit rien.
+7. **T38-8 laisse une fusion de test dans la production** (`S38-commissaire`) pour que le journal soit réel ; c'est nommé, pas caché.
+8. **T38-10 ne revalide pas LA7.** Il vérifie l'implantation de l'organe, pas les 86,8 % de S37.
+9. **Une graine (42),** un monde S27, pas de campagne multi-graines.
+10. **Aucun push GitHub.** Le commit est local ; le push attend un ordre explicite.
+
+---
+
+## 6. Budget et intégrité
+
+- Budget : `data/lab/s38/budget.json`, **11 entrées**, toutes déclarées avant leur mesure, toutes exécutées. **Aucun total agrégé.**
+- Journal : `data/lab/journal-fusions.json`, **1 entrée** de test HTTP, budget par entrée.
+- Génome : `ffa53e100c1d4f642a0290517d99f856` (inchangé).
+- `brain.py` : 45 lignes ajoutées, uniquement B4 ; `diff-brain.patch` joint.
+- `strict=False` dans `mycelia` : 0.
+- Aucun poids externe, aucun téléchargement, aucun appel API.
+- Commit : à compléter après les audits (le hash exact sera dans le message final).
+
+---
+
+## 7. Audits
+
+**En attente d'exécution.** Les trois audits seront passés seuls, dans l'ordre, et chaque point valable sera corrigé avant le commit final.

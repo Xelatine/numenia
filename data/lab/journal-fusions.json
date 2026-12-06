@@ -1,0 +1,111 @@
+{
+  "schema": "numenia.s38.journal-fusions/1",
+  "regle": "une entree par tentative ; budget declare et mesure par entree ; aucun total agrege",
+  "entries": [
+    {
+      "id": "fusion:20261206T001942-001",
+      "date": "2026-12-06T00:19:42+00:00",
+      "session_id": "20261206T001942-001",
+      "verdict_commanditaire": "oui",
+      "note": "verdict HTTP explicite",
+      "delta_propose": 1,
+      "budget": {
+        "declare_ms": 2000,
+        "mesure_ms": 159.572,
+        "regle": "budget par entrée ; aucun agrégat"
+      },
+      "tests_avant": {
+        "plancher_1418": {
+          "n": 1418,
+          "justes": 1418,
+          "tenu": true,
+          "pertes": []
+        },
+        "etiquettes": {
+          "ok": true,
+          "invalides": [],
+          "delta_invalides": []
+        },
+        "rappel": {
+          "n": 1,
+          "justes": 1,
+          "detail": [
+            {
+              "id": "conv:20261206T001942-001:1",
+              "attendu": "S38-commissaire",
+              "obtenu": "S38-commissaire",
+              "meme_connexion": true,
+              "etiquette": "appris en conversation du 2026-12-06, avec le commanditaire, sujet : commanditaire",
+              "ok": true
+            }
+          ]
+        },
+        "identite_intacte": true,
+        "base_intacte_avant_transfert": true,
+        "delta_dans_la_limite": true,
+        "duree_ms": 81.408,
+        "tenu": true
+      },
+      "tests_apres_copie": {
+        "plancher_1418": {
+          "n": 1418,
+          "justes": 1418,
+          "tenu": true,
+          "pertes": []
+        },
+        "etiquettes": {
+          "ok": true,
+          "invalides": [],
+          "delta_invalides": []
+        },
+        "rappel": {
+          "n": 1,
+          "justes": 1,
+          "detail": [
+            {
+              "id": "conv:20261206T001942-001:1",
+              "attendu": "S38-commissaire",
+              "obtenu": "S38-commissaire",
+              "meme_connexion": true,
+              "etiquette": "appris en conversation du 2026-12-06, avec le commanditaire, sujet : commanditaire",
+              "ok": true
+            }
+          ]
+        },
+        "identite_intacte": true,
+        "base_intacte_avant_transfert": true,
+        "delta_dans_la_limite": true,
+        "duree_ms": 22.507,
+        "tenu": true
+      },
+      "statut": "fusionnee",
+      "nb_connexions_transferees": 1,
+      "connexions": [
+        {
+          "id": "conv:20261206T001942-001:1",
+          "subject": "commanditaire",
+          "relation": "nom",
+          "value": "S38-commissaire",
+          "question": "comment s'appelle commanditaire ?",
+          "label": "appris en conversation du 2026-12-06, avec le commanditaire, sujet : commanditaire",
+          "origin": "conversation du 2026-12-06 (session 20261206T001942-001)",
+          "created_at": "2026-12-06T00:19:42+00:00",
+          "kind": "conversation"
+        }
+      ],
+      "rappel_original": {
+        "n": 1,
+        "justes": 1,
+        "detail": [
+          {
+            "id": "conv:20261206T001942-001:1",
+            "ok": true
+          }
+        ]
+      },
+      "original_intact": true,
+      "porte_identite_intouchee": true,
+      "sandbox_detruit": true
+    }
+  ]
+}

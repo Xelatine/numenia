@@ -1,0 +1,65 @@
+{
+  "schema": "numenia.s38.test/1",
+  "test": "T38-10",
+  "titre": "Tête d'alignement inspectable",
+  "juge": "2 couches x 4 têtes, poids causals, lignes normalisées, masses, ablation change les logits",
+  "quand": "2026-12-06T01:19:18",
+  "graine": 42,
+  "plancher_1418": {
+    "n": 1418,
+    "justes": 1418,
+    "tenu": true,
+    "pertes": []
+  },
+  "verdict": "FERME",
+  "raison": "attention causale 4 têtes, masses normalisées, ablation active",
+  "mesures": {
+    "prompt_tokens": 19,
+    "shapes": [
+      [
+        1,
+        4,
+        19,
+        19
+      ],
+      [
+        1,
+        4,
+        19,
+        19
+      ]
+    ],
+    "triangle_superieur_max": 0.0,
+    "erreur_somme_lignes": 2.384185791015625e-07,
+    "masses": {
+      "n": 1,
+      "masses": [
+        0.3376658260822296,
+        0.07274747639894485,
+        0.05718870460987091,
+        0.057501424103975296
+      ],
+      "meilleure_tete": 0,
+      "meilleure_masse": 0.3376658260822296
+    },
+    "ablation_max_delta": 7.759576320648193
+  },
+  "budget_mesure": {
+    "secondes": 0.183,
+    "pas": 0,
+    "parametres": 177408,
+    "telecharges_octets": 0
+  },
+  "limites": [
+    "contrôle structurel, pas une revalidation du 86,8 % de S37",
+    "une seule invite, une seule graine"
+  ],
+  "premiere_mesure": {
+    "verdict": "ÉCARTÉE",
+    "raison": "assertion erronée : somme des masses d'une position cible exigée à 1",
+    "triangle_superieur_max": 0.0,
+    "erreur_somme_lignes": 2.384185791015625e-07,
+    "ablation_max_delta": 7.759576320648193,
+    "correction": "S38-A2, avant re-mesure ; juge inchangé"
+  }
+}

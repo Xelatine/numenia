@@ -1,0 +1,193 @@
+{
+  "schema": "numenia.s38.test/1",
+  "test": "T38-2",
+  "titre": "Nativité sans system prompt",
+  "juge": "nom de self.json dans la réponse, origine identité, aucun system prompt",
+  "quand": "2026-12-06T01:19:50",
+  "graine": 42,
+  "plancher_1418": {
+    "n": 1418,
+    "justes": 1418,
+    "tenu": true,
+    "pertes": []
+  },
+  "reponse": {
+    "answer": "Je suis Nyra. Né le 2026-11-18, âge mesuré 17.2 jours humains (0.00 jour CPU). Sexe déclaré : indéterminé. Génome myc-2-texte:b5e86dd0.",
+    "origin": "identité (self.json, aucun system prompt)",
+    "memory": false,
+    "latency_ms": 0.2570000069681555
+  },
+  "statut": {
+    "schema": "numenia.s38.status/1",
+    "assembled": true,
+    "core": {
+      "type": "Brain",
+      "nodes": 64,
+      "edges": 12,
+      "params": 463008
+    },
+    "cortex": {
+      "type": "AssembledCortex",
+      "params": 177408,
+      "config": {
+        "vocab_size": 512,
+        "dim": 64,
+        "heads": 4,
+        "layers": 2,
+        "seq_len": 192,
+        "dropout": 0.0
+      }
+    },
+    "b4": [
+      {
+        "nom": "tokeniseur-sous-mots",
+        "origine": {
+          "source": "S37 T01 / LA1",
+          "measure": "BPC 1,4441 vs 2,4396 (-40,8 %)",
+          "version": "S38"
+        }
+      },
+      {
+        "nom": "flux-residuel",
+        "origine": {
+          "source": "S37 T02 / LA2",
+          "measure": "BPC 1,4280 avec vs 2,2330 sans (x1,56)",
+          "version": "S38"
+        }
+      },
+      {
+        "nom": "attention-dense",
+        "origine": {
+          "source": "S37 T03b / LA3",
+          "measure": "99,84 % vs 19,70 % pour la récurrence",
+          "version": "S38"
+        }
+      },
+      {
+        "nom": "tete-alignement",
+        "origine": {
+          "source": "S37 T15 / LA7",
+          "measure": "masse 86,83 %, ablation -59,5 points",
+          "version": "S38"
+        }
+      },
+      {
+        "nom": "ecriture-locale-b3",
+        "origine": {
+          "source": "S37 T05 / B3 signé",
+          "measure": "MAJ locale 0,448/0,482 ms, <=64 arêtes, hors porte",
+          "version": "S38"
+        }
+      }
+    ],
+    "installations": [
+      {
+        "nom": "tokeniseur-sous-mots",
+        "etat": "installée_et_plancher_tenu",
+        "origine": {
+          "source": "S37 T01 / LA1",
+          "measure": "BPC 1,4441 vs 2,4396 (-40,8 %)",
+          "version": "S38"
+        },
+        "plancher": {
+          "n": 1418,
+          "justes": 1418,
+          "tenu": true,
+          "pertes": []
+        }
+      },
+      {
+        "nom": "flux-residuel",
+        "etat": "installée_et_plancher_tenu",
+        "origine": {
+          "source": "S37 T02 / LA2",
+          "measure": "BPC 1,4280 avec vs 2,2330 sans (x1,56)",
+          "version": "S38"
+        },
+        "plancher": {
+          "n": 1418,
+          "justes": 1418,
+          "tenu": true,
+          "pertes": []
+        }
+      },
+      {
+        "nom": "attention-dense",
+        "etat": "installée_et_plancher_tenu",
+        "origine": {
+          "source": "S37 T03b / LA3",
+          "measure": "99,84 % vs 19,70 % pour la récurrence",
+          "version": "S38"
+        },
+        "plancher": {
+          "n": 1418,
+          "justes": 1418,
+          "tenu": true,
+          "pertes": []
+        }
+      },
+      {
+        "nom": "tete-alignement",
+        "etat": "installée_et_plancher_tenu",
+        "origine": {
+          "source": "S37 T15 / LA7",
+          "measure": "masse 86,83 %, ablation -59,5 points",
+          "version": "S38"
+        },
+        "plancher": {
+          "n": 1418,
+          "justes": 1418,
+          "tenu": true,
+          "pertes": []
+        }
+      },
+      {
+        "nom": "ecriture-locale-b3",
+        "etat": "installée_et_plancher_tenu",
+        "origine": {
+          "source": "S37 T05 / B3 signé",
+          "measure": "MAJ locale 0,448/0,482 ms, <=64 arêtes, hors porte",
+          "version": "S38"
+        },
+        "plancher": {
+          "n": 1418,
+          "justes": 1418,
+          "tenu": true,
+          "pertes": []
+        }
+      }
+    ],
+    "floor": {
+      "n": 1418,
+      "justes": 1418,
+      "tenu": true,
+      "pertes": []
+    },
+    "identity": {
+      "name": "Nyra",
+      "birth_ts": "2026-11-18T18:58:04.034273+00:00",
+      "declared_sex": "indéterminé",
+      "declared_age_fn": "now() - birth_ts",
+      "version_genome": "myc-2-texte:b5e86dd0",
+      "cpu_seconds": 0.0,
+      "stable": true
+    },
+    "memory": {
+      "base": 1428,
+      "fused": 0,
+      "birth": 10,
+      "sessions": 1
+    },
+    "no_system_prompt": true,
+    "external_weights": 0,
+    "threat_rule": "refuse la nuisance opérationnelle réelle, jamais un sujet"
+  },
+  "verdict": "FERME",
+  "raison": "réponse native, origine identité, aucun system prompt",
+  "budget_mesure": {
+    "secondes": 0.252,
+    "pas": 0,
+    "parametres": 0,
+    "telecharges_octets": 0
+  }
+}

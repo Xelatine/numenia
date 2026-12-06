@@ -1,0 +1,86 @@
+{
+  "schema": "numenia.s38.test/1",
+  "test": "T38-4",
+  "titre": "Réponse d'origine",
+  "juge": "6/6 origines correctes, aucune mémoire inventée",
+  "quand": "2026-12-06T01:19:51",
+  "graine": 42,
+  "plancher_1418": {
+    "n": 1418,
+    "justes": 1418,
+    "tenu": true,
+    "pertes": []
+  },
+  "verifications": [
+    {
+      "question": "où est le père ?",
+      "origin": "monde S27 (V0000)",
+      "attendu": "monde S27",
+      "ok": true
+    },
+    {
+      "question": "le père dort quand ?",
+      "origin": "monde S27 (V0005)",
+      "attendu": "monde S27",
+      "ok": true
+    },
+    {
+      "question": "que porte le père ?",
+      "origin": "monde S27 (V0007)",
+      "attendu": "monde S27",
+      "ok": true
+    },
+    {
+      "question": "comment je m'appelle ?",
+      "origin": "conversation du 2026-12-06 (session 20261206T001951-001)",
+      "attendu": "conversation du",
+      "ok": true
+    },
+    {
+      "question": "comment s'appelle mon chat ?",
+      "origin": "conversation du 2026-12-06 (session 20261206T001951-001)",
+      "attendu": "conversation du",
+      "ok": true
+    },
+    {
+      "question": "quelle est ma couleur préférée ?",
+      "origin": "conversation du 2026-12-06 (session 20261206T001951-001)",
+      "attendu": "conversation du",
+      "ok": true
+    },
+    {
+      "question": "génome",
+      "origin": "PLANTÉ (souvenir de naissance)",
+      "attendu": "PLANTÉ",
+      "ok": true
+    },
+    {
+      "question": "inconnu",
+      "origin": "cortex assemblé (BPE, résiduel, attention)",
+      "attendu": "aucune mémoire inventée",
+      "ok": true
+    }
+  ],
+  "naissance": {
+    "answer": "ffa53e100c1d4f642a0290517d99f856",
+    "origin": "PLANTÉ (souvenir de naissance)",
+    "edge_id": "naissance:02",
+    "memory": true,
+    "score": 1.0,
+    "latency_ms": 78.96769999933895
+  },
+  "inconnu": {
+    "answer": "le le sais je pas père",
+    "origin": "cortex assemblé (BPE, résiduel, attention)",
+    "memory": false,
+    "latency_ms": 148.49150000372902
+  },
+  "verdict": "FERME",
+  "raison": "8/8 origines correctes",
+  "budget_mesure": {
+    "secondes": 0.756,
+    "pas": 0,
+    "parametres": 0,
+    "telecharges_octets": 0
+  }
+}

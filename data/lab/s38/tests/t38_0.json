@@ -1,0 +1,150 @@
+{
+  "schema": "numenia.s38.test/1",
+  "test": "T38-0",
+  "titre": "Assemblage B4 — cinq greffes, plancher après chacune",
+  "juge": "5 planchers 1418, 5 greffes réversibles, state_dict du noyau inchangé",
+  "quand": "2026-12-06T01:19:49",
+  "graine": 42,
+  "plancher_1418": {
+    "n": 1418,
+    "justes": 1418,
+    "tenu": true,
+    "pertes": []
+  },
+  "greffes": [
+    {
+      "nom": "tokeniseur-sous-mots",
+      "etat": "installée_et_plancher_tenu",
+      "origine": {
+        "source": "S37 T01 / LA1",
+        "measure": "BPC 1,4441 vs 2,4396 (-40,8 %)",
+        "version": "S38"
+      },
+      "plancher": {
+        "n": 1418,
+        "justes": 1418,
+        "tenu": true,
+        "pertes": []
+      }
+    },
+    {
+      "nom": "flux-residuel",
+      "etat": "installée_et_plancher_tenu",
+      "origine": {
+        "source": "S37 T02 / LA2",
+        "measure": "BPC 1,4280 avec vs 2,2330 sans (x1,56)",
+        "version": "S38"
+      },
+      "plancher": {
+        "n": 1418,
+        "justes": 1418,
+        "tenu": true,
+        "pertes": []
+      }
+    },
+    {
+      "nom": "attention-dense",
+      "etat": "installée_et_plancher_tenu",
+      "origine": {
+        "source": "S37 T03b / LA3",
+        "measure": "99,84 % vs 19,70 % pour la récurrence",
+        "version": "S38"
+      },
+      "plancher": {
+        "n": 1418,
+        "justes": 1418,
+        "tenu": true,
+        "pertes": []
+      }
+    },
+    {
+      "nom": "tete-alignement",
+      "etat": "installée_et_plancher_tenu",
+      "origine": {
+        "source": "S37 T15 / LA7",
+        "measure": "masse 86,83 %, ablation -59,5 points",
+        "version": "S38"
+      },
+      "plancher": {
+        "n": 1418,
+        "justes": 1418,
+        "tenu": true,
+        "pertes": []
+      }
+    },
+    {
+      "nom": "ecriture-locale-b3",
+      "etat": "installée_et_plancher_tenu",
+      "origine": {
+        "source": "S37 T05 / B3 signé",
+        "measure": "MAJ locale 0,448/0,482 ms, <=64 arêtes, hors porte",
+        "version": "S38"
+      },
+      "plancher": {
+        "n": 1418,
+        "justes": 1418,
+        "tenu": true,
+        "pertes": []
+      }
+    }
+  ],
+  "b4": [
+    {
+      "nom": "tokeniseur-sous-mots",
+      "origine": {
+        "source": "S37 T01 / LA1",
+        "measure": "BPC 1,4441 vs 2,4396 (-40,8 %)",
+        "version": "S38"
+      }
+    },
+    {
+      "nom": "flux-residuel",
+      "origine": {
+        "source": "S37 T02 / LA2",
+        "measure": "BPC 1,4280 avec vs 2,2330 sans (x1,56)",
+        "version": "S38"
+      }
+    },
+    {
+      "nom": "attention-dense",
+      "origine": {
+        "source": "S37 T03b / LA3",
+        "measure": "99,84 % vs 19,70 % pour la récurrence",
+        "version": "S38"
+      }
+    },
+    {
+      "nom": "tete-alignement",
+      "origine": {
+        "source": "S37 T15 / LA7",
+        "measure": "masse 86,83 %, ablation -59,5 points",
+        "version": "S38"
+      }
+    },
+    {
+      "nom": "ecriture-locale-b3",
+      "origine": {
+        "source": "S37 T05 / B3 signé",
+        "measure": "MAJ locale 0,448/0,482 ms, <=64 arêtes, hors porte",
+        "version": "S38"
+      }
+    }
+  ],
+  "reversibilite": {
+    "tokeniseur-sous-mots": true,
+    "flux-residuel": true,
+    "attention-dense": true,
+    "tete-alignement": true,
+    "ecriture-locale-b3": true
+  },
+  "noyau_signature_avant": "f0c92f019973ba96ebc69071aaf4b52f427ac44d0b96fa83e02e0315b32213a8",
+  "noyau_signature_apres": "f0c92f019973ba96ebc69071aaf4b52f427ac44d0b96fa83e02e0315b32213a8",
+  "verdict": "FERME",
+  "raison": "5/5 greffes et 5/5 planchers ; retrait sans modification du noyau",
+  "budget_mesure": {
+    "secondes": 0.294,
+    "pas": 0,
+    "parametres": 640416,
+    "telecharges_octets": 0
+  }
+}

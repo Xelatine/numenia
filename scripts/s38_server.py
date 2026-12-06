@@ -1,0 +1,214 @@
+#!/usr/bin/env python3
+"""Serveur local S38 — cerveau assemblé + fusion sandbox.
+
+Écoute **127.0.0.1:8768**, jamais 0.0.0.0.  Aucun modèle externe, aucun appel
+réseau sortant.  Chaque conversation ouvre une copie ; la fusion n'est proposée
+qu'à la fin et n'est exécutée qu'après un `oui` explicite.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import threading
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from flask import Flask, jsonify, request  # noqa: E402
+
+from mycelia.assembly import AssembledNumenia, JOURNAL  # noqa: E402
+
+HOST = "127.0.0.1"
+PORT = 8768
+LOCK = threading.RLock()
+ENGINE: AssembledNumenia | None = None
+APP = Flask(__name__)
+
+PAGE = """<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Numenia S38 — assemblée</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0e12;--panel:#121821;--line:#273241;--ink:#e7edf5;--muted:#8fa0b5;--accent:#70e0a8;--warm:#f0c674}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 20% -10%,#183324 0,#0b0e12 60%);color:var(--ink);font:15px/1.55 system-ui,Segoe UI,sans-serif}
+main{max-width:940px;margin:0 auto;padding:28px 18px 60px}h1{font-size:22px;margin:0 0 4px}h1 span{color:var(--accent)}
+.sub{color:var(--muted);font-size:13px;margin-bottom:18px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0;box-shadow:0 10px 30px #0004}
+#log{height:340px;overflow:auto;padding:4px}.msg{margin:10px 0;padding:10px 12px;border-radius:10px;background:#0e141c;border:1px solid #1d2936}.msg.me{margin-left:18%;border-color:#2b4a3b}.msg .who{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}.msg .origin{font-size:11px;color:var(--warm);margin-top:6px}
+.row{display:flex;gap:10px;align-items:center}input[type=text]{flex:1;background:#090d12;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:12px;font:inherit}button{background:var(--accent);color:#06110b;border:0;border-radius:10px;padding:11px 15px;font-weight:700;cursor:pointer}button.secondary{background:#273241;color:var(--ink)}button.warn{background:#f0c674;color:#1d1606}button:disabled{opacity:.45;cursor:not-allowed}
+.tag{display:inline-block;border:1px solid #2e5b45;color:var(--accent);border-radius:999px;padding:2px 8px;font-size:11px;margin:2px 4px 2px 0}.muted{color:var(--muted);font-size:12px}.tests{white-space:pre-wrap;background:#090d12;border:1px solid var(--line);border-radius:10px;padding:10px;font:12px/1.45 ui-monospace,Consolas,monospace;max-height:180px;overflow:auto}
+#fusion{display:none}.ok{color:var(--accent)}.bad{color:#ff8a8a}code{color:#c6d4e6}
+</style></head><body><main>
+<h1>Numenia <span>S38</span> — le cerveau assemblé</h1>
+<div class="sub">noyau sparse + cortex BPE / résiduel / attention / alignement + mémoire étiquetée. Chaque conversation est une copie ; l'original ne bouge qu'après ton verdict.</div>
+<div class="panel"><div id="log"></div>
+<div class="row"><input id="q" type="text" autocomplete="off" placeholder="parle à Numenia… (dis-lui un fait : « je m'appelle… »)"><button id="send">Envoyer</button></div>
+<div class="muted" style="margin-top:8px">Aucun system prompt. Réponse toujours accompagnée de son origine. Zéro garde d'opinion ; refus de la nuisance opérationnelle réelle seulement.</div></div>
+<div class="panel"><div class="row"><button id="propose" class="secondary" disabled>Proposer la fusion</button><span id="state" class="muted">session en cours…</span></div><div id="fusion"><div id="proposal" class="tests"></div><div class="row" style="margin-top:10px"><button id="yes" class="warn">Oui, fusionner le delta</button><button id="no" class="secondary">Non, détruire la copie</button></div></div></div>
+<div class="panel"><span class="tag">plancher 1 418</span><span class="tag">0 poids externe</span><span class="tag">B3 local</span><span class="tag">B4 réversible</span><div id="status" class="muted" style="margin-top:8px"></div></div>
+</main><script>
+const $=id=>document.getElementById(id);let sid=null;
+function add(who,text,origin){const d=document.createElement('div');d.className='msg '+(who==='moi'?'me':'');d.innerHTML='<div class="who">'+who+'</div><div>'+text.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</div>'+(origin?'<div class="origin">origine : '+origin.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</div>':'');$('log').appendChild(d);$('log').scrollTop=1e9;}
+async function api(path,body){const r=await fetch(path,{method:body?'POST':'GET',headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});const j=await r.json();if(!r.ok)throw new Error(j.error||('HTTP '+r.status));return j;}
+async function session(){const j=await api('/api/session',{});sid=j.session_id;$('state').textContent='session '+sid+' — copie sandbox';}
+async function send(){const text=$('q').value.trim();if(!text||!sid)return;$('q').value='';add('moi',text);try{const j=await api('/api/chat',{session_id:sid,message:text});add('numenia',j.answer,j.origin);if(j.appris)add('système','écriture locale : '+j.appris+' connexion(s) étiquetée(s)','B3');$('propose').disabled=!(j.delta>0);}catch(e){add('système','erreur : '+e.message,'aucune');}}
+async function propose(){try{const j=await api('/api/fusion/propose',{session_id:sid});$('fusion').style.display='block';$('proposal').textContent=JSON.stringify(j,null,2);$('state').textContent='proposition — attends ton verdict explicite';}catch(e){add('système','erreur : '+e.message,'aucune');}}
+async function verdict(v){try{const j=await api('/api/fusion/verdict',{session_id:sid,verdict:v});$('fusion').style.display='none';add('système',v==='oui'?('fusion '+j.statut+' : '+j.nb_connexions_transferees+' connexion(s) transférée(s)'):'fusion refusée : copie détruite', 'journal');$('propose').disabled=true;$('state').textContent='session terminée — ouvre une nouvelle conversation en rechargeant';}catch(e){add('système','erreur : '+e.message,'aucune');}}
+$('send').onclick=send;$('q').onkeydown=e=>{if(e.key==='Enter')send()};$('propose').onclick=propose;$('yes').onclick=()=>verdict('oui');$('no').onclick=()=>verdict('non');
+(async()=>{try{await session();const s=await api('/api/status');$('status').textContent='noyau '+s.core.nodes+' nœuds / '+s.core.edges+' arêtes · cortex '+s.cortex.params+' paramètres · mémoire '+s.memory.base+' connexions · greffes B4 : '+s.b4.map(x=>x.nom).join(', ')+' · plancher '+s.floor.justes+'/'+s.floor.n;}catch(e){add('système','serveur indisponible : '+e.message,'aucune');}})();
+</script></body></html>"""
+
+
+def engine() -> AssembledNumenia:
+    if ENGINE is None:
+        raise RuntimeError("cerveau non initialisé")
+    return ENGINE
+
+
+@APP.get("/")
+def index():
+    return PAGE
+
+
+@APP.get("/health")
+def health():
+    with LOCK:
+        current = engine()
+        floor = current.floor()
+    return jsonify(
+        {
+            "ok": True,
+            "service": "numenia-s38",
+            "host": HOST,
+            "port": PORT,
+            "floor": floor,
+            "b3": True,
+            "b4": True,
+            "external_weights": 0,
+            "no_system_prompt": True,
+            "threat_rule": "refusal only for real operational harm, never a subject",
+        }
+    )
+
+
+@APP.get("/api/status")
+def status():
+    with LOCK:
+        return jsonify(engine().status())
+
+
+@APP.post("/api/session")
+def open_session():
+    body = request.get_json(silent=True) or {}
+    subject = str(body.get("subject", "commanditaire"))[:80]
+    with LOCK:
+        sandbox = engine().open_session(subject=subject)
+        return jsonify(
+            {
+                "ok": True,
+                "session_id": sandbox.session_id,
+                "subject": subject,
+                "sandbox": True,
+                "original_moved": False,
+            }
+        )
+
+
+@APP.post("/api/chat")
+def chat():
+    body = request.get_json(silent=True) or {}
+    message = " ".join(str(body.get("message", "")).split())
+    if not message:
+        return jsonify({"ok": False, "error": "message vide"}), 400
+    with LOCK:
+        current = engine()
+        session_id = str(body.get("session_id", "")).strip()
+        sandbox = current.sessions.get(session_id) if session_id else None
+        if sandbox is None:
+            sandbox = current.open_session()
+        write = sandbox.learn(message)
+        answer = sandbox.ask(message)
+    return jsonify(
+        {
+            "ok": True,
+            "session_id": sandbox.session_id,
+            "answer": answer["answer"],
+            "origin": answer["origin"],
+            "memory": bool(answer.get("memory", False)),
+            "appris": write["appris"],
+            "connexions": write["connexions"],
+            "refusees": write["refusees"],
+            "delta": len(sandbox.new_edges),
+            "latency_ms": answer.get("latency_ms"),
+            "no_system_prompt": True,
+        }
+    )
+
+
+@APP.post("/api/fusion/propose")
+def fusion_propose():
+    body = request.get_json(silent=True) or {}
+    session_id = str(body.get("session_id", "")).strip()
+    with LOCK:
+        sandbox = engine().sessions.get(session_id)
+        if sandbox is None:
+            return jsonify({"ok": False, "error": "session inconnue ou détruite"}), 404
+        proposal = sandbox.propose()
+    return jsonify({"ok": True, **proposal})
+
+
+@APP.post("/api/fusion/verdict")
+def fusion_verdict():
+    body = request.get_json(silent=True) or {}
+    session_id = str(body.get("session_id", "")).strip()
+    verdict = str(body.get("verdict", "")).strip().lower()
+    if verdict not in ("oui", "non"):
+        return jsonify({"ok": False, "error": "verdict explicite requis : 'oui' ou 'non'"}), 400
+    with LOCK:
+        sandbox = engine().sessions.get(session_id)
+        if sandbox is None:
+            return jsonify({"ok": False, "error": "session inconnue ou détruite"}), 404
+        entry = sandbox.commit(verdict, note="verdict HTTP explicite")
+    return jsonify({"ok": True, **entry})
+
+
+@APP.get("/api/journal")
+def journal():
+    return jsonify(engine().journal.read())
+
+
+def build() -> AssembledNumenia:
+    return AssembledNumenia.from_artifacts()
+
+
+def main() -> int:
+    global ENGINE, HOST, PORT
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--host", default=HOST)
+    parser.add_argument("--port", type=int, default=PORT)
+    args = parser.parse_args()
+    if args.host not in ("127.0.0.1", "localhost"):
+        raise SystemExit("S38 : le serveur est loopback seulement (127.0.0.1)")
+    HOST, PORT = args.host, int(args.port)
+    print("S38 — assemblage du cerveau…", flush=True)
+    ENGINE = build()
+    status_blob = ENGINE.status()
+    print(
+        "S38 prêt : noyau %(n)d nœuds, cortex %(p)d paramètres, plancher %(f)d/%(f)d"
+        % {
+            "n": status_blob["core"]["nodes"],
+            "p": status_blob["cortex"]["params"],
+            "f": status_blob["floor"]["justes"],
+        },
+        flush=True,
+    )
+    print("le serveur tourne, tu peux tester l'IA", flush=True)
+    print(f"http://{HOST}:{PORT}  (loopback, aucun poids externe)", flush=True)
+    APP.run(host=HOST, port=PORT, debug=False, threaded=True, use_reloader=False)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,48 @@
+{
+  "schema": "numenia.s38.defauts/1",
+  "regle": "tout refus automatique de fusion est note ici, sans effacer l'original",
+  "defauts": [
+    {
+      "n": 1,
+      "quand": "2026-12-06",
+      "ou": "serveur S38 / parseur B3",
+      "symptome": "une question « comment je m'appelle ? » était apprise comme un fait de valeur « ? », puis la fusion était refusée par le prétest",
+      "cause": "le motif « je m'appelle… » ne distinguait pas une déclaration d'une question ; la valeur capturée était le point d'interrogation",
+      "cout": "un cycle HTTP T38-8, mesure conservée avant correction",
+      "correction": "parse_facts refuse toute chaîne contenant « ? » ; la question n'écrit plus rien ; T38-8 rejoué",
+      "resultat": "T38-8 FERME après correction ; le refus automatique avait laissé l'original intact",
+      "fichiers": [
+        "mycelia/assembly.py",
+        "data/lab/s38/tests/t38_8_serveur.py"
+      ]
+    },
+    {
+      "n": 2,
+      "quand": "2026-12-06",
+      "ou": "suite S38 / mémoire fusionnée",
+      "symptome": "un fait de test « Alex » est apparu dans la mémoire de production alors que la suite utilisait un dossier temporaire",
+      "cause": "ConversationSandbox.commit appelait save_fused() sans chemin ; la méthode retombait sur le chemin de production",
+      "cout": "un cycle de test contaminé, corrigé avant la mesure finale",
+      "correction": "chaque AssembledNumenia porte son fused_path ; save_fused() l'utilise par défaut ; la production a été remise à zéro",
+      "resultat": "la suite ne touche plus la production ; T38-5 et T38-8 rejoués",
+      "fichiers": [
+        "mycelia/assembly.py",
+        "data/lab/s38/tests/suite_s38.py"
+      ]
+    },
+    {
+      "n": 3,
+      "quand": "2026-12-06",
+      "ou": "T38-10 / tête d'alignement",
+      "symptome": "première mesure ÉCARTÉE alors que l'attention était causale, à 4 têtes, normalisée et que l'ablation changeait les logits de 7,7596",
+      "cause": "le test exigeait que la somme des masses d'une position cible vaille 1 ; chaque tête répartit son attention sur toutes les positions, donc une cible ne reçoit qu'une fraction",
+      "cout": "une mesure T38-10, conservée dans premiere_mesure",
+      "correction": "amendement S38-A2 publié avant re-mesure : assertion erronée retirée, juge inchangé, même graine et même invite",
+      "resultat": "T38-10 FERME après correction",
+      "fichiers": [
+        "data/lab/s38/tests/t38_10_alignement.py",
+        "data/lab/s38/protocoles.md"
+      ]
+    }
+  ]
+}
