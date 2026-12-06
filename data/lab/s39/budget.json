@@ -1,0 +1,67 @@
+{
+  "schema": "numenia.s39.budget/1",
+  "pose": "2026-12-06",
+  "etat": "pose_avant_mesure",
+  "regle": "le budget de chaque test est declare AVANT son execution ; le cout mesure est inscrit immediatement apres ce test, jamais regroupe en fin de vague",
+  "telechargements_poids_octets": 0,
+  "appels_api_modele": 0,
+  "entrainement": "aucun entrainement en S39 ; lecture seule",
+  "tests": [
+    {
+      "id": "T39-0",
+      "objet": "sonde B4 reversible, plancher 1418, noyau identique, sorties identiques",
+      "declare": {"secondes_max": 20, "parametres_max": 5000000, "telecharges_octets": 0, "graines": [42]},
+      "mesure": null,
+      "statut": "declare"
+    },
+    {
+      "id": "T39-1",
+      "objet": "fidelite des couleurs par origine, 1429 connexions, 0 collision",
+      "declare": {"secondes_max": 10, "parametres_max": 0, "telecharges_octets": 0, "graines": [42]},
+      "mesure": null,
+      "statut": "declare"
+    },
+    {
+      "id": "T39-2",
+      "objet": "fidelite du trajet : ordre mesure, gagnant reel, masses identiques au recalcul",
+      "declare": {"secondes_max": 25, "parametres_max": 400000, "telecharges_octets": 0, "graines": [42]},
+      "mesure": null,
+      "statut": "declare"
+    },
+    {
+      "id": "T39-3",
+      "objet": "latence : mediane et p95 de l'ecart avec/sans sonde < 5 ms sur 16 reponses",
+      "declare": {"secondes_max": 90, "parametres_max": 0, "telecharges_octets": 0, "graines": [42]},
+      "mesure": null,
+      "statut": "declare"
+    },
+    {
+      "id": "T39-4",
+      "objet": "non-intrusion : hashes noyau/cortex/memoire et SHA fichiers identiques avant/apres",
+      "declare": {"secondes_max": 40, "parametres_max": 0, "telecharges_octets": 0, "graines": [42]},
+      "mesure": null,
+      "statut": "declare"
+    },
+    {
+      "id": "T39-5",
+      "objet": "strict=False : 0 occurrence dans mycelia/ et scripts/",
+      "declare": {"secondes_max": 5, "parametres_max": 0, "telecharges_octets": 0, "graines": [42]},
+      "mesure": null,
+      "statut": "declare"
+    },
+    {
+      "id": "T39-6",
+      "objet": "serveur : health, brainmap, data 1429/512/177408, SSE apres chat, history",
+      "declare": {"secondes_max": 30, "parametres_max": 0, "telecharges_octets": 0, "graines": [42]},
+      "mesure": null,
+      "statut": "declare"
+    },
+    {
+      "id": "T39-7",
+      "objet": "interface : legende, canvas, controles, EventSource, palette >= 5",
+      "declare": {"secondes_max": 5, "parametres_max": 0, "telecharges_octets": 0, "graines": [42]},
+      "mesure": null,
+      "statut": "declare"
+    }
+  ]
+}
