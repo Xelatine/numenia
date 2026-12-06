@@ -57,8 +57,12 @@ button:disabled{opacity:.45;cursor:not-allowed}
 #history{display:flex;gap:6px;align-items:center}
 #history select{max-width:230px}
 .hint{position:absolute;left:50%;bottom:56px;transform:translateX(-50%);color:#7f93a9;font-size:11.5px;z-index:1;pointer-events:none;white-space:nowrap}
-@media (max-width:1120px){#corePill{display:none}}
-@media (max-width:900px){#panel{display:none}#legend{max-width:300px}#hint{display:none}}
+@media (max-width:1000px){#probePill,#corePill{display:none}header h1{font-size:14px}}
+@media (max-width:900px){
+  #panel{display:block;position:absolute;right:8px;top:8px;bottom:auto;max-height:45%;width:min(290px,82vw);z-index:4;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px #0008}
+  #legend{max-width:300px}
+  #hint{display:none}
+}
 </style>
 </head>
 <body>
@@ -301,6 +305,16 @@ function drawStatic() {
   drawAnchorLabel("entrée", ANCHOR.entree, "#7fd4ff");
   drawAnchorLabel("tokeniseur", ANCHOR.tokeniseur, catColor("organ"));
   drawAnchorLabel("sortie", ANCHOR.sortie, "#7fd4ff");
+  // Le canvas visible ne doit jamais rester noir : le statique est peint dès
+  // qu'il est dessiné, même sans aucune réponse dans l'historique.
+  paint();
+}
+
+function paint() {
+  if (!ctx || !off) return;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, cssW, cssH);
+  ctx.drawImage(off, 0, 0, cssW, cssH);
 }
 
 function hexToRgba(hex, alpha) {
@@ -438,9 +452,7 @@ function frame(now) {
 
 function render(now) {
   if (!ctx) return;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.clearRect(0, 0, cssW, cssH);
-  if (off) ctx.drawImage(off, 0, 0, cssW, cssH);
+  paint();
   const snapshot = anim.snapshot;
   if (!snapshot) return;
   const elapsed = clamp((now - anim.start) / anim.duration, 0, 1);
@@ -620,9 +632,18 @@ function liveStage(payload) {
   const stage = payload.stage;
   LIVE.stages.push(stage);
   if (stage.zone === "entree") LIVE.question = String(stage.detail || "");
+  if (stage.zone === "memoire" && stage.detail && Array.isArray(stage.detail.rows)) {
+    // Les connexions actives du scan s'allument pendant le calcul, pas
+    // seulement quand le snapshot final arrive.
+    const active = new Map(LIVE.memory_active || []);
+    stage.detail.rows.forEach((row) => active.set(row.id, row.score));
+    LIVE.memory_active = Array.from(active.entries());
+  }
   if (stage.label === "connexion gagnante" && stage.detail) {
     LIVE.winner = { id: stage.detail.id, score: stage.detail.score };
-    LIVE.memory_active = [[stage.detail.id, stage.detail.score]];
+    const active = new Map(LIVE.memory_active || []);
+    active.set(stage.detail.id, stage.detail.score);
+    LIVE.memory_active = Array.from(active.entries());
   }
   if (stage.zone === "cortex.step") {
     LIVE.cortex_steps.push(stage);
@@ -643,7 +664,9 @@ function liveStage(payload) {
 function updateLegendCounts(counts) {
   PALETTE.forEach((entry, key) => {
     const element = document.querySelector('[data-cat="' + cssEscape(key) + '"] .count');
-    if (element) element.textContent = counts.get(key) || 0;
+    if (!element) return;
+    const value = counts.get(key) || 0;
+    element.textContent = key === "organ" ? value + " zones" : key === "core" ? value + " nœuds" : value;
   });
 }
 

@@ -32,7 +32,6 @@ from mycelia.cortex import AssembledCortex  # noqa: E402
 from mycelia.observation import (  # noqa: E402
     ObservationProbe,
     _hex_to_hsv,
-    build_zones,
     hue_distance_degrees,
     zone_total,
 )
@@ -569,7 +568,9 @@ def t39_6() -> dict:
 
     connection.request("GET", "/brainmap")
     page_response = connection.getresponse()
-    page = page_response.read().decode("utf-8")
+    page_raw = page_response.read()
+    page_bytes = len(page_raw)
+    page = page_raw.decode("utf-8")
 
     connection.request("GET", "/brainmap/data")
     data_response = connection.getresponse()
@@ -643,7 +644,7 @@ def t39_6() -> dict:
         "ok": ok,
         "details": {
             "health": {"status": health.status, "floor": health_blob.get("floor")},
-            "page": {"status": page_response.status, "octets": len(page), "urls_externes": external},
+            "page": {"status": page_response.status, "octets": page_bytes, "urls_externes": external},
             "data": {
                 "memory": len(data["memory"]),
                 "core_nodes": data["core"]["nodes"],
@@ -689,7 +690,7 @@ def t39_7() -> dict:
     required = [
         "LÉGENDE", "Pause", "Recentrer", "Origines seules", "Trajet seul",
         "Rejouer", "Direct", "EventSource", "canvas", 'addEventListener("stage"',
-        "liveStage", "run_id", "replaySelect", "snapKey",
+        "liveStage", "run_id", "replaySelect", "snapKey", "function paint(", "paint();",
     ]
     missing = [word for word in required if word.lower() not in page.lower()]
     probe = ObservationProbe()

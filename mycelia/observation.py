@@ -319,7 +319,13 @@ class ObservationProbe:
         self.stage(
             "memoire",
             f"scan mémoire · {count} examinées · {len(rows)} actives",
-            detail={"phase": phase, "ms": round(ms, 3), "n": len(rows), "scanned": count},
+            detail={
+                "phase": phase,
+                "ms": round(ms, 3),
+                "n": len(rows),
+                "scanned": count,
+                "rows": rows,
+            },
         )
         self._mark(started)
 
