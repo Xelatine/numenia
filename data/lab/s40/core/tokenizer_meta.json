@@ -1,0 +1,55 @@
+{
+  "schema": "numenia.s39.tokenizer/1",
+  "kind": "byte-level BPE, trained locally",
+  "vocab_size": 8192,
+  "requested_vocab_size": 8192,
+  "specials": [
+    "<pad>",
+    "<unk>",
+    "<bos>",
+    "<eos>"
+  ],
+  "sources": [
+    {
+      "path": "G:\\mycelia\\.cache\\s39\\tokenizer_source.txt",
+      "bytes": 16070315,
+      "sha256": "128ee0d45989525d9329e8020686510408325bae78bc63d9caa51d538dad3158"
+    },
+    {
+      "path": "G:\\mycelia\\data\\lab\\s39\\core\\identity_corpus.txt",
+      "bytes": 32926,
+      "sha256": "04f54a5cf26efa0567cc030567c44b3482cd0c16a0a6225fcc082e21fab52bf1"
+    }
+  ],
+  "downloaded_bytes": 0,
+  "corpus_sample": {
+    "path": "G:\\mycelia\\.cache\\s39\\tokenizer_source.txt",
+    "bytes": 16070315,
+    "sha256": "128ee0d45989525d9329e8020686510408325bae78bc63d9caa51d538dad3158",
+    "origin_sources": [
+      {
+        "path": "data\\corpus_fr.txt",
+        "full_sha256": "6b73d605171672943a2525a946fef6682aa0e9f47ceccdc86d8a4c78bd2d739f"
+      },
+      {
+        "path": "data\\corpus_gutenberg.txt",
+        "full_sha256": "a6ff85543c0c3f58ca18f7aca0ec127fda899abdd62087273cc929f7de5e66e6"
+      }
+    ]
+  },
+  "method": "trained locally; zero downloaded bytes; deterministic sample",
+  "identity_corpus_at_training": {
+    "path": "G:\\mycelia\\data\\lab\\s39\\core\\identity_corpus.txt",
+    "bytes": 32926,
+    "sha256": "04f54a5cf26efa0567cc030567c44b3482cd0c16a0a6225fcc082e21fab52bf1"
+  },
+  "identity_corpus_current": {
+    "path": "data\\lab\\s39\\core\\identity_corpus.txt",
+    "bytes": 35845,
+    "sha256": "f7dc78d1c6d92cb5c9b1d59a386afaea78ecd57c9d9b2c4833f6bbd5c8f63e67",
+    "tokens": 9508
+  },
+  "identity_augmentation_note": "24 paraphrases were added after the tokenizer was trained; tokenizer source hashes stay the training-time values.",
+  "s40_note": "Tokenizer S39 conservé à l'identique pour que la perplexité avant/après soit mesurée sur le même vocabulaire. Aucun fichier téléchargé.",
+  "s40_source_sha256": "7266cfc3b97904171a79f560bff3bde91aef3b81645665ce51d5d2824c477410"
+}
