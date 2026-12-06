@@ -75,7 +75,7 @@ function draw(s){
   });
   ctx.fillStyle='#8fa1b6';ctx.font='12px ui-monospace,Consolas,monospace';
   ctx.fillText('sol y=0  ·  1 m',sx(0),sy(0)+26);
-  if(s.between_episodes){ctx.fillStyle='#f0c674';ctx.font='16px system-ui';ctx.fillText('chute — nouvel épisode',sx(1.2),sy(1.5));}
+  if(s.between_episodes){ctx.fillStyle='#f0c674';ctx.font='16px system-ui';ctx.fillText((s.last_end==='chute'?'chute':'temps écoulé')+' — nouvel épisode',sx(1.2),sy(1.5));}
 }
 function setTag(id,text,cls){const el=$(id);el.textContent=text;el.className='tag '+(cls||'');}
 async function poll(){

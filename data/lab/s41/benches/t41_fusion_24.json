@@ -1,0 +1,178 @@
+{
+  "schema": "numenia.s41.fusion-24/1",
+  "subject": "residu 24 episodes (proposition serveur)",
+  "episodes": 24,
+  "sessions": "53000-53023",
+  "label": "adaptation motrice, appris en simu, sessions 53000-53023",
+  "preflight_ok": true,
+  "behavior": {
+    "flat": {
+      "base": {
+        "passed": 4,
+        "total": 4,
+        "mean_distance": 1.7718,
+        "falls": 0
+      },
+      "fused": {
+        "passed": 1,
+        "total": 4,
+        "mean_distance": 1.2955,
+        "falls": 2
+      },
+      "episodes": [
+        {
+          "seed": 97500,
+          "reward": 389.7978,
+          "distance": 1.0819,
+          "fell": true,
+          "steps": 205,
+          "seconds": 3.4167,
+          "contacts_end": [
+            true,
+            true
+          ],
+          "height_end": 0.5097,
+          "kind": "eval",
+          "terrain": "flat"
+        },
+        {
+          "seed": 97501,
+          "reward": 447.6931,
+          "distance": 0.898,
+          "fell": false,
+          "steps": 240,
+          "seconds": 4.0,
+          "contacts_end": [
+            true,
+            false
+          ],
+          "height_end": 0.629,
+          "kind": "eval",
+          "terrain": "flat"
+        },
+        {
+          "seed": 97502,
+          "reward": 463.9734,
+          "distance": 1.056,
+          "fell": true,
+          "steps": 240,
+          "seconds": 4.0,
+          "contacts_end": [
+            true,
+            false
+          ],
+          "height_end": 0.514,
+          "kind": "eval",
+          "terrain": "flat"
+        },
+        {
+          "seed": 97503,
+          "reward": 565.9339,
+          "distance": 2.1462,
+          "fell": false,
+          "steps": 240,
+          "seconds": 4.0,
+          "contacts_end": [
+            false,
+            true
+          ],
+          "height_end": 0.7601,
+          "kind": "eval",
+          "terrain": "flat"
+        }
+      ]
+    },
+    "slope": {
+      "base": {
+        "passed": 2,
+        "total": 4,
+        "mean_distance": 0.6718,
+        "falls": 1
+      },
+      "fused": {
+        "passed": 0,
+        "total": 4,
+        "mean_distance": 0.1655,
+        "falls": 3
+      },
+      "episodes": [
+        {
+          "seed": 97510,
+          "reward": 428.2932,
+          "distance": 0.8663,
+          "fell": false,
+          "steps": 240,
+          "seconds": 4.0,
+          "contacts_end": [
+            true,
+            false
+          ],
+          "height_end": 0.9277,
+          "kind": "eval",
+          "terrain": "slope"
+        },
+        {
+          "seed": 97511,
+          "reward": 197.2071,
+          "distance": -0.0454,
+          "fell": true,
+          "steps": 137,
+          "seconds": 2.2833,
+          "contacts_end": [
+            false,
+            false
+          ],
+          "height_end": 0.4873,
+          "kind": "eval",
+          "terrain": "slope"
+        },
+        {
+          "seed": 97512,
+          "reward": 360.6882,
+          "distance": 0.1379,
+          "fell": true,
+          "steps": 230,
+          "seconds": 3.8333,
+          "contacts_end": [
+            false,
+            false
+          ],
+          "height_end": 0.4757,
+          "kind": "eval",
+          "terrain": "slope"
+        },
+        {
+          "seed": 97513,
+          "reward": 215.3015,
+          "distance": -0.2968,
+          "fell": true,
+          "steps": 151,
+          "seconds": 2.5167,
+          "contacts_end": [
+            false,
+            true
+          ],
+          "height_end": 0.49,
+          "kind": "eval",
+          "terrain": "slope"
+        }
+      ]
+    },
+    "action_delta_at_spawn": 0.071237,
+    "regression_on_reference": true,
+    "flat_seeds": [
+      97500,
+      97501,
+      97502,
+      97503
+    ],
+    "slope_seeds": [
+      97510,
+      97511,
+      97512,
+      97513
+    ],
+    "criterion": "la politique fusionnée s'exécute, change l'action au spawn, et ses distances sont publiées ; aucune amélioration n'est promise"
+  },
+  "acceptable": false
+}

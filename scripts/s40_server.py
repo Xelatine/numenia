@@ -44,6 +44,7 @@ ROBOT: RobotDemo | None = None
 MOTOR_SANDBOX = None
 MOTOR_LOCK = threading.Lock()
 FLOORS_CACHE: dict = {"at": 0.0, "data": None}
+HEALTH_CACHE: dict = {"at": 0.0, "data": None}
 
 
 def read_json(name: str) -> dict | None:
@@ -281,11 +282,16 @@ def skill_provenance():
 
 @APP.get("/health")
 def health():
+    # Three 42M-parameter hashes per call made a health check take ~2 s.
+    now = time.monotonic()
+    cached = HEALTH_CACHE["data"]
+    if cached is not None and now - HEALTH_CACHE["at"] < 5.0:
+        return jsonify(dict(cached))
     with LOCK:
         current = engine()
         status = current.status()
         fl = floors()
-    return jsonify(
+    payload = (
         {
             "ok": True,
             "service": "numenia-s40-core",
@@ -311,6 +317,9 @@ def health():
             "text_intact_with_motor": COMPANION.text_is_intact() if COMPANION is not None else None,
         }
     )
+    HEALTH_CACHE["data"] = payload
+    HEALTH_CACHE["at"] = now
+    return jsonify(payload)
 
 
 @APP.get("/api/status")

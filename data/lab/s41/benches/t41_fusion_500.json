@@ -1,0 +1,178 @@
+{
+  "schema": "numenia.s41.fusion-500/1",
+  "subject": "residu 500 episodes (budget adaptation complet)",
+  "episodes": 504,
+  "seconds": 41.124,
+  "sessions": "53000-53503",
+  "label": "adaptation motrice, appris en simu, sessions 53000-53503",
+  "preflight_ok": true,
+  "behavior": {
+    "flat": {
+      "base": {
+        "passed": 4,
+        "total": 4,
+        "mean_distance": 1.7718,
+        "falls": 0
+      },
+      "fused": {
+        "passed": 0,
+        "total": 4,
+        "mean_distance": 1.3434,
+        "falls": 4
+      },
+      "episodes": [
+        {
+          "seed": 97500,
+          "reward": 334.8126,
+          "distance": 1.5505,
+          "fell": true,
+          "steps": 96,
+          "seconds": 1.6,
+          "contacts_end": [
+            false,
+            true
+          ],
+          "height_end": 0.5351,
+          "kind": "eval",
+          "terrain": "flat"
+        },
+        {
+          "seed": 97501,
+          "reward": 374.1608,
+          "distance": 1.8063,
+          "fell": true,
+          "steps": 101,
+          "seconds": 1.6833,
+          "contacts_end": [
+            false,
+            false
+          ],
+          "height_end": 0.5788,
+          "kind": "eval",
+          "terrain": "flat"
+        },
+        {
+          "seed": 97502,
+          "reward": 215.3839,
+          "distance": 0.9972,
+          "fell": true,
+          "steps": 68,
+          "seconds": 1.1333,
+          "contacts_end": [
+            false,
+            true
+          ],
+          "height_end": 0.79,
+          "kind": "eval",
+          "terrain": "flat"
+        },
+        {
+          "seed": 97503,
+          "reward": 219.0752,
+          "distance": 1.0197,
+          "fell": true,
+          "steps": 68,
+          "seconds": 1.1333,
+          "contacts_end": [
+            false,
+            true
+          ],
+          "height_end": 0.7923,
+          "kind": "eval",
+          "terrain": "flat"
+        }
+      ]
+    },
+    "slope": {
+      "base": {
+        "passed": 2,
+        "total": 4,
+        "mean_distance": 0.6718,
+        "falls": 1
+      },
+      "fused": {
+        "passed": 1,
+        "total": 4,
+        "mean_distance": 1.4676,
+        "falls": 3
+      },
+      "episodes": [
+        {
+          "seed": 97510,
+          "reward": 363.4852,
+          "distance": 1.4881,
+          "fell": true,
+          "steps": 144,
+          "seconds": 2.4,
+          "contacts_end": [
+            false,
+            true
+          ],
+          "height_end": 0.6976,
+          "kind": "eval",
+          "terrain": "slope"
+        },
+        {
+          "seed": 97511,
+          "reward": 419.5434,
+          "distance": 1.1288,
+          "fell": false,
+          "steps": 240,
+          "seconds": 4.0,
+          "contacts_end": [
+            true,
+            false
+          ],
+          "height_end": 0.8734,
+          "kind": "eval",
+          "terrain": "slope"
+        },
+        {
+          "seed": 97512,
+          "reward": 418.2316,
+          "distance": 1.6476,
+          "fell": true,
+          "steps": 177,
+          "seconds": 2.95,
+          "contacts_end": [
+            false,
+            true
+          ],
+          "height_end": 0.6251,
+          "kind": "eval",
+          "terrain": "slope"
+        },
+        {
+          "seed": 97513,
+          "reward": 409.5536,
+          "distance": 1.6061,
+          "fell": true,
+          "steps": 178,
+          "seconds": 2.9667,
+          "contacts_end": [
+            false,
+            true
+          ],
+          "height_end": 0.6447,
+          "kind": "eval",
+          "terrain": "slope"
+        }
+      ]
+    },
+    "action_delta_at_spawn": 0.168698,
+    "regression_on_reference": true,
+    "flat_seeds": [
+      97500,
+      97501,
+      97502,
+      97503
+    ],
+    "slope_seeds": [
+      97510,
+      97511,
+      97512,
+      97513
+    ],
+    "criterion": "la politique fusionnée s'exécute, change l'action au spawn, et ses distances sont publiées ; aucune amélioration n'est promise"
+  }
+}

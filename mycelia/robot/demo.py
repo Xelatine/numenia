@@ -71,9 +71,10 @@ class RobotDemo:
                             self._state["episode"] = self.episode
                             self._state["falls"] = self.falls
                             self._state["best_distance"] = round(self.best_distance, 4)
-                            # A timeout is not a fall: only a real fall is shown
-                            # as one, and only a real fall increments `falls`.
-                            self._state["between_episodes"] = fallen
+                            # A timeout is not a fall: only a real fall
+                            # increments `falls`, but both end the episode and
+                            # both are shown, with their own label.
+                            self._state["between_episodes"] = True
                             self._state["last_end"] = "chute" if fallen else "temps écoulé"
                             self._state["branch_hash"] = self.branch.state_hash()
                         time.sleep(0.9)

@@ -52,7 +52,7 @@ Les huit lignes sont dans `benches/t41_a_horizon30.json` ; la vue `/robot`
 montre ces chutes en direct, elle ne les cache pas.
 
 Détail T41-B : zéro-shot **0/4** (chutes, −0,34 à −0,42 m). ARS local repart de
-la branche plate, bruit 0,02, pas 0,01, 120 épisodes en 10,24 s. Premier point
+la branche plate, bruit 0,02, pas 0,01, 120 épisodes en 16,26 s. Premier point
 de surveillance qui passe : 120 épisodes (3/4, 1,0533 m). Mesure finale fraîche :
 1,1385 · 0,6932 · 0,9532 · 1,1042 m — **2/4**, moyenne 0,9723 m, 0 chute.
 Le statut publié est **partielle**, pas « acquise » : la politique repasse le
@@ -75,16 +75,18 @@ mesure officielle, publiée dans `juges.md`).
 
 | Test | Objet | Budget | Mesuré | Vert |
 |---|---|---|---|---|
-| T41-R1 | gravité, chute, contacts, servo, rayons, déterminisme | 60 s | 0,20 s | oui |
+| T41-R1 | gravité, chute, contacts, servo, rayons, déterminisme | 60 s | 0,17 s | oui |
 | T41-R2 | planchers S40 après attache motrice | 120 s | 7,31 s | oui |
-| T41-R3 | T41-A rejoué, graines officielles | 120 s | 0,65 s | oui |
-| T41-R4 | T41-B **réentraîné** (120 épisodes), même arrêt, mêmes distances | 180 s | 10,59 s | oui |
-| T41-R5 | T41-C degré + caisse, 12 graines rejouées | 120 s | 0,97 s | oui |
-| T41-R6 | rechargement strict, hash, distances, loi 9 | 120 s | 0,33 s | oui |
-| T41-R7 | fusion mesurée, loader, refus, identité | 240 s | 10,33 s | oui |
-| T41-R8 | balle mobile, détection, latence, réaction | 120 s | 0,40 s | oui |
+| T41-R3 | T41-A rejoué, graines officielles | 120 s | 0,71 s | oui |
+| T41-R4 | T41-B **réentraîné** (120 épisodes), même arrêt, mêmes distances | 180 s | 10,56 s | oui |
+| T41-R5 | T41-C degré + caisse, 12 graines rejouées | 120 s | 1,03 s | oui |
+| T41-R6 | rechargement strict, hash, distances, loi 9 | 120 s | 0,36 s | oui |
+| T41-R7 | fusion mesurée, loader, refus, identité | 240 s | 9,38 s | oui |
+| T41-R8 | balle mobile, détection, latence, réaction | 120 s | 0,35 s | oui |
 
-**8/8 verts**, tous sous budget (`data/lab/s41/tests/suite.json`). T41-R1
+**8/8 verts**, tous sous budget (`data/lab/s41/tests/suite.json`).
+`summary.json` garde `all_ok=false` volontairement : T41-B est partielle (2/4
+sur les graines fraîches), et un agrégat vert masquerait cette limite. T41-R1
 mesure la gravité à 9,7691 m/s² (erreur 0,42 %), la chute sous gravité, les
 contacts, le mouvement articulaire commandé, la reproductibilité à graine
 égale et la différence à graine différente. T41-R4 **réentraîne la pente depuis la branche
@@ -118,8 +120,14 @@ Mesures du test T41-R7 (12 épisodes de résidu, graines 53000–53011) :
 | pente | 2/4, 0,6718 m, 1 chute | 0/4, 0,8002 m, 0 chute |
 
 Écart d'action au spawn : 0,069255 ; 198 paramètres appliqués ; hash de base
-inchangé. Le résidu ne dégrade pas la référence plate, mais il n'améliore pas
-la pente : la fusion est réelle et rechargeable, pas une amélioration promise.
+inchangé. Le résidu de 12 épisodes ne dégrade pas la référence plate, mais il n'améliore
+pas la pente (0/4 contre 2/4). Les résidus de 24, 120 et 500 épisodes
+**régressent le plat** (respectivement 1/4, 3/4 et 0/4) ; le résidu de 500
+épisodes fait 1/4 sur la pente avec 3 chutes. **Aucun résidu testé n'améliore
+la pente sans dégrader le plat : la fusion est une mécanique verdictée et
+rechargeable, pas une compétence utile démontrée.** Les quatre mesures sont
+dans T41-R7 (12 épisodes), `benches/t41_fusion_24.json`,
+`benches/t41_fusion_120.json` et `benches/t41_fusion_500.json`.
 L'artefact temporaire de T41-R7 est relu par `load_fused`, qui vérifie les deux
 hashs (hash fusionné `971bef5d…`), valide les origines loi 9 des deux branches
 et rejoue deux graines identiques. Il n'est pas versionné : la suite ne salit
@@ -191,7 +199,8 @@ la session ; aucun ne baisse.
     résidu de 24 épisodes (plat 1/4 contre 4/4) comme le résidu de 120 épisodes
     (plat 3/4, 1 chute, contre 4/4). Le test de 12 épisodes passe la porte mais
     n'améliore pas la pente (0/4 contre 2/4). Une fusion approuvée n'est pas
-    une fusion utile ; les trois mesures sont publiées.
+    une fusion utile ; les quatre mesures (12, 24, 120, 500 épisodes) sont
+    publiées, et aucun résidu testé n'améliore la pente sans casser le plat.
 11. **Une proposition de fusion bloque la boucle Python** environ 2,5–3 s
     (l'entraînement tient le GIL même hors du verrou de requête) ; la page
     reprend ensuite et son état ne prend que quelques millisecondes. C'est une
@@ -207,7 +216,8 @@ PYTHONIOENCODING=utf-8 PYTHONPATH=/g/mycelia ./.venv/Scripts/python.exe scripts/
 ```
 
 La suite est déterministe : mêmes graines, mêmes distances. Le banc T41-B
-réentraîne la pente (10,24 s) ; la marche plate n'est pas réentraînée.
+réentraîne la pente (16,26 s sur cette machine) ; la marche plate n'est pas
+réentraînée.
 
 ## État Git
 
@@ -217,5 +227,24 @@ ordre explicite. Les fichiers de cette session sont sous `data/lab/s41/` et
 
 ## Audits
 
-Trois passes `freebuff-auditor` demandées ; leurs constats et corrections sont
-consignés à la suite de ce fichier après chaque passe.
+Trois passes `freebuff-auditor`, une à la fois, sans modification par l'auditeur.
+
+1. **Passe 1** : la fusion était tautologique (`applied=0`, `before==after`),
+   T41-R4 relisait l'archive au lieu de réentraîner, la démo rejouait les
+   graines officielles 97000+, la page codait les seuils en dur et empilait les
+   polls, `floors()` recalculait 42 M de paramètres à chaque poll. Corrigé :
+   fusion mesurée sur 8 graines fraîches, `load_fused`, R4 réentraîné, R5 sur
+   12 graines, graines d'affichage 98000+, page séquentielle, cache 10 s.
+2. **Passe 2** : `propose` cachait la régression, le loader ne validait pas les
+   origines loi 9, l'artefact de test salissait le dépôt, la page dupliquait le
+   holdout, l'entraînement tenait le verrou de requête. Corrigé : `acceptable`
+   et comportement dans la proposition, cache de comportement, validation des
+   origines, artefact temporaire, tags nettoyés, `MOTOR_LOCK` séparé.
+3. **Passe 3** : le verdict citait 10,24 s au lieu de 16,26 s, la mesure de 24
+   épisodes n'était pas sauvée, le timeout s'affichait comme une marche, et
+   `/health` prenait ~1,9 s. Corrigé : chiffre aligné, `t41_fusion_24.json`,
+   libellé « temps écoulé », cache `/health` 5 s, fusion requalifiée
+   explicitement (mécanique verdictée, sans gain mesuré).
+
+La suite finale après ces corrections : **8/8**, budgets tenus. Les chiffres
+T41-A..E et R1..R8 du verdict ont été comparés aux JSON par les trois passes.
