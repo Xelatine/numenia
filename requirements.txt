@@ -24,3 +24,8 @@ pydantic>=2.6
 PyYAML>=6.0
 pytest>=8.0
 httpx>=0.27
+
+# S41 — simulation physique locale (Chipmunk2D, moteur neutre, aucun poids)
+# PyBullet n'a pas de wheel cp312 Windows sur cette machine (pas de MSVC) :
+# pymunk est l'équivalent open source embarqué, utilisé comme un outil.
+pymunk>=7.0

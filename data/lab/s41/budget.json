@@ -1,0 +1,37 @@
+{
+  "schema": "numenia.s41.budget/1",
+  "posed_before_measure": "2026-12-06T20:30:00+00:00",
+  "note": "Budgets posés avant la première mesure. Un budget par entraînement, un budget par test ; aucun agrégat ne remplace les lignes. Les épisodes d'évaluation sont des graines fixes, pas une moyenne cachée.",
+  "training": {
+    "walk": {
+      "objet": "apprendre la marche sur sol plat par ARS local",
+      "episodes_max": 1400,
+      "secondes_max": 540,
+      "controle_hz": 60,
+      "pas_max_par_episode": 240,
+      "graines": "41000 + numéro d'épisode",
+      "seuil_a_apprendre_m": 1.0
+    },
+    "adaptation": {
+      "objet": "se réadapter au sol penché après la marche plate",
+      "episodes_max": 500,
+      "secondes_max": 240,
+      "controle_hz": 60,
+      "pas_max_par_episode": 240,
+      "graines": "52000 + numéro d'épisode",
+      "graines_evaluation": "93000 + i",
+      "seuil_adaptation_m": 1.0,
+      "episodes_max_pour_reussir": 500
+    }
+  },
+  "tests": {
+    "T41-R1": {"objet": "simulateur : gravité, chute, contacts, couples, rayons, déterminisme", "secondes_max": 60},
+    "T41-R2": {"objet": "planchers S40 après attache de la branche motrice (restitution + holdout)", "secondes_max": 120},
+    "T41-R3": {"objet": "T41-A marche plate : chaque épisode publié, seuil 1,0 m sans chute", "secondes_max": 120},
+    "T41-R4": {"objet": "T41-B réadaptation au sol penché : épisodes avant réussite, deux seuils affichés", "secondes_max": 180},
+    "T41-R5": {"objet": "T41-C transfert : degré et poussée d'objet, jamais entraînés, résultat réel", "secondes_max": 120},
+    "T41-R6": {"objet": "T41-D mémoire motrice : rechargement strict, hash, distances identiques, étiquettes", "secondes_max": 120},
+    "T41-R7": {"objet": "provenance + fusion sandbox motrice : refus sans verdict, fusion avec verdict, identité S40 intacte", "secondes_max": 240},
+    "T41-R8": {"objet": "T41-E objet en mouvement : détection par les rayons, latence, changement d'action", "secondes_max": 120}
+  }
+}
