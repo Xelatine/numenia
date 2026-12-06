@@ -1,0 +1,49 @@
+{
+  "schema": "numenia.s39.test/1",
+  "id": "T39-5",
+  "juge": "strict=False : 0 occurrence",
+  "graine": 42,
+  "date": "2026-12-06T10:42:45",
+  "secondes": 1.519,
+  "resultat": "FERME",
+  "details": {
+    "appels_strict_false": [],
+    "mentions_textuelles": [
+      {
+        "fichier": "scripts\\lab\\chat_vivant.py",
+        "ligne": 24,
+        "texte": "Aucune renormalisation, aucun ``strict=False``, aucun modele externe."
+      },
+      {
+        "fichier": "scripts\\lab\\compute_kl.py",
+        "ligne": 82,
+        "texte": "# tout manque, et les cles ignorees sont annoncees. Un strict=False"
+      },
+      {
+        "fichier": "scripts\\lab\\s29_flux_juges.py",
+        "ligne": 104,
+        "texte": "\"mycelia/brain.py non touche, zero strict=False, temoin, \""
+      },
+      {
+        "fichier": "scripts\\lab\\s29_juges.py",
+        "ligne": 110,
+        "texte": "\"mycelia/brain.py non touche, zero strict=False, temoin, \""
+      },
+      {
+        "fichier": "scripts\\lab\\s29_rapport.py",
+        "ligne": 356,
+        "texte": "a(\"- zéro `strict=False` ajouté ; témoin intact ; **1 thread** et graines fixes partout ;\")"
+      },
+      {
+        "fichier": "scripts\\lab\\s34_interactions.py",
+        "ligne": 587,
+        "texte": "\"mycelia/brain.py non touche, zero strict=False, aucun \""
+      }
+    ],
+    "regle": "le juge porte sur les appels reels (AST), pas sur les commentaires historiques qui citent le mot"
+  },
+  "mesure": {
+    "appels_strict_false": 0,
+    "mentions_textuelles": 6
+  }
+}

@@ -1,0 +1,799 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numenia S39 — carte temps réel du cerveau</title>
+<style>
+:root{
+  color-scheme: dark;
+  --bg:#070b10; --panel:#0f151d; --line:#24313f; --ink:#e7eef7; --muted:#8ea0b5;
+  --blue:#4aa3ff; --violet:#9a6bff; --green:#2fbf71; --orange:#ef8a2b; --red:#ff7a7a;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(1100px 700px at 50% -10%,#12283a 0,#070b10 62%);color:var(--ink);font:14px/1.45 system-ui,"Segoe UI",sans-serif;overflow:hidden}
+header{height:58px;display:flex;align-items:center;gap:14px;padding:0 16px;border-bottom:1px solid var(--line);background:#0a1017cc;backdrop-filter:blur(6px);position:relative;z-index:3}
+header h1{font-size:16px;margin:0;white-space:nowrap}
+header h1 span{color:var(--violet)}
+.pill{border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:11px;color:var(--muted);white-space:nowrap}
+.pill b{color:var(--ink);font-weight:600}
+.pill.ok{border-color:#2c5f45;color:#7fe0aa}
+.pill.warn{border-color:#6b5324;color:#f0c674}
+header .grow{flex:1}
+#stage{position:absolute;inset:58px 0 0 0;display:flex}
+#canvasWrap{position:relative;flex:1;min-width:0}
+canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+canvas.dragging{cursor:grabbing}
+#toolbar{position:absolute;top:12px;left:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;z-index:2}
+button,select{background:#17212d;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:7px 11px;font:inherit;font-size:12px;cursor:pointer}
+button:hover,select:hover{border-color:#3b5a78}
+button.on{background:#24405c;border-color:#4a7ba6;color:#dff1ff}
+button.primary{background:#1d3f5e;border-color:#3f719b}
+button:disabled{opacity:.45;cursor:not-allowed}
+#legend{position:absolute;left:12px;bottom:12px;max-width:360px;max-height:42%;overflow:auto;background:#0b1118e8;border:1px solid var(--line);border-radius:12px;padding:10px 12px;z-index:2}
+#legend h3{margin:0 0 8px;font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);font-weight:600}
+.leg{display:flex;align-items:center;gap:8px;padding:3px 4px;border-radius:6px;cursor:pointer;user-select:none}
+.leg:hover{background:#14202c}
+.leg.off{opacity:.35;text-decoration:line-through}
+.sw{width:11px;height:11px;border-radius:3px;flex:0 0 auto;box-shadow:0 0 0 1px #0008 inset}
+.leg .name{font-size:11.5px}
+.leg .count{margin-left:auto;color:var(--muted);font-size:10.5px}
+#panel{width:318px;border-left:1px solid var(--line);background:#0b1118;padding:14px 16px;overflow:auto}
+#panel h2{font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:0 0 10px;font-weight:600}
+#panel .empty{color:var(--muted);font-size:12.5px}
+#panel .row{display:flex;gap:8px;align-items:baseline;margin:7px 0;font-size:12.5px}
+#panel .k{color:var(--muted);min-width:84px;font-size:11.5px}
+#panel .v{flex:1;word-break:break-word}
+#panel .label{background:#101a24;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:12px;margin:8px 0;line-height:1.5}
+#panel .verdict{border-left:3px solid var(--orange);padding-left:9px;color:#f3d2a5;font-size:12px;margin:8px 0}
+#panel .tag{display:inline-block;border:1px solid #34506a;color:#a9d1f5;border-radius:999px;padding:2px 8px;font-size:10.5px;margin:0 4px 4px 0}
+#statusbar{position:absolute;right:12px;top:12px;display:flex;gap:8px;align-items:center;z-index:2}
+#toast{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:#0d1620e8;border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-size:12px;color:var(--muted);z-index:2;max-width:70%;text-align:center}
+#answerBox{position:absolute;right:12px;bottom:12px;width:320px;max-height:34%;overflow:auto;background:#0b1118e8;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:12px;z-index:2;display:none}
+#answerBox .q{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+#answerBox .a{margin:4px 0 6px;line-height:1.45}
+#answerBox .o{color:#f0c674;font-size:11px}
+#answerBox .m{color:var(--muted);font-size:11px;margin-top:4px}
+#history{display:flex;gap:6px;align-items:center}
+#history select{max-width:230px}
+.hint{position:absolute;left:50%;top:12px;transform:translateX(-50%);color:#7f93a9;font-size:11.5px;z-index:1;pointer-events:none}
+@media (max-width:900px){#panel{display:none}#legend{max-width:300px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Numenia <span>S39</span> — carte temps réel</h1>
+  <span class="pill" id="pills">chargement…</span>
+  <span class="pill ok" id="probePill">sonde B4 · lecture seule</span>
+  <span class="pill" id="corePill">noyau sparse · hors forward de réponse</span>
+  <span class="grow"></span>
+  <span class="pill" id="ssePill">SSE —</span>
+</header>
+
+<div id="stage">
+  <div id="canvasWrap">
+    <canvas id="map"></canvas>
+    <div id="toolbar">
+      <button id="pause" title="Geler la carte (la sonde continue d'enregistrer)">Pause</button>
+      <button id="zoomIn" title="Zoom avant">+</button>
+      <button id="zoomOut" title="Zoom arrière">−</button>
+      <button id="reset" title="Vue d'ensemble">Recentrer</button>
+      <select id="mode" title="Mode d'affichage">
+        <option value="complet">Complet</option>
+        <option value="origines">Origines seules</option>
+        <option value="trajet">Trajet seul</option>
+      </select>
+      <span id="history">
+        <select id="replaySelect" title="Réponses conservées"></select>
+        <button id="replayBtn" title="Rejouer la réponse choisie">Rejouer</button>
+        <button id="directBtn" title="Revenir au direct">Direct</button>
+      </span>
+    </div>
+    <div class="hint" id="hint">molette = zoom · glisser = déplacer · clic sur un nœud = étiquette d'origine</div>
+    <div id="legend">
+      <h3>Légende — une couleur par origine réelle (loi 9)</h3>
+      <div id="legendItems"></div>
+    </div>
+    <div id="statusbar">
+      <span class="pill" id="counts">—</span>
+    </div>
+    <div id="toast">en attente d'une réponse — parle à l'IA sur 8768</div>
+    <div id="answerBox">
+      <div class="q" id="aQuestion"></div>
+      <div class="a" id="aAnswer"></div>
+      <div class="o" id="aOrigin"></div>
+      <div class="m" id="aMeta"></div>
+    </div>
+  </div>
+  <aside id="panel">
+    <h2>Étiquette d'origine</h2>
+    <div id="panelBody" class="empty">Clique un nœud de mémoire, une zone du cortex ou un nœud du noyau. Le panneau montre l'étiquette réelle lue dans la matière — jamais une estimation.</div>
+  </aside>
+</div>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+let MAP = null;
+let PALETTE = new Map();
+let NODES = [];
+let BY_ID = new Map();
+let CORE = [];
+let ZONES = [];
+let ZONE_BY_ID = new Map();
+let SNAPS = [];
+let CURRENT = null;
+let PAUSED = false;
+let MODE = "complet";
+let HIDDEN = new Set();
+let FOLLOW_DIRECT = true;
+let SELECTED = null;
+
+const view = { scale: 1, panX: 0, panY: 0, cx: 0, cy: 0, fitted: false };
+const anim = { start: 0, duration: 1, snapshot: null, playing: false, raf: 0, endedAt: 0 };
+
+let canvas, ctx, off, offctx, dpr = 1, cssW = 1, cssH = 1;
+
+const ANCHOR = {
+  entree: { x: -470, y: 0 },
+  tokeniseur: { x: -330, y: -205 },
+  identite: { x: 0, y: -320 },
+  memoire: { x: 0, y: 318 },
+  sortie: { x: 470, y: 0 },
+};
+
+function hashJitter(text) {
+  let h = 2166136261;
+  for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return ((h >>> 0) / 4294967295 - 0.5) * 0.05;
+}
+
+function mergePalette(list) {
+  (list || []).forEach((entry) => {
+    if (!PALETTE.has(entry.key)) PALETTE.set(entry.key, entry);
+  });
+  renderLegend();
+}
+
+function catColor(cat) {
+  const entry = PALETTE.get(cat) || PALETTE.get("core");
+  return entry ? entry.color : "#8a8f98";
+}
+
+function rectFor(z) {
+  if (z.id === "embed") return { x: -175, y: -250, w: 350, h: 38 };
+  if (z.group === "attention") {
+    const col = Number(z.layer) % 2;
+    return { x: col === 0 ? -195 : 20, y: -180 + Number(z.head) * 56, w: 175, h: 48 };
+  }
+  if (z.group === "mlp") {
+    const col = Number(z.layer) % 2;
+    return { x: col === 0 ? -195 : 20, y: 68, w: 175, h: 42 };
+  }
+  if (z.group === "norm" && z.layer !== undefined) {
+    const col = Number(z.layer) % 2;
+    return { x: col === 0 ? -195 : 20, y: 118, w: 175, h: 16 };
+  }
+  if (z.id === "sortie.norm") return { x: -95, y: 156, w: 190, h: 14 };
+  if (z.id === "sortie.head") return { x: -115, y: 178, w: 230, h: 42 };
+  return { x: 0, y: 0, w: 10, h: 10 };
+}
+
+function center(rect) { return { x: rect.x + rect.w / 2, y: rect.y + rect.h / 2 }; }
+
+function layout() {
+  NODES = [];
+  BY_ID = new Map();
+  const memory = MAP.memory.slice().sort((a, b) => {
+    if (a.cat !== b.cat) return a.cat < b.cat ? -1 : 1;
+    return a.id < b.id ? -1 : 1;
+  });
+  const total = Math.max(1, memory.length);
+  memory.forEach((edge, index) => {
+    const t = index / total;
+    const radius = Math.sqrt(300 * 300 + t * (565 * 565 - 300 * 300));
+    const angle = index * 2.399963229728653 + hashJitter(edge.id);
+    const node = { ...edge, x: Math.cos(angle) * radius, y: Math.sin(angle) * radius, r: 3.1, group: "memory" };
+    NODES.push(node);
+    BY_ID.set(edge.id, node);
+  });
+  CORE = [];
+  const n = MAP.core.nodes;
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2 - Math.PI / 2;
+    CORE.push({ id: "core:" + i, x: Math.cos(a) * 252, y: Math.sin(a) * 252, r: 1.7, group: "core" });
+  }
+  ZONES = MAP.zones.map((z) => ({ ...z, rect: rectFor(z) }));
+  ZONE_BY_ID = new Map(ZONES.map((z) => [z.id, z]));
+  $("counts").textContent =
+    MAP.meta.memory + " connexions · " + MAP.meta.core_nodes + " nœuds de noyau · " +
+    MAP.meta.cortex_params.toLocaleString("fr-FR") + " paramètres cortex";
+  $("pills").innerHTML = "plancher <b>" + MAP.meta.floor.justes + "/" + MAP.meta.floor.n +
+    "</b> · " + MAP.meta.memory + " connexions étiquetées";
+}
+
+function resize() {
+  const rect = canvas.getBoundingClientRect();
+  cssW = Math.max(320, rect.width); cssH = Math.max(240, rect.height);
+  dpr = Math.min(2, window.devicePixelRatio || 1);
+  canvas.width = Math.round(cssW * dpr); canvas.height = Math.round(cssH * dpr);
+  off.width = canvas.width; off.height = canvas.height;
+  view.cx = cssW / 2; view.cy = cssH / 2;
+  if (!view.fitted) { fit(); view.fitted = true; }
+  drawStatic();
+  // Un redimensionnement vide le canvas principal : on redessine la dernière
+  // réponse au lieu de laisser une carte noire jusqu'au prochain événement.
+  if (CURRENT) render(performance.now());
+}
+
+function fit() {
+  const extent = 610;
+  view.scale = Math.min(cssW / (extent * 2), cssH / (extent * 2)) * 0.98;
+  view.panX = 0; view.panY = 0;
+}
+
+function toScreen(x, y) {
+  return { x: view.cx + view.panX + x * view.scale, y: view.cy + view.panY + y * view.scale };
+}
+function toWorld(px, py) {
+  return { x: (px - view.cx - view.panX) / view.scale, y: (py - view.cy - view.panY) / view.scale };
+}
+
+function visible(cat) { return !HIDDEN.has(cat); }
+
+function drawStatic() {
+  if (!offctx || !MAP) return;
+  offctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  offctx.clearRect(0, 0, cssW, cssH);
+  offctx.save();
+  offctx.translate(view.cx + view.panX, view.cy + view.panY);
+  offctx.scale(view.scale, view.scale);
+  const dim = MODE === "trajet";
+
+  // Cortex : zones agrégées, jamais 177 408 points individuels.
+  ZONES.forEach((z) => {
+    const r = z.rect;
+    offctx.globalAlpha = dim ? 0.28 : 1;
+    offctx.fillStyle = "rgba(154,107,255,0.10)";
+    offctx.strokeStyle = "rgba(154,107,255,0.55)";
+    offctx.lineWidth = 1.2;
+    offctx.beginPath();
+    const rad = 6 / Math.max(0.35, view.scale);
+    roundRect(offctx, r.x, r.y, r.w, r.h, 6);
+    offctx.fill(); offctx.stroke();
+    offctx.fillStyle = "#cdbdff";
+    offctx.font = "600 11px system-ui,sans-serif";
+    offctx.textAlign = "center"; offctx.textBaseline = "middle";
+    offctx.fillText(z.label, r.x + r.w / 2, r.y + r.h / 2 - 4);
+    offctx.fillStyle = "#8f7fc4";
+    offctx.font = "9.5px system-ui,sans-serif";
+    offctx.fillText(z.params.toLocaleString("fr-FR") + " paramètres", r.x + r.w / 2, r.y + r.h / 2 + 8);
+    offctx.globalAlpha = 1;
+  });
+
+  // Noyau sparse : 512 nœuds individualisés, 12 arêtes, hors forward.
+  offctx.globalAlpha = dim ? 0.16 : 0.55;
+  offctx.strokeStyle = "#4a5a6c"; offctx.lineWidth = 0.8;
+  MAP.core.edges.forEach(([a, b]) => {
+    if (CORE[a] && CORE[b]) {
+      offctx.beginPath(); offctx.moveTo(CORE[a].x, CORE[a].y); offctx.lineTo(CORE[b].x, CORE[b].y); offctx.stroke();
+    }
+  });
+  offctx.fillStyle = "#6b7d90";
+  CORE.forEach((node) => {
+    offctx.beginPath(); offctx.arc(node.x, node.y, node.r, 0, Math.PI * 2); offctx.fill();
+  });
+  offctx.globalAlpha = 1;
+
+  // Mémoire étiquetée : 1 429 connexions individualisées.
+  const counts = new Map();
+  NODES.forEach((node) => {
+    counts.set(node.cat, (counts.get(node.cat) || 0) + 1);
+    if (!visible(node.cat)) return;
+    offctx.globalAlpha = dim ? 0.14 : 0.92;
+    offctx.fillStyle = catColor(node.cat);
+    offctx.beginPath(); offctx.arc(node.x, node.y, node.r, 0, Math.PI * 2); offctx.fill();
+  });
+  offctx.globalAlpha = 1;
+  updateLegendCounts(counts);
+  offctx.restore();
+
+  // Repères d'extrémité, en coordonnées écran pour rester lisibles.
+  drawAnchorLabel("entrée", ANCHOR.entree, "#7fd4ff");
+  drawAnchorLabel("tokeniseur", ANCHOR.tokeniseur, "#9a6bff");
+  drawAnchorLabel("sortie", ANCHOR.sortie, "#7fd4ff");
+}
+
+function drawAnchorLabel(text, worldPoint, color) {
+  const p = toScreen(worldPoint.x, worldPoint.y);
+  if (p.x < -60 || p.x > cssW + 60 || p.y < -30 || p.y > cssH + 30) return;
+  offctx.save();
+  offctx.fillStyle = "rgba(10,16,23,0.85)";
+  offctx.strokeStyle = color;
+  offctx.lineWidth = 1;
+  roundRectPath(offctx, p.x - 34, p.y - 12, 68, 24, 8);
+  offctx.fill(); offctx.stroke();
+  offctx.fillStyle = color; offctx.font = "600 10.5px system-ui,sans-serif";
+  offctx.textAlign = "center"; offctx.textBaseline = "middle";
+  offctx.fillText(text, p.x, p.y + 0.5);
+  offctx.restore();
+}
+
+function roundRectPath(c, x, y, w, h, r) {
+  c.beginPath();
+  c.moveTo(x + r, y);
+  c.arcTo(x + w, y, x + w, y + h, r);
+  c.arcTo(x + w, y + h, x, y + h, r);
+  c.arcTo(x, y + h, x, y, r);
+  c.arcTo(x, y, x + w, y, r);
+  c.closePath();
+}
+function roundRect(c, x, y, w, h, r) { roundRectPath(c, x, y, w, h, r); }
+
+function stagePath(snapshot) {
+  const points = [];
+  const push = (p) => {
+    if (!p) return;
+    const last = points[points.length - 1];
+    if (last && Math.abs(last.x - p.x) < 0.5 && Math.abs(last.y - p.y) < 0.5) return;
+    points.push({ x: p.x, y: p.y });
+  };
+  (snapshot.stages || []).forEach((stage) => {
+    const t = Number(stage.t_ms || 0);
+    const pushAt = (p, at) => {
+      if (!p) return;
+      const last = points[points.length - 1];
+      if (last && Math.abs(last.x - p.x) < 0.5 && Math.abs(last.y - p.y) < 0.5) return;
+      points.push({ x: p.x, y: p.y, t: at });
+    };
+    if (stage.zone === "entree") pushAt(ANCHOR.entree, t);
+    else if (stage.zone === "tokeniseur") pushAt(ANCHOR.tokeniseur, t);
+    else if (stage.zone === "identite") pushAt(ANCHOR.identite, t);
+    else if (stage.zone === "memoire") {
+      if (stage.label === "connexion gagnante" && snapshot.winner) {
+        const node = BY_ID.get(snapshot.winner.id);
+        pushAt(node ? { x: node.x, y: node.y } : ANCHOR.memoire, t);
+      } else pushAt(ANCHOR.memoire, t);
+    } else if (stage.zone === "cortex.step") {
+      (stage.best || []).forEach((head, layer) => {
+        const zone = ZONE_BY_ID.get("L" + layer + ".H" + head);
+        if (zone) pushAt(center(zone.rect), t);
+      });
+      const headZone = ZONE_BY_ID.get("sortie.head");
+      pushAt(center(headZone ? headZone.rect : { x: 0, y: 0, w: 0, h: 0 }), t);
+    } else if (stage.zone === "sortie") pushAt(ANCHOR.sortie, t);
+  });
+  if (points.length < 2) points.push(ANCHOR.sortie);
+  return points;
+}
+
+function snapshotDuration(snapshot) {
+  const stages = snapshot.stages || [];
+  const last = stages.length ? stages[stages.length - 1].t_ms || 0 : 0;
+  return clamp(last * 3 + 650, 900, 3600);
+}
+
+function pathTimes(points) {
+  // Les temps sont ceux mesurés par la sonde, pas une cadence inventée :
+  // l'animation ralentit seulement l'échelle.
+  return points.map((point) => Number(point.t || 0));
+}
+
+function play(snapshot) {
+  if (!snapshot) return;
+  CURRENT = snapshot;
+  anim.snapshot = snapshot;
+  anim.start = performance.now();
+  anim.duration = snapshotDuration(snapshot);
+  anim.playing = true;
+  updateAnswerBox(snapshot);
+  ensureVisible();
+  // Peint tout de suite, puis anime par minuterie : requestAnimationFrame
+  // peut être suspendu quand l'onglet n'est pas composité (aperçu, arrière-plan).
+  render(performance.now());
+  anim.raf = setTimeout(() => frame(performance.now()), 40);
+}
+
+function frame(now) {
+  render(now);
+  if (anim.playing) anim.raf = setTimeout(() => frame(performance.now()), 40);
+}
+
+function render(now) {
+  if (!ctx) return;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, cssW, cssH);
+  if (off) ctx.drawImage(off, 0, 0, cssW, cssH);
+  const snapshot = anim.snapshot;
+  if (!snapshot) return;
+  const elapsed = clamp((now - anim.start) / anim.duration, 0, 1);
+  const finished = elapsed >= 1;
+  if (finished) anim.playing = false;
+  const age = now - (anim.start + anim.duration);
+  ctx.save();
+  ctx.translate(view.cx + view.panX, view.cy + view.panY);
+  ctx.scale(view.scale, view.scale);
+
+  if (MODE !== "trajet") drawActive(snapshot, finished ? age : 0);
+  if (MODE !== "origines") drawPath(snapshot, elapsed);
+  drawSelected();
+  ctx.restore();
+
+  if (finished) {
+    $("toast").textContent = "réponse #" + snapshot.seq + " — trajet terminé · rejoue-la depuis l'historique";
+    $("toast").style.display = "block";
+  }
+}
+
+function drawActive(snapshot, age) {
+  const fade = clamp(1 - age / 2600, 0, 1);
+  if (fade <= 0) return;
+  ctx.save();
+  const active = snapshot.memory_active || [];
+  const shown = active.filter((row) => row[1] >= 0.02).slice(0, 220);
+  shown.forEach(([id, score]) => {
+    const node = BY_ID.get(id);
+    if (!node || !visible(node.cat)) return;
+    ctx.strokeStyle = "rgba(255,255,255," + (0.10 + 0.65 * score) * fade + ")";
+    ctx.lineWidth = (0.8 + 1.6 * score) / Math.max(0.5, view.scale);
+    ctx.beginPath(); ctx.arc(node.x, node.y, node.r + 2.4 / Math.max(0.5, view.scale), 0, Math.PI * 2); ctx.stroke();
+  });
+  if (snapshot.winner) {
+    const node = BY_ID.get(snapshot.winner.id);
+    if (node) {
+      const pulse = 1 + 0.25 * Math.sin(performance.now() / 220);
+      ctx.strokeStyle = "rgba(255,255,255," + (0.75 * fade) + ")";
+      ctx.lineWidth = 2.2 / Math.max(0.5, view.scale);
+      ctx.beginPath(); ctx.arc(node.x, node.y, (node.r + 5) * pulse, 0, Math.PI * 2); ctx.stroke();
+    }
+  }
+  Object.keys(snapshot.zones || {}).forEach((key) => {
+    const zone = ZONE_BY_ID.get(key);
+    if (!zone) return;
+    const focus = clamp((snapshot.zones[key].focus || 0) * 2.4, 0, 1);
+    ctx.strokeStyle = "rgba(255,255,255," + (0.12 + 0.55 * focus) * fade + ")";
+    ctx.lineWidth = 2 / Math.max(0.5, view.scale);
+    roundRect(ctx, zone.rect.x - 2, zone.rect.y - 2, zone.rect.w + 4, zone.rect.h + 4, 8);
+    ctx.stroke();
+  });
+  ctx.restore();
+}
+
+function drawPath(snapshot, progress) {
+  const points = stagePath(snapshot);
+  if (points.length < 2) return;
+  const times = pathTimes(points);
+  const last = Math.max(0.001, times[times.length - 1]);
+  const head = progress * last;
+  ctx.save();
+  ctx.lineJoin = "round"; ctx.lineCap = "round";
+  ctx.strokeStyle = "rgba(74,163,255,0.85)";
+  ctx.lineWidth = 2.2 / Math.max(0.5, view.scale);
+  ctx.beginPath();
+  ctx.moveTo(points[0].x, points[0].y);
+  let cursor = null;
+  for (let i = 1; i < points.length; i++) {
+    const t0 = times[i - 1], t1 = times[i];
+    if (head >= t1) {
+      ctx.lineTo(points[i].x, points[i].y);
+    } else if (head > t0) {
+      const ratio = (head - t0) / Math.max(0.001, t1 - t0);
+      cursor = { x: points[i - 1].x + (points[i].x - points[i - 1].x) * ratio,
+                 y: points[i - 1].y + (points[i].y - points[i - 1].y) * ratio };
+      ctx.lineTo(cursor.x, cursor.y);
+      break;
+    } else break;
+  }
+  ctx.stroke();
+  if (!cursor) cursor = points[points.length - 1];
+  const radius = 5 / Math.max(0.5, view.scale);
+  const glow = ctx.createRadialGradient(cursor.x, cursor.y, 0, cursor.x, cursor.y, radius * 3);
+  glow.addColorStop(0, "rgba(190,230,255,1)");
+  glow.addColorStop(0.45, "rgba(74,163,255,0.75)");
+  glow.addColorStop(1, "rgba(74,163,255,0)");
+  ctx.fillStyle = glow;
+  ctx.beginPath(); ctx.arc(cursor.x, cursor.y, radius * 3, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "#eaf6ff";
+  ctx.beginPath(); ctx.arc(cursor.x, cursor.y, radius, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
+
+function drawSelected() {
+  if (!SELECTED) return;
+  ctx.save();
+  ctx.strokeStyle = "#ffd479";
+  ctx.lineWidth = 2 / Math.max(0.5, view.scale);
+  if (SELECTED.group === "memory" || SELECTED.group === "core") {
+    ctx.beginPath(); ctx.arc(SELECTED.x, SELECTED.y, (SELECTED.r + 4), 0, Math.PI * 2); ctx.stroke();
+  } else if (SELECTED.rect) {
+    roundRect(ctx, SELECTED.rect.x - 3, SELECTED.rect.y - 3, SELECTED.rect.w + 6, SELECTED.rect.h + 6, 9);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function updateAnswerBox(snapshot) {
+  $("answerBox").style.display = "block";
+  $("aQuestion").textContent = "réponse #" + snapshot.seq + " · " + (snapshot.question || "");
+  $("aAnswer").textContent = snapshot.answer || "";
+  $("aOrigin").textContent = "origine : " + (snapshot.origin || "");
+  const scan = (snapshot.memory_active || []).length;
+  const scanned = snapshot.memory_scanned || 0;
+  const steps = (snapshot.cortex_steps || []).length;
+  $("aMeta").textContent = snapshot.latency_ms.toFixed(2) + " ms mesurés · " +
+    scanned + " connexions examinées · " + scan + " actives · " + steps + " pas cortex · " +
+    (snapshot.memory ? "réponse mémoire" : "réponse cortex") +
+    (snapshot.probe_ms !== undefined ? " · sonde " + snapshot.probe_ms.toFixed(2) + " ms" : "");
+}
+
+function ensureVisible() {
+  if (!CURRENT) return;
+  const list = $("replaySelect");
+  list.innerHTML = "";
+  SNAPS.slice(-30).slice().reverse().forEach((snap) => {
+    const option = document.createElement("option");
+    option.value = String(snap.seq);
+    option.textContent = "#" + snap.seq + " · " + (snap.question || "").slice(0, 46);
+    list.appendChild(option);
+  });
+  if (CURRENT) list.value = String(CURRENT.seq);
+}
+
+function addSnapshot(snapshot) {
+  if (!snapshot || !snapshot.seq) return;
+  if (SNAPS.some((item) => item.seq === snapshot.seq)) return;
+  SNAPS.push(snapshot);
+  if (SNAPS.length > 40) SNAPS.shift();
+  mergePalette(snapshot.palette);
+  (snapshot.session_edges || []).forEach((edge) => {
+    if (BY_ID.has(edge.id)) return;
+    const angle = (BY_ID.size % 37) / 37 * Math.PI * 2;
+    const node = { ...edge, x: Math.cos(angle) * 285, y: Math.sin(angle) * 285, r: 3.4, group: "memory" };
+    NODES.push(node); BY_ID.set(edge.id, node);
+  });
+  ensureVisible();
+  drawStatic();
+  if (!PAUSED && FOLLOW_DIRECT) play(snapshot);
+  else if (!anim.snapshot) play(snapshot);
+}
+
+function updateLegendCounts(counts) {
+  PALETTE.forEach((entry, key) => {
+    const element = document.querySelector('[data-cat="' + cssEscape(key) + '"] .count');
+    if (element) element.textContent = counts.get(key) || 0;
+  });
+}
+
+function cssEscape(value) { return String(value).replace(/["\\]/g, "\\$&"); }
+
+function renderLegend() {
+  const box = $("legendItems");
+  if (!box) return;
+  Array.from(PALETTE.entries()).forEach(([key, entry]) => {
+    let row = box.querySelector('[data-cat="' + cssEscape(key) + '"]');
+    if (!row) {
+      row = document.createElement("div");
+      row.className = "leg";
+      row.dataset.cat = key;
+      row.innerHTML = '<span class="sw"></span><span class="name"></span><span class="count"></span>';
+      row.addEventListener("click", () => {
+        if (HIDDEN.has(key)) HIDDEN.delete(key); else HIDDEN.add(key);
+        row.classList.toggle("off", HIDDEN.has(key));
+        drawStatic();
+        if (CURRENT) render(performance.now());
+      });
+      box.appendChild(row);
+    }
+    row.querySelector(".sw").style.background = entry.color;
+    row.querySelector(".name").textContent = entry.label;
+    row.classList.toggle("off", HIDDEN.has(key));
+  });
+}
+
+function showPanel(html) {
+  $("panelBody").innerHTML = html;
+  $("panelBody").classList.remove("empty");
+}
+
+function escapeHtml(text) {
+  return String(text == null ? "" : text).replace(/[&<>"']/g, (ch) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  }[ch]));
+}
+
+function showMemory(node) {
+  SELECTED = node;
+  const cat = PALETTE.get(node.cat) || { label: node.cat, color: "#8a8f98" };
+  const verdict = node.verdict
+    ? '<div class="verdict">Fusionnée sous verdict « ' + escapeHtml(node.verdict.verdict) + ' » · ' +
+      escapeHtml(node.verdict.date) + " · journal " + escapeHtml(node.verdict.journal_id) + "</div>"
+    : "";
+  showPanel(
+    '<div class="row"><span class="k">connexion</span><span class="v"><code>' + escapeHtml(node.id) + "</code></span></div>" +
+    '<div class="row"><span class="k">origine</span><span class="v"><span class="tag" style="border-color:' + cat.color + ';color:' + cat.color + '">' + escapeHtml(cat.label) + "</span></span></div>" +
+    '<div class="row"><span class="k">sujet</span><span class="v">' + escapeHtml(node.subject) + "</span></div>" +
+    '<div class="row"><span class="k">relation</span><span class="v">' + escapeHtml(node.relation) + "</span></div>" +
+    '<div class="row"><span class="k">valeur</span><span class="v">' + escapeHtml(node.value) + "</span></div>" +
+    '<div class="row"><span class="k">créée</span><span class="v">' + escapeHtml(node.created_at) + "</span></div>" +
+    '<div class="row"><span class="k">type</span><span class="v">' + escapeHtml(node.kind) + "</span></div>" +
+    '<div class="label">' + escapeHtml(node.label) + "</div>" + verdict
+  );
+}
+
+function showZone(zone) {
+  SELECTED = zone;
+  const active = CURRENT && CURRENT.zones ? CURRENT.zones[zone.id] : null;
+  showPanel(
+    '<div class="row"><span class="k">zone</span><span class="v">' + escapeHtml(zone.label) + "</span></div>" +
+    '<div class="row"><span class="k">groupe</span><span class="v">' + escapeHtml(zone.group) + "</span></div>" +
+    '<div class="row"><span class="k">paramètres</span><span class="v">' + zone.params.toLocaleString("fr-FR") + "</span></div>" +
+    (active ? '<div class="row"><span class="k">focus mesuré</span><span class="v">' + active.focus.toFixed(4) + " · " + active.steps + " pas</span></div>" : "") +
+    '<div class="label">Zone agrégée : le cortex expose ses paramètres par couche et par tête, jamais comme 177 408 points individuels. Le focus est la masse d’attention maximale de la dernière position, lue dans le forward réel.</div>' +
+    '<div class="row"><span class="k">origine</span><span class="v"><span class="tag" style="border-color:#9a6bff;color:#9a6bff">organe greffé S38 · attention dense / tête d’alignement</span></span></div>'
+  );
+}
+
+function showCore(node) {
+  SELECTED = node;
+  showPanel(
+    '<div class="row"><span class="k">nœud noyau</span><span class="v"><code>' + node.id + "</code></span></div>" +
+    '<div class="label">Noyau sparse S38 : 512 nœuds, 12 arêtes. Il porte l’identité, le plancher et les greffes B4, mais <b>aucun de ses forwards n’est appelé pour produire une réponse</b> : la réponse vient de la mémoire étiquetée ou du cortex. La carte le montre hors calcul, pas en activité inventée.</div>'
+  );
+}
+
+function hitTest(px, py) {
+  const world = toWorld(px, py);
+  const threshold = 8 / Math.max(0.4, view.scale);
+  let best = null, bestDistance = Infinity;
+  NODES.forEach((node) => {
+    if (!visible(node.cat)) return;
+    const distance = Math.hypot(node.x - world.x, node.y - world.y);
+    if (distance < threshold + node.r && distance < bestDistance) { best = node; bestDistance = distance; }
+  });
+  if (best) return best;
+  for (const zone of ZONES) {
+    const r = zone.rect;
+    if (world.x >= r.x && world.x <= r.x + r.w && world.y >= r.y && world.y <= r.y + r.h) return zone;
+  }
+  let coreBest = null, coreDistance = threshold;
+  CORE.forEach((node) => {
+    const distance = Math.hypot(node.x - world.x, node.y - world.y);
+    if (distance < coreDistance) { coreBest = node; coreDistance = distance; }
+  });
+  return coreBest;
+}
+
+function wire() {
+  canvas = $("map");
+  ctx = canvas.getContext("2d");
+  off = document.createElement("canvas");
+  offctx = off.getContext("2d");
+
+  window.addEventListener("resize", resize);
+  canvas.addEventListener("wheel", (event) => {
+    event.preventDefault();
+    const rect = canvas.getBoundingClientRect();
+    const px = event.clientX - rect.left, py = event.clientY - rect.top;
+    const before = toWorld(px, py);
+    const factor = Math.exp(-event.deltaY * 0.0012);
+    view.scale = clamp(view.scale * factor, 0.15, 6);
+    const after = toWorld(px, py);
+    view.panX += (after.x - before.x) * view.scale;
+    view.panY += (after.y - before.y) * view.scale;
+    drawStatic();
+    if (CURRENT) render(performance.now());
+  }, { passive: false });
+
+  let drag = null;
+  canvas.addEventListener("pointerdown", (event) => {
+    drag = { x: event.clientX, y: event.clientY, panX: view.panX, panY: view.panY, moved: 0 };
+    canvas.setPointerCapture(event.pointerId);
+    canvas.classList.add("dragging");
+  });
+  canvas.addEventListener("pointermove", (event) => {
+    if (!drag) return;
+    const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
+    drag.moved = Math.max(drag.moved, Math.hypot(dx, dy));
+    view.panX = drag.panX + dx; view.panY = drag.panY + dy;
+    drawStatic();
+    if (CURRENT) render(performance.now());
+  });
+  canvas.addEventListener("pointerup", (event) => {
+    if (drag && drag.moved < 4) {
+      const rect = canvas.getBoundingClientRect();
+      const hit = hitTest(event.clientX - rect.left, event.clientY - rect.top);
+      if (hit) {
+        if (hit.group === "memory") showMemory(hit);
+        else if (hit.group === "core") showCore(hit);
+        else showZone(hit);
+        drawStatic(); if (CURRENT) render(performance.now());
+      } else {
+        SELECTED = null;
+        $("panelBody").classList.add("empty");
+        $("panelBody").innerHTML = "Clique un nœud de mémoire, une zone du cortex ou un nœud du noyau. Le panneau montre l’étiquette réelle lue dans la matière — jamais une estimation.";
+        drawStatic(); if (CURRENT) render(performance.now());
+      }
+    }
+    drag = null;
+    canvas.classList.remove("dragging");
+  });
+
+  $("pause").addEventListener("click", () => {
+    PAUSED = !PAUSED;
+    $("pause").classList.toggle("on", PAUSED);
+    $("pause").textContent = PAUSED ? "Reprendre" : "Pause";
+    if (PAUSED) {
+      anim.playing = false;
+      if (anim.raf) clearTimeout(anim.raf);
+      $("toast").textContent = "carte gelée — la sonde continue d’enregistrer, la reprise rejoue la dernière réponse";
+      $("toast").style.display = "block";
+    } else if (SNAPS.length) {
+      play(SNAPS[SNAPS.length - 1]);
+    }
+  });
+  $("zoomIn").addEventListener("click", () => { view.scale = clamp(view.scale * 1.25, 0.15, 6); drawStatic(); if (CURRENT) render(performance.now()); });
+  $("zoomOut").addEventListener("click", () => { view.scale = clamp(view.scale / 1.25, 0.15, 6); drawStatic(); if (CURRENT) render(performance.now()); });
+  $("reset").addEventListener("click", () => { fit(); drawStatic(); if (CURRENT) render(performance.now()); });
+  $("mode").addEventListener("change", (event) => {
+    MODE = event.target.value; drawStatic(); if (CURRENT) render(performance.now());
+  });
+  $("replayBtn").addEventListener("click", () => {
+    const seq = Number($("replaySelect").value);
+    const snapshot = SNAPS.find((item) => item.seq === seq);
+    if (snapshot) { FOLLOW_DIRECT = false; play(snapshot); }
+  });
+  $("directBtn").addEventListener("click", () => {
+    FOLLOW_DIRECT = true;
+    if (SNAPS.length) play(SNAPS[SNAPS.length - 1]);
+  });
+  $("replaySelect").addEventListener("change", () => { FOLLOW_DIRECT = false; });
+  setInterval(() => {
+    if (!PAUSED && FOLLOW_DIRECT && SNAPS.length && !anim.playing) {
+      const last = SNAPS[SNAPS.length - 1];
+      if (!anim.snapshot || anim.snapshot.seq !== last.seq) play(last);
+    }
+  }, 700);
+}
+
+function connect() {
+  if (typeof EventSource === "undefined") {
+    $("ssePill").textContent = "SSE indisponible";
+    return;
+  }
+  const source = new EventSource("/brainmap/events");
+  source.addEventListener("answer", (event) => {
+    $("ssePill").textContent = "SSE connecté";
+    $("ssePill").classList.add("ok");
+    try { addSnapshot(JSON.parse(event.data)); } catch (error) { /* un événement illisible ne casse pas la carte */ }
+  });
+  source.onopen = () => { $("ssePill").textContent = "SSE connecté"; $("ssePill").classList.add("ok"); };
+  source.onerror = () => { $("ssePill").textContent = "SSE reconnexion…"; $("ssePill").classList.remove("ok"); };
+}
+
+async function boot() {
+  wire();
+  try {
+    MAP = await fetch("/brainmap/data").then((response) => response.json());
+  } catch (error) {
+    $("toast").textContent = "carte indisponible : " + error.message;
+    return;
+  }
+  mergePalette(MAP.palette);
+  layout();
+  renderLegend();
+  resize();
+  try {
+    const history = await fetch("/brainmap/history").then((response) => response.json());
+    (history.snapshots || []).forEach(addSnapshot);
+    if (SNAPS.length) play(SNAPS[SNAPS.length - 1]);
+  } catch (error) { /* historique optionnel */ }
+  connect();
+}
+
+boot();
+</script>
+</body>
+</html>

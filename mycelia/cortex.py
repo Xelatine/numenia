@@ -182,6 +182,7 @@ class AssembledCortex(nn.Module):
         top_p: float = 0.9,
         seed: int | None = 42,
         stop_ids: Sequence[int] = (),
+        observer=None,
     ) -> list[int]:
         """Génération gloutonne ou nucléaire, bornée par le contexte."""
         ids = [int(token) for token in prompt_ids] or [0]
@@ -192,7 +193,9 @@ class AssembledCortex(nn.Module):
         for _ in range(int(max_new_tokens)):
             window = ids[-self.config.seq_len :]
             tokens = torch.tensor([window], dtype=torch.long, device=next(self.parameters()).device)
-            logits, _ = self.forward(tokens)
+            # `return_attn` ne recalcule rien : les poids d'attention sont déjà
+            # calculés dans le forward.  Sans sonde, la liste n'est pas gardée.
+            logits, weights = self.forward(tokens, return_attn=observer is not None)
             step = logits[0, -1].float().cpu()
             if temperature <= 0:
                 next_id = int(torch.argmax(step))
@@ -208,6 +211,13 @@ class AssembledCortex(nn.Module):
                 kept = kept / kept.sum().clamp_min(1e-12)
                 next_id = int(torch.multinomial(kept, 1, generator=generator))
             ids.append(next_id)
+            if observer is not None:
+                observer.on_cortex_step(
+                    len(ids) - len(prompt_ids) - 1,
+                    next_id,
+                    weights,
+                    min(len(ids) - 1, len(window)),
+                )
             if next_id in stop:
                 break
         return ids

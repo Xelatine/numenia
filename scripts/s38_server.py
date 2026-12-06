@@ -9,6 +9,7 @@ qu'à la fin et n'est exécutée qu'après un `oui` explicite.
 from __future__ import annotations
 
 import argparse
+import queue
 import sys
 import threading
 import time
@@ -17,15 +18,19 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from flask import Flask, jsonify, request  # noqa: E402
+from flask import Flask, Response, jsonify, request, stream_with_context  # noqa: E402
 
 from mycelia.assembly import AssembledNumenia  # noqa: E402
+from mycelia.b4 import GraftSpec, OrganOrigin  # noqa: E402
+from mycelia.observation import ObservationProbe  # noqa: E402
 
 HOST = "127.0.0.1"
 PORT = 8768
 LOCK = threading.RLock()
 ENGINE: AssembledNumenia | None = None
+PROBE: ObservationProbe | None = None
 APP = Flask(__name__)
+MAP_PAGE_PATH = ROOT / "mycelia" / "brainmap_page.html"
 
 PAGE = """<!doctype html>
 <html lang="fr"><head><meta charset="utf-8">
@@ -180,8 +185,87 @@ def journal():
     return jsonify(engine().journal.read())
 
 
+# ---------------------------------------------------------------------------
+# S39 — visualiseur temps réel.  La carte lit la matière, elle ne l'écrit pas.
+# ---------------------------------------------------------------------------
+@APP.get("/brainmap")
+def brainmap_page():
+    return Response(MAP_PAGE_PATH.read_text(encoding="utf-8"), mimetype="text/html")
+
+
+@APP.get("/brainmap/data")
+def brainmap_data():
+    with LOCK:
+        current = engine()
+        probe = PROBE or ObservationProbe()
+        return jsonify(probe.map_data(current))
+
+
+@APP.get("/brainmap/history")
+def brainmap_history():
+    snapshots = PROBE.history() if PROBE is not None else []
+    return jsonify({"schema": "numenia.s39.history/1", "snapshots": snapshots})
+
+
+@APP.get("/brainmap/events")
+def brainmap_events():
+    """SSE : chaque réponse mesurée part vers la carte, sans écriture disque."""
+    probe = PROBE
+    if probe is None:
+        return Response("event: passive\ndata: {}\n\n", mimetype="text/event-stream")
+
+    def stream():
+        channel = probe.subscribe()
+        try:
+            yield "retry: 1000\n\n"
+            while True:
+                try:
+                    snapshot = channel.get(timeout=15)
+                except queue.Empty:
+                    yield ": keepalive\n\n"
+                    continue
+                yield "event: answer\ndata: " + __import__("json").dumps(snapshot, ensure_ascii=False) + "\n\n"
+        finally:
+            probe.unsubscribe(channel)
+
+    return Response(
+        stream_with_context(stream()),
+        mimetype="text/event-stream",
+        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+    )
+
+
 def build() -> AssembledNumenia:
     return AssembledNumenia.from_artifacts()
+
+
+def install_probe(engine: AssembledNumenia) -> ObservationProbe | None:
+    """Installe la sonde comme greffe B4 ; fail-closed comme les cinq organes."""
+    global PROBE
+    probe = ObservationProbe()
+    origin = OrganOrigin(
+        "S39 T01 / sonde passive",
+        "lecture seule des activations reelles ; cout mesure par T39-3",
+        "S39",
+    )
+    spec = GraftSpec("sonde-observation", probe, origin)
+    try:
+        record = engine.registry.install(engine, spec, floor_check=engine.floor)
+    except BaseException as exc:  # B4 : retirer et continuer en lecture passive
+        engine.installations.append(
+            {
+                "nom": spec.name,
+                "etat": "retirée",
+                "raison": f"{type(exc).__name__}: {exc}",
+                "origine": origin.to_dict(),
+            }
+        )
+        PROBE = None
+        return None
+    probe.attach(engine)
+    engine.installations.append(record)
+    PROBE = probe
+    return probe
 
 
 def startup_gate(status_blob: dict, records: list[dict]) -> tuple[bool, str]:
@@ -248,8 +332,18 @@ def main() -> int:
         },
         flush=True,
     )
+    probe = install_probe(ENGINE)
+    if probe is None:
+        print("S39 : sonde retirée — carte en lecture passive", file=sys.stderr, flush=True)
+    else:
+        print(
+            "S39 : sonde-observation installée (greffe B4 de lecture, plancher %d/%d)"
+            % (status_blob["floor"]["justes"], status_blob["floor"]["n"]),
+            flush=True,
+        )
     print("le serveur tourne, tu peux tester l'IA", flush=True)
     print(f"http://{HOST}:{PORT}  (loopback, aucun poids externe)", flush=True)
+    print(f"la carte est prête : http://{HOST}:{PORT}/brainmap", flush=True)
     APP.run(host=HOST, port=PORT, debug=False, threaded=True, use_reloader=False)
     return 0
 

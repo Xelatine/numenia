@@ -193,6 +193,8 @@ class MemoryStore:
         prefer: str | None = None,
         only_kinds: Sequence[str] | None = None,
         skip_kinds: Sequence[str] = (),
+        trace: list[tuple[str, float]] | None = None,
+        trace_stats: dict | None = None,
     ) -> MemoryHit | None:
         question = normalize(text)
         if not question:
@@ -204,6 +206,12 @@ class MemoryStore:
             if edge.kind in skip_kinds:
                 continue
             score = self._score(question, text, edge)
+            if trace_stats is not None:
+                trace_stats["n"] = int(trace_stats.get("n", 0)) + 1
+            if trace is not None and score > 1e-9:
+                # Observation S39 : les connexions réellement activées (score
+                # non nul), dans l'ordre du scan.  Aucun effet sur la sélection.
+                trace.append((edge.id, float(score)))
             if prefer == "base" and edge.kind != "base":
                 continue
             if prefer == "local" and edge.kind == "base":
@@ -475,11 +483,30 @@ class ConversationSandbox:
         }
 
     def ask(self, text: str) -> dict:
-        """Réponse avec son origine ; la mémoire locale passe avant le cortex."""
+        """Réponse avec son origine ; une réponse = un snapshot si la sonde est là."""
+        self._ensure_active()
+        clean = " ".join(str(text).split())
+        observer = getattr(self.engine, "observer", None)
+        if observer is not None:
+            observer.begin(clean, self.session_id, self)
+        try:
+            result = self._ask_core(clean)
+        except BaseException:
+            if observer is not None:
+                observer.abort()
+            raise
+        if observer is not None:
+            observer.finish(result)
+        return result
+
+    def _ask_core(self, text: str) -> dict:
         self._ensure_active()
         started = time.perf_counter()
         clean = " ".join(str(text).split())
+        observer = getattr(self.engine, "observer", None)
         if not clean:
+            if observer is not None:
+                observer.stage("sortie", "question vide")
             return {
                 "answer": "question vide",
                 "origin": "refus",
@@ -487,6 +514,9 @@ class ConversationSandbox:
                 "latency_ms": (time.perf_counter() - started) * 1000.0,
             }
         if re.search(r"\bqui es tu\b|\bton nom\b|\bcomment tu t appelles\b", normalize(clean)):
+            if observer is not None:
+                observer.identity((time.perf_counter() - started) * 1000.0)
+                observer.stage("sortie", "réponse identité")
             return {
                 "answer": self.engine.native_identity(),
                 "origin": "identité (self.json, aucun system prompt)",
@@ -497,10 +527,43 @@ class ConversationSandbox:
         # de base qui aurait exactement la même question.  Sans cette priorité,
         # « comment je m'appelle ? » répondait « Léa » (S27) au lieu du fait
         # local : le delta était écrit mais jamais lu.
-        hit = self.local.query(clean, minimum=0.42, only_kinds=("conversation",))
+        trace: list[tuple[str, float]] | None = [] if observer is not None else None
+        trace_stats: dict | None = {} if observer is not None else None
+        query_started = time.perf_counter()
+        hit = self.local.query(
+            clean, minimum=0.42, only_kinds=("conversation",), trace=trace, trace_stats=trace_stats
+        )
+        if observer is not None:
+            observer.memory_scan(
+                trace,
+                hit,
+                "conversation",
+                (time.perf_counter() - query_started) * 1000.0,
+                scanned=int((trace_stats or {}).get("n", 0)),
+            )
         if hit is None:
-            hit = self.local.query(clean, minimum=0.42, skip_kinds=("conversation",))
+            trace_base: list[tuple[str, float]] | None = [] if observer is not None else None
+            stats_base: dict | None = {} if observer is not None else None
+            query_started = time.perf_counter()
+            hit = self.local.query(
+                clean,
+                minimum=0.42,
+                skip_kinds=("conversation",),
+                trace=trace_base,
+                trace_stats=stats_base,
+            )
+            if observer is not None:
+                observer.memory_scan(
+                    trace_base,
+                    hit,
+                    "base",
+                    (time.perf_counter() - query_started) * 1000.0,
+                    scanned=int((stats_base or {}).get("n", 0)),
+                )
         if hit is not None:
+            if observer is not None:
+                observer.memory_winner(hit)
+                observer.stage("sortie", "réponse mémoire", detail=hit.edge.id)
             return {
                 "answer": hit.answer,
                 "origin": hit.origin,
@@ -525,9 +588,14 @@ class ConversationSandbox:
 
     def _cortex_answer(self, text: str) -> str:
         prompt = f"Question : {text}\nRéponse : "
+        observer = getattr(self.engine, "observer", None)
+        encode_started = time.perf_counter()
         ids = self.engine.tokenizer.encode(prompt)
+        encode_ms = (time.perf_counter() - encode_started) * 1000.0
         if not ids:
             return ""
+        if observer is not None:
+            observer.tokenise(len(ids), encode_ms)
         with torch.no_grad():
             output = self.cortex.generate(
                 ids,
@@ -535,8 +603,11 @@ class ConversationSandbox:
                 temperature=0.35,
                 top_p=0.9,
                 seed=42,
+                observer=observer,
             )
         generated = output[len(ids) :]
+        if observer is not None:
+            observer.stage("sortie", "réponse cortex", detail={"tokens": len(generated)})
         decoded = self.engine.tokenizer.decode(generated).strip()
         decoded = decoded.split("\n", 1)[0].strip()
         return decoded[:240]

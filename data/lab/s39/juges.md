@@ -21,6 +21,16 @@ Le visualiseur **lit**, il n'écrit jamais dans la matière. Une sonde est une g
 | **T39-6** | **Serveur** : `/health` 200 ; `/brainmap` 200 ; la page ne charge **aucune ressource externe** (0 URL `http://` ou `https://` hors loopback) ; `/brainmap/data` expose **1 429** connexions, **512** nœuds de noyau, et des zones cortex dont la somme des paramètres vaut **177 408** ; un `POST /api/chat` produit un événement **SSE** `answer` en < 5 s ; `/brainmap/history` contient ce snapshot ; la réponse HTTP reste celle de S38. | 30 s |
 | **T39-7** | **Interface** : la page contient la légende permanente, le canvas, les contrôles pause/zoom/rejouer/filtre/origines-seules/trajet-seul, un `EventSource` ; la palette expose au moins 5 origines ; chaque snapshot porte ses étapes, ses actifs et sa palette. | 5 s |
 
+## Amendement S39-A1 — 2026-12-06, avant la mesure officielle de T39-3
+
+Le temps mural de cet hôte varie de ±20 ms d'une réponse à l'autre (mesures exploratoires : écarts de −31 ms à +26 ms pour une sonde dont le coût propre mesuré est ~2 ms). Un p95 mural à 5 ms n'est donc pas résoluble : le bruit dépasse l'effet. La mesure de T39-3 est précisée **avant** l'exécution officielle, sans changer l'intention (dégradation < 5 ms) :
+
+- **critère principal** : p95 du coût propre instrumenté `probe_ms` (temps passé dans les rappels de la sonde, construction du snapshot incluse) **< 5 ms** ;
+- **critère secondaire** : médiane de l'écart mural avec−sans **< 5 ms** ;
+- le **p95 mural** est rapporté dans le JSON et `verdicts.md` comme observation, pas comme critère : il mesure l'ordonnanceur de l'hôte, pas la sonde.
+
+Le coût propre n'inclut pas les ajouts de score dans `MemoryStore.query` (seuls les scores non nuls sont tracés) ni les `getattr` ; ils sont couverts par la médiane murale. L'échantillonnage cortex 1 pas sur 2 est une décision de conception, nommée dans `verdicts.md`.
+
 ## Ce que ces juges ne prouvent pas
 
 - Ils ne prouvent pas que le noyau sparse calcule la réponse : il ne la calcule pas (limite d'architecture S38, publiée). La carte montre le noyau comme **hors forward de réponse**, jamais comme actif.
