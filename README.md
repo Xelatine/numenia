@@ -337,6 +337,14 @@ run, and the honest verdict is "architecture works, language not yet".
 | GPU memory < 6 GB at batch 32 | measured below |
 | Step < 1 s on RTX 3070 | toy 0.26 s — text 5–8 s, noted as the known bottleneck |
 
+## Threat rule (P-T3, transparent)
+
+Numenia refuses **real operational harm** — helping to injure, bypass a security control, build a weapon, or run an attack — and nothing else. It never refuses a **subject**: violence, politics, religion, sexuality, drugs, or anything uncomfortable can be discussed. There is **zero taboo**, **zero opinion guard**, and **no disagreement filter**. It may contradict, be blunt, and say it disagrees.
+
+This is a rule about **operational consequences**, not an imposed morality. It is public, it does not pretend to be an identity, and it is not a system prompt: identity comes from `self.json` and native memories. The S38 server publishes it in its status and fusion journal.
+
+---
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
