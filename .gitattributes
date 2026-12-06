@@ -1,2 +1,9 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Le holdout et le corpus d'identité sont scellés sur leurs octets exacts.
+# Sur Windows ils sont écrits en CRLF ; sans -text Git stocke une version LF,
+# et le hash du blob ne correspond plus au sceau. -text conserve les octets
+# tels quels, donc le sceau reste vérifiable sur un clone Linux/CI.
+data/lab/s40/core/identity_eval_holdout_s40.json -text
+data/lab/s40/core/identity_corpus.txt -text

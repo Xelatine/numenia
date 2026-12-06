@@ -85,11 +85,12 @@
   "top_head_ok": true,
   "latency": {
     "repeats": 50,
-    "without_probe_median_ms": 9.6189,
-    "with_probe_median_ms": 10.9418,
-    "delta_median_ms": 1.3443,
-    "delta_p95_ms": 2.8172,
-    "probe_internal_median_ms": 10.8471,
+    "block_forwards": 5,
+    "without_probe_median_ms": 10.71,
+    "with_probe_median_ms": 11.8933,
+    "delta_median_ms": 1.0717,
+    "delta_p95_ms": 3.3445,
+    "forward_median_ms": 11.6917,
     "under_5ms": true
   },
   "http": {
@@ -100,9 +101,11 @@
       "generalization_exact": 1,
       "generalization_f1": 0.64,
       "holdout": "identity_eval_holdout_s40.json",
+      "holdout_stale": false,
       "restitution": "8/8",
       "restitution_exact": 2,
-      "restitution_f1": 0.8302
+      "restitution_f1": 0.8302,
+      "restitution_stale": false
     },
     "stage_events": 6,
     "answer_events": 1,
@@ -122,10 +125,11 @@
     "colors_ok": true,
     "params_ok": true,
     "origins_ok": true,
+    "probe_zones_ok": true,
     "page_autonome": true,
-    "page_bytes": 20735
+    "page_bytes": 20753
   },
-  "budget_mesure": 3.274,
+  "budget_mesure": 10.157,
   "budget_declare": 180,
   "budget_tenu": true
 }

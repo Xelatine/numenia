@@ -169,30 +169,20 @@ def build_map_data(model: Any, *, floors: dict | None = None) -> dict:
         "floors": floors or {},
         "probe": {
             "read_only": True,
-            "measured_zones": [
-                "embed",
-                *[
-                    item
-                    for layer in range(int(config.n_layers))
-                    for item in (
-                        f"L{layer + 1}.norm1",
-                        f"L{layer + 1}.q",
-                        f"L{layer + 1}.v",
-                        f"L{layer + 1}.fc",
-                    )
-                ],
-                "final_norm",
-                "lm_head",
-            ],
+            # The probe hooks q_proj only.  Listing embed/v/fc/norm1/lm_head
+            # here would claim measurements that do not exist.
+            "measured_zones": [f"L{layer + 1}.q" for layer in range(int(config.n_layers))],
             "note": (
-                "q/v sont des activations de projection par tête, pas les poids "
-                "d'attention (SDPA ne les expose pas). Les zones sont agrégées."
+                "Seules les projections q sont mesurées, par tête ; ce sont des "
+                "activations, pas les poids d'attention (SDPA ne les expose pas). "
+                "Les autres zones sont colorées par leurs poids loi 9, sans contour actif."
             ),
         },
         "note": (
             "Chaque zone est un ensemble réel de paramètres ; la couleur est la "
-            "majorité de ses codes de loi 9. Les 17 M de poids ne sont pas dessinés "
-            "un par un."
+            "majorité de ses codes de loi 9. Les "
+            f"{int(model.count_parameters()):,}".replace(",", " ")
+            + " poids ne sont pas dessinés un par un."
         ),
     }
 

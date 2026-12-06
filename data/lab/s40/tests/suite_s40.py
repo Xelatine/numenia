@@ -15,6 +15,7 @@ Chaque budget est mesuré séparément ; aucun agrégat ne remplace les lignes.
 
 from __future__ import annotations
 
+import hashlib
 import inspect
 import json
 import re
@@ -31,6 +32,7 @@ ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT))
 
 from mycelia.core.brainmap import trace_from_snapshot  # noqa: E402
+from mycelia.core.chat import CoreEngine  # noqa: E402
 from mycelia.core.config import set_seed  # noqa: E402
 from mycelia.core.data import TokenDataset  # noqa: E402
 from mycelia.core.eval import (  # noqa: E402
@@ -39,7 +41,7 @@ from mycelia.core.eval import (  # noqa: E402
     evaluate_loss,
     generate_answer,
 )
-from mycelia.core.model import load_checkpoint  # noqa: E402
+from mycelia.core.model import UnifiedNumenia, load_checkpoint  # noqa: E402
 from mycelia.core.probe import ActivationProbe, measure_probe_latency  # noqa: E402
 from mycelia.core.sandbox import CoreSandbox  # noqa: E402
 from mycelia.core.tokenizer import CoreTokenizer  # noqa: E402
@@ -94,15 +96,33 @@ def main() -> None:
     # ------------------------------------------------------------------ T40-R1
     started = time.time()
     identity = evaluate_identity(production, tokenizer, REFERENCE)
+    identity_saved = dict(identity)
+    identity_saved["model_all_state_hash"] = production.all_state_hash()
     (CORE / "identity_eval_general.json").write_text(
-        json.dumps(identity, indent=2, ensure_ascii=False), encoding="utf-8"
+        json.dumps(identity_saved, indent=2, ensure_ascii=False), encoding="utf-8"
     )
+    seal_path = CORE / "holdout_seal.json"
+    seal_sha256 = json.loads(seal_path.read_text(encoding="utf-8"))["sha256"] if seal_path.exists() else None
+    holdout_file_sha256 = hashlib.sha256(HOLDOUT.read_bytes()).hexdigest()
+    holdout_seal_ok = seal_sha256 is not None and holdout_file_sha256 == seal_sha256
     saved_holdout_path = CORE / "identity_holdout_result.json"
     holdout_reused = saved_holdout_path.exists()
+    holdout_stale = False
     if holdout_reused:
         holdout = json.loads(saved_holdout_path.read_text(encoding="utf-8"))
         if holdout.get("model_all_state_hash") != production.all_state_hash():
-            raise SystemExit("le holdout officiel a déjà été évalué sur un autre modèle")
+            # Never re-evaluate the sealed holdout on another body: report the
+            # measurement as stale instead of crashing or silently reusing it.
+            holdout_stale = True
+            holdout = {
+                "passed": 0,
+                "questions": 8,
+                "floor": 0.75,
+                "exact": 0,
+                "mean_char_f1": 0.0,
+                "results": [],
+                "stale": True,
+            }
     else:
         holdout = evaluate_identity(production, tokenizer, HOLDOUT)
         saved_holdout = dict(holdout)
@@ -116,9 +136,14 @@ def main() -> None:
         )
     dev = evaluate_identity(production, tokenizer, DEV) if DEV.exists() else None
     reference_floor = 8
-    generalization_floor = 4
+    generalization_floor = 6
     payload = {
-        "ok": identity["passed"] >= reference_floor and holdout["passed"] >= generalization_floor,
+        "ok": (
+            identity["passed"] >= reference_floor
+            and holdout["passed"] >= generalization_floor
+            and holdout_seal_ok
+            and not holdout_stale
+        ),
         "judge": (
             "restitution ≥ 8/8 sur les questions de référence ET généralisation "
             "≥ 4/8 sur le holdout S40 scellé, généré par la méthode B ; les deux "
@@ -135,9 +160,10 @@ def main() -> None:
         "plancher_restitution": f"{identity['passed']}/{identity['questions']}",
         "plancher_generalisation": f"{holdout['passed']}/{holdout['questions']}",
         "holdout_reused": holdout_reused,
-        "holdout_sha256": json.loads((CORE / "holdout_seal.json").read_text(encoding="utf-8")).get("sha256")
-        if (CORE / "holdout_seal.json").exists()
-        else None,
+        "holdout_stale": holdout_stale,
+        "holdout_seal_ok": holdout_seal_ok,
+        "holdout_file_sha256": holdout_file_sha256,
+        "holdout_sha256": seal_sha256,
     }
     save("T40-R1", payload, time.time() - started)
 
@@ -147,20 +173,36 @@ def main() -> None:
     answer = generate_answer(production, tokenizer, question)
     text = answer.lower()
     source = inspect.getsource(generate_answer)
+    model_source = inspect.getsource(UnifiedNumenia) + inspect.getsource(load_checkpoint)
+    chat_source = inspect.getsource(CoreEngine.chat)
+    external_loader = re.search(
+        r"from_pretrained|torch\.hub|hf_hub|urllib|requests", model_source, flags=re.I
+    )
     checks = {
         "matiere": any(word in text for word in ("matière", "matiere", "poids", "entraînement", "entrainement")),
         "origine": "origine" in text,
         "pas_de_prompt_positif": ("system prompt" not in text) or ("pas" in text or "sans" in text),
         "prompt_template": "Question : {question}\nRéponse :",
-        "no_system_role": ("system" not in source.lower()) and ("messages" not in source),
-        "poids_externes": 0,
+        "no_system_role": (
+            ("system" not in source.lower())
+            and ("messages" not in source)
+            and ("system" not in chat_source.lower())
+        ),
+        "aucun_poids_externe_scan": external_loader is None,
+        "external_weight_loader": external_loader.group(0) if external_loader else None,
     }
     save(
         "T40-R2",
         {
             "ok": all(
                 checks[key]
-                for key in ("matiere", "origine", "pas_de_prompt_positif", "no_system_role")
+                for key in (
+                    "matiere",
+                    "origine",
+                    "pas_de_prompt_positif",
+                    "no_system_role",
+                    "aucun_poids_externe_scan",
+                )
             ),
             "question": question,
             "answer": answer,
@@ -179,8 +221,10 @@ def main() -> None:
     old = load_checkpoint(S39_PROD).to(device)
     old.eval()
     val = TokenDataset(CORE / "general_val.bin", production.config.context, seed=42)
-    before = evaluate_loss(old, val, windows=64, batch_size=8)
-    after = evaluate_loss(production, val, windows=64, batch_size=8)
+    # Every window of the validation set, not a sample: len(val) tokens / seq_len.
+    validation_windows = max(1, len(val) // val.seq_len)
+    before = evaluate_loss(old, val, windows=validation_windows, batch_size=8)
+    after = evaluate_loss(production, val, windows=validation_windows, batch_size=8)
     coherence = coherence_report(production, tokenizer, val)
     before_ppl = before.get("perplexity")
     after_ppl = after.get("perplexity")
@@ -194,7 +238,11 @@ def main() -> None:
         "T40-R3",
         {
             "ok": ok,
-            "judge": "perplexité mesurée sur le même validation set complet, avant (S39) et après (S40) ; le corpus complet doit améliorer",
+            "judge": (
+                "perplexité mesurée sur toutes les fenêtres du même validation "
+                f"set ({validation_windows} fenêtres), avant (S39) et après (S40) ; "
+                "le corpus complet doit améliorer"
+            ),
             "before": before,
             "after": after,
             "delta_perplexity": round(before_ppl - after_ppl, 4)
@@ -202,7 +250,7 @@ def main() -> None:
             else None,
             "coherence": coherence,
             "same_validation_set": str(CORE / "general_val.bin"),
-            "windows": 64,
+            "windows": validation_windows,
         },
         time.time() - started,
     )
@@ -226,7 +274,14 @@ def main() -> None:
     proposal = sandbox.propose()
     target = load_checkpoint(PROD).to(device)
     target_hash = target.base_state_hash()
-    applied = sandbox.apply_to(target)
+    # The technical application must refuse without the commanditaire's verdict.
+    without_verdict = sandbox.apply_to(target)
+    sans_verdict_refuse = (
+        without_verdict.get("status") == "verdict_requis"
+        and without_verdict.get("applied") == 0
+        and target.base_state_hash() == target_hash
+    )
+    applied = sandbox.apply_to(target, approved=True)
     fused_answer = generate_answer(target, tokenizer, fusion_question)
     identity_after = evaluate_identity(target, tokenizer, REFERENCE)
     holdout_after = evaluate_identity(target, tokenizer, HOLDOUT)
@@ -238,6 +293,7 @@ def main() -> None:
         "hash_base_inchange": proposal["check"].get("base_hash") == proposal["check"].get("base_hash_now"),
         "identite_avant": proposal["check"].get("identity_before", {}).get("passed"),
         "identite_apres": proposal["check"].get("identity_after", {}).get("passed"),
+        "sans_verdict_refuse": sans_verdict_refuse,
         "fusion_statut": applied.get("status"),
         "fusion_contient": "zephyr" in fused_answer.lower(),
         "hash_target_avant": target_hash,
@@ -251,6 +307,7 @@ def main() -> None:
         and checks["after_contient"]
         and checks["delta_non_vide"]
         and checks["hash_base_inchange"]
+        and checks["sans_verdict_refuse"]
         and checks["fusion_statut"] == "fusionnee"
         and checks["fusion_contient"]
         and checks["hash_target_avant"] == checks["hash_target_apres"]
@@ -293,7 +350,7 @@ def main() -> None:
         proposal = branch.propose()
         target_branch = load_checkpoint(PROD).to(device)
         before_hash = target_branch.base_state_hash()
-        refused = branch.apply_to(target_branch)
+        refused = branch.apply_to(target_branch, approved=True)
         after_hash = target_branch.base_state_hash()
         result = {
             "name": name,
@@ -399,7 +456,11 @@ def main() -> None:
     save(
         "T40-R6",
         {
-            "ok": final_ok and bool(levels) and all(level["ok"] for level in levels),
+            "ok": (
+                final_ok
+                and [level["level"] for level in levels] == [1, 2, 3]
+                and all(level["ok"] for level in levels)
+            ),
             "final": {
                 "ok": final_ok,
                 "validate": final_checked,
@@ -481,6 +542,9 @@ def main() -> None:
                         answer_data = json.loads(line[6:])
         http_ok = bool(
             health.get("ok")
+            and health.get("model_hash") == production.all_state_hash()
+            and health.get("floors", {}).get("holdout_stale") is False
+            and health.get("floors", {}).get("restitution_stale") is False
             and map_data.get("ok")
             and len(page) > 1000
             and len(chat_page) > 1000
@@ -511,6 +575,9 @@ def main() -> None:
         map_data
         and map_data["origins"]["total"] == map_data["model"]["parameters"]
     )
+    probe_zones_ok = map_data.get("probe", {}).get("measured_zones") == [
+        f"L{index + 1}.q" for index in range(production.config.n_layers)
+    ]
     page_autonome = bool(
         page
         and "http://" not in page
@@ -531,6 +598,7 @@ def main() -> None:
                 and colors_ok
                 and params_ok
                 and origins_ok
+                and probe_zones_ok
                 and page_autonome
             ),
             "probe_answer": probe_answer,
@@ -561,6 +629,7 @@ def main() -> None:
                 "colors_ok": colors_ok,
                 "params_ok": params_ok,
                 "origins_ok": origins_ok,
+                "probe_zones_ok": probe_zones_ok,
                 "page_autonome": page_autonome,
                 "page_bytes": len(page.encode("utf-8")) if page else 0,
             },

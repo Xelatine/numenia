@@ -70,7 +70,7 @@ def main() -> None:
         per_fact=PER_FACT,
         seed=4040,
         training_pairs=training,
-        official_questions=official_questions + dev_questions,
+        official_questions=official_questions,
     )
     manifest["method"] = (
         "A v2 — 40 questions sources par fait, 36 préfixes (20 méta + 16 "
@@ -110,13 +110,20 @@ def main() -> None:
 
     corpus_path = OUT / "identity_corpus.txt"
     corpus_path.write_text(text, encoding="utf-8")
+    # One canonical representation: the bytes actually written (CRLF on
+    # Windows).  The top-level fields and the corpus block must agree, or the
+    # manifest publishes two hashes for the same file.
+    corpus_sha256 = sha256_file(corpus_path)
+    corpus_bytes = corpus_path.stat().st_size
     manifest.update(
         {
             "schema": "numenia.s40.identity-corpus/2",
+            "sha256": corpus_sha256,
+            "bytes": corpus_bytes,
             "corpus": {
                 "path": str(corpus_path.relative_to(ROOT)),
-                "sha256": sha256_file(corpus_path),
-                "bytes": corpus_path.stat().st_size,
+                "sha256": corpus_sha256,
+                "bytes": corpus_bytes,
             },
             "per_fact": per_fact,
             "checks": {

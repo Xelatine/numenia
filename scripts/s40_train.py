@@ -5,7 +5,7 @@
     .venv/Scripts/python.exe scripts/s40_train.py --level 2
     .venv/Scripts/python.exe scripts/s40_train.py --level 3
 
-Each level starts from random initialisation, learns the 4,739-pair identity
+Each level starts from random initialisation, learns the 7,242-pair identity
 corpus, then the full 22.5M-token general stream with 15 % identity replay.
 Every epoch is logged separately. Law 9 is validated and reloaded strictly
 after each stage. Nothing is downloaded.

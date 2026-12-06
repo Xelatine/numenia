@@ -48,10 +48,30 @@ def read_json(name: str) -> dict | None:
         return None
 
 
+def current_matter_hash() -> str | None:
+    if ENGINE is None:
+        return None
+    try:
+        return ENGINE.model.all_state_hash()
+    except Exception:
+        return None
+
+
 def floors() -> dict:
     restitution = read_json("identity_eval_general.json") or {}
     generalization = read_json("identity_holdout_result.json") or {}
+    current = current_matter_hash()
+    restitution_stale = bool(restitution) and current is not None and restitution.get("model_all_state_hash") != current
+    holdout_stale = (
+        bool(generalization) and current is not None and generalization.get("model_all_state_hash") != current
+    )
+    if restitution_stale:
+        restitution = {}
+    if holdout_stale:
+        generalization = {}
     return {
+        "restitution_stale": restitution_stale,
+        "holdout_stale": holdout_stale,
         "restitution": (
             f"{restitution.get('passed')}/{restitution.get('questions')}"
             if restitution
@@ -139,7 +159,7 @@ main{max-width:980px;margin:0 auto;padding:26px 18px 60px}h1{font-size:23px;marg
 <div class="sub">Transformeur causal local, identité gravée dans les poids, loi 9 native, fusion sous verdict. <a href="/brainmap">Ouvrir la carte /brainmap</a></div>
 <div class="panel"><div id="log"></div>
 <div class="row"><input id="q" type="text" autocomplete="off" placeholder="parle à Numenia…"><button id="send">Envoyer</button></div>
-<div class="muted" style="margin-top:8px">Session directe : production. Pour apprendre un fait, ouvre une session sandbox et dis par exemple « je m'appelle Alex ».</div></div>
+<div class="muted" style="margin-top:8px">Session directe : production. Pour apprendre un fait, ouvre une session sandbox et dis par exemple « mon nom de code est Zephyr ».</div></div>
 <div class="panel"><div class="row"><button id="session" class="secondary">Nouvelle session sandbox</button><button id="propose" class="secondary" disabled>Proposer la fusion</button><button id="newchat" class="secondary" disabled>Fermer la session</button><span id="state" class="muted">production</span></div>
 <div id="fusion"><div id="proposal" class="tests"></div><div class="row" style="margin-top:10px"><button id="yes" class="warn">Oui, fusionner le delta</button><button id="no" class="secondary">Non, refuser</button></div></div></div>
 <div class="panel"><span class="tag">loi 9 native</span><span class="tag">corpus complet</span><span class="tag">BPE local</span><span class="tag">0 poids externe</span><span class="tag">carte temps réel</span><div id="status" class="muted" style="margin-top:8px"></div></div>
@@ -186,6 +206,7 @@ def health():
             "service": "numenia-s40-core",
             "host": HOST,
             "model": status["model"],
+            "model_hash": status["model_hash"],
             "parameters": status["parameters"],
             "identity": status["identity"],
             "generalization": status["generalization"],
@@ -330,7 +351,7 @@ def chat():
                             "zones": snapshot["zones"],
                             "path": snapshot["path"],
                             "trace": trace,
-                            "probe_ms": snapshot["probe_ms"],
+                            "forward_ms": snapshot["forward_ms"],
                         },
                     )
 
@@ -342,12 +363,12 @@ def chat():
             )
             hash_after = current.model.all_state_hash()
             steps = len(probe.snapshots) if probe is not None else 0
-            probe_ms = round(sum(item["probe_ms"] for item in probe.snapshots), 4) if probe is not None else None
+            forward_ms = round(sum(item["forward_ms"] for item in probe.snapshots), 4) if probe is not None else None
             non_intrusion = bool(hash_before == hash_after)
             result["non_intrusion"] = non_intrusion
             result["matter_hash_before"] = hash_before
             result["matter_hash_after"] = hash_after
-            result["probe_ms"] = probe_ms
+            result["forward_ms"] = forward_ms
             result["steps"] = steps
             result["run_id"] = stream_id
             result["floors"] = floors()
@@ -368,7 +389,7 @@ def chat():
                         "answer": result["answer"],
                         "origin": result["origin"],
                         "steps": steps,
-                        "probe_ms": probe_ms,
+                        "forward_ms": forward_ms,
                         "non_intrusion": non_intrusion,
                         "matter_hash_before": hash_before,
                         "matter_hash_after": hash_after,

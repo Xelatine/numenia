@@ -14,9 +14,11 @@ Le levier du 2/8 S39 était la **variété des formulations**, pas la taille du 
 | L1 v1 (520/fait) | 17 412 864 | 8/8 | 6/8 | 8,8874 | 84/84 |
 | **L1 v2 (800/fait)** | **17 412 864** | **8/8** | **7/8** | **8,8761** | **84/84** |
 | L2 (10 couches, 512) | 35 804 160 | 8/8 | 7/8 | 7,4199 | 104/104 |
-| **L3 (12 couches, 512)** | **42 099 712** | **8/8** | **8/8** | **7,1684** | **124/124** |
+| **L3 (12 couches, 512)** | **42 099 712** | **8/8** | **8/8** | **7,1684** (32 fen.) | **124/124** |
 
-**Généralisation officielle S40** : **6/8** sur `identity_holdout_result.json` (F1 de caractères 0,64, 1 réponse exacte, une seule mesure sur le palier final, seal `460f694603e78c39bddb2c01d305df8c71a1f59ca861b135104cfaa9932e8f16`). Le 2/8 de S39 devient 6/8 : la progression est réelle mais la généralisation n'est pas complète. Les deux échecs sont publiés au § 7.
+**Généralisation officielle S40** : **6/8** sur `identity_holdout_result.json` (F1 de caractères 0,64, 1 réponse exacte, une seule mesure sur le palier final, seal `460f694603e78c39bddb2c01d305df8c71a1f59ca861b135104cfaa9932e8f16`). Le 2/8 de S39 et le 6/8 de S40 portent sur **deux holdouts différents** (S39 et méthode B S40) : la progression est réelle sur le nouveau jeu, mais ce n'est pas une comparaison appariée.
+
+La perplexité de sélection (7,1684) est mesurée sur les 32 fenêtres du protocole d'entraînement. Sur **toutes** les fenêtres du validation set (1 774 fenêtres, T40-R3), L3 mesure **30,002** contre **77,6021** pour S39 : le gain reste net, mais le chiffre de 7,1684 ne décrit pas tout le fichier de validation.
 
 ## 2. Matière et méthodes
 
@@ -40,6 +42,8 @@ La première passe (520/fait, sans cadres situationnels) avait 4/8 sur le holdou
 - le holdout S39 reste sacré : 0 question dans le corpus, 0 formulation d'entraînement ne contient une question S39, y compris enveloppée ;
 - le holdout de développement (`identity_eval_dev_s40.json`) sert à la sélection des points et n'est jamais le holdout officiel.
 
+**Octets scellés** : `.gitattributes` marque `identity_eval_holdout_s40.json` et `identity_corpus.txt` en `-text`, donc Git conserve leurs octets CRLF au lieu de les normaliser en LF. Le hash du blob indexé est bien `460f…` pour le holdout et `4fdb…` pour le corpus, identiques aux fichiers de travail et au manifeste (`corpus.sha256`). T40-R1 recalcule ce hash avant de lire le résultat et échoue si le sceau ne correspond plus.
+
 ### 2.3 Corpus général
 
 `mycelia/core/data.py` lit chaque source entière (`max_bytes_per_source=None`). `dataset_manifest.json` :
@@ -53,7 +57,7 @@ La première passe (520/fait, sans cadres situationnels) avait 4/8 sur le holdou
 | 2 | 10 | 512 | 8 | 2048 | 8 × 1 (identité), 8 × 8 (général) | 35 804 160 |
 | 3 | 12 | 512 | 8 | 2048 | 8 × 1 (identité), 8 × 8 (général) | 42 099 712 |
 
-Chaque palier est entraîné **depuis zéro** (pas de saut, pas de copie de poids), identité d'abord, puis général avec 15 % de replay d'identité. L'identité utilise un batch effectif plus petit (grad_accum 1) : le corpus est petit, l'accumulation multiplierait les époques jusqu'au sur-apprentissage. Le point d'identité est choisi sur le holdout de développement (évaluation tous les 200 pas) et le général repart de ce meilleur point.
+Chaque palier est entraîné **depuis zéro** (pas de saut, pas de copie de poids), identité d'abord, puis général avec un replay d'identité ciblé à 15 %. Avec un batch de 8, `round(8 × 0,15) = 1`, soit **12,5 % réalisés** (1 exemple d'identité sur 8) ; le champ `identity_replay: 0.15` est la cible, pas la proportion effective. L'identité utilise un batch effectif plus petit (grad_accum 1) : le corpus est petit, l'accumulation multiplierait les époques jusqu'au sur-apprentissage. Le point d'identité est choisi sur le holdout de développement (évaluation tous les 200 pas) et le général repart de ce meilleur point.
 
 Sélection finale (`scripts/s40_select_final.py`) : plus haut dev, puis plus basse perplexité, puis plus petit modèle. L3 gagne (8/8 dev, 7,1684) devant L2 (7/8, 7,4199) et L1 v2 (7/8, 8,8761). Le holdout officiel n'entre pas dans la sélection.
 
@@ -89,11 +93,11 @@ Chaque paramètre porte un buffer d'origine dans le `state_dict`. Après l'ident
 ### 3.4 L3 (12 couches, 512)
 
 - 42 099 712 paramètres, 12 couches, 512, 8 têtes, d_ff 2048.
-- Identité : référence 8/8, **dev 8/8** après l'identité puis après le général (F1 0,8302, 2 réponses exactes).
-- Général : **dev 8/8**, perplexité **7,1684** ; époque 1 = 9,6309, époque 2 = 7,1684 (`level3/checkpoints/general_epochs.jsonl`).
+- Identité : référence 8/8 (F1 0,8302, 2 réponses exactes) ; **dev 8/8** après l'identité (F1 0,6852) puis après le général (F1 0,7663).
+- Général : **dev 8/8**, perplexité **7,1684** sur les 32 fenêtres du protocole d'entraînement ; époque 1 = 9,6309, époque 2 = 7,1684 (`level3/checkpoints/general_epochs.jsonl`). Sur les 1 774 fenêtres du validation set complet, T40-R3 mesure **30,002** (S39 : 77,6021).
 - Loi 9 : 124/124, rechargement strict OK, hash d'origine identique après reload ; 24 paramètres (12 288 poids) restent identité, 100 (42 087 424) passent général.
 - C'est le palier retenu comme production : `data/lab/s40/core/checkpoints/production.pt`.
-- Le gain de L3 sur L2 est réel mais faible en perplexité (7,4199 → 7,1684) ; il est net sur le dev (7/8 → 8/8). Le modèle reste petit.
+- Le gain de L3 sur L2 est réel mais faible en perplexité (7,4199 → 7,1684 sur 32 fenêtres) ; il est net sur le dev (7/8 → 8/8). Le modèle reste petit.
 
 ### 3.5 Perplexité par époque
 
@@ -104,7 +108,7 @@ Chaque paramètre porte un buffer d'origine dans le `state_dict`. Après l'ident
 | L2 | 9,9590 | 7,4199 | 32 fenêtres × 256, batch 8 |
 | L3 | 9,6309 | 7,1684 | 32 fenêtres × 256, batch 8 |
 
-Chaque ligne est un enregistrement JSONL séparé (`general_epochs.jsonl`), jamais un agrégat. Les graines sont fixées à 42 ; le validation set est le même fichier `general_val.bin` pour S39 et S40.
+Chaque ligne est un enregistrement JSONL séparé (`general_epochs.jsonl`), jamais un agrégat. Les graines sont fixées à 42 ; le validation set est le même fichier `general_val.bin` pour S39 et S40. T40-R3 complète ces 32 fenêtres par une mesure sur les 1 774 fenêtres du fichier, publie les deux nombres et ne les confond pas.
 
 ## 4. Carte /brainmap
 
@@ -113,21 +117,26 @@ Chaque ligne est un enregistrement JSONL séparé (`general_epochs.jsonl`), jama
 - Couleurs lues dans les buffers loi 9 : naissance `#7f8c8d`, identité `#2fbf71`, général `#1f3fae`, fusion `#ef8a2b`, conversation `#e0569b` ; légende permanente.
 - Contour blanc sur les zones calculées pendant la réponse ; trajet dans l'ordre d'activation mesuré par la sonde (`path`), pas dans un ordre décoratif.
 - Sonde en lecture seule (`ActivationProbe`), hooks sans gradient, snapshots en mémoire ; le hash de la matière est comparé avant/après chaque réponse visualisée.
-- Sonde allégée : seuls les `q_proj` sont accrochés ; la réduction des 12 couches est groupée dans `end()`. T40-R7 mesure l'ajout de la sonde : médiane **1,3443 ms**, p95 **2,8172 ms** pour 50 répétitions — sous le plafond de 5 ms.
+- **Zones réellement mesurées** : seuls les `q_proj` des 12 couches, soit `L1.q`…`L12.q` ; `/brainmap/data` publie exactement cette liste. Les autres zones (embed, MLP, normes, sortie) sont colorées par leurs poids loi 9 et n'ont pas de contour actif. La page ne prétend plus mesurer 56 zones.
+- **Latence ajoutée** : mesure par blocs de 5 forwards, 50 blocs alternés avec et sans sonde (annule la dérive d'horloge GPU) ; médiane **1,0717 ms**, p95 **3,3445 ms**. Le champ `forward_ms` mesure le forward complet et n'est plus présenté comme le coût de la sonde. T40-R7 exige p95 < 5 ms.
 - Limite publiée : la carte agrège les poids par zones (embed, têtes, MLP, normes, sortie) ; elle ne dessine pas 42 millions de points. Les comptes par zone et la légende sont réels, l'agrégat est un choix de lisibilité.
 
 ## 5. Fusion sandbox v2
 
 Le mécanisme S39 est conservé : copie sandbox, base gelée, adaptateur LoRA, delta étiqueté, verdict du commanditaire, refus automatique.
 
+**Verdict obligatoire** : `CoreSandbox.apply_to` refuse par défaut (`verdict_requis`, 0 paramètre appliqué). Seul `CoreEngine.verdict` passe `approved=True`, après un « oui » explicite. T40-R4 vérifie les deux chemins : sans verdict, la cible reste intacte ; avec verdict, la fusion s'applique.
+
 **Première mesure de T40-R4 (rouge, corrigée)** : l'adaptateur apprenait bien « Zephyr » (delta de 196 608 paramètres), mais l'identité de la copie tombait à **7/8** — la question « Quel est ton histoire ? » répondait par l'origine. La fusion était donc refusée automatiquement, à juste titre. Deux causes ont été corrigées dans le code, pas dans le juge :
 
-1. `parse_facts` traitait « mon nom de code est … » comme la relation `nom` et posait la question d'identité « Comment je m'appelle ? ». Un surnom appris en conversation pouvait donc réécrire le nom d'identité. Le nom de code a maintenant **sa propre question** (« Quel est mon nom de code ? ») : c'est un alias, pas l'identité.
+1. `parse_facts` traitait « mon nom de code est … » comme la relation `nom` et posait la question d'identité « Comment je m'appelle ? ». Un surnom appris en conversation pouvait donc réécrire le nom d'identité. Le nom de code a maintenant **sa propre question** (« Quel est mon nom de code ? ») : c'est un alias, pas l'identité. L'exemple de l'interface a été changé en conséquence.
 2. Le replay d'identité prenait les **8 premières paires** du corpus, qui ne couvrent que le nom, le créateur et l'origine. Il est maintenant étalé sur **48 paires réparties sur tout le corpus**, donc sur tous les faits (histoire, loi 9, provenance comprise).
 
 Mesure finale de T40-R4 : question « Quel est mon nom de code ? », avant `Je suis Numenia.`, après et après fusion `Zephyr` ; delta 196 608 paramètres, base inchangée, **fusionnée**, identité de la copie **8/8**, identité de production **8/8**, holdout de production **6/8**, hash de la cible inchangé (`83aab358…`), étiquette « appris en conversation du 2026-12-06, sujet : test-fusion-s40 ».
 
 T40-R5 vérifie trois refus réels sur le corps final : étiquette falsifiée, delta à poids nuls, adaptateur qui fait réellement baisser l'identité de référence. Les trois sont **refusés automatiquement**, appliquent 0 paramètre et laissent le hash intact ; la branche identité passe de 8/8 à 0/8 avant refus. Résultats dans `tests/t40_r4.json` et `tests/t40_r5.json`.
+
+**Après une fusion acceptée**, la production sauvegardée est un autre modèle : le moteur recalcule la restitution du corps fusionné, mais marque le holdout scellé comme **périmé** (`holdout_stale`) au lieu d'afficher 6/8 pour un modèle qui n'est plus mesuré. Le holdout n'est jamais réévalué sur le corps fusionné.
 
 ## 6. Tests T40-R1 à T40-R7
 
@@ -135,28 +144,29 @@ Budgets posés **avant** mesure dans `data/lab/s40/budget.json` (secondes par te
 
 | Test | Objet | Budget | Résultat | Mesure |
 |---|---|---:|---|---:|
-| T40-R1 | restitution 8/8 + généralisation officielle | 180 s | ok — restitution 8/8, holdout **6/8** (F1 0,64) | 4,485 s |
-| T40-R2 | provenance par la matière, aucun system prompt | 30 s | ok | 0,401 s |
-| T40-R3 | perplexité avant/après sur le même validation set | 180 s | ok — 14,4160 → **7,4815** (64 fenêtres) | 2,258 s |
-| T40-R4 | fusion v2 sur le corps final, identité intacte | 240 s | ok — fusionnée, identité 8/8 | 34,300 s |
-| T40-R5 | trois refus automatiques | 180 s | ok — 3/3 refusés, hash intact | 34,381 s |
-| T40-R6 | loi 9 après chaque palier | 90 s | ok — L1 84/84, L2 104/104, L3 124/124 | 6,354 s |
-| T40-R7 | carte, couleurs, trajet, non-intrusion, < 5 ms | 180 s | ok — p95 2,8172 ms, 122 zones | 3,274 s |
+| T40-R1 | restitution 8/8 + généralisation officielle, sceau recalculé | 180 s | ok — restitution 8/8, holdout **6/8** (F1 0,64), sceau OK | 5,181 s |
+| T40-R2 | provenance par la matière, aucun system prompt, scan de poids externe | 30 s | ok — aucun chargement externe | 0,476 s |
+| T40-R3 | perplexité avant/après sur toutes les fenêtres du validation set | 180 s | ok — 77,6021 → **30,002** (1 774 fenêtres) | 18,383 s |
+| T40-R4 | fusion v2 sous verdict, identité intacte | 240 s | ok — refus sans verdict, fusionnée avec verdict, 8/8 | 35,647 s |
+| T40-R5 | trois refus automatiques | 180 s | ok — 3/3 refusés, hash intact | 37,498 s |
+| T40-R6 | loi 9 après chaque palier | 90 s | ok — L1 84/84, L2 104/104, L3 124/124, trois paliers exigés | 6,503 s |
+| T40-R7 | carte, couleurs, trajet, non-intrusion, < 5 ms | 180 s | ok — p95 3,3445 ms, 122 zones, 12 zones mesurées | 10,157 s |
 
-T40-R1 réutilise le résultat scellé (`holdout_reused=true`) et vérifie le hash du modèle : le holdout officiel n'a été évalué qu'une fois, sur L3. T40-R3 mesure sur 64 fenêtres du validation set complet, avant (S39) et après (S40) ; la cohérence séparée sur 32 fenêtres donne 7,1684. T40-R6 recharge chaque checkpoint et compare le hash d'origine avant/après reload ; les 100 % de paramètres étiquetés sont vérifiés sur les trois paliers.
+T40-R1 réutilise le résultat scellé (`holdout_reused=true`) et vérifie le hash du modèle **et** le SHA-256 du fichier scellé ; un holdout périmé est signalé, jamais réévalué. T40-R3 mesure toutes les fenêtres du validation set, avant (S39) et après (S40) ; la cohérence séparée sur 32 fenêtres donne 7,1684. T40-R6 recharge chaque checkpoint et compare le hash d'origine avant/après reload ; les 100 % de paramètres étiquetés sont vérifiés sur les trois paliers, et l'absence d'un palier fait échouer le test. T40-R7 vérifie en plus que `/brainmap/data` ne déclare mesurées que les 12 zones `q` et que `/health` décrit bien le modèle courant (hash et absence de métrique périmée).
 
 ## 7. Limites honnêtes
 
 1. **Le holdout officiel a 8 questions** : 6/8 vaut 75 %, avec F1 0,64 et une seule réponse exacte. Une question vaut 12,5 points ; ce n'est pas un intervalle de confiance. Les deux échecs sont `s40_createur` (répond l'origine au lieu d'Alex et du commanditaire) et `s40_provenance` (répond l'absence de system prompt au lieu de l'origine de la réponse). Ils n'ont **pas** servi à réentraîner : le holdout reste sacré, la limite est publiée.
 2. **Le holdout de développement a servi à choisir le point d'identité et le palier** : c'est une sélection de modèle, pas une mesure indépendante. Le holdout officiel, lui, n'a jamais servi à l'entraînement ni à la sélection.
 3. **Le corpus d'identité est généré par règles** : il couvre des cadres et des synonymes, pas toutes les paraphrases possibles. Les questions officielles et de développement sont exclues mot pour mot ; des recouvrements de n-grammes subsistent forcément (vocabulaire commun), et sont publiés dans le manifeste.
-4. **Le relabel loi 9 à 10 %** est une définition mesurée, pas une vérité métaphysique. Il distingue les normes restées proches de l'identité des poids réécrits par le général ; un autre seuil donnerait d'autres comptes. Le seuil, les comptes et les plus grands changements sont dans `origin_relabel`.
-5. **La carte agrège** les paramètres par zones ; elle ne montre pas chaque poids. Le trajet est mesuré sur les zones/têtes, pas sur les 42 M de connexions.
-6. **Le corps final reste petit** (17–42 M) : la perplexité et la généralisation ne sont pas celles d'un grand LLM. Aucun poids externe n'a été utilisé, y compris pour combler cette limite.
-7. **La fusion est testée avec un fait de test** (« mon nom de code est Zephyr ») dans une copie ; la production n'est pas fusionnée avec ce fait. Le journal et le hash prouvent que l'original n'a pas bougé. Le nom de code a sa propre question : la fusion n'écrase pas le nom d'identité.
-8. **Les perplexités sont mesurées sur 32 fenêtres de validation** (batch 8) pour rester dans le budget ; ce n'est pas le corpus de validation entier. Le même protocole est utilisé avant/après. T40-R3 utilise 64 fenêtres pour réduire le bruit, toujours sur le même fichier.
-9. **Le serveur et la carte n'ont pas été vérifiés par un utilisateur humain** : les tests HTTP/SSE, le hash et la latence sont automatisés ; une inspection visuelle reste à faire.
+4. **Deux perplexités, deux périmètres** : 7,1684 sur les 32 fenêtres du protocole d'entraînement, 30,002 sur les 1 774 fenêtres du validation set complet. Les deux sont publiées ; aucune ne doit être présentée comme l'autre.
+5. **Le relabel loi 9 à 10 %** est une définition mesurée, pas une vérité métaphysique. Il distingue les normes restées proches de l'identité des poids réécrits par le général ; un autre seuil donnerait d'autres comptes. Le seuil, les comptes et les plus grands changements sont dans `origin_relabel`.
+6. **La carte agrège** les paramètres par zones ; elle ne montre pas chaque poids. Le trajet est mesuré sur les zones/têtes, pas sur les 42 M de connexions.
+7. **Le corps final reste petit** (17–42 M) : la perplexité et la généralisation ne sont pas celles d'un grand LLM. Aucun poids externe n'a été utilisé, y compris pour combler cette limite.
+8. **La fusion est testée avec un fait de test** (« mon nom de code est Zephyr ») dans une copie ; la production n'est pas fusionnée avec ce fait. Le journal et le hash prouvent que l'original n'a pas bougé. Le nom de code a sa propre question : la fusion n'écrase pas le nom d'identité.
+9. **T40-R7 ne juge pas le rendu visuel** : il vérifie la cohérence interne de la trace, les couleurs contre la légende, les comptes de zones, le hash de matière et la latence. Une inspection visuelle humaine reste à faire.
 10. **La première mesure de T40-R4 était rouge** (identité 7/8 après apprentissage, fusion refusée). Elle est décrite au § 5 avec ses deux causes et les deux corrections ; la mesure finale, machine, est verte. Le fichier `t40_r4.json` contient la mesure finale.
+11. **La perplexité pleine (30,002) est plus sévère que le chiffre de sélection** : le validation set complet contient des passages plus difficiles que ses 32 premières fenêtres. C'est le prix d'une mesure honnête sur tout le fichier.
 
 ## 8. Reproductibilité
 
@@ -173,11 +183,22 @@ Commandes principales (depuis `G:\mycelia`) :
 ./.venv/Scripts/python.exe scripts/s40_server.py --port 8768
 ```
 
-Le holdout officiel est scellé par `holdout_seal.json` ; le constructeur v2 vérifie son hash avant et après et refuse toute contamination. Les checkpoints, `.bin`, `tokenizer.json` et logs sont ignorés par Git ; les métriques, manifestes, verdicts et tests sont versionnés.
+Le holdout officiel est scellé par `holdout_seal.json` ; le constructeur v2 vérifie son hash avant et après et refuse toute contamination. Les checkpoints, `.bin`, `tokenizer.json` et logs sont ignorés par Git ; les métriques, manifestes, verdicts et tests sont versionnés. Les deux fichiers scellés sont marqués `-text` dans `.gitattributes` pour que le hash du blob reste celui des octets scellés.
 
 ## 9. Audits
 
-Trois passes `freebuff-auditor` sont lancées après les mesures. Les défauts trouvés et corrigés sont listés ici, avec le commit correspondant. Aucun défaut n'est masqué : les tests rouges et les limites restent dans ce document.
+**Passe 1** (auditeur indépendant, rien modifié par lui). Défauts trouvés et corrigés :
+
+- **B1 — sceau non reproductible** : le blob Git du holdout était normalisé en LF (`744a…`) alors que le sceau portait sur le fichier CRLF (`460f…`), et le manifeste publiait deux hashes pour le corpus. Corrigé par `.gitattributes` `-text` sur le holdout et le corpus, recalcul unique des champs `bytes`/`sha256` du manifeste, et vérification du SHA-256 du holdout dans T40-R1. Le blob indexé porte maintenant `460f…` / `4fdb…`.
+- **B2 — fusion acceptée et métriques périmées** : après un « oui », la production sauvegardée n'était plus le modèle mesuré et `/health` affichait encore 6/8. Corrigé : le moteur compare le hash de matière aux métriques, marque le holdout `stale` après fusion, et T40-R1 refuse de réévaluer un holdout périmé (il échoue au lieu de s'arrêter).
+- **I1 — zones mesurées mensongères** : la carte listait 56 zones mesurées alors que seuls les `q_proj` sont accrochés. `/brainmap/data` publie désormais les 12 zones `q` réelles ; T40-R7 le vérifie ; les libellés « 17 M » et « 8 couches, 6 têtes » ont été retirés.
+- **I2 — latence mal nommée** : `probe_ms` incluait le forward complet. Renommé `forward_ms`, et la latence ajoutée est mesurée par blocs de 5 forwards, 50 blocs alternés (médiane 1,0717 ms, p95 3,3445 ms).
+- **I3 — juges trop larges** : plancher de généralisation relevé de 4/8 à 6/8 ; T40-R2 scanne réellement l'absence de chargeur de poids externe et de rôle système ; T40-R3 mesure toutes les fenêtres au lieu de 64 ; T40-R6 exige les trois paliers ; T40-R7 vérifie les zones mesurées et le hash du modèle servi.
+- **I4 — verdict et manifeste contradictoires** : F1 dev/référence séparées, replay 15 % cible / 12,5 % réalisé, manifeste officiel 8 questions et non 16, comparaison S39/S40 explicitement non appariée.
+- **I5 — exemple d'interface ambigu** : « je m'appelle Alex » apprenait le nom d'identité ; remplacé par « mon nom de code est Zephyr », qui a sa propre question.
+- **I6 — `apply_to` sans verdict** : la fusion technique exige maintenant `approved=True`, que seul `CoreEngine.verdict` fournit après un « oui » ; T40-R4 teste le refus sans verdict.
+
+Les constats mineurs (docstring de `s40_train.py`, code de mapping mort, branches de page inutilisées) restent cosmétiques et ne changent aucune mesure.
 
 ## 10. État Git
 
@@ -189,4 +210,6 @@ Trois passes `freebuff-auditor` sont lancées après les mesures. Les défauts t
 - `7949000` L1 v2 7/8, 8,8761.
 - `3880572` L2, 7/8 dev, 7,4199.
 - `edd9e63` L3, carte, sonde, serveur, tests et verdict.
+- `f37b06e` référence du commit L3 dans le verdict.
+- Le commit des corrections d'audit suit.
 - **Aucun push GitHub** : en attente d'un ordre explicite du commanditaire.

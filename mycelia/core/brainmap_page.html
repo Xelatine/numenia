@@ -70,7 +70,7 @@ input[type=text]{flex:1;min-width:0;background:#080c12;border:1px solid var(--li
   <div id="legend" aria-label="Origine loi 9 — légende permanente : naissance, identité, général, fusion"><span class="muted">Origine loi 9 :</span></div>
   <main>
     <section id="stage">
-      <canvas id="map" aria-label="Carte du transformeur : 8 couches, 6 têtes, couleur par origine loi 9"></canvas>
+      <canvas id="map" aria-label="Carte du transformeur : une zone par couche et par tête, couleur par origine loi 9"></canvas>
       <div id="toolbar">
         <button id="direct" class="primary">Direct</button>
         <button id="replay" disabled>Rejouer</button>
@@ -416,7 +416,7 @@ async function send(){
     got=true;
     try{
       const d=JSON.parse(ev.data);
-      const meta=`origine : ${d.origin||"matière"} · ${d.steps||0} pas · sonde ${d.probe_ms??"—"} ms · matière ${d.non_intrusion?"intacte":"MODIFIÉE"}`;
+      const meta=`origine : ${d.origin||"matière"} · ${d.steps||0} pas · calcul ${d.forward_ms??"—"} ms · matière ${d.non_intrusion?"intacte":"MODIFIÉE"}`;
       addMsg("numenia",d.answer||"(réponse vide)",meta);
       LAST_RUN={stages:STAGES.slice(),trace:TRACE.slice(),answer:d.answer,at:Date.now()};
       $("replay").disabled=false;
@@ -465,7 +465,7 @@ $("replay").onclick=()=>{
       else if(zone==="final_norm"||zone==="lm_head"){ACTIVE.set("output",now);}
     }
     draw(); animate();
-    replayTimer=setTimeout(step,Math.max(30,Math.min(180,(stage.probe_ms||1)*8)));
+    replayTimer=setTimeout(step,Math.max(30,Math.min(180,(stage.forward_ms||1)*8)));
   };
   step();
 };

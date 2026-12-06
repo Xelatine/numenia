@@ -1,21 +1,21 @@
 {
   "ok": true,
-  "judge": "perplexité mesurée sur le même validation set complet, avant (S39) et après (S40) ; le corpus complet doit améliorer",
+  "judge": "perplexité mesurée sur toutes les fenêtres du même validation set (1774 fenêtres), avant (S39) et après (S40) ; le corpus complet doit améliorer",
   "before": {
-    "windows": 64,
-    "batches": 8,
+    "windows": 1774,
+    "batches": 222,
     "batch_size": 8,
-    "loss": 2.668336,
-    "perplexity": 14.416
+    "loss": 4.351595,
+    "perplexity": 77.6021
   },
   "after": {
-    "windows": 64,
-    "batches": 8,
+    "windows": 1774,
+    "batches": 222,
     "batch_size": 8,
-    "loss": 2.012431,
-    "perplexity": 7.4815
+    "loss": 3.401263,
+    "perplexity": 30.002
   },
-  "delta_perplexity": 6.9345,
+  "delta_perplexity": 47.6001,
   "coherence": {
     "schema": "numenia.s39.coherence/1",
     "validation": {
@@ -44,8 +44,8 @@
     "seed": 42
   },
   "same_validation_set": "G:\\mycelia\\data\\lab\\s40\\core\\general_val.bin",
-  "windows": 64,
-  "budget_mesure": 2.258,
+  "windows": 1774,
+  "budget_mesure": 18.383,
   "budget_declare": 180,
   "budget_tenu": true
 }

@@ -12,6 +12,7 @@
     "hash_base_inchange": true,
     "identite_avant": 8,
     "identite_apres": 8,
+    "sans_verdict_refuse": true,
     "fusion_statut": "fusionnee",
     "fusion_contient": true,
     "hash_target_avant": "83aab358421f9b37f1b5328d8db06565fc99eb094a48b88a031f3b1d425f5491",
@@ -21,7 +22,7 @@
     "label": "appris en conversation du 2026-12-06, sujet : test-fusion-s40"
   },
   "proposal": {
-    "session_id": "S39-7bb12a832924",
+    "session_id": "S39-a748b5c083a7",
     "check": {
       "ok": true,
       "delta_non_vide": true,
@@ -560,24 +561,29 @@
         ]
       },
       "corrupted": false,
-      "created": "2026-12-06T18:52:09.368387+00:00"
+      "created": "2026-12-06T19:20:39.251435+00:00"
     }
   },
   "journal": [
     {
       "event": "delta",
-      "at": "2026-12-06T18:52:09.368387+00:00",
+      "at": "2026-12-06T19:20:39.251435+00:00",
       "facts": 1,
       "steps": 160
     },
     {
       "event": "proposition",
-      "at": "2026-12-06T18:52:10.023907+00:00",
+      "at": "2026-12-06T19:20:39.903749+00:00",
       "ok": true
     },
     {
+      "event": "refus",
+      "at": "2026-12-06T19:20:41.010492+00:00",
+      "reason": "verdict_commanditaire_absent"
+    },
+    {
       "event": "fusion",
-      "at": "2026-12-06T18:52:16.522719+00:00",
+      "at": "2026-12-06T19:20:47.281336+00:00",
       "status": "fusionnee",
       "subject": "test-fusion-s40",
       "delta_parameters": 196608,
@@ -964,7 +970,7 @@
     "no_system_prompt": true
   },
   "base_hash": "83aab358421f9b37f1b5328d8db06565fc99eb094a48b88a031f3b1d425f5491",
-  "budget_mesure": 34.3,
+  "budget_mesure": 35.647,
   "budget_declare": 240,
   "budget_tenu": true
 }

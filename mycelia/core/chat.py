@@ -78,8 +78,15 @@ class CoreEngine:
 
     def status(self) -> dict:
         origins = self.model.origin.summary()
+        current_hash = self.model.all_state_hash()
         identity = self.identity_baseline or {}
         generalization = self.generalization or {}
+        # A fused production is a different model.  Measurements are only
+        # reported while their recorded matter hash is the current one.
+        identity_current = bool(identity) and identity.get("model_all_state_hash") == current_hash
+        generalization_current = (
+            bool(generalization) and generalization.get("model_all_state_hash") == current_hash
+        )
         return {
             "ok": True,
             "service": "numenia-s40-core",
@@ -92,18 +99,21 @@ class CoreEngine:
             },
             "device": self.device,
             "checkpoint": str(self.checkpoint_path),
+            "model_hash": current_hash,
             "identity": {
-                "passed": identity.get("passed"),
-                "total": identity.get("questions"),
-                "floor": identity.get("floor"),
+                "passed": identity.get("passed") if identity_current else None,
+                "total": identity.get("questions") if identity_current else None,
+                "floor": identity.get("floor") if identity_current else None,
+                "stale": not identity_current,
                 "no_system_prompt": True,
             },
             "generalization": {
-                "passed": generalization.get("passed"),
-                "total": generalization.get("questions"),
-                "floor": generalization.get("floor"),
-                "exact": generalization.get("exact"),
-                "f1": generalization.get("mean_char_f1"),
+                "passed": generalization.get("passed") if generalization_current else None,
+                "total": generalization.get("questions") if generalization_current else None,
+                "floor": generalization.get("floor") if generalization_current else None,
+                "exact": generalization.get("exact") if generalization_current else None,
+                "f1": generalization.get("mean_char_f1") if generalization_current else None,
+                "stale": not generalization_current,
                 "holdout": "identity_eval_holdout_s40.json",
             },
             "coherence": self.coherence,
@@ -218,10 +228,16 @@ class CoreEngine:
                 result = sandbox.refuse("delta_absent")
                 result["journal"] = sandbox.journal
                 return result
-            result = sandbox.apply_to(self.model)
+            result = sandbox.apply_to(self.model, approved=True)
             if result.get("status") == "fusionnee":
                 checkpoint = self.base_dir / "checkpoints" / "production.pt"
                 save_checkpoint(self.model, checkpoint, {"stage": "production", "fusion": sandbox.delta.to_public()})
+                # The fused body is new matter: keep its restitution score,
+                # but the sealed holdout describes the previous body.
+                self.identity_baseline = dict(result.get("identity_after") or {})
+                self.identity_baseline["model_all_state_hash"] = self.model.all_state_hash()
+                save_json(self.base_dir / "identity_eval_general.json", self.identity_baseline)
+                self.generalization = None
                 self._journal.append(
                     {
                         "at": datetime.now(timezone.utc).isoformat(),

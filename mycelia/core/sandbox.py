@@ -5,8 +5,10 @@ attaches a low-rank adapter and trains only that adapter on complete
 question/answer sequences.  The delta is a real set of labelled weights; it is
 not a memory sidecar.
 
-The commanditaire's verdict is required.  Before applying, the sandbox checks
-four things: the delta is non-empty, every delta parameter has a conversation
+The commanditaire's verdict is required.  ``apply_to`` refuses unless its
+caller passes ``approved=True``; the product gate that turns the verdict into
+that flag is ``CoreEngine.verdict``.  Before applying, the sandbox checks four
+things: the delta is non-empty, every delta parameter has a conversation
 origin, the identity floor has not fallen, and the original base hash is
 unchanged.  A failure returns ``refusee_automatiquement`` and leaves the
 production model intact.
@@ -350,10 +352,19 @@ class CoreSandbox:
         self.journal.append({"event": "proposition", "at": _now(), "ok": check["ok"]})
         return {"session_id": self.session_id, "check": check, "delta": self.delta.to_public() if self.delta else None}
 
-    def apply_to(self, target: UnifiedNumenia) -> dict:
-        """Apply the validated delta to a production model (base weights untouched)."""
+    def apply_to(self, target: UnifiedNumenia, *, approved: bool = False) -> dict:
+        """Apply the validated delta after the commanditaire's verdict.
+
+        ``approved`` is the technical encoding of the verdict.  It defaults to
+        False so a direct caller cannot fuse by accident; ``CoreEngine.verdict``
+        passes True only after an explicit "oui".
+        """
         if self.delta is None:
             raise FusionRefused("delta_absent")
+        if not approved:
+            self.status = "verdict_requis"
+            self.journal.append({"event": "refus", "at": _now(), "reason": "verdict_commanditaire_absent"})
+            return {"status": self.status, "applied": 0, "reason": "verdict_commanditaire_absent"}
         check = self.preflight()
         if not check["ok"]:
             self.status = "refusee_automatiquement"

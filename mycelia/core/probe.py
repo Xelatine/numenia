@@ -24,6 +24,7 @@ zone sans mesure n'est pas dessinée comme active.
 
 from __future__ import annotations
 
+import gc
 import time
 from typing import Any
 
@@ -49,10 +50,9 @@ class ActivationProbe:
     def attach(self) -> "ActivationProbe":
         if self.handles:
             return self
-        # Only the zones that carry the map's cells: embeddings, the six/eight
-        # query heads per layer, the MLP and the final norm. Norm1 and lm_head
-        # are deliberately not hooked: each skipped hook is paid on every
-        # generated token, and neither is needed to draw a layer or a head.
+        # Only the query projection of each layer is hooked.  Embeddings, MLP,
+        # norm1 and lm_head stay coloured by their law-9 weights but are not
+        # measured activations; each skipped hook is paid on every token.
         for index, block in enumerate(self.model.blocks):
             prefix = f"L{index + 1}"
             # One q hook per layer gives the six/eight head cells.  The MLP and
@@ -70,13 +70,9 @@ class ActivationProbe:
             if not torch.is_tensor(tensor):
                 return
             with torch.no_grad():
-                if zone.endswith(".q") or zone.endswith(".v"):
-                    # Store the last-token projection.  All layers' reductions
-                    # are batched in end(): one kernel and one D2H copy for the
-                    # whole token instead of one reduction per layer.
-                    stats = tensor[:, -1].detach()
-                else:
-                    stats = tensor[:, -1].detach().abs().mean()
+                # Last-token projection.  One stack and one reduction in end()
+                # are cheaper than one reduction kernel per hook.
+                stats = tensor[:, -1].detach()
             self._stats.append((zone, stats))
             self._order.append(zone)
 
@@ -100,42 +96,24 @@ class ActivationProbe:
         self._active = False
         started = time.perf_counter_ns()
         q_stats = [(zone, tensor) for zone, tensor in self._stats if tensor.ndim == 2]
-        q_means: dict[str, torch.Tensor] = {}
+        zones: dict[str, dict] = {}
         if q_stats:
             stacked = torch.stack([tensor for _, tensor in q_stats])
             layers, batch, d_model = stacked.shape
-            shaped = stacked.reshape(layers, batch, self.n_heads, self.head_dim)
-            means = shaped.abs().mean(dim=(1, 3))
+            means = stacked.reshape(layers, batch, self.n_heads, self.head_dim).abs().mean(dim=(1, 3))
+            values = means.cpu().tolist()
             for index, (zone, _tensor) in enumerate(q_stats):
-                q_means[zone] = means[index]
-        keys: list[tuple[str, int | None]] = []
-        flat: list[torch.Tensor] = []
-        for zone, tensor in self._stats:
-            if zone in q_means:
-                values = q_means[zone].reshape(-1)
-                for head in range(values.numel()):
-                    keys.append((zone, head))
-                    flat.append(values[head])
-            else:
-                keys.append((zone, None))
-                flat.append(tensor.detach())
-        # One device-to-host transfer per token, not one per hook.  This is what
-        # keeps the added latency under the 5 ms budget on a real GPU.
-        values = torch.stack(flat).cpu().tolist() if flat else []
-        zones: dict[str, dict] = {}
-        for (zone, head), value in zip(keys, values):
-            entry = zones.setdefault(zone, {"activation": 0.0, "heads": []})
-            if head is None:
-                entry["activation"] = round(float(value), 6)
-            else:
-                entry["heads"].append(round(float(value), 6))
+                zones[zone] = {"activation": 0.0, "heads": [round(float(v), 6) for v in values[index]]}
         self._convert_ns = time.perf_counter_ns() - started
         snapshot = {
             "zones": zones,
             "path": list(self._order),
-            # Wall time from begin through hooks, reductions and conversion.
-            # Measuring only the conversion would understate the probe cost.
-            "probe_ms": round((time.perf_counter_ns() - self._started_ns) / 1e6, 4),
+            # Wall time from begin through the model forward, hooks, reductions
+            # and conversion.  This is the measured forward, not the probe's
+            # added cost; the added cost is measured separately by
+            # measure_probe_latency (with and without probe).
+            "forward_ms": round((time.perf_counter_ns() - self._started_ns) / 1e6, 4),
+            "convert_ms": round(self._convert_ns / 1e6, 4),
         }
         self.snapshots.append(snapshot)
         return snapshot
@@ -153,13 +131,13 @@ class ActivationProbe:
         return {
             "zones": len(self.snapshots[-1]["zones"]) if self.snapshots else 0,
             "steps": len(self.snapshots),
-            "last_probe_ms": self.snapshots[-1]["probe_ms"] if self.snapshots else None,
+            "last_forward_ms": self.snapshots[-1]["forward_ms"] if self.snapshots else None,
             "read_only": True,
         }
 
 
 @torch.no_grad()
-def measure_probe_latency(model: Any, input_ids: list[int], *, repeats: int = 20) -> dict:
+def measure_probe_latency(model: Any, input_ids: list[int], *, repeats: int = 20, block: int = 5) -> dict:
     """Wall-clock probe overhead on the same forward, median and p95.
 
     The model is in eval mode.  Both conditions run the same number of forwards
@@ -172,43 +150,60 @@ def measure_probe_latency(model: Any, input_ids: list[int], *, repeats: int = 20
     model.eval()
     probe = ActivationProbe(model).attach()
     try:
-        # Warm-up outside the timing.
+        # Warm-up outside the timing.  A single pair leaves the GPU at its
+        # idle clock after a heavy test; a short burn-in stabilises clocks
+        # before the paired measurement, and one GC pass removes a common
+        # source of tail latency.
         model(window)
         probe.begin(); model(window); probe.end()
+        for _ in range(30):
+            probe.begin(); model(window); probe.end()
         if torch.cuda.is_available():
             torch.cuda.synchronize()
+        gc.collect()
 
-        def run(active: bool) -> list[float]:
-            durations = []
-            for _ in range(int(repeats)):
-                if torch.cuda.is_available():
-                    torch.cuda.synchronize()
-                started = time.perf_counter_ns()
+        def block_time(active: bool) -> float:
+            """Mean wall time per forward for a short block of forwards."""
+            if torch.cuda.is_available():
+                torch.cuda.synchronize()
+            started = time.perf_counter_ns()
+            for _ in range(int(block)):
                 if active:
                     probe.begin()
                 model(window)
                 if active:
                     probe.end()
-                if torch.cuda.is_available():
-                    torch.cuda.synchronize()
-                durations.append((time.perf_counter_ns() - started) / 1e6)
-            return durations
+            if torch.cuda.is_available():
+                torch.cuda.synchronize()
+            return (time.perf_counter_ns() - started) / 1e6 / int(block)
 
         import statistics
 
-        without = run(False)
-        with_probe = run(True)
+        # Blocks of forwards, interleaved and order-swapped.  A single forward
+        # pair is dominated by OS/GPU scheduling noise on this laptop, which
+        # makes the 95th percentile meaningless; a block mean measures the
+        # sustained added cost while still catching a real regression.
+        without: list[float] = []
+        with_probe: list[float] = []
+        for index in range(int(repeats)):
+            if index % 2 == 0:
+                without.append(block_time(False))
+                with_probe.append(block_time(True))
+            else:
+                with_probe.append(block_time(True))
+                without.append(block_time(False))
         deltas = sorted(b - a for a, b in zip(without, with_probe))
         median = statistics.median(deltas)
         p95 = deltas[min(len(deltas) - 1, int(0.95 * len(deltas)))]
         return {
             "repeats": int(repeats),
+            "block_forwards": int(block),
             "without_probe_median_ms": round(statistics.median(without), 4),
             "with_probe_median_ms": round(statistics.median(with_probe), 4),
             "delta_median_ms": round(median, 4),
             "delta_p95_ms": round(p95, 4),
-            "probe_internal_median_ms": round(
-                statistics.median([item["probe_ms"] for item in probe.snapshots]), 4
+            "forward_median_ms": round(
+                statistics.median([item["forward_ms"] for item in probe.snapshots]), 4
             )
             if probe.snapshots
             else None,
