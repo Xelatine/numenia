@@ -107,6 +107,7 @@ class SalleSession:
         self.last_fusion: dict | None = None
         self.demos: dict[str, dict] = {}
         self._avatar_last = np.array(self.world.avatar_pose()["pos"][:2], dtype=np.float64)
+        self._avatar_phase = 0
         self._avatar_moving = False
         self._last_moving_at = 0.0
         self._previous_frame: np.ndarray | None = None
@@ -312,16 +313,38 @@ class SalleSession:
             x, y = pose["pos"][0], pose["pos"][1]
             nx, ny = x + float(dx), y + float(dy)
             facing = math.atan2(-ny, -nx) if (abs(nx) + abs(ny)) > 0.05 else pose["yaw"]
-            extra = {} if joints is None else {"joints": np.asarray(joints, dtype=np.float64)}
+            pose_joints = joints
+            if pose_joints is None and (abs(dx) + abs(dy)) > 0.0:
+                self._avatar_phase = (self._avatar_phase + 1) % 2
+                pose_joints = self._walk_pose(self._avatar_phase)
+            extra = {} if pose_joints is None else {"joints": np.asarray(pose_joints, dtype=np.float64)}
             self.world.set_avatar(nx, ny, yaw=yaw if yaw is not None else facing, **extra)
             self._update_motion()
             self._state = self._snapshot()
             return {"ok": True, "avatar": self.world.avatar_pose()}
         return self._run_job(job)
 
+    @staticmethod
+    def _walk_pose(phase: int) -> np.ndarray:
+        """A visible stride for the commander's avatar; the camera must see it."""
+        joints = np.zeros(10)
+        sign = 1.0 if phase == 0 else -1.0
+        joints[0] = 1.30 * sign
+        joints[1] = 1.00 * sign
+        joints[2] = 1.60 if sign > 0 else 0.0
+        joints[3] = -1.30 * sign
+        joints[4] = -1.00 * sign
+        joints[5] = 0.0 if sign > 0 else 1.60
+        joints[6] = 0.80 * sign
+        joints[7] = 0.70 if sign > 0 else 0.05
+        joints[8] = -0.80 * sign
+        joints[9] = 0.05 if sign > 0 else 0.70
+        return joints
+
     def place_avatar(self, x: float, y: float, *, yaw: float | None = None) -> dict:
         def job():
-            self.world.set_avatar(float(x), float(y), yaw=yaw if yaw is not None else math.pi)
+            self.world.set_avatar(float(x), float(y), yaw=yaw if yaw is not None else math.pi, joints=np.zeros(10))
+            self._avatar_phase = 0
             self._update_motion()
             self._state = self._snapshot()
             return {"ok": True, "avatar": self.world.avatar_pose()}
@@ -764,6 +787,17 @@ class SalleSession:
             result["wav_bytes"] = len(audio["wav"])
             result["voice_ms"] = audio["synth_ms"]
             result["total_ms"] = round(float(result["total_ms"]) + float(audio["synth_ms"]), 1)
+            overhead_ms = round(
+                max(
+                    0.0,
+                    float(result["total_ms"])
+                    - float(result["thought_ms"])
+                    - float(result["answer_ms"])
+                    - float(result["voice_ms"]),
+                ),
+                1,
+            )
+            result["overhead_ms"] = overhead_ms
             self.last_cycle = {
                 "ok": True,
                 "heard": None,
@@ -773,16 +807,7 @@ class SalleSession:
                 "answer_ms": result["answer_ms"],
                 "voice_ms": result["voice_ms"],
                 "total_ms": result["total_ms"],
-                "overhead_ms": round(
-                    max(
-                        0.0,
-                        float(result["total_ms"])
-                        - float(result["thought_ms"])
-                        - float(result["answer_ms"])
-                        - float(result["voice_ms"]),
-                    ),
-                    1,
-                ),
+                "overhead_ms": overhead_ms,
                 "route": result["route"],
                 "steps": result["steps"],
                 "answer": result["answer"],

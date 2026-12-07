@@ -58,6 +58,18 @@ JUDGE = {
     "successes_target": "2-3 gestes sur 4 = succès ; le reste publié comme limite",
 }
 
+# The published file owns the thresholds; this block only mirrors them.
+try:
+    import json as _json
+
+    _published_gestures = _json.loads(
+        (Path(__file__).resolve().parents[2] / "data" / "lab" / "s43" / "juges.json").read_text(encoding="utf-8")
+    )["gestures"]
+    for _key in ("similarity_min", "amplitude_ratio_min", "amplitude_ratio_max", "correlation_min"):
+        JUDGE[_key] = float(_published_gestures[_key])
+except Exception:
+    pass
+
 
 PROBE_STEPS = 10
 PROBE_ACTION = 0.20

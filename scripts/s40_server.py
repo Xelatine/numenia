@@ -367,6 +367,7 @@ def salle_health() -> dict | None:
             "answer_ms": cycle.get("answer_ms"),
             "voice_ms": cycle.get("voice_ms"),
             "total_ms": cycle.get("total_ms"),
+            "overhead_ms": cycle.get("overhead_ms"),
             "non_intrusion": cycle.get("non_intrusion"),
         },
         "tools_hors_matiere": True,

@@ -148,18 +148,9 @@ def main() -> None:
                 time.sleep(0.5)
                 rows = []
                 for index in range(12):
-                    joints = np.zeros(10)
-                    swing = 1.4 if index % 2 == 0 else -1.4
-                    joints[0] = swing
-                    joints[1] = swing * 0.8
-                    joints[2] = 1.8 if index % 2 == 0 else 0.0
-                    joints[3] = -swing
-                    joints[4] = -swing * 0.8
-                    joints[5] = 1.8 if index % 2 else 0.0
                     session.move_avatar(
                         0.04 if index % 2 == 0 else -0.04,
                         0.05 if index < 6 else -0.05,
-                        joints=joints,
                     )
                     time.sleep(0.15)
                     state = session.state()

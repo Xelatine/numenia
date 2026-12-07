@@ -141,6 +141,8 @@ class Robot3DDemo:
                     world = self.world
                     if world is None:
                         break
+                    if world.last_frame is None and getattr(world, "defer_vision", False):
+                        world.ensure_vision()
                     observation = world.observe()
                     frame = world.last_frame
                     pair = self._frame_pair(frame)
@@ -159,6 +161,11 @@ class Robot3DDemo:
                         time.sleep(0.9)
                         self.world = self._new_world()
                         self.prev_frame = None
+                        try:
+                            self.world.ensure_vision()
+                        except Exception as error:
+                            with self.lock:
+                                self._state = {"ok": False, "error": f"vision : {type(error).__name__}: {error}"}
                         next_step = time.perf_counter()
                         continue
                     now = time.perf_counter()

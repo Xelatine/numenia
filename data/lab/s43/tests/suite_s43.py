@@ -185,18 +185,9 @@ def test_r4() -> tuple[bool, dict]:
         time.sleep(0.4)
         moving_rows = []
         for index in range(12):
-            joints = np.zeros(10)
-            swing = 1.4 if index % 2 == 0 else -1.4
-            joints[0] = swing
-            joints[1] = swing * 0.8
-            joints[2] = 1.8 if index % 2 == 0 else 0.0
-            joints[3] = -swing
-            joints[4] = -swing * 0.8
-            joints[5] = 1.8 if index % 2 else 0.0
             session.move_avatar(
                 0.04 if index % 2 == 0 else -0.04,
                 0.05 if index < 6 else -0.05,
-                joints=joints,
             )
             time.sleep(0.15)
             state = session.state()
@@ -237,6 +228,11 @@ def test_r5() -> tuple[bool, dict]:
             issues.append(f"{name} : chute comptée comme réussite")
         if not row["passed"] and name not in table["failures"]:
             issues.append(f"{name} : échec non publié")
+    from mycelia.salle.gestes import JUDGE as GESTURE_JUDGE
+
+    for key in ("similarity_min", "amplitude_ratio_min", "amplitude_ratio_max", "correlation_min"):
+        if GESTURE_JUDGE[key] != JUDGES["gestures"][key]:
+            issues.append(f"juge geste {key} {GESTURE_JUDGE[key]} != {JUDGES['gestures'][key]}")
     if not 2 <= len(table["successes"]) <= 3:
         issues.append(f"succès {len(table['successes'])} hors cible 2-3")
     if len(table["successes"]) < 2:
