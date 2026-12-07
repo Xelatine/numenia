@@ -898,7 +898,7 @@ def main() -> None:
     PROBE_LATENCY = measure_probe_latency(ENGINE.model, prompt, repeats=args.latency_repeats)
     COMPANION = MotorCompanion(ENGINE)
     attached = COMPANION.attach()
-    ROBOT3D = Robot3DDemo()
+    ROBOT3D = Robot3DDemo(task="stand")
     ROBOT3D.start()
     COMPANION3D = MotorVisionCompanion(ROBOT3D.branch) if ROBOT3D.branch is not None else None
     SALLE = SalleSession(ENGINE, floors_provider=floors, with_voice=True, scene="room")

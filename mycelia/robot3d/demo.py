@@ -4,8 +4,8 @@ A background thread steps the MuJoCo humanoid at 50 Hz and publishes the
 measured geometry at 20 Hz.  The page draws it; nothing is a canned animation.
 The live scene is ``open``: an extended ground, a few solid objects and no
 walls.  The head camera still reports its 48x48 view, but S44 keeps it out of
-the motor loop; the body is walked by the measured CPG and kept alive by the
-continuous life overlay.
+the motor loop; the body is held upright in stance by the balance loop or walked
+by the measured CPG, and kept alive by the continuous life overlay.
 """
 
 from __future__ import annotations
@@ -28,13 +28,14 @@ BRANCH_FALLBACK = ROOT / "data" / "lab" / "s42" / "motor" / "branch_s42.pt"
 
 
 class Robot3DDemo:
-    def __init__(self, branch_path: str | Path | None = None, *, update_hz: float = 20.0) -> None:
+    def __init__(self, branch_path: str | Path | None = None, *, update_hz: float = 20.0, task: str = "walk") -> None:
         self.branch_path = Path(branch_path) if branch_path else (BRANCH if BRANCH.exists() else BRANCH_FALLBACK)
         self.branch: MotorVisionBranch | None = None
         self.error: str | None = None
         self.life = LifeController(seed=44000)
         self.activity = ActivityRecorder(control_hz=50.0)
-        self.life_mode = "walk"
+        self.task = task if task in ("stand", "walk") else "walk"
+        self.life_mode = self.task
         if self.branch_path.exists():
             try:
                 self.branch = MotorVisionBranch.load(self.branch_path)
@@ -50,7 +51,7 @@ class Robot3DDemo:
         self.best_distance = 0.0
         self.seed_base = 44000
         self.scene = "open"
-        self.mode = "walk"
+        self.mode = self.task
         self.world: HumanoidWorld | None = None
         self.prev_frame: np.ndarray | None = None
         self._thread: threading.Thread | None = None
@@ -69,7 +70,7 @@ class Robot3DDemo:
             self.scene,
             seed=self.seed_base + self.episode,
             max_seconds=30.0,
-            task="walk",
+            task=self.task,
             vision=True,
             vision_every=5,
             ball_collides=False,

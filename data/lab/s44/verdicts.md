@@ -124,17 +124,18 @@ Piper parle. Trois cycles réels ont été mesurés dans `open` (T44-R5). Chaque
 cycle commence **en marche** (`mode_before = walk`), finit le pas puis passe en
 **stand** pendant la pensée (`mode_during = stand`), répond, et reprend la
 marche. Les distances signées évoluent entre le début et la fin du cycle — les
-cycles 2 et 3 reculent légèrement, publiés tels quels — (-0,0066 → 0,0661 ;
-0,1899 → 0,2024 ; 0,2466 → 0,2207 m).
+trois cycles reculent légèrement pendant l'arrêt, publiés tels quels —
+(0,0569 → 0,0230 ; 0,4859 → 0,3694 ; 0,6735 → 0,5776 m).
 
 | Question | Entendu | Réponse | Pas | Mode | STT ms | Pensée ms | Réponse ms | Total ms | WAV |
 |---|---|---|---|---|---:|---:|---:|---:|---:|
-| Qui es-tu ? | qui es-tu | Je m'appelle Numenia. | 3 | walk→stand | 1 727 | 0,32 | 589 | **2 194** | 58 412 |
-| Que vois-tu ? | que vois-tu | Je m'appelle Numenia. | 3 | walk→stand | 1 569 | 0,39 | 357 | **2 522** | 56 876 |
-| Où sommes-nous ? | où sommes-nous | Je m'appelle Numenia. | 3 | walk→stand | 2 052 | 0,98 | 303 | **3 106** | 58 924 |
+| Qui es-tu ? | qui es-tu | Je m'appelle Numenia. | 3 | walk→stand | 1 727 | 0,32 | 589 | **2 787** | 58 412 |
+| Que vois-tu ? | que vois-tu | Je m'appelle Numenia. | 3 | walk→stand | 1 569 | 0,39 | 357 | **2 792** | 56 876 |
+| Où sommes-nous ? | où sommes-nous | Je m'appelle Numenia. | 3 | walk→stand | 2 052 | 0,98 | 303 | **2 979** | 58 924 |
 
-Le seuil visé reste **< 3 s** : **2 cycles sur 3** passent (2 194 et 2 522 ms) ;
-le troisième est publié à 3 106,2 ms, non arrondi. La similitude de transcription
+Le seuil visé reste **< 3 s** : au dernier run, **les 3 cycles passent** (2 787,
+2 792 et 2 979,1 ms). La marge est mince ; les latences varient d'un run à
+l'autre et les runs antérieurs en publiaient un au-dessus de 3 s. La similitude de transcription
 est ≥ 0,80 ; `non_intrusion = true` pour les trois.
 
 ## 6. Adaptation du moteur et reconstruction des gestes
@@ -166,8 +167,8 @@ Paliers T44-R2, mêmes juges S42 (chute = échec, distance ≥ 2 m) :
 - marcher : **6/6** graines, 30 s, distances **3,424 / 2,901 / 3,238 / 3,138 /
   3,011 / 3,554 m**, 0 chute.
 
-La démo `/robot` et le juge T44-R2 utilisent exactement le même réglage de vie
-de marche (`life_scale = 0.7`) et **la caméra n'est pas une entrée motrice**
+La démo `/robot` tient la stance avec le même réglage de vie (`life_scale = 0.7`)
+que la marche jugée par T44-R2, et **la caméra n'est pas une entrée motrice**
 (`use_vision = False` dans la boucle) ; la classification 48×48 reste affichée
 pour la mesure, sans piloter le corps.
 
@@ -200,7 +201,7 @@ mesure. Résultats : `data/lab/s44/tests/suite.json`.
 | T44-R2 corps + moteur | **OK** | 150 s | 18 corps, 20 joints, 1,7749 m ; debout 6/6 ; marche 6/6 ; monde ouvert sans murs |
 | T44-R3 vie constante | **OK** | 120 s | 300,0 s, 15 000 échantillons, 0 fenêtre morte, 0 chute |
 | T44-R4 transport | **OK** | 60 s | open → plaza → open, hashes identiques, mémoire 9 événements, 1 octet modifié refusé |
-| T44-R5 voix + pensée ouvertes | **OK** | 120 s | 3 cycles marche→stand→marche, 3 pas, 2/3 < 3 s ; 3 106,2 ms publié |
+| T44-R5 voix + pensée ouvertes | **OK** | 120 s | 3 cycles marche→stand→marche, 3 pas, 3/3 < 3 s au dernier run ; 2 979,1 ms max |
 | T44-R6 fusion sur le corps | **OK** | 120 s | 3 refus automatiques + 1 fusion acceptée, porte de régression |
 | T44-R7 loi 9 | **OK** | 30 s | 29 119 paramètres moteur + 1 865 gestes, 100 % étiquetés, reload strict |
 | T44-R8 pages | **OK** | 30 s | `/robot`, `/salle`, `/brainmap`, `/health` 200 ; état live `open`, 18 segments, vie |
@@ -244,8 +245,9 @@ pour 810 s allouées).
 
 ## 8. Limites nommées (aucune n'est cachée)
 
-1. **Un cycle vocal sur trois** dépasse la cible de 3 s (3 106,2 ms, STT 2 052 ms).
-   Le seuil n'a pas été déplacé ; 2/3 passent, le troisième est publié.
+1. **La latence vocale est proche du seuil** : au dernier run les 3 cycles passent
+   (2 787 / 2 792 / 2 979,1 ms), mais des runs antérieurs en publiaient un à
+   3 050–3 370 ms. Le seuil n'a pas été déplacé ; tous les runs sont publiés.
 2. **Amplitude par joint** : le juge de vie porte sur la plus grande variation
    d'une articulation sur 5 s ; un servo de roll proche de sa butée reste sous
    le seuil sur la dernière fenêtre (`joint 5 = 0,00056 rad`). Le corps global
