@@ -284,6 +284,8 @@ def test_r4() -> tuple[bool, dict]:
             issues.append("un octet modifié a été accepté")
         if not report_plaza["ok"] or not report_open["ok"]:
             issues.append("le corps ne tient pas dans la scène cible")
+        if not report_plaza.get("body_signature_matches_target"):
+            issues.append("signature du corps transporté différente de la cible")
         return not issues, {
             "issues": issues,
             "manifest": manifest,
@@ -420,9 +422,9 @@ def test_r8() -> tuple[bool, dict]:
     issues = []
     pages = {}
     for path, markers in {
-        "/robot": ["S44", "monde ouvert", "lifebox"],
+        "/robot": ["S44", "monde ouvert", "lifebox", "id=\"world\"", "function draw(s)"],
         "/salle": ["S44", "salle blanche", "chargeable"],
-        "/brainmap": ["S44", "vie motrice", "pensée"],
+        "/brainmap": ["S44", "vie motrice", "pensée", "id=\"eye\"", "/open/state"],
         "/health": ["s44", "external_weights_bytes", "identity"],
     }.items():
         try:
@@ -436,6 +438,16 @@ def test_r8() -> tuple[bool, dict]:
         except Exception as error:
             pages[path] = {"error": f"{type(error).__name__}: {error}"}
             issues.append(f"{path} indisponible : {error}")
+    open_state = None
+    try:
+        _status, text = http_get("/open/state")
+        open_state = json.loads(text)
+        if open_state.get("scene") != "open" or (open_state.get("body") or {}).get("bodies") != 18:
+            issues.append("session open non branchée sur /open/state")
+        if not open_state.get("life"):
+            issues.append("vie open absente de /open/state")
+    except Exception as error:
+        issues.append(f"/open/state : {error}")
     state = None
     try:
         _status, text = http_get("/robot/state")
@@ -448,7 +460,12 @@ def test_r8() -> tuple[bool, dict]:
             issues.append("vie live absente")
     except Exception as error:
         issues.append(f"/robot/state : {error}")
-    return not issues, {"issues": issues, "pages": pages, "live": {key: state.get(key) for key in ("scene", "body", "life", "law9_ok")} if state else None}
+    return not issues, {
+        "issues": issues,
+        "pages": pages,
+        "open_session": {key: open_state.get(key) for key in ("scene", "body", "life")} if open_state else None,
+        "live": {key: state.get(key) for key in ("scene", "body", "life", "law9_ok")} if state else None,
+    }
 
 
 TESTS = [

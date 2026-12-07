@@ -49,6 +49,7 @@ PROBE_LATENCY: dict | None = None
 COMPANION: MotorCompanion | None = None
 ROBOT3D: Robot3DDemo | None = None
 SALLE: SalleSession | None = None
+SALLE_OPEN: SalleSession | None = None
 COMPANION3D: MotorVisionCompanion | None = None
 MOTOR_SANDBOX = None
 MOTOR_LOCK = threading.Lock()
@@ -385,6 +386,7 @@ def s44_health() -> dict | None:
     if ROBOT3D is None:
         return None
     state = ROBOT3D.state()
+    open_state = SALLE_OPEN.state() if SALLE_OPEN is not None else None
     return {
         "body": state.get("body") or body_description(),
         "scene": state.get("scene"),
@@ -393,10 +395,34 @@ def s44_health() -> dict | None:
         "branch_hash": state.get("branch_hash"),
         "law9_ok": state.get("law9_ok"),
         "package": S44_INFO,
+        "open_session": {
+            "scene": (open_state or {}).get("scene"),
+            "mode": (open_state or {}).get("mode"),
+            "life": (open_state or {}).get("life"),
+            "last_cycle": (open_state or {}).get("last_cycle"),
+        } if open_state else None,
         "identity_s40_hash": S40_IDENTITY_HASH,
         "external_weights_bytes": 0,
         "system_prompt": False,
     }
+
+
+@APP.get("/open/state")
+def open_state_route():
+    if SALLE_OPEN is None:
+        return jsonify({"ok": False, "error": "session open absente"}), 503
+    return jsonify({"ok": True, **SALLE_OPEN.state()})
+
+
+@APP.post("/open/ask")
+def open_ask():
+    body = request.get_json(silent=True) or {}
+    text = " ".join(str(body.get("text", "")).split())
+    if not text:
+        return jsonify({"ok": False, "error": "texte vide"}), 400
+    if SALLE_OPEN is None:
+        return jsonify({"ok": False, "error": "session open absente"}), 503
+    return jsonify({"ok": True, **SALLE_OPEN.ask(text)})
 
 
 @APP.get("/s44/package")
@@ -858,7 +884,7 @@ def salle_fusion():
 
 
 def main() -> None:
-    global ENGINE, PROBE_LATENCY, COMPANION, ROBOT3D, COMPANION3D, SALLE, S44_INFO
+    global ENGINE, PROBE_LATENCY, COMPANION, ROBOT3D, COMPANION3D, SALLE, SALLE_OPEN, S44_INFO
     parser = argparse.ArgumentParser()
     parser.add_argument("--host", default=HOST)
     parser.add_argument("--port", type=int, default=8768)
@@ -876,6 +902,14 @@ def main() -> None:
     ROBOT3D.start()
     COMPANION3D = MotorVisionCompanion(ROBOT3D.branch) if ROBOT3D.branch is not None else None
     SALLE = SalleSession(ENGINE, floors_provider=floors, with_voice=True, scene="room")
+    SALLE_OPEN = SalleSession(
+        ENGINE,
+        floors_provider=floors,
+        with_voice=False,
+        scene="open",
+        memory_path=ROOT / "data" / "lab" / "s44" / "open_memoire.jsonl",
+        dialogue_path=ROOT / "data" / "lab" / "s44" / "open_dialogues.jsonl",
+    )
     if S44_PACKAGE.exists():
         try:
             package = load_package(S44_PACKAGE)
@@ -907,6 +941,7 @@ def main() -> None:
                 "salle": SALLE.state().get("presence_class"),
                 "s43_gestures": len(SALLE.gestes.gestures),
                 "s43_law9": SALLE.gestes.validate_origins()["ok"],
+                "s44_open": SALLE_OPEN.state().get("scene"),
                 "s44_body": ROBOT3D.state().get("body"),
                 "s44_life": ROBOT3D.state().get("life"),
                 "s44_package": S44_INFO,

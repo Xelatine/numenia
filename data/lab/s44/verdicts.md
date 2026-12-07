@@ -123,18 +123,18 @@ observer). Le cycle S43 est inchangé : Piper produit la question, Vosk la relit
 Piper parle. Trois cycles réels ont été mesurés dans `open` (T44-R5). Chaque
 cycle commence **en marche** (`mode_before = walk`), finit le pas puis passe en
 **stand** pendant la pensée (`mode_during = stand`), répond, et reprend la
-marche. Les distances évoluent entre le début et la fin du cycle — le cycle 2
-recule légèrement, publié tel quel — (0,0161 → 0,0942 ; 0,2414 → 0,1886 ;
-0,3210 → 0,4067 m).
+marche. Les distances signées évoluent entre le début et la fin du cycle — les
+cycles 2 et 3 reculent légèrement, publiés tels quels — (-0,0066 → 0,0661 ;
+0,1899 → 0,2024 ; 0,2466 → 0,2207 m).
 
 | Question | Entendu | Réponse | Pas | Mode | STT ms | Pensée ms | Réponse ms | Total ms | WAV |
 |---|---|---|---|---|---:|---:|---:|---:|---:|
-| Qui es-tu ? | qui es-tu | Je m'appelle Numenia. | 3 | walk→stand | 1 727 | 0,32 | 589 | **2 320** | 58 412 |
-| Que vois-tu ? | que vois-tu | Je m'appelle Numenia. | 3 | walk→stand | 1 569 | 0,39 | 357 | **2 761** | 56 876 |
-| Où sommes-nous ? | où sommes-nous | Je m'appelle Numenia. | 3 | walk→stand | 2 052 | 0,98 | 303 | **3 050** | 58 924 |
+| Qui es-tu ? | qui es-tu | Je m'appelle Numenia. | 3 | walk→stand | 1 727 | 0,32 | 589 | **2 194** | 58 412 |
+| Que vois-tu ? | que vois-tu | Je m'appelle Numenia. | 3 | walk→stand | 1 569 | 0,39 | 357 | **2 522** | 56 876 |
+| Où sommes-nous ? | où sommes-nous | Je m'appelle Numenia. | 3 | walk→stand | 2 052 | 0,98 | 303 | **3 106** | 58 924 |
 
-Le seuil visé reste **< 3 s** : **2 cycles sur 3** passent (2 320 et 2 761 ms) ;
-le troisième est publié à 3 050 ms, non arrondi. La similitude de transcription
+Le seuil visé reste **< 3 s** : **2 cycles sur 3** passent (2 194 et 2 522 ms) ;
+le troisième est publié à 3 106,2 ms, non arrondi. La similitude de transcription
 est ≥ 0,80 ; `non_intrusion = true` pour les trois.
 
 ## 6. Adaptation du moteur et reconstruction des gestes
@@ -200,7 +200,7 @@ mesure. Résultats : `data/lab/s44/tests/suite.json`.
 | T44-R2 corps + moteur | **OK** | 150 s | 18 corps, 20 joints, 1,7749 m ; debout 6/6 ; marche 6/6 ; monde ouvert sans murs |
 | T44-R3 vie constante | **OK** | 120 s | 300,0 s, 15 000 échantillons, 0 fenêtre morte, 0 chute |
 | T44-R4 transport | **OK** | 60 s | open → plaza → open, hashes identiques, mémoire 9 événements, 1 octet modifié refusé |
-| T44-R5 voix + pensée ouvertes | **OK** | 120 s | 3 cycles marche→stand→marche, 3 pas, 2/3 < 3 s ; 3 050 ms publié |
+| T44-R5 voix + pensée ouvertes | **OK** | 120 s | 3 cycles marche→stand→marche, 3 pas, 2/3 < 3 s ; 3 106,2 ms publié |
 | T44-R6 fusion sur le corps | **OK** | 120 s | 3 refus automatiques + 1 fusion acceptée, porte de régression |
 | T44-R7 loi 9 | **OK** | 30 s | 29 119 paramètres moteur + 1 865 gestes, 100 % étiquetés, reload strict |
 | T44-R8 pages | **OK** | 30 s | `/robot`, `/salle`, `/brainmap`, `/health` 200 ; état live `open`, 18 segments, vie |
@@ -212,11 +212,13 @@ pour 810 s allouées).
 
 - export `open` → chargement `plaza` : `ok`, corps debout 1 s, hauteur 0,8178 m ;
 - le **XML du corps transporté est compilé** : 18 corps, 20 joints, 20 servos,
+  et sa **signature géométrique** (noms, masses, positions, géométries, joints)
+  est comparée au modèle construit dans la scène cible : identique ;
   `matches = true` ; ce n'est pas seulement le JSON de description ;
 - retour `plaza` → paquet → `open` : mêmes hashes moteur/gestes/mémoire ;
 - mémoire : **9 événements pour 9 lignes**, digest `f2af0ab3…` conservé ; une
   ligne JSON invalide est refusée au chargement ;
-- manifeste de production `8de51ba9…` (l'export de test a son propre horodatage `980e9311…`) ; un octet modifié dans le payload moteur → refus
+- manifeste de production `8de51ba9…` (l'export de test a son propre horodatage `e9541312…`) ; un octet modifié dans le payload moteur → refus
   (`hash invalide`), jamais un chargement partiel.
 
 ### Détail T44-R7 — loi 9
@@ -242,7 +244,7 @@ pour 810 s allouées).
 
 ## 8. Limites nommées (aucune n'est cachée)
 
-1. **Un cycle vocal sur trois** dépasse la cible de 3 s (3 050 ms, STT 2 052 ms).
+1. **Un cycle vocal sur trois** dépasse la cible de 3 s (3 106,2 ms, STT 2 052 ms).
    Le seuil n'a pas été déplacé ; 2/3 passent, le troisième est publié.
 2. **Amplitude par joint** : le juge de vie porte sur la plus grande variation
    d'une articulation sur 5 s ; un servo de roll proche de sa butée reste sous

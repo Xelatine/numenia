@@ -37,6 +37,31 @@ def _canonical(payload: dict) -> bytes:
     return json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
 
 
+def body_signature(model) -> dict[str, Any]:
+    """The part of a compiled model that belongs to the body, not the terrain."""
+    bodies = []
+    for index in range(1, int(model.nbody)):
+        bodies.append(
+            (
+                model.body(index).name,
+                tuple(round(float(v), 6) for v in model.body_mass[index : index + 1]),
+                tuple(round(float(v), 6) for v in model.body_pos[index]),
+                tuple(round(float(v), 6) for v in model.body_inertia[index]),
+            )
+        )
+    geoms = []
+    for index in range(int(model.ngeom)):
+        if int(model.geom_bodyid[index]) <= 0:
+            continue
+        geoms.append((model.geom(index).name, tuple(round(float(v), 6) for v in model.geom_size[index]), tuple(round(float(v), 6) for v in model.geom_pos[index])))
+    joints = []
+    for index in range(int(model.njnt)):
+        if int(model.jnt_bodyid[index]) <= 0:
+            continue
+        joints.append((model.joint(index).name, round(float(model.jnt_range[index][0]), 6), round(float(model.jnt_range[index][1]), 6)))
+    return {"bodies": bodies, "geoms": geoms, "joints": joints, "nbody": int(model.nbody - 1), "njnt": int(model.njnt - 1), "nu": int(model.nu)}
+
+
 def _read(path: str | Path, label: str) -> bytes:
     path = Path(path)
     if not path.exists():
@@ -129,6 +154,7 @@ class LoadedPackage:
                 and int(self.model.nu) == 20
             ),
         }
+        self.body_signature = body_signature(self.model)
         self.law9 = {
             "motor": self.branch.validate_origins(),
             "gestures": self.gestures.validate_origins(),
@@ -149,6 +175,7 @@ class LoadedPackage:
             "manifest_hash": self.manifest_hash,
             "body": {key: self.body[key] for key in ("schema", "bodies", "joints", "height_m")},
             "body_compiled": self.body_compiled,
+            "body_signature_hash": hashlib.sha256(_canonical(self.body_signature)).hexdigest(),
             "memory_events": len(self.memory.events),
             "memory_digest": self.memory.digest(),
             "motor_hash": self.branch.state_hash(),
@@ -228,15 +255,18 @@ def verify_roundtrip(package_path: str | Path, *, target_scene: str) -> dict[str
             world.step(package.branch.act(world.observe(), mode="stand", use_vision=False))
         upright = not world.fallen
         height = float(world.data.body("pelvis").xpos[2])
+        target_signature = body_signature(world.model)
+        target_compiled = package.body_signature == target_signature
         world.close()
         # Strict reload of both branches from the extracted bytes is the
         # transport persistence check; body and law 9 must survive it.
         motor2 = MotorVisionBranch.load(package.motor_path, strict=True)
         gestures2 = GestureBranch.load(package.gesture_path, strict=True)
         report = {
-            "ok": bool(upright and package.present and package.body_compiled["matches"] and motor2.validate_origins()["ok"] and gestures2.validate_origins()["ok"]),
+            "ok": bool(upright and package.present and package.body_compiled["matches"] and target_compiled and motor2.validate_origins()["ok"] and gestures2.validate_origins()["ok"]),
             "target_scene": target_scene,
             "body_compiled": package.body_compiled,
+            "body_signature_matches_target": bool(target_compiled),
             "upright_after_1s": upright,
             "height_m": round(height, 4),
             "body": package.summary()["body"],

@@ -1,7 +1,7 @@
 {
   "ok": true,
   "budget_s": 30,
-  "wall_s": 3.08,
+  "wall_s": 2.607,
   "under_budget": true,
   "error": null,
   "details": {
@@ -12,9 +12,11 @@
         "markers": {
           "S44": true,
           "monde ouvert": true,
-          "lifebox": true
+          "lifebox": true,
+          "id=\"world\"": true,
+          "function draw(s)": true
         },
-        "bytes": 14879
+        "bytes": 14885
       },
       "/salle": {
         "status": 200,
@@ -30,9 +32,11 @@
         "markers": {
           "S44": true,
           "vie motrice": true,
-          "pensée": true
+          "pensée": true,
+          "id=\"eye\"": true,
+          "/open/state": true
         },
-        "bytes": 10556
+        "bytes": 11673
       },
       "/health": {
         "status": 200,
@@ -41,7 +45,99 @@
           "external_weights_bytes": true,
           "identity": true
         },
-        "bytes": 26107
+        "bytes": 26674
+      }
+    },
+    "open_session": {
+      "scene": "open",
+      "body": {
+        "actuators": 20,
+        "bodies": 18,
+        "body_parts": [
+          "pelvis",
+          "abdomen",
+          "torso",
+          "chest",
+          "neck",
+          "head",
+          "upper_arm_l",
+          "forearm_l",
+          "hand_l",
+          "upper_arm_r",
+          "forearm_r",
+          "hand_r",
+          "thigh_l",
+          "shin_l",
+          "foot_l",
+          "thigh_r",
+          "shin_r",
+          "foot_r"
+        ],
+        "external_weights": 0,
+        "geometry": "MJCF paramétrique local : capsules, boîtes et sphères",
+        "head_ratio": 8.452,
+        "height_m": 1.775,
+        "joint_names": [
+          "waist_pitch",
+          "waist_yaw",
+          "neck_pitch",
+          "neck_yaw",
+          "shoulder_pitch_l",
+          "shoulder_roll_l",
+          "elbow_pitch_l",
+          "shoulder_pitch_r",
+          "shoulder_roll_r",
+          "elbow_pitch_r",
+          "hip_yaw_l",
+          "hip_roll_l",
+          "hip_pitch_l",
+          "knee_pitch_l",
+          "ankle_pitch_l",
+          "hip_yaw_r",
+          "hip_roll_r",
+          "hip_pitch_r",
+          "knee_pitch_r",
+          "ankle_pitch_r"
+        ],
+        "joints": 20,
+        "leg_length_m": 0.82,
+        "leg_ratio": 0.462,
+        "mass_kg": 57.0,
+        "root_height_m": 0.82,
+        "schema": "numenia.s44.body/1"
+      },
+      "life": {
+        "dead_windows": 0,
+        "last_joint_range_rad": [
+          0.100047,
+          0.039399,
+          0.053471,
+          0.048849,
+          0.193259,
+          0.023433,
+          0.046036,
+          0.276375,
+          0.023852,
+          0.050806,
+          0.056314,
+          0.034375,
+          0.343149,
+          0.618478,
+          0.259954,
+          0.073414,
+          0.037163,
+          0.429095,
+          0.516499,
+          0.349185
+        ],
+        "mode": "walk",
+        "samples": 16111,
+        "scale": 0.7,
+        "sim_time_s": 178.74,
+        "threshold_rad": 0.0015,
+        "window_s": 5.0,
+        "worst_at_s": 6.9,
+        "worst_range_rad": 0.649596
       }
     },
     "live": {
@@ -105,34 +201,34 @@
       "life": {
         "dead_windows": 0,
         "last_joint_range_rad": [
-          0.141213,
-          0.036199,
-          0.062395,
-          0.070326,
-          0.198137,
-          0.016595,
-          0.046658,
-          0.27453,
-          0.01661,
-          0.050558,
-          0.011789,
-          0.006274,
-          0.273455,
-          0.638893,
-          0.335374,
-          0.008678,
-          0.008618,
-          0.400939,
-          0.519435,
-          0.422137
+          0.096671,
+          0.027516,
+          0.065586,
+          0.049957,
+          0.187586,
+          0.02347,
+          0.046051,
+          0.274328,
+          0.024056,
+          0.045875,
+          0.057637,
+          0.025699,
+          0.332165,
+          0.628515,
+          0.269566,
+          0.073022,
+          0.034172,
+          0.411286,
+          0.518576,
+          0.343787
         ],
         "mode": "walk",
-        "samples": 4886,
-        "sim_time_s": 7.72,
+        "samples": 15623,
+        "sim_time_s": 12.46,
         "threshold_rad": 0.0015,
         "window_s": 5.0,
-        "worst_at_s": 3.22,
-        "worst_range_rad": 0.656766
+        "worst_at_s": 26.080000000000002,
+        "worst_range_rad": 0.65927
       },
       "law9_ok": true
     }

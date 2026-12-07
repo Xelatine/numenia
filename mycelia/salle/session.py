@@ -1,7 +1,8 @@
-"""La salle blanche en direct — monde, perception, pensée, voix, gestes.
+"""Une scène Numenia en direct — monde, perception, pensée, voix, gestes.
 
-One session owns one closed room, one frozen S42 body, one law-9 gesture
-branch, one social memory and the two local voice organs.
+One session owns one scene (open by default for S44, or the loadable white
+room), the 18-segment S44 body, one law-9 gesture branch, one social memory and
+the two local voice organs.
 
 Every access to the MuJoCo world happens in ONE thread: a GLFW context belongs
 to the thread that created it, and rendering the head camera from an HTTP thread
