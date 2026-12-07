@@ -1,0 +1,78 @@
+{
+  "ok": true,
+  "budget_s": 120,
+  "wall_s": 5.74,
+  "under_budget": true,
+  "error": null,
+  "details": {
+    "issues": [],
+    "results": {
+      "verdict_absent": {
+        "ok": true,
+        "gesture": "lever_bras",
+        "base_similarity": 0.6222,
+        "base_hash": "acc61a35c09241fcba03065d4f776f858fb688e7eb002de963e880648903757f",
+        "judge": "verdict requis ; base gelée ; pas de régression de similarité",
+        "refusals": [
+          {
+            "reason": "verdict_absent",
+            "applied": false
+          }
+        ],
+        "status": "refusee"
+      },
+      "base_modifiee": {
+        "ok": true,
+        "gesture": "lever_bras",
+        "base_similarity": 0.6222,
+        "base_hash": "acc61a35c09241fcba03065d4f776f858fb688e7eb002de963e880648903757f",
+        "judge": "verdict requis ; base gelée ; pas de régression de similarité",
+        "refusals": [
+          {
+            "reason": "base_modifiee",
+            "detected": true,
+            "applied": false
+          }
+        ],
+        "status": "refusee"
+      },
+      "regression": {
+        "ok": true,
+        "gesture": "lever_bras",
+        "base_similarity": 0.6222,
+        "base_hash": "acc61a35c09241fcba03065d4f776f858fb688e7eb002de963e880648903757f",
+        "judge": "verdict requis ; base gelée ; pas de régression de similarité",
+        "refusals": [
+          {
+            "reason": "regression",
+            "similarity_after": 0.3684,
+            "delta": -0.2538,
+            "refused": true,
+            "applied": false
+          }
+        ],
+        "status": "refusee"
+      },
+      "accept": {
+        "ok": true,
+        "gesture": "lever_bras",
+        "base_similarity": 0.6222,
+        "base_hash": "acc61a35c09241fcba03065d4f776f858fb688e7eb002de963e880648903757f",
+        "judge": "verdict requis ; base gelée ; pas de régression de similarité",
+        "refusals": [],
+        "status": "fusionnee",
+        "code": 9,
+        "similarity_after": 0.6233,
+        "applied": true,
+        "verdict": "oui"
+      }
+    },
+    "judge": {
+      "refusals_required": 3,
+      "acceptance_required": 1,
+      "regression_margin": 0.02,
+      "note": "verdict requis, base gelée, porte de régression testée sur le corps S44"
+    },
+    "scene": "room"
+  }
+}

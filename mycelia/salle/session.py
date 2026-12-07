@@ -29,7 +29,8 @@ from typing import Any
 import numpy as np
 
 from ..robot3d.branch import MotorVisionBranch
-from ..robot3d.humanoid import ACTION_SCALE
+from ..robot3d.humanoid import ACTION_SCALE, body_description
+from ..robot3d.life import ActivityRecorder, LifeController
 from ..robot3d.world import HumanoidWorld, motion, occupancy
 from .gestes import GESTURES, GESTURE_NAMES, JUDGE, GestureBranch, probe_jacobian
 from .memoire import MemoireSociale
@@ -38,8 +39,11 @@ from .voix import Organes
 
 ROOT = Path(__file__).resolve().parents[2]
 LAB = ROOT / "data" / "lab" / "s43"
+LAB_S44 = ROOT / "data" / "lab" / "s44"
 BRANCH_S42 = ROOT / "data" / "lab" / "s42" / "motor" / "branch_s42.pt"
-GESTURE_BRANCH = LAB / "gestes" / "branch_s43.pt"
+BRANCH_S44 = LAB_S44 / "motor" / "branch_s44.pt"
+GESTURE_BRANCH_S43 = LAB / "gestes" / "branch_s43.pt"
+GESTURE_BRANCH = (LAB_S44 / "gestes" / "branch_s44.pt") if (LAB_S44 / "gestes" / "branch_s44.pt").exists() else GESTURE_BRANCH_S43
 MEMORY = LAB / "memoire.jsonl"
 DIALOGUES = LAB / "dialogues.jsonl"
 DEMOS = LAB / "gestes"
@@ -74,11 +78,14 @@ class SalleSession:
         with_voice: bool = True,
         start_thread: bool = True,
         floors_provider=None,
+        scene: str = "room",
+        branch_path: str | Path | None = None,
     ) -> None:
         self.engine = engine
         self.seed = int(seed)
+        self.scene = str(scene)
         self.world = HumanoidWorld(
-            "room",
+            self.scene,
             seed=self.seed,
             max_seconds=3600.0,
             task="stand",
@@ -86,7 +93,7 @@ class SalleSession:
             vision_every=2,
             defer_vision=True,
         )
-        self.branch = MotorVisionBranch.load(BRANCH_S42)
+        self.branch = MotorVisionBranch.load(branch_path or (BRANCH_S44 if BRANCH_S44.exists() else BRANCH_S42))
         self.branch.use_vision = False
         self.branch_hash = self.branch.state_hash()
         self.gesture_path = Path(gesture_path) if gesture_path else GESTURE_BRANCH
@@ -109,11 +116,19 @@ class SalleSession:
         self.last_gesture: dict | None = None
         self.last_fusion: dict | None = None
         self.demos: dict[str, dict] = {}
-        self._avatar_last = np.array(self.world.avatar_pose()["pos"][:2], dtype=np.float64)
+        self.has_avatar = bool(self.world.is_room)
+        self._avatar_last = (
+            np.array(self.world.avatar_pose()["pos"][:2], dtype=np.float64)
+            if self.has_avatar else np.zeros(2, dtype=np.float64)
+        )
         self._avatar_phase = 0
         self._avatar_moving = False
         self._last_moving_at = 0.0
         self._previous_frame: np.ndarray | None = None
+        self.life = LifeController(seed=self.seed)
+        self.activity = ActivityRecorder(control_hz=50.0)
+        self.life_mode = "stand"
+        self.life_scale = 1.0
         self._thread: threading.Thread | None = None
         self.started_at = time.time()
         self.text_hash_start = self.engine.model.all_state_hash()
@@ -123,6 +138,9 @@ class SalleSession:
             "presence_class": "vide",
             "avatar_visible": False,
             "perception": {"class": "vide", "occupancy": 0.0, "motion": 0.0},
+            "scene": self.scene,
+            "body": body_description(),
+            "life": {"mode": self.life_mode, "dead_windows": 0, "samples": 0},
         }
         if self.organes is not None:
             try:
@@ -186,9 +204,11 @@ class SalleSession:
                 continue
             try:
                 observation = self.world.observe()
-                action = self.branch.act(observation, mode="stand", use_vision=False)
+                action = self.branch.act(observation, mode=self.life_mode, use_vision=False)
                 action = self._tracking_action(action)
+                action = self.life.apply(self.world, action, mode=self.life_mode, life_scale=self.life_scale)
                 _, _, done, _info = self.world.step(action)
+                self.activity.push(self.world.time, self.world.joints())
                 self._update_motion()
                 if done:
                     if self.world.fallen:
@@ -216,7 +236,10 @@ class SalleSession:
         self.world.close()
 
     def _tracking_action(self, action: np.ndarray) -> np.ndarray:
-        """Absolute gaze controller: neck + waist, split 65/35.
+        """Absolute gaze controller: neck + waist, split 65/35."""
+        if not self.has_avatar:
+            return action
+        """
 
         The camera bearing is measured; the neck angle is measured; the target
         is ``neck - bearing`` (a negative bearing means the avatar is on the
@@ -240,6 +263,9 @@ class SalleSession:
         return action
 
     def _update_motion(self) -> None:
+        if not self.has_avatar:
+            self._avatar_moving = False
+            return
         pose = self.world.avatar_pose()
         current = np.asarray(pose["pos"][:2], dtype=np.float64)
         delta = float(np.linalg.norm(current - self._avatar_last))
@@ -267,19 +293,30 @@ class SalleSession:
         perception = self._perception()
         pose = self.world.avatar_pose()
         camera = np.asarray(self.world.data.camera("head_cam").xpos)
-        avatar = np.asarray(pose["pos"]) + np.array([0.0, 0.0, 1.1])
-        distance = float(np.linalg.norm((avatar - camera)[:2]))
+        if pose.get("present"):
+            avatar = np.asarray(pose["pos"]) + np.array([0.0, 0.0, 1.1])
+            distance = float(np.linalg.norm((avatar - camera)[:2]))
+        else:
+            distance = None
         state.update(
             {
                 "ok": True,
+                "scene": self.scene,
+                "body": body_description(),
                 "perception": perception,
                 "presence_class": perception["class"],
                 "avatar_moving": bool(self._avatar_moving),
-                "avatar_distance": round(distance, 4),
-                "avatar_visible": self.world.avatar_visible(),
+                "avatar_distance": round(distance, 4) if distance is not None else None,
+                "avatar_visible": bool(pose.get("present")) and self.world.avatar_visible(),
                 "falls": self.falls,
                 "episode": self.episodes,
-                "mode": "stand",
+                "mode": self.life_mode,
+                "life": {
+                    "mode": self.life_mode,
+                    "scale": self.life_scale,
+                    "sim_time_s": round(float(self.world.time), 3),
+                    **self.activity.report(),
+                },
                 "law9_ok": self.gestes.validate_origins()["ok"],
                 "branch_hash": self.branch_hash,
                 "between_episodes": False,

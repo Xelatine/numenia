@@ -33,6 +33,8 @@ from mycelia.robot.companion import MotorCompanion  # noqa: E402
 from mycelia.robot.sandbox import MotorSandbox  # noqa: E402
 from mycelia.robot3d.companion import MotorVisionCompanion  # noqa: E402
 from mycelia.robot3d.demo import Robot3DDemo  # noqa: E402
+from mycelia.robot3d.humanoid import body_description  # noqa: E402
+from mycelia.salle.package import S40_IDENTITY_HASH, load_package  # noqa: E402
 from mycelia.salle.session import SalleSession  # noqa: E402
 from mycelia.salle.gestes import GESTURES  # noqa: E402
 
@@ -50,6 +52,8 @@ SALLE: SalleSession | None = None
 COMPANION3D: MotorVisionCompanion | None = None
 MOTOR_SANDBOX = None
 MOTOR_LOCK = threading.Lock()
+S44_PACKAGE = ROOT / "data" / "lab" / "s44" / "package.json"
+S44_INFO: dict = {"present": False}
 FLOORS_CACHE: dict = {"at": 0.0, "data": None}
 HEALTH_CACHE: dict = {"at": 0.0, "data": None}
 
@@ -377,6 +381,31 @@ def salle_health() -> dict | None:
     }
 
 
+def s44_health() -> dict | None:
+    if ROBOT3D is None:
+        return None
+    state = ROBOT3D.state()
+    return {
+        "body": state.get("body") or body_description(),
+        "scene": state.get("scene"),
+        "objects": len(state.get("objects") or []),
+        "life": state.get("life"),
+        "branch_hash": state.get("branch_hash"),
+        "law9_ok": state.get("law9_ok"),
+        "package": S44_INFO,
+        "identity_s40_hash": S40_IDENTITY_HASH,
+        "external_weights_bytes": 0,
+        "system_prompt": False,
+    }
+
+
+@APP.get("/s44/package")
+def s44_package_info():
+    if not S44_PACKAGE.exists():
+        return jsonify({"ok": False, "error": "paquet S44 absent"}), 404
+    return jsonify({"ok": True, **S44_INFO})
+
+
 @APP.get("/health")
 def health():
     # Three 42M-parameter hashes per call made a health check take ~2 s.
@@ -419,6 +448,7 @@ def health():
             "motor_skills": len(COMPANION.skills) if COMPANION is not None else 0,
             "text_intact_with_motor": COMPANION.text_is_intact() if COMPANION is not None else None,
             "s43": salle_health(),
+            "s44": s44_health(),
         }
     )
     HEALTH_CACHE["data"] = payload
@@ -828,7 +858,7 @@ def salle_fusion():
 
 
 def main() -> None:
-    global ENGINE, PROBE_LATENCY, COMPANION, ROBOT3D, COMPANION3D, SALLE
+    global ENGINE, PROBE_LATENCY, COMPANION, ROBOT3D, COMPANION3D, SALLE, S44_INFO
     parser = argparse.ArgumentParser()
     parser.add_argument("--host", default=HOST)
     parser.add_argument("--port", type=int, default=8768)
@@ -845,7 +875,14 @@ def main() -> None:
     ROBOT3D = Robot3DDemo()
     ROBOT3D.start()
     COMPANION3D = MotorVisionCompanion(ROBOT3D.branch) if ROBOT3D.branch is not None else None
-    SALLE = SalleSession(ENGINE, floors_provider=floors, with_voice=True)
+    SALLE = SalleSession(ENGINE, floors_provider=floors, with_voice=True, scene="room")
+    if S44_PACKAGE.exists():
+        try:
+            package = load_package(S44_PACKAGE)
+            S44_INFO = {"present": True, **package.summary()}
+            package.cleanup()
+        except Exception as error:
+            S44_INFO = {"present": False, "error": f"{type(error).__name__}: {error}"}
     print(
         json.dumps(
             {
@@ -870,6 +907,9 @@ def main() -> None:
                 "salle": SALLE.state().get("presence_class"),
                 "s43_gestures": len(SALLE.gestes.gestures),
                 "s43_law9": SALLE.gestes.validate_origins()["ok"],
+                "s44_body": ROBOT3D.state().get("body"),
+                "s44_life": ROBOT3D.state().get("life"),
+                "s44_package": S44_INFO,
             },
             ensure_ascii=False,
         ),

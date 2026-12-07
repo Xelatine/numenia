@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Numenia S43 — écoute → pensée → décision → parole</title>
+<title>Numenia S44 — écoute → pensée → décision → parole → vie</title>
 <style>
 :root{color-scheme:light;--bg:#f3f6f4;--panel:#fff;--line:#d7dfda;--ink:#17211d;--muted:#61746b;--accent:#0f766e;--warm:#a16207;--bad:#b91c1c;--sky:#1d4ed8;--ghost:#eef3f0}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,Segoe UI,sans-serif}
@@ -20,8 +20,8 @@ main{max-width:1320px;margin:0 auto;padding:22px 16px 60px}h1{font-size:23px;mar
 .step{border-left:2px solid var(--accent);padding:3px 0 3px 8px;margin:5px 0;font-size:12px;color:var(--muted)}.step b{color:var(--ink)}
 .answer{font-size:15px;line-height:1.5;margin:8px 0 0;min-height:44px}
 </style></head><body><main>
-<h1>Numenia <span>S43</span> — écoute → pensée → décision → parole → corps</h1>
-<div class="sub">La boucle intérieure en direct : chaque pas est journalisé avant la réponse ; les zones s'allument selon la route choisie. Chaque valeur est lue dans la session de la salle blanche. <a href="/salle">la salle</a> · <a href="/robot">le corps S42</a> · <a href="/health">/health</a></div>
+<h1>Numenia <span>S44</span> — écoute → pensée → décision → parole → vie</h1>
+<div class="sub">La boucle intérieure en direct : chaque pas est journalisé avant la réponse ; les zones s'allument selon la route choisie. Le corps vit dans le monde ouvert et la salle blanche reste chargeable. <a href="/salle">la salle</a> · <a href="/robot">le monde ouvert</a> · <a href="/health">/health</a></div>
 <div class="flow">
   <div class="card"><h2>1 · écoute — micro local</h2><div class="bars"><div>entendu</div><div id="heard" style="color:var(--ink);font-size:13px;min-height:34px">—</div><div>STT local <b id="stt">—</b> ms</div><div class="bar"><i id="sttbar" style="width:0"></i></div><div>audio <b id="audio">—</b> ms</div></div><div class="muted" style="margin-top:8px">Vosk, hors matière · 0 appel</div><canvas id="eye" class="eye"></canvas><div id="perc" class="bars"></div><div style="clear:both"></div></div>
   <div class="arrow">→</div>
@@ -31,7 +31,7 @@ main{max-width:1320px;margin:0 auto;padding:22px 16px 60px}h1{font-size:23px;mar
   <div class="arrow">→</div>
   <div class="card"><h2>4 · parole — Piper local</h2><div class="answer" id="answer">—</div><div class="bars" style="margin-top:8px"><div>synthèse <b id="voice">—</b> ms · total <b id="total">—</b> ms</div><div class="bar"><i id="totbar" style="width:0"></i></div><div id="latbadge"></div></div><div class="muted" style="margin-top:8px">Piper, hors matière · 0 appel · le WAV ne quitte pas la machine.</div></div>
   <div class="arrow">→</div>
-  <div class="card"><h2>5 · corps — salle blanche</h2><div id="state" class="bars"></div><div id="actions" class="bars"></div><div id="joints" class="bars"></div><div class="muted">20 servos mesurés · suivi du regard</div></div>
+  <div class="card"><h2>5 · corps — monde ouvert / salle</h2><div id="state" class="bars"></div><div id="life" class="bars"></div><div id="actions" class="bars"></div><div id="joints" class="bars"></div><div class="muted">18 segments · 20 servos mesurés · équilibre et vie continus</div></div>
 </div>
 <div class="card" style="margin-top:12px"><div class="muted">Réponse précédente et journal</div><div id="log"></div></div>
 <div class="muted" style="margin-top:10px">La pensée n'est pas un prompt : c'est un journal de trois pas hors des poids. Les zones affichées sont les modules réellement appelés par la route ; le corps S40 reste gelé (hash vérifié avant/après).</div>
@@ -50,7 +50,8 @@ async function poll(){try{const r=await fetch('/salle/state',{cache:'no-store'})
   $('route').textContent=route==='langue'?'le corps S40 parle':route==='perception'?'la caméra répond':route==='memoire'?'la mémoire sociale répond':route==='gestes'?'le registre des gestes répond':route==='salutation'?'la salle répond':route;
   $('source').textContent=c.source?('provenance : '+c.source):'—';const tg=$('tags');tg.innerHTML='';tag(tg,'route '+route);tag(tg,'loi 9 '+(s.gestures?.law9?.ok?'ok':'incomplète'),s.gestures?.law9?.ok?'':'bad');tag(tg,'texte intact '+(s.text_intact?'oui':'non'),s.text_intact?'':'bad');
   $('answer').textContent=c.answer||'—';$('voice').textContent=c.voice_ms==null?'—':Math.round(c.voice_ms);$('total').textContent=c.total_ms==null?'—':Math.round(c.total_ms);$('totbar').style.width=Math.min(100,(c.total_ms||0)/40)+'%';$('latbadge').innerHTML='';if(c.total_ms!=null)tag($('latbadge'),'total '+Math.round(c.total_ms)+' ms',c.total_ms>3000?'bad':'');
-  $('state').innerHTML='<div>temps '+(s.time??0).toFixed(1)+' s · chutes '+(s.falls??0)+'</div><div>contacts '+(s.contacts||[]).map(v=>v?'oui':'non').join(' / ')+'</div><div>gestes appris '+(s.gestures?.learned?.length||0)+' · mémoire '+(s.memory?.presence_events||0)+' présence(s)</div>';
+  $('state').innerHTML='<div>temps '+(s.time??0).toFixed(1)+' s · chutes '+(s.falls??0)+'</div><div>contacts '+(s.contacts||[]).map(v=>v?'oui':'non').join(' / ')+'</div><div>gestes appris '+(s.gestures?.learned?.length||0)+' · mémoire '+(s.memory?.presence_events||0)+' présence(s)</div><div>corps '+(s.body?.bodies??'—')+' segments / '+(s.body?.joints??'—')+' articulations · scène '+(s.scene||'—')+'</div>';
+  $('life').innerHTML=s.life?('<div>vie motrice · échantillons <b>'+(s.life.samples??0)+'</b> · fenêtres mortes <b>'+(s.life.dead_windows??0)+'</b></div><div>amplitude articulaire '+(s.life.worst_range_rad??0).toFixed(4)+' rad · t '+(s.life.sim_time_s??0).toFixed(1)+' s</div>'):'<div>vie motrice —</div>';
   bars($('actions'),s.actions||new Array(20).fill(0),true);bars($('joints'),s.joints||new Array(20).fill(0),true);
   $('log').textContent=(c.answer?('dernière réponse : '+c.answer+'\n'):'')+'journal pensée : '+(s.thought?.journal?.length||0)+' entrée(s) · non-intrusion '+(s.non_intrusion?'oui':'non')+' · session '+(s.session||'—');
 }catch(e){$('route').textContent='serveur indisponible'}}

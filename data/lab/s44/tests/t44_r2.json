@@ -1,0 +1,180 @@
+{
+  "ok": true,
+  "budget_s": 150,
+  "wall_s": 16.908,
+  "under_budget": true,
+  "error": null,
+  "details": {
+    "issues": [],
+    "body": {
+      "schema": "numenia.s44.body/1",
+      "bodies": 18,
+      "joints": 20,
+      "body_parts": [
+        "pelvis",
+        "abdomen",
+        "torso",
+        "chest",
+        "neck",
+        "head",
+        "upper_arm_l",
+        "forearm_l",
+        "hand_l",
+        "upper_arm_r",
+        "forearm_r",
+        "hand_r",
+        "thigh_l",
+        "shin_l",
+        "foot_l",
+        "thigh_r",
+        "shin_r",
+        "foot_r"
+      ],
+      "joint_names": [
+        "waist_pitch",
+        "waist_yaw",
+        "neck_pitch",
+        "neck_yaw",
+        "shoulder_pitch_l",
+        "shoulder_roll_l",
+        "elbow_pitch_l",
+        "shoulder_pitch_r",
+        "shoulder_roll_r",
+        "elbow_pitch_r",
+        "hip_yaw_l",
+        "hip_roll_l",
+        "hip_pitch_l",
+        "knee_pitch_l",
+        "ankle_pitch_l",
+        "hip_yaw_r",
+        "hip_roll_r",
+        "hip_pitch_r",
+        "knee_pitch_r",
+        "ankle_pitch_r"
+      ],
+      "height_m": 1.77,
+      "root_height_m": 0.82,
+      "head_ratio": 8.429,
+      "leg_length_m": 0.82,
+      "leg_ratio": 0.463,
+      "mass_kg": 44.7,
+      "geometry": "MJCF paramétrique local : capsules, boîtes et sphères",
+      "external_weights": 0
+    },
+    "measured": {
+      "nbody": 18,
+      "njnt": 20,
+      "nu": 20,
+      "height_m": 1.7749786259538964,
+      "scene": "open"
+    },
+    "scenes": {
+      "open": {
+        "name": "open",
+        "open_world": true,
+        "walls": false,
+        "objects": 5,
+        "ramp_angle_deg": 0.0,
+        "step_height_m": 0.0,
+        "box_mass_kg": 0.0,
+        "moving_ball": false,
+        "closed_room": false,
+        "room_half_m": 0.0,
+        "room_height_m": 0.0
+      },
+      "room": {
+        "name": "room",
+        "open_world": false,
+        "walls": true,
+        "objects": 0,
+        "ramp_angle_deg": 0.0,
+        "step_height_m": 0.0,
+        "box_mass_kg": 0.0,
+        "moving_ball": false,
+        "closed_room": true,
+        "room_half_m": 3.0,
+        "room_height_m": 2.8
+      }
+    },
+    "stand": [
+      {
+        "seed": 43030,
+        "height": 0.8178,
+        "fallen": false,
+        "seconds": 20.0
+      },
+      {
+        "seed": 43031,
+        "height": 0.8177,
+        "fallen": false,
+        "seconds": 20.0
+      },
+      {
+        "seed": 43032,
+        "height": 0.8177,
+        "fallen": false,
+        "seconds": 20.0
+      },
+      {
+        "seed": 43033,
+        "height": 0.8178,
+        "fallen": false,
+        "seconds": 20.0
+      },
+      {
+        "seed": 43034,
+        "height": 0.8286,
+        "fallen": false,
+        "seconds": 20.0
+      },
+      {
+        "seed": 43035,
+        "height": 0.8177,
+        "fallen": false,
+        "seconds": 20.0
+      }
+    ],
+    "walk": [
+      {
+        "seed": 43030,
+        "distance": 3.4239,
+        "fallen": false,
+        "seconds": 30.0
+      },
+      {
+        "seed": 43031,
+        "distance": 2.9014,
+        "fallen": false,
+        "seconds": 30.0
+      },
+      {
+        "seed": 43032,
+        "distance": 3.2381,
+        "fallen": false,
+        "seconds": 30.0
+      },
+      {
+        "seed": 43033,
+        "distance": 3.1381,
+        "fallen": false,
+        "seconds": 30.0
+      },
+      {
+        "seed": 43034,
+        "distance": 3.0114,
+        "fallen": false,
+        "seconds": 30.0
+      },
+      {
+        "seed": 43035,
+        "distance": 3.5538,
+        "fallen": false,
+        "seconds": 30.0
+      }
+    ],
+    "stand_passes": 6,
+    "walk_passes": 6,
+    "source": "CPG recalibrée (lean 0.62/0.88/0.34/0.24/1.2), tête linéaire conservée",
+    "limit": "le degré 7 cm n'est pas repris ; la marche est une CPG + tête linéaire, pas une politique récompensée"
+  }
+}

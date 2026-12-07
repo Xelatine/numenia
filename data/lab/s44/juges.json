@@ -1,0 +1,83 @@
+{
+  "session": "S44",
+  "posed_at": "2026-12-07",
+  "principle": "juges, graines et budgets écrits avant la première mesure ; chaque échec est publié, aucun agrégat ne le masque",
+  "body": {
+    "bodies_min": 14,
+    "bodies_max": 20,
+    "joints_min": 14,
+    "height_m_min": 1.55,
+    "height_m_max": 1.95,
+    "expected_bodies": 18,
+    "expected_joints": 20,
+    "expected_height_m": 1.77,
+    "note": "corps paramétrique local MuJoCo, aucun poids d'IA ; les proportions sont vérifiées dans le MJCF compilé"
+  },
+  "motor": {
+    "stand_seeds": [43030, 43031, 43032, 43033, 43034, 43035],
+    "walk_seeds": [43030, 43031, 43032, 43033, 43034, 43035],
+    "stand_seconds": 20,
+    "walk_seconds": 30,
+    "stand_height_min_m": 0.75,
+    "walk_distance_min_m": 2.0,
+    "required_stand_passes": 6,
+    "required_walk_passes": 5,
+    "note": "mêmes juges de chute et de distance que S42 ; une chute n'est jamais une réussite ; le degré 7 cm n'est pas repris"
+  },
+  "life": {
+    "window_s": 5.0,
+    "minimum_sim_s": 300.0,
+    "minimum_samples": 15000,
+    "joint_range_threshold_rad": 0.0015,
+    "required_dead_windows": 0,
+    "note": "une fenêtre morte est une fenêtre glissante de 5 s dont toutes les articulations ont une amplitude inférieure au seuil"
+  },
+  "transport": {
+    "scenes": ["open", "plaza", "room"],
+    "roundtrip_target": "plaza",
+    "minimum_memory_events": 1,
+    "require_manifest_hash": true,
+    "tamper_must_fail": true,
+    "note": "un seul octet perdu ou modifié doit faire échouer le chargement"
+  },
+  "voice": {
+    "questions": ["Qui es-tu ?", "Que vois-tu ?", "Où sommes-nous ?"],
+    "required_transcript_similarity": 0.80,
+    "target_total_ms": 3000,
+    "required_cycles": 3,
+    "required_under_target": 2,
+    "note": "Piper produit la question, Vosk la relit ; la latence est publiée cycle par cycle, le seuil reste 3 s visé"
+  },
+  "thought": {
+    "min_steps": 3,
+    "required_cycles": 3,
+    "note": "trois pas visibles dans /brainmap avant chaque réponse"
+  },
+  "fusion": {
+    "refusals_required": 3,
+    "acceptance_required": 1,
+    "regression_margin": 0.02,
+    "note": "verdict requis, base gelée, porte de régression testée sur le corps S44"
+  },
+  "law9": {
+    "labeled_fraction": 1.0,
+    "tool_weights_in_matter": 0,
+    "strict_reload": true
+  },
+  "identity_s40": {
+    "suite": "8/8",
+    "holdout_sealed": "6/8",
+    "hash": "c90959d1a47384d8211f6f4e13138cec6e606d73a71cd15b061e87c819ac3c7b"
+  },
+  "budgets_s": {
+    "identity": 180,
+    "body_motor": 150,
+    "life": 120,
+    "transport": 60,
+    "voice_open": 120,
+    "fusion": 120,
+    "law9": 30,
+    "pages": 30,
+    "total": 810
+  }
+}
