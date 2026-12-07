@@ -35,6 +35,8 @@ def check_floors(stage: str, *, write: bool = True) -> dict:
         "holdout_questions": holdout.get("questions"),
         "holdout_hash_current": holdout.get("model_all_state_hash") == current,
         "model_all_state_hash": current,
+        # Same count as /health: count_parameters(), which includes the law-9
+        # origin buffers; the verdict and health.json quote this exact number.
         "text_parameters": engine.model.count_parameters(),
     }
     record["ok"] = bool(

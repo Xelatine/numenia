@@ -50,7 +50,7 @@ chute est publiée à côté, elle n'efface pas la poussée mais elle est visibl
 |---|---|---|
 | T42-R1 | planchers S40 (restitution 8/8, holdout 6/8, hash) après tous les paliers | 180 s |
 | T42-R2 | tableau réel P1–P6, limites publiées | 180 s |
-| T42-R3 | vision : détection, latences, discrimination | 120 s |
+| T42-R3 | vision : détection, latences, discrimination supervisée (mobile live jugé par T42-V) | 120 s |
 | T42-R4 | adaptation : référence vs graines fraîches sur les 5 scènes | 180 s |
 | T42-R5 | mémoire : hash + compétences persistées, rechargement strict | 120 s |
 | T42-R6 | fusion : verdict requis, refus automatique 3/3, porte de régression | 240 s |

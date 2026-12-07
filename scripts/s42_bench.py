@@ -138,7 +138,10 @@ def run_vision(branch: MotorVisionBranch) -> dict:
         "per_class": train.get("per_class"),
         "confusion": train.get("confusion"),
         "threshold": "détection >= 1/2, |Δa| > 0,01 ; discrimination >= 0,80",
-        "status": "tenu" if detected >= 1 and (train.get("best_val_accuracy") or 0) >= 0.80 else "limite",
+        "status": "limite",
+        "detection_status": "tenu" if detected >= 1 and (train.get("best_val_accuracy") or 0) >= 0.80 else "limite",
+        "live_mobile_classified": sum(1 for row in moving if int(np.argmax(row["final_class"])) == 2),
+        "live_total": len(moving),
     }
     print("T42-V", detected, "/", len(moving), "latencies", latencies, "discrimination", result["discrimination_accuracy"], flush=True)
     write("t42_v.json", result)

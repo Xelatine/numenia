@@ -75,5 +75,5 @@ async function poll(){try{const r=await fetch('/robot/state',{cache:'no-store'})
 canvas.addEventListener('mousedown',e=>{let x=e.clientX,y=e.clientY;const move=ev=>{cam.yaw-=(ev.clientX-x)*0.008;cam.pitch=Math.max(-0.15,Math.min(1.15,cam.pitch+(ev.clientY-y)*0.006));x=ev.clientX;y=ev.clientY;};const up=()=>{window.removeEventListener('mousemove',move);window.removeEventListener('mouseup',up);};window.addEventListener('mousemove',move);window.addEventListener('mouseup',up);});
 canvas.addEventListener('wheel',e=>{e.preventDefault();cam.dist=Math.max(2.0,Math.min(10.0,cam.dist*(1+Math.sign(e.deltaY)*0.08)));},{passive:false});
 draw({scene:'flat',parts:[],contacts:[false,false]});
-async function loop(){await poll();setTimeout(loop,140);}loop();
+async function loop(){await poll();setTimeout(loop,100);}loop();
 </script></body></html>

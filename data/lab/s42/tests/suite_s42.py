@@ -88,8 +88,31 @@ def test_r3() -> tuple[bool, dict]:
     static = [vision_episode(branch, 43202, static=True)]
     train = json.loads((LAB / "vision" / "train.json").read_text(encoding="utf-8"))
     detected = sum(1 for row in moving if row["visible_at_any_time"] and row["max_action_delta"] > 0.01)
-    ok = detected >= 1 and float(train.get("best_val_accuracy", 0.0)) >= 0.80
-    return ok, {"detected": detected, "moving": moving, "static": static, "discrimination": train.get("best_val_accuracy"), "per_class": train.get("per_class"), "confusion": train.get("confusion")}
+    latencies = [float(row.get("latency_ms", 1e9)) for row in moving]
+    static_classes = [int(np.argmax(row["final_class"])) for row in static]
+    live_classes = [int(np.argmax(row["final_class"])) for row in moving]
+    # R3 proves what its judge claims: detection, the 80/0 ms latencies and the
+    # supervised discrimination, and that a static ball is read as static.  The
+    # live mobile class is 0/2 and is published by T42-V, not hidden in a green.
+    ok = (
+        detected >= 1
+        and max(latencies) <= 80.0
+        and all(value == 1 for value in static_classes)
+        and float(train.get("best_val_accuracy", 0.0)) >= 0.80
+    )
+    return ok, {
+        "detected": detected,
+        "latencies_ms": latencies,
+        "static_classes": static_classes,
+        "live_mobile_classes": live_classes,
+        "live_mobile_classified": sum(1 for value in live_classes if value == 2),
+        "moving": moving,
+        "static": static,
+        "discrimination": train.get("best_val_accuracy"),
+        "per_class": train.get("per_class"),
+        "confusion": train.get("confusion"),
+        "note": "mobile live 0/2 publié par T42-V ; R3 ne le maquille pas en vert",
+    }
 
 
 def test_r4() -> tuple[bool, dict]:
@@ -109,7 +132,21 @@ def test_r4() -> tuple[bool, dict]:
         issues.append("graine 43100 absente de la référence fraîche")
     elif abs(rerun["episodes"][0]["distance"] - stored["distance"]) > 1e-6:
         issues.append("non-déterminisme sur la graine 43100")
-    return not issues, {"issues": issues, "reference": {k: {kk: v.get(kk) for kk in ("passed", "total", "mean_distance", "falls")} for k, v in adaptation.get("reference", {}).items()}, "fresh": {k: {kk: v.get(kk) for kk in ("passed", "total", "mean_distance", "falls")} for k, v in adaptation.get("fresh", {}).items()}, "moving": adaptation.get("moving"), "rerun_flat_43100": rerun["episodes"][0]}
+    # Non-regression: four measured episodes per axis, with in-range published
+    # counts.  A real improvement updates the bench file and must not fail here.
+    measured = {
+        axis: {
+            "passed": int(adaptation.get("fresh", {}).get(axis, {}).get("passed", -1)),
+            "total": int(adaptation.get("fresh", {}).get(axis, {}).get("total", 0)),
+        }
+        for axis in axes
+    }
+    for axis, row in measured.items():
+        if row["total"] != 4:
+            issues.append(f"fresh/{axis} n'a pas 4 épisodes")
+        if not 0 <= row["passed"] <= row["total"]:
+            issues.append(f"fresh/{axis} passed hors bornes")
+    return not issues, {"issues": issues, "measured_fresh": measured, "reference": {k: {kk: v.get(kk) for kk in ("passed", "total", "mean_distance", "falls")} for k, v in adaptation.get("reference", {}).items()}, "fresh": {k: {kk: v.get(kk) for kk in ("passed", "total", "mean_distance", "falls")} for k, v in adaptation.get("fresh", {}).items()}, "moving": adaptation.get("moving"), "rerun_flat_43100": rerun["episodes"][0]}
 
 
 def test_r5() -> tuple[bool, dict]:
@@ -236,14 +273,20 @@ TESTS = [
     ("T42-R3", 120, test_r3),
     ("T42-R4", 180, test_r4),
     ("T42-R5", 120, test_r5),
-    ("T42-R6", 420, test_r6),
+    ("T42-R6", 240, test_r6),
     ("T42-R7", 120, test_r7),
     ("T42-R8", 120, test_r8),
 ]
 
 
 def main() -> None:
-    RESULTS.mkdir(parents=True, exist_ok=True)
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Suite S42 ; sans --write, ne modifie aucune preuve")
+    parser.add_argument("--write", action="store_true", help="écrit t42_r*.json et suite.json")
+    args = parser.parse_args()
+    if args.write:
+        RESULTS.mkdir(parents=True, exist_ok=True)
     suite = {"tests": {}, "started": time.strftime("%Y-%m-%dT%H:%M:%S"), "budget_total_s": sum(budget for _name, budget, _fn in TESTS)}
     for name, budget, function in TESTS:
         started = time.perf_counter()
@@ -254,11 +297,13 @@ def main() -> None:
             ok, details, error = False, {}, f"{type(exc).__name__}: {exc}"
         wall = round(time.perf_counter() - started, 3)
         suite["tests"][name] = {"ok": bool(ok), "budget_s": budget, "wall_s": wall, "under_budget": wall <= budget, "error": error, "details": details}
-        (RESULTS / f"{name.lower().replace('-', '_')}.json").write_text(json.dumps(suite["tests"][name], indent=2, ensure_ascii=False), encoding="utf-8")
+        if args.write:
+            (RESULTS / f"{name.lower().replace('-', '_')}.json").write_text(json.dumps(suite["tests"][name], indent=2, ensure_ascii=False), encoding="utf-8")
         print(name, "OK" if ok else "FAIL", f"{wall}s / {budget}s", error or "", flush=True)
     suite["all_ok"] = all(row["ok"] for row in suite["tests"].values())
     suite["all_under_budget"] = all(row["under_budget"] for row in suite["tests"].values())
-    (RESULTS / "suite.json").write_text(json.dumps(suite, indent=2, ensure_ascii=False), encoding="utf-8")
+    if args.write:
+        (RESULTS / "suite.json").write_text(json.dumps(suite, indent=2, ensure_ascii=False), encoding="utf-8")
     print(json.dumps({"all_ok": suite["all_ok"], "all_under_budget": suite["all_under_budget"], "results": {name: row["ok"] for name, row in suite["tests"].items()}}, ensure_ascii=False), flush=True)
 
 

@@ -11,6 +11,7 @@ before and after every visualized response.
 from __future__ import annotations
 
 import argparse
+import functools
 import json
 import queue
 import sys
@@ -28,7 +29,6 @@ from mycelia.core.brainmap import build_map_data, load_page, trace_from_snapshot
 from mycelia.core.chat import CoreEngine, metric_is_current  # noqa: E402
 from mycelia.core.probe import ActivationProbe, measure_probe_latency  # noqa: E402
 from mycelia.robot.companion import MotorCompanion  # noqa: E402
-from mycelia.robot.demo import RobotDemo  # noqa: E402
 from mycelia.robot.sandbox import MotorSandbox  # noqa: E402
 from mycelia.robot3d.companion import MotorVisionCompanion  # noqa: E402
 from mycelia.robot3d.demo import Robot3DDemo  # noqa: E402
@@ -42,7 +42,6 @@ RUNS: dict[str, "RunStream"] = {}
 LAST_RUN: dict | None = None
 PROBE_LATENCY: dict | None = None
 COMPANION: MotorCompanion | None = None
-ROBOT: RobotDemo | None = None
 ROBOT3D: Robot3DDemo | None = None
 COMPANION3D: MotorVisionCompanion | None = None
 MOTOR_SANDBOX = None
@@ -51,6 +50,7 @@ FLOORS_CACHE: dict = {"at": 0.0, "data": None}
 HEALTH_CACHE: dict = {"at": 0.0, "data": None}
 
 
+@functools.lru_cache(maxsize=1)
 def paliers() -> dict:
     for path in (
         ROOT / "data" / "lab" / "s42" / "benches" / "paliers.json",
@@ -63,6 +63,15 @@ def paliers() -> dict:
         except Exception:
             return {}
     return {}
+
+
+def paliers_summary() -> dict:
+    """The page only needs the verdicts; do not ship 46 episodes on every poll."""
+    return {
+        key: {name: value.get(name) for name in ("passed", "total", "status", "mean_distance", "falls")}
+        for key, value in paliers().items()
+        if key.startswith("P") or key == "T42-V"
+    }
 
 
 def read_json(name: str) -> dict | None:
@@ -245,7 +254,7 @@ def robot_state():
         payload = ROBOT3D.state() if ROBOT3D is not None else {"ok": False, "error": "démo 3D non démarrée"}
         payload.setdefault("ok", True)
         payload["floors"] = floors()
-        payload["paliers"] = paliers()
+        payload["paliers"] = paliers_summary()
         if ROBOT3D is not None:
             status = ROBOT3D.status()
             payload["robot"] = status
@@ -267,7 +276,7 @@ def skills():
             return jsonify({"ok": False, "error": "compagnon moteur absent"}), 503
         payload = COMPANION.status()
         payload["s42"] = COMPANION3D.status() if COMPANION3D is not None else None
-        payload["paliers"] = paliers()
+        payload["paliers"] = paliers_summary()
         return jsonify({"ok": True, **payload})
 
 
@@ -638,7 +647,7 @@ def verdict():
 
 
 def main() -> None:
-    global ENGINE, PROBE_LATENCY, COMPANION, ROBOT, ROBOT3D, COMPANION3D
+    global ENGINE, PROBE_LATENCY, COMPANION, ROBOT3D, COMPANION3D
     parser = argparse.ArgumentParser()
     parser.add_argument("--host", default=HOST)
     parser.add_argument("--port", type=int, default=8768)

@@ -27,7 +27,7 @@ géométriques paramétriques construits localement (MJCF). Ce n'est pas un poid
 
 - Encodeur visuel 2×48×48 → 32 features, tête de décision 3 classes (vide/statique/mobile),
   encodeur proprioceptif, têtes motrices linéaires par compétence, garde linéaire apprise.
-- 29 119 paramètres : « quelques dizaines de milliers », loin des 42 087 424 du cerveau de langue.
+- 29 119 paramètres : « quelques dizaines de milliers », loin des 42 099 712 du cerveau de langue.
 - Le S41 (bipède 2D) reste archivé ; son étiquette loi 9 est conservée dans l'historique
   (« marcher en 2D, sessions 1-1404 »). La branche S42 est une nouvelle branche, pas un
   remplacement silencieux.
@@ -53,6 +53,9 @@ Fichier : `benches/paliers.json`. Graines fixées ; chaque ligne d'épisode est 
 P5 est un **échec publié**, pas un vert : la tête de degré a été entraînée 512 épisodes / 218,495 s
 (score de validation −0,2926, loi 9 code 5) mais le juge officiel sur 6 graines fraîches donne
 0/6 (meilleure distance moyenne 0,4761 m, 3 chutes). Le degré reste une revanche non prise.
+Sonde complémentaire, sans entraînement : la tête de **marche** sur la même scène fait aussi 0/6,
+avec **6 chutes** et 0,506 m de moyenne ; la meilleure distance de la tête de degré est 1,064 m.
+Le degré de 7 cm est donc une limite de capacité du corps, pas seulement un défaut de CPG.
 P6 est tenu par la **CPG scriptée** (pas par une tête apprise) : 4/6, poussée moyenne 0,8043 m.
 
 ## 4. Vision — ce qui est mesuré, et ce qui ne l'est pas
@@ -96,7 +99,7 @@ classifieur live reste la limite du §4.
 ## 6. Planchers S40 — après le degré et à la fin
 
 - Restitution : **8/8** (floor 1,0), stale=false.
-- Holdout scellé : **6/8** (floor 0,75), hash courant, stale=false ; il n'a jamais été lu.
+- Holdout scellé : **6/8** (floor 0,75), hash courant, stale=false. Il est scellé au sens fort : jamais utilisé pour l'entraînement ni pour choisir un poids ; la mesure de plancher le relit à chaque étape et retrouve 6/8.
 - Hash complet : `c90959d1a47384d8211f6f4e13138cec6e606d73a71cd15b061e87c819ac3c7b`.
 - Vérifications : après le palier degré (`floors.jsonl`, entrée « S42-after-step »), au banc
   (`S42-final`), et à la suite T42-R1. Le cerveau de langue n'est ni réentraîné ni modifié
@@ -114,7 +117,7 @@ respectés ; temps total ≈ 24,2 s (budget cumulé 1 500 s).
 | T42-R3 vision | 2/2 détectés, classifieur 0,9833 ; limite live dans les détails | 4,771 s / 120 s |
 | T42-R4 adaptation | 5 scènes, référence vs fraîches, graine 43100 rejouée à l'identique | 1,424 s / 180 s |
 | T42-R5 mémoire | hash 88dd…, action max delta 0,0 après rechargement strict, 8 événements | 0,053 s / 120 s |
-| T42-R6 fusion | 3 refus + 1 acceptation ; base gelée ; 1 500 deltas étiquetés | 12,407 s / 420 s |
+| T42-R6 fusion | 3 refus + 1 acceptation ; base gelée ; 1 500 deltas étiquetés | 12,407 s / 240 s |
 | T42-R7 loi 9 | 29 119 valeurs, 20 tenseurs, 0 non étiquetée, rechargement strict | 0,037 s / 120 s |
 | T42-R8 page 3D | JS valide, fidélité 4,82×10⁻⁶ m, 2 304 pixels, artefact inchangé | 0,628 s / 120 s |
 
@@ -147,7 +150,7 @@ P3/P4 baissent. Le résidu porte sa propre étiquette loi 9 code 10.
 - Non-intrusion : lecture de la page et de l'état 5 fois → hash de l'artefact identique
   (T42-R8 `artifact_unchanged: true`) ; la branche n'est pas modifiée par l'observation.
 - Serveur : `127.0.0.1:8768` uniquement, sans authentification, non exposé au réseau.
-  `/health` : identité 8/8, holdout 6/8, 42 087 424 poids S40 (0 octet externe, 0 system prompt),
+  `/health` : identité 8/8, holdout 6/8, 42 099 712 poids S40 (0 octet externe, 0 system prompt),
   branche 3D 29 119, loi 9 ok, 7 lignes de paliers, vision 0,9833/limite, `fusion_v2` true.
 - Le chat : « tu sais marcher ? » répond par la provenance 3D (« Je sais marcher… P3 8/10,
   P4 10/10 ») ; « bonjour » reste servi par le cerveau S40, texte intact.

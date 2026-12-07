@@ -64,7 +64,12 @@ class MotorVisionFusion:
         weight = base.heads["walk"].fc.weight
         self.n = int(weight.numel() + base.heads["walk"].fc.bias.numel())
         self.residual = np.zeros(self.n, dtype=np.float64)
-        self.code = base.mark_skill("adaptation motrice 3D", RESIDUAL_LABEL, "S42-fusion", names=[])
+        # The residual owns its own law-9 ledger.  Constructing a fusion must
+        # not mutate the frozen base, not even its event bookkeeping.
+        self.base_events = {int(code): dict(event) for code, event in base.events.items()}
+        self.base_skills = [dict(row) for row in base.skills]
+        self.base_next_code = int(base._next_code)
+        self.code = max(self.base_events, default=1) + 1
         self.origins = np.full(self.n, self.code, dtype=np.uint8)
         self.fused = FusedMotorVision(base, self.residual)
         self.status = "ouverte"
@@ -72,6 +77,15 @@ class MotorVisionFusion:
         self.session_id = f"S42-fusion-{seed}"
         self._measurement: dict | None = None
         self._base_behavior: dict | None = None
+
+    def _base_unchanged(self) -> bool:
+        """The base must be frozen in weights *and* in its law-9 metadata."""
+        return bool(
+            self.base.state_hash() == self.base_hash
+            and {int(code): dict(event) for code, event in self.base.events.items()} == self.base_events
+            and [dict(row) for row in self.base.skills] == self.base_skills
+            and int(self.base._next_code) == self.base_next_code
+        )
 
     # --------------------------------------------------------------- delta
     def set_residual(self, vector, *, origins=None) -> None:
@@ -112,7 +126,7 @@ class MotorVisionFusion:
         return self._measurement
 
     def preflight(self) -> dict:
-        base_ok = self.base.state_hash() == self.base_hash
+        base_ok = self._base_unchanged()
         labels_ok = bool(np.all(self.origins >= 2))
         non_empty = bool(np.any(np.abs(self.residual) > 0))
         return {
@@ -144,7 +158,7 @@ class MotorVisionFusion:
             self.status = "refusee_automatiquement"
             self.journal.append({"event": "refus", "at": _now(), "check": check})
             return {"status": self.status, "applied": 0, "reason": "etiquette_ou_delta_invalide", "check": check}
-        if target.state_hash() != self.base_hash:
+        if not self._base_unchanged() or target.state_hash() != self.base_hash:
             self.status = "refusee_automatiquement"
             return {"status": self.status, "applied": 0, "reason": "base_modifiee"}
         behavior = self.measure()
@@ -158,7 +172,7 @@ class MotorVisionFusion:
         self.status = "fusionnee"
         record = {
             "event": "fusion", "at": _now(), "status": self.status,
-            "applied": int(self.residual.size), "base_unchanged": target.state_hash() == self.base_hash,
+            "applied": int(self.residual.size), "base_unchanged": self._base_unchanged() and target.state_hash() == self.base_hash,
             "label": RESIDUAL_LABEL, "code": int(self.code),
             "fused_hash": hashlib.sha256(self.residual.tobytes()).hexdigest(),
             "behavior": behavior,
