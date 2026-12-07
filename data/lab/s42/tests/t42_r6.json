@@ -1,0 +1,109 @@
+{
+  "ok": true,
+  "budget_s": 420,
+  "wall_s": 12.407,
+  "under_budget": true,
+  "error": null,
+  "details": {
+    "zero": {
+      "ok": false,
+      "base_ok": true,
+      "labels_ok": true,
+      "delta_non_vide": false,
+      "delta_parameters": 1500,
+      "label": "adaptation motrice 3D, appris en simu, sessions S42-fusion",
+      "code": 10,
+      "acceptable": false
+    },
+    "no_verdict": {
+      "status": "verdict_requis",
+      "applied": 0,
+      "reason": "verdict_commanditaire_absent"
+    },
+    "bad_proposal": {
+      "ok": true,
+      "base_ok": true,
+      "labels_ok": true,
+      "delta_non_vide": true,
+      "delta_parameters": 1500,
+      "label": "adaptation motrice 3D, appris en simu, sessions S42-fusion",
+      "code": 10,
+      "acceptable": false
+    },
+    "bad_verdict": {
+      "status": "refusee_automatiquement",
+      "applied": 0,
+      "reason": "regression_sur_les_paliers",
+      "behavior": {
+        "base": {
+          "P3": 2,
+          "P4": 2,
+          "P3_total": 2,
+          "P4_total": 2
+        },
+        "fused": {
+          "P3": 0,
+          "P4": 0,
+          "P3_total": 2,
+          "P4_total": 2
+        },
+        "regression_sur_les_paliers": true,
+        "action_delta_at_spawn": 1.0,
+        "criterion": "la fusion doit changer l'action et ne pas baisser P3/P4 ; mesure sur 2+2 graines (juge de porte, pas le juge officiel à 10+10)"
+      }
+    },
+    "bad_label": {
+      "status": "refusee_automatiquement",
+      "applied": 0,
+      "reason": "etiquette_ou_delta_invalide",
+      "check": {
+        "ok": false,
+        "base_ok": true,
+        "labels_ok": false,
+        "delta_non_vide": true,
+        "delta_parameters": 1500,
+        "label": "adaptation motrice 3D, appris en simu, sessions S42-fusion",
+        "code": 10
+      }
+    },
+    "good_proposal": {
+      "ok": true,
+      "base_ok": true,
+      "labels_ok": true,
+      "delta_non_vide": true,
+      "delta_parameters": 1500,
+      "label": "adaptation motrice 3D, appris en simu, sessions S42-fusion",
+      "code": 10,
+      "acceptable": true
+    },
+    "good_verdict": {
+      "event": "fusion",
+      "at": "2026-12-06T23:06:04.205443+00:00",
+      "status": "fusionnee",
+      "applied": 1500,
+      "base_unchanged": true,
+      "label": "adaptation motrice 3D, appris en simu, sessions S42-fusion",
+      "code": 10,
+      "fused_hash": "afb5ee4afa316175a596dffa34ff217c735d121a47632ab2575d4213a8f3b475",
+      "behavior": {
+        "base": {
+          "P3": 2,
+          "P4": 2,
+          "P3_total": 2,
+          "P4_total": 2
+        },
+        "fused": {
+          "P3": 2,
+          "P4": 2,
+          "P3_total": 2,
+          "P4_total": 2
+        },
+        "regression_sur_les_paliers": false,
+        "action_delta_at_spawn": 1e-06,
+        "criterion": "la fusion doit changer l'action et ne pas baisser P3/P4 ; mesure sur 2+2 graines (juge de porte, pas le juge officiel à 10+10)"
+      }
+    },
+    "artifact_sha256": "efe2814ec8f3bb848f01070a5d115ee56d24053acb05560b1d9d9c2cfa272194",
+    "base_unchanged": true
+  }
+}

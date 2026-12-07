@@ -1,0 +1,640 @@
+{
+  "tests": {
+    "T42-R1": {
+      "ok": true,
+      "budget_s": 180,
+      "wall_s": 4.868,
+      "under_budget": true,
+      "error": null,
+      "details": {
+        "at": "2026-12-06T23:05:45.573920+00:00",
+        "stage": "S42-suite",
+        "restitution_passed": 8,
+        "restitution_questions": 8,
+        "restitution_floor_ok": true,
+        "holdout_passed": 6,
+        "holdout_questions": 8,
+        "holdout_hash_current": true,
+        "model_all_state_hash": "c90959d1a47384d8211f6f4e13138cec6e606d73a71cd15b061e87c819ac3c7b",
+        "text_parameters": 42099712,
+        "ok": true
+      }
+    },
+    "T42-R2": {
+      "ok": true,
+      "budget_s": 180,
+      "wall_s": 0.001,
+      "under_budget": true,
+      "error": null,
+      "details": {
+        "issues": [],
+        "limits": [
+          "P5 0/6 — limite"
+        ],
+        "table": {
+          "P1": {
+            "passed": 9,
+            "total": 10,
+            "status": "tenu",
+            "mean_distance": -0.0771,
+            "falls": 1
+          },
+          "P2": {
+            "passed": 9,
+            "total": 10,
+            "status": "tenu",
+            "mean_distance": -0.0782,
+            "falls": 1
+          },
+          "P3": {
+            "passed": 8,
+            "total": 10,
+            "status": "tenu",
+            "mean_distance": 2.4689,
+            "falls": 2
+          },
+          "P4": {
+            "passed": 10,
+            "total": 10,
+            "status": "tenu",
+            "mean_distance": 2.8738,
+            "falls": 0
+          },
+          "P5": {
+            "passed": 0,
+            "total": 6,
+            "status": "limite",
+            "mean_distance": 0.4761,
+            "falls": 3
+          },
+          "P6": {
+            "passed": 4,
+            "total": 6,
+            "status": "tenu",
+            "mean_distance": 2.8286,
+            "falls": 2
+          }
+        }
+      }
+    },
+    "T42-R3": {
+      "ok": true,
+      "budget_s": 120,
+      "wall_s": 4.771,
+      "under_budget": true,
+      "error": null,
+      "details": {
+        "detected": 2,
+        "moving": [
+          {
+            "seed": 43200,
+            "static": false,
+            "visible_at_any_time": true,
+            "ball_entered_at": 1.82,
+            "first_reaction_at": 1.9000000000000001,
+            "latency_ms": 80.0,
+            "latency_from_motion_start_ms": 1900.0,
+            "max_action_delta": 0.056999,
+            "mean_action_delta": 0.009311,
+            "mean_probabilities": [
+              0.4149,
+              0.5466,
+              0.0386
+            ],
+            "fell": false,
+            "seconds": 4.0,
+            "final_class": [
+              0.0035,
+              0.988,
+              0.0085
+            ]
+          },
+          {
+            "seed": 43201,
+            "static": false,
+            "visible_at_any_time": true,
+            "ball_entered_at": 1.9000000000000001,
+            "first_reaction_at": 1.9000000000000001,
+            "latency_ms": 0.0,
+            "latency_from_motion_start_ms": 1900.0,
+            "max_action_delta": 0.055912,
+            "mean_action_delta": 0.008445,
+            "mean_probabilities": [
+              0.4209,
+              0.5376,
+              0.0414
+            ],
+            "fell": false,
+            "seconds": 4.0,
+            "final_class": [
+              0.0023,
+              0.9889,
+              0.0088
+            ]
+          }
+        ],
+        "static": [
+          {
+            "seed": 43202,
+            "static": true,
+            "visible_at_any_time": true,
+            "ball_entered_at": 0.0,
+            "first_reaction_at": 0.1,
+            "latency_ms": 100.0,
+            "latency_from_motion_start_ms": 100.0,
+            "max_action_delta": 0.063205,
+            "mean_action_delta": 0.00343,
+            "mean_probabilities": [
+              0.0051,
+              0.978,
+              0.0169
+            ],
+            "fell": false,
+            "seconds": 4.0,
+            "final_class": [
+              0.0068,
+              0.9831,
+              0.0101
+            ]
+          }
+        ],
+        "discrimination": 0.9833,
+        "per_class": {
+          "vide": {
+            "accuracy": 1.0,
+            "total": 40
+          },
+          "statique": {
+            "accuracy": 0.975,
+            "total": 40
+          },
+          "mobile": {
+            "accuracy": 0.975,
+            "total": 40
+          }
+        },
+        "confusion": [
+          [
+            40,
+            0,
+            0
+          ],
+          [
+            1,
+            39,
+            0
+          ],
+          [
+            0,
+            1,
+            39
+          ]
+        ]
+      }
+    },
+    "T42-R4": {
+      "ok": true,
+      "budget_s": 180,
+      "wall_s": 1.424,
+      "under_budget": true,
+      "error": null,
+      "details": {
+        "issues": [],
+        "reference": {
+          "flat": {
+            "passed": 2,
+            "total": 4,
+            "mean_distance": 1.4646,
+            "falls": 2
+          },
+          "slope": {
+            "passed": 0,
+            "total": 4,
+            "mean_distance": -0.5645,
+            "falls": 4
+          },
+          "step": {
+            "passed": 0,
+            "total": 4,
+            "mean_distance": 0.3881,
+            "falls": 2
+          },
+          "box": {
+            "passed": 4,
+            "total": 4,
+            "mean_distance": 4.0652,
+            "falls": 0
+          }
+        },
+        "fresh": {
+          "flat": {
+            "passed": 4,
+            "total": 4,
+            "mean_distance": 2.9451,
+            "falls": 0
+          },
+          "slope": {
+            "passed": 0,
+            "total": 4,
+            "mean_distance": -0.6263,
+            "falls": 4
+          },
+          "step": {
+            "passed": 0,
+            "total": 4,
+            "mean_distance": 1.0247,
+            "falls": 1
+          },
+          "box": {
+            "passed": 4,
+            "total": 4,
+            "mean_distance": 3.9944,
+            "falls": 0
+          }
+        },
+        "moving": {
+          "reference": [
+            {
+              "seed": 41540,
+              "static": false,
+              "visible_at_any_time": true,
+              "ball_entered_at": 2.6,
+              "first_reaction_at": 2.6,
+              "latency_ms": 0.0,
+              "max_action_delta": 0.231797,
+              "mean_action_delta": 0.015166,
+              "mean_probabilities": [
+                0.6062,
+                0.318,
+                0.0758
+              ],
+              "fell": false,
+              "seconds": 4.0,
+              "final_class": [
+                0.937,
+                0.0624,
+                0.0006
+              ]
+            },
+            {
+              "seed": 41541,
+              "static": false,
+              "visible_at_any_time": true,
+              "ball_entered_at": 2.5,
+              "first_reaction_at": 2.5,
+              "latency_ms": 0.0,
+              "max_action_delta": 0.219742,
+              "mean_action_delta": 0.015998,
+              "mean_probabilities": [
+                0.5795,
+                0.3403,
+                0.0802
+              ],
+              "fell": false,
+              "seconds": 4.0,
+              "final_class": [
+                0.9124,
+                0.0868,
+                0.0008
+              ]
+            }
+          ],
+          "fresh": [
+            {
+              "seed": 43120,
+              "static": false,
+              "visible_at_any_time": true,
+              "ball_entered_at": 2.46,
+              "first_reaction_at": 2.46,
+              "latency_ms": 0.0,
+              "max_action_delta": 0.219041,
+              "mean_action_delta": 0.016846,
+              "mean_probabilities": [
+                0.574,
+                0.3424,
+                0.0836
+              ],
+              "fell": false,
+              "seconds": 4.0,
+              "final_class": [
+                0.9131,
+                0.0861,
+                0.0008
+              ]
+            },
+            {
+              "seed": 43121,
+              "static": false,
+              "visible_at_any_time": true,
+              "ball_entered_at": 2.52,
+              "first_reaction_at": 2.52,
+              "latency_ms": 0.0,
+              "max_action_delta": 0.227304,
+              "mean_action_delta": 0.016273,
+              "mean_probabilities": [
+                0.5836,
+                0.3352,
+                0.0812
+              ],
+              "fell": false,
+              "seconds": 4.0,
+              "final_class": [
+                0.952,
+                0.0475,
+                0.0005
+              ]
+            }
+          ]
+        },
+        "rerun_flat_43100": {
+          "reward": 1958.1894,
+          "distance": 3.0968,
+          "fell": false,
+          "steps": 1500,
+          "seconds": 30.0,
+          "height": 0.8168,
+          "upright": 0.9979,
+          "box_pushed": 0.0,
+          "seed": 43100,
+          "kind": "eval",
+          "scene": "flat",
+          "mode": "walk"
+        }
+      }
+    },
+    "T42-R5": {
+      "ok": true,
+      "budget_s": 120,
+      "wall_s": 0.053,
+      "under_budget": true,
+      "error": null,
+      "details": {
+        "state_hash": "88dd4927fd44f852ad1a1178dba2ecab52231ebadd42c25c37df7ff47c3ab618",
+        "all_state_hash": "81cf9a214d26541ecf31c38a6e4146295e7746e50397dbb68c60336a6e0ca017",
+        "loaded_hashes": {
+          "state_hash": "88dd4927fd44f852ad1a1178dba2ecab52231ebadd42c25c37df7ff47c3ab618",
+          "all_state_hash": "81cf9a214d26541ecf31c38a6e4146295e7746e50397dbb68c60336a6e0ca017"
+        },
+        "action_max_delta": 0.0,
+        "skills": [
+          {
+            "code": 2,
+            "label": "se tenir debout en 3D, tête ARS (CPG nulle), sessions S42-P1",
+            "skill": "stand",
+            "sessions": "S42-stand-288",
+            "date": "2026-12-06",
+            "episodes": 288,
+            "episode_seconds": 10.0,
+            "scene": "flat"
+          },
+          {
+            "code": 3,
+            "label": "marcher en 3D, CPG scriptée + tête ARS, sessions S42-P3/P4",
+            "skill": "walk",
+            "sessions": "S42-walk-800",
+            "date": "2026-12-06",
+            "episodes": 800,
+            "episode_seconds": 10.0,
+            "scene": "flat"
+          },
+          {
+            "code": 4,
+            "label": "marcher en 3D, CPG scriptée seule retenue après rejet ARS 10 s, sessions S42-P3/P4",
+            "skill": "walk",
+            "sessions": "S42-P3/P4",
+            "date": "2026-12-06",
+            "episodes": 0,
+            "rejected_candidate": {
+              "code": 3,
+              "label": "marcher en 3D, CPG scriptée + tête ARS, sessions S42-P3/P4",
+              "skill": "walk",
+              "sessions": "S42-walk-800",
+              "date": "2026-12-06",
+              "episodes": 800,
+              "episode_seconds": 10.0,
+              "scene": "flat"
+            },
+            "rejection_reason": "P3 0/10, P4 0/10 en 30 s (le candidat ARS 10 s était 2,512 en validation 10 s)"
+          },
+          {
+            "code": 5,
+            "label": "franchir un degré de 7 cm en 3D, CPG + tête ARS, sessions S42-P5",
+            "skill": "step",
+            "sessions": "S42-step-512",
+            "date": "2026-12-06",
+            "episodes": 512,
+            "episode_seconds": 20.0,
+            "scene": "step"
+          },
+          {
+            "code": 6,
+            "label": "voir le mouvement, appris en simu S42",
+            "skill": "voir le mouvement",
+            "sessions": "S42-V-600",
+            "date": "2026-12-06",
+            "val_accuracy": 0.675,
+            "classes": 3,
+            "frames": "2x48x48"
+          },
+          {
+            "code": 7,
+            "label": "voir le mouvement, appris en simu S42",
+            "skill": "voir le mouvement",
+            "sessions": "S42-V-600",
+            "date": "2026-12-06",
+            "val_accuracy": 0.975,
+            "classes": 3,
+            "frames": "2x48x48"
+          },
+          {
+            "code": 8,
+            "label": "voir le mouvement, appris en simu S42",
+            "skill": "voir le mouvement",
+            "sessions": "S42-V-600",
+            "date": "2026-12-06",
+            "val_accuracy": 0.7333,
+            "classes": 3,
+            "frames": "2x48x48"
+          },
+          {
+            "code": 9,
+            "label": "voir le mouvement, appris en simu S42",
+            "skill": "voir le mouvement",
+            "sessions": "S42-V-600",
+            "date": "2026-12-06",
+            "val_accuracy": 0.9833,
+            "classes": 3,
+            "frames": "2x48x48"
+          }
+        ],
+        "events": 8
+      }
+    },
+    "T42-R6": {
+      "ok": true,
+      "budget_s": 420,
+      "wall_s": 12.407,
+      "under_budget": true,
+      "error": null,
+      "details": {
+        "zero": {
+          "ok": false,
+          "base_ok": true,
+          "labels_ok": true,
+          "delta_non_vide": false,
+          "delta_parameters": 1500,
+          "label": "adaptation motrice 3D, appris en simu, sessions S42-fusion",
+          "code": 10,
+          "acceptable": false
+        },
+        "no_verdict": {
+          "status": "verdict_requis",
+          "applied": 0,
+          "reason": "verdict_commanditaire_absent"
+        },
+        "bad_proposal": {
+          "ok": true,
+          "base_ok": true,
+          "labels_ok": true,
+          "delta_non_vide": true,
+          "delta_parameters": 1500,
+          "label": "adaptation motrice 3D, appris en simu, sessions S42-fusion",
+          "code": 10,
+          "acceptable": false
+        },
+        "bad_verdict": {
+          "status": "refusee_automatiquement",
+          "applied": 0,
+          "reason": "regression_sur_les_paliers",
+          "behavior": {
+            "base": {
+              "P3": 2,
+              "P4": 2,
+              "P3_total": 2,
+              "P4_total": 2
+            },
+            "fused": {
+              "P3": 0,
+              "P4": 0,
+              "P3_total": 2,
+              "P4_total": 2
+            },
+            "regression_sur_les_paliers": true,
+            "action_delta_at_spawn": 1.0,
+            "criterion": "la fusion doit changer l'action et ne pas baisser P3/P4 ; mesure sur 2+2 graines (juge de porte, pas le juge officiel à 10+10)"
+          }
+        },
+        "bad_label": {
+          "status": "refusee_automatiquement",
+          "applied": 0,
+          "reason": "etiquette_ou_delta_invalide",
+          "check": {
+            "ok": false,
+            "base_ok": true,
+            "labels_ok": false,
+            "delta_non_vide": true,
+            "delta_parameters": 1500,
+            "label": "adaptation motrice 3D, appris en simu, sessions S42-fusion",
+            "code": 10
+          }
+        },
+        "good_proposal": {
+          "ok": true,
+          "base_ok": true,
+          "labels_ok": true,
+          "delta_non_vide": true,
+          "delta_parameters": 1500,
+          "label": "adaptation motrice 3D, appris en simu, sessions S42-fusion",
+          "code": 10,
+          "acceptable": true
+        },
+        "good_verdict": {
+          "event": "fusion",
+          "at": "2026-12-06T23:06:04.205443+00:00",
+          "status": "fusionnee",
+          "applied": 1500,
+          "base_unchanged": true,
+          "label": "adaptation motrice 3D, appris en simu, sessions S42-fusion",
+          "code": 10,
+          "fused_hash": "afb5ee4afa316175a596dffa34ff217c735d121a47632ab2575d4213a8f3b475",
+          "behavior": {
+            "base": {
+              "P3": 2,
+              "P4": 2,
+              "P3_total": 2,
+              "P4_total": 2
+            },
+            "fused": {
+              "P3": 2,
+              "P4": 2,
+              "P3_total": 2,
+              "P4_total": 2
+            },
+            "regression_sur_les_paliers": false,
+            "action_delta_at_spawn": 1e-06,
+            "criterion": "la fusion doit changer l'action et ne pas baisser P3/P4 ; mesure sur 2+2 graines (juge de porte, pas le juge officiel à 10+10)"
+          }
+        },
+        "artifact_sha256": "efe2814ec8f3bb848f01070a5d115ee56d24053acb05560b1d9d9c2cfa272194",
+        "base_unchanged": true
+      }
+    },
+    "T42-R7": {
+      "ok": true,
+      "budget_s": 120,
+      "wall_s": 0.037,
+      "under_budget": true,
+      "error": null,
+      "details": {
+        "law9": {
+          "ok": true,
+          "parameters": 20,
+          "bad": [],
+          "unlabeled_values": 0,
+          "by_label": {
+            "se tenir debout en 3D, tête ARS (CPG nulle), sessions S42-P1": 1500,
+            "marcher en 3D, CPG scriptée seule retenue après rejet ARS 10 s, sessions S42-P3/P4": 1500,
+            "franchir un degré de 7 cm en 3D, CPG + tête ARS, sessions S42-P5": 1500,
+            "naissance : branche moteur-vision S42": 1500,
+            "voir le mouvement, appris en simu S42": 23119
+          },
+          "events": 8,
+          "labels": {
+            "1": "naissance : branche moteur-vision S42",
+            "2": "se tenir debout en 3D, tête ARS (CPG nulle), sessions S42-P1",
+            "3": "marcher en 3D, CPG scriptée + tête ARS, sessions S42-P3/P4",
+            "4": "marcher en 3D, CPG scriptée seule retenue après rejet ARS 10 s, sessions S42-P3/P4",
+            "5": "franchir un degré de 7 cm en 3D, CPG + tête ARS, sessions S42-P5",
+            "6": "voir le mouvement, appris en simu S42",
+            "7": "voir le mouvement, appris en simu S42",
+            "8": "voir le mouvement, appris en simu S42",
+            "9": "voir le mouvement, appris en simu S42"
+          }
+        },
+        "origin_buffers": 20,
+        "parameters": 20,
+        "state_hash": "88dd4927fd44f852ad1a1178dba2ecab52231ebadd42c25c37df7ff47c3ab618"
+      }
+    },
+    "T42-R8": {
+      "ok": true,
+      "budget_s": 120,
+      "wall_s": 0.628,
+      "under_budget": true,
+      "error": null,
+      "details": {
+        "issues": [],
+        "js_ok": true,
+        "fidelity_max_error_m": 4.818519972615495e-06,
+        "artifact_unchanged": true,
+        "vision_frame_values": 2304,
+        "page_bytes": 13696,
+        "brainmap_bytes": 7462
+      }
+    }
+  },
+  "started": "2026-12-07T00:05:40",
+  "budget_total_s": 1440,
+  "all_ok": true,
+  "all_under_budget": true
+}

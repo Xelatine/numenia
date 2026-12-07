@@ -1,0 +1,189 @@
+"""La vue 3D en direct : géométrie mesurée, caméra de tête, réaction visuelle.
+
+A background thread steps the MuJoCo humanoid at 50 Hz and publishes the
+measured geometry at 20 Hz.  The page draws it; nothing is a canned animation.
+The live scene is ``moving`` (a ball crosses the field without colliding), so
+the head camera sees a real moving object and the vision branch can react.
+"""
+
+from __future__ import annotations
+
+import threading
+import time
+from pathlib import Path
+
+import numpy as np
+import torch
+
+from .branch import MotorVisionBranch
+from .world import HumanoidWorld
+
+ROOT = Path(__file__).resolve().parents[2]
+BRANCH = ROOT / "data" / "lab" / "s42" / "motor" / "branch_s42.pt"
+
+
+class Robot3DDemo:
+    def __init__(self, branch_path: str | Path | None = None, *, update_hz: float = 20.0) -> None:
+        self.branch_path = Path(branch_path) if branch_path else BRANCH
+        self.branch: MotorVisionBranch | None = None
+        self.error: str | None = None
+        if self.branch_path.exists():
+            try:
+                self.branch = MotorVisionBranch.load(self.branch_path)
+            except Exception as error:
+                self.error = f"{type(error).__name__}: {error}"
+        else:
+            self.error = "branche S42 absente"
+        self.update_hz = float(update_hz)
+        self.lock = threading.RLock()
+        self.running = False
+        self.episode = 0
+        self.falls = 0
+        self.best_distance = 0.0
+        self.seed_base = 44000
+        self.scene = "moving"
+        self.mode = "walk"
+        self.world: HumanoidWorld | None = None
+        self.prev_frame: np.ndarray | None = None
+        self._thread: threading.Thread | None = None
+        if self.branch is not None:
+            self.law9 = self.branch.validate_origins()
+            self.branch_hash = self.branch.state_hash()
+            self.world = self._new_world()
+            self._state = self._snapshot()
+        else:
+            self._state = {"ok": False, "error": self.error}
+
+    def _new_world(self) -> HumanoidWorld:
+        self.episode += 1
+        self.prev_frame = None
+        return HumanoidWorld(
+            self.scene,
+            seed=self.seed_base + self.episode,
+            max_seconds=30.0,
+            task="walk",
+            vision=True,
+            vision_every=5,
+            ball_collides=False,
+        )
+
+    def start(self) -> None:
+        if self.branch is None:
+            return
+        if self._thread is not None and self._thread.is_alive():
+            return
+        self.running = True
+        self._thread = threading.Thread(target=self._loop, name="s42-robot3d-demo", daemon=True)
+        self._thread.start()
+
+    def stop(self) -> None:
+        self.running = False
+
+    def _frame_pair(self, frame: np.ndarray | None) -> np.ndarray | None:
+        if frame is None:
+            return None
+        if self.prev_frame is None:
+            return np.stack([frame, frame])
+        return np.stack([self.prev_frame, frame])
+
+    def _snapshot(self) -> dict:
+        if self.world is None:
+            return {"ok": False, "error": self.error or "démo absente"}
+        state = self.world.render_geometry()
+        state.update(
+            {
+                "episode": self.episode,
+                "falls": self.falls,
+                "best_distance": round(self.best_distance, 4),
+                "between_episodes": False,
+                "last_end": None,
+                "mode": self.mode,
+                "branch_hash": self.branch_hash if self.branch else None,
+                "law9_ok": self.law9["ok"] if self.branch else False,
+                "skills": self.branch.skills if self.branch else [],
+            }
+        )
+        if self.branch is not None and self.world.last_frame is not None:
+            state["vision"] = [int(v) for v in np.asarray(self.world.last_frame, dtype=np.uint8).reshape(-1)]
+            pair = self._frame_pair(self.world.last_frame)
+            if pair is not None:
+                started = time.perf_counter()
+                probabilities = self.branch.classify(pair)
+                features = self.branch.vision_features(pair)
+                state["vision_probs"] = [round(float(v), 4) for v in probabilities]
+                state["vision_features"] = [round(float(v), 4) for v in features]
+                state["vision_latency_ms"] = round((time.perf_counter() - started) * 1000.0, 3)
+                with torch.no_grad():
+                    reaction = self.branch.reaction(torch.as_tensor(features, dtype=torch.float32)).numpy()
+                state["reaction"] = [round(float(v), 4) for v in np.clip(0.6 * reaction, -1.0, 1.0)]
+        return state
+
+    def _loop(self) -> None:
+        if self.world is None or self.branch is None:
+            return
+        step_period = 1.0 / 50.0
+        state_period = 1.0 / self.update_hz
+        next_step = time.perf_counter()
+        last_state = 0.0
+        while self.running:
+            try:
+                with self.lock:
+                    world = self.world
+                    if world is None:
+                        break
+                    observation = world.observe()
+                    frame = world.last_frame
+                    pair = self._frame_pair(frame)
+                    action = self.branch.act(observation, mode=self.mode, frame_pair=pair, use_vision=True)
+                    _, _, done, info = world.step(action)
+                    self.prev_frame = frame if frame is not None else self.prev_frame
+                    self.best_distance = max(self.best_distance, float(world.distance))
+                    if done:
+                        fallen = bool(world.fallen)
+                        if fallen:
+                            self.falls += 1
+                        state = self._snapshot()
+                        state["between_episodes"] = True
+                        state["last_end"] = "chute" if fallen else "temps écoulé"
+                        self._state = state
+                        time.sleep(0.9)
+                        self.world = self._new_world()
+                        self.prev_frame = None
+                        next_step = time.perf_counter()
+                        continue
+                    now = time.perf_counter()
+                    if now - last_state >= state_period:
+                        last_state = now
+                        with self.lock:
+                            self._state = self._snapshot()
+                next_step += step_period
+                delay = next_step - time.perf_counter()
+                if delay > 0:
+                    time.sleep(delay)
+                else:
+                    next_step = time.perf_counter()
+            except Exception as error:
+                with self.lock:
+                    self._state = {"ok": False, "error": f"{type(error).__name__}: {error}"}
+                time.sleep(1.0)
+
+    def state(self) -> dict:
+        with self.lock:
+            return dict(self._state)
+
+    def status(self) -> dict:
+        return {
+            "running": bool(self.running and self._thread is not None and self._thread.is_alive()),
+            "branch_loaded": self.branch is not None,
+            "branch_path": str(self.branch_path),
+            "branch_hash": self.branch_hash if self.branch else None,
+            "parameter_count": self.branch.parameter_count() if self.branch else 0,
+            "law9_ok": self.branch.validate_origins()["ok"] if self.branch else False,
+            "skills": self.branch.skills if self.branch else [],
+            "episode": self.episode,
+            "falls": self.falls,
+            "best_distance": round(self.best_distance, 4),
+            "scene": self.scene,
+            "mode": self.mode,
+            "error": self.error,
+        }

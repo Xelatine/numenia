@@ -30,6 +30,8 @@ from mycelia.core.probe import ActivationProbe, measure_probe_latency  # noqa: E
 from mycelia.robot.companion import MotorCompanion  # noqa: E402
 from mycelia.robot.demo import RobotDemo  # noqa: E402
 from mycelia.robot.sandbox import MotorSandbox  # noqa: E402
+from mycelia.robot3d.companion import MotorVisionCompanion  # noqa: E402
+from mycelia.robot3d.demo import Robot3DDemo  # noqa: E402
 
 HOST = "127.0.0.1"
 CORE = ROOT / "data" / "lab" / "s40" / "core"
@@ -41,10 +43,26 @@ LAST_RUN: dict | None = None
 PROBE_LATENCY: dict | None = None
 COMPANION: MotorCompanion | None = None
 ROBOT: RobotDemo | None = None
+ROBOT3D: Robot3DDemo | None = None
+COMPANION3D: MotorVisionCompanion | None = None
 MOTOR_SANDBOX = None
 MOTOR_LOCK = threading.Lock()
 FLOORS_CACHE: dict = {"at": 0.0, "data": None}
 HEALTH_CACHE: dict = {"at": 0.0, "data": None}
+
+
+def paliers() -> dict:
+    for path in (
+        ROOT / "data" / "lab" / "s42" / "benches" / "paliers.json",
+        ROOT / "data" / "lab" / "s42" / "paliers.json",
+    ):
+        if not path.exists():
+            continue
+        try:
+            return json.loads(path.read_text(encoding="utf-8"))
+        except Exception:
+            return {}
+    return {}
 
 
 def read_json(name: str) -> dict | None:
@@ -208,23 +226,37 @@ def index():
 
 @APP.get("/brainmap")
 def brainmap_page():
+    return (ROOT / "mycelia" / "robot3d" / "brainmap.html").read_text(encoding="utf-8")
+
+
+@APP.get("/brainmap/text")
+def brainmap_text_page():
     return load_page()
 
 
 @APP.get("/robot")
 def robot_page():
-    return (ROOT / "mycelia" / "robot" / "page.html").read_text(encoding="utf-8")
+    return (ROOT / "mycelia" / "robot3d" / "page3d.html").read_text(encoding="utf-8")
 
 
 @APP.get("/robot/state")
 def robot_state():
     with LOCK:
-        payload = ROBOT.state() if ROBOT is not None else {"ok": False, "error": "démo non démarrée"}
+        payload = ROBOT3D.state() if ROBOT3D is not None else {"ok": False, "error": "démo 3D non démarrée"}
         payload.setdefault("ok", True)
         payload["floors"] = floors()
-        payload["skills"] = COMPANION.skills if COMPANION is not None else []
-        payload["law9"] = COMPANION.branch.validate_origins()["ok"] if COMPANION is not None else None
-        payload["robot"] = ROBOT.status() if ROBOT is not None else None
+        payload["paliers"] = paliers()
+        if ROBOT3D is not None:
+            status = ROBOT3D.status()
+            payload["robot"] = status
+            payload["skills"] = COMPANION3D.skills if COMPANION3D is not None else (ROBOT3D.branch.skills if ROBOT3D.branch is not None else [])
+            payload["skill_events"] = len(ROBOT3D.branch.skills) if ROBOT3D.branch is not None else 0
+            payload["law9_ok"] = status.get("law9_ok")
+            payload["branch_parameters"] = status.get("parameter_count")
+        else:
+            payload["robot"] = None
+            payload["skills"] = []
+        payload["s41_skills"] = COMPANION.skills if COMPANION is not None else []
     return jsonify(payload)
 
 
@@ -233,7 +265,10 @@ def skills():
     with LOCK:
         if COMPANION is None:
             return jsonify({"ok": False, "error": "compagnon moteur absent"}), 503
-        return jsonify({"ok": True, **COMPANION.status()})
+        payload = COMPANION.status()
+        payload["s42"] = COMPANION3D.status() if COMPANION3D is not None else None
+        payload["paliers"] = paliers()
+        return jsonify({"ok": True, **payload})
 
 
 @APP.post("/api/motor/fusion/propose")
@@ -275,6 +310,10 @@ def motor_fusion_verdict():
 def skill_provenance():
     name = request.args.get("skill", "marcher").strip() or "marcher"
     with LOCK:
+        if COMPANION3D is not None:
+            answer = COMPANION3D.provenance(name)
+            if answer.get("ok"):
+                return jsonify(answer)
         if COMPANION is None:
             return jsonify({"ok": False, "error": "compagnon moteur absent"}), 503
         return jsonify(COMPANION.provenance(name))
@@ -311,7 +350,13 @@ def health():
             "brainmap_probe_latency": PROBE_LATENCY,
             "checkpoint": status["checkpoint"],
             "device": status["device"],
-            "robot": ROBOT.status() if ROBOT is not None else None,
+            "robot": ROBOT3D.status() if ROBOT3D is not None else None,
+            "robot3d": ROBOT3D.status() if ROBOT3D is not None else None,
+            "paliers": paliers(),
+            "vision": paliers().get("T42-V"),
+            "s42_branch": ROBOT3D.branch.state_hash() if ROBOT3D is not None and ROBOT3D.branch is not None else None,
+            "s42_law9": ROBOT3D.branch.validate_origins() if ROBOT3D is not None and ROBOT3D.branch is not None else None,
+            "s42_parameters": ROBOT3D.branch.parameter_count() if ROBOT3D is not None and ROBOT3D.branch is not None else None,
             "motor_branch": COMPANION.status()["branch_state_hash"] if COMPANION is not None else None,
             "motor_skills": len(COMPANION.skills) if COMPANION is not None else 0,
             "text_intact_with_motor": COMPANION.text_is_intact() if COMPANION is not None else None,
@@ -419,6 +464,24 @@ def chat():
     session_id = str(body.get("session_id", "")).strip() or None
     # Motor-skill provenance is answered from the skill registry, never
     # invented by the language model.  Sandbox sessions keep their own path.
+    if session_id is None and COMPANION3D is not None:
+        provenance3d = COMPANION3D.match(message)
+        if provenance3d is not None:
+            with LOCK:
+                return jsonify(
+                    {
+                        "ok": True,
+                        "session_id": None,
+                        "sandbox": False,
+                        "answer": provenance3d["answer"],
+                        "origin": "registre des compétences moteur-vision S42",
+                        "learned": [],
+                        "answer_source": provenance3d["source"],
+                        "skill": provenance3d,
+                        "floors": floors(),
+                        "paliers": paliers(),
+                    }
+                )
     if session_id is None and COMPANION is not None:
         provenance = COMPANION.match(message)
         if provenance is not None:
@@ -575,7 +638,7 @@ def verdict():
 
 
 def main() -> None:
-    global ENGINE, PROBE_LATENCY, COMPANION, ROBOT
+    global ENGINE, PROBE_LATENCY, COMPANION, ROBOT, ROBOT3D, COMPANION3D
     parser = argparse.ArgumentParser()
     parser.add_argument("--host", default=HOST)
     parser.add_argument("--port", type=int, default=8768)
@@ -589,8 +652,9 @@ def main() -> None:
     PROBE_LATENCY = measure_probe_latency(ENGINE.model, prompt, repeats=args.latency_repeats)
     COMPANION = MotorCompanion(ENGINE)
     attached = COMPANION.attach()
-    ROBOT = RobotDemo()
-    ROBOT.start()
+    ROBOT3D = Robot3DDemo()
+    ROBOT3D.start()
+    COMPANION3D = MotorVisionCompanion(ROBOT3D.branch) if ROBOT3D.branch is not None else None
     print(
         json.dumps(
             {
@@ -606,7 +670,9 @@ def main() -> None:
                 "brainmap_probe_latency": PROBE_LATENCY,
                 "external_weights_bytes": 0,
                 "system_prompt": False,
-                "robot": ROBOT.status(),
+                "robot": ROBOT3D.status(),
+                "s42_branch": ROBOT3D.branch.state_hash() if ROBOT3D.branch is not None else None,
+                "s42_parameters": ROBOT3D.branch.parameter_count() if ROBOT3D.branch is not None else None,
                 "motor_branch": COMPANION.status()["branch_state_hash"],
                 "motor_skills": len(COMPANION.skills),
                 "text_intact_with_motor": attached["ok"],
