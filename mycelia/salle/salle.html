@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Numenia S43 — la salle blanche</title>
+<style>
+:root{color-scheme:light;--bg:#f3f6f4;--panel:#ffffff;--line:#d7dfda;--ink:#17211d;--muted:#61746b;--accent:#0f766e;--warm:#a16207;--bad:#b91c1c;--sky:#1d4ed8;--ghost:#eef3f0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,Segoe UI,sans-serif}
+main{max-width:1280px;margin:0 auto;padding:22px 16px 60px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:4px}
+h1{font-size:23px;margin:0;font-weight:700;letter-spacing:-.01em}h1 span{color:var(--accent)}
+.sub{color:var(--muted);font-size:13px;margin:2px 0 16px}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(330px,.95fr);gap:14px}@media(max-width:980px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 12px;box-shadow:0 8px 24px #16241d0a}
+.title{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#f7faf8;cursor:grab;border:1px solid var(--ghost)}canvas:active{cursor:grabbing}
+.hud{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;font:12px/1.5 ui-monospace,Consolas,monospace;color:var(--muted)}
+.hud b{color:var(--ink);font-weight:600}
+.tag{display:inline-block;border:1px solid #b7d6ce;color:var(--accent);background:#effaf7;border-radius:999px;padding:2px 9px;font-size:11px;margin:2px 4px 2px 0}
+.tag.warn{border-color:#ead4a7;color:var(--warm);background:#fdf8ec}.tag.bad{border-color:#f0c2c2;color:var(--bad);background:#fdf1f1}
+.tag.muted{border-color:var(--line);color:var(--muted);background:var(--ghost)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+button{font:600 13px/1 system-ui;border:1px solid var(--line);background:var(--ghost);color:var(--ink);border-radius:10px;padding:9px 12px;cursor:pointer}
+button:hover{border-color:#b9c9c1}button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.mic{width:100%;padding:13px;font-size:14px;background:#0f766e;color:#fff;border:0}button.mic.live{background:#b91c1c}
+button:disabled{opacity:.45;cursor:not-allowed}
+input[type=text]{flex:1;min-width:140px;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font:14px system-ui;background:#fbfdfc}
+#transcript{min-height:22px;font-size:14px;color:var(--muted);margin:8px 0 0}
+#answer{font-size:16px;line-height:1.5;margin:8px 0 0;min-height:22px}
+.steps{margin:10px 0 0;display:flex;flex-direction:column;gap:6px}
+.step{display:grid;grid-template-columns:20px 1fr auto;gap:8px;align-items:start;font-size:12px;color:var(--muted)}
+.step .n{width:20px;height:20px;border-radius:50%;background:var(--ghost);border:1px solid var(--line);display:grid;place-items:center;font:600 10px/1 ui-monospace;color:var(--accent)}
+.step b{color:var(--ink);font-weight:600}
+.lat{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.lat span{font:11px/1 ui-monospace;border:1px solid var(--line);border-radius:7px;padding:5px 6px;color:var(--muted);background:#fbfdfc}.lat b{color:var(--ink)}
+.gesture{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;border-top:1px dashed var(--line);padding:9px 0;font-size:13px}
+.gesture:first-of-type{border-top:0}.gesture .res{font:11px/1.4 ui-monospace;color:var(--muted);grid-column:1/-1}
+.eye{width:104px;height:104px;image-rendering:pixelated;border:1px solid var(--line);border-radius:9px;background:#000;float:left;margin:0 10px 6px 0}
+.muted{color:var(--muted);font-size:12px}.mono{font-family:ui-monospace,Consolas,monospace}
+#log{font:11px/1.5 ui-monospace,Consolas,monospace;color:var(--muted);white-space:pre-wrap;max-height:120px;overflow:auto;margin-top:10px}
+.bar{height:6px;background:var(--ghost);border-radius:4px;overflow:hidden;margin:2px 0 6px;border:1px solid var(--line)}.bar i{display:block;height:100%;background:var(--accent)}
+.legend{font:11px/1.5 ui-monospace;color:var(--muted);margin-top:8px}
+</style></head><body><main>
+<header><h1>Numenia <span>S43</span> — la salle blanche</h1>
+<div class="row"><a href="/robot">/robot</a><a href="/brainmap">/brainmap</a><a href="/health">/health</a><a href="/">chat</a></div></header>
+<div class="sub">Un monde clos, blanc, sans décor. Tu entres avec ton avatar, tu lui parles (micro local), elle pense avant de répondre, elle te voit par sa caméra et apprend tes gestes. Aucun CDN, aucun poids d'IA dans sa matière : Piper et Vosk sont des outils locaux documentés, hors loi 9.</div>
+<div class="grid"><section>
+  <div class="card">
+    <canvas id="world" width="880" height="560"></canvas>
+    <div class="hud">
+      <span>présence <b id="presence">—</b></span>
+      <span>occupation <b id="occ">—</b></span>
+      <span>mouvement <b id="mov">—</b></span>
+      <span>angle <b id="bearing">—</b> rad</span>
+      <span>distance <b id="dist">—</b> m</span>
+      <span>chutes <b id="falls">—</b></span>
+      <span>loi 9 <b id="law9">—</b></span>
+    </div>
+    <div class="legend">flèches / WASD : déplacer ton avatar · glisser : tourner la caméra · molette : zoom</div>
+    <div id="log"></div>
+  </div>
+  <div class="card"><div class="title">La caméra de tête de Numenia — 48×48, ce qu'elle voit vraiment</div>
+    <canvas id="eye" class="eye" width="104" height="104"></canvas>
+    <div class="muted">La salle est uniformément blanche ; ton avatar est la silhouette sombre. La présence est mesurée par la fraction de pixels sombres, le mouvement par la différence entre deux trames. <b id="eyeclass">—</b></div>
+    <div style="clear:both"></div>
+  </div>
+</section><aside>
+  <div class="card">
+    <div class="title">1 · la parole — micro local → texte → pensée → voix</div>
+    <button id="mic" class="mic">Clique et parle (clique encore pour finir)</button>
+    <div id="transcript">—</div>
+    <div id="answer"></div>
+    <div id="thought" class="steps"></div>
+    <div id="lat" class="lat"></div>
+    <div class="row" style="margin-top:10px"><input id="text" type="text" placeholder="ou écris-lui…" autocomplete="off"><button id="send">Envoyer</button></div>
+    <div class="muted" style="margin-top:8px">La réponse n'est jamais produite avant les trois pas de pensée. La provenance de chaque réponse est affichée : corps S40, caméra, mémoire ou registre loi 9.</div>
+  </div>
+  <div class="card">
+    <div class="title">2 · les gestes — démonstration puis imitation</div>
+    <div id="gestures"></div>
+    <div class="row" style="margin-top:10px"><button id="all" class="primary">Apprendre les 4 gestes</button><span id="gstate" class="muted"></span></div>
+    <div class="muted" style="margin-top:8px">Juge posé avant : similarité ≥ 0,75 · amplitude 0,60–1,45 · corrélation ≥ 0,70 · ordre des articulations. Une chute est un échec. 2–3 gestes maîtrisés = succès ; le reste est publié comme limite.</div>
+  </div>
+  <div class="card"><div class="title">3 · la mémoire sociale</div><div id="memory" class="muted">—</div><div id="memorytags" style="margin-top:8px"></div></div>
+  <div class="card"><div class="title">4 · les planchers et la matière</div><div id="floors"></div><div id="matter" class="muted" style="margin-top:8px">—</div></div>
+</aside></div>
+</main><script>
+const $=id=>document.getElementById(id);
+const canvas=$('world'), ctx=canvas.getContext('2d');
+const W=canvas.width,H=canvas.height,FOV=62*Math.PI/180,F=H/(2*Math.tan(FOV/2));
+let cam={yaw:0.42,pitch:0.20,dist:4.8};
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]], add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]], mul=(a,s)=>[a[0]*s,a[1]*s,a[2]*s];
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2], cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const norm=a=>{const n=Math.hypot(a[0],a[1],a[2])||1;return [a[0]/n,a[1]/n,a[2]/n]};
+function qrot(q,v){const w=q[0],x=q[1],y=q[2],z=q[3];const tx=2*(y*v[2]-z*v[1]),ty=2*(z*v[0]-x*v[2]),tz=2*(x*v[1]-y*v[0]);return [v[0]+w*tx+(y*tz-z*ty),v[1]+w*ty+(z*tx-x*tz),v[2]+w*tz+(x*ty-y*tx)]}
+function camera(target){const cp=Math.cos(cam.pitch),sp=Math.sin(cam.pitch);const pos=[target[0]+cam.dist*cp*Math.sin(cam.yaw),target[1]-cam.dist*cp*Math.cos(cam.yaw),target[2]+cam.dist*sp];const fwd=norm(sub(target,pos));const right=norm(cross(fwd,[0,0,1]));const up=cross(right,fwd);return {pos,fwd,right,up}}
+function project(p,C){const d=sub(p,C.pos),z=dot(d,C.fwd);if(z<=0.05)return null;return {x:W/2+F*dot(d,C.right)/z,y:H/2-F*dot(d,C.up)/z,z}}
+const colors={pelvis:'#4d7fb3',torso:'#6da0d8',head:'#d8b58f',upper_arm_l:'#9fb4c9',forearm_l:'#9fb4c9',upper_arm_r:'#9fb4c9',forearm_r:'#9fb4c9',thigh_l:'#8aa6c2',shin_l:'#8aa6c2',thigh_r:'#8aa6c2',shin_r:'#8aa6c2',foot_l:'#70b18f',foot_r:'#70b18f'};
+function shade(hex,k){const h=hex.replace('#','');let r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);r=Math.min(255,Math.round(r*k));g=Math.min(255,Math.round(g*k));b=Math.min(255,Math.round(b*k));return `rgb(${r},${g},${b})`}
+function drawBox(center,quat,half,color,C,alpha=1){const corners=[];for(const sx of [-1,1])for(const sy of [-1,1])for(const sz of [-1,1])corners.push(add(center,qrot(quat,[sx*half[0],sy*half[1],sz*half[2]])));const faces=[[0,1,3,2],[4,6,7,5],[0,1,5,4],[2,3,7,6],[0,2,6,4],[1,3,7,5]];const light=norm([0.4,-0.5,0.9]);const out=[];for(const f of faces){const ps=f.map(i=>project(corners[i],C));if(ps.some(p=>!p))continue;const n=qrot(quat,norm([f[0]%2?1:-1,0,0]));const n2=qrot(quat,norm([0,f[1]%2?1:-1,0]));const n3=qrot(quat,norm([0,0,f[2]%2?1:-1]));const normal=f[0]%2?n:(f[1]%2?n2:n3);const k=0.62+0.38*Math.max(0,dot(normal,light));out.push({z:ps.reduce((s,p)=>s+p.z,0)/4,ps,k})}out.sort((a,b)=>b.z-a.z);for(const o of out){ctx.beginPath();ctx.moveTo(o.ps[0].x,o.ps[0].y);for(let i=1;i<o.ps.length;i++)ctx.lineTo(o.ps[i].x,o.ps[i].y);ctx.closePath();ctx.fillStyle=shade(color,o.k);ctx.globalAlpha=alpha;ctx.fill();ctx.globalAlpha=1;ctx.strokeStyle='#b9c9c1';ctx.lineWidth=.8;ctx.stroke()}}
+function drawCapsule(center,quat,r,half,color,C){const axis=qrot(quat,[0,0,1]);const a=project(sub(center,mul(axis,half)),C),b=project(add(center,mul(axis,half)),C);if(!a||!b)return;const z=Math.max(.3,(a.z+b.z)/2);ctx.strokeStyle=color;ctx.lineWidth=Math.max(1.4,2*r*F/z);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}
+function drawSphere(center,r,color,C){const p=project(center,C);if(!p)return;const rad=Math.max(1.4,r*F/p.z);ctx.beginPath();ctx.arc(p.x,p.y,rad,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();ctx.strokeStyle='#b9c9c1';ctx.lineWidth=.8;ctx.stroke()}
+function line(a,b,color,width=1,dash=[]){const pa=project(a,Cc),pb=project(b,Cc);if(!pa||!pb)return;ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.beginPath();ctx.moveTo(pa.x,pa.y);ctx.lineTo(pb.x,pb.y);ctx.stroke();ctx.setLineDash([])}
+let Cc=null;
+function drawRoom(s,C){const half=(s.room&&s.room.half)||3, h=(s.room&&s.room.height)||2.8;
+  ctx.fillStyle='#f7faf8';ctx.fillRect(0,0,W,H);
+  // floor
+  const corners=[[-half,-half,0],[half,-half,0],[half,half,0],[-half,half,0]].map(p=>project(p,C));
+  if(corners.every(Boolean)){ctx.beginPath();ctx.moveTo(corners[0].x,corners[0].y);for(let i=1;i<4;i++)ctx.lineTo(corners[i].x,corners[i].y);ctx.closePath();ctx.fillStyle='#eef3f0';ctx.fill();ctx.strokeStyle='#c9d4cf';ctx.stroke()}
+  for(let i=-half;i<=half;i+=1){line([i,-half,0],[i,half,0],'#dde6e1',.7);line([-half,i,0],[half,i,0],'#dde6e1',.7)}
+  // walls and ceiling edges
+  const c=[[-half,-half,0],[half,-half,0],[half,half,0],[-half,half,0],[-half,-half,h],[half,-half,h],[half,half,h],[-half,half,h]];
+  const edges=[[0,4],[1,5],[2,6],[3,7],[4,5],[5,6],[6,7],[7,4]];
+  for(const [a,b] of edges){line(c[a],c[b],'#b9c9c1',1.1)}
+}
+function draw(s){if(!s||!s.parts){ctx.fillStyle='#f7faf8';ctx.fillRect(0,0,W,H);return}
+  const pelvis=(s.parts||[]).find(p=>p.name==='pelvis');const target=pelvis?[pelvis.pos[0],0,1.02]:[0,0,1.02];const C=camera(target);Cc=C;
+  drawRoom(s,C);
+  const parts=(s.parts||[]).slice().sort((a,b)=>{const ca=add(a.pos,qrot(a.quat,a.local)),cb=add(b.pos,qrot(b.quat,b.local));const pa=project(ca,C),pb=project(cb,C);return (pb?pb.z:0)-(pa?pa.z:0)});
+  for(const p of parts){const center=add(p.pos,qrot(p.quat,p.local));const color=colors[p.name]||'#9fb4c9';if(p.kind==='box')drawBox(center,p.quat,p.size,color,C);else if(p.kind==='capsule')drawCapsule(center,p.quat,p.size[0],p.size[1],color,C);else drawSphere(center,p.size[0],color,C)}
+  if(s.avatar&&s.avatar.parts){for(const p of s.avatar.parts){const center=p.pos;const color='#1d262e';if(p.kind==='box')drawBox(center,p.quat,p.size,color,C);else if(p.kind==='capsule')drawCapsule(center,p.quat,p.size[0],p.size[1],color,C);else drawSphere(center,p.size[0],color,C)}}
+  // sight line and distance
+  const head=s.camera&&s.camera.pos?[s.camera.pos[0],s.camera.pos[1],s.camera.pos[2]]:null;
+  if(head&&s.avatar&&s.avatar.pos){line(head,[s.avatar.pos[0],s.avatar.pos[1],1.1],'#0f766e55',1,[4,4])}
+  ctx.fillStyle='#61746b';ctx.font='12px ui-monospace,Consolas,monospace';ctx.fillText('salle 6 × 6 m · sol z = 0',16,H-14);
+}
+function drawEye(s){const eye=$('eye'),e=eye.getContext('2d');e.imageSmoothingEnabled=false;if(!s.vision){e.fillStyle='#000';e.fillRect(0,0,104,104);return}const off=drawEye.off||(drawEye.off=document.createElement('canvas'));off.width=48;off.height=48;const o=off.getContext('2d');const img=o.createImageData(48,48);for(let i=0;i<48*48;i++){const v=s.vision[i]||0;img.data[i*4]=v;img.data[i*4+1]=v;img.data[i*4+2]=v;img.data[i*4+3]=255}o.putImageData(img,0,0);e.drawImage(off,0,0,104,104)}
+function tag(el,text,cls){const d=document.createElement('span');d.className='tag '+(cls||'');d.textContent=text;el.appendChild(d)}
+function stepHtml(steps){const box=$('thought');box.innerHTML='';if(!steps||!steps.length){box.innerHTML='<div class="muted">aucune pensée enregistrée pour l\'instant</div>';return}for(const st of steps){const d=document.createElement('div');d.className='step';d.innerHTML='<div class="n">'+st.index+'</div><div><b>'+st.name+'</b> — '+String(st.detail||'').replace(/[<>&]/g,'')+'</div><div class="mono">'+(st.ms??0).toFixed?.(2)+' ms</div>';box.appendChild(d)}}
+function latHtml(c){const box=$('lat');box.innerHTML='';if(!c){return}for(const [k,v] of [['écoute',c.stt_ms],['pensée',c.thought_ms],['réponse',c.answer_ms],['voix',c.voice_ms],['total',c.total_ms]]){const s=document.createElement('span');const bad=k==='total'&&v>3000;s.className=bad?'bad':'';s.innerHTML=k+' <b>'+(v==null?'—':Math.round(v))+'</b> ms';box.appendChild(s)}}
+let lastCycle=null;
+function showCycle(c){lastCycle=c;if(!c)return;$('transcript').textContent='entendu : « '+(c.heard||'—')+' »';$('answer').textContent=c.answer||'';stepHtml(c.steps);latHtml(c);const log=$('log');log.textContent='route '+c.route+' · provenance '+(c.source||'—')+' · non-intrusion '+(c.non_intrusion?'oui':'non');}
+function setBusy(text){$('gstate').textContent=text||''}
+async function api(path,body){const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body||{})});const j=await r.json();if(!r.ok||j.ok===false)throw new Error(j.error||('HTTP '+r.status));return j}
+// ---- microphone
+let mic={stream:null,ctx:null,node:null,chunks:[],live:false,rate:16000};
+async function startMic(){if(mic.live)return;try{
+  mic.stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true}});
+  mic.ctx=new AudioContext();mic.rate=mic.ctx.sampleRate;mic.chunks=[];
+  const src=mic.ctx.createMediaStreamSource(mic.stream);const node=mic.ctx.createScriptProcessor(4096,1,1);
+  node.onaudioprocess=e=>{if(mic.live)mic.chunks.push(new Float32Array(e.inputBuffer.getChannelData(0)))};
+  src.connect(node);node.connect(mic.ctx.destination);mic.node=node;mic.live=true;
+  $('mic').textContent='Je t\'écoute… (clique pour finir)';$('mic').classList.add('live');$('transcript').textContent='parle maintenant…';
+}catch(e){$('transcript').textContent='micro indisponible : '+e.message}}
+function resample(data,sr){if(sr===16000)return data;const n=Math.round(data.length*16000/sr),out=new Float32Array(n);for(let i=0;i<n;i++){const p=i*(data.length-1)/Math.max(1,n-1),j=Math.floor(p),f=p-j;out[i]=(data[j]||0)*(1-f)+(data[j+1]??data[j]??0)*f}return out}
+function b64FromBytes(bytes){let s='';const chunk=0x8000;for(let i=0;i<bytes.length;i+=chunk)s+=String.fromCharCode.apply(null,bytes.subarray(i,i+chunk));return btoa(s)}
+async function stopMic(){if(!mic.live)return;mic.live=false;$('mic').textContent='Clique et parle (clique encore pour finir)';$('mic').classList.remove('live');
+  try{mic.node.disconnect();mic.stream.getTracks().forEach(t=>t.stop());await mic.ctx.close()}catch(e){}
+  const total=mic.chunks.reduce((s,c)=>s+c.length,0);if(total<1600){$('transcript').textContent='trop court — maintiens le bouton en parlant';return}
+  const all=new Float32Array(total);let o=0;for(const c of mic.chunks){all.set(c,o);o+=c.length}
+  const pcm=resample(all,mic.rate);const i16=new Int16Array(pcm.length);for(let i=0;i<pcm.length;i++){const v=Math.max(-1,Math.min(1,pcm[i]));i16[i]=v<0?v*32768:v*32767}
+  $('transcript').textContent='écoute locale (Vosk)…';$('answer').textContent='';
+  try{const j=await api('/salle/hear',{pcm_b64:b64FromBytes(new Uint8Array(i16.buffer))});showCycle(j);if(j.wav_b64){const au=new Audio('data:audio/wav;base64,'+j.wav_b64);au.play().catch(()=>{})}}
+  catch(e){$('transcript').textContent='erreur : '+e.message}
+}
+$('mic').addEventListener('click',()=>{mic.live?stopMic():startMic()});
+$('send').onclick=async()=>{const text=$('text').value.trim();if(!text)return;$('text').value='';$('transcript').textContent='toi : « '+text+' »';try{const j=await api('/salle/say',{text});showCycle({...j,heard:'(écrit) '+text});if(j.wav_b64){const au=new Audio('data:audio/wav;base64,'+j.wav_b64);au.play().catch(()=>{})}}catch(e){$('answer').textContent='erreur : '+e.message}};
+$('text').addEventListener('keydown',e=>{if(e.key==='Enter')$('send').click()});
+// ---- keyboard avatar
+const keys={};
+window.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();keys[e.key.toLowerCase()]=true});
+window.addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false});
+setInterval(async()=>{const up=keys['arrowup']||keys['w'],down=keys['arrowdown']||keys['s'],left=keys['arrowleft']||keys['a'],right=keys['arrowright']||keys['d'];if(!(up||down||left||right))return;const dx=((up?1:0)-(down?1:0))*0.09,dy=((right?1:0)-(left?1:0))*0.09;try{await api('/salle/avatar/move',{dx,dy})}catch(e){}},160);
+// ---- canvas orbit
+canvas.addEventListener('mousedown',e=>{let x=e.clientX,y=e.clientY;const move=ev=>{cam.yaw-=(ev.clientX-x)*0.007;cam.pitch=Math.max(-0.05,Math.min(1.15,cam.pitch+(ev.clientY-y)*0.005));x=ev.clientX;y=ev.clientY};const up=()=>{window.removeEventListener('mousemove',move);window.removeEventListener('mouseup',up)};window.addEventListener('mousemove',move);window.addEventListener('mouseup',up)});
+canvas.addEventListener('wheel',e=>{e.preventDefault();cam.dist=Math.max(2.2,Math.min(9,cam.dist*(1+Math.sign(e.deltaY)*0.07)))},{passive:false});
+// ---- gestures
+function renderGestures(s){const box=$('gestures');box.innerHTML='';const lib=s.gestures?.library||{};for(const [name,label] of Object.entries(lib)){const row=(s.gestures?.rows||[]).find(r=>r.name===name);const d=document.createElement('div');d.className='gesture';d.innerHTML='<div><b>'+label+'</b><div class="muted">'+(row?('loi 9 code '+(row.code??'—')+' · '+(row.similarity==null?'pas encore imité':'similarité '+row.similarity)):'pas encore démontré')+'</div></div>'+(row&&row.passed?'<span class="tag">réussi</span>':(row&&row.similarity!=null?'<span class="tag bad">échec</span>':'<span class="tag muted">—</span>'))+'<div class="row"><button data-g="demo" data-n="'+name+'">démontrer</button><button data-g="imitate" data-n="'+name+'">imiter</button></div>';box.appendChild(d)}box.querySelectorAll('button').forEach(b=>b.onclick=()=>runGesture(b.dataset.g,b.dataset.n,b))}
+async function runGesture(kind,name,btn){btn.disabled=true;setBusy(kind==='demo'?'démonstration…':'imitation…');try{const j=await api('/salle/gesture/'+kind,{gesture:name});if(kind==='demo'){setBusy('geste appris : '+(j.label_law9||''))}else{const m=j.measured;setBusy(name+' — similarité '+m.similarity+' · amplitude '+m.amplitude_ratio+' · '+(m.passed?'réussi':'échec')+(m.fell?' (chute)':''))}}catch(e){setBusy('erreur : '+e.message)}finally{btn.disabled=false;poll()}}
+$('all').onclick=async()=>{const b=$('all');b.disabled=true;setBusy('les 4 gestes : démonstration + imitation… (≈ 20 s)');try{const j=await api('/salle/gesture/learn_all');setBusy('maîtrisés : '+(j.successes.join(', ')||'aucun')+' · limites : '+(j.failure.join(', ')||'aucune'))}catch(e){setBusy('erreur : '+e.message)}finally{b.disabled=false;poll()}};
+// ---- poll
+async function poll(){try{const r=await fetch('/salle/state',{cache:'no-store'});const s=await r.json();draw(s);drawEye(s);$('presence').textContent=s.presence_class||'—';$('occ').textContent=(s.perception?.occupancy??0).toFixed(3);$('mov').textContent=(s.perception?.motion??0).toFixed(2);$('bearing').textContent=(s.camera_bearing==null?'—':Number(s.camera_bearing).toFixed(2));$('dist').textContent=(s.avatar_distance==null?'—':Number(s.avatar_distance).toFixed(2));$('falls').textContent=s.falls??'—';$('law9').textContent=s.gestures?.law9?.ok?'100 % étiquetée':'incomplète';$('law9').style.color=s.gestures?.law9?.ok?'':'#b91c1c';$('eyeclass').textContent='classe mesurée : '+(s.presence_class||'—');renderGestures(s);
+    const m=s.memory||{};$('memory').innerHTML='session <b>'+m.session+'</b> · '+m.presence_events+' présence(s) · '+m.gesture_events+' geste(s) · digest <span class="mono">'+(m.digest||'').slice(0,12)+'…</span>';const mt=$('memorytags');mt.innerHTML='';if(m.last_seen_label)tag(mt,m.last_seen_label);for(const g of (m.gestures||[]))tag(mt,'geste '+g);if(!m.presence_events&&!m.gesture_events)tag(mt,'aucune trace',  'muted');
+    const f=s.floors||{};const fl=$('floors');fl.innerHTML='';tag(fl,'restitution '+(f.restitution||'—'),f.restitution_stale?'warn':'');tag(fl,'holdout '+(f.generalization||'—'),f.holdout_stale?'warn':'');tag(fl,'loi 9 gestes '+(s.gestures?.law9?.parameters||'—')+' paramètres',s.gestures?.law9?.ok?'':'bad');
+    $('matter').innerHTML='corps S40 : texte intact <b>'+(s.text_intact?'oui':'non')+'</b> · gestes appris <b>'+(s.gestures?.learned?.length||0)+'</b> · outils voix : '+(s.tools?.voix?.present?'Piper local':'absent')+' / '+(s.tools?.oreille?.present?'Vosk local':'absent')+' · 0 poids dans la matière';$('log').textContent=(s.last_cycle?.answer?('dernière réponse : '+s.last_cycle.answer+'\n'):'')+'non-intrusion : '+(s.non_intrusion?'oui':'non')+' · chutes session : '+(s.falls??0);
+  }catch(e){$('presence').textContent='serveur indisponible'}}
+draw({room:{half:3,height:2.8},parts:[],avatar:{parts:[]}});poll();setInterval(poll,200);
+</script></body></html>

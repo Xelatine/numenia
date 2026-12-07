@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Numenia S43 — écoute → pensée → décision → parole</title>
+<style>
+:root{color-scheme:light;--bg:#f3f6f4;--panel:#fff;--line:#d7dfda;--ink:#17211d;--muted:#61746b;--accent:#0f766e;--warm:#a16207;--bad:#b91c1c;--sky:#1d4ed8;--ghost:#eef3f0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,Segoe UI,sans-serif}
+main{max-width:1320px;margin:0 auto;padding:22px 16px 60px}h1{font-size:23px;margin:0 0 4px}h1 span{color:var(--accent)}
+.sub{color:var(--muted);font-size:13px;margin-bottom:16px}.flow{display:grid;grid-template-columns:1fr 1.25fr 1fr 1.1fr .9fr;gap:8px;align-items:stretch}@media(max-width:1100px){.flow{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;min-height:250px;box-shadow:0 8px 22px #16241d0a}
+.card h2{font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin:0 0 9px}
+.arrow{display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:20px}
+.eye{width:100px;height:100px;image-rendering:pixelated;border:1px solid var(--line);border-radius:8px;background:#000;float:left;margin-right:8px}
+.bars{font:11px/1.4 ui-monospace,Consolas,monospace;color:var(--muted)}.bar{height:7px;background:var(--ghost);border:1px solid var(--line);border-radius:4px;margin:2px 0 6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
+.signed{height:7px;background:var(--ghost);border:1px solid var(--line);border-radius:4px;margin:2px 0 6px;position:relative}.signed i{position:absolute;top:0;bottom:0;background:var(--sky)}.signed .zero{position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:#b9c9c1}
+.tag{display:inline-block;border:1px solid #b7d6ce;color:var(--accent);background:#effaf7;border-radius:999px;padding:2px 8px;font-size:11px;margin:2px 4px 2px 0}
+.tag.warn{border-color:#ead4a7;color:var(--warm);background:#fdf8ec}.tag.bad{border-color:#f0c2c2;color:var(--bad);background:#fdf1f1}
+.ok{color:var(--accent)}.muted{color:var(--muted);font-size:12px}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+#log{font:11px/1.5 ui-monospace,Consolas,monospace;color:var(--muted);white-space:pre-wrap;margin-top:10px}
+.step{border-left:2px solid var(--accent);padding:3px 0 3px 8px;margin:5px 0;font-size:12px;color:var(--muted)}.step b{color:var(--ink)}
+.answer{font-size:15px;line-height:1.5;margin:8px 0 0;min-height:44px}
+</style></head><body><main>
+<h1>Numenia <span>S43</span> — écoute → pensée → décision → parole → corps</h1>
+<div class="sub">La boucle intérieure en direct : chaque pas est journalisé avant la réponse ; les zones s'allument selon la route choisie. Chaque valeur est lue dans la session de la salle blanche. <a href="/salle">la salle</a> · <a href="/robot">le corps S42</a> · <a href="/health">/health</a></div>
+<div class="flow">
+  <div class="card"><h2>1 · écoute — micro local</h2><div class="bars"><div>entendu</div><div id="heard" style="color:var(--ink);font-size:13px;min-height:34px">—</div><div>STT local <b id="stt">—</b> ms</div><div class="bar"><i id="sttbar" style="width:0"></i></div><div>audio <b id="audio">—</b> ms</div></div><div class="muted" style="margin-top:8px">Vosk, hors matière · 0 appel</div><canvas id="eye" class="eye"></canvas><div id="perc" class="bars"></div><div style="clear:both"></div></div>
+  <div class="arrow">→</div>
+  <div class="card"><h2>2 · pensée — trois pas visibles</h2><div id="steps" class="muted">aucune pensée enregistrée — parle dans la salle.</div><div id="zones" class="bars" style="margin-top:8px"></div><div class="muted">reformuler → rappeler → choisir</div></div>
+  <div class="arrow">→</div>
+  <div class="card"><h2>3 · décision — route choisie</h2><div id="route" style="font-size:15px;font-weight:600">—</div><div id="source" class="muted" style="margin-top:6px">—</div><div id="tags" style="margin-top:8px"></div><div class="muted" style="margin-top:8px">La réponse est produite après ce choix, jamais avant.</div></div>
+  <div class="arrow">→</div>
+  <div class="card"><h2>4 · parole — Piper local</h2><div class="answer" id="answer">—</div><div class="bars" style="margin-top:8px"><div>synthèse <b id="voice">—</b> ms · total <b id="total">—</b> ms</div><div class="bar"><i id="totbar" style="width:0"></i></div><div id="latbadge"></div></div><div class="muted" style="margin-top:8px">Piper, hors matière · 0 appel · le WAV ne quitte pas la machine.</div></div>
+  <div class="arrow">→</div>
+  <div class="card"><h2>5 · corps — salle blanche</h2><div id="state" class="bars"></div><div id="actions" class="bars"></div><div id="joints" class="bars"></div><div class="muted">20 servos mesurés · suivi du regard</div></div>
+</div>
+<div class="card" style="margin-top:12px"><div class="muted">Réponse précédente et journal</div><div id="log"></div></div>
+<div class="muted" style="margin-top:10px">La pensée n'est pas un prompt : c'est un journal de trois pas hors des poids. Les zones affichées sont les modules réellement appelés par la route ; le corps S40 reste gelé (hash vérifié avant/après).</div>
+</main><script>
+const $=id=>document.getElementById(id);
+function bars(el,values,signed){if(!el)return;el.innerHTML='';const list=values||[];if(!list.length){el.innerHTML='<div class="muted">—</div>';return}const max=Math.max(0.001,...list.map(v=>Math.abs(v)));list.forEach((v,i)=>{const row=document.createElement('div');const bar=document.createElement('div');bar.className=signed?'signed':'bar';const fill=document.createElement('i');if(signed){fill.style.left=v>=0?'50%':'auto';fill.style.right=v<0?'50%':'auto';fill.style.width=Math.max(1,Math.abs(v)/max*50)+'%';const z=document.createElement('span');z.className='zero';bar.appendChild(z)}else{fill.style.width=Math.max(1,Math.abs(v)/max*100)+'%'}bar.appendChild(fill);row.appendChild(bar);el.appendChild(row)})}
+function tag(el,text,cls){const d=document.createElement('span');d.className='tag '+(cls||'');d.textContent=text;el.appendChild(d)}
+function stepsHtml(steps){const box=$('steps');box.innerHTML='';if(!steps||!steps.length){box.innerHTML='<div class="muted">aucune pensée enregistrée — parle dans la salle.</div>';return}for(const st of steps){const d=document.createElement('div');d.className='step';d.innerHTML='<b>'+st.index+' · '+st.name+'</b> — '+String(st.detail||'').replace(/[<>&]/g,'')+' <span class="muted">('+Number(st.ms||0).toFixed(2)+' ms)</span>';box.appendChild(d)}}
+function drawEye(s){const eye=$('eye'),e=eye.getContext('2d');e.imageSmoothingEnabled=false;if(!s.vision){e.fillStyle='#000';e.fillRect(0,0,100,100);return}const off=drawEye.off||(drawEye.off=document.createElement('canvas'));off.width=48;off.height=48;const o=off.getContext('2d');const img=o.createImageData(48,48);for(let i=0;i<48*48;i++){const v=s.vision[i]||0;img.data[i*4]=v;img.data[i*4+1]=v;img.data[i*4+2]=v;img.data[i*4+3]=255}o.putImageData(img,0,0);e.drawImage(off,0,0,100,100)}
+async function poll(){try{const r=await fetch('/salle/state',{cache:'no-store'});const s=await r.json();const c=s.last_cycle||{};
+  $('heard').textContent=c.heard?('« '+c.heard+' »'):'—';$('stt').textContent=c.stt_ms==null?'—':Math.round(c.stt_ms);$('sttbar').style.width=Math.min(100,(c.stt_ms||0)/30)+'%';$('audio').textContent=c.audio_ms==null?'—':Math.round(c.audio_ms);
+  drawEye(s);$('perc').innerHTML='<div>présence <b>'+(s.presence_class||'—')+'</b></div><div>occupation '+(s.perception?.occupancy??0).toFixed(3)+' · mouvement '+(s.perception?.motion??0).toFixed(2)+'</div><div>distance '+(s.avatar_distance==null?'—':Number(s.avatar_distance).toFixed(2))+' m</div>';
+  stepsHtml(c.steps||[]);
+  const zones=[];const route=c.route||'—';const names=['reformuler','rappeler','choisir'];for(const st of (c.steps||[])){zones.push(st.name==='reformuler'?1:st.name==='rappeler'?0.8:0.6)};if(route==='perception')zones.push(1);if(route==='memoire')zones.push(0.9);if(route==='langue')zones.push(0.7);if(route==='gestes')zones.push(0.85);
+  const z=$('zones');z.innerHTML='';if((c.steps||[]).length){for(const [i,n] of names.entries()){const st=(c.steps||[]).find(x=>x.name===n);const v=st?1:0;const d=document.createElement('div');d.innerHTML=n+' <b>'+(v?'activée':'—')+'</b>';z.appendChild(d)}}
+  $('route').textContent=route==='langue'?'le corps S40 parle':route==='perception'?'la caméra répond':route==='memoire'?'la mémoire sociale répond':route==='gestes'?'le registre des gestes répond':route==='salutation'?'la salle répond':route;
+  $('source').textContent=c.source?('provenance : '+c.source):'—';const tg=$('tags');tg.innerHTML='';tag(tg,'route '+route);tag(tg,'loi 9 '+(s.gestures?.law9?.ok?'ok':'incomplète'),s.gestures?.law9?.ok?'':'bad');tag(tg,'texte intact '+(s.text_intact?'oui':'non'),s.text_intact?'':'bad');
+  $('answer').textContent=c.answer||'—';$('voice').textContent=c.voice_ms==null?'—':Math.round(c.voice_ms);$('total').textContent=c.total_ms==null?'—':Math.round(c.total_ms);$('totbar').style.width=Math.min(100,(c.total_ms||0)/40)+'%';$('latbadge').innerHTML='';if(c.total_ms!=null)tag($('latbadge'),'total '+Math.round(c.total_ms)+' ms',c.total_ms>3000?'bad':'');
+  $('state').innerHTML='<div>temps '+(s.time??0).toFixed(1)+' s · chutes '+(s.falls??0)+'</div><div>contacts '+(s.contacts||[]).map(v=>v?'oui':'non').join(' / ')+'</div><div>gestes appris '+(s.gestures?.learned?.length||0)+' · mémoire '+(s.memory?.presence_events||0)+' présence(s)</div>';
+  bars($('actions'),s.actions||new Array(20).fill(0),true);bars($('joints'),s.joints||new Array(20).fill(0),true);
+  $('log').textContent=(c.answer?('dernière réponse : '+c.answer+'\n'):'')+'journal pensée : '+(s.thought?.journal?.length||0)+' entrée(s) · non-intrusion '+(s.non_intrusion?'oui':'non')+' · session '+(s.session||'—');
+}catch(e){$('route').textContent='serveur indisponible'}}
+poll();setInterval(poll,200);
+</script></body></html>

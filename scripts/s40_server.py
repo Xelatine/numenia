@@ -11,6 +11,7 @@ before and after every visualized response.
 from __future__ import annotations
 
 import argparse
+import base64
 import functools
 import json
 import queue
@@ -32,6 +33,8 @@ from mycelia.robot.companion import MotorCompanion  # noqa: E402
 from mycelia.robot.sandbox import MotorSandbox  # noqa: E402
 from mycelia.robot3d.companion import MotorVisionCompanion  # noqa: E402
 from mycelia.robot3d.demo import Robot3DDemo  # noqa: E402
+from mycelia.salle.session import SalleSession  # noqa: E402
+from mycelia.salle.gestes import GESTURES  # noqa: E402
 
 HOST = "127.0.0.1"
 CORE = ROOT / "data" / "lab" / "s40" / "core"
@@ -43,6 +46,7 @@ LAST_RUN: dict | None = None
 PROBE_LATENCY: dict | None = None
 COMPANION: MotorCompanion | None = None
 ROBOT3D: Robot3DDemo | None = None
+SALLE: SalleSession | None = None
 COMPANION3D: MotorVisionCompanion | None = None
 MOTOR_SANDBOX = None
 MOTOR_LOCK = threading.Lock()
@@ -235,7 +239,7 @@ def index():
 
 @APP.get("/brainmap")
 def brainmap_page():
-    return (ROOT / "mycelia" / "robot3d" / "brainmap.html").read_text(encoding="utf-8")
+    return (ROOT / "mycelia" / "salle" / "brainmap.html").read_text(encoding="utf-8")
 
 
 @APP.get("/brainmap/text")
@@ -328,6 +332,50 @@ def skill_provenance():
         return jsonify(COMPANION.provenance(name))
 
 
+def salle_health() -> dict | None:
+    """The S43 room in one compact block (no walls, no 2304-pixel frames)."""
+    if SALLE is None:
+        return None
+    state = SALLE.state()
+    cycle = state.get("last_cycle") or {}
+    return {
+        "salle": True,
+        "presence": state.get("presence_class"),
+        "avatar_visible": state.get("avatar_visible"),
+        "gestures_learned": state.get("gestures", {}).get("learned", []),
+        "gestures_parameters": state.get("gestures", {}).get("parameters"),
+        "gestures_law9_ok": state.get("gestures", {}).get("law9", {}).get("ok"),
+        "gestures_hash": state.get("gestures", {}).get("hash"),
+        "memory": state.get("memory"),
+        "voice": {
+            "present": (state.get("voice") or {}).get("present"),
+            "syntheses": (state.get("voice") or {}).get("syntheses"),
+            "loaded_ms": (state.get("voice") or {}).get("loaded_ms"),
+        },
+        "oreille": {
+            "present": ((state.get("voice") or {}).get("oreille") or {}).get("present"),
+            "utterances": ((state.get("voice") or {}).get("oreille") or {}).get("utterances"),
+            "loaded_ms": ((state.get("voice") or {}).get("oreille") or {}).get("loaded_ms"),
+        },
+        "last_cycle": {
+            "heard": cycle.get("heard"),
+            "route": cycle.get("route"),
+            "answer": cycle.get("answer"),
+            "source": cycle.get("source"),
+            "stt_ms": cycle.get("stt_ms"),
+            "thought_ms": cycle.get("thought_ms"),
+            "answer_ms": cycle.get("answer_ms"),
+            "voice_ms": cycle.get("voice_ms"),
+            "total_ms": cycle.get("total_ms"),
+            "non_intrusion": cycle.get("non_intrusion"),
+        },
+        "tools_hors_matiere": True,
+        "tool_weights_in_matter": 0,
+        "system_prompt": False,
+        "text_intact": state.get("text_intact"),
+    }
+
+
 @APP.get("/health")
 def health():
     # Three 42M-parameter hashes per call made a health check take ~2 s.
@@ -369,6 +417,7 @@ def health():
             "motor_branch": COMPANION.status()["branch_state_hash"] if COMPANION is not None else None,
             "motor_skills": len(COMPANION.skills) if COMPANION is not None else 0,
             "text_intact_with_motor": COMPANION.text_is_intact() if COMPANION is not None else None,
+            "s43": salle_health(),
         }
     )
     HEALTH_CACHE["data"] = payload
@@ -646,8 +695,139 @@ def verdict():
         return jsonify({"ok": False, "error": str(error)}), 400
 
 
+@APP.get("/salle")
+def salle_page():
+    return (ROOT / "mycelia" / "salle" / "salle.html").read_text(encoding="utf-8")
+
+
+def salle() -> SalleSession:
+    if SALLE is None:
+        raise RuntimeError("la salle blanche n'est pas initialisée")
+    return SALLE
+
+
+@APP.get("/salle/state")
+def salle_state():
+    try:
+        payload = salle().state()
+    except RuntimeError as error:
+        return jsonify({"ok": False, "error": str(error)}), 503
+    payload["paliers"] = paliers_summary()
+    payload["s42_branch"] = ROBOT3D.branch.state_hash() if ROBOT3D is not None and ROBOT3D.branch is not None else None
+    payload["s42_law9"] = ROBOT3D.branch.validate_origins() if ROBOT3D is not None and ROBOT3D.branch is not None else None
+    return jsonify(payload)
+
+
+@APP.get("/salle/thought")
+def salle_thought():
+    try:
+        current = salle()
+    except RuntimeError as error:
+        return jsonify({"ok": False, "error": str(error)}), 503
+    return jsonify({"ok": True, "last": current.pensee.last(), "journal": current.pensee.journal[-20:]})
+
+
+@APP.post("/salle/hear")
+def salle_hear():
+    body = request.get_json(silent=True) or {}
+    raw = body.get("wav_b64") or body.get("pcm_b64")
+    if not raw:
+        return jsonify({"ok": False, "error": "wav_b64 ou pcm_b64 requis"}), 400
+    try:
+        payload = base64.b64decode(raw, validate=True)
+    except Exception:
+        return jsonify({"ok": False, "error": "audio base64 invalide"}), 400
+    try:
+        return jsonify(salle().hear(payload))
+    except RuntimeError as error:
+        return jsonify({"ok": False, "error": str(error)}), 503
+    except Exception as error:  # noqa: BLE001 - the page needs the reason
+        return jsonify({"ok": False, "error": f"{type(error).__name__}: {error}"}), 500
+
+
+@APP.post("/salle/say")
+def salle_say():
+    body = request.get_json(silent=True) or {}
+    text = " ".join(str(body.get("text", "")).split())
+    if not text:
+        return jsonify({"ok": False, "error": "texte vide"}), 400
+    try:
+        return jsonify(salle().say(text))
+    except RuntimeError as error:
+        return jsonify({"ok": False, "error": str(error)}), 503
+    except Exception as error:  # noqa: BLE001
+        return jsonify({"ok": False, "error": f"{type(error).__name__}: {error}"}), 500
+
+
+@APP.post("/salle/avatar/move")
+def salle_avatar_move():
+    body = request.get_json(silent=True) or {}
+    try:
+        return jsonify(salle().move_avatar(float(body.get("dx", 0.0)), float(body.get("dy", 0.0))))
+    except Exception as error:  # noqa: BLE001
+        return jsonify({"ok": False, "error": f"{type(error).__name__}: {error}"}), 500
+
+
+@APP.post("/salle/avatar/place")
+def salle_avatar_place():
+    body = request.get_json(silent=True) or {}
+    try:
+        return jsonify(salle().place_avatar(float(body.get("x", 2.2)), float(body.get("y", 0.0))))
+    except Exception as error:  # noqa: BLE001
+        return jsonify({"ok": False, "error": f"{type(error).__name__}: {error}"}), 500
+
+
+@APP.post("/salle/gesture/demo")
+def salle_gesture_demo():
+    body = request.get_json(silent=True) or {}
+    name = str(body.get("gesture", "")).strip()
+    if name not in GESTURES:
+        return jsonify({"ok": False, "error": f"geste inconnu : {name}"}), 400
+    try:
+        return jsonify(salle().demonstrate(name))
+    except Exception as error:  # noqa: BLE001
+        return jsonify({"ok": False, "error": f"{type(error).__name__}: {error}"}), 500
+
+
+@APP.post("/salle/gesture/imitate")
+def salle_gesture_imitate():
+    body = request.get_json(silent=True) or {}
+    name = str(body.get("gesture", "")).strip()
+    if name not in GESTURES:
+        return jsonify({"ok": False, "error": f"geste inconnu : {name}"}), 400
+    try:
+        return jsonify(salle().imitate(name))
+    except KeyError as error:
+        return jsonify({"ok": False, "error": str(error)}), 409
+    except Exception as error:  # noqa: BLE001
+        return jsonify({"ok": False, "error": f"{type(error).__name__}: {error}"}), 500
+
+
+@APP.post("/salle/gesture/learn_all")
+def salle_gesture_learn_all():
+    try:
+        return jsonify(salle().learn_all())
+    except Exception as error:  # noqa: BLE001
+        return jsonify({"ok": False, "error": f"{type(error).__name__}: {error}"}), 500
+
+
+@APP.post("/salle/fusion")
+def salle_fusion():
+    body = request.get_json(silent=True) or {}
+    name = str(body.get("gesture", "")).strip()
+    kind = str(body.get("kind", "accept")).strip()
+    if name not in GESTURES:
+        return jsonify({"ok": False, "error": f"geste inconnu : {name}"}), 400
+    try:
+        return jsonify(salle().fusion(name, kind))
+    except KeyError as error:
+        return jsonify({"ok": False, "error": str(error)}), 409
+    except Exception as error:  # noqa: BLE001
+        return jsonify({"ok": False, "error": f"{type(error).__name__}: {error}"}), 500
+
+
 def main() -> None:
-    global ENGINE, PROBE_LATENCY, COMPANION, ROBOT3D, COMPANION3D
+    global ENGINE, PROBE_LATENCY, COMPANION, ROBOT3D, COMPANION3D, SALLE
     parser = argparse.ArgumentParser()
     parser.add_argument("--host", default=HOST)
     parser.add_argument("--port", type=int, default=8768)
@@ -664,6 +844,7 @@ def main() -> None:
     ROBOT3D = Robot3DDemo()
     ROBOT3D.start()
     COMPANION3D = MotorVisionCompanion(ROBOT3D.branch) if ROBOT3D.branch is not None else None
+    SALLE = SalleSession(ENGINE, floors_provider=floors, with_voice=True)
     print(
         json.dumps(
             {
@@ -685,6 +866,9 @@ def main() -> None:
                 "motor_branch": COMPANION.status()["branch_state_hash"],
                 "motor_skills": len(COMPANION.skills),
                 "text_intact_with_motor": attached["ok"],
+                "salle": SALLE.state().get("presence_class"),
+                "s43_gestures": len(SALLE.gestes.gestures),
+                "s43_law9": SALLE.gestes.validate_origins()["ok"],
             },
             ensure_ascii=False,
         ),
