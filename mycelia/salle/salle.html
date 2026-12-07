@@ -42,11 +42,11 @@ input[type=text]{flex:1;min-width:140px;border:1px solid var(--line);border-radi
 /* — flux de surveillance : plein largeur, châssis sombre — */
 .grid>section{display:contents}
 .grid>section>.card:first-child{grid-column:1/-1;grid-row:1}
-.grid>section>.card:nth-child(2){grid-column:1;grid-row:2;align-self:start}
+.grid>section>.eyecard{grid-column:1;grid-row:2;align-self:start}
 .grid>aside{grid-column:2;grid-row:2;align-self:start}
 .feed{padding:0;overflow:hidden;background:#0c1511;border-color:#263a31;box-shadow:0 14px 34px #0c151126}
 .feedhead{display:flex;align-items:center;gap:10px;background:#101d17;color:#d8efe5;padding:9px 12px;font:600 12px/1 ui-monospace,Consolas,monospace;border-bottom:1px solid #263a31}
-.feedhead .rec{color:#f87171;letter-spacing:.08em}.feedhead b{font-weight:600;letter-spacing:.04em}.feedhead .spacer{flex:1}
+.feedhead .rec{color:#f87171;letter-spacing:.08em}.feedhead b{font-weight:600;letter-spacing:.04em;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.feedhead .spacer{flex:1 1 auto}
 .feedhead .live{color:#86efac;font-weight:500}.feedhead #feedclock{color:#9fb9aa;font-weight:400}
 .feed canvas{width:100%;height:auto;border:0;border-radius:0;background:#f4f8f5;cursor:default}
 .feed .viewbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:8px 12px;background:#101d17;border-top:1px solid #263a31}
@@ -57,8 +57,6 @@ input[type=text]{flex:1;min-width:140px;border:1px solid var(--line);border-radi
 .feed .hud b{color:#e6f3ec}
 .feed .legend{margin:0;padding:0 12px 8px;background:#101d17;color:#8fae9f}
 .feed #log{margin:0;padding:0 12px 10px;background:#101d17;color:#8fae9f;max-height:90px}
-#worldCard:fullscreen{background:#0c1511;border:0;border-radius:0;display:flex;flex-direction:column;justify-content:center}
-#worldCard:fullscreen canvas{width:min(100%,calc((100vh - 130px)*16/9));height:auto;max-height:calc(100vh - 130px);margin:0 auto}
 @media(max-width:980px){.grid>section{display:block}.grid>section>.card,.grid>aside{grid-column:auto;grid-row:auto}}
 </style></head><body><main>
 <header><h1>Numenia <span>S43</span> — la salle blanche</h1>
@@ -66,13 +64,12 @@ input[type=text]{flex:1;min-width:140px;border:1px solid var(--line);border-radi
 <div class="sub">Un monde clos, blanc, sans décor. Tu entres avec ton avatar, tu lui parles (micro local), elle pense avant de répondre, elle te voit par sa caméra et imite des trajectoires de référence. Le clavier déplace l'avatar, la souris tourne seulement la caméra en vue libre. Aucun CDN, aucun poids d'IA dans sa matière : Piper et Vosk sont des outils locaux documentés, hors loi 9.</div>
 <div class="grid"><section>
   <div class="card feed" id="worldCard">
-    <div class="feedhead"><span class="rec">● REC</span><b>CAM 01 · SALLE BLANCHE</b><span class="live">LIVE</span><span class="spacer"></span><span id="feedclock">--:--:--</span></div>
+    <div class="feedhead"><span class="rec">● APERÇU</span><b>CAM 01 · SALLE BLANCHE</b><span class="live">DIRECT</span><span class="spacer"></span><span id="feedclock">--:--:--</span></div>
     <canvas id="world" width="1200" height="675"></canvas>
     <div class="viewbar">
       <button id="viewSurveillance" class="active">SURVEILLANCE</button>
       <button id="viewFree">VUE LIBRE</button>
-      <button id="fullscreen">PLEIN ÉCRAN</button>
-      <span class="hint" id="viewhint">caméra fixe en hauteur · glisser n'agit qu'en vue libre</span>
+      <span class="hint" id="viewhint">caméra en hauteur · recadrage sur les deux corps · glisser réservé à la vue libre</span>
     </div>
     <div class="hud">
       <span>présence <b id="presence">—</b></span>
@@ -86,7 +83,7 @@ input[type=text]{flex:1;min-width:140px;border:1px solid var(--line);border-radi
     <div class="legend">flèches / WASD : déplacer ton avatar · vue libre : glisser pour tourner, molette pour zoomer · la souris ne déplace jamais l'avatar</div>
     <div id="log"></div>
   </div>
-  <div class="card"><div class="title">La caméra de tête de Numenia — 48×48, ce qu'elle voit vraiment</div>
+  <div class="card eyecard"><div class="title">La caméra de tête de Numenia — 48×48, ce qu'elle voit vraiment</div>
     <canvas id="eye" class="eye" width="104" height="104"></canvas>
     <div class="muted">La salle est uniformément blanche ; ton avatar est la silhouette sombre. La présence est mesurée par la fraction de pixels sombres, le mouvement par la différence entre deux trames. <b id="eyeclass">—</b></div>
     <div style="clear:both"></div>
@@ -115,17 +112,17 @@ input[type=text]{flex:1;min-width:140px;border:1px solid var(--line);border-radi
 </main><script>
 const $=id=>document.getElementById(id);
 const canvas=$('world'), ctx=canvas.getContext('2d');
-const W=canvas.width,H=canvas.height,FOV=68*Math.PI/180,F=H/(2*Math.tan(FOV/2));
+const W=canvas.width,H=canvas.height,FOV=64*Math.PI/180,F=H/(2*Math.tan(FOV/2));
 let cam={yaw:0.42,pitch:0.20,dist:4.8};
 let view={mode:'surveillance'};
-const SURV={pos:[-2.62,-2.62,2.48],target:[0.62,-0.02,0.98]};
+const SURV={z:2.35,targetZ:1.00,offset:2.55};
 const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]], add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]], mul=(a,s)=>[a[0]*s,a[1]*s,a[2]*s];
 const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2], cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
 const norm=a=>{const n=Math.hypot(a[0],a[1],a[2])||1;return [a[0]/n,a[1]/n,a[2]/n]};
 function qrot(q,v){const w=q[0],x=q[1],y=q[2],z=q[3];const tx=2*(y*v[2]-z*v[1]),ty=2*(z*v[0]-x*v[2]),tz=2*(x*v[1]-y*v[0]);return [v[0]+w*tx+(y*tz-z*ty),v[1]+w*ty+(z*tx-x*tz),v[2]+w*tz+(x*ty-y*tx)]}
 function camera(target){
   let pos,tgt;
-  if(view.mode==='surveillance'){pos=SURV.pos;tgt=SURV.target}
+  if(view.mode==='surveillance'){tgt=[target[0],target[1],SURV.targetZ];pos=[tgt[0]-SURV.offset,tgt[1]-SURV.offset,SURV.z]}
   else{const cp=Math.cos(cam.pitch),sp=Math.sin(cam.pitch);pos=[target[0]+cam.dist*cp*Math.sin(cam.yaw),target[1]-cam.dist*cp*Math.cos(cam.yaw),target[2]+cam.dist*sp];tgt=target}
   const fwd=norm(sub(tgt,pos));const right=norm(cross(fwd,[0,0,1]));const up=cross(right,fwd);
   return {pos,fwd,right,up}
@@ -150,11 +147,14 @@ function flatEllipse(x,y,rx,ry,C,fill,stroke,width=1.5){
 }
 function labelAt(point,text,color){
   if(!point)return;
-  const pad=7;ctx.font='700 12px ui-monospace,Consolas,monospace';
+  const cw=Math.max(320,canvas.clientWidth||W);
+  const fs=Math.round(Math.max(16,Math.min(40,14*W/cw)));
+  ctx.font='700 '+fs+'px ui-monospace,Consolas,monospace';
   const w=ctx.measureText(text).width;let x=Math.max(8,Math.min(W-w-16,point.x-w/2));let y=Math.max(52,Math.min(H-48,point.y));
-  ctx.fillStyle='rgba(7,17,13,.86)';ctx.fillRect(x-7,y-17,w+14,23);
-  ctx.fillStyle=color;ctx.fillRect(x-7,y-17,3,23);
-  ctx.fillStyle='#e6f3ec';ctx.fillText(text,x,y-1);
+  const bh=fs+14,top=fs+6;
+  ctx.fillStyle='rgba(7,17,13,.86)';ctx.fillRect(x-9,y-top,w+18,bh);
+  ctx.fillStyle=color;ctx.fillRect(x-9,y-top,4,bh);
+  ctx.fillStyle='#e6f3ec';ctx.fillText(text,x,y-4);
 }
 function drawRoom(s,C){const half=(s.room&&s.room.half)||3, h=(s.room&&s.room.height)||2.8;
   const bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#f8fbf9');bg.addColorStop(1,'#e5eee9');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
@@ -174,23 +174,22 @@ function drawRoom(s,C){const half=(s.room&&s.room.half)||3, h=(s.room&&s.room.he
   // léger plafond, sans masquer les corps
   fillQuad([[-half,-half,h],[half,-half,h],[half,half,h],[-half,half,h]],C,'rgba(255,255,255,.16)',null,0);
 }
-function drawOverlay(s){
-  const presence={vide:'VIDE',present:'PRÉSENT',mouvement:'MOUVEMENT'}[s.presence_class]||'—';
-  ctx.fillStyle='rgba(7,17,13,.74)';ctx.fillRect(0,H-34,W,34);
-  ctx.fillStyle='#9fb9aa';ctx.font='12px ui-monospace,Consolas,monospace';ctx.fillText('6 × 6 m · vision 48×48 · Numenia S43',16,H-12);
-  ctx.textAlign='right';ctx.fillStyle='#86efac';ctx.fillText('PRÉSENCE : '+presence,W-16,H-12);ctx.textAlign='left';
+function drawOverlay(){
   // coins de cadre
-  ctx.strokeStyle='rgba(230,243,236,.55)';ctx.lineWidth=2;const m=14,n=22;
+  ctx.strokeStyle='rgba(28,58,45,.45)';ctx.lineWidth=2;const m=14,n=22;
   for(const [x,y,sx,sy] of [[m,m,1,1],[W-m,m,-1,1],[m,H-m,1,-1],[W-m,H-m,-1,-1]]){ctx.beginPath();ctx.moveTo(x+sx*n,y);ctx.lineTo(x,y);ctx.lineTo(x,y+sy*n);ctx.stroke()}
   // scanlines discrètes
-  ctx.fillStyle='rgba(5,22,14,.028)';for(let y=2;y<H-34;y+=4)ctx.fillRect(0,y,W,1);
+  ctx.fillStyle='rgba(5,22,14,.028)';for(let y=2;y<H;y+=4)ctx.fillRect(0,y,W,1);
 }
 function draw(s){
   if(!s||!s.parts){ctx.fillStyle='#f4f8f5';ctx.fillRect(0,0,W,H);return}
   const pelvis=(s.parts||[]).find(p=>p.name==='pelvis');
   const hp=pelvis?pelvis.pos:[0,0,0];
   const ap=s.avatar&&s.avatar.pos?s.avatar.pos:[2.2,0,0];
-  // En vue libre, on tourne autour du milieu des deux corps, pas autour de la seule Numenia.
+  // La caméra de surveillance suit le milieu des deux corps et recule avec leur
+  // écartement : aucun des deux ne peut sortir du cadre quand l'avatar se déplace.
+  const sep=Math.hypot(ap[0]-hp[0],ap[1]-hp[1]);
+  SURV.offset=Math.max(2.55,sep/2+1.15);
   const target=[(hp[0]+ap[0])/2,(hp[1]+ap[1])/2,1.02];
   const C=camera(target);Cc=C;
   drawRoom(s,C);
@@ -213,9 +212,13 @@ function draw(s){
   }
   const head=s.camera&&s.camera.pos?s.camera.pos:null;
   if(head&&s.avatar&&s.avatar.pos){line(head,[s.avatar.pos[0],s.avatar.pos[1],1.1],'rgba(15,118,110,.45)',1.2,[5,5])}
-  labelAt(project([hp[0],hp[1],1.78],C),'NUMENIA','#60a5fa');
-  labelAt(project([ap[0],ap[1],1.82],C),'COMMANDITAIRE','#2dd4bf');
-  drawOverlay(s);
+  const humanoidHead=(s.parts||[]).find(p=>p.name==='head');
+  const avatarHead=(s.avatar&&s.avatar.parts||[]).find(p=>p.name==='avatar_head');
+  const hh=humanoidHead?add(humanoidHead.pos,qrot(humanoidHead.quat,humanoidHead.local||[0,0,0])):[hp[0],hp[1],1.65];
+  const ah=avatarHead?avatarHead.pos:[ap[0],ap[1],1.65];
+  labelAt(project([hh[0],hh[1],hh[2]+.18],C),'NUMENIA','#60a5fa');
+  labelAt(project([ah[0],ah[1],ah[2]+.18],C),'COMMANDITAIRE','#2dd4bf');
+  drawOverlay();
 }
 function drawEye(s){const eye=$('eye'),e=eye.getContext('2d');e.imageSmoothingEnabled=false;if(!s.vision){e.fillStyle='#000';e.fillRect(0,0,104,104);return}const off=drawEye.off||(drawEye.off=document.createElement('canvas'));off.width=48;off.height=48;const o=off.getContext('2d');const img=o.createImageData(48,48);for(let i=0;i<48*48;i++){const v=s.vision[i]||0;img.data[i*4]=v;img.data[i*4+1]=v;img.data[i*4+2]=v;img.data[i*4+3]=255}o.putImageData(img,0,0);e.drawImage(off,0,0,104,104)}
 function tag(el,text,cls){const d=document.createElement('span');d.className='tag '+(cls||'');d.textContent=text;el.appendChild(d)}
@@ -253,22 +256,20 @@ const keys={};
 window.addEventListener('keydown',e=>{const t=e.target;if(t&&t.closest&&t.closest('input,textarea,select')){keys[e.key.toLowerCase()]=false;return}if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();keys[e.key.toLowerCase()]=true});
 window.addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false});
 setInterval(async()=>{if(document.activeElement&&document.activeElement.matches&&document.activeElement.matches('input,textarea'))return;const up=keys['arrowup']||keys['w'],down=keys['arrowdown']||keys['s'],left=keys['arrowleft']||keys['a'],right=keys['arrowright']||keys['d'];if(!(up||down||left||right))return;const dx=((up?1:0)-(down?1:0))*0.09,dy=((right?1:0)-(left?1:0))*0.09;try{await api('/salle/avatar/move',{dx,dy})}catch(e){}},160);
-// ---- caméra : surveillance fixe par défaut, orbite seulement en vue libre
+// ---- caméra : surveillance qui recadre les deux corps, orbite seulement en vue libre
 canvas.addEventListener('mousedown',e=>{if(view.mode!=='libre')return;let x=e.clientX,y=e.clientY;const move=ev=>{cam.yaw-=(ev.clientX-x)*0.007;cam.pitch=Math.max(-0.05,Math.min(1.15,cam.pitch+(ev.clientY-y)*0.005));x=ev.clientX;y=ev.clientY};const up=()=>{window.removeEventListener('mousemove',move);window.removeEventListener('mouseup',up)};window.addEventListener('mousemove',move);window.addEventListener('mouseup',up)});
 canvas.addEventListener('wheel',e=>{if(view.mode!=='libre')return;e.preventDefault();cam.dist=Math.max(2.2,Math.min(9,cam.dist*(1+Math.sign(e.deltaY)*0.07)))},{passive:false});
 function setView(mode){
   view.mode=mode;
-  const fixed=mode==='surveillance';
-  $('viewSurveillance').classList.toggle('active',fixed);
-  $('viewFree').classList.toggle('active',!fixed);
-  $('viewhint').textContent=fixed?'caméra fixe en hauteur · glisser n\'agit qu\'en vue libre':'orbite : glisser pour tourner · molette pour zoomer';
-  canvas.style.cursor=fixed?'default':'grab';
+  const tracking=mode==='surveillance';
+  $('viewSurveillance').classList.toggle('active',tracking);
+  $('viewFree').classList.toggle('active',!tracking);
+  $('viewhint').textContent=tracking?'caméra en hauteur · recadrage sur les deux corps · glisser réservé à la vue libre':'orbite : glisser pour tourner · molette pour zoomer';
+  canvas.style.cursor=tracking?'default':'grab';
   poll();
 }
 $('viewSurveillance').onclick=()=>setView('surveillance');
 $('viewFree').onclick=()=>setView('libre');
-$('fullscreen').onclick=()=>{const el=$('worldCard');if(!document.fullscreenElement){el.requestFullscreen?.().catch(()=>{})}else{document.exitFullscreen?.()}};
-document.addEventListener('fullscreenchange',()=>{$('fullscreen').textContent=document.fullscreenElement?'QUITTER LE PLEIN ÉCRAN':'PLEIN ÉCRAN';});
 // ---- gestures
 function renderGestures(s){const box=$('gestures');box.innerHTML='';const lib=s.gestures?.library||{};for(const [name,label] of Object.entries(lib)){const row=(s.gestures?.rows||[]).find(r=>r.name===name);const d=document.createElement('div');d.className='gesture';d.innerHTML='<div><b>'+label+'</b><div class="muted">'+(row?('loi 9 code '+(row.code??'—')+' · '+(row.similarity==null?'pas encore imité':'similarité '+row.similarity)):'pas encore de référence')+'</div></div>'+(row&&row.passed?'<span class="tag">réussi</span>':(row&&row.similarity!=null?'<span class="tag bad">échec</span>':'<span class="tag muted">—</span>'))+'<div class="row"><button data-g="demo" data-n="'+name+'">démontrer (réf.)</button><button data-g="imitate" data-n="'+name+'">imiter</button></div>';box.appendChild(d)}box.querySelectorAll('button').forEach(b=>b.onclick=()=>runGesture(b.dataset.g,b.dataset.n,b))}
 async function runGesture(kind,name,btn){btn.disabled=true;setBusy(kind==='demo'?'trajectoire de référence…':'imitation…');try{const j=await api('/salle/gesture/'+kind,{gesture:name});if(kind==='demo'){setBusy('geste appris : '+(j.label_law9||''))}else{const m=j.measured;setBusy(name+' — similarité '+m.similarity+' · amplitude '+m.amplitude_ratio+' · '+(m.passed?'réussi':'échec')+(m.fell?' (chute)':''))}}catch(e){setBusy('erreur : '+e.message)}finally{btn.disabled=false;poll()}}
