@@ -65,6 +65,10 @@ class Robot3DDemo:
             vision=True,
             vision_every=5,
             ball_collides=False,
+            # The renderer is created by the loop thread: a GLFW context used
+            # from another thread silently returned black frames (S42 live
+            # camera).  S43 fixes it here so /robot shows a real camera.
+            defer_vision=True,
         )
 
     def start(self) -> None:
@@ -120,6 +124,12 @@ class Robot3DDemo:
 
     def _loop(self) -> None:
         if self.world is None or self.branch is None:
+            return
+        try:
+            self.world.ensure_vision()
+        except Exception as error:
+            with self.lock:
+                self._state = {"ok": False, "error": f"vision : {type(error).__name__}: {error}"}
             return
         step_period = 1.0 / 50.0
         state_period = 1.0 / self.update_hz

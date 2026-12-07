@@ -21,9 +21,13 @@ import numpy as np
 
 from .humanoid import (
     ACTION_SCALE,
+    AVATAR_JOINTS,
+    AVATAR_START,
     JOINT_NAMES,
     PART_ORDER,
     RAMP_ANGLE,
+    ROOM_HALF,
+    ROOM_HEIGHT,
     SCENES,
     STANCE,
     build_xml,
@@ -35,6 +39,21 @@ CONTROL_HZ = 50
 PHYSICS_HZ = 500
 OBSERVATION_SIZE = 1 + 3 + 3 + 3 + len(JOINT_NAMES) * 2 + 2 + 2 + len(JOINT_NAMES)
 VISION_SIZE = 48
+
+def occupancy(frame: np.ndarray, dark: int = 110) -> float:
+    """Fraction of the head camera that is darker than the white room."""
+    values = np.asarray(frame, dtype=np.uint8)
+    if values.size == 0:
+        return 0.0
+    return float((values < dark).mean())
+
+
+def motion(previous: np.ndarray | None, current: np.ndarray) -> float:
+    """Mean absolute difference between two frames, in gray levels (0..255)."""
+    if previous is None or np.shape(previous) != np.shape(current):
+        return 0.0
+    return float(np.abs(np.asarray(current, dtype=np.int16) - np.asarray(previous, dtype=np.int16)).mean())
+
 
 PART_GEOM = {
     "pelvis": ("box", (0.140, 0.090, 0.080), (0.0, 0.0, 0.0)),
@@ -72,6 +91,7 @@ class HumanoidWorld:
         ball_static: bool = False,
         control_hz: int = CONTROL_HZ,
         physics_hz: int = PHYSICS_HZ,
+        defer_vision: bool = False,
     ) -> None:
         if scene not in SCENES:
             raise ValueError(f"scène inconnue : {scene}")
@@ -110,11 +130,32 @@ class HumanoidWorld:
             self.terrain_geoms = {self.model.geom("floor").id, self.model.geom("step").id}
         else:
             self.terrain_geoms = {self.model.geom("floor").id}
+        self.is_room = scene == "room"
+        self.mocap_id = int(self.model.body("avatar").mocapid[0]) if self.is_room else -1
+        self.avatar_qpos_adr = (
+            np.array([self.model.jnt_qposadr[self.model.joint(name).id] for name in AVATAR_JOINTS])
+            if self.is_room else np.zeros(0, dtype=int)
+        )
+        self.avatar_act_ids = (
+            [self.model.actuator(f"act_{name}").id for name in AVATAR_JOINTS]
+            if self.is_room else []
+        )
+        self.avatar_yaw = 0.0
+        self.avatar_target = np.zeros(len(AVATAR_JOINTS), dtype=np.float64)
+        # A GLFW context belongs to the thread that created it.  A session that
+        # steps the body in a dedicated thread passes defer_vision=True and the
+        # loop thread creates the renderer on first use.
+        self.vision_enabled = bool(vision)
         self.renderer: mujoco.Renderer | None = None
-        if vision:
+        if vision and not defer_vision:
             self.renderer = mujoco.Renderer(self.model, height=VISION_SIZE, width=VISION_SIZE)
         self._prev_action = np.zeros(self.action_size, dtype=np.float64)
         self.last_frame: np.ndarray | None = None
+        if self.is_room:
+            # The head camera looks at the room, not at the robot's own torso:
+            # the white-room perception must not count its own body as a visitor.
+            self.set_humanoid_visible(False)
+        self.avatar_entered_at: float | None = None
         self.reset()
 
     # ------------------------------------------------------------------ reset
@@ -136,9 +177,14 @@ class HumanoidWorld:
         self.data.qvel[self.root_dof : self.root_dof + 6] = (float(self.rng.uniform(-0.05, 0.05)), 0.0, 0.0, 0.0, 0.0, float(self.rng.uniform(-0.03, 0.03)))
         for adr in self.dof_adr:
             self.data.qvel[adr] = float(self.rng.uniform(-0.05, 0.05))
-        self.data.ctrl[:] = self.stance
+        # The room adds the avatar's four arm servos after the twenty motors;
+        # only the humanoid channels take the stance.
+        self.data.ctrl[self.act_ids] = self.stance
         if self.scene == "moving":
             self.set_ball((2.8, 1.4, 1.15), (-0.7, -0.7, 0.0) if not self.ball_static else (0.0, 0.0, 0.0))
+        if self.is_room:
+            self.avatar_entered_at = None
+            self.set_avatar(*AVATAR_START, yaw=math.pi, joints=np.zeros(len(AVATAR_JOINTS)))
         mujoco.mj_forward(self.model, self.data)
         self.steps = 0
         self.time = 0.0
@@ -226,6 +272,88 @@ class HumanoidWorld:
             return False
         return True
 
+    # ------------------------------------------------------------- avatar (S43)
+    def set_avatar(
+        self,
+        x: float | None = None,
+        y: float | None = None,
+        *,
+        z: float | None = None,
+        yaw: float | None = None,
+        joints=None,
+    ) -> None:
+        """Place the commander's body; the root is kinematic, the arms servo."""
+        if not self.is_room:
+            return
+        current = np.asarray(self.data.mocap_pos[self.mocap_id][:2], dtype=np.float64)
+        px = float(current[0]) if x is None else float(x)
+        py = float(current[1]) if y is None else float(y)
+        limit = ROOM_HALF - 0.35
+        px = max(-limit, min(limit, px))
+        py = max(-limit, min(limit, py))
+        pz = 0.0 if z is None else float(z)
+        self.data.mocap_pos[self.mocap_id] = (px, py, pz)
+        if yaw is not None:
+            self.avatar_yaw = float(yaw)
+        self.data.mocap_quat[self.mocap_id] = (
+            math.cos(self.avatar_yaw / 2.0), 0.0, 0.0, math.sin(self.avatar_yaw / 2.0)
+        )
+        if joints is not None:
+            self.avatar_target = np.asarray(joints, dtype=np.float64).reshape(len(AVATAR_JOINTS))
+        for index, actuator_id in enumerate(self.avatar_act_ids):
+            low, high = self.model.jnt_range[self.model.joint(AVATAR_JOINTS[index]).id]
+            self.data.ctrl[actuator_id] = float(np.clip(self.avatar_target[index], low, high))
+        # Make the new pose readable immediately (xpos/quat), otherwise a page
+        # request right after a move reads the previous frame's position.
+        mujoco.mj_forward(self.model, self.data)
+
+    def joints(self) -> list[float]:
+        """The twenty measured joint angles, in action order."""
+        return [float(self.data.qpos[adr]) for adr in self.qpos_adr]
+
+    def avatar_pose(self) -> dict[str, Any]:
+        if not self.is_room:
+            return {"present": False}
+        body = self.data.body("avatar")
+        return {
+            "present": True,
+            "pos": [round(float(v), 5) for v in body.xpos],
+            "yaw": round(float(self.avatar_yaw), 5),
+            "joints": [round(float(self.data.qpos[adr]), 5) for adr in self.avatar_qpos_adr],
+            "targets": [round(float(v), 5) for v in self.avatar_target],
+        }
+
+    def avatar_visible(self) -> bool:
+        """Geometric answer: is the avatar inside the head camera's frustum?"""
+        if not self.is_room:
+            return False
+        camera = self.data.camera("head_cam")
+        rotation = np.asarray(camera.xmat).reshape(3, 3)
+        fovy = math.radians(70.0)
+        for name in ("avatar_head", "avatar_torso"):
+            position = np.asarray(self.data.geom(name).xpos)
+            local = rotation.T @ (position - np.asarray(camera.xpos))
+            if local[2] >= -0.05:
+                continue
+            if abs(local[1] / -local[2]) > math.tan(fovy / 2.0):
+                continue
+            if abs(local[0] / -local[2]) > math.tan(fovy / 2.0):
+                continue
+            return True
+        return False
+
+    def camera_bearing(self) -> float | None:
+        """Horizontal angle to the avatar in the camera frame (0 = centred)."""
+        if not self.is_room:
+            return None
+        camera = self.data.camera("head_cam")
+        rotation = np.asarray(camera.xmat).reshape(3, 3)
+        target = np.asarray(self.data.body("avatar").xpos) + np.array([0.0, 0.0, 1.2])
+        local = rotation.T @ (target - np.asarray(camera.xpos))
+        if local[2] >= -0.05:
+            return None
+        return float(math.atan2(local[0], -local[2]))
+
     def set_ball(self, position: tuple[float, float, float], velocity: tuple[float, float, float] = (0.0, 0.0, 0.0)) -> None:
         if self.scene != "moving":
             return
@@ -261,6 +389,8 @@ class HumanoidWorld:
         self.box_pushed = max(0.0, self._body_x("pushbox") - self.box_start_x) if self.scene == "box" else 0.0
         if self.ball_visible() and self.ball_entered_at is None:
             self.ball_entered_at = self.time
+        if self.is_room and self.avatar_entered_at is None and self.avatar_visible():
+            self.avatar_entered_at = self.time
         done = self.fallen or self.steps >= self.max_steps
         if self.renderer is not None and self.steps % self.vision_every == 0:
             self.last_frame = self.render_vision()
@@ -294,8 +424,13 @@ class HumanoidWorld:
         return reward
 
     # ------------------------------------------------------------------ vision
+    def ensure_vision(self) -> "mujoco.Renderer | None":
+        if self.vision_enabled and self.renderer is None:
+            self.renderer = mujoco.Renderer(self.model, height=VISION_SIZE, width=VISION_SIZE)
+        return self.renderer
+
     def render_vision(self) -> np.ndarray:
-        if self.renderer is None:
+        if self.ensure_vision() is None:
             raise RuntimeError("vision désactivée")
         self.renderer.update_scene(self.data, camera="head_cam")
         rgb = self.renderer.render()
@@ -374,7 +509,51 @@ class HumanoidWorld:
         if self.last_frame is not None:
             state["vision"] = self.last_frame.flatten().astype(int).tolist()
             state["vision_size"] = VISION_SIZE
+        if self.is_room:
+            state["room"] = {"half": ROOM_HALF, "height": ROOM_HEIGHT}
+            state["avatar"] = self.avatar_pose_texture()
+            state["avatar_visible"] = self.avatar_visible()
+            state["camera_bearing"] = (
+                round(float(self.camera_bearing()), 5) if self.camera_bearing() is not None else None
+            )
+            state["avatar_entered_at"] = self.avatar_entered_at
+            if self.last_frame is not None:
+                state["occupancy"] = round(occupancy(self.last_frame), 4)
+                previous = getattr(self, "_previous_frame", None)
+                state["motion"] = round(motion(previous, self.last_frame), 4) if previous is not None else 0.0
+                self._previous_frame = self.last_frame.copy()
         return state
+
+    def avatar_pose_texture(self) -> dict[str, Any]:
+        """Avatar geometry for the page: one row per drawn part."""
+        if not self.is_room:
+            return {"present": False, "parts": []}
+        parts = []
+        for name, kind, size in (
+            ("avatar_torso", "capsule", [0.20, 0.34]),
+            ("avatar_head", "sphere", [0.115]),
+            ("avatar_upper_arm_l", "capsule", [0.045, 0.15]),
+            ("avatar_forearm_l_geom", "capsule", [0.040, 0.14]),
+            ("avatar_upper_arm_r", "capsule", [0.045, 0.15]),
+            ("avatar_forearm_r_geom", "capsule", [0.040, 0.14]),
+            ("avatar_thigh_l_geom", "capsule", [0.075, 0.16]),
+            ("avatar_shin_l_geom", "capsule", [0.060, 0.16]),
+            ("avatar_thigh_r_geom", "capsule", [0.075, 0.16]),
+            ("avatar_shin_r_geom", "capsule", [0.060, 0.16]),
+        ):
+            geom = self.data.geom(name)
+            body = self.data.body(int(self.model.geom_bodyid[geom.id]))
+            parts.append(
+                {
+                    "name": name,
+                    "kind": kind,
+                    "size": size,
+                    "pos": [round(float(v), 5) for v in geom.xpos],
+                    "quat": [round(float(v), 5) for v in body.xquat],
+                }
+            )
+        pose = self.avatar_pose()
+        return {**pose, "parts": parts}
 
     def matter_hash(self) -> str:
         digest = hashlib.sha256()

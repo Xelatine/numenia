@@ -17,7 +17,17 @@ from __future__ import annotations
 
 import math
 
-SCENES = ("flat", "slope", "step", "box", "moving")
+SCENES = ("flat", "slope", "step", "box", "moving", "room")
+ROOM_HALF = 3.0          # S43: the closed white room is 6 x 6 m
+ROOM_HEIGHT = 2.8
+ROOM_WALL = 0.06
+AVATAR_START = (2.2, 0.0)
+AVATAR_JOINTS = (
+    "avatar_shoulder_l", "avatar_shoulder_fwd_l", "avatar_elbow_l",
+    "avatar_shoulder_r", "avatar_shoulder_fwd_r", "avatar_elbow_r",
+    "avatar_hip_l", "avatar_knee_l", "avatar_hip_r", "avatar_knee_r",
+)
+AVATAR_DARK = "#1d262e"
 RAMP_ANGLE = 0.14  # 8.021 degrees, the same slope as S41
 STEP_HEIGHT = 0.07
 STEP_START = 1.4
@@ -128,9 +138,77 @@ def _leg(side: str, sign: float) -> str:
       </body>'''
 
 
+def _avatar() -> str:
+    """The commander's body: a simple dark figure on a mocap root.
+
+    It is deliberately dark: the room is uniform white, so the head camera sees
+    a high-contrast silhouette.  The root is kinematic (mocap), the four arm
+    joints are real position servos, so a demonstrated gesture is measurable.
+    The avatar does not collide (contype/conaffinity 0): it is a presence the
+    robot perceives, not a force that can knock it over.  That limit is
+    published in the S43 verdict.
+    """
+    colour = _rgba(AVATAR_DARK)
+    ghost = f'rgba="{colour}" contype="0" conaffinity="0"'
+    def arm(side: str, sign: float) -> str:
+        lateral = "-2.60 0.35" if side == "l" else "-0.35 2.60"
+        return f'''
+      <body name="avatar_arm_{side}" pos="{0.24 * sign} 0 1.40">
+        <joint name="avatar_shoulder_{side}" axis="1 0 0" range="{lateral}"/>
+        <joint name="avatar_shoulder_fwd_{side}" axis="0 1 0" range="-1.60 0.50"/>
+        <geom name="avatar_upper_arm_{side}" type="capsule" size="0.045 0.15" pos="0 0 -0.15" {ghost}/>
+        <body name="avatar_forearm_{side}" pos="0 0 -0.30">
+          <joint name="avatar_elbow_{side}" axis="1 0 0" range="-2.00 0.00"/>
+          <geom name="avatar_forearm_{side}_geom" type="capsule" size="0.040 0.14" pos="0 0 -0.14" {ghost}/>
+        </body>
+      </body>'''
+
+    def leg(side: str, sign: float) -> str:
+        return f'''
+      <body name="avatar_thigh_{side}" pos="{0.12 * sign} 0 0.80">
+        <joint name="avatar_hip_{side}" axis="0 1 0" range="-1.30 0.40"/>
+        <geom name="avatar_thigh_{side}_geom" type="capsule" size="0.075 0.16" pos="0 0 -0.19" {ghost}/>
+        <body name="avatar_shin_{side}" pos="0 0 -0.38">
+          <joint name="avatar_knee_{side}" axis="0 1 0" range="0.00 2.10"/>
+          <geom name="avatar_shin_{side}_geom" type="capsule" size="0.060 0.16" pos="0 0 -0.18" {ghost}/>
+          <geom name="avatar_foot_{side}" type="box" size="0.09 0.14 0.035" pos="0 0.03 -0.38" {ghost}/>
+        </body>
+      </body>'''
+
+    return f'''
+    <body name="avatar" pos="{AVATAR_START[0]} {AVATAR_START[1]} 0" mocap="true">
+      <geom name="avatar_torso" type="capsule" size="0.20 0.34" pos="0 0 1.06" {ghost}/>
+      <geom name="avatar_head" type="sphere" size="0.115" pos="0 0 1.58" {ghost}/>
+      {arm('l', -1.0)}
+      {arm('r', 1.0)}
+      {leg('l', -1.0)}
+      {leg('r', 1.0)}
+    </body>'''
+
+
+def _room_geoms() -> str:
+    """A closed, neutral room: floor, four walls, ceiling, uniform light."""
+    h, t, w = ROOM_HEIGHT, ROOM_WALL, ROOM_HALF
+    white = '"0.94 0.95 0.94 1"'
+    wall = '"0.97 0.97 0.96 1"'
+    return f'''
+    <geom name="floor" type="plane" size="{w} {w} 0.1" rgba={white} friction="1.0 0.02 0.002"/>
+    <geom name="wall_xpos" type="box" size="0.03 {w} {h / 2}" pos="{w} 0 {h / 2}" rgba={wall}/>
+    <geom name="wall_xneg" type="box" size="0.03 {w} {h / 2}" pos="{-w} 0 {h / 2}" rgba={wall}/>
+    <geom name="wall_ypos" type="box" size="{w} 0.03 {h / 2}" pos="0 {w} {h / 2}" rgba={wall}/>
+    <geom name="wall_yneg" type="box" size="{w} 0.03 {h / 2}" pos="0 {-w} {h / 2}" rgba={wall}/>
+    <geom name="ceiling" type="box" size="{w} {w} 0.03" pos="0 0 {h}" rgba={wall}/>
+    <light pos="0 0 {h - 0.1}" dir="0 0 -1" directional="false" cutoff="180" exponent="0" ambient="0.55 0.55 0.55" diffuse="0.65 0.65 0.65" specular="0.02 0.02 0.02"/>
+    <light pos="{w - 0.3} {w - 0.3} {h - 0.2}" dir="-1 -1 -1" ambient="0.18 0.18 0.18" diffuse="0.30 0.30 0.30"/>
+    <light pos="{-w + 0.3} {-w + 0.3} {h - 0.2}" dir="1 1 -1" ambient="0.18 0.18 0.18" diffuse="0.30 0.30 0.30"/>
+    {_avatar()}'''
+
+
 def _scene_geoms(scene: str, *, ball_collides: bool, ball_static: bool) -> str:
     if scene not in SCENES:
         raise ValueError(f"scène inconnue : {scene}")
+    if scene == "room":
+        return _room_geoms()
     if scene == "slope":
         a = RAMP_ANGLE
         centre_z = 4.0 * math.tan(a) - 0.1 / math.cos(a)
@@ -176,6 +254,13 @@ def build_xml(
     actuators = "\n    ".join(
         _actuator(name, kp, kv, force) for name, _axis, _range, kp, kv, force in JOINT_SPECS
     )
+    if scene == "room":
+        # The avatar's four arm servos follow the demonstrated pose.  Low
+        # gains: a mocap body must not fight the solver.
+        actuators += "\n    " + "\n    ".join(
+            f'<position name="act_{name}" joint="{name}" kp="80" kv="8" forcerange="-40 40" ctrlrange="-3 3"/>'
+            for name in AVATAR_JOINTS
+        )
     terrain = _scene_geoms(scene, ball_collides=ball_collides, ball_static=ball_static)
     return f'''<mujoco model="numenia-s42-humanoid">
   <compiler angle="radian" autolimits="true" coordinate="local"/>
@@ -239,4 +324,7 @@ def scene_description(scene: str) -> dict:
         "step_height_m": STEP_HEIGHT if scene == "step" else 0.0,
         "box_mass_kg": 2.0 if scene == "box" else 0.0,
         "moving_ball": scene == "moving",
+        "closed_room": scene == "room",
+        "room_half_m": ROOM_HALF if scene == "room" else 0.0,
+        "room_height_m": ROOM_HEIGHT if scene == "room" else 0.0,
     }
