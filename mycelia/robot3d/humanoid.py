@@ -17,7 +17,7 @@ from __future__ import annotations
 
 import math
 
-SCENES = ("flat", "slope", "step", "box", "moving", "room")
+SCENES = ("flat", "slope", "step", "box", "moving", "open", "plaza", "room")
 ROOM_HALF = 3.0          # S43: the closed white room is 6 x 6 m
 ROOM_HEIGHT = 2.8
 ROOM_WALL = 0.06
@@ -73,14 +73,15 @@ for side, sign in (("l", -1.0), ("r", 1.0)):
 ACTION_SCALE = 0.55  # action 1.0 asks for 0.55 rad beyond the stance
 
 PART_ORDER = [
-    "pelvis", "torso", "head",
-    "upper_arm_l", "forearm_l", "upper_arm_r", "forearm_r",
+    "pelvis", "abdomen", "torso", "chest", "neck", "head",
+    "upper_arm_l", "forearm_l", "hand_l", "upper_arm_r", "forearm_r", "hand_r",
     "thigh_l", "shin_l", "foot_l", "thigh_r", "shin_r", "foot_r",
 ]
 PART_COLOURS = {
-    "pelvis": "#4d7fb3", "torso": "#6da0d8", "head": "#d8b58f",
-    "upper_arm_l": "#9fb4c9", "forearm_l": "#9fb4c9",
-    "upper_arm_r": "#9fb4c9", "forearm_r": "#9fb4c9",
+    "pelvis": "#4d7fb3", "abdomen": "#5f86b4", "torso": "#6da0d8",
+    "chest": "#7aa9dd", "neck": "#c9a47e", "head": "#d8b58f",
+    "upper_arm_l": "#9fb4c9", "forearm_l": "#9fb4c9", "hand_l": "#c9a47e",
+    "upper_arm_r": "#9fb4c9", "forearm_r": "#9fb4c9", "hand_r": "#c9a47e",
     "thigh_l": "#8aa6c2", "shin_l": "#8aa6c2",
     "thigh_r": "#8aa6c2", "shin_r": "#8aa6c2",
     "foot_l": "#70e0a8", "foot_r": "#70e0a8",
@@ -109,13 +110,16 @@ def _actuator(name: str, kp: float, kv: float, force: float) -> str:
 
 def _arm(side: str, sign: float) -> str:
     return f'''
-      <body name="upper_arm_{side}" pos="{0.205 * sign} 0 0.31">
+      <body name="upper_arm_{side}" pos="{0.205 * sign} 0 0.30">
         <joint name="shoulder_pitch_{side}" axis="0 1 0" range="-2.00 1.10"/>
         <joint name="shoulder_roll_{side}" axis="1 0 0" range="{'-1.30 0.45' if side == 'l' else '-0.45 1.30'}"/>
         {_geom(f'upper_arm_{side}', 'capsule', '0.045 0.095', '0 0 -0.14', 2.0, PART_COLOURS[f'upper_arm_{side}'])}
         <body name="forearm_{side}" pos="0 0 -0.28">
           <joint name="elbow_pitch_{side}" axis="0 1 0" range="-2.20 0.05"/>
           {_geom(f'forearm_{side}', 'capsule', '0.040 0.090', '0 0 -0.13', 1.5, PART_COLOURS[f'forearm_{side}'])}
+          <body name="hand_{side}" pos="0 0 -0.25">
+            {_geom(f'hand_{side}', 'box', '0.035 0.022 0.055', '0 0 -0.02', 0.4, PART_COLOURS[f'hand_{side}'])}
+          </body>
         </body>
       </body>'''
 
@@ -209,6 +213,34 @@ def _scene_geoms(scene: str, *, ball_collides: bool, ball_static: bool) -> str:
         raise ValueError(f"scène inconnue : {scene}")
     if scene == "room":
         return _room_geoms()
+    if scene == "open":
+        # No enclosure: a large plane, an open sky and a few scattered, solid
+        # objects.  The horizon is the edge of the plane, not a wall.
+        objects = """
+          <geom name="open_rock_a" type="sphere" size="0.34" pos="3.4 1.7 0.34" mass="0" rgba="0.40 0.45 0.40 1" friction="0.9 0.02 0.002"/>
+          <geom name="open_rock_b" type="box" size="0.28 0.22 0.20" pos="-2.2 -2.6 0.20" mass="0" rgba="0.48 0.44 0.36 1" friction="0.9 0.02 0.002"/>
+          <geom name="open_rock_c" type="sphere" size="0.22" pos="5.6 -2.8 0.22" mass="0" rgba="0.34 0.38 0.34 1" friction="0.9 0.02 0.002"/>
+          <geom name="open_marker" type="cylinder" size="0.10 0.55" pos="1.4 -1.8 0.02" mass="0" rgba="0.82 0.55 0.22 1"/>
+          <geom name="open_stone" type="box" size="0.50 0.34 0.16" pos="6.8 2.2 0.16" mass="0" rgba="0.42 0.42 0.38 1" friction="0.9 0.02 0.002"/>
+        """
+        return (
+            '<geom name="floor" type="plane" size="30 30 0.1" material="grid" friction="1.2 0.02 0.002" rgba="0.78 0.82 0.76 1"/>'
+            + objects
+        )
+    if scene == "plaza":
+        objects = """
+          <geom name="plaza_column_a" type="cylinder" size="0.24 1.35" pos="-2.4 2.0 1.35" mass="0" rgba="0.68 0.64 0.55 1" friction="1.0 0.02 0.002"/>
+          <geom name="plaza_column_b" type="cylinder" size="0.24 1.35" pos="2.4 2.0 1.35" mass="0" rgba="0.68 0.64 0.55 1" friction="1.0 0.02 0.002"/>
+          <geom name="plaza_column_c" type="cylinder" size="0.24 1.35" pos="-2.4 -2.0 1.35" mass="0" rgba="0.68 0.64 0.55 1" friction="1.0 0.02 0.002"/>
+          <geom name="plaza_column_d" type="cylinder" size="0.24 1.35" pos="2.4 -2.0 1.35" mass="0" rgba="0.68 0.64 0.55 1" friction="1.0 0.02 0.002"/>
+          <geom name="plaza_bench" type="box" size="0.55 0.18 0.08" pos="0.0 2.2 0.46" mass="0" rgba="0.42 0.30 0.20 1" friction="1.0 0.02 0.002"/>
+          <geom name="plaza_bench_leg_l" type="box" size="0.04 0.14 0.22" pos="-0.45 2.2 0.22" mass="0" rgba="0.30 0.22 0.15 1"/>
+          <geom name="plaza_bench_leg_r" type="box" size="0.04 0.14 0.22" pos="0.45 2.2 0.22" mass="0" rgba="0.30 0.22 0.15 1"/>
+        """
+        return (
+            '<geom name="floor" type="plane" size="18 18 0.1" material="grid" friction="1.2 0.02 0.002" rgba="0.72 0.76 0.70 1"/>'
+            + objects
+        )
     if scene == "slope":
         a = RAMP_ANGLE
         centre_z = 4.0 * math.tan(a) - 0.1 / math.cos(a)
@@ -284,19 +316,28 @@ def build_xml(
     {terrain}
     <body name="pelvis" pos="0 0 0.82">
       <freejoint name="root"/>
-      {_geom('pelvis', 'box', '0.140 0.090 0.080', '0 0 0', 8.0, PART_COLOURS['pelvis'])}
-      <body name="torso" pos="0 0 0.22">
+      {_geom('pelvis', 'box', '0.135 0.088 0.070', '0 0 0', 7.0, PART_COLOURS['pelvis'])}
+      <body name="abdomen" pos="0 0 0.14">
+        {_geom('abdomen', 'capsule', '0.105 0.090', '0 0 0', 4.0, PART_COLOURS['abdomen'])}
+      </body>
+      <body name="torso" pos="0 0 0.24">
         <joint name="waist_pitch" axis="0 1 0" range="-0.50 0.50"/>
         <joint name="waist_yaw" axis="0 0 1" range="-0.70 0.70"/>
-        {_geom('torso', 'box', '0.170 0.100 0.190', '0 0 0.12', 12.0, PART_COLOURS['torso'])}
-        <body name="head" pos="0 0 0.36">
-          <joint name="neck_pitch" axis="0 1 0" range="-0.45 0.45"/>
-          <joint name="neck_yaw" axis="0 0 1" range="-0.80 0.80"/>
-          {_geom('head', 'sphere', '0.110', '0 0 0.11', 4.0, PART_COLOURS['head'])}
-          <camera name="head_cam" pos="0 0 0.14" xyaxes="0 -1 0 0 0 1" fovy="70"/>
+        {_geom('torso', 'box', '0.145 0.090 0.085', '0 0 0.02', 5.0, PART_COLOURS['torso'])}
+        <body name="chest" pos="0 0 0.12">
+          {_geom('chest', 'box', '0.175 0.102 0.145', '0 0 0.12', 9.0, PART_COLOURS['chest'])}
+          <body name="neck" pos="0 0 0.30">
+            {_geom('neck', 'capsule', '0.045 0.045', '0 0 0.015', 1.0, PART_COLOURS['neck'])}
+            <body name="head" pos="0 0 0.10">
+              <joint name="neck_pitch" axis="0 1 0" range="-0.45 0.45"/>
+              <joint name="neck_yaw" axis="0 0 1" range="-0.80 0.80"/>
+              {_geom('head', 'sphere', '0.105', '0 0 0.09', 3.8, PART_COLOURS['head'])}
+              <camera name="head_cam" pos="0 0 0.13" xyaxes="0 -1 0 0 0 1" fovy="70"/>
+            </body>
+          </body>
+          {_arm('l', -1.0)}
+          {_arm('r', 1.0)}
         </body>
-        {_arm('l', -1.0)}
-        {_arm('r', 1.0)}
       </body>
       {_leg('l', -1.0)}
       {_leg('r', 1.0)}
@@ -317,9 +358,52 @@ def terrain_height(scene: str, x: float) -> float:
     return 0.0
 
 
+def body_description() -> dict:
+    """Measured description of the 18-body, 20-joint S44 humanoid."""
+    return {
+        "schema": "numenia.s44.body/1",
+        "bodies": len(PART_ORDER),
+        "joints": len(JOINT_NAMES),
+        "body_parts": list(PART_ORDER),
+        "joint_names": list(JOINT_NAMES),
+        "height_m": 1.77,
+        "root_height_m": 0.82,
+        "head_ratio": round(1.77 / 0.21, 3),
+        "leg_length_m": 0.82,
+        "leg_ratio": round(0.82 / 1.77, 3),
+        "mass_kg": 44.7,
+        "geometry": "MJCF paramétrique local : capsules, boîtes et sphères",
+        "external_weights": 0,
+    }
+
+
+def scene_objects(scene: str) -> list[dict]:
+    """Scenery for the open scenes: local geometry, no asset, no collision trick."""
+    if scene == "open":
+        return [
+            {"name": "open_rock_a", "kind": "sphere", "pos": [3.4, 1.7, 0.34], "size": [0.34], "color": "#667566"},
+            {"name": "open_rock_b", "kind": "box", "pos": [-2.2, -2.6, 0.20], "size": [0.28, 0.22, 0.20], "color": "#7a7060"},
+            {"name": "open_rock_c", "kind": "sphere", "pos": [5.6, -2.8, 0.22], "size": [0.22], "color": "#576157"},
+            {"name": "open_marker", "kind": "cylinder", "pos": [1.4, -1.8, 0.02], "size": [0.10, 0.55], "color": "#d18c38"},
+            {"name": "open_stone", "kind": "box", "pos": [6.8, 2.2, 0.16], "size": [0.50, 0.34, 0.16], "color": "#6b6b61"},
+        ]
+    if scene == "plaza":
+        return [
+            {"name": "plaza_column_a", "kind": "cylinder", "pos": [-2.4, 2.0, 1.35], "size": [0.24, 1.35], "color": "#aea68d"},
+            {"name": "plaza_column_b", "kind": "cylinder", "pos": [2.4, 2.0, 1.35], "size": [0.24, 1.35], "color": "#aea68d"},
+            {"name": "plaza_column_c", "kind": "cylinder", "pos": [-2.4, -2.0, 1.35], "size": [0.24, 1.35], "color": "#aea68d"},
+            {"name": "plaza_column_d", "kind": "cylinder", "pos": [2.4, -2.0, 1.35], "size": [0.24, 1.35], "color": "#aea68d"},
+            {"name": "plaza_bench", "kind": "box", "pos": [0.0, 2.2, 0.46], "size": [0.55, 0.18, 0.08], "color": "#6b4e33"},
+        ]
+    return []
+
+
 def scene_description(scene: str) -> dict:
     return {
         "name": scene,
+        "open_world": scene in ("open", "plaza"),
+        "walls": scene == "room",
+        "objects": len(scene_objects(scene)),
         "ramp_angle_deg": round(math.degrees(RAMP_ANGLE), 4) if scene == "slope" else 0.0,
         "step_height_m": STEP_HEIGHT if scene == "step" else 0.0,
         "box_mass_kg": 2.0 if scene == "box" else 0.0,

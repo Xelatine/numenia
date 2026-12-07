@@ -32,6 +32,7 @@ from .humanoid import (
     STANCE,
     build_xml,
     scene_description,
+    scene_objects,
     terrain_height,
 )
 
@@ -56,13 +57,18 @@ def motion(previous: np.ndarray | None, current: np.ndarray) -> float:
 
 
 PART_GEOM = {
-    "pelvis": ("box", (0.140, 0.090, 0.080), (0.0, 0.0, 0.0)),
-    "torso": ("box", (0.170, 0.100, 0.190), (0.0, 0.0, 0.12)),
-    "head": ("sphere", (0.110,), (0.0, 0.0, 0.11)),
+    "pelvis": ("box", (0.135, 0.088, 0.070), (0.0, 0.0, 0.0)),
+    "abdomen": ("capsule", (0.105, 0.090), (0.0, 0.0, 0.0)),
+    "torso": ("box", (0.145, 0.090, 0.085), (0.0, 0.0, 0.02)),
+    "chest": ("box", (0.175, 0.102, 0.145), (0.0, 0.0, 0.12)),
+    "neck": ("capsule", (0.045, 0.045), (0.0, 0.0, 0.015)),
+    "head": ("sphere", (0.105,), (0.0, 0.0, 0.09)),
     "upper_arm_l": ("capsule", (0.045, 0.095), (0.0, 0.0, -0.14)),
     "forearm_l": ("capsule", (0.040, 0.090), (0.0, 0.0, -0.13)),
+    "hand_l": ("box", (0.035, 0.022, 0.055), (0.0, 0.0, -0.02)),
     "upper_arm_r": ("capsule", (0.045, 0.095), (0.0, 0.0, -0.14)),
     "forearm_r": ("capsule", (0.040, 0.090), (0.0, 0.0, -0.13)),
+    "hand_r": ("box", (0.035, 0.022, 0.055), (0.0, 0.0, -0.02)),
     "thigh_l": ("capsule", (0.070, 0.120), (0.0, 0.0, -0.19)),
     "shin_l": ("capsule", (0.055, 0.125), (0.0, 0.0, -0.18)),
     "foot_l": ("box", (0.130, 0.050, 0.030), (0.04, 0.0, -0.03)),
@@ -130,6 +136,9 @@ class HumanoidWorld:
             self.terrain_geoms = {self.model.geom("floor").id, self.model.geom("step").id}
         else:
             self.terrain_geoms = {self.model.geom("floor").id}
+            for item in scene_objects(scene):
+                if any(self.model.geom(i).name == item["name"] for i in range(self.model.ngeom)):
+                    self.terrain_geoms.add(self.model.geom(item["name"]).id)
         self.is_room = scene == "room"
         self.mocap_id = int(self.model.body("avatar").mocapid[0]) if self.is_room else -1
         self.avatar_qpos_adr = (
@@ -466,6 +475,7 @@ class HumanoidWorld:
             "ok": True,
             "scene": self.scene,
             "scene_info": scene_description(self.scene),
+            "objects": scene_objects(self.scene),
             "time": round(self.time, 4),
             "distance": round(self.distance, 4),
             "fallen": self.fallen,
