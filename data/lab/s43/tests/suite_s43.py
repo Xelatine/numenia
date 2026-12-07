@@ -14,7 +14,9 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import shutil
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -52,7 +54,26 @@ def transcript_similarity(spoken: str, heard: str) -> float:
 
 
 def make_session(*, voice: bool = False) -> SalleSession:
-    return SalleSession(CoreEngine(base_dir=ROOT / "data" / "lab" / "s40" / "core"), with_voice=voice, start_thread=True, seed=44000)
+    """A live check must not write into the commander's production memory."""
+    temporary = Path(tempfile.mkdtemp(prefix="s43-suite-"))
+    branch = temporary / "branch.pt"
+    shutil.copy2(GESTURE_BRANCH, branch)
+    session = SalleSession(
+        CoreEngine(base_dir=ROOT / "data" / "lab" / "s40" / "core"),
+        gesture_path=branch,
+        memory_path=temporary / "memoire.jsonl",
+        dialogue_path=temporary / "dialogues.jsonl",
+        with_voice=voice,
+        start_thread=True,
+        seed=44000,
+    )
+    session._suite_tmp = str(temporary)
+    return session
+
+
+def end_session(session: SalleSession) -> None:
+    session.stop()
+    shutil.rmtree(getattr(session, "_suite_tmp", ""), ignore_errors=True)
 
 
 def sample(session: SalleSession, count: int = 5, pause: float = 0.18) -> list[dict]:
@@ -104,8 +125,8 @@ def test_r2() -> tuple[bool, dict]:
         if not live_ok:
             issues.append(f"cycle en direct : {live['heard'].get('text')!r} / {cycle.get('wav_bytes')} octets")
     finally:
-        session.stop()
-    return not issues, {"issues": issues, "rows": rows, "live": {"heard": live["heard"], "similarity": round(similarity, 4), "cycle": {k: cycle.get(k) for k in ("answer", "route", "source", "stt_ms", "thought_ms", "answer_ms", "voice_ms", "total_ms", "wav_bytes", "non_intrusion")}}, "target_ms": JUDGES["voice"]["target_total_ms"]}
+        end_session(session)
+    return not issues, {"issues": issues, "rows": rows, "live": {"heard": live["heard"], "similarity": round(similarity, 4), "cycle": {k: cycle.get(k) for k in ("answer", "route", "source", "stt_ms", "thought_ms", "answer_ms", "voice_ms", "total_ms", "overhead_ms", "wav_bytes", "non_intrusion")}}, "target_ms": JUDGES["voice"]["target_total_ms"]}
 
 
 def test_r3() -> tuple[bool, dict]:
@@ -130,7 +151,7 @@ def test_r3() -> tuple[bool, dict]:
         if not changed:
             issues.append("en direct, la pensée ne change pas la réponse")
     finally:
-        session.stop()
+        end_session(session)
     journal = DIALOGUES.read_text(encoding="utf-8").splitlines() if DIALOGUES.exists() else []
     last = [json.loads(line) for line in journal[-8:] if line.strip()]
     ordered = bool(last and len(last[-1].get("steps") or []) >= JUDGES["thought"]["min_steps"] and last[-1].get("answer"))
@@ -144,6 +165,10 @@ def test_r4() -> tuple[bool, dict]:
     vision = table["vision"]
     tracking = table["tracking"]
     issues = []
+    from mycelia.salle.session import MOTION_THRESHOLD
+
+    if MOTION_THRESHOLD != JUDGES["vision"]["motion_threshold"]:
+        issues.append(f"seuil de mouvement code {MOTION_THRESHOLD} != juge {JUDGES['vision']['motion_threshold']}")
     for split, required in JUDGES["vision"]["required"].items():
         if vision["passed"].get(split, 0) < required:
             issues.append(f"{split} : {vision['passed'].get(split, 0)}/{required}")
@@ -160,7 +185,19 @@ def test_r4() -> tuple[bool, dict]:
         time.sleep(0.4)
         moving_rows = []
         for index in range(12):
-            session.move_avatar(0.07 if index % 2 == 0 else -0.07, 0.09 if index < 6 else -0.09)
+            joints = np.zeros(10)
+            swing = 1.4 if index % 2 == 0 else -1.4
+            joints[0] = swing
+            joints[1] = swing * 0.8
+            joints[2] = 1.8 if index % 2 == 0 else 0.0
+            joints[3] = -swing
+            joints[4] = -swing * 0.8
+            joints[5] = 1.8 if index % 2 else 0.0
+            session.move_avatar(
+                0.04 if index % 2 == 0 else -0.04,
+                0.05 if index < 6 else -0.05,
+                joints=joints,
+            )
             time.sleep(0.15)
             state = session.state()
             moving_rows.append({"class": state.get("presence_class"), "occupancy": (state.get("perception") or {}).get("occupancy"), "motion": (state.get("perception") or {}).get("motion"), "visible": state.get("avatar_visible")})
@@ -182,7 +219,7 @@ def test_r4() -> tuple[bool, dict]:
         if bearing is None or abs(bearing) > JUDGES["vision"]["tracking_radius_rad"]:
             issues.append(f"suivi en direct : bearing {bearing}")
     finally:
-        session.stop()
+        end_session(session)
     return not issues, {"issues": issues, "passed": vision["passed"], "tracking_rows": tracking["rows"], "live": live}
 
 
@@ -275,7 +312,7 @@ def test_r7() -> tuple[bool, dict]:
         if direct.get("status") != "refusee":
             issues.append("verdict absent accepté en direct")
     finally:
-        session.stop()
+        end_session(session)
     return not issues, {"issues": issues, "rows": table["rows"], "live": {"regression": live, "verdict_absent": direct}}
 
 

@@ -45,9 +45,17 @@ MEMORY = LAB / "memoire.jsonl"
 DIALOGUES = LAB / "dialogues.jsonl"
 DEMOS = LAB / "gestes"
 
-PRESENCE_OCCUPANCY = 0.010   # judge, written before the first session
-MOTION_THRESHOLD = 1.5       # gray levels between two head frames
-TRACK_RADIUS = 0.25          # rad, the tracking judge
+def _vision_judge() -> dict:
+    """The published judge is the only owner of the thresholds."""
+    try:
+        return json.loads((LAB / "juges.json").read_text(encoding="utf-8"))["vision"]
+    except Exception:
+        return {}
+
+
+VISION_JUDGE = _vision_judge()
+PRESENCE_OCCUPANCY = float(VISION_JUDGE.get("presence_occupancy_min", 0.010))
+MOTION_THRESHOLD = float(VISION_JUDGE.get("motion_threshold", 2.5))
 
 
 def _now() -> str:
@@ -62,6 +70,7 @@ class SalleSession:
         seed: int = 44000,
         gesture_path: str | Path | None = None,
         memory_path: str | Path | None = None,
+        dialogue_path: str | Path | None = None,
         with_voice: bool = True,
         start_thread: bool = True,
         floors_provider=None,
@@ -82,6 +91,7 @@ class SalleSession:
         self.branch_hash = self.branch.state_hash()
         self.gesture_path = Path(gesture_path) if gesture_path else GESTURE_BRANCH
         self.memoire = MemoireSociale(memory_path or MEMORY)
+        self.dialogue_path = Path(dialogue_path) if dialogue_path else DIALOGUES
         self.gestes = GestureBranch.load(self.gesture_path) if self.gesture_path.exists() else GestureBranch()
         self.pensee = Pensee(engine, self.memoire, self.gestes, floors_provider=floors_provider)
         self.organes = Organes() if with_voice else None
@@ -269,7 +279,11 @@ class SalleSession:
                 "between_episodes": False,
             }
         )
-        if state.get("avatar_visible") and not self.presence_recorded:
+        if (
+            state.get("avatar_visible")
+            and perception["occupancy"] >= PRESENCE_OCCUPANCY
+            and not self.presence_recorded
+        ):
             try:
                 self._record_presence(perception, state)
             except Exception as error:
@@ -292,13 +306,14 @@ class SalleSession:
         self.presence_recorded = True
 
     # ------------------------------------------------------------- avatar
-    def move_avatar(self, dx: float = 0.0, dy: float = 0.0, *, yaw: float | None = None) -> dict:
+    def move_avatar(self, dx: float = 0.0, dy: float = 0.0, *, yaw: float | None = None, joints=None) -> dict:
         def job():
             pose = self.world.avatar_pose()
             x, y = pose["pos"][0], pose["pos"][1]
             nx, ny = x + float(dx), y + float(dy)
             facing = math.atan2(-ny, -nx) if (abs(nx) + abs(ny)) > 0.05 else pose["yaw"]
-            self.world.set_avatar(nx, ny, yaw=yaw if yaw is not None else facing)
+            extra = {} if joints is None else {"joints": np.asarray(joints, dtype=np.float64)}
+            self.world.set_avatar(nx, ny, yaw=yaw if yaw is not None else facing, **extra)
             self._update_motion()
             self._state = self._snapshot()
             return {"ok": True, "avatar": self.world.avatar_pose()}
@@ -701,9 +716,20 @@ class SalleSession:
             "wav_bytes": len(audio["wav"]) if audio else 0,
             "at": _now(),
         }
+        cycle["overhead_ms"] = round(
+            max(
+                0.0,
+                total_ms
+                - float(heard["stt_ms"])
+                - float(spoken["thought"]["total_ms"])
+                - float(spoken["answer_ms"])
+                - float(voice_ms),
+            ),
+            1,
+        )
         self.last_cycle = cycle
-        DIALOGUES.parent.mkdir(parents=True, exist_ok=True)
-        with DIALOGUES.open("a", encoding="utf-8") as handle:
+        self.dialogue_path.parent.mkdir(parents=True, exist_ok=True)
+        with self.dialogue_path.open("a", encoding="utf-8") as handle:
             handle.write(json.dumps({k: v for k, v in cycle.items() if k != "wav_b64"}, ensure_ascii=False) + "\n")
         return cycle
 
@@ -747,6 +773,16 @@ class SalleSession:
                 "answer_ms": result["answer_ms"],
                 "voice_ms": result["voice_ms"],
                 "total_ms": result["total_ms"],
+                "overhead_ms": round(
+                    max(
+                        0.0,
+                        float(result["total_ms"])
+                        - float(result["thought_ms"])
+                        - float(result["answer_ms"])
+                        - float(result["voice_ms"]),
+                    ),
+                    1,
+                ),
                 "route": result["route"],
                 "steps": result["steps"],
                 "answer": result["answer"],
@@ -774,16 +810,20 @@ class SalleSession:
     # ------------------------------------------------------------- report
     def state(self) -> dict:
         state = dict(self._state)
-        rows = [
-            {
-                "name": name,
-                "label": row.get("label"),
-                "code": row.get("code"),
-                "similarity": row.get("similarity"),
-                "passed": row.get("passed"),
-            }
-            for name, row in self.gestes.gestures.items()
-        ]
+        with self.branch_lock:
+            rows = [
+                {
+                    "name": name,
+                    "label": row.get("label"),
+                    "code": row.get("code"),
+                    "similarity": row.get("similarity"),
+                    "passed": row.get("passed"),
+                }
+                for name, row in self.gestes.gestures.items()
+            ]
+            law9 = self.gestes.validate_origins()
+            gestures_hash = self.gestes.state_hash()
+            gesture_parameters = self.gestes.parameter_count()
         last_cycle = {k: v for k, v in (self.last_cycle or {}).items() if k != "wav_b64"}
         state.update(
             {
@@ -793,9 +833,9 @@ class SalleSession:
                     "learned": sorted(self.gestes.gestures),
                     "judge": JUDGE,
                     "rows": rows,
-                    "law9": self.gestes.validate_origins(),
-                    "hash": self.gestes.state_hash(),
-                    "parameters": self.gestes.parameter_count(),
+                    "law9": law9,
+                    "hash": gestures_hash,
+                    "parameters": gesture_parameters,
                 },
                 "thought": {"last": self.pensee.last(), "journal": self.pensee.journal[-8:]},
                 "voice": self.organes.status() if self.organes is not None else {"present": False},

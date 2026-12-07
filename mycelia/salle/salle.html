@@ -157,9 +157,9 @@ $('send').onclick=async()=>{const text=$('text').value.trim();if(!text)return;$(
 $('text').addEventListener('keydown',e=>{if(e.key==='Enter')$('send').click()});
 // ---- keyboard avatar
 const keys={};
-window.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();keys[e.key.toLowerCase()]=true});
+window.addEventListener('keydown',e=>{const t=e.target;if(t&&t.closest&&t.closest('input,textarea,select')){keys[e.key.toLowerCase()]=false;return}if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();keys[e.key.toLowerCase()]=true});
 window.addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false});
-setInterval(async()=>{const up=keys['arrowup']||keys['w'],down=keys['arrowdown']||keys['s'],left=keys['arrowleft']||keys['a'],right=keys['arrowright']||keys['d'];if(!(up||down||left||right))return;const dx=((up?1:0)-(down?1:0))*0.09,dy=((right?1:0)-(left?1:0))*0.09;try{await api('/salle/avatar/move',{dx,dy})}catch(e){}},160);
+setInterval(async()=>{if(document.activeElement&&document.activeElement.matches&&document.activeElement.matches('input,textarea'))return;const up=keys['arrowup']||keys['w'],down=keys['arrowdown']||keys['s'],left=keys['arrowleft']||keys['a'],right=keys['arrowright']||keys['d'];if(!(up||down||left||right))return;const dx=((up?1:0)-(down?1:0))*0.09,dy=((right?1:0)-(left?1:0))*0.09;try{await api('/salle/avatar/move',{dx,dy})}catch(e){}},160);
 // ---- canvas orbit
 canvas.addEventListener('mousedown',e=>{let x=e.clientX,y=e.clientY;const move=ev=>{cam.yaw-=(ev.clientX-x)*0.007;cam.pitch=Math.max(-0.05,Math.min(1.15,cam.pitch+(ev.clientY-y)*0.005));x=ev.clientX;y=ev.clientY};const up=()=>{window.removeEventListener('mousemove',move);window.removeEventListener('mouseup',up)};window.addEventListener('mousemove',move);window.addEventListener('mouseup',up)});
 canvas.addEventListener('wheel',e=>{e.preventDefault();cam.dist=Math.max(2.2,Math.min(9,cam.dist*(1+Math.sign(e.deltaY)*0.07)))},{passive:false});

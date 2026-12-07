@@ -348,9 +348,9 @@ def salle_health() -> dict | None:
         "gestures_hash": state.get("gestures", {}).get("hash"),
         "memory": state.get("memory"),
         "voice": {
-            "present": (state.get("voice") or {}).get("present"),
-            "syntheses": (state.get("voice") or {}).get("syntheses"),
-            "loaded_ms": (state.get("voice") or {}).get("loaded_ms"),
+            "present": ((state.get("voice") or {}).get("voix") or {}).get("present"),
+            "syntheses": ((state.get("voice") or {}).get("voix") or {}).get("syntheses"),
+            "loaded_ms": ((state.get("voice") or {}).get("voix") or {}).get("loaded_ms"),
         },
         "oreille": {
             "present": ((state.get("voice") or {}).get("oreille") or {}).get("present"),

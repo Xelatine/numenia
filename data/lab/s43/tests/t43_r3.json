@@ -1,7 +1,7 @@
 {
   "ok": true,
   "budget_s": 90,
-  "wall_s": 3.782,
+  "wall_s": 3.817,
   "under_budget": true,
   "error": null,
   "details": {
@@ -10,34 +10,34 @@
       {
         "question": "Tu me vois ?",
         "with_thought": {
-          "answer": "Oui, je te vois. Tu es droit devant moi, à 1.99 m de ma caméra, et tu es immobile.",
+          "answer": "Oui, je te vois. Tu es droit devant moi, à 2.00 m de ma caméra, et tu es immobile.",
           "route": "perception",
           "steps": 3,
-          "thought_ms": 0.57,
+          "thought_ms": 0.467,
           "source": "caméra de tête + proprioception de la salle (mesuré)"
         },
         "without_thought": {
           "answer": "Je suis Numenia.",
           "route": "langue",
           "steps": 0,
-          "answer_ms": 242.657
+          "answer_ms": 257.362
         },
         "changed": true
       },
       {
         "question": "Tu te souviens de moi ?",
         "with_thought": {
-          "answer": "Oui. je t'ai vu 1 fois ; la dernière fois, session S43-20261207-181310 (vu le commanditaire, session S43-20261207-181310).",
+          "answer": "Oui. je t'ai vu 1 fois ; la dernière fois, session S43-20261207-183231 (vu le commanditaire, session S43-20261207-183231).",
           "route": "memoire",
           "steps": 3,
-          "thought_ms": 0.582,
+          "thought_ms": 0.592,
           "source": "mémoire sociale S43 (memoire.jsonl)"
         },
         "without_thought": {
           "answer": "Je suis Numenia.",
           "route": "langue",
           "steps": 0,
-          "answer_ms": 236.775
+          "answer_ms": 254.467
         },
         "changed": true
       }
@@ -49,7 +49,7 @@
         "answer": "Oui, je te vois. Tu es droit devant moi, à 1.98 m de ma caméra, et tu es immobile.",
         "route": "perception",
         "steps": 3,
-        "thought_ms": 10.463
+        "thought_ms": 9.267
       },
       "without_thought": {
         "answer": "Je suis Numenia.",
@@ -60,13 +60,143 @@
     "journal_tail": [
       {
         "ok": true,
+        "heard": "qui es-tu",
+        "stt_ms": 1073.1,
+        "audio_ms": 812.7,
+        "thought_ms": 0.568,
+        "answer_ms": 357.665,
+        "voice_ms": 55.8,
+        "total_ms": 2148.8,
+        "route": "langue",
+        "steps": [
+          {
+            "index": 1,
+            "name": "reformuler",
+            "detail": "question reçue ; intention « identite »",
+            "output": {
+              "question": "qui es-tu",
+              "normalized": "qui es-tu",
+              "intent": "identite",
+              "keywords": [
+                "es-tu"
+              ]
+            },
+            "ms": 0.051
+          },
+          {
+            "index": 2,
+            "name": "rappeler",
+            "detail": "mémoire : 1 présence(s), 0 geste(s) appris ; caméra : voit",
+            "output": {
+              "presence_events": 1,
+              "last_seen_session": "S43-20261207-183231",
+              "last_seen_label": "vu le commanditaire, session S43-20261207-183231",
+              "gesture_events": 0,
+              "gestures": [],
+              "avatar": {
+                "visible": true,
+                "moving": false,
+                "distance_m": 2.0133,
+                "presence_class": "present"
+              },
+              "memory_digest": "4051eb45804c3635"
+            },
+            "ms": 0.492
+          },
+          {
+            "index": 3,
+            "name": "choisir",
+            "detail": "aucune mesure de la salle ne répond mieux que le corps S40 : je le laisse parler",
+            "output": {
+              "route": "langue"
+            },
+            "ms": 0.004
+          }
+        ],
+        "answer": "Je m'appelle Numenia.",
+        "source": "naissance : entraînement général (42087424 poids)",
+        "origin": "naissance : entraînement général (42087424 poids)",
+        "non_intrusion": true,
+        "hash_before": "c90959d1a47384d8211f6f4e13138cec6e606d73a71cd15b061e87c819ac3c7b",
+        "hash_after": "c90959d1a47384d8211f6f4e13138cec6e606d73a71cd15b061e87c819ac3c7b",
+        "wav_bytes": 58412,
+        "at": "2026-12-07T18:33:40.907992+00:00",
+        "overhead_ms": 661.7
+      },
+      {
+        "ok": true,
+        "heard": "tu me vois",
+        "stt_ms": 1345.8,
+        "audio_ms": 928.8,
+        "thought_ms": 0.617,
+        "answer_ms": 0.01,
+        "voice_ms": 236.2,
+        "total_ms": 2162.7,
+        "route": "perception",
+        "steps": [
+          {
+            "index": 1,
+            "name": "reformuler",
+            "detail": "question reçue ; intention « presence »",
+            "output": {
+              "question": "tu me vois",
+              "normalized": "tu me vois",
+              "intent": "presence",
+              "keywords": [
+                "vois"
+              ]
+            },
+            "ms": 0.034
+          },
+          {
+            "index": 2,
+            "name": "rappeler",
+            "detail": "mémoire : 1 présence(s), 0 geste(s) appris ; caméra : voit",
+            "output": {
+              "presence_events": 1,
+              "last_seen_session": "S43-20261207-183231",
+              "last_seen_label": "vu le commanditaire, session S43-20261207-183231",
+              "gesture_events": 0,
+              "gestures": [],
+              "avatar": {
+                "visible": true,
+                "moving": false,
+                "distance_m": 2.0192,
+                "presence_class": "present"
+              },
+              "memory_digest": "4051eb45804c3635"
+            },
+            "ms": 0.557
+          },
+          {
+            "index": 3,
+            "name": "choisir",
+            "detail": "la caméra le voit : la réponse sera mesurée, pas générée",
+            "output": {
+              "route": "perception"
+            },
+            "ms": 0.003
+          }
+        ],
+        "answer": "Oui, je te vois. Tu es droit devant moi, à 2.02 m de ma caméra, et tu es immobile.",
+        "source": "caméra de tête + proprioception de la salle (mesuré)",
+        "origin": "caméra de tête + proprioception de la salle (mesuré)",
+        "non_intrusion": true,
+        "hash_before": "c90959d1a47384d8211f6f4e13138cec6e606d73a71cd15b061e87c819ac3c7b",
+        "hash_after": "c90959d1a47384d8211f6f4e13138cec6e606d73a71cd15b061e87c819ac3c7b",
+        "wav_bytes": 274476,
+        "at": "2026-12-07T18:33:43.112874+00:00",
+        "overhead_ms": 580.1
+      },
+      {
+        "ok": true,
         "heard": "tu te souviens de moi",
-        "stt_ms": 1319.1,
-        "audio_ms": 1323.5,
-        "thought_ms": 0.566,
-        "answer_ms": 0.013,
-        "voice_ms": 502.7,
-        "total_ms": 2618.8,
+        "stt_ms": 1572.2,
+        "audio_ms": 1253.9,
+        "thought_ms": 0.463,
+        "answer_ms": 0.011,
+        "voice_ms": 510.1,
+        "total_ms": 2899.0,
         "route": "memoire",
         "steps": [
           {
@@ -81,7 +211,7 @@
                 "souviens"
               ]
             },
-            "ms": 0.036
+            "ms": 0.031
           },
           {
             "index": 2,
@@ -89,19 +219,19 @@
             "detail": "mémoire : 1 présence(s), 0 geste(s) appris ; caméra : voit",
             "output": {
               "presence_events": 1,
-              "last_seen_session": "S43-20261207-181310",
-              "last_seen_label": "vu le commanditaire, session S43-20261207-181310",
+              "last_seen_session": "S43-20261207-183231",
+              "last_seen_label": "vu le commanditaire, session S43-20261207-183231",
               "gesture_events": 0,
               "gestures": [],
               "avatar": {
                 "visible": true,
                 "moving": false,
-                "distance_m": 1.9921,
+                "distance_m": 2.0172,
                 "presence_class": "present"
               },
-              "memory_digest": "c6405b4b4ea3475d"
+              "memory_digest": "4051eb45804c3635"
             },
-            "ms": 0.511
+            "ms": 0.414
           },
           {
             "index": 3,
@@ -113,200 +243,15 @@
             "ms": 0.003
           }
         ],
-        "answer": "Oui. je t'ai vu 1 fois ; la dernière fois, session S43-20261207-181310 (vu le commanditaire, session S43-20261207-181310).",
+        "answer": "Oui. je t'ai vu 1 fois ; la dernière fois, session S43-20261207-183231 (vu le commanditaire, session S43-20261207-183231).",
         "source": "mémoire sociale S43 (memoire.jsonl)",
         "origin": "mémoire sociale S43 (memoire.jsonl)",
         "non_intrusion": true,
         "hash_before": "c90959d1a47384d8211f6f4e13138cec6e606d73a71cd15b061e87c819ac3c7b",
         "hash_after": "c90959d1a47384d8211f6f4e13138cec6e606d73a71cd15b061e87c819ac3c7b",
-        "wav_bytes": 627244,
-        "at": "2026-12-07T18:14:25.206758+00:00"
-      },
-      {
-        "ok": true,
-        "heard": "qui es-tu",
-        "stt_ms": 1097.1,
-        "audio_ms": 824.3,
-        "thought_ms": 13.628,
-        "answer_ms": 240.159,
-        "voice_ms": 50.4,
-        "total_ms": 1946.6,
-        "route": "langue",
-        "steps": [
-          {
-            "index": 1,
-            "name": "reformuler",
-            "detail": "question reçue ; intention « identite »",
-            "output": {
-              "question": "qui es-tu",
-              "normalized": "qui es-tu",
-              "intent": "identite",
-              "keywords": [
-                "es-tu"
-              ]
-            },
-            "ms": 0.043
-          },
-          {
-            "index": 2,
-            "name": "rappeler",
-            "detail": "mémoire : 2 présence(s), 4 geste(s) appris ; caméra : voit",
-            "output": {
-              "presence_events": 2,
-              "last_seen_session": "S43-20261207-181454",
-              "last_seen_label": "vu le commanditaire, session S43-20261207-181454",
-              "gesture_events": 8,
-              "gestures": [
-                {
-                  "gesture": "lever_bras",
-                  "label": "geste lever le bras, affiné par fusion verdictée, session S43-20261207-181310",
-                  "code": 7,
-                  "similarity": 0.8183,
-                  "passed": true
-                },
-                {
-                  "gesture": "saluer",
-                  "label": "geste saluer, appris par démonstration du commanditaire, session S43-20261207-181310",
-                  "code": 4,
-                  "similarity": 0.7607,
-                  "passed": true
-                },
-                {
-                  "gesture": "pousser",
-                  "label": "geste pousser, appris par démonstration du commanditaire, session S43-20261207-181310",
-                  "code": 5,
-                  "similarity": 0.3726,
-                  "passed": false
-                },
-                {
-                  "gesture": "s_accroupir",
-                  "label": "geste s'accroupir, appris par démonstration du commanditaire, session S43-20261207-181310",
-                  "code": 6,
-                  "similarity": 0.715,
-                  "passed": false
-                }
-              ],
-              "avatar": {
-                "visible": true,
-                "moving": false,
-                "distance_m": 2.1772,
-                "presence_class": "present"
-              },
-              "memory_digest": "f0a504a9413b437e"
-            },
-            "ms": 13.551
-          },
-          {
-            "index": 3,
-            "name": "choisir",
-            "detail": "aucune mesure de la salle ne répond mieux que le corps S40 : je le laisse parler",
-            "output": {
-              "route": "langue"
-            },
-            "ms": 0.004
-          }
-        ],
-        "answer": "Je m'appelle Numenia.",
-        "source": "naissance : entraînement général (42087424 poids)",
-        "origin": "naissance : entraînement général (42087424 poids)",
-        "non_intrusion": true,
-        "hash_before": "c90959d1a47384d8211f6f4e13138cec6e606d73a71cd15b061e87c819ac3c7b",
-        "hash_after": "c90959d1a47384d8211f6f4e13138cec6e606d73a71cd15b061e87c819ac3c7b",
-        "wav_bytes": 57388,
-        "at": "2026-12-07T18:14:58.815187+00:00"
-      },
-      {
-        "ok": true,
-        "heard": "qui es-tu",
-        "stt_ms": 1122.6,
-        "audio_ms": 812.7,
-        "thought_ms": 11.576,
-        "answer_ms": 250.72,
-        "voice_ms": 54.3,
-        "total_ms": 1989.5,
-        "route": "langue",
-        "steps": [
-          {
-            "index": 1,
-            "name": "reformuler",
-            "detail": "question reçue ; intention « identite »",
-            "output": {
-              "question": "qui es-tu",
-              "normalized": "qui es-tu",
-              "intent": "identite",
-              "keywords": [
-                "es-tu"
-              ]
-            },
-            "ms": 0.032
-          },
-          {
-            "index": 2,
-            "name": "rappeler",
-            "detail": "mémoire : 6 présence(s), 4 geste(s) appris ; caméra : voit",
-            "output": {
-              "presence_events": 6,
-              "last_seen_session": "S43-20261207-181610",
-              "last_seen_label": "vu le commanditaire, session S43-20261207-181610",
-              "gesture_events": 8,
-              "gestures": [
-                {
-                  "gesture": "lever_bras",
-                  "label": "geste lever le bras, affiné par fusion verdictée, session S43-20261207-181310",
-                  "code": 7,
-                  "similarity": 0.8183,
-                  "passed": true
-                },
-                {
-                  "gesture": "saluer",
-                  "label": "geste saluer, appris par démonstration du commanditaire, session S43-20261207-181310",
-                  "code": 4,
-                  "similarity": 0.7607,
-                  "passed": true
-                },
-                {
-                  "gesture": "pousser",
-                  "label": "geste pousser, appris par démonstration du commanditaire, session S43-20261207-181310",
-                  "code": 5,
-                  "similarity": 0.3726,
-                  "passed": false
-                },
-                {
-                  "gesture": "s_accroupir",
-                  "label": "geste s'accroupir, appris par démonstration du commanditaire, session S43-20261207-181310",
-                  "code": 6,
-                  "similarity": 0.715,
-                  "passed": false
-                }
-              ],
-              "avatar": {
-                "visible": true,
-                "moving": false,
-                "distance_m": 2.177,
-                "presence_class": "present"
-              },
-              "memory_digest": "96cb8fcb6bd2ca64"
-            },
-            "ms": 11.515
-          },
-          {
-            "index": 3,
-            "name": "choisir",
-            "detail": "aucune mesure de la salle ne répond mieux que le corps S40 : je le laisse parler",
-            "output": {
-              "route": "langue"
-            },
-            "ms": 0.004
-          }
-        ],
-        "answer": "Je m'appelle Numenia.",
-        "source": "naissance : entraînement général (42087424 poids)",
-        "origin": "naissance : entraînement général (42087424 poids)",
-        "non_intrusion": true,
-        "hash_before": "c90959d1a47384d8211f6f4e13138cec6e606d73a71cd15b061e87c819ac3c7b",
-        "hash_after": "c90959d1a47384d8211f6f4e13138cec6e606d73a71cd15b061e87c819ac3c7b",
-        "wav_bytes": 57900,
-        "at": "2026-12-07T18:16:14.264441+00:00"
+        "wav_bytes": 621612,
+        "at": "2026-12-07T18:33:46.068097+00:00",
+        "overhead_ms": 816.2
       }
     ]
   }
