@@ -16,17 +16,23 @@ import numpy as np
 import torch
 
 from .branch import MotorVisionBranch
+from .humanoid import body_description
+from .life import ActivityRecorder, LifeController
 from .world import HumanoidWorld
 
 ROOT = Path(__file__).resolve().parents[2]
-BRANCH = ROOT / "data" / "lab" / "s42" / "motor" / "branch_s42.pt"
+BRANCH = ROOT / "data" / "lab" / "s44" / "motor" / "branch_s44.pt"
+BRANCH_FALLBACK = ROOT / "data" / "lab" / "s42" / "motor" / "branch_s42.pt"
 
 
 class Robot3DDemo:
     def __init__(self, branch_path: str | Path | None = None, *, update_hz: float = 20.0) -> None:
-        self.branch_path = Path(branch_path) if branch_path else BRANCH
+        self.branch_path = Path(branch_path) if branch_path else (BRANCH if BRANCH.exists() else BRANCH_FALLBACK)
         self.branch: MotorVisionBranch | None = None
         self.error: str | None = None
+        self.life = LifeController(seed=44000)
+        self.activity = ActivityRecorder(control_hz=50.0)
+        self.life_mode = "walk"
         if self.branch_path.exists():
             try:
                 self.branch = MotorVisionBranch.load(self.branch_path)
@@ -41,7 +47,7 @@ class Robot3DDemo:
         self.falls = 0
         self.best_distance = 0.0
         self.seed_base = 44000
-        self.scene = "moving"
+        self.scene = "open"
         self.mode = "walk"
         self.world: HumanoidWorld | None = None
         self.prev_frame: np.ndarray | None = None
@@ -102,6 +108,14 @@ class Robot3DDemo:
                 "between_episodes": False,
                 "last_end": None,
                 "mode": self.mode,
+                "scene_info": state.get("scene_info"),
+                "objects": state.get("objects", []),
+                "body": body_description(),
+                "life": {
+                    "mode": self.life_mode,
+                    "sim_time_s": round(float(self.world.time), 3),
+                    **self.activity.report(),
+                },
                 "branch_hash": self.branch_hash if self.branch else None,
                 "law9_ok": self.law9["ok"] if self.branch else False,
                 "skills": self.branch.skills if self.branch else [],
@@ -148,7 +162,9 @@ class Robot3DDemo:
                     frame = world.last_frame
                     pair = self._frame_pair(frame)
                     action = self.branch.act(observation, mode=self.mode, frame_pair=pair, use_vision=True)
+                    action = self.life.apply(world, action, mode=self.mode)
                     _, _, done, info = world.step(action)
+                    self.activity.push(world.time, world.joints())
                     self.prev_frame = frame if frame is not None else self.prev_frame
                     self.best_distance = max(self.best_distance, float(world.distance))
                     if done:
@@ -204,5 +220,7 @@ class Robot3DDemo:
             "best_distance": round(self.best_distance, 4),
             "scene": self.scene,
             "mode": self.mode,
+            "body": body_description(),
+            "life": self.activity.report(),
             "error": self.error,
         }
