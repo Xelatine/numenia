@@ -1,0 +1,63 @@
+{
+  "session": "S43",
+  "posed_at": "2026-12-07",
+  "principle": "les juges sont écrits avant la première mesure ; chaque essai est publié, aucun agrégat ne masque un échec",
+  "vision": {
+    "trials_per_class": 10,
+    "presence_occupancy_min": 0.010,
+    "motion_threshold": 2.5,
+    "required": {"vide": 10, "present": 9, "mouvement": 9},
+    "tracking_radius_rad": 0.25,
+    "tracking_trials": 3,
+    "note": "la caméra mesure une silhouette sombre dans une salle blanche ; l'ego-mouvement de la tête ne crée pas de pixels sombres"
+  },
+  "voice": {
+    "questions": ["Qui es-tu ?", "Tu me vois ?", "Tu te souviens de moi ?"],
+    "required_transcript_similarity": 0.80,
+    "target_total_ms": 3000,
+    "required_successes": 2,
+    "note": "Piper produit la question, Vosk la relit : c'est un vrai cycle audio, pas une transcription tapée ; une voix humaine au micro n'est pas testée ici"
+  },
+  "thought": {
+    "min_steps": 3,
+    "required_changed_cases": 1,
+    "cases": ["Tu me vois ?", "Tu te souviens de moi ?"],
+    "note": "comparaison pensée active / pensée contournée sur la même question ; au moins une réponse doit changer"
+  },
+  "gestures": {
+    "similarity_min": 0.75,
+    "amplitude_ratio_min": 0.60,
+    "amplitude_ratio_max": 1.45,
+    "correlation_min": 0.70,
+    "successes_target": "2-3 gestes sur 4 = succès ; les échecs sont publiés",
+    "note": "une chute pendant le geste est un échec"
+  },
+  "memory": {
+    "strict_reload": true,
+    "require_presence_label": true,
+    "require_gesture_labels": true
+  },
+  "fusion": {
+    "refusals_required": 3,
+    "acceptance_required": 1,
+    "regression_margin": 0.02,
+    "note": "verdict requis ; base gelée ; refus automatique si la similarité baisse"
+  },
+  "law9": {
+    "labeled_fraction": 1.0,
+    "tool_weights_in_matter": 0,
+    "note": "Piper et Vosk sont des outils locaux documentés, hors matière et hors loi 9"
+  },
+  "budgets_s": {
+    "floors": 180,
+    "vision": 150,
+    "tracking": 60,
+    "voice": 90,
+    "thought": 30,
+    "gestures": 240,
+    "memory": 30,
+    "fusion": 120,
+    "law9": 10,
+    "total": 900
+  }
+}

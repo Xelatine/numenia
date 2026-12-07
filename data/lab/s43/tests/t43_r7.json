@@ -1,0 +1,125 @@
+{
+  "ok": true,
+  "budget_s": 120,
+  "wall_s": 2.22,
+  "under_budget": true,
+  "error": null,
+  "details": {
+    "issues": [],
+    "rows": {
+      "gesture": "lever_bras",
+      "refusals": [
+        {
+          "kind": "verdict_absent",
+          "status": "refusee",
+          "detail": {
+            "ok": true,
+            "gesture": "lever_bras",
+            "base_similarity": 0.8183,
+            "base_hash": "e9d21edcb316c9eb45c215c942d4085cca110a7716518f2fa403d7fb39a71db7",
+            "judge": "verdict requis ; base gelée ; pas de régression de similarité",
+            "refusals": [
+              {
+                "reason": "verdict_absent",
+                "applied": false
+              }
+            ],
+            "status": "refusee"
+          }
+        },
+        {
+          "kind": "base_modifiee",
+          "status": "refusee",
+          "detail": {
+            "ok": true,
+            "gesture": "lever_bras",
+            "base_similarity": 0.8183,
+            "base_hash": "e9d21edcb316c9eb45c215c942d4085cca110a7716518f2fa403d7fb39a71db7",
+            "judge": "verdict requis ; base gelée ; pas de régression de similarité",
+            "refusals": [
+              {
+                "reason": "base_modifiee",
+                "detected": true,
+                "applied": false
+              }
+            ],
+            "status": "refusee"
+          }
+        },
+        {
+          "kind": "regression",
+          "status": "refusee",
+          "detail": {
+            "ok": true,
+            "gesture": "lever_bras",
+            "base_similarity": 0.8183,
+            "base_hash": "e9d21edcb316c9eb45c215c942d4085cca110a7716518f2fa403d7fb39a71db7",
+            "judge": "verdict requis ; base gelée ; pas de régression de similarité",
+            "refusals": [
+              {
+                "reason": "regression",
+                "similarity_after": 0.4207,
+                "delta": -0.3976,
+                "refused": true,
+                "applied": false
+              }
+            ],
+            "status": "refusee"
+          }
+        }
+      ],
+      "acceptance": {
+        "ok": true,
+        "gesture": "lever_bras",
+        "base_similarity": 0.8183,
+        "base_hash": "e9d21edcb316c9eb45c215c942d4085cca110a7716518f2fa403d7fb39a71db7",
+        "judge": "verdict requis ; base gelée ; pas de régression de similarité",
+        "refusals": [],
+        "status": "fusionnee",
+        "code": 7,
+        "similarity_after": 0.819,
+        "applied": true,
+        "verdict": "oui"
+      },
+      "status": "fusionnee",
+      "base_hash": "e9d21edcb316c9eb45c215c942d4085cca110a7716518f2fa403d7fb39a71db7",
+      "base_similarity": 0.8183,
+      "similarity_after": 0.819,
+      "ok": true,
+      "branch_hash_after": "d84a45e22435fae31778f79c6a7304cdddfe097aee2b1db774ca098fd8f907f0"
+    },
+    "live": {
+      "regression": {
+        "ok": true,
+        "gesture": "lever_bras",
+        "base_similarity": 0.819,
+        "base_hash": "d84a45e22435fae31778f79c6a7304cdddfe097aee2b1db774ca098fd8f907f0",
+        "judge": "verdict requis ; base gelée ; pas de régression de similarité",
+        "refusals": [
+          {
+            "reason": "regression",
+            "similarity_after": 0.4224,
+            "delta": -0.3966,
+            "refused": true,
+            "applied": false
+          }
+        ],
+        "status": "refusee"
+      },
+      "verdict_absent": {
+        "ok": true,
+        "gesture": "lever_bras",
+        "base_similarity": 0.819,
+        "base_hash": "d84a45e22435fae31778f79c6a7304cdddfe097aee2b1db774ca098fd8f907f0",
+        "judge": "verdict requis ; base gelée ; pas de régression de similarité",
+        "refusals": [
+          {
+            "reason": "verdict_absent",
+            "applied": false
+          }
+        ],
+        "status": "refusee"
+      }
+    }
+  }
+}

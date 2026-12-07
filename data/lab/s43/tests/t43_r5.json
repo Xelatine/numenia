@@ -1,0 +1,168 @@
+{
+  "ok": true,
+  "budget_s": 60,
+  "wall_s": 0.001,
+  "under_budget": true,
+  "error": null,
+  "details": {
+    "issues": [],
+    "rows": {
+      "lever_bras": {
+        "seed": 43580,
+        "code": 3,
+        "label": "geste lever le bras, appris par démonstration du commanditaire, session S43-20261207-181310",
+        "template_sha": "df2ccbbc2cc8303b",
+        "camera_frames": 9,
+        "demo_occupancy": [
+          0.0599,
+          0.0647,
+          0.0642,
+          0.0642,
+          0.0625,
+          0.0625,
+          0.0625,
+          0.0638,
+          0.0621
+        ],
+        "demo_motion": [
+          12.937,
+          0.702,
+          0.603,
+          2.643,
+          0.921,
+          1.643,
+          1.308,
+          1.668
+        ],
+        "similarity": 0.8183,
+        "amplitude_ratio": 1.1075,
+        "correlation": 0.8195,
+        "order_ok": true,
+        "fell": false,
+        "passed": true,
+        "steps": 70
+      },
+      "saluer": {
+        "seed": 43581,
+        "code": 4,
+        "label": "geste saluer, appris par démonstration du commanditaire, session S43-20261207-181310",
+        "template_sha": "4b6b0e63cb7d0727",
+        "camera_frames": 9,
+        "demo_occupancy": [
+          0.0599,
+          0.0638,
+          0.0642,
+          0.0616,
+          0.0629,
+          0.0629,
+          0.0616,
+          0.0608,
+          0.066
+        ],
+        "demo_motion": [
+          13.722,
+          1.852,
+          2.266,
+          3.158,
+          5.472,
+          5.006,
+          4.201,
+          3.936
+        ],
+        "similarity": 0.7607,
+        "amplitude_ratio": 0.735,
+        "correlation": 0.746,
+        "order_ok": true,
+        "fell": false,
+        "passed": true,
+        "steps": 100
+      },
+      "pousser": {
+        "seed": 43582,
+        "code": 5,
+        "label": "geste pousser, appris par démonstration du commanditaire, session S43-20261207-181310",
+        "template_sha": "8d4632ab923ae202",
+        "camera_frames": 9,
+        "demo_occupancy": [
+          0.0599,
+          0.0668,
+          0.0642,
+          0.0595,
+          0.0629,
+          0.0608,
+          0.0634,
+          0.0655,
+          0.0625
+        ],
+        "demo_motion": [
+          12.223,
+          2.307,
+          2.951,
+          1.633,
+          3.113,
+          2.476,
+          1.7,
+          0.772
+        ],
+        "similarity": 0.3726,
+        "amplitude_ratio": 0.4315,
+        "correlation": 0.7543,
+        "order_ok": false,
+        "fell": false,
+        "passed": false,
+        "steps": 65
+      },
+      "s_accroupir": {
+        "seed": 43583,
+        "code": 6,
+        "label": "geste s'accroupir, appris par démonstration du commanditaire, session S43-20261207-181310",
+        "template_sha": "4131dcad49ff303d",
+        "camera_frames": 9,
+        "demo_occupancy": [
+          0.0599,
+          0.0595,
+          0.0582,
+          0.0556,
+          0.0573,
+          0.0612,
+          0.0595,
+          0.0599,
+          0.0612
+        ],
+        "demo_motion": [
+          12.299,
+          2.49,
+          2.021,
+          1.575,
+          1.8,
+          1.684,
+          2.48,
+          2.458
+        ],
+        "similarity": 0.715,
+        "amplitude_ratio": 1.3961,
+        "correlation": 0.9644,
+        "order_ok": true,
+        "fell": true,
+        "passed": false,
+        "steps": 90
+      }
+    },
+    "successes": [
+      "lever_bras",
+      "saluer"
+    ],
+    "failures": [
+      "pousser",
+      "s_accroupir"
+    ],
+    "judge": {
+      "similarity_min": 0.75,
+      "amplitude_ratio_min": 0.6,
+      "amplitude_ratio_max": 1.45,
+      "correlation_min": 0.7,
+      "successes_target": "2-3 gestes sur 4 = succès ; les échecs sont publiés",
+      "note": "une chute pendant le geste est un échec"
+    }
+  }
+}
