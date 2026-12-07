@@ -110,6 +110,25 @@ class LoadedPackage:
         self.branch = MotorVisionBranch.load(self.motor_path, strict=True)
         self.gestures = GestureBranch.load(self.gesture_path, strict=True)
         self.memory = MemoireSociale(self.memory_path, session="S44-transport")
+        # The package carries the MJCF that was actually built.  Compile it,
+        # rather than trusting the summary JSON: a body cannot be transported
+        # by a manifest alone.
+        import mujoco
+
+        xml = str(self.body.get("xml", ""))
+        if not xml:
+            raise ValueError("paquet sans XML de corps")
+        self.model = mujoco.MjModel.from_xml_string(xml)
+        self.body_compiled = {
+            "bodies": int(self.model.nbody - 1),
+            "joints": int(self.model.njnt - 1),
+            "actuators": int(self.model.nu),
+            "matches": bool(
+                int(self.model.nbody - 1) == int(self.body.get("bodies", -1))
+                and int(self.model.njnt - 1) == int(self.body.get("joints", -1))
+                and int(self.model.nu) == 20
+            ),
+        }
         self.law9 = {
             "motor": self.branch.validate_origins(),
             "gestures": self.gestures.validate_origins(),
@@ -117,13 +136,19 @@ class LoadedPackage:
 
     @property
     def present(self) -> bool:
-        return bool(self.branch.validate_origins()["ok"] and self.gestures.validate_origins()["ok"] and self.body["bodies"] >= 14)
+        return bool(
+            self.branch.validate_origins()["ok"]
+            and self.gestures.validate_origins()["ok"]
+            and self.body["bodies"] >= 14
+            and self.body_compiled["matches"]
+        )
 
     def summary(self) -> dict[str, Any]:
         return {
             "source_scene": self.source_scene,
             "manifest_hash": self.manifest_hash,
             "body": {key: self.body[key] for key in ("schema", "bodies", "joints", "height_m")},
+            "body_compiled": self.body_compiled,
             "memory_events": len(self.memory.events),
             "memory_digest": self.memory.digest(),
             "motor_hash": self.branch.state_hash(),
@@ -167,6 +192,20 @@ def load_package(path: str | Path, *, strict: bool = True) -> LoadedPackage:
         body = blob.get("body") or {}
         if body.get("bodies", 0) < 14 or body.get("joints", 0) < 14:
             raise ValueError("corps du paquet incomplet")
+        # Strict memory: a line that the loose social-memory loader would
+        # silently skip is a transported event lost.  Refuse it here.
+        memory_path = directory / "memoire.jsonl"
+        if memory_path.exists():
+            lines = [line for line in memory_path.read_text(encoding="utf-8").splitlines() if line.strip()]
+            parsed = 0
+            for line in lines:
+                try:
+                    json.loads(line)
+                    parsed += 1
+                except json.JSONDecodeError as error:
+                    raise ValueError("mémoire du paquet : ligne JSON invalide") from error
+            if parsed != len(lines):
+                raise ValueError("mémoire du paquet incomplète")
         package = LoadedPackage(blob, directory)
         if strict and not package.present:
             raise ValueError("paquet chargé mais loi 9 ou corps invalide")
@@ -195,8 +234,9 @@ def verify_roundtrip(package_path: str | Path, *, target_scene: str) -> dict[str
         motor2 = MotorVisionBranch.load(package.motor_path, strict=True)
         gestures2 = GestureBranch.load(package.gesture_path, strict=True)
         report = {
-            "ok": bool(upright and package.present and motor2.validate_origins()["ok"] and gestures2.validate_origins()["ok"]),
+            "ok": bool(upright and package.present and package.body_compiled["matches"] and motor2.validate_origins()["ok"] and gestures2.validate_origins()["ok"]),
             "target_scene": target_scene,
+            "body_compiled": package.body_compiled,
             "upright_after_1s": upright,
             "height_m": round(height, 4),
             "body": package.summary()["body"],

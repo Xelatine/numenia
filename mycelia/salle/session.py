@@ -88,7 +88,7 @@ class SalleSession:
             self.scene,
             seed=self.seed,
             max_seconds=3600.0,
-            task="stand",
+            task="walk" if self.scene == "open" else "stand",
             vision=True,
             vision_every=2,
             defer_vision=True,
@@ -127,8 +127,8 @@ class SalleSession:
         self._previous_frame: np.ndarray | None = None
         self.life = LifeController(seed=self.seed)
         self.activity = ActivityRecorder(control_hz=50.0)
-        self.life_mode = "stand"
-        self.life_scale = 1.0
+        self.life_mode = "walk" if self.scene == "open" else "stand"
+        self.life_scale = 0.7 if self.scene == "open" else 1.0
         self._thread: threading.Thread | None = None
         self.started_at = time.time()
         self.text_hash_start = self.engine.model.all_state_hash()
@@ -214,11 +214,13 @@ class SalleSession:
                     if self.world.fallen:
                         self.falls += 1
                     self.episodes += 1
-                    pose = self.world.avatar_pose()
+                    if self.has_avatar:
+                        pose = self.world.avatar_pose()
                     self.world.reset(seed=self.seed + self.episodes)
-                    self.world.set_avatar(pose["pos"][0], pose["pos"][1])
+                    if self.has_avatar:
+                        self.world.set_avatar(pose["pos"][0], pose["pos"][1])
+                        self._avatar_last = np.array(self.world.avatar_pose()["pos"][:2], dtype=np.float64)
                     self._previous_frame = None
-                    self._avatar_last = np.array(self.world.avatar_pose()["pos"][:2], dtype=np.float64)
                     next_step = time.perf_counter()
                 now = time.perf_counter()
                 if now - last_state >= 0.05:
@@ -769,6 +771,18 @@ class SalleSession:
         raise ValueError(f"type de fusion inconnu : {kind}")
 
     # ------------------------------------------------------------- voice
+    def _pause_for_answer(self) -> str | None:
+        """Finish the current step and hold a stable stance while thinking."""
+        if self.scene == "open" and self.life_mode == "walk":
+            self.life_mode = "stand"
+            time.sleep(0.18)
+            return "walk"
+        return None
+
+    def _resume_after_answer(self, resume: str | None) -> None:
+        if resume is not None:
+            self.life_mode = resume
+
     def context(self) -> dict:
         state = self._state
         return {
@@ -789,14 +803,25 @@ class SalleSession:
         if not text:
             return {"ok": False, "error": "aucune parole reconnue", "heard": heard}
         hash_before = self.engine.model.all_state_hash()
-        spoken = self.pensee.answer(text, self.context(), thought=True)
-        hash_after = self.engine.model.all_state_hash()
-        self.text_hash_last = hash_after
+        mode_before = self.life_mode
+        distance_before = float(getattr(self.world, "distance", 0.0))
+        resume = self._pause_for_answer()
+        mode_during = "stand" if resume == "walk" else self.life_mode
         audio = None
         voice_ms = 0.0
-        if speak is not False:
-            audio = self.organes.dire(spoken["answer"])
-            voice_ms = audio["synth_ms"]
+        try:
+            spoken = self.pensee.answer(text, self.context(), thought=True)
+            hash_after = self.engine.model.all_state_hash()
+            self.text_hash_last = hash_after
+            # The answer is spoken while the stance is still held; only after
+            # the local voice has finished does walking resume.
+            if speak is not False:
+                audio = self.organes.dire(spoken["answer"])
+                voice_ms = audio["synth_ms"]
+        finally:
+            self._resume_after_answer(resume)
+        mode_after = self.life_mode
+        distance_after = float(getattr(self.world, "distance", 0.0))
         total_ms = (time.perf_counter() - started) * 1000.0
         cycle = {
             "ok": True,
@@ -813,6 +838,11 @@ class SalleSession:
             "source": spoken["source"],
             "origin": spoken["source"],
             "non_intrusion": bool(hash_before == hash_after),
+            "mode_before": mode_before,
+            "mode_during": mode_during,
+            "mode_after": mode_after,
+            "walk_distance_before_m": round(distance_before, 4),
+            "walk_distance_after_m": round(distance_after, 4),
             "hash_before": hash_before,
             "hash_after": hash_after,
             "wav_b64": base64.b64encode(audio["wav"]).decode("ascii") if audio else None,
@@ -840,7 +870,16 @@ class SalleSession:
         """Same thought path without the microphone (page fallback, tests)."""
         started = time.perf_counter()
         hash_before = self.engine.model.all_state_hash()
-        spoken = self.pensee.answer(text, self.context(), thought=thought)
+        mode_before = self.life_mode
+        distance_before = float(getattr(self.world, "distance", 0.0))
+        resume = self._pause_for_answer()
+        mode_during = "stand" if resume == "walk" else self.life_mode
+        try:
+            spoken = self.pensee.answer(text, self.context(), thought=thought)
+        finally:
+            self._resume_after_answer(resume)
+        mode_after = self.life_mode
+        distance_after = float(getattr(self.world, "distance", 0.0))
         hash_after = self.engine.model.all_state_hash()
         self.text_hash_last = hash_after
         return {
@@ -854,6 +893,11 @@ class SalleSession:
             "total_ms": round((time.perf_counter() - started) * 1000.0, 3),
             "source": spoken["source"],
             "non_intrusion": bool(hash_before == hash_after),
+            "mode_before": mode_before,
+            "mode_during": mode_during,
+            "mode_after": mode_after,
+            "walk_distance_before_m": round(distance_before, 4),
+            "walk_distance_after_m": round(distance_after, 4),
             "hash_before": hash_before,
             "hash_after": hash_after,
         }
@@ -861,7 +905,13 @@ class SalleSession:
     def say(self, text: str) -> dict:
         """Typed input: same thought path, plus the local voice."""
         result = self.ask(text, thought=True)
-        audio = self.organes.dire(result["answer"]) if self.organes is not None else None
+        resume = self._pause_for_answer()
+        try:
+            audio = self.organes.dire(result["answer"]) if self.organes is not None else None
+        finally:
+            self._resume_after_answer(resume)
+        result["mode_during"] = "stand" if resume == "walk" else result.get("mode_during")
+        result["mode_after"] = self.life_mode
         if audio is not None:
             result["wav_b64"] = base64.b64encode(audio["wav"]).decode("ascii")
             result["wav_bytes"] = len(audio["wav"])

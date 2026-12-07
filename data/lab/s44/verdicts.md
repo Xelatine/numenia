@@ -41,7 +41,7 @@ compilée par MuJoCo local : capsules, boîtes et sphères.
   hanches (yaw/roll/pitch), genoux, chevilles.
 - Dimensions mesurées dans le MJCF compilé : `nbody-1 = 18`, `njnt-1 = 20`,
   `nu = 20`, taille debout **1,7749 m**, racine pelvis **0,82 m**, masse
-  **44,7 kg**. Le torse est découpé en abdomen + torse + poitrine, le cou porte
+  **57,0 kg mesurée dans le MJCF compilé**. Le torse est découpé en abdomen + torse + poitrine, le cou porte
   la tête, les mains sont sous les avant-bras.
 - Les nouveaux segments sont visuels/fixes (sauf les articulations existantes) :
   ils ne changent pas la taille d'observation (74) ni d'action (20). La branche
@@ -84,10 +84,10 @@ vérifie le manifeste **avant** d'extraire, vérifie chaque fichier, recharge le
 deux branches en strict, puis vérifie la loi 9 et le corps. Un octet modifié
 fait échouer le chargement (test négatif T44-R4).
 
-Export actuel : `data/lab/s44/package.json`, **274 248 octets**, manifeste
-`fe5f434989795c9cdfd6047751b178f49fea6326c3ae4a546b451de48f667308`.
+Export actuel : `data/lab/s44/package.json`, **274 269 octets**, manifeste
+`8de51ba9807016b7db40cd0a50122b63da57d3ff3f5f4b2d96a778a5e34e8d23`.
 Hashes des fichiers : moteur `b87fc0c8…`, gestes `14d2b9a0…`, mémoire
-`f2af0ab3…`.
+`f2af0ab3…`. La description du corps porte la masse mesurée **57,0 kg**.
 
 ## 4. La vie motrice constante
 
@@ -103,13 +103,15 @@ Hashes des fichiers : moteur `b87fc0c8…`, gestes `14d2b9a0…`, mémoire
   tête 48×48 reste un outil de perception, pas une source de commande motrice.
 - **Micro-mouvement haute fréquence** sur les 20 articulations, fréquences et
   phases distinctes, fonction déterministe du temps simulé et de l'état mesuré.
-- **Preuve T44-V** : 15 000 pas, **300,0 s simulées**, `dead_windows = 0`,
-  amplitude articulaire maximale sur fenêtre **0,3356 rad**, hauteur finale
-  **0,8177 m**, aucune chute. La trace est `ActivityRecorder.report()` et le
-  JSON `data/lab/s44/tests/t44_r3.json`.
+- **Preuve T44-V corrigée** : 15 000 pas, **300,0 s simulées**, `dead_windows = 0`,
+  amplitude maximale **d'une articulation** sur une fenêtre **0,1051 rad**,
+  hauteur finale **0,8177 m**, aucune chute. La trace est
+  `ActivityRecorder.report()` et le JSON `data/lab/s44/tests/t44_r3.json`.
+  Le détecteur a un **contrôle négatif** : une pose figée de 300 pas produit
+  **299 fenêtres mortes** ; il ne peut pas appeler « vivant » un corps immobile.
 
-Limite nommée : le juge mesure l'amplitude **globale** sur 5 s ; deux servos de
-roll proches de leur butée peuvent rester sous le seuil d'un joint sur une
+Limite nommée : le juge mesure la **plus grande variation d'une articulation**
+sur 5 s ; un servo de roll proche de sa butée peut rester sous le seuil sur une
 fenêtre. Le corps global bouge toujours ; ce n'est pas transformé en « les 20
 servos bougent individuellement à chaque fenêtre ».
 
@@ -118,16 +120,21 @@ servos bougent individuellement à chaque fenêtre ».
 `SalleSession(scene="open")` charge le monde ouvert sans avatar (pas de murs à
 observer). Le cycle S43 est inchangé : Piper produit la question, Vosk la relit,
 `Pensee` exécute **3 pas** visibles, la réponse est produite après les pas, puis
-Piper parle. Trois cycles réels ont été mesurés dans `open` (T44-R5) :
+Piper parle. Trois cycles réels ont été mesurés dans `open` (T44-R5). Chaque
+cycle commence **en marche** (`mode_before = walk`), finit le pas puis passe en
+**stand** pendant la pensée (`mode_during = stand`), répond, et reprend la
+marche. Les distances évoluent entre le début et la fin du cycle — le cycle 2
+recule légèrement, publié tel quel — (0,0161 → 0,0942 ; 0,2414 → 0,1886 ;
+0,3210 → 0,4067 m).
 
-| Question | Entendu | Réponse | Pas | STT ms | Pensée ms | Réponse ms | Total ms | WAV |
-|---|---|---|---|---:|---:|---:|---:|---:|
-| Qui es-tu ? | qui es-tu | Je m'appelle Numenia. | 3 | 1 727 | 0,32 | 589 | **2 383** | 58 412 |
-| Que vois-tu ? | que vois-tu | Je m'appelle Numenia. | 3 | 1 569 | 0,39 | 357 | **2 673** | 56 876 |
-| Où sommes-nous ? | où sommes-nous | Je m'appelle Numenia. | 3 | 2 052 | 0,98 | 303 | **3 283** | 58 924 |
+| Question | Entendu | Réponse | Pas | Mode | STT ms | Pensée ms | Réponse ms | Total ms | WAV |
+|---|---|---|---|---|---:|---:|---:|---:|---:|
+| Qui es-tu ? | qui es-tu | Je m'appelle Numenia. | 3 | walk→stand | 1 727 | 0,32 | 589 | **2 320** | 58 412 |
+| Que vois-tu ? | que vois-tu | Je m'appelle Numenia. | 3 | walk→stand | 1 569 | 0,39 | 357 | **2 761** | 56 876 |
+| Où sommes-nous ? | où sommes-nous | Je m'appelle Numenia. | 3 | walk→stand | 2 052 | 0,98 | 303 | **3 050** | 58 924 |
 
-Le seuil visé reste **< 3 s** : **2 cycles sur 3** passent (2 383 et 2 673 ms) ;
-le troisième est publié à 3 283 ms, non arrondi. La similitude de transcription
+Le seuil visé reste **< 3 s** : **2 cycles sur 3** passent (2 320 et 2 761 ms) ;
+le troisième est publié à 3 050 ms, non arrondi. La similitude de transcription
 est ≥ 0,80 ; `non_intrusion = true` pour les trois.
 
 ## 6. Adaptation du moteur et reconstruction des gestes
@@ -159,6 +166,11 @@ Paliers T44-R2, mêmes juges S42 (chute = échec, distance ≥ 2 m) :
 - marcher : **6/6** graines, 30 s, distances **3,424 / 2,901 / 3,238 / 3,138 /
   3,011 / 3,554 m**, 0 chute.
 
+La démo `/robot` et le juge T44-R2 utilisent exactement le même réglage de vie
+de marche (`life_scale = 0.7`) et **la caméra n'est pas une entrée motrice**
+(`use_vision = False` dans la boucle) ; la classification 48×48 reste affichée
+pour la mesure, sans piloter le corps.
+
 Limite : le degré 7 cm n'est pas repris ; la marche reste une **CPG + tête
 linéaire**, pas une politique récompensée. Aucun nouvel apprentissage par
 récompense n'a été ajouté.
@@ -188,7 +200,7 @@ mesure. Résultats : `data/lab/s44/tests/suite.json`.
 | T44-R2 corps + moteur | **OK** | 150 s | 18 corps, 20 joints, 1,7749 m ; debout 6/6 ; marche 6/6 ; monde ouvert sans murs |
 | T44-R3 vie constante | **OK** | 120 s | 300,0 s, 15 000 échantillons, 0 fenêtre morte, 0 chute |
 | T44-R4 transport | **OK** | 60 s | open → plaza → open, hashes identiques, mémoire 9 événements, 1 octet modifié refusé |
-| T44-R5 voix + pensée ouvertes | **OK** | 120 s | 3 cycles, 3 pas, 2/3 < 3 s ; 3 283 ms publié |
+| T44-R5 voix + pensée ouvertes | **OK** | 120 s | 3 cycles marche→stand→marche, 3 pas, 2/3 < 3 s ; 3 050 ms publié |
 | T44-R6 fusion sur le corps | **OK** | 120 s | 3 refus automatiques + 1 fusion acceptée, porte de régression |
 | T44-R7 loi 9 | **OK** | 30 s | 29 119 paramètres moteur + 1 865 gestes, 100 % étiquetés, reload strict |
 | T44-R8 pages | **OK** | 30 s | `/robot`, `/salle`, `/brainmap`, `/health` 200 ; état live `open`, 18 segments, vie |
@@ -199,9 +211,12 @@ pour 810 s allouées).
 ### Détail T44-R4 — transport
 
 - export `open` → chargement `plaza` : `ok`, corps debout 1 s, hauteur 0,8178 m ;
+- le **XML du corps transporté est compilé** : 18 corps, 20 joints, 20 servos,
+  `matches = true` ; ce n'est pas seulement le JSON de description ;
 - retour `plaza` → paquet → `open` : mêmes hashes moteur/gestes/mémoire ;
-- mémoire : 9 événements, digest `f2af0ab3…` conservé ;
-- manifeste `fe5f4349…` ; un octet modifié dans le payload moteur → refus
+- mémoire : **9 événements pour 9 lignes**, digest `f2af0ab3…` conservé ; une
+  ligne JSON invalide est refusée au chargement ;
+- manifeste de production `8de51ba9…` (l'export de test a son propre horodatage `980e9311…`) ; un octet modifié dans le payload moteur → refus
   (`hash invalide`), jamais un chargement partiel.
 
 ### Détail T44-R7 — loi 9
@@ -227,11 +242,12 @@ pour 810 s allouées).
 
 ## 8. Limites nommées (aucune n'est cachée)
 
-1. **Un cycle vocal sur trois** dépasse la cible de 3 s (3 283 ms, STT 2 052 ms).
+1. **Un cycle vocal sur trois** dépasse la cible de 3 s (3 050 ms, STT 2 052 ms).
    Le seuil n'a pas été déplacé ; 2/3 passent, le troisième est publié.
-2. **Amplitude par joint** : le juge de vie porte sur l'amplitude globale sur
-   5 s ; deux servos de roll proches de leur butée peuvent rester sous le seuil
-   d'un joint sur une fenêtre. Le corps global ne s'arrête jamais.
+2. **Amplitude par joint** : le juge de vie porte sur la plus grande variation
+   d'une articulation sur 5 s ; un servo de roll proche de sa butée reste sous
+   le seuil sur la dernière fenêtre (`joint 5 = 0,00056 rad`). Le corps global
+   ne s'arrête jamais et le contrôle négatif (pose figée) échoue bien.
 3. **Degré 7 cm** : non repris sur le nouveau corps ; la marche est une CPG +
    tête linéaire, pas une politique récompensée. L'ARS borné n'a pas battu la
    CPG (sélection itération 0).

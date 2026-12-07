@@ -101,6 +101,7 @@ def test_r2() -> tuple[bool, dict]:
         "njnt": int(world.model.njnt - 1),
         "nu": int(world.model.nu),
         "height_m": float(world.data.body("head").xpos[2] + 0.09 + 0.105),
+        "mass_kg": round(float(world.model.body_mass[1:].sum()), 3),
         "scene": "open",
     }
     world.close()
@@ -122,6 +123,8 @@ def test_r2() -> tuple[bool, dict]:
         issues.append(f"servos {measured['nu']} != 20")
     if abs(measured["height_m"] - expected["expected_height_m"]) > 0.05:
         issues.append(f"taille {measured['height_m']:.3f} m hors tolérance")
+    if abs(float(body.get("mass_kg", -1.0)) - measured["mass_kg"]) > 0.01:
+        issues.append(f"masse décrite {body.get('mass_kg')} != mesurée {measured['mass_kg']}")
     branch = MotorVisionBranch.load(MOTOR)
     stand_rows = []
     walk_rows = []
@@ -181,7 +184,16 @@ def test_r3() -> tuple[bool, dict]:
             break
     report = recorder.report()
     world.close()
+    # A recorder that calls a frozen pose "alive" is a false proof.  Feed it a
+    # constant joint vector and require it to detect dead windows.
+    frozen = ActivityRecorder(window_s=5.0, threshold=0.0015, control_hz=50.0)
+    pose = np.linspace(0.0, 1.0, 20)
+    for index in range(300):
+        frozen.push(index / 50.0, pose)
+    frozen_report = frozen.report()
     issues = []
+    if frozen_report["dead_windows"] <= 0:
+        issues.append("le détecteur de fenêtres mortes accepte une pose figée")
     if world.fallen:
         issues.append("chute pendant la session longue")
     if world.time < JUDGES["life"]["minimum_sim_s"] - 0.1:
@@ -194,6 +206,7 @@ def test_r3() -> tuple[bool, dict]:
     return not issues, {
         "issues": issues,
         "activity": report,
+        "frozen_control": frozen_report,
         "joints_below_threshold_last_window": below,
         "limit": "le juge porte sur l'amplitude articulaire globale ; deux servos de roll proches de leur butée peuvent rester sous le seuil sur une fenêtre, limite publiée",
         "sim_s": round(world.time, 2),
@@ -230,8 +243,11 @@ def test_r4() -> tuple[bool, dict]:
             issues.append("hash moteur différent après transport")
         if loaded.gestures.state_hash() != source_gesture_hash:
             issues.append("hash gestes différent après transport")
-        if loaded.memory.digest() != source_memory or len(loaded.memory.events) < JUDGES["transport"]["minimum_memory_events"]:
-            issues.append("mémoire perdue ou vide")
+        source_lines = [line for line in MEMORY.read_text(encoding="utf-8").splitlines() if line.strip()]
+        if loaded.memory.digest() != source_memory or len(loaded.memory.events) != len(source_lines) or len(loaded.memory.events) < JUDGES["transport"]["minimum_memory_events"]:
+            issues.append(f"mémoire perdue : {len(loaded.memory.events)} événements pour {len(source_lines)} lignes")
+        if not loaded.body_compiled["matches"]:
+            issues.append(f"corps du paquet non compilé : {loaded.body_compiled}")
         if manifest["identity"]["s40_hash"] != S40_HASH:
             issues.append("identité S40 absente du paquet")
         # An explicit second export from the extracted material is the
@@ -249,6 +265,8 @@ def test_r4() -> tuple[bool, dict]:
             issues.append("aller-retour : hashes différents")
         if returned.memory.digest() != source_memory:
             issues.append("aller-retour : mémoire différente")
+        if not returned.body_compiled["matches"]:
+            issues.append("aller-retour : corps non compilé")
         returned.cleanup()
         loaded.cleanup()
         # One changed byte in the motor payload must be refused.
@@ -305,6 +323,11 @@ def test_r5() -> tuple[bool, dict]:
                 "wav_bytes": cycle.get("wav_bytes"),
                 "steps": len(cycle.get("steps") or []),
                 "non_intrusion": cycle.get("non_intrusion"),
+                "mode_before": cycle.get("mode_before"),
+                "mode_during": cycle.get("mode_during"),
+                "mode_after": cycle.get("mode_after"),
+                "walk_distance_before_m": cycle.get("walk_distance_before_m"),
+                "walk_distance_after_m": cycle.get("walk_distance_after_m"),
                 "scene": "open",
             }
             rows.append(row)
@@ -316,6 +339,10 @@ def test_r5() -> tuple[bool, dict]:
                 issues.append(f"{question} : pas de voix")
             if not row["non_intrusion"]:
                 issues.append(f"{question} : intrusion")
+            if row["mode_before"] != "walk" or row["mode_during"] != "stand":
+                issues.append(f"{question} : séquence marche→arrêt absente ({row['mode_before']}→{row['mode_during']})")
+            if row["mode_after"] != "walk":
+                issues.append(f"{question} : reprise de marche absente après la réponse ({row['mode_after']})")
     finally:
         stop_session(session, temporary)
     under = sum(1 for row in rows if (row["total_ms"] or 99999) < JUDGES["voice"]["target_total_ms"])

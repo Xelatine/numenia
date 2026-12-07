@@ -2,8 +2,10 @@
 
 A background thread steps the MuJoCo humanoid at 50 Hz and publishes the
 measured geometry at 20 Hz.  The page draws it; nothing is a canned animation.
-The live scene is ``moving`` (a ball crosses the field without colliding), so
-the head camera sees a real moving object and the vision branch can react.
+The live scene is ``open``: an extended ground, a few solid objects and no
+walls.  The head camera still reports its 48x48 view, but S44 keeps it out of
+the motor loop; the body is walked by the measured CPG and kept alive by the
+continuous life overlay.
 """
 
 from __future__ import annotations
@@ -161,8 +163,11 @@ class Robot3DDemo:
                     observation = world.observe()
                     frame = world.last_frame
                     pair = self._frame_pair(frame)
-                    action = self.branch.act(observation, mode=self.mode, frame_pair=pair, use_vision=True)
-                    action = self.life.apply(world, action, mode=self.mode)
+                    # The head camera feeds diagnosis and the brainmap, but it is
+                    # not a motor input in S44: no persistent camera session may
+                    # steer the body.  The measured walk is the same one tested.
+                    action = self.branch.act(observation, mode=self.mode, frame_pair=pair, use_vision=False)
+                    action = self.life.apply(world, action, mode=self.mode, life_scale=0.7)
                     _, _, done, info = world.step(action)
                     self.activity.push(world.time, world.joints())
                     self.prev_frame = frame if frame is not None else self.prev_frame

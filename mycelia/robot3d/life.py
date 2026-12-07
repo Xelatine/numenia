@@ -146,7 +146,12 @@ class ActivityRecorder:
         if len(self.rows) > self.capacity:
             self.rows = self.rows[-self.capacity :]
         if len(self.rows) >= 2:
-            spread = float(np.max(np.asarray([row[1] for row in self.rows]), axis=0).max() - np.min(np.asarray([row[1] for row in self.rows]), axis=0).min())
+            values = np.asarray([row[1] for row in self.rows], dtype=np.float64)
+            # Variation of EACH joint over the sliding window, then the largest
+            # joint range.  The old max(all)-min(all) mixed different joints
+            # and could call a frozen body alive; that was a false proof.
+            spans = values.max(axis=0) - values.min(axis=0)
+            spread = float(spans.max())
             if spread < self.threshold:
                 self.dead_windows += 1
             if spread > self.worst_range:

@@ -4,11 +4,11 @@
     "T44-R1": {
       "ok": true,
       "budget_s": 180,
-      "wall_s": 5.981,
+      "wall_s": 4.366,
       "under_budget": true,
       "error": null,
       "details": {
-        "at": "2026-12-07T20:51:44.351511+00:00",
+        "at": "2026-12-07T21:12:20.227796+00:00",
         "stage": "S44-suite-R1",
         "restitution_passed": 8,
         "restitution_questions": 8,
@@ -24,7 +24,7 @@
     "T44-R2": {
       "ok": true,
       "budget_s": 150,
-      "wall_s": 16.908,
+      "wall_s": 15.562,
       "under_budget": true,
       "error": null,
       "details": {
@@ -75,12 +75,13 @@
             "knee_pitch_r",
             "ankle_pitch_r"
           ],
-          "height_m": 1.77,
+          "height_m": 1.775,
           "root_height_m": 0.82,
-          "head_ratio": 8.429,
+          "head_ratio": 8.452,
           "leg_length_m": 0.82,
-          "leg_ratio": 0.463,
-          "mass_kg": 44.7,
+          "leg_ratio": 0.462,
+          "mass_kg": 57.0,
+          "actuators": 20,
           "geometry": "MJCF paramétrique local : capsules, boîtes et sphères",
           "external_weights": 0
         },
@@ -89,6 +90,7 @@
           "njnt": 20,
           "nu": 20,
           "height_m": 1.7749786259538964,
+          "mass_kg": 57.0,
           "scene": "open"
         },
         "scenes": {
@@ -204,7 +206,7 @@
     "T44-R3": {
       "ok": true,
       "budget_s": 120,
-      "wall_s": 21.075,
+      "wall_s": 18.706,
       "under_budget": true,
       "error": null,
       "details": {
@@ -214,8 +216,8 @@
           "threshold_rad": 0.0015,
           "samples": 15000,
           "dead_windows": 0,
-          "worst_range_rad": 0.335623,
-          "worst_at_s": 103.32000000000001,
+          "worst_range_rad": 0.105132,
+          "worst_at_s": 1.26,
           "last_joint_range_rad": [
             0.022776,
             0.043063,
@@ -239,6 +241,36 @@
             0.040245
           ]
         },
+        "frozen_control": {
+          "window_s": 5.0,
+          "threshold_rad": 0.0015,
+          "samples": 300,
+          "dead_windows": 299,
+          "worst_range_rad": 0.0,
+          "worst_at_s": null,
+          "last_joint_range_rad": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
         "joints_below_threshold_last_window": [
           5
         ],
@@ -251,16 +283,16 @@
     "T44-R4": {
       "ok": true,
       "budget_s": 60,
-      "wall_s": 0.654,
+      "wall_s": 0.796,
       "under_budget": true,
       "error": null,
       "details": {
         "issues": [],
         "manifest": {
           "schema": "numenia.s44.package/1",
-          "path": "C:\\Users\\alexw\\AppData\\Local\\Temp\\s44-transport-qpy5_rq3\\numenia-open.json",
-          "bytes": 274248,
-          "manifest_hash": "b3f6cf179b6efe6e6c66b04c0574529ab38aaf7a2fc03a927baf615a3ccbdf55",
+          "path": "C:\\Users\\alexw\\AppData\\Local\\Temp\\s44-transport-xbexxutl\\numenia-open.json",
+          "bytes": 274269,
+          "manifest_hash": "0ccc360f9b0814cc0bb47053050304970ab76baf87937128cb55832ac15d9571",
           "hashes": {
             "dialogue": "4ede7a987292e979e418f9534cbabebbb03b45d2995d10bb8a0141f0b36361ee",
             "gestures": "14d2b9a0aa81ad30f4a06b0790ed200f11b4752034097ba526e88e470f4fe771",
@@ -270,7 +302,7 @@
           "body": {
             "bodies": 18,
             "joints": 20,
-            "height_m": 1.77,
+            "height_m": 1.775,
             "root_height_m": 0.82,
             "external_weights": 0
           },
@@ -289,19 +321,25 @@
         "plaza": {
           "ok": true,
           "target_scene": "plaza",
+          "body_compiled": {
+            "bodies": 18,
+            "joints": 20,
+            "actuators": 20,
+            "matches": true
+          },
           "upright_after_1s": true,
           "height_m": 0.8178,
           "body": {
             "schema": "numenia.s44.body/1",
             "bodies": 18,
             "joints": 20,
-            "height_m": 1.77
+            "height_m": 1.775
           },
           "memory_events": 9,
           "memory_digest": "f2af0ab359e4bebb3edc0991afd436ce28561b6a852d1486dcf885995e278c0e",
           "motor_hash": "88dd4927fd44f852ad1a1178dba2ecab52231ebadd42c25c37df7ff47c3ab618",
           "gesture_hash": "acc61a35c09241fcba03065d4f776f858fb688e7eb002de963e880648903757f",
-          "manifest_hash": "b3f6cf179b6efe6e6c66b04c0574529ab38aaf7a2fc03a927baf615a3ccbdf55",
+          "manifest_hash": "0ccc360f9b0814cc0bb47053050304970ab76baf87937128cb55832ac15d9571",
           "law9": {
             "motor": true,
             "gestures": true
@@ -310,19 +348,25 @@
         "open": {
           "ok": true,
           "target_scene": "open",
+          "body_compiled": {
+            "bodies": 18,
+            "joints": 20,
+            "actuators": 20,
+            "matches": true
+          },
           "upright_after_1s": true,
           "height_m": 0.8178,
           "body": {
             "schema": "numenia.s44.body/1",
             "bodies": 18,
             "joints": 20,
-            "height_m": 1.77
+            "height_m": 1.775
           },
           "memory_events": 9,
           "memory_digest": "f2af0ab359e4bebb3edc0991afd436ce28561b6a852d1486dcf885995e278c0e",
           "motor_hash": "88dd4927fd44f852ad1a1178dba2ecab52231ebadd42c25c37df7ff47c3ab618",
           "gesture_hash": "acc61a35c09241fcba03065d4f776f858fb688e7eb002de963e880648903757f",
-          "manifest_hash": "b3f6cf179b6efe6e6c66b04c0574529ab38aaf7a2fc03a927baf615a3ccbdf55",
+          "manifest_hash": "0ccc360f9b0814cc0bb47053050304970ab76baf87937128cb55832ac15d9571",
           "law9": {
             "motor": true,
             "gestures": true
@@ -343,7 +387,7 @@
     "T44-R5": {
       "ok": true,
       "budget_s": 120,
-      "wall_s": 13.714,
+      "wall_s": 12.611,
       "under_budget": true,
       "error": null,
       "details": {
@@ -356,14 +400,19 @@
             "answer": "Je m'appelle Numenia.",
             "route": "langue",
             "source": "naissance : entraînement général (42087424 poids)",
-            "stt_ms": 1219.6,
-            "thought_ms": 0.347,
-            "answer_ms": 375.504,
-            "voice_ms": 63.5,
-            "total_ms": 2269.3,
-            "wav_bytes": 57388,
+            "stt_ms": 1130.8,
+            "thought_ms": 0.293,
+            "answer_ms": 306.592,
+            "voice_ms": 77.1,
+            "total_ms": 2279.6,
+            "wav_bytes": 56876,
             "steps": 3,
             "non_intrusion": true,
+            "mode_before": "walk",
+            "mode_during": "stand",
+            "mode_after": "walk",
+            "walk_distance_before_m": 0.0065,
+            "walk_distance_after_m": 0.0904,
             "scene": "open"
           },
           {
@@ -373,14 +422,19 @@
             "answer": "Je m'appelle Numenia.",
             "route": "langue",
             "source": "naissance : entraînement général (42087424 poids)",
-            "stt_ms": 1578.3,
-            "thought_ms": 0.311,
-            "answer_ms": 562.11,
-            "voice_ms": 104.4,
-            "total_ms": 2918.5,
-            "wav_bytes": 58924,
+            "stt_ms": 1549.4,
+            "thought_ms": 0.647,
+            "answer_ms": 370.153,
+            "voice_ms": 53.7,
+            "total_ms": 2831.1,
+            "wav_bytes": 57388,
             "steps": 3,
             "non_intrusion": true,
+            "mode_before": "walk",
+            "mode_during": "stand",
+            "mode_after": "walk",
+            "walk_distance_before_m": 0.2525,
+            "walk_distance_after_m": 0.1168,
             "scene": "open"
           },
           {
@@ -390,14 +444,19 @@
             "answer": "Je m'appelle Numenia.",
             "route": "langue",
             "source": "naissance : entraînement général (42087424 poids)",
-            "stt_ms": 1948.9,
-            "thought_ms": 0.272,
-            "answer_ms": 441.779,
-            "voice_ms": 72.4,
-            "total_ms": 3114.2,
-            "wav_bytes": 58924,
+            "stt_ms": 1976.8,
+            "thought_ms": 0.283,
+            "answer_ms": 419.785,
+            "voice_ms": 78.8,
+            "total_ms": 3370.7,
+            "wav_bytes": 58412,
             "steps": 3,
             "non_intrusion": true,
+            "mode_before": "walk",
+            "mode_during": "stand",
+            "mode_after": "walk",
+            "walk_distance_before_m": 0.4208,
+            "walk_distance_after_m": 0.267,
             "scene": "open"
           }
         ],
@@ -409,7 +468,7 @@
     "T44-R6": {
       "ok": true,
       "budget_s": 120,
-      "wall_s": 5.74,
+      "wall_s": 3.828,
       "under_budget": true,
       "error": null,
       "details": {
@@ -487,7 +546,7 @@
     "T44-R7": {
       "ok": true,
       "budget_s": 30,
-      "wall_s": 0.042,
+      "wall_s": 0.043,
       "under_budget": true,
       "error": null,
       "details": {
@@ -553,7 +612,7 @@
     "T44-R8": {
       "ok": true,
       "budget_s": 30,
-      "wall_s": 2.508,
+      "wall_s": 3.08,
       "under_budget": true,
       "error": null,
       "details": {
@@ -575,7 +634,7 @@
               "salle blanche": true,
               "chargeable": true
             },
-            "bytes": 30485
+            "bytes": 30496
           },
           "/brainmap": {
             "status": 200,
@@ -593,12 +652,13 @@
               "external_weights_bytes": true,
               "identity": true
             },
-            "bytes": 25993
+            "bytes": 26107
           }
         },
         "live": {
           "scene": "open",
           "body": {
+            "actuators": 20,
             "bodies": 18,
             "body_parts": [
               "pelvis",
@@ -622,8 +682,8 @@
             ],
             "external_weights": 0,
             "geometry": "MJCF paramétrique local : capsules, boîtes et sphères",
-            "head_ratio": 8.429,
-            "height_m": 1.77,
+            "head_ratio": 8.452,
+            "height_m": 1.775,
             "joint_names": [
               "waist_pitch",
               "waist_yaw",
@@ -648,51 +708,51 @@
             ],
             "joints": 20,
             "leg_length_m": 0.82,
-            "leg_ratio": 0.463,
-            "mass_kg": 44.7,
+            "leg_ratio": 0.462,
+            "mass_kg": 57.0,
             "root_height_m": 0.82,
             "schema": "numenia.s44.body/1"
           },
           "life": {
             "dead_windows": 0,
             "last_joint_range_rad": [
-              0.097767,
-              0.042654,
-              0.062538,
-              0.062052,
-              0.122874,
-              0.020239,
-              0.050036,
-              0.336073,
-              0.027392,
-              0.050044,
-              0.055659,
-              0.039669,
-              0.31687,
-              0.628212,
-              0.210085,
-              0.069924,
-              0.040637,
-              0.394093,
-              0.515517,
-              0.348273
+              0.141213,
+              0.036199,
+              0.062395,
+              0.070326,
+              0.198137,
+              0.016595,
+              0.046658,
+              0.27453,
+              0.01661,
+              0.050558,
+              0.011789,
+              0.006274,
+              0.273455,
+              0.638893,
+              0.335374,
+              0.008678,
+              0.008618,
+              0.400939,
+              0.519435,
+              0.422137
             ],
             "mode": "walk",
-            "samples": 5572,
-            "sim_time_s": 16.5,
+            "samples": 4886,
+            "sim_time_s": 7.72,
             "threshold_rad": 0.0015,
             "window_s": 5.0,
-            "worst_at_s": 4.4,
-            "worst_range_rad": 1.275255
+            "worst_at_s": 3.22,
+            "worst_range_rad": 0.656766
           },
           "law9_ok": true
         }
       }
     }
   },
-  "started": "2026-12-07T21:51:38",
+  "started": "2026-12-07T22:12:15",
   "budget_total_s": 810,
   "all_ok": true,
   "all_under_budget": true,
-  "finished": "2026-12-07T21:52:45"
+  "finished": "2026-12-07T22:13:14"
 }

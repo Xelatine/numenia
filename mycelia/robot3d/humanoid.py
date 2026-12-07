@@ -16,6 +16,9 @@ the named, reproducible scenes: flat, slope, step, box, moving.
 from __future__ import annotations
 
 import math
+from functools import lru_cache
+
+import mujoco
 
 SCENES = ("flat", "slope", "step", "box", "moving", "open", "plaza", "room")
 ROOM_HALF = 3.0          # S43: the closed white room is 6 x 6 m
@@ -358,20 +361,42 @@ def terrain_height(scene: str, x: float) -> float:
     return 0.0
 
 
+@lru_cache(maxsize=1)
+def _measured_body() -> dict:
+    """Compile the actual MJCF and read its mass and dimensions back."""
+    model = mujoco.MjModel.from_xml_string(build_xml("open"))
+    data = mujoco.MjData(model)
+    mujoco.mj_forward(model, data)
+    head_geom = model.geom("head_geom").id
+    head_top = float(data.geom_xpos[head_geom][2] + model.geom_size[head_geom][0])
+    root_height = float(data.body("pelvis").xpos[2])
+    return {
+        "bodies": int(model.nbody - 1),
+        "joints": int(model.njnt - 1),
+        "actuators": int(model.nu),
+        "mass_kg": round(float(model.body_mass[1:].sum()), 3),
+        "height_m": round(head_top, 4),
+        "root_height_m": round(root_height, 4),
+    }
+
+
 def body_description() -> dict:
     """Measured description of the 18-body, 20-joint S44 humanoid."""
+    measured = _measured_body()
+    height = measured["height_m"]
     return {
         "schema": "numenia.s44.body/1",
-        "bodies": len(PART_ORDER),
-        "joints": len(JOINT_NAMES),
+        "bodies": measured["bodies"],
+        "joints": measured["joints"],
         "body_parts": list(PART_ORDER),
         "joint_names": list(JOINT_NAMES),
-        "height_m": 1.77,
-        "root_height_m": 0.82,
-        "head_ratio": round(1.77 / 0.21, 3),
-        "leg_length_m": 0.82,
-        "leg_ratio": round(0.82 / 1.77, 3),
-        "mass_kg": 44.7,
+        "height_m": height,
+        "root_height_m": measured["root_height_m"],
+        "head_ratio": round(height / 0.21, 3),
+        "leg_length_m": measured["root_height_m"],
+        "leg_ratio": round(measured["root_height_m"] / height, 3),
+        "mass_kg": measured["mass_kg"],
+        "actuators": measured["actuators"],
         "geometry": "MJCF paramétrique local : capsules, boîtes et sphères",
         "external_weights": 0,
     }
