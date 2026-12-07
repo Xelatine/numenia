@@ -94,9 +94,11 @@ def main() -> None:
     args = parser.parse_args()
 
     judges = json.loads(JUDGES_PATH.read_text(encoding="utf-8"))
+    bench_memory = LAB / "benches" / "memoire_bench_s43.jsonl"
+    bench_dialogue = LAB / "benches" / "dialogues_bench_s43.jsonl"
     if args.fresh:
         shutil.rmtree(GESTURE_BRANCH.parent, ignore_errors=True)
-        for path in (MEMORY, DIALOGUES):
+        for path in (bench_memory, bench_dialogue):
             if path.exists():
                 path.unlink()
 
@@ -106,7 +108,14 @@ def main() -> None:
     }}
     started = time.perf_counter()
     engine = CoreEngine(base_dir=ROOT / "data" / "lab" / "s40" / "core")
-    session = SalleSession(engine, with_voice=not args.skip_voice, start_thread=True, seed=44000)
+    session = SalleSession(
+        engine,
+        with_voice=not args.skip_voice,
+        start_thread=True,
+        seed=44000,
+        memory_path=bench_memory,
+        dialogue_path=bench_dialogue,
+    )
     time.sleep(0.8)
 
     # ---------------------------------------------------------------- floors
@@ -179,22 +188,32 @@ def main() -> None:
     # ---------------------------------------------------------------- tracking
     t0 = time.perf_counter()
     tracking_rows = []
+    tracking_paths = [(1.3, -1.3), (-1.3, 1.3), (1.3, -0.9)]
     for index, seed in enumerate(TRACKING_SEEDS):
-        y = [0.9, -1.0, 1.3][index]
-        session.place_avatar(1.6, y)
-        time.sleep(0.4)
+        start_y, end_y = tracking_paths[index]
+        session.place_avatar(1.6, start_y)
+        time.sleep(2.4)
+        session.place_avatar(1.6, end_y)
         before = session.state().get("camera_bearing")
-        time.sleep(2.8)
+        time.sleep(2.4)
         after = session.state().get("camera_bearing")
         visible = session.state().get("avatar_visible")
+        radius = float(judges["vision"]["tracking_radius_rad"])
+        improved = bool(
+            before is not None
+            and after is not None
+            and abs(before) > 0.30
+            and abs(after) <= radius
+            and abs(after) < abs(before) - 0.10
+        )
         tracking_rows.append(
             {
                 "seed": seed,
-                "position": [1.6, y],
+                "position": [1.6, end_y],
                 "bearing_before": before,
                 "bearing_after": after,
                 "visible_after": visible,
-                "passed": bool(after is not None and abs(after) <= judges["vision"]["tracking_radius_rad"] and visible),
+                "passed": bool(improved and visible),
             }
         )
     results["tracking"] = {
@@ -313,7 +332,7 @@ def main() -> None:
     digest_before = session.memoire.digest()
     branch_hash_before = session.gestes.state_hash()
     reloaded_branch = GestureBranch.load(GESTURE_BRANCH)
-    reloaded_memory = MemoireSociale(MEMORY)
+    reloaded_memory = MemoireSociale(bench_memory)
     reloaded_memory.load()
     labels = [event.get("label") for event in reloaded_branch.events.values()]
     presence = reloaded_memory.presence_events()

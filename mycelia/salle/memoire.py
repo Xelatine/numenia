@@ -81,7 +81,7 @@ class MemoireSociale:
                 "similarity": None if similarity is None else round(float(similarity), 4),
                 "passed": passed,
                 "template_sha": template_sha,
-                "session_label": f"geste {name}, appris par démonstration du commanditaire, session {self.session}",
+                "session_label": f"geste {name}, trajectoire de référence scriptée, session {self.session}",
             }
         )
 

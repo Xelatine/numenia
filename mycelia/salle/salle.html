@@ -42,7 +42,7 @@ input[type=text]{flex:1;min-width:140px;border:1px solid var(--line);border-radi
 </style></head><body><main>
 <header><h1>Numenia <span>S43</span> — la salle blanche</h1>
 <div class="row"><a href="/robot">/robot</a><a href="/brainmap">/brainmap</a><a href="/health">/health</a><a href="/">chat</a></div></header>
-<div class="sub">Un monde clos, blanc, sans décor. Tu entres avec ton avatar, tu lui parles (micro local), elle pense avant de répondre, elle te voit par sa caméra et apprend tes gestes. Aucun CDN, aucun poids d'IA dans sa matière : Piper et Vosk sont des outils locaux documentés, hors loi 9.</div>
+<div class="sub">Un monde clos, blanc, sans décor. Tu entres avec ton avatar, tu lui parles (micro local), elle pense avant de répondre, elle te voit par sa caméra et imite des trajectoires de référence. Le clavier déplace l'avatar, la souris tourne seulement la caméra. Aucun CDN, aucun poids d'IA dans sa matière : Piper et Vosk sont des outils locaux documentés, hors loi 9.</div>
 <div class="grid"><section>
   <div class="card">
     <canvas id="world" width="880" height="560"></canvas>
@@ -55,7 +55,7 @@ input[type=text]{flex:1;min-width:140px;border:1px solid var(--line);border-radi
       <span>chutes <b id="falls">—</b></span>
       <span>loi 9 <b id="law9">—</b></span>
     </div>
-    <div class="legend">flèches / WASD : déplacer ton avatar · glisser : tourner la caméra · molette : zoom</div>
+    <div class="legend">flèches / WASD : déplacer ton avatar · glisser : tourner la caméra (pas l'avatar) · molette : zoom</div>
     <div id="log"></div>
   </div>
   <div class="card"><div class="title">La caméra de tête de Numenia — 48×48, ce qu'elle voit vraiment</div>
@@ -75,9 +75,10 @@ input[type=text]{flex:1;min-width:140px;border:1px solid var(--line);border-radi
     <div class="muted" style="margin-top:8px">La réponse n'est jamais produite avant les trois pas de pensée. La provenance de chaque réponse est affichée : corps S40, caméra, mémoire ou registre loi 9.</div>
   </div>
   <div class="card">
-    <div class="title">2 · les gestes — démonstration puis imitation</div>
+    <div class="title">2 · les gestes — trajectoire de référence puis imitation</div>
+    <div class="muted" style="margin-bottom:8px">Les quatre trajectoires du banc sont <b>scriptées</b> : ce n'est pas une capture de tes articulations. Les étiquettes loi 9 le disent : « trajectoire de référence scriptée ».</div>
     <div id="gestures"></div>
-    <div class="row" style="margin-top:10px"><button id="all" class="primary">Apprendre les 4 gestes</button><span id="gstate" class="muted"></span></div>
+    <div class="row" style="margin-top:10px"><button id="all" class="primary">Apprendre les 4 gestes (réf.)</button><span id="gstate" class="muted"></span></div>
     <div class="muted" style="margin-top:8px">Juge posé avant : similarité ≥ 0,75 · amplitude 0,60–1,45 · corrélation ≥ 0,70 · ordre des articulations. Une chute est un échec. 2–3 gestes maîtrisés = succès ; le reste est publié comme limite.</div>
   </div>
   <div class="card"><div class="title">3 · la mémoire sociale</div><div id="memory" class="muted">—</div><div id="memorytags" style="margin-top:8px"></div></div>
@@ -127,8 +128,7 @@ function drawEye(s){const eye=$('eye'),e=eye.getContext('2d');e.imageSmoothingEn
 function tag(el,text,cls){const d=document.createElement('span');d.className='tag '+(cls||'');d.textContent=text;el.appendChild(d)}
 function stepHtml(steps){const box=$('thought');box.innerHTML='';if(!steps||!steps.length){box.innerHTML='<div class="muted">aucune pensée enregistrée pour l\'instant</div>';return}for(const st of steps){const d=document.createElement('div');d.className='step';d.innerHTML='<div class="n">'+st.index+'</div><div><b>'+st.name+'</b> — '+String(st.detail||'').replace(/[<>&]/g,'')+'</div><div class="mono">'+(st.ms??0).toFixed?.(2)+' ms</div>';box.appendChild(d)}}
 function latHtml(c){const box=$('lat');box.innerHTML='';if(!c){return}for(const [k,v] of [['écoute',c.stt_ms],['pensée',c.thought_ms],['réponse',c.answer_ms],['voix',c.voice_ms],['total',c.total_ms]]){const s=document.createElement('span');const bad=k==='total'&&v>3000;s.className=bad?'bad':'';s.innerHTML=k+' <b>'+(v==null?'—':Math.round(v))+'</b> ms';box.appendChild(s)}}
-let lastCycle=null;
-function showCycle(c){lastCycle=c;if(!c)return;$('transcript').textContent='entendu : « '+(c.heard||'—')+' »';$('answer').textContent=c.answer||'';stepHtml(c.steps);latHtml(c);const log=$('log');log.textContent='route '+c.route+' · provenance '+(c.source||'—')+' · non-intrusion '+(c.non_intrusion?'oui':'non');}
+function showCycle(c){if(!c)return;$('transcript').textContent='entendu : « '+(c.heard||'—')+' »';$('answer').textContent=c.answer||'';stepHtml(c.steps);latHtml(c);const log=$('log');log.textContent='route '+c.route+' · provenance '+(c.source||'—')+' · non-intrusion '+(c.non_intrusion?'oui':'non');}
 function setBusy(text){$('gstate').textContent=text||''}
 async function api(path,body){const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body||{})});const j=await r.json();if(!r.ok||j.ok===false)throw new Error(j.error||('HTTP '+r.status));return j}
 // ---- microphone
@@ -164,9 +164,9 @@ setInterval(async()=>{if(document.activeElement&&document.activeElement.matches&
 canvas.addEventListener('mousedown',e=>{let x=e.clientX,y=e.clientY;const move=ev=>{cam.yaw-=(ev.clientX-x)*0.007;cam.pitch=Math.max(-0.05,Math.min(1.15,cam.pitch+(ev.clientY-y)*0.005));x=ev.clientX;y=ev.clientY};const up=()=>{window.removeEventListener('mousemove',move);window.removeEventListener('mouseup',up)};window.addEventListener('mousemove',move);window.addEventListener('mouseup',up)});
 canvas.addEventListener('wheel',e=>{e.preventDefault();cam.dist=Math.max(2.2,Math.min(9,cam.dist*(1+Math.sign(e.deltaY)*0.07)))},{passive:false});
 // ---- gestures
-function renderGestures(s){const box=$('gestures');box.innerHTML='';const lib=s.gestures?.library||{};for(const [name,label] of Object.entries(lib)){const row=(s.gestures?.rows||[]).find(r=>r.name===name);const d=document.createElement('div');d.className='gesture';d.innerHTML='<div><b>'+label+'</b><div class="muted">'+(row?('loi 9 code '+(row.code??'—')+' · '+(row.similarity==null?'pas encore imité':'similarité '+row.similarity)):'pas encore démontré')+'</div></div>'+(row&&row.passed?'<span class="tag">réussi</span>':(row&&row.similarity!=null?'<span class="tag bad">échec</span>':'<span class="tag muted">—</span>'))+'<div class="row"><button data-g="demo" data-n="'+name+'">démontrer</button><button data-g="imitate" data-n="'+name+'">imiter</button></div>';box.appendChild(d)}box.querySelectorAll('button').forEach(b=>b.onclick=()=>runGesture(b.dataset.g,b.dataset.n,b))}
-async function runGesture(kind,name,btn){btn.disabled=true;setBusy(kind==='demo'?'démonstration…':'imitation…');try{const j=await api('/salle/gesture/'+kind,{gesture:name});if(kind==='demo'){setBusy('geste appris : '+(j.label_law9||''))}else{const m=j.measured;setBusy(name+' — similarité '+m.similarity+' · amplitude '+m.amplitude_ratio+' · '+(m.passed?'réussi':'échec')+(m.fell?' (chute)':''))}}catch(e){setBusy('erreur : '+e.message)}finally{btn.disabled=false;poll()}}
-$('all').onclick=async()=>{const b=$('all');b.disabled=true;setBusy('les 4 gestes : démonstration + imitation… (≈ 20 s)');try{const j=await api('/salle/gesture/learn_all');setBusy('maîtrisés : '+(j.successes.join(', ')||'aucun')+' · limites : '+(j.failure.join(', ')||'aucune'))}catch(e){setBusy('erreur : '+e.message)}finally{b.disabled=false;poll()}};
+function renderGestures(s){const box=$('gestures');box.innerHTML='';const lib=s.gestures?.library||{};for(const [name,label] of Object.entries(lib)){const row=(s.gestures?.rows||[]).find(r=>r.name===name);const d=document.createElement('div');d.className='gesture';d.innerHTML='<div><b>'+label+'</b><div class="muted">'+(row?('loi 9 code '+(row.code??'—')+' · '+(row.similarity==null?'pas encore imité':'similarité '+row.similarity)):'pas encore de référence')+'</div></div>'+(row&&row.passed?'<span class="tag">réussi</span>':(row&&row.similarity!=null?'<span class="tag bad">échec</span>':'<span class="tag muted">—</span>'))+'<div class="row"><button data-g="demo" data-n="'+name+'">démontrer (réf.)</button><button data-g="imitate" data-n="'+name+'">imiter</button></div>';box.appendChild(d)}box.querySelectorAll('button').forEach(b=>b.onclick=()=>runGesture(b.dataset.g,b.dataset.n,b))}
+async function runGesture(kind,name,btn){btn.disabled=true;setBusy(kind==='demo'?'trajectoire de référence…':'imitation…');try{const j=await api('/salle/gesture/'+kind,{gesture:name});if(kind==='demo'){setBusy('geste appris : '+(j.label_law9||''))}else{const m=j.measured;setBusy(name+' — similarité '+m.similarity+' · amplitude '+m.amplitude_ratio+' · '+(m.passed?'réussi':'échec')+(m.fell?' (chute)':''))}}catch(e){setBusy('erreur : '+e.message)}finally{btn.disabled=false;poll()}}
+$('all').onclick=async()=>{const b=$('all');b.disabled=true;setBusy('les 4 gestes : référence + imitation… (≈ 20 s)');try{const j=await api('/salle/gesture/learn_all');setBusy('maîtrisés : '+(j.successes.join(', ')||'aucun')+' · limites : '+(j.failure.join(', ')||'aucune'))}catch(e){setBusy('erreur : '+e.message)}finally{b.disabled=false;poll()}};
 // ---- poll
 async function poll(){try{const r=await fetch('/salle/state',{cache:'no-store'});const s=await r.json();draw(s);drawEye(s);$('presence').textContent=s.presence_class||'—';$('occ').textContent=(s.perception?.occupancy??0).toFixed(3);$('mov').textContent=(s.perception?.motion??0).toFixed(2);$('bearing').textContent=(s.camera_bearing==null?'—':Number(s.camera_bearing).toFixed(2));$('dist').textContent=(s.avatar_distance==null?'—':Number(s.avatar_distance).toFixed(2));$('falls').textContent=s.falls??'—';$('law9').textContent=s.gestures?.law9?.ok?'100 % étiquetée':'incomplète';$('law9').style.color=s.gestures?.law9?.ok?'':'#b91c1c';$('eyeclass').textContent='classe mesurée : '+(s.presence_class||'—');renderGestures(s);
     const m=s.memory||{};$('memory').innerHTML='session <b>'+m.session+'</b> · '+m.presence_events+' présence(s) · '+m.gesture_events+' geste(s) · digest <span class="mono">'+(m.digest||'').slice(0,12)+'…</span>';const mt=$('memorytags');mt.innerHTML='';if(m.last_seen_label)tag(mt,m.last_seen_label);for(const g of (m.gestures||[]))tag(mt,'geste '+g);if(!m.presence_events&&!m.gesture_events)tag(mt,'aucune trace',  'muted');

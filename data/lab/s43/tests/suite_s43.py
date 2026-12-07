@@ -192,14 +192,28 @@ def test_r4() -> tuple[bool, dict]:
             time.sleep(0.15)
             state = session.state()
             moving_rows.append({"class": state.get("presence_class"), "occupancy": (state.get("perception") or {}).get("occupancy"), "motion": (state.get("perception") or {}).get("motion"), "visible": state.get("avatar_visible")})
-        session.place_avatar(1.6, 0.9)
-        time.sleep(2.8)
+        session.place_avatar(1.6, 1.3)
+        time.sleep(2.4)
+        session.place_avatar(1.6, -1.3)
+        bearing_before = session.state().get("camera_bearing")
+        time.sleep(2.4)
         bearing = session.state().get("camera_bearing")
+        improved = bool(
+            bearing_before is not None
+            and bearing is not None
+            and abs(bearing_before) > 0.30
+            and abs(bearing) < abs(bearing_before) - 0.10
+        )
         live = {
             "vide": {"class": majority(empty), "rows": empty},
             "present": {"class": majority(present), "rows": present},
             "mouvement": {"class": majority(moving_rows), "rows": moving_rows},
-            "tracking": {"bearing": bearing, "visible": session.state().get("avatar_visible")},
+            "tracking": {
+                "bearing_before": bearing_before,
+                "bearing": bearing,
+                "improved": improved,
+                "visible": session.state().get("avatar_visible"),
+            },
         }
         if live["vide"]["class"] != "vide":
             issues.append(f"salle vide classée {live['vide']['class']}")
@@ -207,8 +221,8 @@ def test_r4() -> tuple[bool, dict]:
             issues.append(f"présence classée {live['present']['class']}")
         if live["mouvement"]["class"] != "mouvement":
             issues.append(f"mouvement classé {live['mouvement']['class']}")
-        if bearing is None or abs(bearing) > JUDGES["vision"]["tracking_radius_rad"]:
-            issues.append(f"suivi en direct : bearing {bearing}")
+        if bearing is None or abs(bearing) > JUDGES["vision"]["tracking_radius_rad"] or not improved:
+            issues.append(f"suivi en direct : before {bearing_before} after {bearing}")
     finally:
         end_session(session)
     return not issues, {"issues": issues, "passed": vision["passed"], "tracking_rows": tracking["rows"], "live": live}

@@ -143,6 +143,7 @@ class Robot3DDemo:
                         break
                     if world.last_frame is None and getattr(world, "defer_vision", False):
                         world.ensure_vision()
+                        world.last_frame = world.render_vision()
                     observation = world.observe()
                     frame = world.last_frame
                     pair = self._frame_pair(frame)
@@ -163,9 +164,10 @@ class Robot3DDemo:
                         self.prev_frame = None
                         try:
                             self.world.ensure_vision()
+                            self.world.last_frame = self.world.render_vision()
+                            self._state = self._snapshot()
                         except Exception as error:
-                            with self.lock:
-                                self._state = {"ok": False, "error": f"vision : {type(error).__name__}: {error}"}
+                            self._state = {"ok": False, "error": f"vision : {type(error).__name__}: {error}"}
                         next_step = time.perf_counter()
                         continue
                     now = time.perf_counter()

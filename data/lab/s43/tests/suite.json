@@ -3,11 +3,11 @@
     "T43-R1": {
       "ok": true,
       "budget_s": 180,
-      "wall_s": 4.788,
+      "wall_s": 4.648,
       "under_budget": true,
       "error": null,
       "details": {
-        "at": "2026-12-07T18:51:37.781370+00:00",
+        "at": "2026-12-07T19:24:05.987649+00:00",
         "stage": "S43-suite-R1",
         "restitution_passed": 8,
         "restitution_questions": 8,
@@ -23,7 +23,7 @@
     "T43-R2": {
       "ok": true,
       "budget_s": 120,
-      "wall_s": 7.035,
+      "wall_s": 6.422,
       "under_budget": true,
       "error": null,
       "details": {
@@ -37,13 +37,13 @@
             "answer": "Je m'appelle Numenia.",
             "route": "langue",
             "source": "naissance : entraînement général (42087424 poids)",
-            "stt_ms": 931.6,
-            "thought_ms": 0.494,
-            "answer_ms": 304.015,
-            "voice_ms": 56.3,
-            "total_ms": 2016.7,
-            "overhead_ms": 724.3,
-            "wav_bytes": 59436,
+            "stt_ms": 1093.7,
+            "thought_ms": 1.503,
+            "answer_ms": 324.758,
+            "voice_ms": 61.6,
+            "total_ms": 2162.8,
+            "overhead_ms": 681.3,
+            "wav_bytes": 56876,
             "non_intrusion": true,
             "passed": true
           },
@@ -52,16 +52,16 @@
             "question": "Tu me vois ?",
             "heard": "tu me vois",
             "transcript_similarity": 1.0,
-            "answer": "Oui, je te vois. Tu es droit devant moi, à 1.96 m de ma caméra, et tu es immobile.",
+            "answer": "Oui, je te vois. Tu es droit devant moi, à 1.98 m de ma caméra, et tu es immobile.",
             "route": "perception",
             "source": "caméra de tête + proprioception de la salle (mesuré)",
-            "stt_ms": 1378.4,
-            "thought_ms": 0.545,
+            "stt_ms": 1489.7,
+            "thought_ms": 1.354,
             "answer_ms": 0.01,
-            "voice_ms": 226.1,
-            "total_ms": 2400.8,
-            "overhead_ms": 795.8,
-            "wav_bytes": 267308,
+            "voice_ms": 256.0,
+            "total_ms": 2422.6,
+            "overhead_ms": 675.6,
+            "wav_bytes": 277036,
             "non_intrusion": true,
             "passed": true
           },
@@ -70,16 +70,16 @@
             "question": "Tu te souviens de moi ?",
             "heard": "tu te souviens de moi",
             "transcript_similarity": 1.0,
-            "answer": "Oui. je t'ai vu 1 fois ; la dernière fois, session S43-20261207-184546 (vu le commanditaire, session S43-20261207-184546).",
+            "answer": "Oui. je t'ai vu 1 fois ; la dernière fois, session S43-20261207-192146 (vu le commanditaire, session S43-20261207-192146).",
             "route": "memoire",
-            "source": "mémoire sociale S43 (memoire.jsonl)",
-            "stt_ms": 1368.6,
-            "thought_ms": 0.5,
-            "answer_ms": 0.011,
-            "voice_ms": 542.2,
-            "total_ms": 2709.0,
-            "overhead_ms": 797.7,
-            "wav_bytes": 658988,
+            "source": "mémoire sociale S43 (memoire_bench_s43.jsonl)",
+            "stt_ms": 1598.0,
+            "thought_ms": 2.173,
+            "answer_ms": 0.014,
+            "voice_ms": 566.7,
+            "total_ms": 2871.3,
+            "overhead_ms": 704.4,
+            "wav_bytes": 654380,
             "non_intrusion": true,
             "passed": true
           }
@@ -87,21 +87,21 @@
         "live": {
           "heard": {
             "text": "qui es-tu",
-            "stt_ms": 1718.0,
-            "audio_ms": 812.7
+            "stt_ms": 1459.4,
+            "audio_ms": 789.5
           },
           "similarity": 1.0,
           "cycle": {
             "answer": "Je m'appelle Numenia.",
             "route": "langue",
             "source": "naissance : entraînement général (42087424 poids)",
-            "stt_ms": 1718.0,
-            "thought_ms": 13.632,
-            "answer_ms": 329.028,
-            "voice_ms": 73.8,
-            "total_ms": 2845.1,
-            "overhead_ms": 710.7,
-            "wav_bytes": 58412,
+            "stt_ms": 1459.4,
+            "thought_ms": 0.542,
+            "answer_ms": 334.995,
+            "voice_ms": 62.8,
+            "total_ms": 2550.0,
+            "overhead_ms": 692.3,
+            "wav_bytes": 57900,
             "non_intrusion": true
           }
         },
@@ -111,7 +111,7 @@
     "T43-R3": {
       "ok": true,
       "budget_s": 90,
-      "wall_s": 4.629,
+      "wall_s": 4.437,
       "under_budget": true,
       "error": null,
       "details": {
@@ -120,34 +120,34 @@
           {
             "question": "Tu me vois ?",
             "with_thought": {
-              "answer": "Oui, je te vois. Tu es droit devant moi, à 1.97 m de ma caméra, et tu es immobile.",
+              "answer": "Oui, je te vois. Tu es droit devant moi, à 1.98 m de ma caméra, et tu es immobile.",
               "route": "perception",
               "steps": 3,
-              "thought_ms": 0.485,
+              "thought_ms": 0.667,
               "source": "caméra de tête + proprioception de la salle (mesuré)"
             },
             "without_thought": {
               "answer": "Je suis Numenia.",
               "route": "langue",
               "steps": 0,
-              "answer_ms": 252.9
+              "answer_ms": 297.59
             },
             "changed": true
           },
           {
             "question": "Tu te souviens de moi ?",
             "with_thought": {
-              "answer": "Oui. je t'ai vu 1 fois ; la dernière fois, session S43-20261207-184546 (vu le commanditaire, session S43-20261207-184546).",
+              "answer": "Oui. je t'ai vu 1 fois ; la dernière fois, session S43-20261207-192146 (vu le commanditaire, session S43-20261207-192146).",
               "route": "memoire",
               "steps": 3,
-              "thought_ms": 0.462,
-              "source": "mémoire sociale S43 (memoire.jsonl)"
+              "thought_ms": 0.697,
+              "source": "mémoire sociale S43 (memoire_bench_s43.jsonl)"
             },
             "without_thought": {
               "answer": "Je suis Numenia.",
               "route": "langue",
               "steps": 0,
-              "answer_ms": 243.557
+              "answer_ms": 292.681
             },
             "changed": true
           }
@@ -159,7 +159,7 @@
             "answer": "Oui, je te vois. Tu es droit devant moi, à 1.98 m de ma caméra, et tu es immobile.",
             "route": "perception",
             "steps": 3,
-            "thought_ms": 11.416
+            "thought_ms": 0.221
           },
           "without_thought": {
             "answer": "Je suis Numenia.",
@@ -369,7 +369,7 @@
     "T43-R4": {
       "ok": true,
       "budget_s": 120,
-      "wall_s": 9.203,
+      "wall_s": 11.108,
       "under_budget": true,
       "error": null,
       "details": {
@@ -384,10 +384,10 @@
             "seed": 43540,
             "position": [
               1.6,
-              0.9
+              -1.3
             ],
-            "bearing_before": -0.06694,
-            "bearing_after": -0.13106,
+            "bearing_before": 1.18677,
+            "bearing_after": 0.16712,
             "visible_after": true,
             "passed": true
           },
@@ -395,10 +395,10 @@
             "seed": 43541,
             "position": [
               1.6,
-              -1.0
+              1.3
             ],
-            "bearing_before": 0.14382,
-            "bearing_after": 0.146,
+            "bearing_before": -1.20811,
+            "bearing_after": -0.19096,
             "visible_after": true,
             "passed": true
           },
@@ -406,10 +406,10 @@
             "seed": 43542,
             "position": [
               1.6,
-              1.3
+              -0.9
             ],
-            "bearing_before": -0.18679,
-            "bearing_after": -0.18504,
+            "bearing_before": 1.01017,
+            "bearing_after": 0.11929,
             "visible_after": true,
             "passed": true
           }
@@ -435,7 +435,7 @@
               {
                 "class": "vide",
                 "occupancy": 0.0,
-                "motion": 0.209,
+                "motion": 0.186,
                 "visible": false,
                 "ok": true
               },
@@ -500,80 +500,82 @@
             "rows": [
               {
                 "class": "mouvement",
-                "occupancy": 0.0647,
-                "motion": 5.22,
+                "occupancy": 0.0634,
+                "motion": 6.005,
                 "visible": true
               },
               {
                 "class": "mouvement",
-                "occupancy": 0.0655,
-                "motion": 5.732,
+                "occupancy": 0.0686,
+                "motion": 5.917,
                 "visible": true
               },
               {
                 "class": "mouvement",
-                "occupancy": 0.0638,
-                "motion": 6.893,
+                "occupancy": 0.0577,
+                "motion": 4.715,
                 "visible": true
               },
               {
                 "class": "mouvement",
-                "occupancy": 0.0573,
-                "motion": 4.109,
+                "occupancy": 0.0612,
+                "motion": 3.451,
                 "visible": true
               },
               {
                 "class": "mouvement",
-                "occupancy": 0.0621,
-                "motion": 5.647,
+                "occupancy": 0.0629,
+                "motion": 5.665,
                 "visible": true
               },
               {
                 "class": "mouvement",
                 "occupancy": 0.0642,
-                "motion": 7.527,
-                "visible": true
-              },
-              {
-                "class": "present",
-                "occupancy": 0.0608,
-                "motion": 1.604,
+                "motion": 7.101,
                 "visible": true
               },
               {
                 "class": "mouvement",
-                "occupancy": 0.0664,
-                "motion": 3.474,
+                "occupancy": 0.0603,
+                "motion": 2.76,
+                "visible": true
+              },
+              {
+                "class": "mouvement",
+                "occupancy": 0.0655,
+                "motion": 2.789,
                 "visible": true
               },
               {
                 "class": "mouvement",
                 "occupancy": 0.0638,
-                "motion": 4.629,
+                "motion": 4.135,
                 "visible": true
               },
               {
                 "class": "mouvement",
-                "occupancy": 0.0647,
-                "motion": 7.931,
+                "occupancy": 0.0629,
+                "motion": 8.982,
                 "visible": true
               },
               {
                 "class": "mouvement",
-                "occupancy": 0.0621,
-                "motion": 4.074,
+                "occupancy": 0.0634,
+                "motion": 4.486,
                 "visible": true
               },
               {
                 "class": "mouvement",
-                "occupancy": 0.0538,
-                "motion": 10.068,
+                "occupancy": 0.0595,
+                "motion": 8.735,
                 "visible": true
               }
             ]
           },
           "tracking": {
-            "bearing": -0.1391,
+            "bearing_before": 1.17718,
+            "bearing": 0.1778,
+            "improved": true,
             "visible": true
           }
         }
@@ -591,7 +593,7 @@
           "lever_bras": {
             "seed": 43580,
             "code": 3,
-            "label": "geste lever le bras, appris par démonstration du commanditaire, session S43-20261207-184546",
+            "label": "geste lever le bras, appris par trajectoire de référence scriptée, session S43-20261207-192146",
             "template_sha": "df2ccbbc2cc8303b",
             "camera_frames": 9,
             "demo_occupancy": [
@@ -612,7 +614,7 @@
               2.643,
               0.921,
               1.643,
-              1.311,
+              1.308,
               1.668
             ],
             "similarity": 0.8183,
@@ -626,7 +628,7 @@
           "saluer": {
             "seed": 43581,
             "code": 4,
-            "label": "geste saluer, appris par démonstration du commanditaire, session S43-20261207-184546",
+            "label": "geste saluer, appris par trajectoire de référence scriptée, session S43-20261207-192146",
             "template_sha": "4b6b0e63cb7d0727",
             "camera_frames": 9,
             "demo_occupancy": [
@@ -661,7 +663,7 @@
           "pousser": {
             "seed": 43582,
             "code": 5,
-            "label": "geste pousser, appris par démonstration du commanditaire, session S43-20261207-184546",
+            "label": "geste pousser, appris par trajectoire de référence scriptée, session S43-20261207-192146",
             "template_sha": "8d4632ab923ae202",
             "camera_frames": 9,
             "demo_occupancy": [
@@ -696,7 +698,7 @@
           "s_accroupir": {
             "seed": 43583,
             "code": 6,
-            "label": "geste s'accroupir, appris par démonstration du commanditaire, session S43-20261207-184546",
+            "label": "geste s'accroupir, appris par trajectoire de référence scriptée, session S43-20261207-192146",
             "template_sha": "4131dcad49ff303d",
             "camera_frames": 9,
             "demo_occupancy": [
@@ -757,28 +759,27 @@
         "issues": [],
         "branch_hash": "d84a45e22435fae31778f79c6a7304cdddfe097aee2b1db774ca098fd8f907f0",
         "saved_hash": "d84a45e22435fae31778f79c6a7304cdddfe097aee2b1db774ca098fd8f907f0",
-        "memory_digest": "c2760cca546dc56379ce4b5818c08d2adbe43d2c0a32ed017da39afec1d42333",
+        "memory_digest": "f2af0ab359e4bebb3edc0991afd436ce28561b6a852d1486dcf885995e278c0e",
         "memory_unchanged": true,
-        "presence_events": 3,
+        "presence_events": 1,
         "gesture_events": 8,
         "labels": [
-          "vu le commanditaire, session S43-20261207-184546",
-          "geste lever le bras, appris par démonstration du commanditaire, session S43-20261207-184546",
-          "geste saluer, appris par démonstration du commanditaire, session S43-20261207-184546",
-          "geste pousser, appris par démonstration du commanditaire, session S43-20261207-184546",
-          "geste s'accroupir, appris par démonstration du commanditaire, session S43-20261207-184546",
-          "geste lever le bras, affiné par fusion verdictée, session S43-20261207-184546",
-          "vu le commanditaire, session S43-20261207-184803",
-          "vu le commanditaire, session S43-20261207-185107"
+          "vu le commanditaire, session S43-20261207-192146",
+          "geste lever le bras, appris par trajectoire de référence scriptée, session S43-20261207-192146",
+          "geste saluer, appris par trajectoire de référence scriptée, session S43-20261207-192146",
+          "geste pousser, appris par trajectoire de référence scriptée, session S43-20261207-192146",
+          "geste s'accroupir, appris par trajectoire de référence scriptée, session S43-20261207-192146",
+          "geste lever le bras, affiné par fusion verdictée, session S43-20261207-192146",
+          "vu le commanditaire, session S43-20261207-192341"
         ],
-        "recall": "je t'ai vu 3 fois ; la dernière fois, session S43-20261207-185107 (vu le commanditaire, session S43-20261207-185107); j'ai appris lever_bras, pousser, s_accroupir, saluer.",
-        "session": "S43-20261207-185107"
+        "recall": "je t'ai vu 1 fois ; la dernière fois, session S43-20261207-192341 (vu le commanditaire, session S43-20261207-192341); j'ai appris lever_bras, pousser, s_accroupir, saluer.",
+        "session": "S43-20261207-192341"
       }
     },
     "T43-R7": {
       "ok": true,
       "budget_s": 120,
-      "wall_s": 2.774,
+      "wall_s": 2.897,
       "under_budget": true,
       "error": null,
       "details": {
@@ -916,35 +917,33 @@
           "unlabeled": 0,
           "by_label": {
             "naissance : branche des gestes S43": 21,
-            "geste lever le bras, affiné par fusion verdictée, session S43-20261207-184546": 461,
-            "geste saluer, appris par démonstration du commanditaire, session S43-20261207-184546": 461,
-            "geste pousser, appris par démonstration du commanditaire, session S43-20261207-184546": 461,
-            "geste s'accroupir, appris par démonstration du commanditaire, session S43-20261207-184546": 461
+            "geste lever le bras, affiné par fusion verdictée, session S43-20261207-192146": 461,
+            "geste saluer, appris par trajectoire de référence scriptée, session S43-20261207-192146": 461,
+            "geste pousser, appris par trajectoire de référence scriptée, session S43-20261207-192146": 461,
+            "geste s'accroupir, appris par trajectoire de référence scriptée, session S43-20261207-192146": 461
           },
-          "events": 8,
+          "events": 7,
           "labels": {
             "1": "naissance : branche des gestes S43",
-            "2": "vu le commanditaire, session S43-20261207-184546",
-            "3": "geste lever le bras, appris par démonstration du commanditaire, session S43-20261207-184546",
-            "4": "geste saluer, appris par démonstration du commanditaire, session S43-20261207-184546",
-            "5": "geste pousser, appris par démonstration du commanditaire, session S43-20261207-184546",
-            "6": "geste s'accroupir, appris par démonstration du commanditaire, session S43-20261207-184546",
-            "7": "geste lever le bras, affiné par fusion verdictée, session S43-20261207-184546",
-            "8": "vu le commanditaire, session S43-20261207-184803",
-            "9": "vu le commanditaire, session S43-20261207-185107"
+            "2": "vu le commanditaire, session S43-20261207-192146",
+            "3": "geste lever le bras, appris par trajectoire de référence scriptée, session S43-20261207-192146",
+            "4": "geste saluer, appris par trajectoire de référence scriptée, session S43-20261207-192146",
+            "5": "geste pousser, appris par trajectoire de référence scriptée, session S43-20261207-192146",
+            "6": "geste s'accroupir, appris par trajectoire de référence scriptée, session S43-20261207-192146",
+            "7": "geste lever le bras, affiné par fusion verdictée, session S43-20261207-192146",
+            "8": "vu le commanditaire, session S43-20261207-192341"
           }
         },
         "parameters": 1865,
         "codes": {
           "1": "naissance : branche des gestes S43",
-          "2": "vu le commanditaire, session S43-20261207-184546",
-          "3": "geste lever le bras, appris par démonstration du commanditaire, session S43-20261207-184546",
-          "4": "geste saluer, appris par démonstration du commanditaire, session S43-20261207-184546",
-          "5": "geste pousser, appris par démonstration du commanditaire, session S43-20261207-184546",
-          "6": "geste s'accroupir, appris par démonstration du commanditaire, session S43-20261207-184546",
-          "7": "geste lever le bras, affiné par fusion verdictée, session S43-20261207-184546",
-          "8": "vu le commanditaire, session S43-20261207-184803",
-          "9": "vu le commanditaire, session S43-20261207-185107"
+          "2": "vu le commanditaire, session S43-20261207-192146",
+          "3": "geste lever le bras, appris par trajectoire de référence scriptée, session S43-20261207-192146",
+          "4": "geste saluer, appris par trajectoire de référence scriptée, session S43-20261207-192146",
+          "5": "geste pousser, appris par trajectoire de référence scriptée, session S43-20261207-192146",
+          "6": "geste s'accroupir, appris par trajectoire de référence scriptée, session S43-20261207-192146",
+          "7": "geste lever le bras, affiné par fusion verdictée, session S43-20261207-192146",
+          "8": "vu le commanditaire, session S43-20261207-192341"
         },
         "tools": {
           "voix": {
@@ -975,12 +974,24 @@
         "branch_hash": "d84a45e22435fae31778f79c6a7304cdddfe097aee2b1db774ca098fd8f907f0",
         "meta": {
           "last": "presence",
-          "jacobian_code": 1
+          "jacobian_code": 1,
+          "jacobian": {
+            "source": "branch",
+            "fallback": [
+              7,
+              14,
+              19
+            ],
+            "fallback_count": 3,
+            "seed": 43000,
+            "steps": 10,
+            "probe": 0.2
+          }
         }
       }
     }
   },
-  "started": "2026-12-07T19:51:32",
+  "started": "2026-12-07T20:24:01",
   "budget_total_s": 810,
   "all_ok": true,
   "all_under_budget": true

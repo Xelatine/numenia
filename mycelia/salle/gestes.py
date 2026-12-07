@@ -1,9 +1,10 @@
-"""Les gestes de S43 — une bibliothèque, une démonstration, une carte loi 9.
+"""Les gestes de S43 — une bibliothèque, une trajectoire de référence, une carte loi 9.
 
-The commander performs one of four gestures with the avatar.  The room records
-the avatar's ten joint angles and the head-camera frames.  The demonstrated
-trajectory is resampled to 24 keyframes and stored as the gesture's TEMPLATE:
-that template is the learned object, not a canned animation.  A linear body map
+A reference trajectory is played by the avatar.  The room records the avatar's
+ten joint angles and the head-camera frames.  The trajectory is resampled to 24
+keyframes and stored as the gesture's TEMPLATE: that template is the learned
+object, not a canned animation.  It is not a capture of the commander's body;
+the page and the law-9 labels say « trajectoire de référence scriptée ».  A linear body map
 turns the template into twenty humanoid servo commands.  The map is built from
 a MEASURED diagonal Jacobian (a 20-action probe on the body, fixed seed) and a
 fixed body-schema correspondence, then divided by that Jacobian.  It is not a
@@ -50,25 +51,23 @@ SCHEMA[8, 17] = 0.90
 SCHEMA[9, 18] = 0.90
 
 # Fixed judge, written before the first demonstration (data/lab/s43/juges.json).
-JUDGE = {
-    "similarity_min": 0.75,
-    "amplitude_ratio_min": 0.60,
-    "amplitude_ratio_max": 1.45,
-    "correlation_min": 0.70,
-    "successes_target": "2-3 gestes sur 4 = succès ; le reste publié comme limite",
-}
-
-# The published file owns the thresholds; this block only mirrors them.
+# The published file is the only owner.  A missing or malformed judge is a
+# startup failure, not a silent fallback to a duplicated constant.
+_JUDGE_PATH = Path(__file__).resolve().parents[2] / "data" / "lab" / "s43" / "juges.json"
 try:
-    import json as _json
-
-    _published_gestures = _json.loads(
-        (Path(__file__).resolve().parents[2] / "data" / "lab" / "s43" / "juges.json").read_text(encoding="utf-8")
-    )["gestures"]
-    for _key in ("similarity_min", "amplitude_ratio_min", "amplitude_ratio_max", "correlation_min"):
-        JUDGE[_key] = float(_published_gestures[_key])
-except Exception:
-    pass
+    _published_gestures = json.loads(_JUDGE_PATH.read_text(encoding="utf-8"))["gestures"]
+    JUDGE = {
+        key: _published_gestures[key]
+        for key in (
+            "similarity_min",
+            "amplitude_ratio_min",
+            "amplitude_ratio_max",
+            "correlation_min",
+            "successes_target",
+        )
+    }
+except Exception as error:
+    raise RuntimeError(f"juge des gestes illisible : {_JUDGE_PATH}") from error
 
 
 PROBE_STEPS = 10
@@ -344,7 +343,7 @@ class GestureBranch:
             "demo_frames": int(np.asarray(demo).shape[0]),
             "template_sha": hashlib.sha256(template.tobytes()).hexdigest()[:16],
             "sessions": session,
-            "label": f"geste {GESTURES[name]['label']}, appris par démonstration du commanditaire, session {session}",
+            "label": f"geste {GESTURES[name]['label']}, appris par trajectoire de référence scriptée, session {session}",
         }
         code = self.mark(
             name,

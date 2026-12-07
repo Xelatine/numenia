@@ -17,7 +17,6 @@ answers come from what the room measured and say so.
 from __future__ import annotations
 
 import base64
-import hashlib
 import json
 import math
 import queue
@@ -47,15 +46,16 @@ DEMOS = LAB / "gestes"
 
 def _vision_judge() -> dict:
     """The published judge is the only owner of the thresholds."""
+    path = LAB / "juges.json"
     try:
-        return json.loads((LAB / "juges.json").read_text(encoding="utf-8"))["vision"]
-    except Exception:
-        return {}
+        return json.loads(path.read_text(encoding="utf-8"))["vision"]
+    except Exception as error:
+        raise RuntimeError(f"juge de vision illisible : {path}") from error
 
 
 VISION_JUDGE = _vision_judge()
-PRESENCE_OCCUPANCY = float(VISION_JUDGE.get("presence_occupancy_min", 0.010))
-MOTION_THRESHOLD = float(VISION_JUDGE.get("motion_threshold", 2.5))
+PRESENCE_OCCUPANCY = float(VISION_JUDGE["presence_occupancy_min"])
+MOTION_THRESHOLD = float(VISION_JUDGE["motion_threshold"])
 
 
 def _now() -> str:
@@ -93,6 +93,7 @@ class SalleSession:
         self.memoire = MemoireSociale(memory_path or MEMORY)
         self.dialogue_path = Path(dialogue_path) if dialogue_path else DIALOGUES
         self.gestes = GestureBranch.load(self.gesture_path) if self.gesture_path.exists() else GestureBranch()
+        self.jacobian_meta = self.gestes.meta.get("jacobian")
         self.pensee = Pensee(engine, self.memoire, self.gestes, floors_provider=floors_provider)
         self.organes = Organes() if with_voice else None
         self.floors_provider = floors_provider
@@ -102,6 +103,8 @@ class SalleSession:
         self.falls = 0
         self.episodes = 1
         self.presence_recorded = False
+        self.user_presented = False
+        self.jacobian_meta = self.gestes.meta.get("jacobian")
         self.last_cycle: dict | None = None
         self.last_gesture: dict | None = None
         self.last_fusion: dict | None = None
@@ -194,6 +197,8 @@ class SalleSession:
                     pose = self.world.avatar_pose()
                     self.world.reset(seed=self.seed + self.episodes)
                     self.world.set_avatar(pose["pos"][0], pose["pos"][1])
+                    self._previous_frame = None
+                    self._avatar_last = np.array(self.world.avatar_pose()["pos"][:2], dtype=np.float64)
                     next_step = time.perf_counter()
                 now = time.perf_counter()
                 if now - last_state >= 0.05:
@@ -283,6 +288,7 @@ class SalleSession:
         if (
             state.get("avatar_visible")
             and perception["occupancy"] >= PRESENCE_OCCUPANCY
+            and self.user_presented
             and not self.presence_recorded
         ):
             try:
@@ -318,6 +324,7 @@ class SalleSession:
                 self._avatar_phase = (self._avatar_phase + 1) % 2
                 pose_joints = self._walk_pose(self._avatar_phase)
             extra = {} if pose_joints is None else {"joints": np.asarray(pose_joints, dtype=np.float64)}
+            self.user_presented = True
             self.world.set_avatar(nx, ny, yaw=yaw if yaw is not None else facing, **extra)
             self._update_motion()
             self._state = self._snapshot()
@@ -351,15 +358,48 @@ class SalleSession:
         return self._run_job(job)
 
     # ------------------------------------------------------------- gestures
-    def _jacobian(self) -> np.ndarray:
+    def _jacobian(self) -> tuple[np.ndarray, dict]:
         if self.gestes.jacobian is not None:
-            return np.asarray(self.gestes.jacobian, dtype=np.float64)
+            saved = self.gestes.meta.get("jacobian") or {}
+            return np.asarray(self.gestes.jacobian, dtype=np.float64), {
+                "source": "branch",
+                "fallback": saved.get("fallback", []),
+                "fallback_count": saved.get("fallback_count", 0),
+                "seed": saved.get("seed"),
+                "steps": saved.get("steps"),
+                "probe": saved.get("probe"),
+            }
 
         def factory(seed: int):
             return HumanoidWorld("room", seed=seed, max_seconds=10.0, task="stand", vision=False)
 
         measured = probe_jacobian(factory, seed=43000)
-        return np.asarray(measured["diagonal"], dtype=np.float64)
+        return np.asarray(measured["diagonal"], dtype=np.float64), {
+            "source": "probe",
+            "seed": measured.get("seed"),
+            "steps": measured.get("steps"),
+            "probe": measured.get("probe"),
+            "fallback": measured.get("fallback", []),
+            "fallback_count": measured.get("fallback_count", 0),
+        }
+
+    def _restore_avatar(self, pose: dict) -> None:
+        """The demonstration must not teleport the commander's avatar."""
+        if not pose or not pose.get("present"):
+            return
+        self.world.reset(seed=self.seed + 709)
+        self.world.set_avatar(
+            float(pose["pos"][0]),
+            float(pose["pos"][1]),
+            yaw=float(pose.get("yaw", math.pi)),
+            joints=np.asarray(pose["joints"], dtype=np.float64),
+        )
+        for _ in range(4):
+            self.world.step(self.branch.act(self.world.observe(), mode="stand"))
+        self._avatar_phase = 0
+        self._avatar_last = np.array(self.world.avatar_pose()["pos"][:2], dtype=np.float64)
+        self._previous_frame = None
+        self._update_motion()
 
     def _demo_job(self, name: str) -> dict:
         duration = float(GESTURES[name]["duration_s"])
@@ -367,6 +407,7 @@ class SalleSession:
         demo_rows: list[list[float]] = []
         frames: list[np.ndarray] = []
         started = time.perf_counter()
+        previous = self.world.avatar_pose()
         self.world.reset(seed=self.seed + 500)
         self.world.set_avatar(1.95, 0.30, yaw=math.pi, joints=np.zeros(10))
         for _ in range(8):
@@ -382,16 +423,17 @@ class SalleSession:
             demo_rows.append(list(self.world.avatar_pose()["joints"]))
             if self.world.last_frame is not None and index % max(1, steps // 8) == 0:
                 frames.append(self.world.last_frame.copy())
-        jacobian = self._jacobian()
-        learned = self.gestes.learn(
-            name,
-            np.asarray(demo_rows, dtype=np.float64),
-            jacobian=jacobian,
-            session=self.memoire.session,
-            threshold_note="carte construite sur le jacobien mesuré du corps, pas un réseau entraîné par gradient",
-        )
+        jacobian, jacobian_meta = self._jacobian()
+        self.jacobian_meta = jacobian_meta
         with self.branch_lock:
-            digest = self.gestes.save(self.gesture_path, meta={"last": f"demo:{name}"})
+            learned = self.gestes.learn(
+                name,
+                np.asarray(demo_rows, dtype=np.float64),
+                jacobian=jacobian,
+                session=self.memoire.session,
+                threshold_note="carte construite sur le jacobien mesuré du corps, pas un réseau entraîné par gradient",
+            )
+            digest = self.gestes.save(self.gesture_path, meta={"last": f"demo:{name}", "jacobian": jacobian_meta})
         event = self.gestes.events[learned["code"]]
         record = self.memoire.gesture(
             code=learned["code"],
@@ -401,6 +443,7 @@ class SalleSession:
             passed=None,
             template_sha=learned["template_sha"],
         )
+        self._restore_avatar(previous)
         self._state = self._snapshot()
         return {
             "ok": True,
@@ -448,6 +491,7 @@ class SalleSession:
         used_bias = np.asarray(bias if bias is not None else row["bias"], dtype=np.float64)
         scale = float(alpha if alpha is not None else row["alpha"])
         count = int(steps or max(20, round(float(GESTURES[name]["duration_s"]) * 50)))
+        previous = self.world.avatar_pose() if reset else None
         if reset:
             self.world.reset(seed=self.seed + 700)
             self.world.set_avatar(1.95, 0.30, yaw=math.pi, joints=np.zeros(10))
@@ -505,6 +549,8 @@ class SalleSession:
             and order_ok
             and not fell
         )
+        if reset:
+            self._restore_avatar(previous)
         return {
             "similarity": round(similarity, 4),
             "amplitude_ratio": round(amplitude_ratio, 4),
@@ -545,10 +591,12 @@ class SalleSession:
     def _imitate_job(self, name: str) -> dict:
         started = time.perf_counter()
         measured = self._replay(name)
-        row = self.gestes.gestures[name]
-        row["similarity"] = measured["similarity"]
-        row["passed"] = measured["passed"]
-        event = self.gestes.events.get(int(row.get("code", 0)), {})
+        with self.branch_lock:
+            row = self.gestes.gestures[name]
+            row["similarity"] = measured["similarity"]
+            row["passed"] = measured["passed"]
+            event = self.gestes.events.get(int(row.get("code", 0)), {})
+            self.gestes.save(self.gesture_path, meta={"last": f"imitate:{name}"})
         record = self.memoire.gesture(
             code=int(row.get("code", 0)),
             label=event.get("label", row.get("label")),
@@ -557,11 +605,6 @@ class SalleSession:
             passed=measured["passed"],
             template_sha=row.get("template_sha"),
         )
-        with self.branch_lock:
-            self.gestes.save(self.gesture_path, meta={"last": f"imitate:{name}"})
-        if measured["fell"]:
-            self.world.reset(seed=self.seed + 701)
-            self.world.set_avatar(1.95, 0.30, yaw=math.pi, joints=np.zeros(10))
         self._state = self._snapshot()
         return {
             "ok": True,
@@ -861,6 +904,7 @@ class SalleSession:
                     "law9": law9,
                     "hash": gestures_hash,
                     "parameters": gesture_parameters,
+                    "jacobian": self.jacobian_meta,
                 },
                 "thought": {"last": self.pensee.last(), "journal": self.pensee.journal[-8:]},
                 "voice": self.organes.status() if self.organes is not None else {"present": False},
@@ -877,16 +921,3 @@ class SalleSession:
             }
         )
         return state
-
-
-def session_digest(session: SalleSession) -> str:
-    return hashlib.sha256(
-        json.dumps(
-            {
-                "branch": session.branch_hash,
-                "gestures": session.gestes.state_hash(),
-                "memory": session.memoire.digest(),
-            },
-            sort_keys=True,
-        ).encode()
-    ).hexdigest()
