@@ -81,15 +81,17 @@ class SalleSession:
         floors_provider=None,
         scene: str = "room",
         branch_path: str | Path | None = None,
+        task: str | None = None,
     ) -> None:
         self.engine = engine
         self.seed = int(seed)
         self.scene = str(scene)
+        self.task = task if task in ("stand", "walk") else ("walk" if self.scene == "open" else "stand")
         self.world = HumanoidWorld(
             self.scene,
             seed=self.seed,
             max_seconds=3600.0,
-            task="walk" if self.scene == "open" else "stand",
+            task=self.task,
             vision=True,
             vision_every=2,
             defer_vision=True,
@@ -128,7 +130,7 @@ class SalleSession:
         self._previous_frame: np.ndarray | None = None
         self.life = LifeController(seed=self.seed)
         self.activity = ActivityRecorder(control_hz=50.0)
-        self.life_mode = "walk" if self.scene == "open" else "stand"
+        self.life_mode = self.task
         self.life_scale = 0.7 if self.scene == "open" else 1.0
         self._thread: threading.Thread | None = None
         self.started_at = time.time()

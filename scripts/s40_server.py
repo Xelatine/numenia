@@ -907,6 +907,7 @@ def main() -> None:
         floors_provider=floors,
         with_voice=False,
         scene="open",
+        task="stand",
         memory_path=ROOT / "data" / "lab" / "s44" / "open_memoire.jsonl",
         dialogue_path=ROOT / "data" / "lab" / "s44" / "open_dialogues.jsonl",
     )

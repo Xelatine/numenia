@@ -124,17 +124,17 @@ Piper parle. Trois cycles réels ont été mesurés dans `open` (T44-R5). Chaque
 cycle commence **en marche** (`mode_before = walk`), finit le pas puis passe en
 **stand** pendant la pensée (`mode_during = stand`), répond, et reprend la
 marche. Les distances signées évoluent entre le début et la fin du cycle — les
-trois cycles reculent légèrement pendant l'arrêt, publiés tels quels —
-(0,0569 → 0,0230 ; 0,4859 → 0,3694 ; 0,6735 → 0,5776 m).
+cycles 2 et 3 reculent légèrement pendant l'arrêt, publiés tels quels —
+(-0,0066 → 0,0743 ; 0,2238 → 0,2216 ; 0,3829 → 0,2470 m).
 
 | Question | Entendu | Réponse | Pas | Mode | STT ms | Pensée ms | Réponse ms | Total ms | WAV |
 |---|---|---|---|---|---:|---:|---:|---:|---:|
-| Qui es-tu ? | qui es-tu | Je m'appelle Numenia. | 3 | walk→stand | 1 727 | 0,32 | 589 | **2 787** | 58 412 |
-| Que vois-tu ? | que vois-tu | Je m'appelle Numenia. | 3 | walk→stand | 1 569 | 0,39 | 357 | **2 792** | 56 876 |
-| Où sommes-nous ? | où sommes-nous | Je m'appelle Numenia. | 3 | walk→stand | 2 052 | 0,98 | 303 | **2 979** | 58 924 |
+| Qui es-tu ? | qui es-tu | Je m'appelle Numenia. | 3 | walk→stand | 1 727 | 0,32 | 589 | **2 381** | 58 412 |
+| Que vois-tu ? | que vois-tu | Je m'appelle Numenia. | 3 | walk→stand | 1 569 | 0,39 | 357 | **2 730** | 56 876 |
+| Où sommes-nous ? | où sommes-nous | Je m'appelle Numenia. | 3 | walk→stand | 2 052 | 0,98 | 303 | **2 859** | 58 924 |
 
-Le seuil visé reste **< 3 s** : au dernier run, **les 3 cycles passent** (2 787,
-2 792 et 2 979,1 ms). La marge est mince ; les latences varient d'un run à
+Le seuil visé reste **< 3 s** : au dernier run, **les 3 cycles passent** (2 380,6,
+2 730,1 et 2 859,1 ms). La marge est mince ; les latences varient d'un run à
 l'autre et les runs antérieurs en publiaient un au-dessus de 3 s. La similitude de transcription
 est ≥ 0,80 ; `non_intrusion = true` pour les trois.
 
@@ -201,7 +201,7 @@ mesure. Résultats : `data/lab/s44/tests/suite.json`.
 | T44-R2 corps + moteur | **OK** | 150 s | 18 corps, 20 joints, 1,7749 m ; debout 6/6 ; marche 6/6 ; monde ouvert sans murs |
 | T44-R3 vie constante | **OK** | 120 s | 300,0 s, 15 000 échantillons, 0 fenêtre morte, 0 chute |
 | T44-R4 transport | **OK** | 60 s | open → plaza → open, hashes identiques, mémoire 9 événements, 1 octet modifié refusé |
-| T44-R5 voix + pensée ouvertes | **OK** | 120 s | 3 cycles marche→stand→marche, 3 pas, 3/3 < 3 s au dernier run ; 2 979,1 ms max |
+| T44-R5 voix + pensée ouvertes | **OK** | 120 s | 3 cycles marche→stand→marche, 3 pas, 3/3 < 3 s au dernier run ; 2 859,1 ms max |
 | T44-R6 fusion sur le corps | **OK** | 120 s | 3 refus automatiques + 1 fusion acceptée, porte de régression |
 | T44-R7 loi 9 | **OK** | 30 s | 29 119 paramètres moteur + 1 865 gestes, 100 % étiquetés, reload strict |
 | T44-R8 pages | **OK** | 30 s | `/robot`, `/salle`, `/brainmap`, `/health` 200 ; état live `open`, 18 segments, vie |
@@ -246,7 +246,7 @@ pour 810 s allouées).
 ## 8. Limites nommées (aucune n'est cachée)
 
 1. **La latence vocale est proche du seuil** : au dernier run les 3 cycles passent
-   (2 787 / 2 792 / 2 979,1 ms), mais des runs antérieurs en publiaient un à
+   (2 380,6 / 2 730,1 / 2 859,1 ms), mais des runs antérieurs en publiaient un à
    3 050–3 370 ms. Le seuil n'a pas été déplacé ; tous les runs sont publiés.
 2. **Amplitude par joint** : le juge de vie porte sur la plus grande variation
    d'une articulation sur 5 s ; un servo de roll proche de sa butée reste sous
