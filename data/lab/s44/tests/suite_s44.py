@@ -422,7 +422,7 @@ def test_r8() -> tuple[bool, dict]:
     issues = []
     pages = {}
     for path, markers in {
-        "/robot": ["S44", "monde ouvert", "lifebox", "id=\"world\"", "function draw(s)"],
+        "/robot": ["S44", "monde ouvert", "lifebox", "id=\"world\"", "function draw(s)", "drawTrail"],
         "/salle": ["S44", "salle blanche", "chargeable"],
         "/brainmap": ["S44", "vie motrice", "pensée", "id=\"eye\"", "/open/state"],
         "/health": ["s44", "external_weights_bytes", "identity"],
@@ -458,13 +458,17 @@ def test_r8() -> tuple[bool, dict]:
             issues.append("corps live absent")
         if "life" not in state:
             issues.append("vie live absente")
+        if state.get("mode") != "walk":
+            issues.append(f"démo live immobile ({state.get('mode')})")
+        if len(state.get("trail") or []) < 2:
+            issues.append("trace de marche absente")
     except Exception as error:
         issues.append(f"/robot/state : {error}")
     return not issues, {
         "issues": issues,
         "pages": pages,
         "open_session": {key: open_state.get(key) for key in ("scene", "body", "life")} if open_state else None,
-        "live": {key: state.get(key) for key in ("scene", "body", "life", "law9_ok")} if state else None,
+        "live": {key: state.get(key) for key in ("scene", "mode", "body", "life", "law9_ok", "falls")} | {"trail_points": len(state.get("trail") or [])} if state else None,
     }
 
 

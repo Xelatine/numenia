@@ -10,6 +10,7 @@ by the measured CPG, and kept alive by the continuous life overlay.
 
 from __future__ import annotations
 
+import math
 import threading
 import time
 from pathlib import Path
@@ -49,6 +50,7 @@ class Robot3DDemo:
         self.episode = 0
         self.falls = 0
         self.best_distance = 0.0
+        self.trail: list[list[float]] = []
         self.seed_base = 44000
         self.scene = "open"
         self.mode = self.task
@@ -66,10 +68,11 @@ class Robot3DDemo:
     def _new_world(self) -> HumanoidWorld:
         self.episode += 1
         self.prev_frame = None
+        self.trail = []
         return HumanoidWorld(
             self.scene,
             seed=self.seed_base + self.episode,
-            max_seconds=30.0,
+            max_seconds=120.0,
             task=self.task,
             vision=True,
             vision_every=5,
@@ -111,6 +114,7 @@ class Robot3DDemo:
                 "between_episodes": False,
                 "last_end": None,
                 "mode": self.mode,
+                "trail": [list(point) for point in self.trail],
                 "scene_info": state.get("scene_info"),
                 "objects": state.get("objects", []),
                 "body": body_description(),
@@ -138,6 +142,17 @@ class Robot3DDemo:
                     reaction = self.branch.reaction(torch.as_tensor(features, dtype=torch.float32)).numpy()
                 state["reaction"] = [round(float(v), 4) for v in np.clip(0.6 * reaction, -1.0, 1.0)]
         return state
+
+    def _record_trail(self) -> None:
+        """Keep the last six seconds of the walked path for the page."""
+        if self.world is None:
+            return
+        position = np.asarray(self.world.data.body("pelvis").xpos, dtype=np.float64)
+        point = [round(float(position[0]), 4), round(float(position[1]), 4)]
+        if not self.trail or math.hypot(point[0] - self.trail[-1][0], point[1] - self.trail[-1][1]) >= 0.015:
+            self.trail.append(point)
+            if len(self.trail) > 120:
+                self.trail = self.trail[-120:]
 
     def _loop(self) -> None:
         if self.world is None or self.branch is None:
@@ -195,6 +210,7 @@ class Robot3DDemo:
                     now = time.perf_counter()
                     if now - last_state >= state_period:
                         last_state = now
+                        self._record_trail()
                         with self.lock:
                             self._state = self._snapshot()
                 next_step += step_period
