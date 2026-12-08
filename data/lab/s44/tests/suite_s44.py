@@ -451,6 +451,9 @@ def test_r8() -> tuple[bool, dict]:
     state = None
     try:
         _status, text = http_get("/robot/state")
+        first = json.loads(text)
+        time.sleep(0.8)
+        _status, text = http_get("/robot/state")
         state = json.loads(text)
         if state.get("scene") != "open":
             issues.append(f"scène live {state.get('scene')}")
@@ -460,6 +463,17 @@ def test_r8() -> tuple[bool, dict]:
             issues.append("vie live absente")
         if state.get("mode") != "walk":
             issues.append(f"démo live immobile ({state.get('mode')})")
+        # One sample cannot tell a running demo from a frozen thread: require
+        # simulated time to advance between two reads (a reset may change the
+        # episode and legitimately restart the clock).
+        if state.get("episode") == first.get("episode") and float(state.get("time", 0.0)) <= float(first.get("time", 0.0)):
+            issues.append("démo figée : le temps simulé n'avance pas")
+        if len(state.get("trail") or []) < 2:
+            # The trail is reset with each episode; one short retry keeps the
+            # reset boundary from failing an otherwise live demo.
+            time.sleep(0.8)
+            _status, text = http_get("/robot/state")
+            state = json.loads(text)
         if len(state.get("trail") or []) < 2:
             issues.append("trace de marche absente")
     except Exception as error:
@@ -468,7 +482,7 @@ def test_r8() -> tuple[bool, dict]:
         "issues": issues,
         "pages": pages,
         "open_session": {key: open_state.get(key) for key in ("scene", "body", "life")} if open_state else None,
-        "live": {key: state.get(key) for key in ("scene", "mode", "body", "life", "law9_ok", "falls")} | {"trail_points": len(state.get("trail") or [])} if state else None,
+        "live": {key: state.get(key) for key in ("scene", "mode", "body", "life", "law9_ok", "falls", "time", "distance")} | {"trail_points": len(state.get("trail") or [])} if state else None,
     }
 
 

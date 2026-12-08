@@ -4,13 +4,13 @@ A background thread steps the MuJoCo humanoid at 50 Hz and publishes the
 measured geometry at 20 Hz.  The page draws it; nothing is a canned animation.
 The live scene is ``open``: an extended ground, a few solid objects and no
 walls.  The head camera still reports its 48x48 view, but S44 keeps it out of
-the motor loop; the body is held upright in stance by the balance loop or walked
-by the measured CPG, and kept alive by the continuous life overlay.
+the motor loop; the body is walked by the measured CPG (the balance loop keeps
+it upright) and kept alive by the continuous life overlay.  The page also
+receives the last six seconds of the walked path.
 """
 
 from __future__ import annotations
 
-import math
 import threading
 import time
 from pathlib import Path
@@ -50,7 +50,7 @@ class Robot3DDemo:
         self.episode = 0
         self.falls = 0
         self.best_distance = 0.0
-        self.trail: list[list[float]] = []
+        self.trail: list[tuple[float, float, float]] = []
         self.seed_base = 44000
         self.scene = "open"
         self.mode = self.task
@@ -72,7 +72,7 @@ class Robot3DDemo:
         return HumanoidWorld(
             self.scene,
             seed=self.seed_base + self.episode,
-            max_seconds=120.0,
+            max_seconds=60.0,
             task=self.task,
             vision=True,
             vision_every=5,
@@ -114,7 +114,7 @@ class Robot3DDemo:
                 "between_episodes": False,
                 "last_end": None,
                 "mode": self.mode,
-                "trail": [list(point) for point in self.trail],
+                "trail": [[round(x, 4), round(y, 4)] for _stamp, x, y in self.trail],
                 "scene_info": state.get("scene_info"),
                 "objects": state.get("objects", []),
                 "body": body_description(),
@@ -147,12 +147,11 @@ class Robot3DDemo:
         """Keep the last six seconds of the walked path for the page."""
         if self.world is None:
             return
+        stamp = float(self.world.time)
         position = np.asarray(self.world.data.body("pelvis").xpos, dtype=np.float64)
-        point = [round(float(position[0]), 4), round(float(position[1]), 4)]
-        if not self.trail or math.hypot(point[0] - self.trail[-1][0], point[1] - self.trail[-1][1]) >= 0.015:
-            self.trail.append(point)
-            if len(self.trail) > 120:
-                self.trail = self.trail[-120:]
+        self.trail.append((stamp, float(position[0]), float(position[1])))
+        while self.trail and self.trail[0][0] < stamp - 6.0:
+            self.trail.pop(0)
 
     def _loop(self) -> None:
         if self.world is None or self.branch is None:

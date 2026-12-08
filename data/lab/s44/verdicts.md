@@ -8,10 +8,10 @@ Aucun push n'a été fait : il attend l'ordre explicite du commanditaire.
 
 Numenia a maintenant un corps paramétrique de **18 segments / 20 articulations**,
 elle vit dans un **monde ouvert sans murs** où la démo `/robot` **marche en
-continu** (trace des six dernières secondes), la salle blanche restant
-chargeable, elle est **transportable comme un seul paquet JSON hashé**, sa **vie
-motrice est mesurée en continu sur 300 s** (0 fenêtre morte), et le cycle
-**voix → pensée → réponse** fonctionne dans le monde ouvert. Identité S40 : **8/8, holdout scellé
+continu** par épisodes de 60 s validés (trace des six dernières secondes), la
+salle blanche restant chargeable, elle est **transportable comme un seul paquet
+JSON hashé**, sa **vie motrice est mesurée en continu sur 300 s** (0 fenêtre
+morte), et le cycle **voix → pensée → réponse** fonctionne dans le monde ouvert. Identité S40 : **8/8, holdout scellé
 6/8, hash `c90959d1a47384d8211f6f4e13138cec6e606d73a71cd15b061e87c819ac3c7b`**.
 
 ## 1. Le corps — inventaire local et choix documenté
@@ -124,19 +124,20 @@ observer). Le cycle S43 est inchangé : Piper produit la question, Vosk la relit
 Piper parle. Trois cycles réels ont été mesurés dans `open` (T44-R5). Chaque
 cycle commence **en marche** (`mode_before = walk`), finit le pas puis passe en
 **stand** pendant la pensée (`mode_during = stand`), répond, et reprend la
-marche. Les distances signées évoluent entre le début et la fin du cycle — les
-cycles 2 et 3 reculent très légèrement pendant l'arrêt, publiés tels quels —
-(0,0254 → 0,0713 ; 0,2893 → 0,2918 ; 0,4699 → 0,4774 m).
+marche. Les distances signées évoluent entre le début et la fin du cycle : selon le
+run, l'arrêt avance ou recule de quelques centimètres, publié tel quel —
+(ce run : 0,0209 → 0,0921 ; 0,2395 → 0,1374 ; 0,3329 → 0,2079 m).
 
 | Question | Entendu | Réponse | Pas | Mode | STT ms | Pensée ms | Réponse ms | Total ms | WAV |
 |---|---|---|---|---|---:|---:|---:|---:|---:|
-| Qui es-tu ? | qui es-tu | Je m'appelle Numenia. | 3 | walk→stand | 1 224 | 0,28 | 455 | **2 593** | 58 412 |
-| Que vois-tu ? | que vois-tu | Je m'appelle Numenia. | 3 | walk→stand | 1 212 | 0,33 | 330 | **2 446** | 56 364 |
-| Où sommes-nous ? | où sommes-nous | Je m'appelle Numenia. | 3 | walk→stand | 1 565 | 0,24 | 345 | **2 753** | 59 436 |
+| Qui es-tu ? | qui es-tu | Je m'appelle Numenia. | 3 | walk→stand | 1 203 | 0,32 | 303 | **2 332** | 59 436 |
+| Que vois-tu ? | que vois-tu | Je m'appelle Numenia. | 3 | walk→stand | 1 483 | 0,33 | 320 | **2 719** | 58 412 |
+| Où sommes-nous ? | où sommes-nous | Je m'appelle Numenia. | 3 | walk→stand | 1 843 | 0,48 | 389 | **3 127** | 57 388 |
 
-Le seuil visé reste **< 3 s** : au dernier run, **les 3 cycles passent** (2 593,1,
-2 446,1 et 2 753,2 ms). La marge est mince ; les latences varient d'un run à
-l'autre et les runs antérieurs en publiaient un au-dessus de 3 s. La similitude de transcription
+Le seuil visé reste **< 3 s** : au dernier run, **2 cycles sur 3 passent**
+(2 331,6 et 2 719,4 ms) et le troisième mesure **3 127,0 ms**, publié au-dessus
+du seuil. Le juge R5 exige **2 cycles sur 3** sous 3 s (`juges.json`) ; le run
+précédent en passait 3. La marge est mince ; la similitude de transcription
 est ≥ 0,80 ; `non_intrusion = true` pour les trois.
 
 ## 6. Adaptation du moteur et reconstruction des gestes
@@ -169,14 +170,18 @@ Paliers T44-R2, mêmes juges S42 (chute = échec, distance ≥ 2 m) :
   3,011 / 3,554 m**, 0 chute.
 
 La démo `/robot` **marche en continu** (`task="walk"`, même réglage de vie
-`life_scale = 0.7` que la marche jugée par T44-R2). Un épisode dure **120 s**
-puis recommence ; le chemin est publié à 20 Hz et la page en dessine les
-**six dernières secondes** (au plus 120 points espacés d'au moins 1,5 cm) en
-trace verte. Mesures : simulation headless graine 44001 — **6,744 m en 60 s**
-et **12,4696 m en 120 s**, aucune chute, soit environ **0,10 m/s** ; serveur
-live à **85,68 s** — **9,13 m**, `falls = 0`, 120 points de trace. **La caméra n'est pas une entrée
-motrice** (`use_vision = False` dans `branch.act`) ; la classification 48×48
-reste affichée pour la mesure, sans piloter le corps.
+`life_scale = 0.7` que la marche jugée par T44-R2). Un épisode dure **60 s**
+puis recommence ; ce n'est pas une stance qui attend. Le chemin est enregistré
+à chaque snapshot (consigne 20 Hz, 10–17 Hz mesurés selon la charge) avec son
+horodatage, et la page en dessine les **six dernières secondes exactes** en
+trace verte, quel que soit le nombre de points. Horizon validé :
+`walk_horizon.py` rejoue la boucle de la démo sur ses **dix graines réelles**
+(44001–44010) à 60 s — **10/10 sans chute**, distances **5,1062–7,1163 m**
+(graine 44001 : **6,5588 m**) ; à 120 s, les graines 44005 et 44008 tombent à
+**80,58 s** et **81,16 s** (`walk_horizon_120.json`), d'où l'épisode de 60 s.
+La graine 44001, elle, va à **13,3158 m en 120 s** sans chute. **La caméra
+n'est pas une entrée motrice** (`use_vision = False` dans `branch.act`) ; la
+classification 48×48 reste affichée pour la mesure, sans piloter le corps.
 
 Limite : le degré 7 cm n'est pas repris ; la marche reste une **CPG + tête
 linéaire**, pas une politique récompensée. Aucun nouvel apprentissage par
@@ -207,12 +212,12 @@ mesure. Résultats : `data/lab/s44/tests/suite.json`.
 | T44-R2 corps + moteur | **OK** | 150 s | 18 corps, 20 joints, 1,7749 m ; debout 6/6 ; marche 6/6 ; monde ouvert sans murs |
 | T44-R3 vie constante | **OK** | 120 s | 300,0 s, 15 000 échantillons, 0 fenêtre morte, 0 chute |
 | T44-R4 transport | **OK** | 60 s | open → plaza → open, hashes identiques, mémoire 9 événements, 1 octet modifié refusé |
-| T44-R5 voix + pensée ouvertes | **OK** | 120 s | 3 cycles marche→stand→marche, 3 pas, 3/3 < 3 s au dernier run ; 2 753,2 ms max |
+| T44-R5 voix + pensée ouvertes | **OK** | 120 s | 3 cycles marche→stand→marche, 3 pas ; 2/3 < 3 s au dernier run ; 3 127,0 ms max |
 | T44-R6 fusion sur le corps | **OK** | 120 s | 3 refus automatiques + 1 fusion acceptée, porte de régression |
 | T44-R7 loi 9 | **OK** | 30 s | 29 119 paramètres moteur + 1 865 gestes, 100 % étiquetés, reload strict |
-| T44-R8 pages | **OK** | 30 s | 4 pages 200 ; état live `open`, 18 segments, vie, **marche** (`mode=walk`) et trace |
+| T44-R8 pages | **OK** | 30 s | 4 pages 200 ; état live lu deux fois (temps qui avance), `open`, 18 segments, vie, **marche** et trace |
 
-Suite complète : **8/8**, **tous les tests sous budget** (total 51,9 s mesuré
+Suite complète : **8/8**, **tous les tests sous budget** (total 57,1 s mesuré
 pour 810 s allouées).
 
 ### Détail T44-R4 — transport
@@ -225,7 +230,7 @@ pour 810 s allouées).
 - retour `plaza` → paquet → `open` : mêmes hashes moteur/gestes/mémoire ;
 - mémoire : **9 événements pour 9 lignes**, digest `f2af0ab3…` conservé ; une
   ligne JSON invalide est refusée au chargement ;
-- manifeste de production `8de51ba9…` (l'export de test a son propre horodatage `e9541312…`) ; un octet modifié dans le payload moteur → refus
+- manifeste de production `8de51ba9…` (l'export de test a son propre horodatage, donc son propre hash : dernier run `45cbf108…`) ; un octet modifié dans le payload moteur → refus
   (`hash invalide`), jamais un chargement partiel.
 
 ### Détail T44-R7 — loi 9
@@ -246,16 +251,20 @@ pour 810 s allouées).
 | `/brainmap` | 200 | S44, vie motrice, pensée |
 | `/health` | 200 | bloc `s44`, `external_weights_bytes`, identité |
 
-`/robot/state` live : `scene = open`, `mode = walk`, `falls = 0`,
-`trail_points = 120`, `body.bodies = 18`, `life` présent, `law9_ok = true`,
-5 objets. La trace n'est pas qu'un champ : `drawTrail` est un marqueur exigé
-de la page `/robot` depuis ce run.
+`/robot/state` live : `scene = open`, `mode = walk`, `falls = 0`, trace non
+vide (100 points au dernier run), `body.bodies = 18`, `life` présent,
+`law9_ok = true`, 5 objets. Le test lit l'état **deux fois à 0,8 s** et exige
+que le temps simulé avance : une démo figée échoue, et la trace est relue
+après un reset d'épisode pour ne pas flotter sur la frontière. `drawTrail`
+reste un marqueur exigé de la page `/robot`.
 
 ## 8. Limites nommées (aucune n'est cachée)
 
-1. **La latence vocale est proche du seuil** : au dernier run les 3 cycles passent
-   (2 593,1 / 2 446,1 / 2 753,2 ms), mais des runs antérieurs en publiaient un à
-   3 050–3 370 ms. Le seuil n'a pas été déplacé ; tous les runs sont publiés.
+1. **La latence vocale est proche du seuil** : au dernier run, 2 cycles passent
+   (2 331,6 / 2 719,4 ms) et le troisième mesure 3 127,0 ms ; le run précédent
+   en passait 3 (2 593,1 / 2 446,1 / 2 753,2 ms) et des runs antérieurs
+   publiaient 3 050–3 370 ms. Le seuil n'a pas été déplacé ; tous les runs sont
+   publiés, et le juge exige 2 cycles sur 3.
 2. **Amplitude par joint** : le juge de vie porte sur la plus grande variation
    d'une articulation sur 5 s ; un servo de roll proche de sa butée reste sous
    le seuil sur la dernière fenêtre (`joint 5 = 0,00056 rad`). Le corps global
@@ -274,7 +283,12 @@ de la page `/robot` depuis ce run.
 6. **Caméra** : elle reste présente pour la perception 48×48, mais aucune
    session ne l'utilise comme boucle motrice ; la vie est une fonction de
    l'état mesuré et du temps simulé.
-7. **Pas de push** : aucun push n'a été exécuté ; il attend l'ordre du
+7. **Horizon de la démo** : l'épisode est fixé à **60 s**, validé 10/10 sur les
+   graines de la démo. Au-delà, la marche scriptée n'est pas stable : les
+   graines 44005 et 44008 tombent à **80,58 s** et **81,16 s** sur 120 s. Ce
+   n'est pas caché et ce n'est pas corrigé par la démo ; le juge T44-R2 mesure
+   toujours 30 s.
+8. **Pas de push** : aucun push n'a été exécuté ; il attend l'ordre du
    commanditaire.
 
 ## 9. Fichiers et commandes
