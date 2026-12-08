@@ -11,6 +11,7 @@ receives the last six seconds of the walked path.
 
 from __future__ import annotations
 
+import math
 import threading
 import time
 from pathlib import Path
@@ -77,6 +78,7 @@ class Robot3DDemo:
         self.falls = 0
         self.best_distance = 0.0
         self.trail: list[tuple[float, float, float]] = []
+        self.path: list[list[float]] = []
         self.current_seed: int | None = None
         self.scene = "open"
         self.mode = self.task
@@ -95,6 +97,7 @@ class Robot3DDemo:
         self.episode += 1
         self.prev_frame = None
         self.trail = []
+        self.path = []
         self.current_seed = DEMO_SEEDS[(self.episode - 1) % len(DEMO_SEEDS)]
         return HumanoidWorld(
             self.scene,
@@ -142,7 +145,14 @@ class Robot3DDemo:
                 "between_episodes": False,
                 "last_end": None,
                 "mode": self.mode,
-                "trail": [[round(x, 4), round(y, 4)] for _stamp, x, y in self.trail],
+                # Prune at read time too: a snapshot can sit between two
+                # recordings, and the page must never receive an older point.
+                "trail": [
+                    [round(x, 4), round(y, 4)]
+                    for stamp, x, y in self.trail
+                    if stamp >= float(self.world.time) - 6.0
+                ],
+                "path": [list(point) for point in self.path],
                 "scene_info": state.get("scene_info"),
                 "objects": state.get("objects", []),
                 "body": body_description(),
@@ -177,9 +187,14 @@ class Robot3DDemo:
             return
         stamp = float(self.world.time)
         position = np.asarray(self.world.data.body("pelvis").xpos, dtype=np.float64)
-        self.trail.append((stamp, float(position[0]), float(position[1])))
+        x, y = float(position[0]), float(position[1])
+        self.trail.append((stamp, x, y))
         while self.trail and self.trail[0][0] < stamp - 6.0:
             self.trail.pop(0)
+        if not self.path or math.hypot(x - self.path[-1][0], y - self.path[-1][1]) >= 0.10:
+            self.path.append([round(x, 4), round(y, 4)])
+            if len(self.path) > 600:
+                self.path = self.path[-600:]
 
     def _loop(self) -> None:
         if self.world is None or self.branch is None:

@@ -456,15 +456,26 @@ def test_r8() -> tuple[bool, dict]:
         # advances; a reset between reads is retried instead of skipping the
         # liveness check.
         reads: list[dict] = []
-        for _attempt in range(3):
+        confirmed = False
+        for _attempt in range(6):
             _status, text = http_get("/robot/state")
             reads.append(json.loads(text))
+            if reads[-1].get("between_episodes"):
+                # The demo freezes the previous state for 0.9 s between two
+                # episodes; that pause is not a dead thread.
+                time.sleep(0.5)
+                continue
             if len(reads) >= 2:
                 before, after = reads[-2], reads[-1]
-                if after.get("episode") == before.get("episode") and float(after.get("time", 0.0)) > float(before.get("time", 0.0)):
+                if (
+                    not before.get("between_episodes")
+                    and after.get("episode") == before.get("episode")
+                    and float(after.get("time", 0.0)) > float(before.get("time", 0.0))
+                ):
+                    confirmed = True
                     break
             time.sleep(0.8)
-        else:
+        if not confirmed:
             issues.append("démo figée : le temps simulé n'avance pas")
         state = reads[-1]
         if state.get("scene") != "open":
@@ -532,6 +543,8 @@ def main() -> None:
     if args.write:
         (RESULTS / "suite.json").write_text(json.dumps(suite, indent=2, ensure_ascii=False), encoding="utf-8")
     print(json.dumps({"all_ok": suite["all_ok"], "all_under_budget": suite["all_under_budget"], "results": {name: row["ok"] for name, row in suite["tests"].items()}}, ensure_ascii=False), flush=True)
+    # A published failure must also be visible to whatever runs the suite.
+    raise SystemExit(0 if suite["all_ok"] and suite["all_under_budget"] else 1)
 
 
 if __name__ == "__main__":
