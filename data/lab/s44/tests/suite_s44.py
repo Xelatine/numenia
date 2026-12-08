@@ -28,6 +28,7 @@ sys.path.insert(0, str(ROOT))
 from mycelia.core.chat import CoreEngine  # noqa: E402
 from mycelia.robot.floors import check_floors  # noqa: E402
 from mycelia.robot3d.branch import MotorVisionBranch  # noqa: E402
+from mycelia.robot3d.demo import DEMO_SEEDS  # noqa: E402
 from mycelia.robot3d.humanoid import body_description, scene_description  # noqa: E402
 from mycelia.robot3d.life import ActivityRecorder, LifeController  # noqa: E402
 from mycelia.robot3d.world import HumanoidWorld  # noqa: E402
@@ -450,11 +451,22 @@ def test_r8() -> tuple[bool, dict]:
         issues.append(f"/open/state : {error}")
     state = None
     try:
-        _status, text = http_get("/robot/state")
-        first = json.loads(text)
-        time.sleep(0.8)
-        _status, text = http_get("/robot/state")
-        state = json.loads(text)
+        # One sample cannot tell a running demo from a frozen thread.  Require
+        # two consecutive reads inside the same episode where simulated time
+        # advances; a reset between reads is retried instead of skipping the
+        # liveness check.
+        reads: list[dict] = []
+        for _attempt in range(3):
+            _status, text = http_get("/robot/state")
+            reads.append(json.loads(text))
+            if len(reads) >= 2:
+                before, after = reads[-2], reads[-1]
+                if after.get("episode") == before.get("episode") and float(after.get("time", 0.0)) > float(before.get("time", 0.0)):
+                    break
+            time.sleep(0.8)
+        else:
+            issues.append("démo figée : le temps simulé n'avance pas")
+        state = reads[-1]
         if state.get("scene") != "open":
             issues.append(f"scène live {state.get('scene')}")
         if (state.get("body") or {}).get("bodies") != 18:
@@ -463,11 +475,8 @@ def test_r8() -> tuple[bool, dict]:
             issues.append("vie live absente")
         if state.get("mode") != "walk":
             issues.append(f"démo live immobile ({state.get('mode')})")
-        # One sample cannot tell a running demo from a frozen thread: require
-        # simulated time to advance between two reads (a reset may change the
-        # episode and legitimately restart the clock).
-        if state.get("episode") == first.get("episode") and float(state.get("time", 0.0)) <= float(first.get("time", 0.0)):
-            issues.append("démo figée : le temps simulé n'avance pas")
+        if state.get("seed") not in DEMO_SEEDS:
+            issues.append(f"graine live non validée ({state.get('seed')})")
         if len(state.get("trail") or []) < 2:
             # The trail is reset with each episode; one short retry keeps the
             # reset boundary from failing an otherwise live demo.
@@ -482,7 +491,7 @@ def test_r8() -> tuple[bool, dict]:
         "issues": issues,
         "pages": pages,
         "open_session": {key: open_state.get(key) for key in ("scene", "body", "life")} if open_state else None,
-        "live": {key: state.get(key) for key in ("scene", "mode", "body", "life", "law9_ok", "falls", "time", "distance")} | {"trail_points": len(state.get("trail") or [])} if state else None,
+        "live": {key: state.get(key) for key in ("scene", "mode", "seed", "body", "life", "law9_ok", "falls", "time", "distance")} | {"trail_points": len(state.get("trail") or [])} if state else None,
     }
 
 

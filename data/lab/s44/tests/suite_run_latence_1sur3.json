@@ -1,0 +1,865 @@
+{
+  "session": "S44",
+  "tests": {
+    "T44-R1": {
+      "ok": true,
+      "budget_s": 180,
+      "wall_s": 4.91,
+      "under_budget": true,
+      "error": null,
+      "details": {
+        "at": "2026-12-08T18:04:21.860119+00:00",
+        "stage": "S44-suite-R1",
+        "restitution_passed": 8,
+        "restitution_questions": 8,
+        "restitution_floor_ok": true,
+        "holdout_passed": 6,
+        "holdout_questions": 8,
+        "holdout_hash_current": true,
+        "model_all_state_hash": "c90959d1a47384d8211f6f4e13138cec6e606d73a71cd15b061e87c819ac3c7b",
+        "text_parameters": 42099712,
+        "ok": true
+      }
+    },
+    "T44-R2": {
+      "ok": true,
+      "budget_s": 150,
+      "wall_s": 16.344,
+      "under_budget": true,
+      "error": null,
+      "details": {
+        "issues": [],
+        "body": {
+          "schema": "numenia.s44.body/1",
+          "bodies": 18,
+          "joints": 20,
+          "body_parts": [
+            "pelvis",
+            "abdomen",
+            "torso",
+            "chest",
+            "neck",
+            "head",
+            "upper_arm_l",
+            "forearm_l",
+            "hand_l",
+            "upper_arm_r",
+            "forearm_r",
+            "hand_r",
+            "thigh_l",
+            "shin_l",
+            "foot_l",
+            "thigh_r",
+            "shin_r",
+            "foot_r"
+          ],
+          "joint_names": [
+            "waist_pitch",
+            "waist_yaw",
+            "neck_pitch",
+            "neck_yaw",
+            "shoulder_pitch_l",
+            "shoulder_roll_l",
+            "elbow_pitch_l",
+            "shoulder_pitch_r",
+            "shoulder_roll_r",
+            "elbow_pitch_r",
+            "hip_yaw_l",
+            "hip_roll_l",
+            "hip_pitch_l",
+            "knee_pitch_l",
+            "ankle_pitch_l",
+            "hip_yaw_r",
+            "hip_roll_r",
+            "hip_pitch_r",
+            "knee_pitch_r",
+            "ankle_pitch_r"
+          ],
+          "height_m": 1.775,
+          "root_height_m": 0.82,
+          "head_ratio": 8.452,
+          "leg_length_m": 0.82,
+          "leg_ratio": 0.462,
+          "mass_kg": 57.0,
+          "actuators": 20,
+          "geometry": "MJCF paramétrique local : capsules, boîtes et sphères",
+          "external_weights": 0
+        },
+        "measured": {
+          "nbody": 18,
+          "njnt": 20,
+          "nu": 20,
+          "height_m": 1.7749786259538964,
+          "mass_kg": 57.0,
+          "scene": "open"
+        },
+        "scenes": {
+          "open": {
+            "name": "open",
+            "open_world": true,
+            "walls": false,
+            "objects": 5,
+            "ramp_angle_deg": 0.0,
+            "step_height_m": 0.0,
+            "box_mass_kg": 0.0,
+            "moving_ball": false,
+            "closed_room": false,
+            "room_half_m": 0.0,
+            "room_height_m": 0.0
+          },
+          "room": {
+            "name": "room",
+            "open_world": false,
+            "walls": true,
+            "objects": 0,
+            "ramp_angle_deg": 0.0,
+            "step_height_m": 0.0,
+            "box_mass_kg": 0.0,
+            "moving_ball": false,
+            "closed_room": true,
+            "room_half_m": 3.0,
+            "room_height_m": 2.8
+          }
+        },
+        "stand": [
+          {
+            "seed": 43030,
+            "height": 0.8178,
+            "fallen": false,
+            "seconds": 20.0
+          },
+          {
+            "seed": 43031,
+            "height": 0.8177,
+            "fallen": false,
+            "seconds": 20.0
+          },
+          {
+            "seed": 43032,
+            "height": 0.8177,
+            "fallen": false,
+            "seconds": 20.0
+          },
+          {
+            "seed": 43033,
+            "height": 0.8178,
+            "fallen": false,
+            "seconds": 20.0
+          },
+          {
+            "seed": 43034,
+            "height": 0.8286,
+            "fallen": false,
+            "seconds": 20.0
+          },
+          {
+            "seed": 43035,
+            "height": 0.8177,
+            "fallen": false,
+            "seconds": 20.0
+          }
+        ],
+        "walk": [
+          {
+            "seed": 43030,
+            "distance": 3.4239,
+            "fallen": false,
+            "seconds": 30.0
+          },
+          {
+            "seed": 43031,
+            "distance": 2.9014,
+            "fallen": false,
+            "seconds": 30.0
+          },
+          {
+            "seed": 43032,
+            "distance": 3.2381,
+            "fallen": false,
+            "seconds": 30.0
+          },
+          {
+            "seed": 43033,
+            "distance": 3.1381,
+            "fallen": false,
+            "seconds": 30.0
+          },
+          {
+            "seed": 43034,
+            "distance": 3.0114,
+            "fallen": false,
+            "seconds": 30.0
+          },
+          {
+            "seed": 43035,
+            "distance": 3.5538,
+            "fallen": false,
+            "seconds": 30.0
+          }
+        ],
+        "stand_passes": 6,
+        "walk_passes": 6,
+        "source": "CPG recalibrée (lean 0.62/0.88/0.34/0.24/1.2), tête linéaire conservée",
+        "limit": "le degré 7 cm n'est pas repris ; la marche est une CPG + tête linéaire, pas une politique récompensée"
+      }
+    },
+    "T44-R3": {
+      "ok": true,
+      "budget_s": 120,
+      "wall_s": 17.557,
+      "under_budget": true,
+      "error": null,
+      "details": {
+        "issues": [],
+        "activity": {
+          "window_s": 5.0,
+          "threshold_rad": 0.0015,
+          "samples": 15000,
+          "dead_windows": 0,
+          "worst_range_rad": 0.105132,
+          "worst_at_s": 1.26,
+          "last_joint_range_rad": [
+            0.022776,
+            0.043063,
+            0.051187,
+            0.044849,
+            0.001942,
+            0.000561,
+            0.012807,
+            0.080099,
+            0.033874,
+            0.041133,
+            0.01931,
+            0.004275,
+            0.023713,
+            0.039357,
+            0.052785,
+            0.019392,
+            0.006338,
+            0.03117,
+            0.016526,
+            0.040245
+          ]
+        },
+        "frozen_control": {
+          "window_s": 5.0,
+          "threshold_rad": 0.0015,
+          "samples": 300,
+          "dead_windows": 299,
+          "worst_range_rad": 0.0,
+          "worst_at_s": null,
+          "last_joint_range_rad": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "joints_below_threshold_last_window": [
+          5
+        ],
+        "limit": "le juge porte sur l'amplitude articulaire globale ; deux servos de roll proches de leur butée peuvent rester sous le seuil sur une fenêtre, limite publiée",
+        "sim_s": 300.0,
+        "height_m": 0.8177,
+        "fallen": false
+      }
+    },
+    "T44-R4": {
+      "ok": true,
+      "budget_s": 60,
+      "wall_s": 0.781,
+      "under_budget": true,
+      "error": null,
+      "details": {
+        "issues": [],
+        "manifest": {
+          "schema": "numenia.s44.package/1",
+          "path": "C:\\Users\\alexw\\AppData\\Local\\Temp\\s44-transport-kk18lcbo\\numenia-open.json",
+          "bytes": 274269,
+          "manifest_hash": "22bf9f5561bf188408ca957b5e1a1e7d4064007e44985546f843823c4cdf1331",
+          "hashes": {
+            "dialogue": "4ede7a987292e979e418f9534cbabebbb03b45d2995d10bb8a0141f0b36361ee",
+            "gestures": "14d2b9a0aa81ad30f4a06b0790ed200f11b4752034097ba526e88e470f4fe771",
+            "memory": "f2af0ab359e4bebb3edc0991afd436ce28561b6a852d1486dcf885995e278c0e",
+            "motor": "b87fc0c8da22ab65ed1daf7a31ade8563c1c3e68ea272f8e0607a799f77c5253"
+          },
+          "body": {
+            "bodies": 18,
+            "joints": 20,
+            "height_m": 1.775,
+            "root_height_m": 0.82,
+            "external_weights": 0
+          },
+          "identity": {
+            "s40_suite": "8/8",
+            "s40_holdout_sealed": "6/8",
+            "s40_hash": "c90959d1a47384d8211f6f4e13138cec6e606d73a71cd15b061e87c819ac3c7b"
+          }
+        },
+        "source": {
+          "branch": "88dd4927fd44f852ad1a1178dba2ecab52231ebadd42c25c37df7ff47c3ab618",
+          "gestures": "acc61a35c09241fcba03065d4f776f858fb688e7eb002de963e880648903757f",
+          "memory": "f2af0ab359e4bebb3edc0991afd436ce28561b6a852d1486dcf885995e278c0e",
+          "present": true
+        },
+        "plaza": {
+          "ok": true,
+          "target_scene": "plaza",
+          "body_compiled": {
+            "bodies": 18,
+            "joints": 20,
+            "actuators": 20,
+            "matches": true
+          },
+          "body_signature_matches_target": true,
+          "upright_after_1s": true,
+          "height_m": 0.8178,
+          "body": {
+            "schema": "numenia.s44.body/1",
+            "bodies": 18,
+            "joints": 20,
+            "height_m": 1.775
+          },
+          "memory_events": 9,
+          "memory_digest": "f2af0ab359e4bebb3edc0991afd436ce28561b6a852d1486dcf885995e278c0e",
+          "motor_hash": "88dd4927fd44f852ad1a1178dba2ecab52231ebadd42c25c37df7ff47c3ab618",
+          "gesture_hash": "acc61a35c09241fcba03065d4f776f858fb688e7eb002de963e880648903757f",
+          "manifest_hash": "22bf9f5561bf188408ca957b5e1a1e7d4064007e44985546f843823c4cdf1331",
+          "law9": {
+            "motor": true,
+            "gestures": true
+          }
+        },
+        "open": {
+          "ok": true,
+          "target_scene": "open",
+          "body_compiled": {
+            "bodies": 18,
+            "joints": 20,
+            "actuators": 20,
+            "matches": true
+          },
+          "body_signature_matches_target": true,
+          "upright_after_1s": true,
+          "height_m": 0.8178,
+          "body": {
+            "schema": "numenia.s44.body/1",
+            "bodies": 18,
+            "joints": 20,
+            "height_m": 1.775
+          },
+          "memory_events": 9,
+          "memory_digest": "f2af0ab359e4bebb3edc0991afd436ce28561b6a852d1486dcf885995e278c0e",
+          "motor_hash": "88dd4927fd44f852ad1a1178dba2ecab52231ebadd42c25c37df7ff47c3ab618",
+          "gesture_hash": "acc61a35c09241fcba03065d4f776f858fb688e7eb002de963e880648903757f",
+          "manifest_hash": "22bf9f5561bf188408ca957b5e1a1e7d4064007e44985546f843823c4cdf1331",
+          "law9": {
+            "motor": true,
+            "gestures": true
+          }
+        },
+        "return_hashes": {
+          "branch": "88dd4927fd44f852ad1a1178dba2ecab52231ebadd42c25c37df7ff47c3ab618",
+          "gestures": "acc61a35c09241fcba03065d4f776f858fb688e7eb002de963e880648903757f"
+        },
+        "tamper_refused": true,
+        "scenes": [
+          "open",
+          "plaza",
+          "room"
+        ]
+      }
+    },
+    "T44-R5": {
+      "ok": false,
+      "budget_s": 120,
+      "wall_s": 13.243,
+      "under_budget": true,
+      "error": null,
+      "details": {
+        "issues": [
+          "latence sous 3 s : 1/3"
+        ],
+        "rows": [
+          {
+            "question": "Qui es-tu ?",
+            "heard": "qui es-tu",
+            "similarity": 1.0,
+            "answer": "Je m'appelle Numenia.",
+            "route": "langue",
+            "source": "naissance : entraînement général (42087424 poids)",
+            "stt_ms": 1559.0,
+            "thought_ms": 0.28,
+            "answer_ms": 288.724,
+            "voice_ms": 81.9,
+            "total_ms": 2801.6,
+            "wav_bytes": 59436,
+            "steps": 3,
+            "non_intrusion": true,
+            "mode_before": "walk",
+            "mode_during": "stand",
+            "mode_after": "walk",
+            "walk_distance_before_m": 0.0618,
+            "walk_distance_after_m": 0.0533,
+            "scene": "open"
+          },
+          {
+            "question": "Que vois-tu ?",
+            "heard": "que vois-tu",
+            "similarity": 1.0,
+            "answer": "Je m'appelle Numenia.",
+            "route": "langue",
+            "source": "naissance : entraînement général (42087424 poids)",
+            "stt_ms": 1754.3,
+            "thought_ms": 0.377,
+            "answer_ms": 444.015,
+            "voice_ms": 59.9,
+            "total_ms": 3066.6,
+            "wav_bytes": 56876,
+            "steps": 3,
+            "non_intrusion": true,
+            "mode_before": "walk",
+            "mode_during": "stand",
+            "mode_after": "walk",
+            "walk_distance_before_m": 0.3643,
+            "walk_distance_after_m": 0.3545,
+            "scene": "open"
+          },
+          {
+            "question": "Où sommes-nous ?",
+            "heard": "où sommes-nous",
+            "similarity": 1.0,
+            "answer": "Je m'appelle Numenia.",
+            "route": "langue",
+            "source": "naissance : entraînement général (42087424 poids)",
+            "stt_ms": 1856.1,
+            "thought_ms": 0.286,
+            "answer_ms": 330.282,
+            "voice_ms": 55.0,
+            "total_ms": 3041.6,
+            "wav_bytes": 57900,
+            "steps": 3,
+            "non_intrusion": true,
+            "mode_before": "walk",
+            "mode_during": "stand",
+            "mode_after": "walk",
+            "walk_distance_before_m": 0.4269,
+            "walk_distance_after_m": 0.4284,
+            "scene": "open"
+          }
+        ],
+        "under_target": 1,
+        "target_ms": 3000,
+        "scene": "open"
+      }
+    },
+    "T44-R6": {
+      "ok": true,
+      "budget_s": 120,
+      "wall_s": 3.687,
+      "under_budget": true,
+      "error": null,
+      "details": {
+        "issues": [],
+        "results": {
+          "verdict_absent": {
+            "ok": true,
+            "gesture": "lever_bras",
+            "base_similarity": 0.6222,
+            "base_hash": "acc61a35c09241fcba03065d4f776f858fb688e7eb002de963e880648903757f",
+            "judge": "verdict requis ; base gelée ; pas de régression de similarité",
+            "refusals": [
+              {
+                "reason": "verdict_absent",
+                "applied": false
+              }
+            ],
+            "status": "refusee"
+          },
+          "base_modifiee": {
+            "ok": true,
+            "gesture": "lever_bras",
+            "base_similarity": 0.6222,
+            "base_hash": "acc61a35c09241fcba03065d4f776f858fb688e7eb002de963e880648903757f",
+            "judge": "verdict requis ; base gelée ; pas de régression de similarité",
+            "refusals": [
+              {
+                "reason": "base_modifiee",
+                "detected": true,
+                "applied": false
+              }
+            ],
+            "status": "refusee"
+          },
+          "regression": {
+            "ok": true,
+            "gesture": "lever_bras",
+            "base_similarity": 0.6222,
+            "base_hash": "acc61a35c09241fcba03065d4f776f858fb688e7eb002de963e880648903757f",
+            "judge": "verdict requis ; base gelée ; pas de régression de similarité",
+            "refusals": [
+              {
+                "reason": "regression",
+                "similarity_after": 0.3684,
+                "delta": -0.2538,
+                "refused": true,
+                "applied": false
+              }
+            ],
+            "status": "refusee"
+          },
+          "accept": {
+            "ok": true,
+            "gesture": "lever_bras",
+            "base_similarity": 0.6222,
+            "base_hash": "acc61a35c09241fcba03065d4f776f858fb688e7eb002de963e880648903757f",
+            "judge": "verdict requis ; base gelée ; pas de régression de similarité",
+            "refusals": [],
+            "status": "fusionnee",
+            "code": 9,
+            "similarity_after": 0.6233,
+            "applied": true,
+            "verdict": "oui"
+          }
+        },
+        "judge": {
+          "refusals_required": 3,
+          "acceptance_required": 1,
+          "regression_margin": 0.02,
+          "note": "verdict requis, base gelée, porte de régression testée sur le corps S44"
+        },
+        "scene": "room"
+      }
+    },
+    "T44-R7": {
+      "ok": true,
+      "budget_s": 30,
+      "wall_s": 0.042,
+      "under_budget": true,
+      "error": null,
+      "details": {
+        "issues": [],
+        "motor": {
+          "hash": "88dd4927fd44f852ad1a1178dba2ecab52231ebadd42c25c37df7ff47c3ab618",
+          "parameters": 29119,
+          "law9": {
+            "ok": true,
+            "parameters": 20,
+            "bad": [],
+            "unlabeled_values": 0,
+            "by_label": {
+              "corps S44 : 18 segments, 20 articulations, CPG de marche recalibrée sur le nouveau corps (lean, 6/6 graines 43030-43035, 30 s)": 29119
+            },
+            "events": 9,
+            "labels": {
+              "1": "naissance : branche moteur-vision S42",
+              "2": "se tenir debout en 3D, tête ARS (CPG nulle), sessions S42-P1",
+              "3": "marcher en 3D, CPG scriptée + tête ARS, sessions S42-P3/P4",
+              "4": "marcher en 3D, CPG scriptée seule retenue après rejet ARS 10 s, sessions S42-P3/P4",
+              "5": "franchir un degré de 7 cm en 3D, CPG + tête ARS, sessions S42-P5",
+              "6": "voir le mouvement, appris en simu S42",
+              "7": "voir le mouvement, appris en simu S42",
+              "8": "voir le mouvement, appris en simu S42",
+              "9": "voir le mouvement, appris en simu S42",
+              "10": "corps S44 : 18 segments, 20 articulations, CPG de marche recalibrée sur le nouveau corps (lean, 6/6 graines 43030-43035, 30 s)"
+            }
+          }
+        },
+        "gestures": {
+          "hash": "acc61a35c09241fcba03065d4f776f858fb688e7eb002de963e880648903757f",
+          "parameters": 1865,
+          "law9": {
+            "ok": true,
+            "parameters": 1865,
+            "tensors": 18,
+            "bad": [],
+            "unlabeled": 0,
+            "by_label": {
+              "naissance : branche des gestes S43": 21,
+              "geste lever le bras, appris par trajectoire de référence scriptée, session S44-T44-R2 nouveau corps 18 segments": 461,
+              "geste saluer, appris par trajectoire de référence scriptée, session S44-T44-R2 nouveau corps 18 segments": 461,
+              "geste pousser, appris par trajectoire de référence scriptée, session S44-T44-R2 nouveau corps 18 segments": 461,
+              "geste s'accroupir, appris par trajectoire de référence scriptée, session S44-T44-R2 nouveau corps 18 segments": 461
+            },
+            "events": 6,
+            "labels": {
+              "1": "naissance : branche des gestes S43",
+              "2": "geste lever le bras, appris par trajectoire de référence scriptée, session S44-T44-R2 nouveau corps 18 segments",
+              "3": "geste saluer, appris par trajectoire de référence scriptée, session S44-T44-R2 nouveau corps 18 segments",
+              "4": "geste pousser, appris par trajectoire de référence scriptée, session S44-T44-R2 nouveau corps 18 segments",
+              "5": "geste s'accroupir, appris par trajectoire de référence scriptée, session S44-T44-R2 nouveau corps 18 segments",
+              "6": "présence S44 : gestes reconstruits sur le corps 18 segments",
+              "8": "présence S43 transportée : vu le commanditaire, salle blanche"
+            }
+          }
+        },
+        "memory_events": 9,
+        "strict_reload": true
+      }
+    },
+    "T44-R8": {
+      "ok": true,
+      "budget_s": 30,
+      "wall_s": 2.731,
+      "under_budget": true,
+      "error": null,
+      "details": {
+        "issues": [],
+        "pages": {
+          "/robot": {
+            "status": 200,
+            "markers": {
+              "S44": true,
+              "monde ouvert": true,
+              "lifebox": true,
+              "id=\"world\"": true,
+              "function draw(s)": true,
+              "drawTrail": true
+            },
+            "bytes": 15353
+          },
+          "/salle": {
+            "status": 200,
+            "markers": {
+              "S44": true,
+              "salle blanche": true,
+              "chargeable": true
+            },
+            "bytes": 30496
+          },
+          "/brainmap": {
+            "status": 200,
+            "markers": {
+              "S44": true,
+              "vie motrice": true,
+              "pensée": true,
+              "id=\"eye\"": true,
+              "/open/state": true
+            },
+            "bytes": 11673
+          },
+          "/health": {
+            "status": 200,
+            "markers": {
+              "s44": true,
+              "external_weights_bytes": true,
+              "identity": true
+            },
+            "bytes": 26665
+          }
+        },
+        "open_session": {
+          "scene": "open",
+          "body": {
+            "actuators": 20,
+            "bodies": 18,
+            "body_parts": [
+              "pelvis",
+              "abdomen",
+              "torso",
+              "chest",
+              "neck",
+              "head",
+              "upper_arm_l",
+              "forearm_l",
+              "hand_l",
+              "upper_arm_r",
+              "forearm_r",
+              "hand_r",
+              "thigh_l",
+              "shin_l",
+              "foot_l",
+              "thigh_r",
+              "shin_r",
+              "foot_r"
+            ],
+            "external_weights": 0,
+            "geometry": "MJCF paramétrique local : capsules, boîtes et sphères",
+            "head_ratio": 8.452,
+            "height_m": 1.775,
+            "joint_names": [
+              "waist_pitch",
+              "waist_yaw",
+              "neck_pitch",
+              "neck_yaw",
+              "shoulder_pitch_l",
+              "shoulder_roll_l",
+              "elbow_pitch_l",
+              "shoulder_pitch_r",
+              "shoulder_roll_r",
+              "elbow_pitch_r",
+              "hip_yaw_l",
+              "hip_roll_l",
+              "hip_pitch_l",
+              "knee_pitch_l",
+              "ankle_pitch_l",
+              "hip_yaw_r",
+              "hip_roll_r",
+              "hip_pitch_r",
+              "knee_pitch_r",
+              "ankle_pitch_r"
+            ],
+            "joints": 20,
+            "leg_length_m": 0.82,
+            "leg_ratio": 0.462,
+            "mass_kg": 57.0,
+            "root_height_m": 0.82,
+            "schema": "numenia.s44.body/1"
+          },
+          "life": {
+            "dead_windows": 0,
+            "last_joint_range_rad": [
+              0.024431,
+              0.042724,
+              0.047688,
+              0.029889,
+              0.001769,
+              0.000451,
+              0.012098,
+              0.074993,
+              0.03065,
+              0.036498,
+              0.019087,
+              0.003981,
+              0.024458,
+              0.037991,
+              0.052291,
+              0.019373,
+              0.005855,
+              0.031091,
+              0.016405,
+              0.040489
+            ],
+            "mode": "stand",
+            "samples": 3470,
+            "scale": 0.7,
+            "sim_time_s": 69.4,
+            "threshold_rad": 0.0015,
+            "window_s": 5.0,
+            "worst_at_s": 2.16,
+            "worst_range_rad": 0.135602
+          }
+        },
+        "live": {
+          "scene": "open",
+          "mode": "walk",
+          "seed": 44002,
+          "body": {
+            "actuators": 20,
+            "bodies": 18,
+            "body_parts": [
+              "pelvis",
+              "abdomen",
+              "torso",
+              "chest",
+              "neck",
+              "head",
+              "upper_arm_l",
+              "forearm_l",
+              "hand_l",
+              "upper_arm_r",
+              "forearm_r",
+              "hand_r",
+              "thigh_l",
+              "shin_l",
+              "foot_l",
+              "thigh_r",
+              "shin_r",
+              "foot_r"
+            ],
+            "external_weights": 0,
+            "geometry": "MJCF paramétrique local : capsules, boîtes et sphères",
+            "head_ratio": 8.452,
+            "height_m": 1.775,
+            "joint_names": [
+              "waist_pitch",
+              "waist_yaw",
+              "neck_pitch",
+              "neck_yaw",
+              "shoulder_pitch_l",
+              "shoulder_roll_l",
+              "elbow_pitch_l",
+              "shoulder_pitch_r",
+              "shoulder_roll_r",
+              "elbow_pitch_r",
+              "hip_yaw_l",
+              "hip_roll_l",
+              "hip_pitch_l",
+              "knee_pitch_l",
+              "ankle_pitch_l",
+              "hip_yaw_r",
+              "hip_roll_r",
+              "hip_pitch_r",
+              "knee_pitch_r",
+              "ankle_pitch_r"
+            ],
+            "joints": 20,
+            "leg_length_m": 0.82,
+            "leg_ratio": 0.462,
+            "mass_kg": 57.0,
+            "root_height_m": 0.82,
+            "schema": "numenia.s44.body/1"
+          },
+          "life": {
+            "dead_windows": 0,
+            "last_joint_range_rad": [
+              0.089164,
+              0.038825,
+              0.06081,
+              0.036379,
+              0.187025,
+              0.017954,
+              0.044568,
+              0.273126,
+              0.021567,
+              0.046467,
+              0.054723,
+              0.039882,
+              0.35027,
+              0.625167,
+              0.265463,
+              0.071555,
+              0.04073,
+              0.429019,
+              0.523151,
+              0.34833
+            ],
+            "mode": "walk",
+            "samples": 3582,
+            "sim_time_s": 11.64,
+            "threshold_rad": 0.0015,
+            "window_s": 5.0,
+            "worst_at_s": 6.08,
+            "worst_range_rad": 0.656619
+          },
+          "law9_ok": true,
+          "falls": 0,
+          "time": 11.64,
+          "distance": 1.093,
+          "trail_points": 100
+        }
+      }
+    }
+  },
+  "started": "2026-12-08T19:04:16",
+  "budget_total_s": 810,
+  "all_ok": false,
+  "all_under_budget": true,
+  "finished": "2026-12-08T19:05:16"
+}

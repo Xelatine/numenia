@@ -27,6 +27,32 @@ ROOT = Path(__file__).resolve().parents[2]
 BRANCH = ROOT / "data" / "lab" / "s44" / "motor" / "branch_s44.pt"
 BRANCH_FALLBACK = ROOT / "data" / "lab" / "s42" / "motor" / "branch_s42.pt"
 
+LIFE_SCALE = 0.7
+# The demo cycles a fixed set of seeds validated for the 60 s episode.  This
+# is not a general validation: 44019, for instance, falls at 1.56 s in the
+# same loop, so the demo must not run arbitrary seeds.
+DEMO_SEEDS = tuple(range(44001, 44011))
+
+
+def measured_action(
+    branch: MotorVisionBranch,
+    world: HumanoidWorld,
+    life: LifeController,
+    *,
+    mode: str = "walk",
+    frame_pair: np.ndarray | None = None,
+) -> np.ndarray:
+    """One control step shared by the demo and walk_horizon.py.
+
+    The head camera feeds diagnosis and the brainmap, but it is not a motor
+    input in S44: no camera session may steer the body.  The same life overlay
+    is applied in both places so the published evidence cannot drift from the
+    demo.
+    """
+    observation = world.observe()
+    action = branch.act(observation, mode=mode, frame_pair=frame_pair, use_vision=False)
+    return life.apply(world, action, mode=mode, life_scale=LIFE_SCALE)
+
 
 class Robot3DDemo:
     def __init__(self, branch_path: str | Path | None = None, *, update_hz: float = 20.0, task: str = "walk") -> None:
@@ -51,7 +77,7 @@ class Robot3DDemo:
         self.falls = 0
         self.best_distance = 0.0
         self.trail: list[tuple[float, float, float]] = []
-        self.seed_base = 44000
+        self.current_seed: int | None = None
         self.scene = "open"
         self.mode = self.task
         self.world: HumanoidWorld | None = None
@@ -69,9 +95,10 @@ class Robot3DDemo:
         self.episode += 1
         self.prev_frame = None
         self.trail = []
+        self.current_seed = DEMO_SEEDS[(self.episode - 1) % len(DEMO_SEEDS)]
         return HumanoidWorld(
             self.scene,
-            seed=self.seed_base + self.episode,
+            seed=self.current_seed,
             max_seconds=60.0,
             task=self.task,
             vision=True,
@@ -109,6 +136,7 @@ class Robot3DDemo:
         state.update(
             {
                 "episode": self.episode,
+                "seed": self.current_seed,
                 "falls": self.falls,
                 "best_distance": round(self.best_distance, 4),
                 "between_episodes": False,
@@ -175,14 +203,9 @@ class Robot3DDemo:
                     if world.last_frame is None and getattr(world, "defer_vision", False):
                         world.ensure_vision()
                         world.last_frame = world.render_vision()
-                    observation = world.observe()
                     frame = world.last_frame
                     pair = self._frame_pair(frame)
-                    # The head camera feeds diagnosis and the brainmap, but it is
-                    # not a motor input in S44: no persistent camera session may
-                    # steer the body.  The measured walk is the same one tested.
-                    action = self.branch.act(observation, mode=self.mode, frame_pair=pair, use_vision=False)
-                    action = self.life.apply(world, action, mode=self.mode, life_scale=0.7)
+                    action = measured_action(self.branch, world, self.life, mode=self.mode, frame_pair=pair)
                     _, _, done, info = world.step(action)
                     self.activity.push(world.time, world.joints())
                     self.prev_frame = frame if frame is not None else self.prev_frame
@@ -237,6 +260,7 @@ class Robot3DDemo:
             "law9_ok": self.branch.validate_origins()["ok"] if self.branch else False,
             "skills": self.branch.skills if self.branch else [],
             "episode": self.episode,
+            "seed": self.current_seed,
             "falls": self.falls,
             "best_distance": round(self.best_distance, 4),
             "scene": self.scene,

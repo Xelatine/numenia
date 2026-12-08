@@ -16,20 +16,19 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT))
 
 from mycelia.robot3d.branch import MotorVisionBranch  # noqa: E402
+from mycelia.robot3d.demo import DEMO_SEEDS, measured_action  # noqa: E402
 from mycelia.robot3d.life import LifeController  # noqa: E402
 from mycelia.robot3d.world import HumanoidWorld  # noqa: E402
 
 LAB = ROOT / "data" / "lab" / "s44"
 MOTOR = LAB / "motor" / "branch_s44.pt"
 RESULTS = LAB / "tests" / "walk_horizon.json"
-DEMO_SEEDS = [44001 + index for index in range(10)]
 
 
 def run(seed: int, seconds: float, branch: MotorVisionBranch, life: LifeController) -> dict:
@@ -44,9 +43,7 @@ def run(seed: int, seconds: float, branch: MotorVisionBranch, life: LifeControll
     )
     fall_time = None
     while True:
-        observation = world.observe()
-        action = branch.act(observation, mode="walk", frame_pair=None, use_vision=False)
-        action = life.apply(world, action, mode="walk", life_scale=0.7)
+        action = measured_action(branch, world, life, mode="walk")
         _, _, done, _info = world.step(action)
         if world.fallen and fall_time is None:
             fall_time = round(float(world.time), 3)
@@ -74,9 +71,7 @@ def main() -> None:
     life = LifeController()
     rows = []
     for seed in seeds:
-        started = time.perf_counter()
         row = run(seed, args.seconds, branch, life)
-        row["wall_s"] = round(time.perf_counter() - started, 3)
         rows.append(row)
         print(json.dumps(row, ensure_ascii=False), flush=True)
     summary = {
