@@ -26,6 +26,7 @@ import mujoco.viewer
 import numpy as np
 
 from mycelia.robot3d.avatar import DEFAULT_VRM
+from mycelia.robot3d.balance import force_report
 from mycelia.robot3d.branch import MotorVisionBranch
 from mycelia.robot3d.demo import BRANCH, BRANCH_FALLBACK, DEMO_SEEDS, measured_action
 from mycelia.robot3d.humanoid import JOINT_NAMES, PART_ORDER, SCENES
@@ -115,6 +116,7 @@ class Puppet:
     ) -> None:
         self.branch_path = _resolve_branch(branch_path)
         self.branch = MotorVisionBranch.load(self.branch_path)
+        self.branch_stamp = self._branch_stamp()
         self.life = LifeController(seed=int(seed))
         self.scene = scene
         self.task = task if task in ("walk", "stand") else "walk"
@@ -203,6 +205,7 @@ class Puppet:
             "yaw": float(yaw),
             "fell": bool(self.world.fallen),
             "contacts": list(self.world.contacts),
+            "balance": force_report(self.world),
             "action_mean_abs": float(np.mean(np.abs(self.last_action))),
             "reward": float(self.world.total_reward),
             "avatar": self.world.avatar_name,
@@ -212,6 +215,36 @@ class Puppet:
             "parameters": self.parameter_count,
             "law9_ok": bool(self.law9.get("ok")),
             "joints": len(JOINT_NAMES),
+        }
+
+    def _branch_stamp(self) -> tuple[int, int]:
+        stat = self.branch_path.stat()
+        return (int(stat.st_mtime_ns), int(stat.st_size))
+
+    def branch_changed(self) -> bool:
+        try:
+            return self._branch_stamp() != self.branch_stamp
+        except OSError:
+            return False
+
+    def reload_branch(self) -> dict[str, Any]:
+        """Swap the motor brain while the body keeps running."""
+        branch = MotorVisionBranch.load(self.branch_path)
+        if branch.observation_size != self.world.observation_size:
+            raise ValueError(
+                f"observation {branch.observation_size} au lieu de {self.world.observation_size}"
+            )
+        if branch.action_size != self.world.action_size:
+            raise ValueError(f"action {branch.action_size} au lieu de {self.world.action_size}")
+        self.branch = branch
+        self.branch_hash = branch.state_hash()
+        self.parameter_count = branch.parameter_count()
+        self.law9 = branch.validate_origins()
+        self.branch_stamp = self._branch_stamp()
+        return {
+            "hash": self.branch_hash,
+            "parameters": self.parameter_count,
+            "law9_ok": bool(self.law9.get("ok")),
         }
 
 
@@ -403,7 +436,9 @@ class PuppetWindow:
         self.paused = False
         self.slow = False
         self.pending_reset = False
+        self.pending_branch = False
         self.quit = False
+        self._branch_gate = time.monotonic()
         self.finish_at: float | None = None
         self.stop_at = time.monotonic() + float(seconds) if seconds > 0 else None
         self.viewer = mujoco.viewer.launch_passive(
@@ -442,10 +477,23 @@ class PuppetWindow:
             self.overlay = not self.overlay
         elif key == glfw.KEY_F:
             self.follow = not self.follow
+        elif key == glfw.KEY_B:
+            self.pending_branch = True
         elif key == glfw.KEY_Q:
             self.quit = True
         elif key == glfw.KEY_ESCAPE:
             self.quit = True
+
+    def _reload_branch(self, reason: str) -> None:
+        try:
+            info = self.puppet.reload_branch()
+        except Exception as error:
+            self._log(f"cerveau non recharge ({reason}): {type(error).__name__}: {error}")
+            return
+        self._log(
+            f"cerveau recharge ({reason}) {info['hash'][:16]} params {info['parameters']} "
+            f"loi9 {info['law9_ok']}"
+        )
 
     def _set_follow_target(self, *, immediate: bool = False) -> None:
         if not self.follow:
@@ -475,16 +523,26 @@ class PuppetWindow:
         left_top = "NUMENIA - ROBOT HUMANOIDE S44"
         right_top = f"episode {state['episode']}  graine {state['seed']}"
         left_bottom = f"IA S44 tete+CPG+vie -> {state['joints']} articulations"
+        balance = state.get("balance") or {}
+        force_line = ""
+        if balance:
+            zmp = balance.get("zmp", [0.0, 0.0])
+            force_line = (
+                f"force L {balance['foot_left_n']:.0f} N  R {balance['foot_right_n']:.0f} N  "
+                f"poids {balance['weight_n']:.0f} N  ZMP {zmp[0]:+.2f} {zmp[1]:+.2f}  "
+                f"marge {balance['margin_m']:+.3f} m  bras {balance['arm_peak_nm']:.0f} "
+                f"jambe {balance['leg_peak_nm']:.0f} Nm"
+            )
         right_bottom = f"t {state['time']:.2f} s  d {state['distance']:.2f} m  chutes {state['falls']}  hauteur {state['height']:.2f} m"
         status = f"{mode}  contacts {contacts}  action|moy| {state['action_mean_abs']:.3f}  cap {state['yaw']:.0f} deg  vue {state['view']}"
         provenance = f"{state['avatar']}  {state['parameters']:,} params  R {state['reward']:.0f}  hash {state['branch_hash']}"
-        controls = "Espace pause  R reset  S ralenti  V squelette 3D  F suivi  Q quitter"
+        controls = "Espace pause  R reset  S ralenti  V squelette 3D  F suivi  B cerveau  Q quitter"
         if self.puppet.world.fallen:
             status += "  - nouvel episode dans un instant"
         return [
             (mujoco.mjtFontScale.mjFONTSCALE_150, mujoco.mjtGridPos.mjGRID_TOPLEFT, left_top, right_top),
             (mujoco.mjtFontScale.mjFONTSCALE_100, mujoco.mjtGridPos.mjGRID_TOPRIGHT, status, provenance),
-            (mujoco.mjtFontScale.mjFONTSCALE_100, mujoco.mjtGridPos.mjGRID_BOTTOMLEFT, left_bottom, ""),
+            (mujoco.mjtFontScale.mjFONTSCALE_100, mujoco.mjtGridPos.mjGRID_BOTTOMLEFT, left_bottom, force_line),
             (mujoco.mjtFontScale.mjFONTSCALE_100, mujoco.mjtGridPos.mjGRID_BOTTOMRIGHT, right_bottom, controls),
         ]
 
@@ -497,6 +555,13 @@ class PuppetWindow:
                 while viewer.is_running() and not self.quit:
                     started = time.perf_counter()
                     now = time.monotonic()
+                    if self.pending_branch:
+                        self.pending_branch = False
+                        self._reload_branch("manuel")
+                    if now - self._branch_gate >= 1.0:
+                        self._branch_gate = now
+                        if self.puppet.branch_changed():
+                            self._reload_branch("fichier")
                     if self.stop_at is not None and now >= self.stop_at:
                         break
                     if self.pending_reset:
@@ -590,8 +655,21 @@ def _self_test(puppet: Puppet, steps: int) -> dict[str, Any]:
             break
     values = np.asarray(actions, dtype=np.float64)
     state = puppet.status()
+    balance = state.get("balance") or {}
+    try:
+        reload_info = puppet.reload_branch()
+        reload_ok = True
+    except Exception as error:
+        reload_info = {"error": f"{type(error).__name__}: {error}"}
+        reload_ok = False
+    zmp = balance.get("zmp") or [float("nan"), float("nan")]
+    finite_balance = bool(
+        np.isfinite(balance.get("total_n", float("nan")))
+        and np.isfinite(balance.get("margin_m", float("nan")))
+        and all(np.isfinite(float(value)) for value in zmp)
+    )
     result = {
-        "ok": bool(np.isfinite(values).all() and values.size > 0),
+        "ok": bool(np.isfinite(values).all() and values.size > 0 and reload_ok and finite_balance),
         "steps": len(actions),
         "action_shape": list(values.shape),
         "action_std": float(np.std(values)),
@@ -608,6 +686,8 @@ def _self_test(puppet: Puppet, steps: int) -> dict[str, Any]:
         "branch": state["branch"],
         "parameters": state["parameters"],
         "law9_ok": state["law9_ok"],
+        "reload": reload_info,
+        "balance": balance,
     }
     return result
 
