@@ -383,10 +383,8 @@ class AvatarRig:
         self.name = str(meta["name"])
         self.bone_by_name = {bone["name"]: bone for bone in self.bones}
         self.mocap_ids: dict[str, int] = {}
-        # The S44 policy uses the waist/neck/hip yaw to balance.  On a human
-        # body those twists read as a sideways walk, so the default view keeps
-        # the sagittal component; Y shows the full AI pose.
-        self.sagittal = True
+        # The visible body follows all twenty AI joints.  No joint is filtered:
+        # the avatar is posed in 3D exactly like the physics body.
 
     @property
     def meshdir(self) -> str:
@@ -482,10 +480,7 @@ class AvatarRig:
                 translation = np.asarray(bone["pos"]) - np.asarray(self.bone_by_name[parent]["pos"])
             rotation = np.eye(3)
             for joint_name, axis in bone["joints"]:
-                angle = angles[joint_name]
-                if self.sagittal and joint_name in ("waist_yaw", "neck_yaw", "hip_yaw_l", "hip_yaw_r"):
-                    angle = 0.0
-                rotation = rotation @ _axis_rotation(axis, angle)
+                rotation = rotation @ _axis_rotation(axis, angles[joint_name])
             local = np.eye(4)
             local[:3, :3] = rotation
             local[:3, 3] = translation

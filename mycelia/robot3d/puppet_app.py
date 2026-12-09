@@ -3,7 +3,7 @@
 The twenty joint targets come from the frozen S44 controller stack (neural
 head + CPG + measured life overlay); MuJoCo owns the body, the contacts and
 the balance physics at 500 Hz.  The native viewer shows the model itself, a
-camera-side joint overlay and a live HUD.  No prerecorded animation is used:
+true 3D joint skeleton and a live HUD.  No prerecorded animation is used:
 the puppet is the measured simulation.
 """
 
@@ -28,7 +28,7 @@ import numpy as np
 from mycelia.robot3d.avatar import DEFAULT_VRM
 from mycelia.robot3d.branch import MotorVisionBranch
 from mycelia.robot3d.demo import BRANCH, BRANCH_FALLBACK, DEMO_SEEDS, measured_action
-from mycelia.robot3d.humanoid import JOINT_NAMES, SCENES
+from mycelia.robot3d.humanoid import JOINT_NAMES, PART_ORDER, SCENES
 from mycelia.robot3d.life import LifeController
 from mycelia.robot3d.world import HumanoidWorld
 
@@ -82,6 +82,7 @@ MANNEQUIN_PALETTE = {
 JOINT_COLOR = (1.0, 0.78, 0.20, 1.0)
 BONE_COLOR = (0.18, 0.48, 0.95, 0.55)
 TRAIL_COLOR = (0.20, 0.65, 1.0, 0.35)
+XRAY_ALPHA = 0.28
 
 
 def _paint_mannequin(model) -> None:
@@ -129,6 +130,10 @@ class Puppet:
         )
         if self.world.avatar is None:
             _paint_mannequin(self.world.model)
+        self.body_geoms = tuple(
+            (index, float(self.world.model.geom_rgba[index, 3]))
+            for index in _body_geom_ids(self.world)
+        )
         self.seed = int(seed)
         self.episode = 1
         self.episodes_done = 0
@@ -201,7 +206,7 @@ class Puppet:
             "action_mean_abs": float(np.mean(np.abs(self.last_action))),
             "reward": float(self.world.total_reward),
             "avatar": self.world.avatar_name,
-            "view": ("sagittale" if self.world.avatar.sagittal else "IA") if self.world.avatar else "mannequin",
+            "view": "3D" if self.world.avatar else "mannequin",
             "branch": self.branch_path.name,
             "branch_hash": self.branch_hash[:16],
             "parameters": self.parameter_count,
@@ -252,44 +257,38 @@ def _capsule(scene, start, end, radius: float, rgba) -> None:
     scene.ngeom += 1
 
 
-def _camera_position(camera) -> np.ndarray:
-    """Free-camera eye position from MuJoCo's lookat/azimuth/elevation."""
-    azimuth = math.radians(camera.azimuth)
-    elevation = math.radians(camera.elevation)
-    ce = math.cos(elevation)
-    return np.asarray(camera.lookat, dtype=np.float64) + camera.distance * np.asarray(
-        [-ce * math.cos(azimuth), -ce * math.sin(azimuth), -math.sin(elevation)],
-        dtype=np.float64,
+def _body_geom_ids(world) -> tuple[int, ...]:
+    """Geom ids of the body the window shows: the avatar or the mannequin."""
+    model = world.model
+    if world.avatar is not None:
+        return tuple(
+            index for index in range(model.ngeom)
+            if model.geom(index).name.startswith("av_geom_")
+        )
+    return tuple(
+        index for index in range(model.ngeom)
+        if model.body(int(model.geom_bodyid[index])).name in PART_ORDER
     )
 
 
-def _draw_scene(scene, puppet: "Puppet", camera, *, overlay: bool = True) -> None:
-    """Draw the camera-side skeleton on any MjvScene (window or snapshot)."""
+def _set_body_alpha(puppet: "Puppet", alpha: float) -> None:
+    """Translucent body while the skeleton is on, so the bones read in 3D."""
+    model = puppet.world.model
+    for geom_id, base in puppet.body_geoms:
+        model.geom_rgba[geom_id, 3] = base * alpha
+
+
+def _draw_scene(scene, puppet: "Puppet", *, overlay: bool = True) -> None:
+    """Draw the true 3D skeleton: joints at their anchors, bones between bodies."""
     if not overlay:
         return
     data = puppet.world.data
     model = puppet.world.model
-    eye = _camera_position(camera)
-
-    def toward_camera(point, distance: float = 0.11) -> np.ndarray:
-        point = np.asarray(point, dtype=np.float64)
-        direction = eye - point
-        length = float(np.linalg.norm(direction))
-        if length < 1e-6:
-            return point
-        return point + direction / length * distance
-
     for name in JOINT_NAMES:
         joint_id = model.joint(name).id
-        _sphere(scene, toward_camera(data.xanchor[joint_id]), 0.030, JOINT_COLOR)
+        _sphere(scene, data.xanchor[joint_id], 0.028, JOINT_COLOR)
     for left, right in BONES:
-        _capsule(
-            scene,
-            toward_camera(data.body(left).xpos),
-            toward_camera(data.body(right).xpos),
-            0.010,
-            BONE_COLOR,
-        )
+        _capsule(scene, data.body(left).xpos, data.body(right).xpos, 0.009, BONE_COLOR)
     for x, y in puppet.trail:
         _sphere(scene, (x, y, 0.018), 0.018, TRAIL_COLOR)
 
@@ -397,10 +396,6 @@ class PuppetWindow:
             self.slow = not self.slow
         elif key == glfw.KEY_V:
             self.overlay = not self.overlay
-        elif key == glfw.KEY_Y:
-            if self.puppet.world.avatar is not None:
-                self.puppet.world.avatar.sagittal = not self.puppet.world.avatar.sagittal
-                self._log(f"view {'sagittale' if self.puppet.world.avatar.sagittal else 'IA'}")
         elif key == glfw.KEY_F:
             self.follow = not self.follow
         elif key == glfw.KEY_Q:
@@ -419,9 +414,10 @@ class PuppetWindow:
             self.viewer.cam.lookat[:] = 0.88 * np.asarray(self.viewer.cam.lookat) + 0.12 * target
 
     def _draw_overlay(self) -> None:
+        _set_body_alpha(self.puppet, XRAY_ALPHA if self.overlay else 1.0)
         scene = self.viewer.user_scn
         scene.ngeom = 0
-        _draw_scene(scene, self.puppet, self.viewer.cam, overlay=self.overlay)
+        _draw_scene(scene, self.puppet, overlay=self.overlay)
 
     def _hud(self) -> list[tuple[Any, Any, str, str]]:
         state = self.puppet.status()
@@ -438,7 +434,7 @@ class PuppetWindow:
         right_bottom = f"t {state['time']:.2f} s  d {state['distance']:.2f} m  chutes {state['falls']}  hauteur {state['height']:.2f} m"
         status = f"{mode}  contacts {contacts}  action|moy| {state['action_mean_abs']:.3f}  cap {state['yaw']:.0f} deg  vue {state['view']}"
         provenance = f"{state['avatar']}  {state['parameters']:,} params  R {state['reward']:.0f}  hash {state['branch_hash']}"
-        controls = "Espace pause  R reset  S ralenti  V squelette  Y vue  F suivi  Q quitter"
+        controls = "Espace pause  R reset  S ralenti  V squelette 3D  F suivi  Q quitter"
         if self.puppet.world.fallen:
             status += "  - nouvel episode dans un instant"
         return [
@@ -533,7 +529,7 @@ def _snapshot(puppet: Puppet, path: Path, steps: int) -> dict[str, Any]:
         camera.azimuth = 135.0
         camera.elevation = -12.0
         renderer.update_scene(puppet.world.data, camera=camera)
-        _draw_scene(renderer.scene, puppet, camera, overlay=not puppet.world.avatar)
+        _draw_scene(renderer.scene, puppet, overlay=False)
         image = renderer.render()
         _write_png(path, image)
     finally:
