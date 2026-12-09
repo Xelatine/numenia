@@ -19,6 +19,7 @@ from typing import Any
 import mujoco
 import numpy as np
 
+from .avatar import AvatarRig
 from .humanoid import (
     ACTION_SCALE,
     AVATAR_JOINTS,
@@ -98,6 +99,7 @@ class HumanoidWorld:
         control_hz: int = CONTROL_HZ,
         physics_hz: int = PHYSICS_HZ,
         defer_vision: bool = False,
+        avatar_path: str | None = None,
     ) -> None:
         if scene not in SCENES:
             raise ValueError(f"scène inconnue : {scene}")
@@ -115,10 +117,15 @@ class HumanoidWorld:
         self.vision_every = max(1, int(vision_every))
         self.ball_collides = bool(ball_collides)
         self.ball_static = bool(ball_static)
+        self.avatar = AvatarRig.load(avatar_path) if avatar_path else None
+        self.avatar_name = self.avatar.name if self.avatar else "mannequin"
         self.model = mujoco.MjModel.from_xml_string(
-            build_xml(scene, ball_collides=ball_collides, ball_static=ball_static)
+            build_xml(scene, ball_collides=ball_collides, ball_static=ball_static, avatar=self.avatar)
         )
         self.data = mujoco.MjData(self.model)
+        if self.avatar is not None:
+            self.avatar.bind(self.model)
+            self.set_humanoid_visible(False)
         self.joint_ids = [self.model.joint(name).id for name in JOINT_NAMES]
         self.qpos_adr = np.array([self.model.jnt_qposadr[jid] for jid in self.joint_ids])
         self.dof_adr = np.array([self.model.jnt_dofadr[jid] for jid in self.joint_ids])
@@ -195,6 +202,9 @@ class HumanoidWorld:
             self.avatar_entered_at = None
             self.set_avatar(*AVATAR_START, yaw=math.pi, joints=np.zeros(len(AVATAR_JOINTS)))
         mujoco.mj_forward(self.model, self.data)
+        if self.avatar is not None:
+            self.avatar.pose(self.model, self.data)
+            mujoco.mj_forward(self.model, self.data)
         self.steps = 0
         self.time = 0.0
         self.total_reward = 0.0
@@ -384,8 +394,24 @@ class HumanoidWorld:
         for index, actuator_id in enumerate(self.act_ids):
             low, high = self.model.jnt_range[self.joint_ids[index]]
             self.data.ctrl[actuator_id] = float(np.clip(target[index], low, high))
+        # Heading stabiliser for the avatar view: the walk direction is +X.
+        # The policy is free to turn the root, but a human walks forward; a
+        # small yaw spring keeps the visible body facing the path without
+        # touching the twenty AI joints.  Other HumanoidWorld users keep the
+        # raw policy behaviour.
+        if self.avatar is not None:
+            quat = self.data.qpos[self.root_qpos + 3 : self.root_qpos + 7]
+            w, x, y, z = (float(v) for v in quat)
+            yaw = math.atan2(2.0 * (w * z + x * y), 1.0 - 2.0 * (y * y + z * z))
+            yaw = (yaw + math.pi) % (2.0 * math.pi) - math.pi
+            self.data.qfrc_applied[self.root_dof + 5] = -200.0 * yaw - 40.0 * float(self.data.qvel[self.root_dof + 5])
+        else:
+            self.data.qfrc_applied[self.root_dof + 5] = 0.0
         for _ in range(self.substeps):
             mujoco.mj_step(self.model, self.data)
+        if self.avatar is not None:
+            self.avatar.pose(self.model, self.data)
+            mujoco.mj_forward(self.model, self.data)
         self.steps += 1
         self.time = self.steps * self.control_dt
         self._observe_contacts()

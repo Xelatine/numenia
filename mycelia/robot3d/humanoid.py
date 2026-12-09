@@ -284,6 +284,7 @@ def build_xml(
     *,
     ball_collides: bool = False,
     ball_static: bool = False,
+    avatar: "AvatarRig | None" = None,
 ) -> str:
     """The whole model: neutral physics, our geometry, one head camera."""
     actuators = "\n    ".join(
@@ -297,8 +298,12 @@ def build_xml(
             for name in AVATAR_JOINTS
         )
     terrain = _scene_geoms(scene, ball_collides=ball_collides, ball_static=ball_static)
+    compiler = '<compiler angle="radian" autolimits="true" coordinate="local"'
+    if avatar is not None:
+        compiler += f' meshdir="{avatar.meshdir}" texturedir="{avatar.texturedir}"'
+    compiler += "/>"
     return f'''<mujoco model="numenia-s42-humanoid">
-  <compiler angle="radian" autolimits="true" coordinate="local"/>
+  {compiler}
   <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast" cone="elliptic" impratio="10" iterations="50"/>
   <size njmax="600" nconmax="240"/>
   <visual>
@@ -312,6 +317,7 @@ def build_xml(
     <texture name="grid" type="2d" builtin="checker" rgb1="0.42 0.46 0.44" rgb2="0.52 0.56 0.54" width="512" height="512"/>
     <material name="grid" texture="grid" texrepeat="10 10" reflectance="0.04"/>
     <material name="skin" rgba="0.7 0.75 0.8 1" specular="0.25" shininess="0.4"/>
+    {avatar.xml_assets() if avatar else ""}
   </asset>
   <worldbody>
     <light pos="2 -3 5" dir="-0.25 0.35 -1" ambient="0.25 0.25 0.25" diffuse="0.85 0.85 0.8" specular="0.25 0.25 0.25"/>
@@ -345,6 +351,7 @@ def build_xml(
       {_leg('l', -1.0)}
       {_leg('r', 1.0)}
     </body>
+    {avatar.xml_bodies() if avatar else ""}
   </worldbody>
   <actuator>
     {actuators}
