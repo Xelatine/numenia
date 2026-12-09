@@ -23,7 +23,7 @@ import mujoco
 import numpy as np
 
 DEFAULT_VRM = Path("G:/avatarnyra/models/avatar.vrm")
-CACHE_VERSION = 6
+CACHE_VERSION = 7
 CACHE_ROOT = Path(tempfile.gettempdir()) / "numenia_avatar_v1"
 PELVIS_HEIGHT = 0.82
 
@@ -224,7 +224,7 @@ def _generate(path: Path, cache: Path) -> dict[str, Any]:
     humanoid_visual = {bone: visual for visual, _parent, bone in VISUAL_BONES}
 
     # Base pose: the VRM is a T-pose.  Rotate each arm subtree around its
-    # shoulder so the arms hang 15 degrees outward: straight down puts the
+    # shoulder so the arms hang 20 degrees outward: straight down puts the
     # arm bones (y +-0.102) inside the chest (y +-0.125) and the hips
     # (y +-0.152), so the arms would pass through the body.
     base = {index: world[index].copy() for index in range(len(nodes))}
@@ -235,7 +235,7 @@ def _generate(path: Path, cache: Path) -> dict[str, Any]:
         for child in children[index]:
             yield from subtree(child)
 
-    for side, angle in (("left", math.radians(75.0)), ("right", -math.radians(75.0))):
+    for side, angle in (("left", math.radians(70.0)), ("right", -math.radians(70.0))):
         shoulder = humanoid[f"{side}UpperArm"]
         p = world[shoulder][:3, 3]
         rotation = _axis_rotation((0, 0, 1), angle)
