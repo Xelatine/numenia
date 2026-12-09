@@ -110,7 +110,7 @@ class Puppet:
         seed: int = DEMO_SEEDS[0],
         scene: str = "open",
         task: str = "walk",
-        max_seconds: float = 60.0,
+        max_seconds: float = 3600.0,
         branch_path: str | None = None,
         avatar_path: str | None = str(DEFAULT_VRM),
     ) -> None:
@@ -141,6 +141,8 @@ class Puppet:
         self.episodes_done = 0
         self.falls = 0
         self.last_action = np.zeros(len(JOINT_NAMES), dtype=np.float64)
+        self.push_force = 0.0
+        self.push_until = 0.0
         self.trail: list[tuple[float, float]] = []
         self._last_trail: tuple[float, float] | None = None
         self._record_trail()
@@ -162,6 +164,7 @@ class Puppet:
         self.episode += 1
         self.life = LifeController(seed=selected)
         self.world.reset(seed=selected)
+        self.push_until = 0.0
         self.trail = []
         self._last_trail = None
         self._record_trail()
@@ -178,6 +181,11 @@ class Puppet:
 
     def step(self) -> bool:
         """One AI control tick, then the physics; returns True at episode end."""
+        chest = self.world.model.body("chest").id
+        if self.world.time < self.push_until:
+            self.world.data.xfrc_applied[chest, 0] = self.push_force
+        else:
+            self.world.data.xfrc_applied[chest, 0] = 0.0
         action = measured_action(self.branch, self.world, self.life, mode=self.task)
         _, _, done, _ = self.world.step(action)
         self.last_action = action
@@ -188,6 +196,11 @@ class Puppet:
                 self.falls += 1
             return True
         return False
+
+    def push(self, force: float = 420.0, seconds: float = 0.4) -> None:
+        """Shove the chest forward: the walk may fall, then the app waits for R."""
+        self.push_force = float(force)
+        self.push_until = float(self.world.time) + float(seconds)
 
     def status(self) -> dict[str, Any]:
         position = np.asarray(self.world.data.body("pelvis").xpos, dtype=np.float64)
@@ -439,7 +452,7 @@ class PuppetWindow:
         self.pending_branch = False
         self.quit = False
         self._branch_gate = time.monotonic()
-        self.finish_at: float | None = None
+        self.finished = False
         self.stop_at = time.monotonic() + float(seconds) if seconds > 0 else None
         self.viewer = mujoco.viewer.launch_passive(
             puppet.world.model,
@@ -479,6 +492,9 @@ class PuppetWindow:
             self.follow = not self.follow
         elif key == glfw.KEY_B:
             self.pending_branch = True
+        elif key == glfw.KEY_T:
+            self.puppet.push()
+            self._log("poussee T")
         elif key == glfw.KEY_Q:
             self.quit = True
         elif key == glfw.KEY_ESCAPE:
@@ -515,8 +531,8 @@ class PuppetWindow:
         state = self.puppet.status()
         if self.paused:
             mode = "PAUSE"
-        elif self.puppet.world.fallen:
-            mode = "CHUTE"
+        elif self.finished:
+            mode = "CHUTE" if self.puppet.world.fallen else "FIN"
         else:
             mode = "MARCHE" if self.puppet.task == "walk" else "DEBOUT"
         contacts = "/".join("oui" if c else "non" for c in state["contacts"])
@@ -537,9 +553,9 @@ class PuppetWindow:
         right_bottom = f"t {state['time']:.2f} s  d {state['distance']:.2f} m  chutes {state['falls']}  hauteur {state['height']:.2f} m"
         status = f"{mode}  contacts {contacts}  action|moy| {state['action_mean_abs']:.3f}  cap {state['yaw']:.0f} deg  vue {state['view']}"
         provenance = f"{state['avatar']}  {state['parameters']:,} params  R {state['reward']:.0f}  hash {state['branch_hash']}"
-        controls = "Espace pause  R reset  S ralenti  V squelette 3D  F suivi  B cerveau  Q quitter"
-        if self.puppet.world.fallen:
-            status += "  - nouvel episode dans un instant"
+        controls = "Espace pause  R reset  S ralenti  V squelette 3D  F suivi  B cerveau  T pousser  Q quitter"
+        if self.finished:
+            status += "  - R pour relancer"
         return [
             (mujoco.mjtFontScale.mjFONTSCALE_150, mujoco.mjtGridPos.mjGRID_TOPLEFT, left_top, right_top),
             (mujoco.mjtFontScale.mjFONTSCALE_100, mujoco.mjtGridPos.mjGRID_TOPRIGHT, status, provenance),
@@ -567,21 +583,15 @@ class PuppetWindow:
                         break
                     if self.pending_reset:
                         self.pending_reset = False
-                        self.finish_at = None
+                        self.finished = False
                         self.puppet.reset()
                         last_report = 0.0
                         self._set_follow_target(immediate=True)
                         self._log("reset")
-                    if self.finish_at is not None and now >= self.finish_at:
-                        self.finish_at = None
-                        self.puppet.reset()
-                        last_report = 0.0
-                        self._set_follow_target(immediate=True)
-                        self._log("new episode")
-                    elif not self.paused and self.finish_at is None:
+                    if not self.paused and not self.finished:
                         if self.puppet.step():
-                            self.finish_at = now + 0.9
-                            self._log("episode done")
+                            self.finished = True
+                            self._log("episode fini - R pour relancer")
                     self._set_follow_target()
                     self._draw_overlay()
                     viewer.set_texts(self._hud())
