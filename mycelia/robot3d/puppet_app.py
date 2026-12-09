@@ -290,18 +290,24 @@ def _draw_avatar_skeleton(scene, data, avatar) -> None:
         parent = bone["parent"]
         if parent is not None and parent in positions and bone["name"] in positions:
             _capsule(scene, positions[parent], positions[bone["name"]], 0.014, BONE_COLOR)
-    # The VRM rig stops at the ankle.  The foot mesh reaches +0.155 m forward
-    # and -0.06 m down in the foot frame: draw the toe to complete the foot.
-    toe_local = np.asarray([0.155, 0.0, -0.06], dtype=np.float64)
+    # The VRM rig stops at the ankle.  The boot spans x -0.063..0.169 and
+    # z -0.111..0.02 around the ankle: draw the toe and the heel on the sole.
+    toe_local = np.asarray([0.160, 0.0, -0.085], dtype=np.float64)
+    heel_local = np.asarray([-0.060, 0.0, -0.085], dtype=np.float64)
     rotation = np.zeros(9)
     for side in ("l", "r"):
         name = f"foot_{side}"
         if name not in positions:
             continue
         mujoco.mju_quat2Mat(rotation, np.asarray(data.mocap_quat[avatar.mocap_ids[name]], dtype=np.float64))
-        toe = positions[name] + rotation.reshape(3, 3) @ toe_local
-        _capsule(scene, positions[name], toe, 0.012, BONE_COLOR)
+        foot = positions[name]
+        rot = rotation.reshape(3, 3)
+        toe = foot + rot @ toe_local
+        heel = foot + rot @ heel_local
+        _capsule(scene, foot, toe, 0.012, BONE_COLOR)
+        _capsule(scene, foot, heel, 0.012, BONE_COLOR)
         _sphere(scene, toe, 0.026, JOINT_COLOR)
+        _sphere(scene, heel, 0.020, JOINT_COLOR)
 
 
 def _draw_scene(scene, puppet: "Puppet", *, overlay: bool = True) -> None:
@@ -320,9 +326,13 @@ def _draw_scene(scene, puppet: "Puppet", *, overlay: bool = True) -> None:
             _capsule(scene, data.body(left).xpos, data.body(right).xpos, 0.010, BONE_COLOR)
         for side in ("l", "r"):
             foot = data.body(f"foot_{side}")
-            toe = np.asarray(foot.xpos) + np.asarray(foot.xmat).reshape(3, 3) @ np.asarray([0.17, 0.0, -0.03])
+            rot = np.asarray(foot.xmat).reshape(3, 3)
+            toe = np.asarray(foot.xpos) + rot @ np.asarray([0.17, 0.0, -0.03])
+            heel = np.asarray(foot.xpos) + rot @ np.asarray([-0.09, 0.0, -0.03])
             _capsule(scene, foot.xpos, toe, 0.010, BONE_COLOR)
+            _capsule(scene, foot.xpos, heel, 0.010, BONE_COLOR)
             _sphere(scene, toe, 0.024, JOINT_COLOR)
+            _sphere(scene, heel, 0.018, JOINT_COLOR)
     for x, y in puppet.trail:
         _sphere(scene, (x, y, 0.018), 0.018, TRAIL_COLOR)
 
