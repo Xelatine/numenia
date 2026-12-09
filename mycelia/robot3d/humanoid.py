@@ -51,13 +51,13 @@ JOINT_SPECS = [
     ("elbow_pitch_r", "0 1 0", (-2.20, 0.05), 55.0, 5.5, 32.0),
     ("hip_yaw_l", "0 0 1", (-0.50, 0.50), 240.0, 24.0, 150.0),
     ("hip_roll_l", "1 0 0", (-0.40, 0.40), 320.0, 32.0, 170.0),
-    ("hip_pitch_l", "0 1 0", (-1.20, 0.65), 420.0, 42.0, 190.0),
-    ("knee_pitch_l", "0 1 0", (0.00, 2.20), 380.0, 38.0, 210.0),
+    ("hip_pitch_l", "0 1 0", (-0.85, 0.50), 420.0, 42.0, 190.0),
+    ("knee_pitch_l", "0 1 0", (0.00, 1.75), 380.0, 38.0, 210.0),
     ("ankle_pitch_l", "0 1 0", (-0.65, 0.65), 180.0, 18.0, 110.0),
     ("hip_yaw_r", "0 0 1", (-0.50, 0.50), 240.0, 24.0, 150.0),
     ("hip_roll_r", "1 0 0", (-0.40, 0.40), 320.0, 32.0, 170.0),
-    ("hip_pitch_r", "0 1 0", (-1.20, 0.65), 420.0, 42.0, 190.0),
-    ("knee_pitch_r", "0 1 0", (0.00, 2.20), 380.0, 38.0, 210.0),
+    ("hip_pitch_r", "0 1 0", (-0.85, 0.50), 420.0, 42.0, 190.0),
+    ("knee_pitch_r", "0 1 0", (0.00, 1.75), 380.0, 38.0, 210.0),
     ("ankle_pitch_r", "0 1 0", (-0.65, 0.65), 180.0, 18.0, 110.0),
 ]
 JOINT_NAMES = [spec[0] for spec in JOINT_SPECS]
@@ -111,14 +111,19 @@ def _actuator(name: str, kp: float, kv: float, force: float) -> str:
     )
 
 
+def _range(name: str) -> str:
+    low, high = next(spec[2] for spec in JOINT_SPECS if spec[0] == name)
+    return f"{low:.2f} {high:.2f}"
+
+
 def _arm(side: str, sign: float) -> str:
     return f'''
       <body name="upper_arm_{side}" pos="{0.205 * sign} 0 0.30">
-        <joint name="shoulder_pitch_{side}" axis="0 1 0" range="-2.00 1.10"/>
-        <joint name="shoulder_roll_{side}" axis="1 0 0" range="{'-1.30 0.45' if side == 'l' else '-0.45 1.30'}"/>
+        <joint name="shoulder_pitch_{side}" axis="0 1 0" range="{_range(f'shoulder_pitch_{side}')}"/>
+        <joint name="shoulder_roll_{side}" axis="1 0 0" range="{_range(f'shoulder_roll_{side}')}"/>
         {_geom(f'upper_arm_{side}', 'capsule', '0.045 0.095', '0 0 -0.14', 2.0, PART_COLOURS[f'upper_arm_{side}'])}
         <body name="forearm_{side}" pos="0 0 -0.28">
-          <joint name="elbow_pitch_{side}" axis="0 1 0" range="-2.20 0.05"/>
+          <joint name="elbow_pitch_{side}" axis="0 1 0" range="{_range(f'elbow_pitch_{side}')}"/>
           {_geom(f'forearm_{side}', 'capsule', '0.040 0.090', '0 0 -0.13', 1.5, PART_COLOURS[f'forearm_{side}'])}
           <body name="hand_{side}" pos="0 0 -0.25">
             {_geom(f'hand_{side}', 'box', '0.035 0.022 0.055', '0 0 -0.02', 0.4, PART_COLOURS[f'hand_{side}'])}
@@ -130,15 +135,15 @@ def _arm(side: str, sign: float) -> str:
 def _leg(side: str, sign: float) -> str:
     return f'''
       <body name="thigh_{side}" pos="{0.11 * sign} 0 -0.02">
-        <joint name="hip_yaw_{side}" axis="0 0 1" range="-0.50 0.50"/>
-        <joint name="hip_roll_{side}" axis="1 0 0" range="-0.40 0.40"/>
-        <joint name="hip_pitch_{side}" axis="0 1 0" range="-1.20 0.65"/>
+        <joint name="hip_yaw_{side}" axis="0 0 1" range="{_range(f'hip_yaw_{side}')}"/>
+        <joint name="hip_roll_{side}" axis="1 0 0" range="{_range(f'hip_roll_{side}')}"/>
+        <joint name="hip_pitch_{side}" axis="0 1 0" range="{_range(f'hip_pitch_{side}')}"/>
         {_geom(f'thigh_{side}', 'capsule', '0.070 0.120', '0 0 -0.19', 5.0, PART_COLOURS[f'thigh_{side}'])}
         <body name="shin_{side}" pos="0 0 -0.38">
-          <joint name="knee_pitch_{side}" axis="0 1 0" range="0.00 2.20"/>
+          <joint name="knee_pitch_{side}" axis="0 1 0" range="{_range(f'knee_pitch_{side}')}"/>
           {_geom(f'shin_{side}', 'capsule', '0.055 0.125', '0 0 -0.18', 3.5, PART_COLOURS[f'shin_{side}'])}
           <body name="foot_{side}" pos="0 0 -0.36">
-            <joint name="ankle_pitch_{side}" axis="0 1 0" range="-0.65 0.65"/>
+            <joint name="ankle_pitch_{side}" axis="0 1 0" range="{_range(f'ankle_pitch_{side}')}"/>
             {_geom(f'foot_{side}', 'box', '0.130 0.050 0.030', '0.04 0 -0.03', 1.2, PART_COLOURS[f'foot_{side}'])}
           </body>
         </body>

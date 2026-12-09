@@ -409,12 +409,7 @@ class HumanoidWorld:
             self.data.qfrc_applied[self.root_dof + 5] = 0.0
         for _ in range(self.substeps):
             mujoco.mj_step(self.model, self.data)
-        if self.avatar is not None:
-            self.avatar.pose(self.model, self.data)
-            mujoco.mj_forward(self.model, self.data)
-        self.steps += 1
-        self.time = self.steps * self.control_dt
-        self._observe_contacts()
+        self._refresh_after_physics(1)
         rotation, position = self._root_frame()
         height = float(position[2]) - terrain_height(self.scene, float(position[0]))
         upright = float(rotation[2, 2])
@@ -444,6 +439,28 @@ class HumanoidWorld:
             "box_pushed": self.box_pushed,
         }
         return self.observe(), float(reward), done, info
+
+    def _refresh_after_physics(self, steps_add: int) -> None:
+        """Pose the avatar, advance the clock and read the contacts."""
+        if self.avatar is not None:
+            self.avatar.pose(self.model, self.data)
+            mujoco.mj_forward(self.model, self.data)
+        self.steps += int(steps_add)
+        self.time = self.steps * self.control_dt
+        self._observe_contacts()
+
+    def settle(self, seconds: float = 1.2) -> None:
+        """Let gravity lay the fallen body on the floor before the freeze."""
+        if not self.fallen:
+            return
+        for index, actuator_id in enumerate(self.act_ids):
+            self.data.ctrl[actuator_id] = float(self.stance[index])
+        count = max(1, int(round(seconds / float(self.model.opt.timestep))))
+        for _ in range(count):
+            mujoco.mj_step(self.model, self.data)
+        self._refresh_after_physics(max(1, int(round(seconds / self.control_dt))))
+        position = np.asarray(self.data.body("pelvis").xpos, dtype=np.float64)
+        self.distance = float(position[0]) - self.start_x
 
     def _reward(self, action: np.ndarray, velocity: float, height: float, upright: float) -> float:
         alive = 0.0 if self.fallen else 1.0

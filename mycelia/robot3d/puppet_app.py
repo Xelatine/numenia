@@ -188,6 +188,8 @@ class Puppet:
             self.world.data.xfrc_applied[chest, 0] = 0.0
         action = measured_action(self.branch, self.world, self.life, mode=self.task)
         _, _, done, _ = self.world.step(action)
+        if done and self.world.fallen:
+            self.world.settle()
         self.last_action = action
         self._record_trail()
         if done:
@@ -197,7 +199,7 @@ class Puppet:
             return True
         return False
 
-    def push(self, force: float = 420.0, seconds: float = 0.4) -> None:
+    def push(self, force: float = 200.0, seconds: float = 0.3) -> None:
         """Shove the chest forward: the walk may fall, then the app waits for R."""
         self.push_force = float(force)
         self.push_until = float(self.world.time) + float(seconds)
