@@ -80,9 +80,9 @@ MANNEQUIN_PALETTE = {
 }
 
 JOINT_COLOR = (1.0, 0.78, 0.20, 1.0)
-BONE_COLOR = (0.18, 0.48, 0.95, 0.55)
+BONE_COLOR = (0.20, 0.55, 1.0, 0.95)
 TRAIL_COLOR = (0.20, 0.65, 1.0, 0.35)
-XRAY_ALPHA = 0.28
+XRAY_ALPHA = 0.20
 
 
 def _paint_mannequin(model) -> None:
@@ -278,17 +278,34 @@ def _set_body_alpha(puppet: "Puppet", alpha: float) -> None:
         model.geom_rgba[geom_id, 3] = base * alpha
 
 
+def _draw_avatar_skeleton(scene, data, avatar) -> None:
+    """Skeleton of the visible body: the VRM bones, not the physics body."""
+    positions = {
+        name: np.asarray(data.mocap_pos[mocap_id], dtype=np.float64)
+        for name, mocap_id in avatar.mocap_ids.items()
+    }
+    for point in positions.values():
+        _sphere(scene, point, 0.038, JOINT_COLOR)
+    for bone in avatar.bones:
+        parent = bone["parent"]
+        if parent is not None and parent in positions and bone["name"] in positions:
+            _capsule(scene, positions[parent], positions[bone["name"]], 0.014, BONE_COLOR)
+
+
 def _draw_scene(scene, puppet: "Puppet", *, overlay: bool = True) -> None:
-    """Draw the true 3D skeleton: joints at their anchors, bones between bodies."""
+    """Draw the 3D skeleton of the body that is visible, in its own rig."""
     if not overlay:
         return
     data = puppet.world.data
     model = puppet.world.model
-    for name in JOINT_NAMES:
-        joint_id = model.joint(name).id
-        _sphere(scene, data.xanchor[joint_id], 0.028, JOINT_COLOR)
-    for left, right in BONES:
-        _capsule(scene, data.body(left).xpos, data.body(right).xpos, 0.009, BONE_COLOR)
+    if puppet.world.avatar is not None:
+        _draw_avatar_skeleton(scene, data, puppet.world.avatar)
+    else:
+        for name in JOINT_NAMES:
+            joint_id = model.joint(name).id
+            _sphere(scene, data.xanchor[joint_id], 0.028, JOINT_COLOR)
+        for left, right in BONES:
+            _capsule(scene, data.body(left).xpos, data.body(right).xpos, 0.010, BONE_COLOR)
     for x, y in puppet.trail:
         _sphere(scene, (x, y, 0.018), 0.018, TRAIL_COLOR)
 
