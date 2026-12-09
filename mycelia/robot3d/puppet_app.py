@@ -527,10 +527,11 @@ class PuppetWindow:
         force_line = ""
         if balance:
             zmp = balance.get("zmp", [0.0, 0.0])
+            support = "oui" if balance.get("supported") else "non"
             force_line = (
-                f"force L {balance['foot_left_n']:.0f} N  R {balance['foot_right_n']:.0f} N  "
+                f"force L {balance['foot_left_n']:.0f} R {balance['foot_right_n']:.0f} N  "
                 f"poids {balance['weight_n']:.0f} N  ZMP {zmp[0]:+.2f} {zmp[1]:+.2f}  "
-                f"marge {balance['margin_m']:+.3f} m  bras {balance['arm_peak_nm']:.0f} "
+                f"marge {balance['margin_m']:+.3f} m  appui {support}  "
                 f"jambe {balance['leg_peak_nm']:.0f} Nm"
             )
         right_bottom = f"t {state['time']:.2f} s  d {state['distance']:.2f} m  chutes {state['falls']}  hauteur {state['height']:.2f} m"
