@@ -1,0 +1,71 @@
+{
+ "session": "S45",
+ "posed_at": "2026-12-10",
+ "principle": "les juges, graines et budgets sont posés avant la mesure ; un échec est publié, jamais arrondi",
+ "identity_s40": {
+  "suite": "8/8",
+  "holdout_sealed": "6/8",
+  "hash": "c90959d1a47384d8211f6f4e13138cec6e606d73a71cd15b061e87c819ac3c7b",
+  "holdout_file": "identity_eval_holdout_s40.json",
+  "holdout_read": false
+ },
+ "P7": {
+  "label": "se relever depuis une vraie chute",
+  "judge_search": "hauteur pelvis > 0.75 m et upright > 0.90 pendant la dernière 1,0 s",
+  "judge_mission": "debout >= 5 s après le relèvement",
+  "precondition_note": "le juge de recherche à 1,0 s est une précondition ; le juge 5 s de la mission n'a jamais été atteint, donc il n'a pas eu à être évalué",
+  "episodes": 400,
+  "seed": 45001,
+  "fall_seed": 44019,
+  "start": "pose mesurée après la chute de la marche S44 graine 44019, settle 1,2 s ; pelvis z=0,266 m, up=-0,071",
+  "budget_s": 90
+ },
+ "P5": {
+  "judge": "identique S42 : 1,9 m en 30 s, pas de chute",
+  "scene": "step",
+  "seeds": [43040, 43041, 43042, 43043, 43044, 43045],
+  "mode": "step",
+  "seconds": 30.0,
+  "threshold_m": 1.9
+ },
+ "slope": {
+  "angle_deg": 8,
+  "judge": "1,0 m en 30 s, pas de chute",
+  "reference_seeds": [41504, 41505, 41506, 41507],
+  "fresh_seeds": [43104, 43105, 43106, 43107],
+  "seconds": 30.0,
+  "threshold_m": 1.0
+ },
+ "A4": {
+  "judge": "S43 : similarité >= 0,75, amplitude 0,60-1,45, corrélation >= 0,70, ordre, pas de chute ; S45 ajoute stable_at_end (hauteur >= 0,70 m, upright >= 0,85, pas de chute à la fin)",
+  "target": "4/4",
+  "gestures": ["lever_bras", "saluer", "pousser", "s_accroupir"]
+ },
+ "B1": {
+  "judge_live": "S43 : occupation >= 0,01 et mouvement >= 2,5",
+  "classes": ["vide", "present", "mouvement"],
+  "before": "classe live = argmax du classifieur appris ; 12/12 mouvement sur l'avatar statique",
+  "after": "classe live = juge S43 ; probabilités apprises affichées en diagnostic"
+ },
+ "B2": {
+  "before": {"vision_values": 2304, "vision_json_bytes": 11414, "session_hz": 25},
+  "after": {"vision_values": 576, "vision_json_bytes": 2863, "session_hz": 10, "vision_size": 24},
+  "judge": "discrimination vide/présent/mobile : 12/12 statique présent, 11/12 mobile, 20/20 monde ouvert"
+ },
+ "C4": {
+  "judge": "racine <= ROOM_HALF - ROOM_WALL - demi-torse - 0,02 ; racine + demi-torse < face interne 2,94 m",
+  "old_limit_m": 2.65,
+  "new_limit_m": 2.58,
+  "wall_inner_m": 2.94
+ },
+ "C5": {
+  "judge": "même juge S43 que les gestes",
+  "capture": "boucle fermée sur l'avatar mesuré, 120 ticks = 2,4 s, pas une fonction du temps",
+  "target_similarity": 0.75
+ },
+ "T44_V": {
+  "sessions_s": 300,
+  "no_dead_window_s": 5,
+  "source": "juge S44 T44-R3, réappliqué tel quel"
+ }
+}

@@ -1,0 +1,135 @@
+{
+ "session": "S45",
+ "generated": "2026-12-10",
+ "identity": {
+  "hash": "c90959d1a47384d8211f6f4e13138cec6e606d73a71cd15b061e87c819ac3c7b",
+  "restitution": "8/8",
+  "holdout": "6/8",
+  "holdout_sealed": true
+ },
+ "rules": {
+  "external_weights_bytes": 0,
+  "system_prompt": false,
+  "push": "aucun push sans ordre explicite"
+ },
+ "debts": [
+  {
+   "id": "A1",
+   "debt": "P7 relèvement autonome : le corps ne se relève pas sans R ; R est une nécessité de survie",
+   "status": "non corrigé — négatif publié",
+   "proof": "data/lab/s45/motor/getup_search.json : 400 épisodes, graine 45001, 69,6 s ; meilleur score 0,03359 ; z final 0,104 m, upright 0,005 ; max z 0,264 m (jamais au-dessus de la pose de départ 0,266 m)",
+   "reason": "le juge de recherche (debout 1,0 s) n'est jamais atteint ; le juge 5 s de la mission n'a donc pas été évalué. Le corps de 57 kg et les bras 55/32 Nm ne se relèvent pas depuis la chute réelle 44019 ; R reste le bouton de survie"
+  },
+  {
+   "id": "A2",
+   "debt": "P5 0/6 par blocage du torse",
+   "status": "diagnostic corrigé — compétence non acquise (0/6)",
+   "proof": "data/lab/s45/tests/a2_a3_before.json : 0 contact torse-jambe sur les deux sondes (step 43040 et slope 43104) ; hanche -0,393 rad, genou 0,756 rad, waist 0,183 rad ; chute à 2,2 s, -0,7805 m",
+   "reason": "la mesure contredit « le torse bloque » ; la géométrie validée S44 n'a pas été changée sans preuve. Le défaut réel est le contrôle d'équilibre sur la marche d'escalier, pas une butée géométrique. P5 reste 0/6 avec cette cause publiée"
+  },
+  {
+   "id": "A3",
+   "debt": "adaptation pente 8° : 0/4",
+   "status": "non corrigé — 0/4",
+   "proof": "data/lab/s45/tests/a2_a3_before.json : référence 0/4 (-0,5907 m), graines fraîches 0/4 (-0,6348 m) ; grille de 6 presets CPG 0/6 et 0/4 partout (a2_a3_grid.json)",
+   "reason": "aucun preset ne passe ; la pente n'est pas la cause isolable, le contrôle l'est. La pente est publiée comme non acquise, sans changement de corps"
+  },
+  {
+   "id": "A4",
+   "debt": "gestes : pousser (ordre faux), s'accroupir (chute malgré le score), cible 4/4",
+   "status": "partiel — 1/4",
+   "proof": "data/lab/s45/tests/a4_final.json : s'accroupir 0,7734 réussi (stable, hauteur 0,7969 m, upright 0,9391) ; lever 0,6848 ; saluer 0,6552 ; pousser 0,3198 (ordre faux, amplitude 0,4188, corrélation 0,1166) ; branche b7937fa50a765ac04cf5adcf8c30403e667c34c78030297891bd5ecd75565593, 1 865 paramètres, loi 9 100 %",
+   "reason": "le juge exige désormais stable_at_end ; s'accroupir passe. Les trois autres restent sous 0,75 ; pousser garde un ordre d'articulations faux malgré le jacobien remesuré. Similarités alignées sur le retard servo publiées en diagnostic seulement (lever 0,8302, saluer 0,7640, pousser 0,3405) ; le juge brut reste officiel"
+  },
+  {
+   "id": "B1",
+   "debt": "classifieur appris biaisé sur statique",
+   "status": "partiel — décision live corrigée, classifieur toujours biaisé",
+   "proof": "data/lab/s45/tests/b_vision_before.json : sur l'avatar statique, juge S43 12/12 « present », classifieur appris 12/12 « mouvement » ; sur mobile, juge 11/12 « mouvement »",
+   "reason": "la classe live utilise le juge occupation/mouvement S43 ; les probabilités apprises restent affichées en diagnostic. Le classifieur lui-même n'est pas réentraîné : 12/12 « mouvement » sur statique, biais mesuré et publié, il ne décide plus"
+  },
+  {
+   "id": "B2",
+   "debt": "vision live trop lourde : 2 304 valeurs par 100 ms",
+   "status": "partiel — coût corrigé, discrimination 11/12",
+   "proof": "data/lab/s45/tests/b_vision_after.json : 576 valeurs, 2 863 octets JSON, rendu 1,927 ms ; session 10 Hz (vision_every=5) ; 48×48 (2 304) reste interne au juge ; discrimination : 12/12 statique présent, **11/12 mobile**, 20/20 monde ouvert",
+   "reason": "le coût est divisé par 4 en valeurs et 3,99 en octets, mais la discrimination mobile est 11/12, pas 10/10 : un faux présent sur 12. Le seuil 10/10 n'est pas tenu ; la mesure est publiée, aucun arrondi"
+  },
+  {
+   "id": "C1",
+   "debt": "monde ouvert : murs par défaut, arène 10×10 non chargeable comme scène",
+   "status": "corrigé",
+   "proof": "suite S44 réexécutée S45 : T44-R2 OK 18,771 s ; /robot état scène open sans murs ; /arene et /arene/state ajoutés (scène arene, ballon, 10×10) ; /salle reste chargeable",
+   "reason": ""
+  },
+  {
+   "id": "C2",
+   "debt": "vie motrice non constante / T44-V non tenu",
+   "status": "corrigé",
+   "proof": "suite S44 réexécutée S45 : T44-R3 OK 20,641 s, 300 s, aucune fenêtre de 5 s sans variation articulaire, traces journalisées",
+   "reason": ""
+  },
+  {
+   "id": "C3",
+   "debt": "paquet transportable absent",
+   "status": "corrigé",
+   "proof": "suite S44 réexécutée S45 : T44-R4 OK 0,777 s (open/plaza) ; data/lab/s45/tests/c3_arena.json : paquet open → arene, hashes moteur 88dd…, gestes b793…, mémoire f2af… identiques, corps compilé 18/20/20, identité S40, rapport ok=true",
+   "reason": ""
+  },
+  {
+   "id": "C4",
+   "debt": "avatar qui traverse murs/objets",
+   "status": "partiel — murs corrigés, objets sans scène",
+   "proof": "data/lab/s45/tests/c4_collision.json : ancienne limite 2,65 m, torse 0,34 m, face interne 2,94 m → le corps sortait à 2,99 m (5 cm dans le mur) ; nouvelle limite 2,58 m, corps 2,92 m, marge 0,02 m ; place(4,5), move(+10), coin(-9,+9) tous clampés",
+   "reason": "la correction murale est mesurée (2,58 m, marge 0,02 m) ; la salle n'a aucun objet et le monde ouvert n'a pas d'avatar, donc le cas « objet » n'a pas de scène où s'appliquer. Le statut reste partiel"
+  },
+  {
+   "id": "C5",
+   "debt": "vraie démonstration de l'avatar absente (scripts seulement)",
+   "status": "partiel — capture réelle, imitation 0,707 < 0,75",
+   "proof": "data/lab/s45/tests/c5_demo.json : capture en boucle fermée 120 ticks (2,4 s) sur l'avatar mesuré ; branche permanente data/lab/s45/gestes/branch_s45_demo.pt, hash 39d23462… ; libellé loi 9 « capture fermée sur l'avatar mesuré (pas une trajectoire scriptée) » ; similarité 0,7070, amplitude 1,22, corrélation 0,6454, ordre vrai, stable (h 0,819 m)",
+   "reason": "la capture est réelle, la durée est conservée et la branche est permanente ; la réponse du corps S44 et le juge brut sans alignement laissent 0,707 sous 0,75. L'alignement au retard servo donne 0,830 pour lever, publié en diagnostic. Aucun faux vert"
+  },
+  {
+   "id": "D1",
+   "debt": "voix réelle du commanditaire non testée",
+   "status": "non corrigé — impossible sans le commanditaire",
+   "proof": "data/lab/s45/voice_guide.md : test navigateur en 3 minutes, 3 phrases, taux et latences à relever ; le chemin micro est getUserMedia → POST /salle/hear ; sounddevice absent côté Python",
+   "reason": "l'agent ne peut pas parler dans le micro du commanditaire ; un test Piper→Vosk ne mesure pas sa voix. Les taux restent vides tant que les 3 lignes ne sont pas dans le journal"
+  },
+  {
+   "id": "E1",
+   "debt": "~100 lignes dupliquées entre /robot et les autres pages",
+   "status": "non corrigé — plan publié",
+   "proof": "plan : extraire drawEye/bars/api dans static/numenia.js, charger par les 3 pages, self-tests T44-R7/R44-R8 avant/après",
+   "reason": "les trois pages ont des formes d'état différentes (robot3d état live, salle état session, brainmap trace) ; la factorisation n'a pas été faite ce tour pour ne pas casser les pages sans mesure dédiée ; dette restante avec plan"
+  },
+  {
+   "id": "E2",
+   "debt": "ligne de verdict S43 fausse (24 109 vs 23 903 octets)",
+   "status": "corrigé",
+   "proof": "data/lab/s43/verdicts.md ligne 249 corrigée à 23 903 octets + addendum S45 sur la régression des gestes",
+   "reason": ""
+  },
+  {
+   "id": "E3",
+   "debt": "serveur monolithique non découpé",
+   "status": "non corrigé — plan publié",
+   "proof": "plan : server_core (engine, floors), server_robot (/robot, /open, /arene), server_salle (/salle, gestes, avatar), server_health (/health, dettes) ; table de routes conservée ; T44-R1..R8 avant/après",
+   "reason": "découpage non exécuté ce tour : le serveur courant est un fichier de 978 lignes et le risque de casser les routes sans passe d'audit dédiée est trop élevé ; plan publié, rien n'est cassé"
+  },
+  {
+   "id": "E4",
+   "debt": "trois passes d'audit S40 non refaites",
+   "status": "partiel — 1 passe sur 3",
+   "proof": "audit freebuff-auditor du 10 décembre 2026 : spec 5/10, design 4/10, correction 6/10, qualité 5/10 ; corrections en cascade appliquées (branche live S45, C3 arène, statuts B1/B2/C4, artefacts C5, labels) ; rapport ci-dessous dans verdicts.md",
+   "reason": "les passes 2 et 3 restent à faire ; un audit ne change jamais les chiffres des mesures"
+  }
+ ],
+ "counts": {
+  "corrected": 4,
+  "partial": 7,
+  "not_corrected": 5,
+  "total": 16
+ }
+}

@@ -246,7 +246,7 @@ atteinte et que les échecs sont publiés. R2 passe à 2 550 ms en direct, sous
 
 | Page | Octets | Contenu vérifié |
 |---|---|---|
-| `/salle` | 24 109 | salle blanche, avatar, micro, pensée, latences, 4 gestes, mémoire, planchers, note « trajectoires scriptées » |
+| `/salle` | 23 903 | salle blanche, avatar, micro, pensée, latences, 4 gestes, mémoire, planchers, note « trajectoires scriptées » |
 | `/brainmap` | 10 200 | écoute → pensée → décision → parole → corps ; trois pas affichés |
 | `/robot` | 13 822 | 2 304 pixels, aucun 0 autour des resets, moyenne 56–72 |
 | `/health` | — | identité 8/8, holdout 6/8, hash S40, S43 `d84a45…`, 1 865 paramètres, loi 9 vraie, Piper/Vosk présents (918,6 / 741,5 ms) |
@@ -341,3 +341,15 @@ Annonce : **« la salle blanche est ouverte — entre et parle-lui. »**
 - `benches/memoire_avant_nettoyage.jsonl` — mémoire avant retrait des
   présences de banc/démarrage, conservée pour l'audit.
 - `../s41/floors.jsonl` — planchers et étiquettes de clôture.
+
+---
+
+### Addendum S45 (10 décembre 2026)
+
+La ligne `/salle` ci-dessus est corrigée : la page mesurait **23 903 octets** à la
+clôture S43, pas 24 109. Le fichier `salle.html` S44 fait 31 018 octets ; les deux
+chiffres portent sur deux états différents du fichier et ne se comparent pas.
+
+La phrase « 2 gestes sur 4 » ne tient plus sur le corps S44 : la remesure S45 sur
+le même juge donne **1/4** (s'accroupir stabilisé), lever 0,685 et saluer 0,655
+sous le seuil 0,75. Le détail et les causes sont dans `data/lab/s45/verdicts.md`.

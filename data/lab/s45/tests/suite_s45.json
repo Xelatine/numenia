@@ -1,0 +1,332 @@
+{
+ "session": "S45",
+ "started": "2026-12-10T19:36:17",
+ "tests": {
+  "T45-R1": {
+   "passed": true,
+   "budget_s": 60,
+   "wall_s": 4.36,
+   "under_budget": true,
+   "error": null,
+   "details": {
+    "restitution": 8,
+    "holdout": 6,
+    "hash": "c90959d1a47384d8211f6f4e13138cec6e606d73a71cd15b061e87c819ac3c7b",
+    "expected_hash": "c90959d1a47384d8211f6f4e13138cec6e606d73a71cd15b061e87c819ac3c7b",
+    "holdout_sealed": true
+   }
+  },
+  "T45-R2": {
+   "passed": false,
+   "budget_s": 10,
+   "wall_s": 0.005,
+   "under_budget": true,
+   "error": null,
+   "details": {
+    "requirement": "se relever debout 5 s",
+    "result": "négatif publié",
+    "episodes": 400,
+    "seed": 45001,
+    "best_score": 0.03359,
+    "last_z": 0.104,
+    "last_up": 0.005,
+    "max_z": 0.264,
+    "start_z": 0.266,
+    "judge_5s": "non évalué : la précondition 1,0 s n'est jamais atteinte"
+   }
+  },
+  "T45-R3": {
+   "passed": false,
+   "budget_s": 10,
+   "wall_s": 0.001,
+   "under_budget": true,
+   "error": null,
+   "details": {
+    "p5": {
+     "passed": 0,
+     "total": 6,
+     "mean_distance": -0.6773,
+     "falls": 6,
+     "mean_seconds": 2.6567
+    },
+    "slope": {
+     "reference": {
+      "passed": 0,
+      "total": 4,
+      "mean_distance": -0.5907,
+      "falls": 4
+     },
+     "fresh": {
+      "passed": 0,
+      "total": 4,
+      "mean_distance": -0.6348,
+      "falls": 4
+     }
+    },
+    "torso_leg_contacts": [
+     0,
+     0
+    ],
+    "probes": [
+     {
+      "seed": 43040,
+      "scene": "step",
+      "seconds": 2.2,
+      "distance": -0.7805,
+      "height": 0.6084,
+      "hip_min_rad": -0.3931,
+      "knee_max_rad": 0.7556
+     },
+     {
+      "seed": 43104,
+      "scene": "slope",
+      "seconds": 1.1,
+      "distance": -0.576,
+      "height": 0.6812,
+      "hip_min_rad": -0.2928,
+      "knee_max_rad": 0.6606
+     }
+    ],
+    "diagnosis": "le torse ne bloque pas (0 contact) ; le contrôle échoue à 2,2 s"
+   }
+  },
+  "T45-R4": {
+   "passed": false,
+   "budget_s": 10,
+   "wall_s": 0.0,
+   "under_budget": true,
+   "error": null,
+   "details": {
+    "successes": [
+     "s_accroupir"
+    ],
+    "rows": {
+     "lever_bras": {
+      "similarity": 0.6848,
+      "amplitude_ratio": 1.223,
+      "correlation": 0.8265,
+      "order_ok": true,
+      "fell": false,
+      "stable_at_end": true,
+      "passed": false,
+      "aligned": 0.8302
+     },
+     "saluer": {
+      "similarity": 0.6552,
+      "amplitude_ratio": 0.7561,
+      "correlation": 0.8389,
+      "order_ok": true,
+      "fell": false,
+      "stable_at_end": true,
+      "passed": false,
+      "aligned": 0.764
+     },
+     "pousser": {
+      "similarity": 0.3198,
+      "amplitude_ratio": 0.4188,
+      "correlation": 0.1166,
+      "order_ok": false,
+      "fell": false,
+      "stable_at_end": true,
+      "passed": false,
+      "aligned": 0.3405
+     },
+     "s_accroupir": {
+      "similarity": 0.7734,
+      "amplitude_ratio": 1.1341,
+      "correlation": 0.8759,
+      "order_ok": true,
+      "fell": false,
+      "stable_at_end": true,
+      "passed": true,
+      "aligned": 0.8442
+     }
+    },
+    "hash": "b7937fa50a765ac04cf5adcf8c30403e667c34c78030297891bd5ecd75565593",
+    "parameters": 1865,
+    "law9_ok": true
+   }
+  },
+  "T45-R5": {
+   "passed": false,
+   "budget_s": 10,
+   "wall_s": 0.011,
+   "under_budget": true,
+   "error": null,
+   "details": {
+    "counts": {
+     "open_walk": {
+      "judge": {
+       "vide": 0,
+       "present": 11,
+       "mouvement": 9
+      },
+      "learned": {
+       "vide": 0,
+       "present": 18,
+       "mouvement": 2
+      },
+      "n": 20
+     },
+     "room_static": {
+      "judge": {
+       "vide": 0,
+       "present": 12,
+       "mouvement": 0
+      },
+      "learned": {
+       "vide": 0,
+       "present": 0,
+       "mouvement": 12
+      },
+      "n": 12
+     },
+     "room_moving": {
+      "judge": {
+       "vide": 0,
+       "present": 1,
+       "mouvement": 11
+      },
+      "learned": {
+       "vide": 0,
+       "present": 0,
+       "mouvement": 12
+      },
+      "n": 12
+     }
+    },
+    "cost": {
+     "render_ms": 1.927,
+     "render_hz_max": 518.9,
+     "vision_values": 576,
+     "vision_json_bytes": 2863,
+     "pixels": 2304
+    },
+    "before": {
+     "vision_values": 2304,
+     "vision_json_bytes": 11414,
+     "session_hz": 25
+    },
+    "after": {
+     "vision_values": 576,
+     "vision_json_bytes": 2863,
+     "session_hz": 10
+    },
+    "learned_bias": "12/12 mouvement sur statique ; classe live = juge S43"
+   }
+  },
+  "T45-R6": {
+   "passed": true,
+   "budget_s": 10,
+   "wall_s": 0.011,
+   "under_budget": true,
+   "error": null,
+   "details": {
+    "s44": {
+     "rows": {
+      "T44-R1": true,
+      "T44-R2": true,
+      "T44-R3": true,
+      "T44-R4": true,
+      "T44-R5": true,
+      "T44-R6": true,
+      "T44-R7": true,
+      "T44-R8": true
+     },
+     "log": "data\\lab\\s45\\tests\\s44_suite_s45.log"
+    },
+    "c4": {
+     "avatar_limit_m": 2.58,
+     "wall_inner_m": 2.94,
+     "body_outer_m": 2.92,
+     "wall_gap_m": 0.02,
+     "ok": true,
+     "checks": {
+      "placed_inside": true,
+      "walk_clamped": true,
+      "corner_clamped": true,
+      "body_inside_wall": true
+     }
+    },
+    "objects_in_room": 0
+   }
+  },
+  "T45-R7": {
+   "passed": false,
+   "budget_s": 10,
+   "wall_s": 0.01,
+   "under_budget": true,
+   "error": null,
+   "details": {
+    "c5": {
+     "similarity": 0.707,
+     "amplitude_ratio": 1.22,
+     "correlation": 0.6454,
+     "order_ok": true,
+     "stable_at_end": true,
+     "passed": false,
+     "capture": "boucle fermée sur l'avatar mesuré, pas une fonction du temps",
+     "rows": 120
+    },
+    "d1": {
+     "tested": false,
+     "guide": "data\\lab\\s45\\voice_guide.md",
+     "reason": "le micro du commanditaire n'est pas accessible à l'agent ; aucun taux réel à publier"
+    }
+   }
+  },
+  "T45-R8": {
+   "passed": true,
+   "budget_s": 30,
+   "wall_s": 0.03,
+   "under_budget": true,
+   "error": null,
+   "details": {
+    "gesture_hash": "b7937fa50a765ac04cf5adcf8c30403e667c34c78030297891bd5ecd75565593",
+    "reload_hash": "b7937fa50a765ac04cf5adcf8c30403e667c34c78030297891bd5ecd75565593",
+    "gesture_parameters": 1865,
+    "gesture_law9": {
+     "ok": true,
+     "unlabeled": 0,
+     "parameters": 1865
+    },
+    "motor_hash": "88dd4927fd44f852ad1a1178dba2ecab52231ebadd42c25c37df7ff47c3ab618",
+    "motor_parameters": 29119,
+    "motor_law9": {
+     "ok": true,
+     "unlabeled": null,
+     "parameters": 20
+    }
+   }
+  },
+  "T45-R9": {
+   "passed": false,
+   "budget_s": 10,
+   "wall_s": 0.002,
+   "under_budget": true,
+   "error": null,
+   "details": {
+    "e2_verdict_line": true,
+    "e1": "non corrigé — plan publié",
+    "e3": "non corrigé — plan publié",
+    "self_tests": {
+     "rows": {
+      "T44-R1": true,
+      "T44-R2": true,
+      "T44-R3": true,
+      "T44-R4": true,
+      "T44-R5": true,
+      "T44-R6": true,
+      "T44-R7": true,
+      "T44-R8": true
+     },
+     "log": "data\\lab\\s45\\tests\\s44_suite_s45.log"
+    },
+    "duplication": "non réduite : plan E1 publié"
+   }
+  }
+ },
+ "all_passed": false,
+ "all_under_budget": true,
+ "finished": "2026-12-10T19:36:21"
+}
