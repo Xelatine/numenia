@@ -829,6 +829,13 @@ def salle_state():
     payload["paliers"] = paliers_summary()
     payload["s42_branch"] = ROBOT3D.branch.state_hash() if ROBOT3D is not None and ROBOT3D.branch is not None else None
     payload["s42_law9"] = ROBOT3D.branch.validate_origins() if ROBOT3D is not None and ROBOT3D.branch is not None else None
+    bench_path = ROOT / "data" / "lab" / "s45" / "tests" / "a4_final.json"
+    if bench_path.exists():
+        try:
+            bench = json.loads(bench_path.read_text(encoding="utf-8"))
+            payload.setdefault("gestures", {})["bench"] = bench.get("rows", {})
+        except Exception as error:  # noqa: BLE001 - the page must still load
+            payload.setdefault("gestures", {})["bench_error"] = f"{type(error).__name__}: {error}"
     return jsonify(payload)
 
 
