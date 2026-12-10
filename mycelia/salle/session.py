@@ -43,8 +43,12 @@ LAB = ROOT / "data" / "lab" / "s43"
 LAB_S44 = ROOT / "data" / "lab" / "s44"
 BRANCH_S42 = ROOT / "data" / "lab" / "s42" / "motor" / "branch_s42.pt"
 BRANCH_S44 = LAB_S44 / "motor" / "branch_s44.pt"
+LAB_S45 = ROOT / "data" / "lab" / "s45"
 GESTURE_BRANCH_S43 = LAB / "gestes" / "branch_s43.pt"
-GESTURE_BRANCH = (LAB_S44 / "gestes" / "branch_s44.pt") if (LAB_S44 / "gestes" / "branch_s44.pt").exists() else GESTURE_BRANCH_S43
+GESTURE_BRANCH_S44 = LAB_S44 / "gestes" / "branch_s44.pt"
+GESTURE_BRANCH_S45 = LAB_S45 / "gestes" / "branch_s45.pt"
+# S45: the live room must show the branch that was measured, not the S44 one.
+GESTURE_BRANCH = GESTURE_BRANCH_S45 if GESTURE_BRANCH_S45.exists() else (GESTURE_BRANCH_S44 if GESTURE_BRANCH_S44.exists() else GESTURE_BRANCH_S43)
 MEMORY = LAB / "memoire.jsonl"
 DIALOGUES = LAB / "dialogues.jsonl"
 DEMOS = LAB / "gestes"
@@ -93,7 +97,7 @@ class SalleSession:
             max_seconds=3600.0,
             task=self.task,
             vision=True,
-            vision_every=2,
+            vision_every=5,
             defer_vision=True,
         )
         self.branch = MotorVisionBranch.load(branch_path or (BRANCH_S44 if BRANCH_S44.exists() else BRANCH_S42))
@@ -532,7 +536,8 @@ class SalleSession:
         used_weight = np.asarray(weight if weight is not None else row["weight"], dtype=np.float64)
         used_bias = np.asarray(bias if bias is not None else row["bias"], dtype=np.float64)
         scale = float(alpha if alpha is not None else row["alpha"])
-        count = int(steps or max(20, round(float(GESTURES[name]["duration_s"]) * 50)))
+        duration = float(row.get("duration_s", GESTURES[name]["duration_s"]))
+        count = int(steps or max(20, round(duration * 50)))
         previous = self.world.avatar_pose() if reset else None
         if reset:
             self.world.reset(seed=self.seed + 700)
@@ -564,6 +569,14 @@ class SalleSession:
         real = np.asarray(real_rows)
         target = np.asarray(target_rows)
         fell = bool(self.world.fallen)
+        # The gesture judge must require the body to be standing at the end,
+        # not only to have good joint tracking.  A crouch that falls has a good
+        # score today; S45 adds this measured condition.  Read the state before
+        # the avatar restoration resets the world.
+        final_rotation = np.asarray(self.world.data.body("pelvis").xmat, dtype=np.float64).reshape(3, 3)
+        final_height = float(self.world.data.body("pelvis").xpos[2])
+        final_upright = float(final_rotation[2, 2])
+        stable_at_end = bool(not fell and final_height >= 0.70 and final_upright >= 0.85)
         stance = np.asarray([self.world.stance[i] for i in range(20)])
         defining = list(GESTURES[name]["defining"])
         delta_real = real[:, defining] - stance[defining]
@@ -590,6 +603,7 @@ class SalleSession:
             and corr >= JUDGE["correlation_min"]
             and order_ok
             and not fell
+            and stable_at_end
         )
         if reset:
             self._restore_avatar(previous)
@@ -601,6 +615,9 @@ class SalleSession:
             "oscillations": oscillations,
             "passed": passed,
             "fell": fell,
+            "stable_at_end": stable_at_end,
+            "final_height": round(final_height, 4),
+            "final_upright": round(final_upright, 4),
             "steps": count,
             "amplitude_rad": round(amplitude, 4),
             "error_rad": round(error, 4),

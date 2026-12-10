@@ -330,7 +330,7 @@ class GestureBranch:
         }
 
     # ------------------------------------------------------------- learning
-    def learn(self, name: str, demo: np.ndarray, *, jacobian: np.ndarray, session: str, threshold_note: str = "") -> dict:
+    def learn(self, name: str, demo: np.ndarray, *, jacobian: np.ndarray, session: str, threshold_note: str = "", source: str = "trajectoire de référence scriptée") -> dict:
         template = _resample(demo)
         weight, bias = build_map(jacobian)
         self.jacobian = np.asarray(jacobian, dtype=np.float64)
@@ -341,9 +341,12 @@ class GestureBranch:
             "alpha": 1.0,
             "learned_at": _now(),
             "demo_frames": int(np.asarray(demo).shape[0]),
+            # S45: a real capture keeps its own duration (2.4 s here) instead
+            # of the 1.4 s of the scripted reference.
+            "duration_s": round(float(np.asarray(demo).shape[0]) / 50.0, 3),
             "template_sha": hashlib.sha256(template.tobytes()).hexdigest()[:16],
             "sessions": session,
-            "label": f"geste {GESTURES[name]['label']}, appris par trajectoire de référence scriptée, session {session}",
+            "label": f"geste {GESTURES[name]['label']}, appris par {source}, session {session}",
         }
         code = self.mark(
             name,

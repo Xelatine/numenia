@@ -22,7 +22,7 @@ import torch
 from .branch import MotorVisionBranch
 from .humanoid import body_description
 from .life import ActivityRecorder, LifeController
-from .world import HumanoidWorld
+from .world import HumanoidWorld, motion, occupancy
 
 ROOT = Path(__file__).resolve().parents[2]
 BRANCH = ROOT / "data" / "lab" / "s44" / "motor" / "branch_s44.pt"
@@ -33,6 +33,20 @@ LIFE_SCALE = 0.7
 # is not a general validation: 44019, for instance, falls at 1.56 s in the
 # same loop, so the demo must not run arbitrary seeds.
 DEMO_SEEDS = tuple(range(44001, 44011))
+
+
+def _vision_judge() -> dict:
+    """The S43 published thresholds are the only owner of the live class."""
+    import json
+
+    path = ROOT / "data" / "lab" / "s43" / "juges.json"
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))["vision"]
+    except Exception as error:
+        raise RuntimeError(f"juge de vision illisible : {path}") from error
+
+
+VISION_JUDGE = _vision_judge()
 
 
 def measured_action(
@@ -167,8 +181,29 @@ class Robot3DDemo:
             }
         )
         if self.branch is not None and self.world.last_frame is not None:
-            state["vision"] = [int(v) for v in np.asarray(self.world.last_frame, dtype=np.uint8).reshape(-1)]
-            pair = self._frame_pair(self.world.last_frame)
+            frame = self.world.last_frame
+            # B1: the learned argmax is biased on a static visitor (12/12
+            # "mobile" in S45).  The live class uses the published occupancy /
+            # motion judge; the learned probabilities stay visible for diagnosis.
+            if frame is not getattr(self, "_judge_frame", None):
+                area = occupancy(frame)
+                movement = motion(getattr(self, "_judge_previous", None), frame)
+                self._judge_frame = frame
+                self._judge_previous = frame
+                if area < float(VISION_JUDGE["presence_occupancy_min"]):
+                    label = "vide"
+                elif movement >= float(VISION_JUDGE["motion_threshold"]):
+                    label = "mouvement"
+                else:
+                    label = "present"
+                self._vision_judge = {
+                    "class": label,
+                    "occupancy": round(float(area), 4),
+                    "motion": round(float(movement), 3),
+                    "source": "juge S43 occupation/mouvement ; argmax appris affiché pour diagnostic",
+                }
+            state["vision_judge"] = getattr(self, "_vision_judge", {"class": None})
+            pair = self._frame_pair(frame)
             if pair is not None:
                 started = time.perf_counter()
                 probabilities = self.branch.classify(pair)

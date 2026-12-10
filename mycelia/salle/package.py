@@ -20,7 +20,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from ..robot3d.humanoid import body_description, build_xml, scene_description
+from ..robot3d.humanoid import PART_ORDER, body_description, build_xml, scene_description
 from ..robot3d.branch import MotorVisionBranch
 from .gestes import GestureBranch
 from .memoire import MemoireSociale
@@ -38,12 +38,22 @@ def _canonical(payload: dict) -> bytes:
 
 
 def body_signature(model) -> dict[str, Any]:
-    """The part of a compiled model that belongs to the body, not the terrain."""
+    """The compiled robot only, not the terrain nor the scene props.
+
+    S45 C3: the arena adds a ball and walls as MuJoCo bodies.  Comparing the
+    whole model made an open -> arene package look like a different body even
+    though all 18 robot segments were identical.  Filter by PART_ORDER; the
+    body_compiled counts still check the full model (18/20/20).
+    """
+    robot = set(PART_ORDER)
     bodies = []
     for index in range(1, int(model.nbody)):
+        name = model.body(index).name
+        if name not in robot:
+            continue
         bodies.append(
             (
-                model.body(index).name,
+                name,
                 tuple(round(float(v), 6) for v in model.body_mass[index : index + 1]),
                 tuple(round(float(v), 6) for v in model.body_pos[index]),
                 tuple(round(float(v), 6) for v in model.body_inertia[index]),
@@ -51,15 +61,17 @@ def body_signature(model) -> dict[str, Any]:
         )
     geoms = []
     for index in range(int(model.ngeom)):
-        if int(model.geom_bodyid[index]) <= 0:
+        body_id = int(model.geom_bodyid[index])
+        if body_id <= 0 or model.body(body_id).name not in robot:
             continue
         geoms.append((model.geom(index).name, tuple(round(float(v), 6) for v in model.geom_size[index]), tuple(round(float(v), 6) for v in model.geom_pos[index])))
     joints = []
     for index in range(int(model.njnt)):
-        if int(model.jnt_bodyid[index]) <= 0:
+        body_id = int(model.jnt_bodyid[index])
+        if body_id <= 0 or model.body(body_id).name not in robot:
             continue
         joints.append((model.joint(index).name, round(float(model.jnt_range[index][0]), 6), round(float(model.jnt_range[index][1]), 6)))
-    return {"bodies": bodies, "geoms": geoms, "joints": joints, "nbody": int(model.nbody - 1), "njnt": int(model.njnt - 1), "nu": int(model.nu)}
+    return {"bodies": bodies, "geoms": geoms, "joints": joints, "nbody": len(bodies), "njnt": len(joints)}
 
 
 def _read(path: str | Path, label: str) -> bytes:

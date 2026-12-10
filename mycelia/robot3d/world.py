@@ -22,6 +22,7 @@ import numpy as np
 from .avatar import AvatarRig
 from .humanoid import (
     ACTION_SCALE,
+    ARENA_BALL,
     AVATAR_JOINTS,
     AVATAR_START,
     JOINT_NAMES,
@@ -29,6 +30,7 @@ from .humanoid import (
     RAMP_ANGLE,
     ROOM_HALF,
     ROOM_HEIGHT,
+    ROOM_WALL,
     SCENES,
     STANCE,
     build_xml,
@@ -41,6 +43,12 @@ CONTROL_HZ = 50
 PHYSICS_HZ = 500
 OBSERVATION_SIZE = 1 + 3 + 3 + 3 + len(JOINT_NAMES) * 2 + 2 + 2 + len(JOINT_NAMES)
 VISION_SIZE = 48
+
+# Heading aim spring: a weak pull on the root yaw.  The walk stays in charge
+# and the aim moves slowly, so the feet can follow without twisting the legs.
+YAW_GAIN = 200.0
+YAW_DAMPING = 40.0
+YAW_ERROR_MAX = 0.25  # rad: the aim may run ahead, the pull never does
 
 def occupancy(frame: np.ndarray, dark: int = 110) -> float:
     """Fraction of the head camera that is darker than the white room."""
@@ -123,6 +131,16 @@ class HumanoidWorld:
             build_xml(scene, ball_collides=ball_collides, ball_static=ball_static, avatar=self.avatar)
         )
         self.data = mujoco.MjData(self.model)
+        # MuJoCo may auto-reset a diverging world to qpos0, which clears the
+        # warning counters.  ``step`` watches both the warnings and the engine
+        # clock, then restores the last good tick so nothing teleports.
+        self.warning_ids = tuple(
+            int(getattr(mujoco.mjtWarning, name))
+            for name in ("mjWARN_BADQPOS", "mjWARN_BADQVEL", "mjWARN_BADQACC")
+            if hasattr(mujoco.mjtWarning, name)
+        )
+        self.unstable = False
+        self._warning_counts = [0 for _ in self.warning_ids]
         if self.avatar is not None:
             self.avatar.bind(self.model)
             self.set_humanoid_visible(False)
@@ -180,6 +198,11 @@ class HumanoidWorld:
             self.seed = int(seed)
             self.rng = np.random.default_rng(self.seed)
         mujoco.mj_resetData(self.model, self.data)
+        for warning_id in self.warning_ids:
+            self.data.warning[warning_id].number = 0
+            self.data.warning[warning_id].lastinfo = 0
+        self.unstable = False
+        self._warning_counts = [0 for _ in self.warning_ids]
         a = RAMP_ANGLE if self.scene == "slope" else 0.0
         spawn_x = 0.8 if self.scene == "slope" else 0.0
         x = spawn_x + float(self.rng.uniform(-0.02, 0.02))
@@ -198,6 +221,8 @@ class HumanoidWorld:
         self.data.ctrl[self.act_ids] = self.stance
         if self.scene == "moving":
             self.set_ball((2.8, 1.4, 1.15), (-0.7, -0.7, 0.0) if not self.ball_static else (0.0, 0.0, 0.0))
+        if self.scene == "arene":
+            self.set_ball(ARENA_BALL, (0.0, 0.0, 0.0))
         if self.is_room:
             self.avatar_entered_at = None
             self.set_avatar(*AVATAR_START, yaw=math.pi, joints=np.zeros(len(AVATAR_JOINTS)))
@@ -276,7 +301,7 @@ class HumanoidWorld:
         return values
 
     def ball_visible(self) -> bool:
-        if self.scene != "moving":
+        if self.scene not in ("moving", "arene"):
             return False
         camera = self.data.camera("head_cam")
         position = np.asarray(self.data.body("ball").xpos) - np.asarray(camera.xpos)
@@ -307,7 +332,14 @@ class HumanoidWorld:
         current = np.asarray(self.data.mocap_pos[self.mocap_id][:2], dtype=np.float64)
         px = float(current[0]) if x is None else float(x)
         py = float(current[1]) if y is None else float(y)
-        limit = ROOM_HALF - 0.35
+        # S45 C4: the old limit (2.65 m) let the 0.34 m torso half-width
+        # cross the inner wall face (2.94 m) by 5 cm.  Clamp the whole body,
+        # with a 2 cm margin.
+        half = max(
+            float(self.model.geom("avatar_torso").size[0]),
+            float(self.model.geom("avatar_torso").size[1]),
+        )
+        limit = ROOM_HALF - ROOM_WALL - half - 0.02
         px = max(-limit, min(limit, px))
         py = max(-limit, min(limit, py))
         pz = 0.0 if z is None else float(z)
@@ -374,7 +406,7 @@ class HumanoidWorld:
         return float(math.atan2(local[0], -local[2]))
 
     def set_ball(self, position: tuple[float, float, float], velocity: tuple[float, float, float] = (0.0, 0.0, 0.0)) -> None:
-        if self.scene != "moving":
+        if self.scene not in ("moving", "arene"):
             return
         joint = self.model.joint("ball_joint")
         adr = int(self.model.jnt_qposadr[joint.id])
@@ -385,8 +417,14 @@ class HumanoidWorld:
         self.data.qvel[dof + 3 : dof + 6] = 0.0
 
     # ------------------------------------------------------------------ physics
-    def step(self, action: np.ndarray) -> tuple[np.ndarray, float, bool, dict[str, Any]]:
-        if self.fallen:
+    def step(
+        self,
+        action: np.ndarray,
+        *,
+        yaw_target: float | None = None,
+    ) -> tuple[np.ndarray, float, bool, dict[str, Any]]:
+        """One control tick.  ``yaw_target`` is the steering aim, in radians."""
+        if self.fallen or self.unstable:
             raise RuntimeError("épisode terminé")
         action = np.clip(np.asarray(action, dtype=np.float64).reshape(self.action_size), -1.0, 1.0)
         self._prev_action = action.copy()
@@ -397,19 +435,53 @@ class HumanoidWorld:
         # Heading stabiliser for the avatar view: the walk direction is +X.
         # The policy is free to turn the root, but a human walks forward; a
         # small yaw spring keeps the visible body facing the path without
-        # touching the twenty AI joints.  Other HumanoidWorld users keep the
-        # raw policy behaviour.
-        if self.avatar is not None:
+        # touching the twenty AI joints.  yaw_target moves the aim: this is the
+        # steering input, not an animation.  A target also enables the spring
+        # in the mannequin view, which has no avatar.  Other users keep no
+        # spring: they do not pass a target.
+        if self.avatar is not None or yaw_target is not None:
             quat = self.data.qpos[self.root_qpos + 3 : self.root_qpos + 7]
             w, x, y, z = (float(v) for v in quat)
             yaw = math.atan2(2.0 * (w * z + x * y), 1.0 - 2.0 * (y * y + z * z))
-            yaw = (yaw + math.pi) % (2.0 * math.pi) - math.pi
-            self.data.qfrc_applied[self.root_dof + 5] = -200.0 * yaw - 40.0 * float(self.data.qvel[self.root_dof + 5])
+            aim = 0.0 if yaw_target is None else float(yaw_target)
+            error = (yaw - aim + math.pi) % (2.0 * math.pi) - math.pi
+            error = max(-YAW_ERROR_MAX, min(YAW_ERROR_MAX, error))
+            self.data.qfrc_applied[self.root_dof + 5] = (
+                -YAW_GAIN * error - YAW_DAMPING * float(self.data.qvel[self.root_dof + 5])
+            )
         else:
             self.data.qfrc_applied[self.root_dof + 5] = 0.0
+        qpos_before = self.data.qpos.copy()
+        qvel_before = self.data.qvel.copy()
+        time_before = float(self.data.time)
+        root_before = qpos_before[self.root_qpos : self.root_qpos + 3].copy()
+        unstable = False
         for _ in range(self.substeps):
             mujoco.mj_step(self.model, self.data)
-        self._refresh_after_physics(1)
+            counts = [int(self.data.warning[wid].number) for wid in self.warning_ids]
+            if any(now > before for now, before in zip(counts, self._warning_counts)):
+                self._warning_counts = counts
+                unstable = True
+                break
+        if not unstable and float(self.data.time) < time_before:
+            # Fallback: an auto-reset rewinds the engine clock.
+            unstable = True
+        if not unstable:
+            root_after = self.data.qpos[self.root_qpos : self.root_qpos + 3]
+            if float(np.linalg.norm(root_after - root_before)) > 0.5:
+                # An auto-reset put the body back at qpos0 in one tick.  A real
+                # step never moves the pelvis half a metre in 20 ms.
+                unstable = True
+        if unstable:
+            # Restore the last good tick.  The engine produced a non-finite
+            # acceleration: freeze the body where it stood, do not pretend it fell.
+            self.data.qpos[:] = qpos_before
+            self.data.qvel[:] = qvel_before
+            self.data.time = time_before
+            self.data.qacc_warmstart[:] = 0.0
+            mujoco.mj_forward(self.model, self.data)
+            self.unstable = True
+        self._refresh_after_physics(0 if unstable else 1)
         rotation, position = self._root_frame()
         height = float(position[2]) - terrain_height(self.scene, float(position[0]))
         upright = float(rotation[2, 2])
@@ -421,7 +493,7 @@ class HumanoidWorld:
             self.ball_entered_at = self.time
         if self.is_room and self.avatar_entered_at is None and self.avatar_visible():
             self.avatar_entered_at = self.time
-        done = self.fallen or self.steps >= self.max_steps
+        done = self.fallen or self.unstable or self.steps >= self.max_steps
         if self.renderer is not None and self.steps % self.vision_every == 0:
             self.last_frame = self.render_vision()
         velocity = float(self.data.qvel[self.root_dof])
@@ -435,6 +507,7 @@ class HumanoidWorld:
             "upright": upright,
             "contacts": list(self.contacts),
             "fallen": self.fallen,
+            "unstable": self.unstable,
             "time": self.time,
             "box_pushed": self.box_pushed,
         }
@@ -448,6 +521,10 @@ class HumanoidWorld:
         self.steps += int(steps_add)
         self.time = self.steps * self.control_dt
         self._observe_contacts()
+
+    def warning_count(self) -> int:
+        """Engine instability warnings since the last reset (0 is healthy)."""
+        return int(sum(int(self.data.warning[wid].number) for wid in self.warning_ids))
 
     def settle(self, seconds: float = 1.2) -> None:
         """Let gravity lay the fallen body on the floor before the freeze."""
@@ -522,6 +599,7 @@ class HumanoidWorld:
             "time": round(self.time, 4),
             "distance": round(self.distance, 4),
             "fallen": self.fallen,
+            "unstable": self.unstable,
             "contacts": list(self.contacts),
             "height": round(float(self.data.body("pelvis").xpos[2]) - terrain_height(self.scene, float(self.data.body("pelvis").xpos[0])), 4),
             "joints": [round(float(self.data.qpos[adr]), 4) for adr in self.qpos_adr],
@@ -551,17 +629,23 @@ class HumanoidWorld:
                 "quat": [round(float(v), 5) for v in body.xquat],
                 "size": [0.175, 0.175, 0.175],
             }
-        if self.scene == "moving":
+        if self.scene in ("moving", "arene"):
             body = self.data.body("ball")
             dof = int(self.model.jnt_dofadr[self.model.joint("ball_joint").id])
             state["ball"] = {
                 "pos": [round(float(v), 5) for v in body.xpos],
                 "vel": [round(float(v), 5) for v in self.data.qvel[dof : dof + 3]],
-                "size": 0.20,
+                "size": round(float(self.model.geom("ball_geom").size[0]), 4),
             }
         if self.last_frame is not None:
-            state["vision"] = self.last_frame.flatten().astype(int).tolist()
-            state["vision_size"] = VISION_SIZE
+            # S45 B2: the live page receives a 24x24 view (576 values), four
+            # times smaller than the 2304-pixel sensor.  The 48x48 frame stays
+            # in memory for the classifier and the occupancy/motion judge.
+            frame = np.asarray(self.last_frame, dtype=np.float64)
+            small = frame.reshape(VISION_SIZE // 2, 2, VISION_SIZE // 2, 2).mean(axis=(1, 3)).astype(int)
+            state["vision"] = small.flatten().tolist()
+            state["vision_size"] = VISION_SIZE // 2
+            state["vision_full_size"] = VISION_SIZE
         if self.is_room:
             state["room"] = {"half": ROOM_HALF, "height": ROOM_HEIGHT}
             state["avatar"] = self.avatar_pose_texture()

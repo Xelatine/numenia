@@ -24,7 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from flask import Flask, Response, jsonify, request, stream_with_context  # noqa: E402
+from flask import Flask, Response, jsonify, request, send_file, stream_with_context  # noqa: E402
 
 from mycelia.core.brainmap import build_map_data, load_page, trace_from_snapshot  # noqa: E402
 from mycelia.core.chat import CoreEngine, metric_is_current  # noqa: E402
@@ -50,6 +50,7 @@ COMPANION: MotorCompanion | None = None
 ROBOT3D: Robot3DDemo | None = None
 SALLE: SalleSession | None = None
 SALLE_OPEN: SalleSession | None = None
+SALLE_ARENA: SalleSession | None = None
 COMPANION3D: MotorVisionCompanion | None = None
 MOTOR_SANDBOX = None
 MOTOR_LOCK = threading.Lock()
@@ -257,6 +258,26 @@ def robot_page():
     return (ROOT / "mycelia" / "robot3d" / "page3d.html").read_text(encoding="utf-8")
 
 
+ROBOT_ASSETS = ROOT / "mycelia" / "robot3d" / "assets"
+
+
+@APP.get("/robot/assets/<path:name>")
+def robot_asset(name: str):
+    """Serve the local CC3 body and the vendored three.js modules.
+
+    Nothing is fetched from a CDN and no path may escape the assets folder.
+    """
+    path = (ROBOT_ASSETS / name).resolve()
+    if not path.is_file() or ROBOT_ASSETS.resolve() not in path.parents:
+        return ("introuvable", 404)
+    mime = {
+        ".js": "text/javascript",
+        ".glb": "model/gltf-binary",
+        ".json": "application/json",
+    }.get(path.suffix.lower())
+    return send_file(path, mimetype=mime, conditional=True)
+
+
 @APP.get("/robot/state")
 def robot_state():
     with LOCK:
@@ -382,11 +403,22 @@ def salle_health() -> dict | None:
     }
 
 
+def s45_debts() -> dict:
+    path = ROOT / "data" / "lab" / "s45" / "verdicts.json"
+    if not path.exists():
+        return {"present": False}
+    try:
+        return {"present": True, **json.loads(path.read_text(encoding="utf-8"))}
+    except Exception as error:  # noqa: BLE001 - health must stay readable
+        return {"present": False, "error": f"{type(error).__name__}: {error}"}
+
+
 def s44_health() -> dict | None:
     if ROBOT3D is None:
         return None
     state = ROBOT3D.state()
     open_state = SALLE_OPEN.state() if SALLE_OPEN is not None else None
+    arena_state = SALLE_ARENA.state() if SALLE_ARENA is not None else None
     return {
         "body": state.get("body") or body_description(),
         "scene": state.get("scene"),
@@ -395,6 +427,11 @@ def s44_health() -> dict | None:
         "branch_hash": state.get("branch_hash"),
         "law9_ok": state.get("law9_ok"),
         "package": S44_INFO,
+        "arene": {
+            "scene": (arena_state or {}).get("scene"),
+            "ball": (arena_state or {}).get("ball"),
+            "objects": len((arena_state or {}).get("objects") or []),
+        } if arena_state else None,
         "open_session": {
             "scene": (open_state or {}).get("scene"),
             "mode": (open_state or {}).get("mode"),
@@ -405,6 +442,25 @@ def s44_health() -> dict | None:
         "external_weights_bytes": 0,
         "system_prompt": False,
     }
+
+
+@APP.get("/arene")
+def arene_page():
+    return (ROOT / "mycelia" / "robot3d" / "page3d.html").read_text(encoding="utf-8")
+
+
+@APP.get("/arene/state")
+def arene_state_route():
+    if SALLE_ARENA is None:
+        return jsonify({"ok": False, "error": "arène absente"}), 503
+    payload = SALLE_ARENA.state()
+    payload["paliers"] = paliers_summary()
+    return jsonify(payload)
+
+
+@APP.get("/s45/debts")
+def s45_debts_route():
+    return jsonify(s45_debts())
 
 
 @APP.get("/open/state")
@@ -475,6 +531,7 @@ def health():
             "text_intact_with_motor": COMPANION.text_is_intact() if COMPANION is not None else None,
             "s43": salle_health(),
             "s44": s44_health(),
+            "s45": s45_debts(),
         }
     )
     HEALTH_CACHE["data"] = payload
@@ -884,7 +941,7 @@ def salle_fusion():
 
 
 def main() -> None:
-    global ENGINE, PROBE_LATENCY, COMPANION, ROBOT3D, COMPANION3D, SALLE, SALLE_OPEN, S44_INFO
+    global ENGINE, PROBE_LATENCY, COMPANION, ROBOT3D, COMPANION3D, SALLE, SALLE_OPEN, SALLE_ARENA, S44_INFO
     parser = argparse.ArgumentParser()
     parser.add_argument("--host", default=HOST)
     parser.add_argument("--port", type=int, default=8768)
@@ -902,6 +959,16 @@ def main() -> None:
     ROBOT3D.start()
     COMPANION3D = MotorVisionCompanion(ROBOT3D.branch) if ROBOT3D.branch is not None else None
     SALLE = SalleSession(ENGINE, floors_provider=floors, with_voice=True, scene="room")
+    SALLE_ARENA = SalleSession(
+        ENGINE,
+        floors_provider=floors,
+        with_voice=False,
+        scene="arene",
+        task="stand",
+        gesture_path=ROOT / "data" / "lab" / "s45" / "gestes" / "branch_s45.pt",
+        memory_path=ROOT / "data" / "lab" / "s45" / "arene_memoire.jsonl",
+        dialogue_path=ROOT / "data" / "lab" / "s45" / "arene_dialogues.jsonl",
+    )
     SALLE_OPEN = SalleSession(
         ENGINE,
         floors_provider=floors,
