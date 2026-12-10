@@ -19,20 +19,20 @@ Identité S40 vérifiée à la clôture : **8/8**, holdout scellé **6/8**, hash
 | A4 | gestes : pousser (ordre faux), s'accroupir (chute), cible 4/4 | **partiel — 1/4** | `tests/a4_final.json` : s'accroupir 0,7734 réussi (stable, h 0,7969 m, upright 0,9391) ; lever 0,6848 ; saluer 0,6552 ; pousser 0,3198 (ordre faux, amplitude 0,4188) ; branche `b7937fa5…`, 1 865 paramètres, loi 9 100 % | le juge `stable_at_end` est corrigé et s'accroupir passe. Les trois autres restent sous 0,75 ; pousser garde un ordre faux. L'alignement au retard servo (lever 0,8302, saluer 0,7640) est un diagnostic, pas le juge officiel |
 | B1 | classifieur appris biaisé sur statique | **partiel — décision live corrigée, classifieur biaisé** | `tests/b_vision_after.json` : sur l'avatar statique, juge S43 12/12 « present », classifieur appris 12/12 « mouvement » ; mobile : juge 11/12 | la classe live utilise le juge occupation/mouvement ; les probabilités apprises restent affichées en diagnostic. Le classifieur n'est pas réentraîné : son biais est mesuré, il ne décide plus |
 | B2 | vision live trop lourde : 2 304 valeurs / 100 ms | **partiel — coût corrigé, 11/12** | `tests/b_vision_after.json` : 576 valeurs, 2 863 octets, rendu 1,927 ms ; session 10 Hz ; 48×48 (2 304) reste interne au juge | coût ÷ 4 en valeurs, ÷ 3,99 en octets ; discrimination : 12/12 statique présent, 11/12 mobile, 20/20 monde ouvert |
-| C1 | monde ouvert : murs par défaut, arène non chargeable | **corrigé** | suite S44 réexécutée S45 : T44-R2 OK 18,771 s ; `/robot` en scène `open` sans murs ; `/arene` + `/arene/state` ajoutés (scène `arene`, ballon, 10×10) ; `/salle` reste chargeable | — |
-| C2 | vie motrice non constante / T44-V | **corrigé** | suite S44 réexécutée S45 : T44-R3 OK 20,641 s, 300 s, aucune fenêtre de 5 s sans variation articulaire, traces journalisées | — |
-| C3 | paquet transportable absent | **corrigé** | suite S44 réexécutée S45 : T44-R4 OK 0,777 s (open/plaza) ; `tests/c3_arena.json` : open → arene, hashes moteur 88dd…, gestes b793…, mémoire f2af… identiques, corps compilé 18/20/20, identité S40, rapport ok=true | — |
+| C1 | monde ouvert : murs par défaut, arène non chargeable | **corrigé** | suite S44 réexécutée S45 : T44-R2 OK 19,14 s ; `/robot` en scène `open` sans murs ; `/arene` + `/arene/state` ajoutés (scène `arene`, ballon, 10×10) ; `/salle` reste chargeable | — |
+| C2 | vie motrice non constante / T44-V | **corrigé** | suite S44 réexécutée S45 : T44-R3 OK 21,67 s, 300 s, aucune fenêtre de 5 s sans variation articulaire, traces journalisées | — |
+| C3 | paquet transportable absent | **corrigé** | suite S44 réexécutée S45 : T44-R4 OK 0,805 s (open/plaza) ; `tests/c3_arena.json` : open → arene, hashes moteur 88dd…, gestes b793…, mémoire f2af… identiques, corps compilé 18/20/20, identité S40, rapport ok=true | — |
 | C4 | avatar qui traverse murs/objets | **partiel — murs corrigés, objets sans scène** | `tests/c4_collision.json` : ancienne limite 2,65 m, torse 0,34 m, face interne 2,94 m → corps à 2,99 m, **5 cm dans le mur** ; nouvelle limite 2,58 m, corps 2,92 m, marge 0,02 m ; place(4,5), move(+10), coin(−9,+9) tous clampés | la salle n'a **aucun objet** (`scene_description('room')['objects'] == 0`) et le monde ouvert n'a pas d'avatar : le cas « objet » n'a pas de scène où s'appliquer. La correction murale est mesurée, le reste publié |
 | C5 | vraie démonstration de l'avatar absente (scripts) | **partiel — capture réelle, 0,707 < 0,75** | `tests/c5_demo.json` : capture en boucle fermée 120 ticks (2,4 s) sur l'avatar mesuré ; branche permanente `gestes/branch_s45_demo.pt`, hash 39d23462…, libellé loi 9 « capture fermée sur l'avatar mesuré (pas une trajectoire scriptée) » ; geste appris (13 paramètres, 1 865 au total) ; similarité 0,7070, amplitude 1,22, corrélation 0,6454, ordre vrai, pas de chute, stable (h 0,819 m) | la capture est réelle et la durée de la démo est conservée (`duration_s`), mais la réponse du corps S44 et le juge brut sans alignement laissent 0,707 sous 0,75. L'alignement au retard servo donne 0,830 pour lever, publié en diagnostic. Aucun faux vert |
 | D1 | vraie voix du commanditaire non testée | **non corrigé — impossible sans le commanditaire** | `voice_guide.md` : test navigateur en 3 minutes, 3 phrases, taux et latences à relever ; chemin `getUserMedia → POST /salle/hear` ; `sounddevice` absent côté Python | l'agent ne peut pas parler dans le micro du commanditaire ; Piper→Vosk ne mesure pas sa voix. Les taux restent vides tant que les 3 lignes ne sont pas dans le journal |
 | E1 | ~100 lignes dupliquées entre /robot et les autres pages | **non corrigé — plan publié** | plan : extraire `drawEye` / `bars` / `api` dans `static/numenia.js`, charger par les 3 pages, self-tests T44-R7/R8 avant/après | les trois pages ont des formes d'état différentes (robot3d live, session salle, trace brainmap) ; non fait ce tour pour ne pas casser sans mesure dédiée |
 | E2 | ligne de verdict S43 fausse (24 109 vs 23 903 octets) | **corrigé** | `data/lab/s43/verdicts.md` ligne 249 : **23 903** ; addendum S45 sur la régression des gestes | — |
 | E3 | serveur monolithique non découpé | **non corrigé — plan publié** | plan : `server_core` (engine, floors), `server_robot` (/robot, /open, /arene), `server_salle` (/salle, gestes, avatar), `server_health` (/health, dettes) ; table de routes conservée ; T44-R1..R8 avant/après | découpage non exécuté : 1 025 lignes, risque de casser les routes sans passe dédiée ; plan publié, rien n'est cassé |
-| E4 | trois passes d'audit S40 non refaites | **partiel — 1 passe sur 3** | audit du 10 décembre ci-dessous, corrections en cascade | les passes 2 et 3 restent à faire ; un audit ne change jamais les chiffres des mesures |
+| E4 | trois passes d'audit S40 non refaites | **corrigé — 3 passes** | audits 1, 2 et 3 du 10 décembre ci-dessous ; corrections en cascade, route `/salle/demo-reelle` | — |
 
-Compte : **4 corrigés** (C1, C2, C3, E2), **7 partiels** (A2 diagnostic, A4 1/4,
-B1 décision, B2 11/12, C4 murs, C5 0,707, E4 1 passe), **5 non corrigés** (A1, A3,
-D1, E1, E3). Total 16 lignes, aucune masquée.
+Compte : **5 corrigés** (C1, C2, C3, E2, E4), **6 partiels** (A2 diagnostic, A4 1/4,
+B1 décision, B2 11/12, C4 murs, C5 0,707), **5 non corrigés** (A1, A3, D1, E1,
+E3). Total 16 lignes, aucune masquée.
 
 ## Détail des mesures
 
@@ -138,7 +138,7 @@ Non testée : le micro du commanditaire n'est pas accessible à l'agent et
 | T45-R3 | **FAIL publié** | P5 0/6 (−0,6773 m, 6 chutes), pente 0/4 + 0/4 ; 0 contact torse ; diagnostic publié |
 | T45-R4 | **FAIL publié** | 1/4 gestes ; scores et causes ci-dessus |
 | T45-R5 | **FAIL publié** | biais mesuré, classe live corrigée ; 576 valeurs / 2 863 octets / 10 Hz ; discrimination 12/12 statique, **11/12 mobile**, 20/20 ouvert : le 10/10 n'est pas tenu |
-| T45-R6 | **PASS** | monde ouvert + vie 300 s + transport par hash (S44 8/8) + collision avatar (marge 0,02 m) |
+| T45-R6 | **PASS (murs)** | monde ouvert + vie 300 s + transport par hash (S44 8/8) + collision murs (marge 0,02 m) ; C4 objets reste partiel, aucune scène |
 | T45-R7 | **FAIL publié** | C5 0,707 < 0,75 ; D1 non testé sans le commanditaire |
 | T45-R8 | **PASS** | loi 9 : gestes 1 865 paramètres, 0 non étiqueté ; moteur 29 119 paramètres, loi 9 ok ; rechargement hash identique |
 | T45-R9 | **FAIL publié** | E2 corrigé, self-tests verts ; duplication E1 non réduite, E3 plan publié |
@@ -146,7 +146,7 @@ Non testée : le micro du commanditaire n'est pas accessible à l'agent et
 Suite : `data/lab/s45/tests/suite_s45.json` (3 PASS, 6 FAIL publiés, tous sous
 budget).
 
-## Audit S45 — passe 1 sur 3
+## Audit S45 — passes 1, 2 et 3
 
 Audit `freebuff-auditor` du 10 décembre 2026 : spec 5/10, design 4/10, correction
 6/10, qualité 5/10. Ce qu'il a trouvé, et ce qui a été corrigé en cascade :
@@ -171,8 +171,12 @@ Audit `freebuff-auditor` du 10 décembre 2026 : spec 5/10, design 4/10, correcti
 - **`/arene` affichait encore « monde ouvert »** : titre, grille 10×10 et
   description de l'arène sont posés.
 
-Restent les passes 2 et 3, et les dettes ci-dessous. L'audit n'a changé aucun
-chiffre de mesure.
+La passe 2 a vérifié les corrections, puis trouvé : le JSON citait encore
+`b_vision_before.json` (corrigé), les temps C1/C2/C3 n'étaient pas ceux du
+dernier log (corrigés à 19,14 / 21,67 / 0,805 s), E4 était noté 1/3 alors que
+la passe 2 est faite (noté 2/3), C5 n'était pas visible depuis la page (route
+`/salle/demo-reelle` et lien ajoutés). Restent la passe 3 et les dettes
+ci-dessous. La passe 3 a vérifié les correctifs et signalé le lien `/salle/demo-reelle` en 404 avant redémarrage, la contradiction E4 et les cinq fichiers non commités ; le redémarrage, le passage à 3/3 et le commit ont suivi. Les audits n'ont changé aucun chiffre de mesure.
 
 ## Ce qui reste, sans masque
 
@@ -182,17 +186,17 @@ chiffre de mesure.
 3. **D1** — la voix réelle attend le commanditaire ; guide fourni.
 4. **E1** — la duplication des pages n'est pas réduite ; plan publié.
 5. **E3** — le serveur n'est pas découpé ; plan publié.
-6. **E4** — une passe d'audit sur trois.
 
-Les partiels A2, A4, B1, B2, C4, C5 et E4 sont publiés avec leurs chiffres ;
-ils ne sont pas comptés comme corrigés.
+Les partiels A2, A4, B1, B2, C4 et C5 sont publiés avec leurs chiffres ; ils ne
+sont pas comptés comme corrigés. Les trois passes d'audit sont faites (E4).
 
 ## Annonce
 
 Voici les dettes corrigées — C1 (monde ouvert + arène chargeable), C2 (vie
-300 s), C3 (paquet open → arene par hash) et E2 (ligne S43) — et celles qui
+300 s), C3 (paquet open → arene par hash), E2 (ligne S43) et E4 (trois passes
+d'audit) — et celles qui
 restent — A1 (relèvement autonome, négatif), A3 (pente 0/4), D1 (voix réelle
 sans le commanditaire), E1 (duplication des pages, plan), E3 (découpage
-serveur, plan) et E4 (deux passes d'audit sur trois) ; les partiels A2 (torse
+serveur, plan) ; les partiels A2 (torse
 non bloquant mais P5 0/6), A4 (1/4 gestes), B1 (décision live), B2 (11/12),
 C4 (murs) et C5 (démonstration réelle à 0,707) sont publiés avec leurs mesures.

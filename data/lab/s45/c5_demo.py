@@ -22,7 +22,6 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 
 from mycelia.core.chat import CoreEngine  # noqa: E402
-from mycelia.robot3d.humanoid import JOINT_NAMES  # noqa: E402
 from mycelia.salle.session import SalleSession  # noqa: E402
 
 SOURCE = ROOT / "data" / "lab" / "s45" / "gestes" / "branch_s45.pt"

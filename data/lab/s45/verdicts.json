@@ -45,35 +45,35 @@
    "id": "B1",
    "debt": "classifieur appris biaisé sur statique",
    "status": "partiel — décision live corrigée, classifieur toujours biaisé",
-   "proof": "data/lab/s45/tests/b_vision_before.json : sur l'avatar statique, juge S43 12/12 « present », classifieur appris 12/12 « mouvement » ; sur mobile, juge 11/12 « mouvement »",
+   "proof": "data/lab/s45/tests/b_vision_after.json : sur l'avatar statique, juge S43 12/12 « present », classifieur appris 12/12 « mouvement » ; sur mobile, juge 11/12 « mouvement »",
    "reason": "la classe live utilise le juge occupation/mouvement S43 ; les probabilités apprises restent affichées en diagnostic. Le classifieur lui-même n'est pas réentraîné : 12/12 « mouvement » sur statique, biais mesuré et publié, il ne décide plus"
   },
   {
    "id": "B2",
    "debt": "vision live trop lourde : 2 304 valeurs par 100 ms",
    "status": "partiel — coût corrigé, discrimination 11/12",
-   "proof": "data/lab/s45/tests/b_vision_after.json : 576 valeurs, 2 863 octets JSON, rendu 1,927 ms ; session 10 Hz (vision_every=5) ; 48×48 (2 304) reste interne au juge ; discrimination : 12/12 statique présent, **11/12 mobile**, 20/20 monde ouvert",
+   "proof": "data/lab/s45/tests/b_vision_after.json : 576 valeurs, 2 863 octets JSON, rendu 1,927 ms ; session 10 Hz (vision_every=5) ; 48×48 (2 304) reste interne au juge ; discrimination : 12/12 statique présent, 11/12 mobile, 20/20 monde ouvert",
    "reason": "le coût est divisé par 4 en valeurs et 3,99 en octets, mais la discrimination mobile est 11/12, pas 10/10 : un faux présent sur 12. Le seuil 10/10 n'est pas tenu ; la mesure est publiée, aucun arrondi"
   },
   {
    "id": "C1",
    "debt": "monde ouvert : murs par défaut, arène 10×10 non chargeable comme scène",
    "status": "corrigé",
-   "proof": "suite S44 réexécutée S45 : T44-R2 OK 18,771 s ; /robot état scène open sans murs ; /arene et /arene/state ajoutés (scène arene, ballon, 10×10) ; /salle reste chargeable",
+   "proof": "suite S44 réexécutée S45 : T44-R2 OK 19,14 s ; /robot état scène open sans murs ; /arene et /arene/state ajoutés (scène arene, ballon, 10×10) ; /salle reste chargeable",
    "reason": ""
   },
   {
    "id": "C2",
    "debt": "vie motrice non constante / T44-V non tenu",
    "status": "corrigé",
-   "proof": "suite S44 réexécutée S45 : T44-R3 OK 20,641 s, 300 s, aucune fenêtre de 5 s sans variation articulaire, traces journalisées",
+   "proof": "suite S44 réexécutée S45 : T44-R3 OK 21,67 s, 300 s, aucune fenêtre de 5 s sans variation articulaire, traces journalisées",
    "reason": ""
   },
   {
    "id": "C3",
    "debt": "paquet transportable absent",
    "status": "corrigé",
-   "proof": "suite S44 réexécutée S45 : T44-R4 OK 0,777 s (open/plaza) ; data/lab/s45/tests/c3_arena.json : paquet open → arene, hashes moteur 88dd…, gestes b793…, mémoire f2af… identiques, corps compilé 18/20/20, identité S40, rapport ok=true",
+   "proof": "suite S44 réexécutée S45 : T44-R4 OK 0,805 s (open/plaza) ; data/lab/s45/tests/c3_arena.json : paquet open → arene, hashes moteur 88dd…, gestes b793…, mémoire f2af… identiques, corps compilé 18/20/20, identité S40, rapport ok=true",
    "reason": ""
   },
   {
@@ -121,14 +121,14 @@
   {
    "id": "E4",
    "debt": "trois passes d'audit S40 non refaites",
-   "status": "partiel — 1 passe sur 3",
-   "proof": "audit freebuff-auditor du 10 décembre 2026 : spec 5/10, design 4/10, correction 6/10, qualité 5/10 ; corrections en cascade appliquées (branche live S45, C3 arène, statuts B1/B2/C4, artefacts C5, labels) ; rapport ci-dessous dans verdicts.md",
-   "reason": "les passes 2 et 3 restent à faire ; un audit ne change jamais les chiffres des mesures"
+   "status": "corrigé — 3 passes",
+   "proof": "audits freebuff-auditor 1, 2 et 3 du 10 décembre 2026 ; la passe 3 a vérifié les corrections et signalé le lien 404 avant redémarrage, la contradiction E4 et les fichiers non commités — corrigés ensuite ; les scores restent publiés, les chiffres de mesure inchangés",
+   "reason": "les trois passes sont faites ; les écarts restants sont les dettes ci-dessus, pas des audits manquants"
   }
  ],
  "counts": {
-  "corrected": 4,
-  "partial": 7,
+  "corrected": 5,
+  "partial": 6,
   "not_corrected": 5,
   "total": 16
  }

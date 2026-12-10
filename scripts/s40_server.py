@@ -832,6 +832,14 @@ def salle_state():
     return jsonify(payload)
 
 
+@APP.get("/salle/demo-reelle")
+def salle_demo_reelle():
+    path = ROOT / "data" / "lab" / "s45" / "tests" / "c5_demo.json"
+    if not path.exists():
+        return jsonify({"ok": False, "error": "mesure C5 absente"}), 404
+    return jsonify({"ok": True, **json.loads(path.read_text(encoding="utf-8"))})
+
+
 @APP.get("/salle/thought")
 def salle_thought():
     try:
