@@ -1,0 +1,124 @@
+{
+ "session": "S46-B",
+ "perimeter": "moteur Rust mycelia/sandbox-rs + pont Python mycelia/body/generic.py utilises par /library",
+ "law": "tout mouvement = matiere (poids) -> entrees nommees [moteur,id,valeur] -> cibles -> MuJoCo",
+ "actions": [
+  {
+   "id": "rust.trot",
+   "file": "mycelia/sandbox-rs/src/main.rs",
+   "name": "mode trot (set_trot, target mode trot, rampe 1 s, amortisseur de lacet)",
+   "effect": "12 angles moteur periodiques : TROT_A=0.25, TROT_B=0.6, TROT_FREQ=2.0, TROT_YAW_KD=8.0, phase FL/RR=0, FR/RL=pi, virage par modulation laterale",
+   "size_lines": 95,
+   "removed": true,
+   "replacement": "tetes apprises go2_avant, go2_virage, go2_arriere (CEM, essais-erreurs)",
+   "status": "remplace"
+  },
+  {
+   "id": "rust.move",
+   "file": "mycelia/sandbox-rs/src/main.rs",
+   "name": "mode move (danse)",
+   "effect": "tous les actionneurs suivent home + 0.22*sin(2*pi*0.45*t)",
+   "size_lines": 8,
+   "removed": true,
+   "replacement": "aucune danse revendiquee ; les intents appris couvrent avance/recul/virage",
+   "status": "supprime_non_revendique"
+  },
+  {
+   "id": "rust.arm_pose",
+   "file": "mycelia/sandbox-rs/src/main.rs",
+   "name": "pose de bras (salut)",
+   "effect": "4 actionneurs apres la base decales de +/-22 % de leur plage",
+   "size_lines": 14,
+   "removed": true,
+   "replacement": "tete apprise panda_reach : cible nommee x,y,z -> 7 valeurs moteur",
+   "status": "remplace"
+  },
+  {
+   "id": "rust.jump",
+   "file": "mycelia/sandbox-rs/src/main.rs",
+   "name": "saut par force sur la racine",
+   "effect": "force verticale 200 N pendant 0.2 s",
+   "size_lines": 5,
+   "removed": true,
+   "replacement": "aucune politique de force entrainee ; le saut n'est plus une competence revendiquee",
+   "status": "supprime_echec_publie"
+  },
+  {
+   "id": "rust.push",
+   "file": "mycelia/sandbox-rs/src/main.rs",
+   "name": "poussee textuelle",
+   "effect": "consigne -> direction (avant/gauche/droite/haut/arriere) + 35 N + duree",
+   "size_lines": 22,
+   "removed": true,
+   "replacement": "la force reste une entree physique manuelle (panneau /library) ; aucune competence de poussee revendiquee",
+   "status": "supprime_echec_publie"
+  },
+  {
+   "id": "rust.instruct",
+   "file": "mycelia/sandbox-rs/src/main.rs",
+   "name": "table consigne -> action",
+   "effect": "avance, recule, gauche, droite, saute, salue, bouge, pousse, plus vite, moins vite, tiens, reset",
+   "size_lines": 82,
+   "removed": true,
+   "replacement": "le pont n'interprete plus le texte ; matter.py transforme la phrase en intent (avant/gauche/droite/arriere/debout/atteindre), sans angle",
+   "status": "remplace"
+  },
+  {
+   "id": "python.trot",
+   "file": "mycelia/body/generic.py",
+   "name": "trot Python (LEG_PHASE, TROT_A/B/FREQ, amortisseur de lacet, cible sinusoidale)",
+   "effect": "meme demarche cablee, utilisee quand Rust n'est pas disponible",
+   "size_lines": 62,
+   "removed": true,
+   "replacement": "les memes tetes apprises alimentent les cibles, en Rust ou en Python",
+   "status": "remplace"
+  },
+  {
+   "id": "python.move",
+   "file": "mycelia/body/generic.py",
+   "name": "mode move (danse Python)",
+   "effect": "sinusoide sur tous les actionneurs",
+   "size_lines": 6,
+   "removed": true,
+   "replacement": "aucune danse revendiquee",
+   "status": "supprime_non_revendique"
+  },
+  {
+   "id": "python.arm_pose",
+   "file": "mycelia/body/generic.py",
+   "name": "pose de bras Python (_arm_pose)",
+   "effect": "4 actionneurs (shoulder/elbow/wrist ou joint2..5) decales de +/-0.22*plage",
+   "size_lines": 16,
+   "removed": true,
+   "replacement": "tete apprise panda_reach",
+   "status": "remplace"
+  },
+  {
+   "id": "python.jump_push",
+   "file": "mycelia/body/generic.py",
+   "name": "saut et poussee Python (instruct + _instruct_force)",
+   "effect": "200 N vertical fixe ; 35 N directionnels issus du texte",
+   "size_lines": 46,
+   "removed": true,
+   "replacement": "entree force manuelle uniquement ; aucune competence revendiquee",
+   "status": "supprime_echec_publie"
+  },
+  {
+   "id": "python.gait_force",
+   "file": "mycelia/body/generic.py",
+   "name": "repli de demarche par force (_gait_force)",
+   "effect": "35 N sur la racine pendant 0.8 s pour les corps sans quatre pattes",
+   "size_lines": 11,
+   "removed": true,
+   "replacement": "supprime ; sans matiere, le pont ne compose aucun mouvement",
+   "status": "supprime_non_revendique"
+  }
+ ],
+ "outside_perimeter": [
+  {
+   "id": "s42.cpg_walk",
+   "file": "mycelia/robot3d/branch.py + mycelia/body/competences.py",
+   "note": "CPG historiques S42/S46 du banc /robot et /body, non utilises par /library ; dette nommee, non modifiee dans S46-B"
+  }
+ ]
+}

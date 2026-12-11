@@ -1,0 +1,75 @@
+{
+ "session": "S46-B",
+ "posed_before_training": true,
+ "quadrupede": {
+  "stand": {
+   "judge": "rester debout 4 s, aucune chute",
+   "seeds": [
+    46001,
+    46002
+   ]
+  },
+  "forward": {
+   "judge": ">= 1,0 m en 5 s, aucune chute",
+   "seeds": [
+    46011,
+    46012,
+    46013
+   ]
+  },
+  "turn_left": {
+   "judge": ">= 35 deg de lacet vers la gauche en 4 s, aucune chute",
+   "seeds": [
+    46021,
+    46022
+   ]
+  },
+  "turn_right": {
+   "judge": "<= -35 deg de lacet vers la droite en 4 s, aucune chute",
+   "seeds": [
+    46023,
+    46024
+   ]
+  },
+  "back": {
+   "judge": "<= -0,5 m en 5 s, aucune chute",
+   "seeds": [
+    46031,
+    46032
+   ]
+  }
+ },
+ "bras": {
+  "judge": "3 cibles fraîches atteintes à moins de 5 cm en 2,5 s",
+  "targets": [
+   [
+    0.55,
+    0.15,
+    0.52
+   ],
+   [
+    0.48,
+    -0.14,
+    0.66
+   ],
+   [
+    0.62,
+    0.02,
+    0.46
+   ]
+  ],
+  "seeds": [
+   47001,
+   47002,
+   47003
+  ]
+ },
+ "budgets": {
+  "quadrupede_stand_generations": 12,
+  "quadrupede_forward_generations": 55,
+  "quadrupede_turn_generations": 40,
+  "quadrupede_back_generations": 22,
+  "bras_generations": 70,
+  "max_wall_seconds": 1500
+ }
+}

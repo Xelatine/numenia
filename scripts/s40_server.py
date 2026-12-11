@@ -26,6 +26,9 @@ sys.path.insert(0, str(ROOT))
 
 from flask import Flask, Response, jsonify, request, send_file, stream_with_context  # noqa: E402
 
+from mycelia.body.generic import GenericSession, index_summary, list_models  # noqa: E402
+from mycelia.body.lab import S46Lab  # noqa: E402
+from mycelia.body.style import STYLE_DIR  # noqa: E402
 from mycelia.core.brainmap import build_map_data, load_page, trace_from_snapshot  # noqa: E402
 from mycelia.core.chat import CoreEngine, metric_is_current  # noqa: E402
 from mycelia.core.probe import ActivationProbe, measure_probe_latency  # noqa: E402
@@ -51,6 +54,10 @@ ROBOT3D: Robot3DDemo | None = None
 SALLE: SalleSession | None = None
 SALLE_OPEN: SalleSession | None = None
 SALLE_ARENA: SalleSession | None = None
+S46: S46Lab | None = None
+S46_LOCK = threading.RLock()
+GENERIC = GenericSession()
+GENERIC_LOCK = threading.RLock()
 COMPANION3D: MotorVisionCompanion | None = None
 MOTOR_SANDBOX = None
 MOTOR_LOCK = threading.Lock()
@@ -253,9 +260,304 @@ def brainmap_text_page():
     return load_page()
 
 
+@APP.get("/library")
+def library_page():
+    return Response((ROOT / "mycelia" / "body" / "library.html").read_text(encoding="utf-8"), mimetype="text/html")
+
+
+@APP.get("/library/state")
+def library_state():
+    with GENERIC_LOCK:
+        session = GENERIC.state()
+    return jsonify({"ok": True, **index_summary(), "session": session})
+
+
+@APP.get("/library/list")
+def library_list():
+    try:
+        limit = max(1, min(500, int(request.args.get("limit", 200))))
+        offset = max(0, int(request.args.get("offset", 0)))
+    except (TypeError, ValueError):
+        return jsonify({"ok": False, "error": "limit et offset doivent être des entiers"}), 400
+    return jsonify(list_models(
+        query=str(request.args.get("q", "")),
+        kind=str(request.args.get("kind", "")),
+        source=str(request.args.get("source", "")),
+        limit=limit,
+        offset=offset,
+    ))
+
+
+@APP.post("/library/load")
+def library_load():
+    body = request.get_json(silent=True) or {}
+    path = str(body.get("path", "")).strip()
+    if not path:
+        return jsonify({"ok": False, "error": "chemin vide"}), 400
+    try:
+        with GENERIC_LOCK:
+            state = GENERIC.load(path)
+        return jsonify(state)
+    except FileNotFoundError as error:
+        return jsonify({"ok": False, "error": str(error)}), 404
+    except ValueError as error:
+        return jsonify({"ok": False, "error": str(error)}), 400
+    except Exception as error:  # noqa: BLE001
+        return jsonify({"ok": False, "error": f"{type(error).__name__}: {error}"}), 500
+
+
+@APP.get("/library/session")
+def library_session():
+    with GENERIC_LOCK:
+        return jsonify(GENERIC.state())
+
+
+@APP.post("/library/command")
+def library_command():
+    body = request.get_json(silent=True) or {}
+    try:
+        with GENERIC_LOCK:
+            return jsonify(GENERIC.command(body.get("actuator"), float(body.get("value", 0.0))))
+    except Exception as error:  # noqa: BLE001
+        return jsonify({"ok": False, "error": f"{type(error).__name__}: {error}"}), 400
+
+
+@APP.post("/library/mode")
+def library_mode():
+    body = request.get_json(silent=True) or {}
+    mode = str(body.get("mode", "hold")).strip().lower()
+    if mode in ("hold", "repos", "tenir"):
+        try:
+            with GENERIC_LOCK:
+                return jsonify(GENERIC.hold())
+        except Exception as error:  # noqa: BLE001
+            return jsonify({"ok": False, "error": f"{type(error).__name__}: {error}"}), 400
+    if mode in ("manual", "manuel"):
+        try:
+            with GENERIC_LOCK:
+                return jsonify(GENERIC.manual())
+        except Exception as error:  # noqa: BLE001
+            return jsonify({"ok": False, "error": f"{type(error).__name__}: {error}"}), 400
+    return jsonify({"ok": False, "error": "mode supprimé : le mouvement vient de la matière, pas d'une macro"}), 410
+
+
+@APP.post("/library/trot")
+def library_trot():
+    # Kept only to answer the old page honestly.  The gait was removed from the
+    # Rust and Python bridges in S46-B.
+    return jsonify({"ok": False, "error": "action supprimée : la démarche vient de la matière entraînée"}), 410
+
+
+@APP.post("/library/reach")
+def library_reach():
+    body = request.get_json(silent=True) or {}
+    target = body.get("target")
+    if not isinstance(target, (list, tuple)) or len(target) != 3:
+        return jsonify({"ok": False, "error": "cible [x, y, z] attendue"}), 400
+    try:
+        with GENERIC_LOCK:
+            return jsonify(GENERIC.reach([float(value) for value in target]))
+    except ValueError as error:
+        return jsonify({"ok": False, "error": str(error)}), 400
+    except Exception as error:  # noqa: BLE001
+        return jsonify({"ok": False, "error": f"{type(error).__name__}: {error}"}), 400
+
+
+def _vector3(value, label: str) -> list[float]:
+    if value is None:
+        return [0.0, 0.0, 0.0]
+    if not isinstance(value, (list, tuple)) or len(value) != 3:
+        raise ValueError(f"{label} doit être une liste de 3 nombres")
+    return [float(value[0]), float(value[1]), float(value[2])]
+
+
+@APP.post("/library/force")
+def library_force():
+    body = request.get_json(silent=True) or {}
+    try:
+        force = _vector3(body.get("force"), "force")
+        torque = _vector3(body.get("torque"), "torque")
+        with GENERIC_LOCK:
+            return jsonify(GENERIC.force(body.get("body"), force, torque, float(body.get("duration_s", 0.5))))
+    except KeyError as error:
+        return jsonify({"ok": False, "error": str(error)}), 404
+    except Exception as error:  # noqa: BLE001
+        return jsonify({"ok": False, "error": f"{type(error).__name__}: {error}"}), 400
+
+
+@APP.post("/library/force/clear")
+def library_force_clear():
+    try:
+        with GENERIC_LOCK:
+            return jsonify(GENERIC.clear_force())
+    except Exception as error:  # noqa: BLE001
+        return jsonify({"ok": False, "error": f"{type(error).__name__}: {error}"}), 400
+
+
+@APP.post("/library/camera")
+def library_camera():
+    body = request.get_json(silent=True) or {}
+    try:
+        with GENERIC_LOCK:
+            return jsonify(GENERIC.camera(
+                azimuth=body.get("azimuth"),
+                elevation=body.get("elevation"),
+                distance=body.get("distance"),
+                follow=body.get("follow"),
+                reset=bool(body.get("reset")),
+            ))
+    except Exception as error:  # noqa: BLE001
+        return jsonify({"ok": False, "error": f"{type(error).__name__}: {error}"}), 400
+
+
+@APP.post("/library/instruct")
+def library_instruct():
+    body = request.get_json(silent=True) or {}
+    text = str(body.get("text", "")).strip()
+    if not text:
+        return jsonify({"ok": False, "error": "consigne vide"}), 400
+    try:
+        with GENERIC_LOCK:
+            return jsonify(GENERIC.instruct(text))
+    except Exception as error:  # noqa: BLE001
+        return jsonify({"ok": False, "error": f"{type(error).__name__}: {error}"}), 400
+
+
+@APP.post("/library/reset")
+def library_reset():
+    try:
+        with GENERIC_LOCK:
+            return jsonify(GENERIC.reset())
+    except Exception as error:  # noqa: BLE001
+        return jsonify({"ok": False, "error": f"{type(error).__name__}: {error}"}), 400
+
+
+@APP.post("/library/stop")
+def library_stop():
+    with GENERIC_LOCK:
+        GENERIC.stop()
+    return jsonify({"ok": True})
+
+
 @APP.get("/robot")
 def robot_page():
+    return Response((ROOT / "mycelia" / "body" / "robot.html").read_text(encoding="utf-8"), mimetype="text/html")
+
+
+@APP.get("/robot/raw")
+def robot_raw_page():
     return (ROOT / "mycelia" / "robot3d" / "page3d.html").read_text(encoding="utf-8")
+
+
+@APP.get("/body")
+def body_page():
+    return Response((ROOT / "mycelia" / "body" / "body.html").read_text(encoding="utf-8"), mimetype="text/html")
+
+
+def s46_state_payload() -> dict:
+    if S46 is None:
+        return {"ok": False, "error": "banc S46 non démarré"}
+    return S46.state()
+
+
+@APP.get("/body/state")
+def body_state():
+    with S46_LOCK:
+        return jsonify(s46_state_payload())
+
+
+@APP.post("/body/switch")
+def body_switch():
+    global HEALTH_CACHE
+    body = request.get_json(silent=True) or {}
+    key = str(body.get("body", "bipede")).strip()
+    style = str(body.get("style", "ambre")).strip()
+    if S46 is None:
+        return jsonify({"ok": False, "error": "banc S46 non démarré"}), 503
+    try:
+        with S46_LOCK:
+            report = S46.switch_body(key, style=style)
+        HEALTH_CACHE = {"at": 0.0, "data": None}
+        return jsonify({"ok": True, **report})
+    except KeyError as error:
+        return jsonify({"ok": False, "error": str(error)}), 400
+    except Exception as error:  # noqa: BLE001
+        return jsonify({"ok": False, "error": f"{type(error).__name__}: {error}"}), 500
+
+
+@APP.post("/body/explore")
+def body_explore():
+    global HEALTH_CACHE
+    body = request.get_json(silent=True) or {}
+    key = str(body.get("body", "")).strip() or None
+    if S46 is None:
+        return jsonify({"ok": False, "error": "banc S46 non démarré"}), 503
+    try:
+        with S46_LOCK:
+            result = S46.explore(key)
+        HEALTH_CACHE = {"at": 0.0, "data": None}
+        return jsonify(result)
+    except KeyError as error:
+        return jsonify({"ok": False, "error": str(error)}), 400
+    except Exception as error:  # noqa: BLE001
+        return jsonify({"ok": False, "error": f"{type(error).__name__}: {error}"}), 500
+
+
+@APP.post("/body/command")
+def body_command():
+    body = request.get_json(silent=True) or {}
+    text = str(body.get("text", "")).strip()
+    if not text:
+        return jsonify({"ok": False, "error": "commande vide"}), 400
+    if S46 is None:
+        return jsonify({"ok": False, "error": "banc S46 non démarré"}), 503
+    try:
+        degrees = float(body.get("degrees", 20.0))
+        with S46_LOCK:
+            return jsonify(S46.command(text, degrees))
+    except KeyError as error:
+        return jsonify({"ok": False, "error": str(error)}), 400
+    except Exception as error:  # noqa: BLE001
+        return jsonify({"ok": False, "error": f"{type(error).__name__}: {error}"}), 500
+
+
+@APP.get("/robot/s46/state")
+def robot_s46_state():
+    with S46_LOCK:
+        payload = s46_state_payload()
+    payload.setdefault("ok", True)
+    payload["floors"] = floors()
+    return jsonify(payload)
+
+
+@APP.get("/s46/style/<body>/<style>/<path:name>")
+def s46_style(body: str, style: str, name: str):
+    path = (STYLE_DIR / body / style / name).resolve()
+    if not path.is_file() or STYLE_DIR.resolve() not in path.parents:
+        return ("introuvable", 404)
+    mime = {".glb": "model/gltf-binary", ".json": "application/json"}.get(path.suffix.lower())
+    return send_file(path, mimetype=mime, conditional=True)
+
+
+@APP.get("/s46/sessions")
+def s46_sessions():
+    if S46 is None:
+        return jsonify([])
+    with S46_LOCK:
+        return jsonify(S46.sessions())
+
+
+@APP.get("/s46/replay/<path:name>")
+def s46_replay(name: str):
+    if S46 is None:
+        return jsonify({"ok": False, "error": "banc S46 non démarré"}), 503
+    try:
+        with S46_LOCK:
+            return jsonify(S46.replay(name))
+    except FileNotFoundError as error:
+        return jsonify({"ok": False, "error": str(error)}), 404
+    except Exception as error:  # noqa: BLE001
+        return jsonify({"ok": False, "error": f"{type(error).__name__}: {error}"}), 500
 
 
 ROBOT_ASSETS = ROOT / "mycelia" / "robot3d" / "assets"
@@ -532,6 +834,8 @@ def health():
             "s43": salle_health(),
             "s44": s44_health(),
             "s45": s45_debts(),
+            "s46": S46.health() if S46 is not None else None,
+            "library": {**index_summary(), "session": GENERIC.state().get("path")},
         }
     )
     HEALTH_CACHE["data"] = payload
@@ -956,7 +1260,7 @@ def salle_fusion():
 
 
 def main() -> None:
-    global ENGINE, PROBE_LATENCY, COMPANION, ROBOT3D, COMPANION3D, SALLE, SALLE_OPEN, SALLE_ARENA, S44_INFO
+    global ENGINE, PROBE_LATENCY, COMPANION, ROBOT3D, COMPANION3D, SALLE, SALLE_OPEN, SALLE_ARENA, S44_INFO, S46
     parser = argparse.ArgumentParser()
     parser.add_argument("--host", default=HOST)
     parser.add_argument("--port", type=int, default=8768)
@@ -1000,6 +1304,11 @@ def main() -> None:
             package.cleanup()
         except Exception as error:
             S44_INFO = {"present": False, "error": f"{type(error).__name__}: {error}"}
+    try:
+        S46 = S46Lab(floors_provider=floors)
+    except Exception as error:  # noqa: BLE001 - chat must still start
+        S46 = None
+        print(json.dumps({"s46_error": f"{type(error).__name__}: {error}"}, ensure_ascii=False), flush=True)
     print(
         json.dumps(
             {
@@ -1028,6 +1337,7 @@ def main() -> None:
                 "s44_body": ROBOT3D.state().get("body"),
                 "s44_life": ROBOT3D.state().get("life"),
                 "s44_package": S44_INFO,
+                "s46": S46.health() if S46 is not None else None,
             },
             ensure_ascii=False,
         ),

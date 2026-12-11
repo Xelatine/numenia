@@ -1,0 +1,353 @@
+{
+ "session": "S46-B",
+ "at": "2026-12-11T21:33:31Z",
+ "judges": {
+  "session": "S46-B",
+  "posed_before_training": true,
+  "quadrupede": {
+   "stand": {
+    "judge": "rester debout 4 s, aucune chute",
+    "seeds": [
+     46001,
+     46002
+    ]
+   },
+   "forward": {
+    "judge": ">= 1,0 m en 5 s, aucune chute",
+    "seeds": [
+     46011,
+     46012,
+     46013
+    ]
+   },
+   "turn_left": {
+    "judge": ">= 35 deg de lacet vers la gauche en 4 s, aucune chute",
+    "seeds": [
+     46021,
+     46022
+    ]
+   },
+   "turn_right": {
+    "judge": "<= -35 deg de lacet vers la droite en 4 s, aucune chute",
+    "seeds": [
+     46023,
+     46024
+    ]
+   },
+   "back": {
+    "judge": "<= -0,5 m en 5 s, aucune chute",
+    "seeds": [
+     46031,
+     46032
+    ]
+   }
+  },
+  "bras": {
+   "judge": "3 cibles fraîches atteintes à moins de 5 cm en 2,5 s",
+   "targets": [
+    [
+     0.55,
+     0.15,
+     0.52
+    ],
+    [
+     0.48,
+     -0.14,
+     0.66
+    ],
+    [
+     0.62,
+     0.02,
+     0.46
+    ]
+   ],
+   "seeds": [
+    47001,
+    47002,
+    47003
+   ]
+  },
+  "budgets": {
+   "quadrupede_stand_generations": 12,
+   "quadrupede_forward_generations": 55,
+   "quadrupede_turn_generations": 40,
+   "quadrupede_back_generations": 22,
+   "bras_generations": 70,
+   "max_wall_seconds": 1500
+  }
+ },
+ "checkpoints": {
+  "go2_locotion.json": {
+   "policy": "go2_locotion.json",
+   "rows": [
+    {
+     "sentence": "tiens-toi",
+     "seconds": 4.0,
+     "distance_m": 0.0992,
+     "yaw_change_deg": -8.931,
+     "fallen": false,
+     "min_height_m": 0.2019,
+     "steps": 200,
+     "provenance_seq": 100,
+     "policy_hash": "a901cc58c0f34b83353e96fb20276a2066c892b34ec4591588e0251aac8ed0b6",
+     "judge": "stand",
+     "passed": true
+    },
+    {
+     "sentence": "avance",
+     "seconds": 5.0,
+     "distance_m": 1.7029,
+     "yaw_change_deg": -8.196,
+     "fallen": false,
+     "min_height_m": 0.1884,
+     "steps": 250,
+     "provenance_seq": 125,
+     "policy_hash": "a901cc58c0f34b83353e96fb20276a2066c892b34ec4591588e0251aac8ed0b6",
+     "judge": "forward",
+     "passed": true
+    },
+    {
+     "sentence": "recule",
+     "seconds": 5.0,
+     "distance_m": -0.0292,
+     "yaw_change_deg": 8.101,
+     "fallen": true,
+     "min_height_m": 0.1517,
+     "steps": 44,
+     "provenance_seq": 22,
+     "policy_hash": "a901cc58c0f34b83353e96fb20276a2066c892b34ec4591588e0251aac8ed0b6",
+     "judge": "back",
+     "passed": false
+    },
+    {
+     "sentence": "gauche",
+     "seconds": 4.0,
+     "distance_m": -0.0865,
+     "yaw_change_deg": 58.379,
+     "fallen": false,
+     "min_height_m": 0.1826,
+     "steps": 200,
+     "provenance_seq": 100,
+     "policy_hash": "a901cc58c0f34b83353e96fb20276a2066c892b34ec4591588e0251aac8ed0b6",
+     "judge": "turn_left",
+     "passed": true
+    },
+    {
+     "sentence": "droite",
+     "seconds": 4.0,
+     "distance_m": -0.0561,
+     "yaw_change_deg": -21.589,
+     "fallen": false,
+     "min_height_m": 0.1922,
+     "steps": 200,
+     "provenance_seq": 100,
+     "policy_hash": "a901cc58c0f34b83353e96fb20276a2066c892b34ec4591588e0251aac8ed0b6",
+     "judge": "turn_right",
+     "passed": false
+    }
+   ],
+   "passed": 3,
+   "total": 5
+  },
+  "go2_virage.json": {
+   "policy": "go2_virage.json",
+   "rows": [
+    {
+     "sentence": "tiens-toi",
+     "seconds": 4.0,
+     "distance_m": -0.1694,
+     "yaw_change_deg": -37.714,
+     "fallen": false,
+     "min_height_m": 0.2296,
+     "steps": 200,
+     "provenance_seq": 100,
+     "policy_hash": "8884cab9f580328cc8ef489a4fc97b0b00b8f89b5bf464febbf05bafaa6c3898",
+     "judge": "stand",
+     "passed": true
+    },
+    {
+     "sentence": "avance",
+     "seconds": 5.0,
+     "distance_m": -0.1275,
+     "yaw_change_deg": 39.804,
+     "fallen": false,
+     "min_height_m": 0.2334,
+     "steps": 250,
+     "provenance_seq": 125,
+     "policy_hash": "8884cab9f580328cc8ef489a4fc97b0b00b8f89b5bf464febbf05bafaa6c3898",
+     "judge": "forward",
+     "passed": false
+    },
+    {
+     "sentence": "recule",
+     "seconds": 5.0,
+     "distance_m": -0.1179,
+     "yaw_change_deg": 12.15,
+     "fallen": false,
+     "min_height_m": 0.206,
+     "steps": 250,
+     "provenance_seq": 125,
+     "policy_hash": "8884cab9f580328cc8ef489a4fc97b0b00b8f89b5bf464febbf05bafaa6c3898",
+     "judge": "back",
+     "passed": false
+    },
+    {
+     "sentence": "gauche",
+     "seconds": 4.0,
+     "distance_m": 0.1241,
+     "yaw_change_deg": 90.606,
+     "fallen": false,
+     "min_height_m": 0.2256,
+     "steps": 200,
+     "provenance_seq": 100,
+     "policy_hash": "8884cab9f580328cc8ef489a4fc97b0b00b8f89b5bf464febbf05bafaa6c3898",
+     "judge": "turn_left",
+     "passed": true
+    },
+    {
+     "sentence": "droite",
+     "seconds": 4.0,
+     "distance_m": -0.2606,
+     "yaw_change_deg": -88.749,
+     "fallen": false,
+     "min_height_m": 0.2305,
+     "steps": 200,
+     "provenance_seq": 100,
+     "policy_hash": "8884cab9f580328cc8ef489a4fc97b0b00b8f89b5bf464febbf05bafaa6c3898",
+     "judge": "turn_right",
+     "passed": true
+    }
+   ],
+   "passed": 3,
+   "total": 5
+  },
+  "go2_arriere.json": {
+   "policy": "go2_arriere.json",
+   "rows": [
+    {
+     "sentence": "tiens-toi",
+     "seconds": 4.0,
+     "distance_m": 0.013,
+     "yaw_change_deg": -74.451,
+     "fallen": false,
+     "min_height_m": 0.2138,
+     "steps": 200,
+     "provenance_seq": 100,
+     "policy_hash": "54b19cd016a58825ef16484924a1e64de2f724fc9e9460898b201b2efdb7e373",
+     "judge": "stand",
+     "passed": true
+    },
+    {
+     "sentence": "avance",
+     "seconds": 5.0,
+     "distance_m": 0.5007,
+     "yaw_change_deg": -77.552,
+     "fallen": false,
+     "min_height_m": 0.1969,
+     "steps": 250,
+     "provenance_seq": 125,
+     "policy_hash": "54b19cd016a58825ef16484924a1e64de2f724fc9e9460898b201b2efdb7e373",
+     "judge": "forward",
+     "passed": false
+    },
+    {
+     "sentence": "recule",
+     "seconds": 5.0,
+     "distance_m": -0.9865,
+     "yaw_change_deg": -0.78,
+     "fallen": false,
+     "min_height_m": 0.2021,
+     "steps": 250,
+     "provenance_seq": 125,
+     "policy_hash": "54b19cd016a58825ef16484924a1e64de2f724fc9e9460898b201b2efdb7e373",
+     "judge": "back",
+     "passed": true
+    },
+    {
+     "sentence": "gauche",
+     "seconds": 4.0,
+     "distance_m": 0.3192,
+     "yaw_change_deg": -21.442,
+     "fallen": false,
+     "min_height_m": 0.2091,
+     "steps": 200,
+     "provenance_seq": 100,
+     "policy_hash": "54b19cd016a58825ef16484924a1e64de2f724fc9e9460898b201b2efdb7e373",
+     "judge": "turn_left",
+     "passed": false
+    },
+    {
+     "sentence": "droite",
+     "seconds": 4.0,
+     "distance_m": 0.1493,
+     "yaw_change_deg": -44.911,
+     "fallen": false,
+     "min_height_m": 0.1992,
+     "steps": 200,
+     "provenance_seq": 100,
+     "policy_hash": "54b19cd016a58825ef16484924a1e64de2f724fc9e9460898b201b2efdb7e373",
+     "judge": "turn_right",
+     "passed": true
+    }
+   ],
+   "passed": 3,
+   "total": 5
+  },
+  "panda_reach.json": {
+   "policy": "panda_reach.json",
+   "rows": [
+    {
+     "target": [
+      0.55,
+      0.15,
+      0.52
+     ],
+     "error_m": 0.04618,
+     "final_m": [
+      0.574,
+      0.0961,
+      0.5631
+     ],
+     "passed": true,
+     "seconds": 2.5,
+     "provenance_seq": 62
+    },
+    {
+     "target": [
+      0.48,
+      -0.14,
+      0.66
+     ],
+     "error_m": 0.04103,
+     "final_m": [
+      0.5139,
+      -0.1219,
+      0.6335
+     ],
+     "passed": true,
+     "seconds": 2.5,
+     "provenance_seq": 62
+    },
+    {
+     "target": [
+      0.62,
+      0.02,
+      0.46
+     ],
+     "error_m": 0.01751,
+     "final_m": [
+      0.6067,
+      0.0097,
+      0.454
+     ],
+     "passed": true,
+     "seconds": 2.5,
+     "provenance_seq": 62
+    }
+   ],
+   "passed": 3,
+   "total": 3
+  }
+ },
+ "wall_seconds": 4.645
+}

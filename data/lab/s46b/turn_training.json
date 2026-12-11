@@ -1,0 +1,1067 @@
+{
+ "session": "S46-B",
+ "at": "2026-12-11T21:31:43.044385+00:00",
+ "judges": {
+  "session": "S46-B",
+  "posed_before_training": true,
+  "quadrupede": {
+   "stand": {
+    "judge": "rester debout 4 s, aucune chute",
+    "seeds": [
+     46001,
+     46002
+    ]
+   },
+   "forward": {
+    "judge": ">= 1,0 m en 5 s, aucune chute",
+    "seeds": [
+     46011,
+     46012,
+     46013
+    ]
+   },
+   "turn_left": {
+    "judge": ">= 35 deg de lacet vers la gauche en 4 s, aucune chute",
+    "seeds": [
+     46021,
+     46022
+    ]
+   },
+   "turn_right": {
+    "judge": "<= -35 deg de lacet vers la droite en 4 s, aucune chute",
+    "seeds": [
+     46023,
+     46024
+    ]
+   },
+   "back": {
+    "judge": "<= -0,5 m en 5 s, aucune chute",
+    "seeds": [
+     46031,
+     46032
+    ]
+   }
+  },
+  "bras": {
+   "judge": "3 cibles fraîches atteintes à moins de 5 cm en 2,5 s",
+   "targets": [
+    [
+     0.55,
+     0.15,
+     0.52
+    ],
+    [
+     0.48,
+     -0.14,
+     0.66
+    ],
+    [
+     0.62,
+     0.02,
+     0.46
+    ]
+   ],
+   "seeds": [
+    47001,
+    47002,
+    47003
+   ]
+  },
+  "budgets": {
+   "quadrupede_stand_generations": 12,
+   "quadrupede_forward_generations": 55,
+   "quadrupede_turn_generations": 40,
+   "quadrupede_back_generations": 22,
+   "bras_generations": 70,
+   "max_wall_seconds": 1500
+  }
+ },
+ "workers": 8,
+ "runs": {
+  "turn": {
+   "parameters": 169,
+   "started": "2026-12-11T21:31:43.552015+00:00",
+   "base": "go2_debout.json",
+   "history": [
+    {
+     "label": "virage_pivot",
+     "generation": 1,
+     "population": 40,
+     "elite": 10,
+     "best": 0.912,
+     "mean": 0.0542,
+     "std": 0.15396,
+     "tasks": [
+      {
+       "intent": "left",
+       "seconds": 4.0
+      },
+      {
+       "intent": "right",
+       "seconds": 4.0
+      }
+     ],
+     "seconds": 68441.593
+    },
+    {
+     "label": "virage_pivot",
+     "generation": 2,
+     "population": 40,
+     "elite": 10,
+     "best": 0.9356,
+     "mean": 0.0452,
+     "std": 0.14631,
+     "tasks": [
+      {
+       "intent": "left",
+       "seconds": 4.0
+      },
+      {
+       "intent": "right",
+       "seconds": 4.0
+      }
+     ],
+     "seconds": 68444.019
+    },
+    {
+     "label": "virage_pivot",
+     "generation": 3,
+     "population": 40,
+     "elite": 10,
+     "best": 0.9897,
+     "mean": 0.3889,
+     "std": 0.1384,
+     "tasks": [
+      {
+       "intent": "left",
+       "seconds": 4.0
+      },
+      {
+       "intent": "right",
+       "seconds": 4.0
+      }
+     ],
+     "seconds": 68446.482
+    },
+    {
+     "label": "virage_pivot",
+     "generation": 4,
+     "population": 40,
+     "elite": 10,
+     "best": 0.9751,
+     "mean": 0.3208,
+     "std": 0.12935,
+     "tasks": [
+      {
+       "intent": "left",
+       "seconds": 4.0
+      },
+      {
+       "intent": "right",
+       "seconds": 4.0
+      }
+     ],
+     "seconds": 68449.009
+    },
+    {
+     "label": "virage_pivot",
+     "generation": 5,
+     "population": 40,
+     "elite": 10,
+     "best": 0.9363,
+     "mean": 0.5393,
+     "std": 0.12435,
+     "tasks": [
+      {
+       "intent": "left",
+       "seconds": 4.0
+      },
+      {
+       "intent": "right",
+       "seconds": 4.0
+      }
+     ],
+     "seconds": 68451.457
+    },
+    {
+     "label": "virage_pivot",
+     "generation": 6,
+     "population": 40,
+     "elite": 10,
+     "best": 0.9866,
+     "mean": 0.6197,
+     "std": 0.11481,
+     "tasks": [
+      {
+       "intent": "left",
+       "seconds": 4.0
+      },
+      {
+       "intent": "right",
+       "seconds": 4.0
+      }
+     ],
+     "seconds": 68453.891
+    },
+    {
+     "label": "virage_pivot",
+     "generation": 7,
+     "population": 40,
+     "elite": 10,
+     "best": 0.9498,
+     "mean": 0.5341,
+     "std": 0.10983,
+     "tasks": [
+      {
+       "intent": "left",
+       "seconds": 4.0
+      },
+      {
+       "intent": "right",
+       "seconds": 4.0
+      }
+     ],
+     "seconds": 68456.318
+    },
+    {
+     "label": "virage_pivot",
+     "generation": 8,
+     "population": 40,
+     "elite": 10,
+     "best": 0.9479,
+     "mean": 0.5728,
+     "std": 0.10355,
+     "tasks": [
+      {
+       "intent": "left",
+       "seconds": 4.0
+      },
+      {
+       "intent": "right",
+       "seconds": 4.0
+      }
+     ],
+     "seconds": 68458.806
+    },
+    {
+     "label": "virage_pivot",
+     "generation": 9,
+     "population": 40,
+     "elite": 10,
+     "best": 0.9269,
+     "mean": 0.5451,
+     "std": 0.09989,
+     "tasks": [
+      {
+       "intent": "left",
+       "seconds": 4.0
+      },
+      {
+       "intent": "right",
+       "seconds": 4.0
+      }
+     ],
+     "seconds": 68461.251
+    },
+    {
+     "label": "virage_pivot",
+     "generation": 10,
+     "population": 40,
+     "elite": 10,
+     "best": 0.9673,
+     "mean": 0.6354,
+     "std": 0.09683,
+     "tasks": [
+      {
+       "intent": "left",
+       "seconds": 4.0
+      },
+      {
+       "intent": "right",
+       "seconds": 4.0
+      }
+     ],
+     "seconds": 68463.731
+    },
+    {
+     "label": "virage_pivot",
+     "generation": 11,
+     "population": 40,
+     "elite": 10,
+     "best": 0.9601,
+     "mean": 0.7072,
+     "std": 0.09531,
+     "tasks": [
+      {
+       "intent": "left",
+       "seconds": 4.0
+      },
+      {
+       "intent": "right",
+       "seconds": 4.0
+      }
+     ],
+     "seconds": 68466.203
+    },
+    {
+     "label": "virage_pivot",
+     "generation": 12,
+     "population": 40,
+     "elite": 10,
+     "best": 0.9638,
+     "mean": 0.6141,
+     "std": 0.09215,
+     "tasks": [
+      {
+       "intent": "left",
+       "seconds": 4.0
+      },
+      {
+       "intent": "right",
+       "seconds": 4.0
+      }
+     ],
+     "seconds": 68468.616
+    },
+    {
+     "label": "virage_pivot",
+     "generation": 13,
+     "population": 40,
+     "elite": 10,
+     "best": 0.9311,
+     "mean": 0.6296,
+     "std": 0.08967,
+     "tasks": [
+      {
+       "intent": "left",
+       "seconds": 4.0
+      },
+      {
+       "intent": "right",
+       "seconds": 4.0
+      }
+     ],
+     "seconds": 68471.063
+    },
+    {
+     "label": "virage_pivot",
+     "generation": 14,
+     "population": 40,
+     "elite": 10,
+     "best": 0.9866,
+     "mean": 0.6412,
+     "std": 0.09044,
+     "tasks": [
+      {
+       "intent": "left",
+       "seconds": 4.0
+      },
+      {
+       "intent": "right",
+       "seconds": 4.0
+      }
+     ],
+     "seconds": 68473.691
+    },
+    {
+     "label": "virage_pivot",
+     "generation": 15,
+     "population": 40,
+     "elite": 10,
+     "best": 0.9787,
+     "mean": 0.5711,
+     "std": 0.09165,
+     "tasks": [
+      {
+       "intent": "left",
+       "seconds": 4.0
+      },
+      {
+       "intent": "right",
+       "seconds": 4.0
+      }
+     ],
+     "seconds": 68476.192
+    },
+    {
+     "label": "virage_pivot",
+     "generation": 16,
+     "population": 40,
+     "elite": 10,
+     "best": 0.9843,
+     "mean": 0.6922,
+     "std": 0.09832,
+     "tasks": [
+      {
+       "intent": "left",
+       "seconds": 4.0
+      },
+      {
+       "intent": "right",
+       "seconds": 4.0
+      }
+     ],
+     "seconds": 68478.747
+    },
+    {
+     "label": "virage_pivot",
+     "generation": 17,
+     "population": 40,
+     "elite": 10,
+     "best": 0.9697,
+     "mean": 0.6193,
+     "std": 0.09753,
+     "tasks": [
+      {
+       "intent": "left",
+       "seconds": 4.0
+      },
+      {
+       "intent": "right",
+       "seconds": 4.0
+      }
+     ],
+     "seconds": 68481.226
+    },
+    {
+     "label": "virage_pivot",
+     "generation": 18,
+     "population": 40,
+     "elite": 10,
+     "best": 0.9784,
+     "mean": 0.687,
+     "std": 0.0946,
+     "tasks": [
+      {
+       "intent": "left",
+       "seconds": 4.0
+      },
+      {
+       "intent": "right",
+       "seconds": 4.0
+      }
+     ],
+     "seconds": 68483.725
+    },
+    {
+     "label": "virage_pivot",
+     "generation": 19,
+     "population": 40,
+     "elite": 10,
+     "best": 0.9716,
+     "mean": 0.693,
+     "std": 0.09591,
+     "tasks": [
+      {
+       "intent": "left",
+       "seconds": 4.0
+      },
+      {
+       "intent": "right",
+       "seconds": 4.0
+      }
+     ],
+     "seconds": 68486.196
+    },
+    {
+     "label": "virage_pivot",
+     "generation": 20,
+     "population": 40,
+     "elite": 10,
+     "best": 0.9384,
+     "mean": 0.6043,
+     "std": 0.09757,
+     "tasks": [
+      {
+       "intent": "left",
+       "seconds": 4.0
+      },
+      {
+       "intent": "right",
+       "seconds": 4.0
+      }
+     ],
+     "seconds": 68488.654
+    },
+    {
+     "label": "virage_pivot",
+     "generation": 21,
+     "population": 40,
+     "elite": 10,
+     "best": 0.9314,
+     "mean": 0.6364,
+     "std": 0.09763,
+     "tasks": [
+      {
+       "intent": "left",
+       "seconds": 4.0
+      },
+      {
+       "intent": "right",
+       "seconds": 4.0
+      }
+     ],
+     "seconds": 68491.1
+    },
+    {
+     "label": "virage_pivot",
+     "generation": 22,
+     "population": 40,
+     "elite": 10,
+     "best": 0.9423,
+     "mean": 0.6678,
+     "std": 0.10062,
+     "tasks": [
+      {
+       "intent": "left",
+       "seconds": 4.0
+      },
+      {
+       "intent": "right",
+       "seconds": 4.0
+      }
+     ],
+     "seconds": 68493.551
+    },
+    {
+     "label": "virage_pivot",
+     "generation": 23,
+     "population": 40,
+     "elite": 10,
+     "best": 0.9179,
+     "mean": 0.4179,
+     "std": 0.09558,
+     "tasks": [
+      {
+       "intent": "left",
+       "seconds": 4.0
+      },
+      {
+       "intent": "right",
+       "seconds": 4.0
+      }
+     ],
+     "seconds": 68495.977
+    },
+    {
+     "label": "virage_pivot",
+     "generation": 24,
+     "population": 40,
+     "elite": 10,
+     "best": 0.9027,
+     "mean": 0.366,
+     "std": 0.09333,
+     "tasks": [
+      {
+       "intent": "left",
+       "seconds": 4.0
+      },
+      {
+       "intent": "right",
+       "seconds": 4.0
+      }
+     ],
+     "seconds": 68498.366
+    },
+    {
+     "label": "virage_pivot",
+     "generation": 25,
+     "population": 40,
+     "elite": 10,
+     "best": 0.9705,
+     "mean": 0.382,
+     "std": 0.08969,
+     "tasks": [
+      {
+       "intent": "left",
+       "seconds": 4.0
+      },
+      {
+       "intent": "right",
+       "seconds": 4.0
+      }
+     ],
+     "seconds": 68500.727
+    },
+    {
+     "label": "virage_pivot",
+     "generation": 26,
+     "population": 40,
+     "elite": 10,
+     "best": 0.9474,
+     "mean": 0.7385,
+     "std": 0.08847,
+     "tasks": [
+      {
+       "intent": "left",
+       "seconds": 4.0
+      },
+      {
+       "intent": "right",
+       "seconds": 4.0
+      }
+     ],
+     "seconds": 68503.117
+    },
+    {
+     "label": "virage_pivot",
+     "generation": 27,
+     "population": 40,
+     "elite": 10,
+     "best": 0.9595,
+     "mean": 0.4084,
+     "std": 0.08813,
+     "tasks": [
+      {
+       "intent": "left",
+       "seconds": 4.0
+      },
+      {
+       "intent": "right",
+       "seconds": 4.0
+      }
+     ],
+     "seconds": 68505.484
+    },
+    {
+     "label": "virage_pivot",
+     "generation": 28,
+     "population": 40,
+     "elite": 10,
+     "best": 0.9708,
+     "mean": 0.7491,
+     "std": 0.08309,
+     "tasks": [
+      {
+       "intent": "left",
+       "seconds": 4.0
+      },
+      {
+       "intent": "right",
+       "seconds": 4.0
+      }
+     ],
+     "seconds": 68507.985
+    },
+    {
+     "label": "virage_pivot",
+     "generation": 29,
+     "population": 40,
+     "elite": 10,
+     "best": 0.9535,
+     "mean": 0.7598,
+     "std": 0.08298,
+     "tasks": [
+      {
+       "intent": "left",
+       "seconds": 4.0
+      },
+      {
+       "intent": "right",
+       "seconds": 4.0
+      }
+     ],
+     "seconds": 68510.433
+    },
+    {
+     "label": "virage_pivot",
+     "generation": 30,
+     "population": 40,
+     "elite": 10,
+     "best": 0.9535,
+     "mean": 0.6496,
+     "std": 0.08267,
+     "tasks": [
+      {
+       "intent": "left",
+       "seconds": 4.0
+      },
+      {
+       "intent": "right",
+       "seconds": 4.0
+      }
+     ],
+     "seconds": 68512.847
+    },
+    {
+     "label": "virage_pivot",
+     "generation": 31,
+     "population": 40,
+     "elite": 10,
+     "best": 0.9741,
+     "mean": 0.7553,
+     "std": 0.08027,
+     "tasks": [
+      {
+       "intent": "left",
+       "seconds": 4.0
+      },
+      {
+       "intent": "right",
+       "seconds": 4.0
+      }
+     ],
+     "seconds": 68515.332
+    },
+    {
+     "label": "virage_pivot",
+     "generation": 32,
+     "population": 40,
+     "elite": 10,
+     "best": 0.9594,
+     "mean": 0.6723,
+     "std": 0.07696,
+     "tasks": [
+      {
+       "intent": "left",
+       "seconds": 4.0
+      },
+      {
+       "intent": "right",
+       "seconds": 4.0
+      }
+     ],
+     "seconds": 68517.791
+    },
+    {
+     "label": "virage_pivot",
+     "generation": 33,
+     "population": 40,
+     "elite": 10,
+     "best": 0.9725,
+     "mean": 0.7429,
+     "std": 0.07807,
+     "tasks": [
+      {
+       "intent": "left",
+       "seconds": 4.0
+      },
+      {
+       "intent": "right",
+       "seconds": 4.0
+      }
+     ],
+     "seconds": 68520.203
+    },
+    {
+     "label": "virage_pivot",
+     "generation": 34,
+     "population": 40,
+     "elite": 10,
+     "best": 0.9507,
+     "mean": 0.5358,
+     "std": 0.07718,
+     "tasks": [
+      {
+       "intent": "left",
+       "seconds": 4.0
+      },
+      {
+       "intent": "right",
+       "seconds": 4.0
+      }
+     ],
+     "seconds": 68522.742
+    },
+    {
+     "label": "virage_pivot",
+     "generation": 35,
+     "population": 40,
+     "elite": 10,
+     "best": 0.9769,
+     "mean": 0.7639,
+     "std": 0.07441,
+     "tasks": [
+      {
+       "intent": "left",
+       "seconds": 4.0
+      },
+      {
+       "intent": "right",
+       "seconds": 4.0
+      }
+     ],
+     "seconds": 68525.302
+    },
+    {
+     "label": "virage_pivot",
+     "generation": 36,
+     "population": 40,
+     "elite": 10,
+     "best": 0.9311,
+     "mean": 0.58,
+     "std": 0.07579,
+     "tasks": [
+      {
+       "intent": "left",
+       "seconds": 4.0
+      },
+      {
+       "intent": "right",
+       "seconds": 4.0
+      }
+     ],
+     "seconds": 68527.74
+    },
+    {
+     "label": "virage_pivot",
+     "generation": 37,
+     "population": 40,
+     "elite": 10,
+     "best": 0.9537,
+     "mean": 0.7481,
+     "std": 0.07434,
+     "tasks": [
+      {
+       "intent": "left",
+       "seconds": 4.0
+      },
+      {
+       "intent": "right",
+       "seconds": 4.0
+      }
+     ],
+     "seconds": 68530.168
+    },
+    {
+     "label": "virage_pivot",
+     "generation": 38,
+     "population": 40,
+     "elite": 10,
+     "best": 0.9678,
+     "mean": 0.7565,
+     "std": 0.07213,
+     "tasks": [
+      {
+       "intent": "left",
+       "seconds": 4.0
+      },
+      {
+       "intent": "right",
+       "seconds": 4.0
+      }
+     ],
+     "seconds": 68532.616
+    },
+    {
+     "label": "virage_pivot",
+     "generation": 39,
+     "population": 40,
+     "elite": 10,
+     "best": 0.9502,
+     "mean": 0.7836,
+     "std": 0.07258,
+     "tasks": [
+      {
+       "intent": "left",
+       "seconds": 4.0
+      },
+      {
+       "intent": "right",
+       "seconds": 4.0
+      }
+     ],
+     "seconds": 68535.031
+    },
+    {
+     "label": "virage_pivot",
+     "generation": 40,
+     "population": 40,
+     "elite": 10,
+     "best": 0.9785,
+     "mean": 0.7736,
+     "std": 0.07682,
+     "tasks": [
+      {
+       "intent": "left",
+       "seconds": 4.0
+      },
+      {
+       "intent": "right",
+       "seconds": 4.0
+      }
+     ],
+     "seconds": 68537.507
+    }
+   ],
+   "selection": {
+    "mean_score": 1.6761,
+    "best_score": 1.9794,
+    "chosen": "meilleur"
+   },
+   "mean": [
+    0.6302240094623693,
+    -0.2882361187676176,
+    0.4896543785561973,
+    0.13030068161649114,
+    -0.23627847193701895,
+    -0.16022816305023818,
+    -0.23543168778123022,
+    0.2635914637527832,
+    0.11825828595065416,
+    0.5248440319892003,
+    -0.20447236089430118,
+    -0.07465700750923161,
+    0.26007854870656344,
+    0.1258761927748358,
+    0.04044971620456808,
+    0.20622264177077693,
+    0.37248885304551116,
+    -0.061721466041513275,
+    -0.13546341847428867,
+    0.050110099789198656,
+    -0.34353348871764916,
+    -0.3513914252175897,
+    -0.3311063867801134,
+    0.1650114243648108,
+    -0.04430574517543597,
+    0.13984545166211265,
+    0.5806526374261709,
+    -0.18088341039427802,
+    -0.06055989491160592,
+    -0.1308363059314293,
+    0.50250367971392,
+    -1.086131442187915,
+    0.028924262371983468,
+    -0.5921009926040117,
+    0.5089461438558414,
+    -0.07026418849794415,
+    -0.050957248756623774,
+    -0.3887804311530755,
+    0.23159843241368266,
+    0.6887977866443651,
+    0.08548483420980163,
+    0.4922756634276008,
+    0.15729279588520031,
+    -0.17783039612269388,
+    -0.1038990720277266,
+    -0.2882376755320243,
+    -0.4660337608802586,
+    0.42122907906832585,
+    -0.19223480886954394,
+    -0.40027752098425784,
+    -0.08401752991360437,
+    0.44003067735571777,
+    -0.03891134177069368,
+    -0.5469878263160495,
+    -0.01005068038647302,
+    -0.8051177507210658,
+    -0.28511269796662264,
+    0.12160554592638788,
+    -0.16704222784466238,
+    0.22715518292985556,
+    -0.23236031426026052,
+    -0.20023977088183403,
+    0.26365335734432394,
+    -0.036060316944065106,
+    0.13861479835168483,
+    -0.07070077236694883,
+    -0.17384148697485377,
+    -0.1830303934487453,
+    0.6208801057952413,
+    -0.4532644194630187,
+    -0.5916457179025912,
+    -0.014708553650260817,
+    0.28119911556524446,
+    0.05431406806332976,
+    0.23414510368764668,
+    -0.10673836914201291,
+    0.19327152012845755,
+    -0.17732364154005292,
+    -0.3324439692370432,
+    0.22821501366324481,
+    -0.18326999084245912,
+    -0.16347969025788284,
+    0.075433461698801,
+    -0.6642742278591319,
+    -0.21545746277835956,
+    -0.31445127797573746,
+    -0.5842801114480739,
+    0.16148699667280672,
+    0.13431481630691916,
+    -0.30154626101951215,
+    0.1379177034837836,
+    -0.362278630485812,
+    -0.4859262225186173,
+    -0.2247239912423209,
+    0.31384824935917716,
+    -0.32359580099970503,
+    0.40011140302890824,
+    0.024624909331997638,
+    -0.28559494953916087,
+    -0.1872957001354572,
+    0.1642522913492833,
+    0.07238252188083774,
+    0.0827300356116327,
+    0.9764669192839925,
+    0.0010762742809085804,
+    0.08814661055306092,
+    0.06016826695433717,
+    0.1648338063773255,
+    -0.280080281596354,
+    -0.01002692105342413,
+    0.1284616074545809,
+    -0.20840108635111781,
+    0.5526860241763175,
+    0.467572453839973,
+    -0.11866932062260391,
+    -1.1389149441979627,
+    -0.5214528993342283,
+    0.6003384082058628,
+    0.19071279762797616,
+    0.14175880380291142,
+    -0.007483396755271189,
+    0.5555254651620155,
+    -0.3038282656469832,
+    0.030233591621899543,
+    -0.24513290121012346,
+    0.1095994329413108,
+    -0.35245564152250186,
+    -0.2801255906624926,
+    0.549930067353675,
+    0.15351735381968185,
+    0.15257720371582328,
+    0.17020628306546756,
+    -0.1641890421498819,
+    0.11875834892800999,
+    -0.24689878705461213,
+    0.4754653911003757,
+    -0.14763016515252828,
+    -0.08116785737705143,
+    0.1125192100381456,
+    0.010985619536946184,
+    -0.5479070057649718,
+    0.12385045629148714,
+    0.3085105808021233,
+    0.5586375321817767,
+    -0.14026771409100192,
+    0.09768983068964922,
+    -0.145679905610274,
+    0.019272326586436378,
+    -0.11255872149926231,
+    0.10791121889854596,
+    -0.014654549930190336,
+    0.5245899382376054,
+    -0.6011639979880452,
+    0.18902801060315597,
+    0.0498343594092792,
+    -0.46630615962351707,
+    0.1705590470633242,
+    0.25798044470666415,
+    0.26641082420668577,
+    -0.2823232352182422,
+    -0.28397026740302256,
+    -0.15752132959793724,
+    0.07090784466424264,
+    0.539960443188793,
+    0.1641036596461508,
+    -0.2971751295106273,
+    0.07210130645304151,
+    -0.09585904173947374,
+    0.14156213636174292
+   ],
+   "best_fitness": 0.9897,
+   "seconds": 102.654
+  }
+ }
+}

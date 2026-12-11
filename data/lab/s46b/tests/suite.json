@@ -1,0 +1,808 @@
+{
+ "session": "S46-B",
+ "at": "2026-12-11T21:34:36Z",
+ "tests": {
+  "T1": {
+   "ok": true,
+   "rust_hits": [],
+   "bridge_hits": [],
+   "checked": [
+    "src/main.rs",
+    "body/generic.py"
+   ],
+   "seconds": 0.015
+  },
+  "T2": {
+   "ok": true,
+   "baseline_m": 1.7029,
+   "thigh_cut_m": -0.0093,
+   "thigh_cut_fallen": false,
+   "noise_m": -0.2657,
+   "thigh_rows": [
+    1,
+    4,
+    7,
+    10
+   ],
+   "degraded": true,
+   "noisy_degraded": true,
+   "seconds": 1.132
+  },
+  "T3": {
+   "ok": true,
+   "samples": 15,
+   "row": {
+    "sentence": "avance",
+    "seconds": 0.6,
+    "distance_m": 0.1506,
+    "yaw_change_deg": -6.294,
+    "fallen": false,
+    "min_height_m": 0.2001,
+    "policy_hash": "a901cc58c0f34b83353e96fb20276a2066c892b34ec4591588e0251aac8ed0b6",
+    "provenance": {
+     "at_s": 0.5600000000000002,
+     "channel": "entrées_nommées",
+     "count": 12,
+     "intent": "forward",
+     "motors": [
+      {
+       "id": "FL_hip",
+       "type": "moteur",
+       "value": 0.03895859269431964
+      },
+      {
+       "id": "FL_thigh",
+       "type": "moteur",
+       "value": 1.301505178652872
+      },
+      {
+       "id": "FL_calf",
+       "type": "moteur",
+       "value": -1.7646839903112208
+      },
+      {
+       "id": "FR_hip",
+       "type": "moteur",
+       "value": -0.27713616686372305
+      },
+      {
+       "id": "FR_thigh",
+       "type": "moteur",
+       "value": 0.6821711076219452
+      },
+      {
+       "id": "FR_calf",
+       "type": "moteur",
+       "value": -2.1141510609343226
+      },
+      {
+       "id": "RL_hip",
+       "type": "moteur",
+       "value": 0.24422089373265413
+      },
+      {
+       "id": "RL_thigh",
+       "type": "moteur",
+       "value": 0.477613199927428
+      },
+      {
+       "id": "RL_calf",
+       "type": "moteur",
+       "value": -2.2060471555658374
+      },
+      {
+       "id": "RR_hip",
+       "type": "moteur",
+       "value": 0.16063695795782976
+      },
+      {
+       "id": "RR_thigh",
+       "type": "moteur",
+       "value": 0.4909180456931
+      },
+      {
+       "id": "RR_calf",
+       "type": "moteur",
+       "value": -2.1200504388642547
+      }
+     ],
+     "seq": 15,
+     "source": "a901cc58c0f34b83353e96fb20276a2066c892b34ec4591588e0251aac8ed0b6"
+    }
+   },
+   "journal": "data/lab/s46b/tests/provenance.jsonl",
+   "seconds": 0.313
+  },
+  "T4": {
+   "ok": true,
+   "go2": {
+    "rows": [
+     {
+      "sentence": "tiens-toi",
+      "seconds": 4.0,
+      "distance_m": 0.0202,
+      "yaw_change_deg": 2.435,
+      "fallen": false,
+      "min_height_m": 0.2356,
+      "policy_hash": "3ed707548da582983a36c5de290882f4151d0f8be2de4f33f5f55ba65a11723e",
+      "provenance": {
+       "at_s": 3.960000000000003,
+       "channel": "entrées_nommées",
+       "count": 12,
+       "intent": "stand",
+       "motors": [
+        {
+         "id": "FL_hip",
+         "type": "moteur",
+         "value": 0.279729878691747
+        },
+        {
+         "id": "FL_thigh",
+         "type": "moteur",
+         "value": 1.0173012355980355
+        },
+        {
+         "id": "FL_calf",
+         "type": "moteur",
+         "value": -1.8647009583321392
+        },
+        {
+         "id": "FR_hip",
+         "type": "moteur",
+         "value": 0.1594587483087193
+        },
+        {
+         "id": "FR_thigh",
+         "type": "moteur",
+         "value": 0.8546732507398408
+        },
+        {
+         "id": "FR_calf",
+         "type": "moteur",
+         "value": -1.613108893862769
+        },
+        {
+         "id": "RL_hip",
+         "type": "moteur",
+         "value": 0.26743310545580146
+        },
+        {
+         "id": "RL_thigh",
+         "type": "moteur",
+         "value": 0.7046320953603449
+        },
+        {
+         "id": "RL_calf",
+         "type": "moteur",
+         "value": -1.9996918948197295
+        },
+        {
+         "id": "RR_hip",
+         "type": "moteur",
+         "value": 0.03771594711458899
+        },
+        {
+         "id": "RR_thigh",
+         "type": "moteur",
+         "value": 0.7066837568312212
+        },
+        {
+         "id": "RR_calf",
+         "type": "moteur",
+         "value": -2.124774535436509
+        }
+       ],
+       "seq": 100,
+       "source": "3ed707548da582983a36c5de290882f4151d0f8be2de4f33f5f55ba65a11723e"
+      },
+      "passed": true,
+      "judge": "stand"
+     },
+     {
+      "sentence": "avance",
+      "seconds": 5.0,
+      "distance_m": 1.7029,
+      "yaw_change_deg": -8.196,
+      "fallen": false,
+      "min_height_m": 0.2157,
+      "policy_hash": "a901cc58c0f34b83353e96fb20276a2066c892b34ec4591588e0251aac8ed0b6",
+      "provenance": {
+       "at_s": 4.959999999999982,
+       "channel": "entrées_nommées",
+       "count": 12,
+       "intent": "forward",
+       "motors": [
+        {
+         "id": "FL_hip",
+         "type": "moteur",
+         "value": 0.32795648882224443
+        },
+        {
+         "id": "FL_thigh",
+         "type": "moteur",
+         "value": 0.94933698874526
+        },
+        {
+         "id": "FL_calf",
+         "type": "moteur",
+         "value": -2.150962906143651
+        },
+        {
+         "id": "FR_hip",
+         "type": "moteur",
+         "value": -0.0070036275185743155
+        },
+        {
+         "id": "FR_thigh",
+         "type": "moteur",
+         "value": 1.1670879098426397
+        },
+        {
+         "id": "FR_calf",
+         "type": "moteur",
+         "value": -1.4260096973498548
+        },
+        {
+         "id": "RL_hip",
+         "type": "moteur",
+         "value": 0.3356036958725029
+        },
+        {
+         "id": "RL_thigh",
+         "type": "moteur",
+         "value": 0.5325189602399802
+        },
+        {
+         "id": "RL_calf",
+         "type": "moteur",
+         "value": -2.2259463396628365
+        },
+        {
+         "id": "RR_hip",
+         "type": "moteur",
+         "value": 0.10714010598295078
+        },
+        {
+         "id": "RR_thigh",
+         "type": "moteur",
+         "value": 0.49257148878120743
+        },
+        {
+         "id": "RR_calf",
+         "type": "moteur",
+         "value": -2.1168897338700092
+        }
+       ],
+       "seq": 125,
+       "source": "a901cc58c0f34b83353e96fb20276a2066c892b34ec4591588e0251aac8ed0b6"
+      },
+      "passed": true,
+      "judge": "forward"
+     },
+     {
+      "sentence": "recule",
+      "seconds": 5.0,
+      "distance_m": -0.9865,
+      "yaw_change_deg": -0.78,
+      "fallen": false,
+      "min_height_m": 0.2507,
+      "policy_hash": "54b19cd016a58825ef16484924a1e64de2f724fc9e9460898b201b2efdb7e373",
+      "provenance": {
+       "at_s": 4.959999999999982,
+       "channel": "entrées_nommées",
+       "count": 12,
+       "intent": "back",
+       "motors": [
+        {
+         "id": "FL_hip",
+         "type": "moteur",
+         "value": 0.1262841524908239
+        },
+        {
+         "id": "FL_thigh",
+         "type": "moteur",
+         "value": 0.6265886923530885
+        },
+        {
+         "id": "FL_calf",
+         "type": "moteur",
+         "value": -1.4568784446650422
+        },
+        {
+         "id": "FR_hip",
+         "type": "moteur",
+         "value": 0.08975254914216724
+        },
+        {
+         "id": "FR_thigh",
+         "type": "moteur",
+         "value": 0.7557051119139331
+        },
+        {
+         "id": "FR_calf",
+         "type": "moteur",
+         "value": -1.8494339405281877
+        },
+        {
+         "id": "RL_hip",
+         "type": "moteur",
+         "value": 0.36796545153152055
+        },
+        {
+         "id": "RL_thigh",
+         "type": "moteur",
+         "value": 0.5288787628894578
+        },
+        {
+         "id": "RL_calf",
+         "type": "moteur",
+         "value": -1.5813422502105936
+        },
+        {
+         "id": "RR_hip",
+         "type": "moteur",
+         "value": 0.3330574589733499
+        },
+        {
+         "id": "RR_thigh",
+         "type": "moteur",
+         "value": 0.8579211459827163
+        },
+        {
+         "id": "RR_calf",
+         "type": "moteur",
+         "value": -2.1481210116861416
+        }
+       ],
+       "seq": 125,
+       "source": "54b19cd016a58825ef16484924a1e64de2f724fc9e9460898b201b2efdb7e373"
+      },
+      "passed": true,
+      "judge": "back"
+     },
+     {
+      "sentence": "gauche",
+      "seconds": 4.0,
+      "distance_m": 0.1241,
+      "yaw_change_deg": 90.606,
+      "fallen": false,
+      "min_height_m": 0.2299,
+      "policy_hash": "8884cab9f580328cc8ef489a4fc97b0b00b8f89b5bf464febbf05bafaa6c3898",
+      "provenance": {
+       "at_s": 3.960000000000003,
+       "channel": "entrées_nommées",
+       "count": 12,
+       "intent": "left",
+       "motors": [
+        {
+         "id": "FL_hip",
+         "type": "moteur",
+         "value": 0.18959344114446497
+        },
+        {
+         "id": "FL_thigh",
+         "type": "moteur",
+         "value": 1.1964764986007457
+        },
+        {
+         "id": "FL_calf",
+         "type": "moteur",
+         "value": -1.9757997298173664
+        },
+        {
+         "id": "FR_hip",
+         "type": "moteur",
+         "value": 0.2020870110240071
+        },
+        {
+         "id": "FR_thigh",
+         "type": "moteur",
+         "value": 0.6618558335683072
+        },
+        {
+         "id": "FR_calf",
+         "type": "moteur",
+         "value": -1.553327861264543
+        },
+        {
+         "id": "RL_hip",
+         "type": "moteur",
+         "value": 0.3339403227396265
+        },
+        {
+         "id": "RL_thigh",
+         "type": "moteur",
+         "value": 0.8938797817973586
+        },
+        {
+         "id": "RL_calf",
+         "type": "moteur",
+         "value": -1.700326064595631
+        },
+        {
+         "id": "RR_hip",
+         "type": "moteur",
+         "value": 0.18457051722605428
+        },
+        {
+         "id": "RR_thigh",
+         "type": "moteur",
+         "value": 0.6480594518418406
+        },
+        {
+         "id": "RR_calf",
+         "type": "moteur",
+         "value": -2.1002970750578003
+        }
+       ],
+       "seq": 100,
+       "source": "8884cab9f580328cc8ef489a4fc97b0b00b8f89b5bf464febbf05bafaa6c3898"
+      },
+      "passed": true,
+      "judge": "turn_left"
+     },
+     {
+      "sentence": "droite",
+      "seconds": 4.0,
+      "distance_m": -0.2606,
+      "yaw_change_deg": -88.749,
+      "fallen": false,
+      "min_height_m": 0.2454,
+      "policy_hash": "8884cab9f580328cc8ef489a4fc97b0b00b8f89b5bf464febbf05bafaa6c3898",
+      "provenance": {
+       "at_s": 3.960000000000003,
+       "channel": "entrées_nommées",
+       "count": 12,
+       "intent": "right",
+       "motors": [
+        {
+         "id": "FL_hip",
+         "type": "moteur",
+         "value": 0.14344767802173725
+        },
+        {
+         "id": "FL_thigh",
+         "type": "moteur",
+         "value": 0.5980283782612006
+        },
+        {
+         "id": "FL_calf",
+         "type": "moteur",
+         "value": -1.5743719585227949
+        },
+        {
+         "id": "FR_hip",
+         "type": "moteur",
+         "value": 0.05886888202623502
+        },
+        {
+         "id": "FR_thigh",
+         "type": "moteur",
+         "value": 1.0289246663778715
+        },
+        {
+         "id": "FR_calf",
+         "type": "moteur",
+         "value": -1.4609194087679171
+        },
+        {
+         "id": "RL_hip",
+         "type": "moteur",
+         "value": 0.29034355157605685
+        },
+        {
+         "id": "RL_thigh",
+         "type": "moteur",
+         "value": 0.5519752763103483
+        },
+        {
+         "id": "RL_calf",
+         "type": "moteur",
+         "value": -2.174337907864744
+        },
+        {
+         "id": "RR_hip",
+         "type": "moteur",
+         "value": -0.24657516405496885
+        },
+        {
+         "id": "RR_thigh",
+         "type": "moteur",
+         "value": 0.8018400495542346
+        },
+        {
+         "id": "RR_calf",
+         "type": "moteur",
+         "value": -2.1146388942775514
+        }
+       ],
+       "seq": 100,
+       "source": "8884cab9f580328cc8ef489a4fc97b0b00b8f89b5bf464febbf05bafaa6c3898"
+      },
+      "passed": true,
+      "judge": "turn_right"
+     }
+    ],
+    "passed": 5,
+    "total": 5
+   },
+   "panda": {
+    "rows": [
+     {
+      "target": [
+       0.55,
+       0.15,
+       0.52
+      ],
+      "error_m": 0.04618,
+      "passed": true
+     },
+     {
+      "target": [
+       0.48,
+       -0.14,
+       0.66
+      ],
+      "error_m": 0.04103,
+      "passed": true
+     },
+     {
+      "target": [
+       0.62,
+       0.02,
+       0.46
+      ],
+      "error_m": 0.01751,
+      "passed": true
+     }
+    ],
+    "passed": 3,
+    "total": 3
+   },
+   "seconds": 2.05
+  },
+  "R1": {
+   "ok": true,
+   "restitution": "8/8",
+   "holdout": "6/8",
+   "holdout_seal_ok": true,
+   "identity_hash": "c90959d1a47384d8211f6f4e13138cec6e606d73a71cd15b061e87c819ac3c7b",
+   "seconds": 0.002
+  },
+  "R2": {
+   "ok": true,
+   "removed": 11,
+   "actions": [
+    "rust.trot",
+    "rust.move",
+    "rust.arm_pose",
+    "rust.jump",
+    "rust.push",
+    "rust.instruct",
+    "python.trot",
+    "python.move",
+    "python.arm_pose",
+    "python.jump_push",
+    "python.gait_force"
+   ],
+   "outside_perimeter": [
+    "s42.cpg_walk"
+   ],
+   "seconds": 0.0
+  },
+  "R6": {
+   "ok": true,
+   "strict_reload_refused": true,
+   "rows": [
+    {
+     "file": "go2_debout.json",
+     "hash": "3ed707548da582983a36c5de290882f4151d0f8be2de4f33f5f55ba65a11723e",
+     "parameters": 169,
+     "origins": 169,
+     "coverage": 1.0,
+     "reload_ok": true
+    },
+    {
+     "file": "go2_avant.json",
+     "hash": "a901cc58c0f34b83353e96fb20276a2066c892b34ec4591588e0251aac8ed0b6",
+     "parameters": 169,
+     "origins": 169,
+     "coverage": 1.0,
+     "reload_ok": true
+    },
+    {
+     "file": "go2_virage.json",
+     "hash": "8884cab9f580328cc8ef489a4fc97b0b00b8f89b5bf464febbf05bafaa6c3898",
+     "parameters": 169,
+     "origins": 169,
+     "coverage": 1.0,
+     "reload_ok": true
+    },
+    {
+     "file": "go2_arriere.json",
+     "hash": "54b19cd016a58825ef16484924a1e64de2f724fc9e9460898b201b2efdb7e373",
+     "parameters": 169,
+     "origins": 169,
+     "coverage": 1.0,
+     "reload_ok": true
+    },
+    {
+     "file": "panda_reach.json",
+     "hash": "a14503c501373dff38adee91319fd4d512dfac685eef65e7985b79b8c7754a44",
+     "parameters": 112,
+     "origins": 112,
+     "coverage": 1.0,
+     "reload_ok": true
+    }
+   ],
+   "seconds": 0.018
+  },
+  "R3": {
+   "seconds": 0.0,
+   "ok": true,
+   "status": "tenu",
+   "passed": 8,
+   "total": 8,
+   "go2": {
+    "stand": {
+     "passed": true,
+     "detail": {
+      "distance_m": 0.0202,
+      "yaw_deg": 2.435,
+      "fallen": false
+     }
+    },
+    "forward": {
+     "passed": true,
+     "detail": {
+      "distance_m": 1.7029,
+      "yaw_deg": -8.196,
+      "fallen": false
+     }
+    },
+    "back": {
+     "passed": true,
+     "detail": {
+      "distance_m": -0.9865,
+      "yaw_deg": -0.78,
+      "fallen": false
+     }
+    },
+    "turn_left": {
+     "passed": true,
+     "detail": {
+      "distance_m": 0.1241,
+      "yaw_deg": 90.606,
+      "fallen": false
+     }
+    },
+    "turn_right": {
+     "passed": true,
+     "detail": {
+      "distance_m": -0.2606,
+      "yaw_deg": -88.749,
+      "fallen": false
+     }
+    }
+   },
+   "bras": {
+    "passed": 3,
+    "total": 3
+   }
+  },
+  "R4": {
+   "ok": true,
+   "ablation": {
+    "ok": true,
+    "baseline_m": 1.7029,
+    "thigh_cut_m": -0.0093,
+    "thigh_cut_fallen": false,
+    "noise_m": -0.2657,
+    "thigh_rows": [
+     1,
+     4,
+     7,
+     10
+    ],
+    "degraded": true,
+    "noisy_degraded": true,
+    "seconds": 1.132
+   },
+   "provenance": {
+    "ok": true,
+    "samples": 15,
+    "row": {
+     "sentence": "avance",
+     "seconds": 0.6,
+     "distance_m": 0.1506,
+     "yaw_change_deg": -6.294,
+     "fallen": false,
+     "min_height_m": 0.2001,
+     "policy_hash": "a901cc58c0f34b83353e96fb20276a2066c892b34ec4591588e0251aac8ed0b6",
+     "provenance": {
+      "at_s": 0.5600000000000002,
+      "channel": "entrées_nommées",
+      "count": 12,
+      "intent": "forward",
+      "motors": [
+       {
+        "id": "FL_hip",
+        "type": "moteur",
+        "value": 0.03895859269431964
+       },
+       {
+        "id": "FL_thigh",
+        "type": "moteur",
+        "value": 1.301505178652872
+       },
+       {
+        "id": "FL_calf",
+        "type": "moteur",
+        "value": -1.7646839903112208
+       },
+       {
+        "id": "FR_hip",
+        "type": "moteur",
+        "value": -0.27713616686372305
+       },
+       {
+        "id": "FR_thigh",
+        "type": "moteur",
+        "value": 0.6821711076219452
+       },
+       {
+        "id": "FR_calf",
+        "type": "moteur",
+        "value": -2.1141510609343226
+       },
+       {
+        "id": "RL_hip",
+        "type": "moteur",
+        "value": 0.24422089373265413
+       },
+       {
+        "id": "RL_thigh",
+        "type": "moteur",
+        "value": 0.477613199927428
+       },
+       {
+        "id": "RL_calf",
+        "type": "moteur",
+        "value": -2.2060471555658374
+       },
+       {
+        "id": "RR_hip",
+        "type": "moteur",
+        "value": 0.16063695795782976
+       },
+       {
+        "id": "RR_thigh",
+        "type": "moteur",
+        "value": 0.4909180456931
+       },
+       {
+        "id": "RR_calf",
+        "type": "moteur",
+        "value": -2.1200504388642547
+       }
+      ],
+      "seq": 15,
+      "source": "a901cc58c0f34b83353e96fb20276a2066c892b34ec4591588e0251aac8ed0b6"
+     }
+    },
+    "journal": "data/lab/s46b/tests/provenance.jsonl",
+    "seconds": 0.313
+   },
+   "seconds": 0.0
+  },
+  "R5": {
+   "ok": true,
+   "go2_passed": 5,
+   "panda_passed": 3,
+   "seconds": 0.0
+  }
+ },
+ "wall_seconds": 3.53,
+ "green": 10,
+ "total": 10
+}
