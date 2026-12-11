@@ -39,7 +39,7 @@ def main() -> int:
 
         # The old action channels must be gone, not silently emulated.
         for command in ({"cmd": "trot", "direction": 1.0}, {"cmd": "mode", "mode": "trot"},
-                        {"cmd": "instruct", "text": "avance"}):
+                        {"cmd": "instruct", "text": "avance"}, {"cmd": "command", "actuator": "FL_hip", "value": 0.5}):
             try:
                 sandbox._call(command)
             except RustSandboxError as error:

@@ -1,6 +1,6 @@
 {
  "session": "S46-B",
- "at": "2026-12-11T21:33:31Z",
+ "at": "2026-12-11T21:45:29Z",
  "judges": {
   "session": "S46-B",
   "posed_before_training": true,
@@ -43,30 +43,33 @@
    }
   },
   "bras": {
-   "judge": "3 cibles fraîches atteintes à moins de 5 cm en 2,5 s",
+   "judge": "3 cibles tenues à l'écart de l'entraînement, atteintes à moins de 5 cm en 2,5 s",
    "targets": [
     [
-     0.55,
-     0.15,
-     0.52
+     0.57,
+     -0.02,
+     0.6
     ],
     [
-     0.48,
-     -0.14,
-     0.66
+     0.46,
+     0.08,
+     0.62
     ],
     [
-     0.62,
-     0.02,
-     0.46
+     0.59,
+     0.06,
+     0.48
     ]
    ],
+   "holdout": "absentes des 12 cibles d'entraînement",
    "seeds": [
     47001,
     47002,
     47003
    ]
   },
+  "deterministic": true,
+  "seed_note": "MuJoCo reset est déterministe ; les graines publient l'identité des épisodes, elles ne tirent aucun nombre aléatoire.",
   "budgets": {
    "quadrupede_stand_generations": 12,
    "quadrupede_forward_generations": 55,
@@ -298,15 +301,15 @@
    "rows": [
     {
      "target": [
-      0.55,
-      0.15,
-      0.52
+      0.57,
+      -0.02,
+      0.6
      ],
-     "error_m": 0.04618,
+     "error_m": 0.01765,
      "final_m": [
-      0.574,
-      0.0961,
-      0.5631
+      0.5488,
+      -0.03,
+      0.5454
      ],
      "passed": true,
      "seconds": 2.5,
@@ -314,40 +317,40 @@
     },
     {
      "target": [
-      0.48,
-      -0.14,
-      0.66
+      0.46,
+      0.08,
+      0.62
      ],
-     "error_m": 0.04103,
+     "error_m": 0.0566,
      "final_m": [
-      0.5139,
-      -0.1219,
-      0.6335
+      0.5342,
+      0.0492,
+      0.6109
      ],
-     "passed": true,
+     "passed": false,
      "seconds": 2.5,
      "provenance_seq": 62
     },
     {
      "target": [
-      0.62,
-      0.02,
-      0.46
+      0.59,
+      0.06,
+      0.48
      ],
-     "error_m": 0.01751,
+     "error_m": 0.02413,
      "final_m": [
-      0.6067,
-      0.0097,
-      0.454
+      0.5552,
+      0.0619,
+      0.5292
      ],
      "passed": true,
      "seconds": 2.5,
      "provenance_seq": 62
     }
    ],
-   "passed": 3,
+   "passed": 2,
    "total": 3
   }
  },
- "wall_seconds": 4.645
+ "wall_seconds": 4.667
 }

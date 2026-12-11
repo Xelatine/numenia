@@ -114,10 +114,6 @@ class RustSandbox:
             "torque": list(torque or (0.0, 0.0, 0.0)), "duration_s": float(duration_s),
         })
 
-    def command(self, actuator: int | str, value: float) -> dict[str, Any]:
-        """One manual named input, for the operator's motor field."""
-        return self._call({"cmd": "command", "actuator": actuator, "value": float(value)})
-
     def clear_force(self) -> dict[str, Any]:
         return self._call({"cmd": "clear_force"})
 

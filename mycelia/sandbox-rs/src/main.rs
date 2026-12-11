@@ -566,32 +566,6 @@ fn handle(state: &mut Option<Sandbox>, command: &Value) -> Value {
             }
             None => json!({"ok": false, "error": "aucun modèle"}),
         },
-        "command" => match state {
-            Some(sandbox) => {
-                match sandbox.set_named_target(&command["actuator"], command["value"].as_f64().unwrap_or(f64::NAN)) {
-                    Ok((actuator_name, applied)) => {
-                        sandbox.input_seq += 1;
-                        sandbox.estop = false;
-                        sandbox.last_input = Some(json!({
-                            "seq": sandbox.input_seq,
-                            "channel": "entrée_nommée",
-                            "source": "manuel",
-                            "intent": "manuel",
-                            "at_s": sandbox.time,
-                            "motors": [{
-                                "type": "moteur",
-                                "id": actuator_name,
-                                "value": applied,
-                            }],
-                            "count": 1,
-                        }));
-                        sandbox.input_ack()
-                    }
-                    Err(error) => json!({"ok": false, "error": error}),
-                }
-            }
-            None => json!({"ok": false, "error": "aucun modèle"}),
-        },
         "estop" => match state {
             Some(sandbox) => { sandbox.freeze_at_measured_pose(); sandbox.state() }
             None => json!({"ok": false, "error": "aucun modèle"}),

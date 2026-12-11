@@ -6,10 +6,10 @@ model's own empty scene (floor / sky / light); no props are added.
 
 Since S46-B this module composes no movement.  It has no gait, no dance, no
 arm pose and no push macro.  Every motor target comes from the matter (a
-learned checkpoint) as a named entry ``[moteur, id, valeur]``, or from the
-operator's manual motor field.  Direct-force motors get a small PD loop so a
-target can be spoken in joint angles; position servos are driven directly.
-The PD gains are transmission constants, not a skill.
+learned checkpoint) as a named entry ``[moteur, id, valeur]``.  Direct-force
+motors get a small PD loop so a target can be spoken in joint angles; position
+servos are driven directly.  The PD gains are transmission constants, not a
+skill.  The manual motor field is gone: the matter is the only writer.
 """
 
 from __future__ import annotations
@@ -329,8 +329,7 @@ class GenericBody:
         return {"ok": True, "mode": "repos", "targets": [round(self.targets[a["index"]], 6) for a in self.actuators]}
 
     def manual(self) -> dict[str, Any]:
-        self.mode_label = "manuel"
-        return {"ok": True, "mode": "manuel"}
+        raise RuntimeError("mode manuel supprimé : la matière est l'unique source de mouvement")
 
     def set_named_targets(self, entries: list[dict[str, Any]]) -> None:
         """Relay named values; the bridge clips each one to its physical range."""
@@ -339,13 +338,7 @@ class GenericBody:
             self.targets[actuator["index"]] = float(np.clip(float(entry["value"]), actuator["cmd_low"], actuator["cmd_high"]))
 
     def command(self, index_or_name: int | str, value: float) -> dict[str, Any]:
-        actuator = self._actuator(index_or_name)
-        clipped = float(np.clip(float(value), actuator["cmd_low"], actuator["cmd_high"]))
-        self.targets[actuator["index"]] = clipped
-        self.mode_label = "manuel"
-        return {"ok": True, "actuator": actuator["name"], "requested": float(value),
-                "applied": round(clipped, 6), "clipped": bool(abs(clipped - float(value)) > 1e-9),
-                "unit": actuator["unit"], "range": [actuator["cmd_low"], actuator["cmd_high"]]}
+        raise RuntimeError("écriture manuelle supprimée : la matière est l'unique source de mouvement")
 
     def tip_position(self) -> np.ndarray | None:
         for name in ("hand", "attachment_site", "tool", "gripper"):
@@ -764,14 +757,7 @@ class GenericSession:
             self._rust_error = f"{type(error).__name__}: {error}"
 
     def command(self, actuator: int | str, value: float) -> dict[str, Any]:
-        with self._lock, self._step_lock:
-            if self._body is None:
-                raise RuntimeError("aucun modèle chargé")
-            self._manual = True
-            result = self._body.command(actuator, value)
-            self._forward_rust("command", actuator, value)
-            result["manual"] = True
-            return result
+        raise RuntimeError("écriture manuelle supprimée : la matière est l'unique source de mouvement")
 
     def hold(self) -> dict[str, Any]:
         """Idle safety: the matter receives stand, or targets return home."""
@@ -786,12 +772,7 @@ class GenericSession:
             return self._body.hold()
 
     def manual(self) -> dict[str, Any]:
-        with self._lock:
-            if self._body is None:
-                raise RuntimeError("aucun modèle chargé")
-            self._manual = True
-            self._body.mode_label = "manuel"
-            return {"ok": True, "mode": "manuel"}
+        raise RuntimeError("mode manuel supprimé : la matière est l'unique source de mouvement")
 
     def force(self, body: int | str | None, force: list[float], torque: list[float] | None,
               duration_s: float) -> dict[str, Any]:

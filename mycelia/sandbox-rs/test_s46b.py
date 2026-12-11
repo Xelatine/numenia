@@ -110,8 +110,12 @@ def t1_source_audit() -> dict[str, Any]:
     forbidden_python = {"TROT_A", "TROT_B", "TROT_FREQ", "LEG_PHASE", "LEG_ORDER",
                         "set_trot", "_trot_target", "_gait_force", "_arm_pose", "_instruct_force"}
     hits_bridge = sorted(bridge & forbidden_python)
-    return {"ok": not hits_rust and not hits_bridge, "rust_hits": hits_rust,
-            "bridge_hits": hits_bridge, "checked": ["src/main.rs", "body/generic.py"]}
+    html = (ROOT / "mycelia" / "body" / "library.html").read_text(encoding="utf-8")
+    forbidden_html = ("/library/command", "data-quick", "sendMotor", 'data-mode="manual"')
+    hits_html = [word for word in forbidden_html if word in html]
+    return {"ok": not hits_rust and not hits_bridge and not hits_html, "rust_hits": hits_rust,
+            "bridge_hits": hits_bridge, "html_hits": hits_html,
+            "checked": ["src/main.rs", "body/generic.py", "body/library.html"]}
 
 
 # ---------------------------------------------------------------------- T2
@@ -264,8 +268,10 @@ def r3_skills(go2: dict[str, Any], panda: dict[str, Any]) -> dict[str, Any]:
     passed = go2["passed"] + panda["passed"]
     total = go2["total"] + panda["total"]
     essential = by_name["forward"]["passed"] and panda["passed"] >= 1
-    return {"ok": bool(essential), "status": "tenu" if passed == total else "limite",
-            "passed": passed, "total": total,
+    not_relearned = ["saut", "poussee", "danse", "salut"]
+    return {"ok": bool(essential), "status": "partiel", "passed": passed, "total": total,
+            "not_relearned": not_relearned,
+            "scope": "8 compétences entraînées ; les 4 anciennes actions restantes sont supprimées, pas revendiquées",
             "go2": {name: {"passed": row["passed"], "detail": {
                 "distance_m": row.get("distance_m"), "yaw_deg": row.get("yaw_change_deg"),
                 "fallen": row.get("fallen")}}

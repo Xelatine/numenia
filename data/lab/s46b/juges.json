@@ -40,30 +40,33 @@
   }
  },
  "bras": {
-  "judge": "3 cibles fraîches atteintes à moins de 5 cm en 2,5 s",
+  "judge": "3 cibles tenues à l'écart de l'entraînement, atteintes à moins de 5 cm en 2,5 s",
   "targets": [
    [
-    0.55,
-    0.15,
-    0.52
+    0.57,
+    -0.02,
+    0.6
    ],
    [
-    0.48,
-    -0.14,
-    0.66
+    0.46,
+    0.08,
+    0.62
    ],
    [
-    0.62,
-    0.02,
-    0.46
+    0.59,
+    0.06,
+    0.48
    ]
   ],
+  "holdout": "absentes des 12 cibles d'entraînement",
   "seeds": [
    47001,
    47002,
    47003
   ]
  },
+ "deterministic": true,
+ "seed_note": "MuJoCo reset est déterministe ; les graines publient l'identité des épisodes, elles ne tirent aucun nombre aléatoire.",
  "budgets": {
   "quadrupede_stand_generations": 12,
   "quadrupede_forward_generations": 55,

@@ -43,30 +43,33 @@
    }
   },
   "bras": {
-   "judge": "3 cibles fraîches atteintes à moins de 5 cm en 2,5 s",
+   "judge": "3 cibles tenues à l'écart de l'entraînement, atteintes à moins de 5 cm en 2,5 s",
    "targets": [
     [
-     0.55,
-     0.15,
-     0.52
+     0.57,
+     -0.02,
+     0.6
     ],
     [
-     0.48,
-     -0.14,
-     0.66
+     0.46,
+     0.08,
+     0.62
     ],
     [
-     0.62,
-     0.02,
-     0.46
+     0.59,
+     0.06,
+     0.48
     ]
    ],
+   "holdout": "absentes des 12 cibles d'entraînement",
    "seeds": [
     47001,
     47002,
     47003
    ]
   },
+  "deterministic": true,
+  "seed_note": "MuJoCo reset est déterministe ; les graines publient l'identité des épisodes, elles ne tirent aucun nombre aléatoire.",
   "budgets": {
    "quadrupede_stand_generations": 12,
    "quadrupede_forward_generations": 55,
@@ -2868,6 +2871,1531 @@
    },
    "started": "2026-12-11T21:25:28.402373+00:00",
    "seconds": 143.14
+  },
+  "bras": {
+   "parameters": 112,
+   "stages": {
+    "atteinte": {
+     "history": [
+      {
+       "label": "atteinte",
+       "generation": 1,
+       "population": 36,
+       "elite": 9,
+       "best": 0.4914,
+       "mean": -11.4963,
+       "std": 0.30755,
+       "tasks": [
+        {
+         "target": [
+          0.56,
+          0.1,
+          0.5
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69241.45
+      },
+      {
+       "label": "atteinte",
+       "generation": 2,
+       "population": 36,
+       "elite": 9,
+       "best": 0.5437,
+       "mean": -12.6819,
+       "std": 0.2893,
+       "tasks": [
+        {
+         "target": [
+          0.5,
+          0.1,
+          0.7
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69241.758
+      },
+      {
+       "label": "atteinte",
+       "generation": 3,
+       "population": 36,
+       "elite": 9,
+       "best": 0.1953,
+       "mean": -9.4862,
+       "std": 0.27163,
+       "tasks": [
+        {
+         "target": [
+          0.58,
+          0.04,
+          0.52
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69242.08
+      },
+      {
+       "label": "atteinte",
+       "generation": 4,
+       "population": 36,
+       "elite": 9,
+       "best": 1.0706,
+       "mean": -7.8321,
+       "std": 0.24852,
+       "tasks": [
+        {
+         "target": [
+          0.47,
+          0.05,
+          0.6
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69242.394
+      },
+      {
+       "label": "atteinte",
+       "generation": 5,
+       "population": 36,
+       "elite": 9,
+       "best": 1.3016,
+       "mean": -5.1915,
+       "std": 0.22535,
+       "tasks": [
+        {
+         "target": [
+          0.5,
+          -0.05,
+          0.6
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69242.668
+      },
+      {
+       "label": "atteinte",
+       "generation": 6,
+       "population": 36,
+       "elite": 9,
+       "best": -5.6085,
+       "mean": -9.5619,
+       "std": 0.22369,
+       "tasks": [
+        {
+         "target": [
+          0.58,
+          0.04,
+          0.52
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69242.969
+      },
+      {
+       "label": "atteinte",
+       "generation": 7,
+       "population": 36,
+       "elite": 9,
+       "best": 0.5173,
+       "mean": -7.1648,
+       "std": 0.2117,
+       "tasks": [
+        {
+         "target": [
+          0.45,
+          0.1,
+          0.64
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69243.277
+      },
+      {
+       "label": "atteinte",
+       "generation": 8,
+       "population": 36,
+       "elite": 9,
+       "best": 1.2849,
+       "mean": -5.8704,
+       "std": 0.19522,
+       "tasks": [
+        {
+         "target": [
+          0.5,
+          0.1,
+          0.7
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69243.578
+      },
+      {
+       "label": "atteinte",
+       "generation": 9,
+       "population": 36,
+       "elite": 9,
+       "best": 0.2436,
+       "mean": -10.8683,
+       "std": 0.18216,
+       "tasks": [
+        {
+         "target": [
+          0.48,
+          -0.14,
+          0.66
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69243.882
+      },
+      {
+       "label": "atteinte",
+       "generation": 10,
+       "population": 36,
+       "elite": 9,
+       "best": 1.2587,
+       "mean": -5.3409,
+       "std": 0.17643,
+       "tasks": [
+        {
+         "target": [
+          0.5,
+          0.1,
+          0.7
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69244.158
+      },
+      {
+       "label": "atteinte",
+       "generation": 11,
+       "population": 36,
+       "elite": 9,
+       "best": 0.7156,
+       "mean": -7.3919,
+       "std": 0.16819,
+       "tasks": [
+        {
+         "target": [
+          0.5,
+          -0.05,
+          0.6
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69244.46
+      },
+      {
+       "label": "atteinte",
+       "generation": 12,
+       "population": 36,
+       "elite": 9,
+       "best": -3.7319,
+       "mean": -6.7231,
+       "std": 0.16522,
+       "tasks": [
+        {
+         "target": [
+          0.44,
+          0.0,
+          0.55
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69244.755
+      },
+      {
+       "label": "atteinte",
+       "generation": 13,
+       "population": 36,
+       "elite": 9,
+       "best": 0.9118,
+       "mean": -5.3377,
+       "std": 0.16029,
+       "tasks": [
+        {
+         "target": [
+          0.58,
+          0.04,
+          0.52
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69245.057
+      },
+      {
+       "label": "atteinte",
+       "generation": 14,
+       "population": 36,
+       "elite": 9,
+       "best": 0.4777,
+       "mean": -4.9674,
+       "std": 0.15421,
+       "tasks": [
+        {
+         "target": [
+          0.55,
+          0.15,
+          0.52
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69245.337
+      },
+      {
+       "label": "atteinte",
+       "generation": 15,
+       "population": 36,
+       "elite": 9,
+       "best": 0.8455,
+       "mean": -3.2546,
+       "std": 0.14887,
+       "tasks": [
+        {
+         "target": [
+          0.55,
+          0.15,
+          0.52
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69245.576
+      },
+      {
+       "label": "atteinte",
+       "generation": 16,
+       "population": 36,
+       "elite": 9,
+       "best": 1.053,
+       "mean": -7.1309,
+       "std": 0.14108,
+       "tasks": [
+        {
+         "target": [
+          0.48,
+          0.1,
+          0.64
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69245.864
+      },
+      {
+       "label": "atteinte",
+       "generation": 17,
+       "population": 36,
+       "elite": 9,
+       "best": 1.2933,
+       "mean": -2.3616,
+       "std": 0.13394,
+       "tasks": [
+        {
+         "target": [
+          0.48,
+          0.1,
+          0.64
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69246.091
+      },
+      {
+       "label": "atteinte",
+       "generation": 18,
+       "population": 36,
+       "elite": 9,
+       "best": -3.9018,
+       "mean": -6.3914,
+       "std": 0.12923,
+       "tasks": [
+        {
+         "target": [
+          0.44,
+          0.0,
+          0.55
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69246.389
+      },
+      {
+       "label": "atteinte",
+       "generation": 19,
+       "population": 36,
+       "elite": 9,
+       "best": -5.1976,
+       "mean": -7.1817,
+       "std": 0.12269,
+       "tasks": [
+        {
+         "target": [
+          0.58,
+          0.0,
+          0.68
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69246.691
+      },
+      {
+       "label": "atteinte",
+       "generation": 20,
+       "population": 36,
+       "elite": 9,
+       "best": 0.2665,
+       "mean": -5.7908,
+       "std": 0.11768,
+       "tasks": [
+        {
+         "target": [
+          0.55,
+          0.15,
+          0.52
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69246.983
+      },
+      {
+       "label": "atteinte",
+       "generation": 21,
+       "population": 36,
+       "elite": 9,
+       "best": -0.0234,
+       "mean": -4.4439,
+       "std": 0.11465,
+       "tasks": [
+        {
+         "target": [
+          0.45,
+          0.1,
+          0.64
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69247.28
+      },
+      {
+       "label": "atteinte",
+       "generation": 22,
+       "population": 36,
+       "elite": 9,
+       "best": -7.2585,
+       "mean": -9.5981,
+       "std": 0.11427,
+       "tasks": [
+        {
+         "target": [
+          0.6,
+          -0.1,
+          0.62
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69247.58
+      },
+      {
+       "label": "atteinte",
+       "generation": 23,
+       "population": 36,
+       "elite": 9,
+       "best": -5.3735,
+       "mean": -7.9581,
+       "std": 0.11468,
+       "tasks": [
+        {
+         "target": [
+          0.47,
+          -0.12,
+          0.48
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69247.88
+      },
+      {
+       "label": "atteinte",
+       "generation": 24,
+       "population": 36,
+       "elite": 9,
+       "best": 1.3175,
+       "mean": -3.2046,
+       "std": 0.1039,
+       "tasks": [
+        {
+         "target": [
+          0.48,
+          0.1,
+          0.64
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69248.097
+      },
+      {
+       "label": "atteinte",
+       "generation": 25,
+       "population": 36,
+       "elite": 9,
+       "best": -1.6764,
+       "mean": -6.0664,
+       "std": 0.10432,
+       "tasks": [
+        {
+         "target": [
+          0.47,
+          -0.12,
+          0.48
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69248.392
+      },
+      {
+       "label": "atteinte",
+       "generation": 26,
+       "population": 36,
+       "elite": 9,
+       "best": -2.7591,
+       "mean": -6.0616,
+       "std": 0.10579,
+       "tasks": [
+        {
+         "target": [
+          0.56,
+          0.1,
+          0.5
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69248.693
+      },
+      {
+       "label": "atteinte",
+       "generation": 27,
+       "population": 36,
+       "elite": 9,
+       "best": -0.2024,
+       "mean": -5.2425,
+       "std": 0.10119,
+       "tasks": [
+        {
+         "target": [
+          0.55,
+          0.15,
+          0.52
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69248.992
+      },
+      {
+       "label": "atteinte",
+       "generation": 28,
+       "population": 36,
+       "elite": 9,
+       "best": 0.8913,
+       "mean": -3.4716,
+       "std": 0.10153,
+       "tasks": [
+        {
+         "target": [
+          0.55,
+          0.15,
+          0.52
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69249.243
+      },
+      {
+       "label": "atteinte",
+       "generation": 29,
+       "population": 36,
+       "elite": 9,
+       "best": -5.237,
+       "mean": -8.7679,
+       "std": 0.10075,
+       "tasks": [
+        {
+         "target": [
+          0.48,
+          -0.14,
+          0.66
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69249.54
+      },
+      {
+       "label": "atteinte",
+       "generation": 30,
+       "population": 36,
+       "elite": 9,
+       "best": -0.3476,
+       "mean": -4.2641,
+       "std": 0.10027,
+       "tasks": [
+        {
+         "target": [
+          0.44,
+          0.06,
+          0.6
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69249.843
+      },
+      {
+       "label": "atteinte",
+       "generation": 31,
+       "population": 36,
+       "elite": 9,
+       "best": -2.4892,
+       "mean": -5.0987,
+       "std": 0.10086,
+       "tasks": [
+        {
+         "target": [
+          0.58,
+          0.04,
+          0.52
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69250.14
+      },
+      {
+       "label": "atteinte",
+       "generation": 32,
+       "population": 36,
+       "elite": 9,
+       "best": 1.3847,
+       "mean": -1.5089,
+       "std": 0.09856,
+       "tasks": [
+        {
+         "target": [
+          0.5,
+          -0.05,
+          0.6
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69250.331
+      },
+      {
+       "label": "atteinte",
+       "generation": 33,
+       "population": 36,
+       "elite": 9,
+       "best": 0.9069,
+       "mean": -4.4869,
+       "std": 0.09867,
+       "tasks": [
+        {
+         "target": [
+          0.55,
+          0.15,
+          0.52
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69250.614
+      },
+      {
+       "label": "atteinte",
+       "generation": 34,
+       "population": 36,
+       "elite": 9,
+       "best": 0.8994,
+       "mean": -2.2951,
+       "std": 0.10265,
+       "tasks": [
+        {
+         "target": [
+          0.52,
+          0.15,
+          0.58
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69250.851
+      },
+      {
+       "label": "atteinte",
+       "generation": 35,
+       "population": 36,
+       "elite": 9,
+       "best": 1.1688,
+       "mean": -0.8792,
+       "std": 0.09978,
+       "tasks": [
+        {
+         "target": [
+          0.52,
+          0.15,
+          0.58
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69251.017
+      },
+      {
+       "label": "atteinte",
+       "generation": 36,
+       "population": 36,
+       "elite": 9,
+       "best": -4.6297,
+       "mean": -6.7578,
+       "std": 0.10108,
+       "tasks": [
+        {
+         "target": [
+          0.58,
+          0.0,
+          0.68
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69251.317
+      },
+      {
+       "label": "atteinte",
+       "generation": 37,
+       "population": 36,
+       "elite": 9,
+       "best": 1.0358,
+       "mean": -3.6661,
+       "std": 0.10463,
+       "tasks": [
+        {
+         "target": [
+          0.58,
+          0.04,
+          0.52
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69251.571
+      },
+      {
+       "label": "atteinte",
+       "generation": 38,
+       "population": 36,
+       "elite": 9,
+       "best": -3.716,
+       "mean": -5.0615,
+       "std": 0.09953,
+       "tasks": [
+        {
+         "target": [
+          0.58,
+          0.0,
+          0.68
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69251.871
+      },
+      {
+       "label": "atteinte",
+       "generation": 39,
+       "population": 36,
+       "elite": 9,
+       "best": -3.4134,
+       "mean": -5.7804,
+       "std": 0.10287,
+       "tasks": [
+        {
+         "target": [
+          0.45,
+          0.1,
+          0.64
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69252.173
+      },
+      {
+       "label": "atteinte",
+       "generation": 40,
+       "population": 36,
+       "elite": 9,
+       "best": 1.2248,
+       "mean": -2.6262,
+       "std": 0.10388,
+       "tasks": [
+        {
+         "target": [
+          0.5,
+          0.1,
+          0.7
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69252.385
+      },
+      {
+       "label": "atteinte",
+       "generation": 41,
+       "population": 36,
+       "elite": 9,
+       "best": -3.0528,
+       "mean": -6.4766,
+       "std": 0.10512,
+       "tasks": [
+        {
+         "target": [
+          0.6,
+          -0.08,
+          0.55
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69252.683
+      },
+      {
+       "label": "atteinte",
+       "generation": 42,
+       "population": 36,
+       "elite": 9,
+       "best": -3.0729,
+       "mean": -5.1361,
+       "std": 0.10971,
+       "tasks": [
+        {
+         "target": [
+          0.45,
+          0.04,
+          0.66
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69252.988
+      },
+      {
+       "label": "atteinte",
+       "generation": 43,
+       "population": 36,
+       "elite": 9,
+       "best": -4.102,
+       "mean": -5.9922,
+       "std": 0.10455,
+       "tasks": [
+        {
+         "target": [
+          0.44,
+          0.0,
+          0.55
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69253.289
+      },
+      {
+       "label": "atteinte",
+       "generation": 44,
+       "population": 36,
+       "elite": 9,
+       "best": -4.2854,
+       "mean": -6.2021,
+       "std": 0.10171,
+       "tasks": [
+        {
+         "target": [
+          0.6,
+          -0.08,
+          0.55
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69253.587
+      },
+      {
+       "label": "atteinte",
+       "generation": 45,
+       "population": 36,
+       "elite": 9,
+       "best": -2.9434,
+       "mean": -5.1823,
+       "std": 0.10424,
+       "tasks": [
+        {
+         "target": [
+          0.58,
+          0.0,
+          0.68
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69253.888
+      },
+      {
+       "label": "atteinte",
+       "generation": 46,
+       "population": 36,
+       "elite": 9,
+       "best": 1.3982,
+       "mean": -3.9994,
+       "std": 0.1,
+       "tasks": [
+        {
+         "target": [
+          0.58,
+          0.0,
+          0.68
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69254.173
+      },
+      {
+       "label": "atteinte",
+       "generation": 47,
+       "population": 36,
+       "elite": 9,
+       "best": 1.1483,
+       "mean": -4.0957,
+       "std": 0.09966,
+       "tasks": [
+        {
+         "target": [
+          0.55,
+          0.15,
+          0.52
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69254.459
+      },
+      {
+       "label": "atteinte",
+       "generation": 48,
+       "population": 36,
+       "elite": 9,
+       "best": -4.0288,
+       "mean": -6.2091,
+       "std": 0.10459,
+       "tasks": [
+        {
+         "target": [
+          0.45,
+          0.1,
+          0.64
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69254.761
+      },
+      {
+       "label": "atteinte",
+       "generation": 49,
+       "population": 36,
+       "elite": 9,
+       "best": -3.8867,
+       "mean": -5.4138,
+       "std": 0.09702,
+       "tasks": [
+        {
+         "target": [
+          0.45,
+          0.1,
+          0.64
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69255.061
+      },
+      {
+       "label": "atteinte",
+       "generation": 50,
+       "population": 36,
+       "elite": 9,
+       "best": -4.2976,
+       "mean": -6.2935,
+       "std": 0.1002,
+       "tasks": [
+        {
+         "target": [
+          0.44,
+          0.0,
+          0.55
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69255.363
+      },
+      {
+       "label": "atteinte",
+       "generation": 51,
+       "population": 36,
+       "elite": 9,
+       "best": 0.3284,
+       "mean": -4.0754,
+       "std": 0.10324,
+       "tasks": [
+        {
+         "target": [
+          0.45,
+          0.04,
+          0.66
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69255.656
+      },
+      {
+       "label": "atteinte",
+       "generation": 52,
+       "population": 36,
+       "elite": 9,
+       "best": 1.0021,
+       "mean": -1.8892,
+       "std": 0.09953,
+       "tasks": [
+        {
+         "target": [
+          0.47,
+          0.05,
+          0.6
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69255.895
+      },
+      {
+       "label": "atteinte",
+       "generation": 53,
+       "population": 36,
+       "elite": 9,
+       "best": 0.8551,
+       "mean": -5.7986,
+       "std": 0.09996,
+       "tasks": [
+        {
+         "target": [
+          0.55,
+          0.15,
+          0.52
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69256.195
+      },
+      {
+       "label": "atteinte",
+       "generation": 54,
+       "population": 36,
+       "elite": 9,
+       "best": -3.9934,
+       "mean": -8.1898,
+       "std": 0.09981,
+       "tasks": [
+        {
+         "target": [
+          0.62,
+          0.02,
+          0.46
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69256.499
+      },
+      {
+       "label": "atteinte",
+       "generation": 55,
+       "population": 36,
+       "elite": 9,
+       "best": -4.825,
+       "mean": -6.0258,
+       "std": 0.09869,
+       "tasks": [
+        {
+         "target": [
+          0.6,
+          -0.1,
+          0.62
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69256.803
+      },
+      {
+       "label": "atteinte",
+       "generation": 56,
+       "population": 36,
+       "elite": 9,
+       "best": -3.5963,
+       "mean": -5.9577,
+       "std": 0.09442,
+       "tasks": [
+        {
+         "target": [
+          0.45,
+          0.1,
+          0.64
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69257.113
+      },
+      {
+       "label": "atteinte",
+       "generation": 57,
+       "population": 36,
+       "elite": 9,
+       "best": 1.2463,
+       "mean": -2.8501,
+       "std": 0.09375,
+       "tasks": [
+        {
+         "target": [
+          0.58,
+          0.04,
+          0.52
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69257.362
+      },
+      {
+       "label": "atteinte",
+       "generation": 58,
+       "population": 36,
+       "elite": 9,
+       "best": -1.2039,
+       "mean": -4.4073,
+       "std": 0.09653,
+       "tasks": [
+        {
+         "target": [
+          0.47,
+          0.05,
+          0.6
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69257.67
+      },
+      {
+       "label": "atteinte",
+       "generation": 59,
+       "population": 36,
+       "elite": 9,
+       "best": -0.4702,
+       "mean": -4.4297,
+       "std": 0.0979,
+       "tasks": [
+        {
+         "target": [
+          0.45,
+          0.04,
+          0.66
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69257.971
+      },
+      {
+       "label": "atteinte",
+       "generation": 60,
+       "population": 36,
+       "elite": 9,
+       "best": -4.0699,
+       "mean": -5.6854,
+       "std": 0.09828,
+       "tasks": [
+        {
+         "target": [
+          0.6,
+          -0.1,
+          0.62
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69258.271
+      },
+      {
+       "label": "atteinte",
+       "generation": 61,
+       "population": 36,
+       "elite": 9,
+       "best": 0.2918,
+       "mean": -4.969,
+       "std": 0.10227,
+       "tasks": [
+        {
+         "target": [
+          0.45,
+          0.04,
+          0.66
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69258.576
+      },
+      {
+       "label": "atteinte",
+       "generation": 62,
+       "population": 36,
+       "elite": 9,
+       "best": -4.0067,
+       "mean": -5.4516,
+       "std": 0.10487,
+       "tasks": [
+        {
+         "target": [
+          0.6,
+          -0.1,
+          0.62
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69258.878
+      },
+      {
+       "label": "atteinte",
+       "generation": 63,
+       "population": 36,
+       "elite": 9,
+       "best": 0.0976,
+       "mean": -4.07,
+       "std": 0.10216,
+       "tasks": [
+        {
+         "target": [
+          0.6,
+          -0.08,
+          0.55
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69259.171
+      },
+      {
+       "label": "atteinte",
+       "generation": 64,
+       "population": 36,
+       "elite": 9,
+       "best": -4.898,
+       "mean": -7.3591,
+       "std": 0.10173,
+       "tasks": [
+        {
+         "target": [
+          0.47,
+          -0.12,
+          0.48
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69259.469
+      },
+      {
+       "label": "atteinte",
+       "generation": 65,
+       "population": 36,
+       "elite": 9,
+       "best": -3.8971,
+       "mean": -5.7366,
+       "std": 0.10106,
+       "tasks": [
+        {
+         "target": [
+          0.48,
+          0.1,
+          0.64
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69259.773
+      },
+      {
+       "label": "atteinte",
+       "generation": 66,
+       "population": 36,
+       "elite": 9,
+       "best": 0.504,
+       "mean": -4.4158,
+       "std": 0.09876,
+       "tasks": [
+        {
+         "target": [
+          0.55,
+          0.15,
+          0.52
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69260.047
+      },
+      {
+       "label": "atteinte",
+       "generation": 67,
+       "population": 36,
+       "elite": 9,
+       "best": -3.4223,
+       "mean": -5.0358,
+       "std": 0.09944,
+       "tasks": [
+        {
+         "target": [
+          0.6,
+          -0.08,
+          0.55
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69260.347
+      },
+      {
+       "label": "atteinte",
+       "generation": 68,
+       "population": 36,
+       "elite": 9,
+       "best": 0.9871,
+       "mean": -2.5484,
+       "std": 0.09707,
+       "tasks": [
+        {
+         "target": [
+          0.52,
+          0.15,
+          0.58
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69260.584
+      },
+      {
+       "label": "atteinte",
+       "generation": 69,
+       "population": 36,
+       "elite": 9,
+       "best": -5.7619,
+       "mean": -7.8949,
+       "std": 0.09866,
+       "tasks": [
+        {
+         "target": [
+          0.47,
+          -0.12,
+          0.48
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69260.884
+      },
+      {
+       "label": "atteinte",
+       "generation": 70,
+       "population": 36,
+       "elite": 9,
+       "best": -4.2327,
+       "mean": -5.7202,
+       "std": 0.09668,
+       "tasks": [
+        {
+         "target": [
+          0.6,
+          -0.1,
+          0.62
+         ],
+         "seconds": 2.0
+        }
+       ],
+       "seconds": 69261.187
+      }
+     ],
+     "mean": [
+      -0.052578776756559385,
+      -0.11252219081170711,
+      -0.12455127250248187,
+      -0.3594278510543481,
+      0.3877770571788979,
+      -0.6400668705659194,
+      0.019384251491028397,
+      0.35138573921381333,
+      0.25082579396534593,
+      -0.17378444798239293,
+      -0.34505781815079434,
+      0.5988694738004844,
+      -0.08813256382136395,
+      -0.1172284769745538,
+      -0.25695982724318717,
+      0.39490688836697896,
+      -0.2033932856528052,
+      0.39520336341749107,
+      -0.12155840259385814,
+      -0.5105847909476048,
+      0.04287367163404453,
+      0.16703554463329523,
+      -0.2767590414095327,
+      -0.019716647810153025,
+      -0.29852637930116155,
+      -0.2799251943008735,
+      -0.10084868381356843,
+      -0.44892007141941204,
+      0.020509361398755015,
+      0.7107830231279819,
+      -0.058509753495830305,
+      -0.04139980138329575,
+      0.590449458392012,
+      -0.34602910674435344,
+      0.01278031215205259,
+      0.15522934515864076,
+      -0.5034576629481953,
+      -0.14121583975375382,
+      0.27202555626223884,
+      0.01126380763466783,
+      0.14937104898956555,
+      0.7533066020310051,
+      -0.043828581707598284,
+      0.5507817303908028,
+      -0.3482102032198584,
+      -0.21874585129763865,
+      -0.059109978085912264,
+      0.3862456911700583,
+      0.284869883125174,
+      0.8178735324348293,
+      0.3553905922023566,
+      -0.5372413688438472,
+      -0.1665904952112173,
+      0.145095344737742,
+      0.20084686609469948,
+      0.1897576663950742,
+      0.6488979076525105,
+      0.23849686092127095,
+      0.6756169653305816,
+      -0.3134957974748748,
+      0.20468800188481287,
+      0.14105940389548147,
+      0.3092024946514165,
+      0.4014046692828799,
+      0.1925659358719978,
+      -0.7295460624577346,
+      0.034880414033507404,
+      0.4452988900804598,
+      0.28752661965014087,
+      -0.5387698037647752,
+      0.12647503774802488,
+      0.7195467841170695,
+      0.18155567774878625,
+      0.2671987437825101,
+      0.5759030529708675,
+      -0.08023743387770066,
+      0.023467509765632118,
+      -0.1221957622240263,
+      0.3543769181635799,
+      -0.26201734650813135,
+      -1.1470897404655969,
+      -0.23357492135117452,
+      0.15886374382642338,
+      0.14799978534490701,
+      0.27775749838089836,
+      -0.40415687895023633,
+      -0.5392706584353305,
+      0.38295294961919146,
+      -0.21951443320238467,
+      -0.23021632731702305,
+      -0.16682434804767823,
+      -0.14515185520889118,
+      -0.11702739686889133,
+      -0.24530688473539344,
+      -0.28323600405741955,
+      -0.10859306934727035,
+      -0.2563481053608918,
+      -0.17403450475470775,
+      -0.006382133141519819,
+      0.7854689838481618,
+      -0.4842047375298652,
+      -0.23539705612655165,
+      -0.6379075863865338,
+      -0.06755762615459934,
+      0.03540869206150699,
+      0.25265270265276796,
+      -0.2850391770538193,
+      0.49554136938815874,
+      -0.16452860544454662,
+      0.05091985873898683,
+      -0.3276768569244883,
+      -0.0038160048187925503
+     ]
+    }
+   },
+   "started": "2026-12-11T21:45:05.506143+00:00",
+   "seconds": 22.991
   }
  },
  "wall_seconds": 143.14,

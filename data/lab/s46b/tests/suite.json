@@ -1,16 +1,18 @@
 {
  "session": "S46-B",
- "at": "2026-12-11T21:34:36Z",
+ "at": "2026-12-11T21:47:59Z",
  "tests": {
   "T1": {
    "ok": true,
    "rust_hits": [],
    "bridge_hits": [],
+   "html_hits": [],
    "checked": [
     "src/main.rs",
-    "body/generic.py"
+    "body/generic.py",
+    "body/library.html"
    ],
-   "seconds": 0.015
+   "seconds": 0.022
   },
   "T2": {
    "ok": true,
@@ -26,7 +28,7 @@
    ],
    "degraded": true,
    "noisy_degraded": true,
-   "seconds": 1.132
+   "seconds": 1.31
   },
   "T3": {
    "ok": true,
@@ -111,7 +113,7 @@
     }
    },
    "journal": "data/lab/s46b/tests/provenance.jsonl",
-   "seconds": 0.313
+   "seconds": 0.37
   },
   "T4": {
    "ok": true,
@@ -530,36 +532,36 @@
     "rows": [
      {
       "target": [
-       0.55,
-       0.15,
-       0.52
+       0.57,
+       -0.02,
+       0.6
       ],
-      "error_m": 0.04618,
+      "error_m": 0.01765,
       "passed": true
      },
      {
       "target": [
-       0.48,
-       -0.14,
-       0.66
+       0.46,
+       0.08,
+       0.62
       ],
-      "error_m": 0.04103,
-      "passed": true
+      "error_m": 0.0566,
+      "passed": false
      },
      {
       "target": [
-       0.62,
-       0.02,
-       0.46
+       0.59,
+       0.06,
+       0.48
       ],
-      "error_m": 0.01751,
+      "error_m": 0.02413,
       "passed": true
      }
     ],
-    "passed": 3,
+    "passed": 2,
     "total": 3
    },
-   "seconds": 2.05
+   "seconds": 2.462
   },
   "R1": {
    "ok": true,
@@ -567,11 +569,11 @@
    "holdout": "6/8",
    "holdout_seal_ok": true,
    "identity_hash": "c90959d1a47384d8211f6f4e13138cec6e606d73a71cd15b061e87c819ac3c7b",
-   "seconds": 0.002
+   "seconds": 0.001
   },
   "R2": {
    "ok": true,
-   "removed": 11,
+   "removed": 14,
    "actions": [
     "rust.trot",
     "rust.move",
@@ -583,7 +585,10 @@
     "python.move",
     "python.arm_pose",
     "python.jump_push",
-    "python.gait_force"
+    "python.gait_force",
+    "rust.command",
+    "api.manual",
+    "ui.force_presets"
    ],
    "outside_perimeter": [
     "s42.cpg_walk"
@@ -628,21 +633,28 @@
     },
     {
      "file": "panda_reach.json",
-     "hash": "a14503c501373dff38adee91319fd4d512dfac685eef65e7985b79b8c7754a44",
+     "hash": "9e6915d275435855245a1d876fb3994c4813dbcb6d181c813380f501f8796e61",
      "parameters": 112,
      "origins": 112,
      "coverage": 1.0,
      "reload_ok": true
     }
    ],
-   "seconds": 0.018
+   "seconds": 0.01
   },
   "R3": {
    "seconds": 0.0,
    "ok": true,
-   "status": "tenu",
-   "passed": 8,
+   "status": "partiel",
+   "passed": 7,
    "total": 8,
+   "not_relearned": [
+    "saut",
+    "poussee",
+    "danse",
+    "salut"
+   ],
+   "scope": "8 compétences entraînées ; les 4 anciennes actions restantes sont supprimées, pas revendiquées",
    "go2": {
     "stand": {
      "passed": true,
@@ -686,7 +698,7 @@
     }
    },
    "bras": {
-    "passed": 3,
+    "passed": 2,
     "total": 3
    }
   },
@@ -706,7 +718,7 @@
     ],
     "degraded": true,
     "noisy_degraded": true,
-    "seconds": 1.132
+    "seconds": 1.31
    },
    "provenance": {
     "ok": true,
@@ -791,18 +803,18 @@
      }
     },
     "journal": "data/lab/s46b/tests/provenance.jsonl",
-    "seconds": 0.313
+    "seconds": 0.37
    },
    "seconds": 0.0
   },
   "R5": {
    "ok": true,
    "go2_passed": 5,
-   "panda_passed": 3,
+   "panda_passed": 2,
    "seconds": 0.0
   }
  },
- "wall_seconds": 3.53,
+ "wall_seconds": 4.176,
  "green": 10,
  "total": 10
 }

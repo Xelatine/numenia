@@ -49,14 +49,17 @@ Une requête par ligne, une réponse par ligne :
 ```
 
 Commandes : `load`, `reset`, `step`, `step_obs`, `observe`, `state`,
-`targets`, `command` (une seule entrée manuelle), `force`, `clear_force`,
-`estop`, `bench`, `close`.
+`targets`, `force`, `clear_force`, `estop`, `bench`, `close`. `command`,
+`instruct`, `mode` et `trot` n'existent plus : la matière est l'unique
+écrivain des cibles. `force` reste une entrée physique de l'opérateur, pas une
+compétence.
 
 `targets` accepte une liste d'entrées nommées. Chaque valeur est bornée à la
 plage physique de l'articulation et la réponse renvoie la chaîne acceptée
 (`seq`, `source`, `intent`, `motors`). Une valeur non finie, un id inconnu ou
-une liste vide sont refusés. `instruct`, `mode` et `trot` n'existent plus :
-ils répondent « commande inconnue ».
+une liste vide sont refusés. `command`, `instruct`, `mode` et `trot` n'existent
+plus : ils répondent « commande inconnue ». La route HTTP `/library/command`
+et le mode manuel répondent 410.
 
 ## Client Python
 

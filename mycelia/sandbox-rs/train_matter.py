@@ -339,10 +339,13 @@ def judges_payload() -> dict[str, Any]:
             "back": {"judge": "<= -0,5 m en 5 s, aucune chute", "seeds": [46031, 46032]},
         },
         "bras": {
-            "judge": "3 cibles fraîches atteintes à moins de 5 cm en 2,5 s",
-            "targets": [[0.55, 0.15, 0.52], [0.48, -0.14, 0.66], [0.62, 0.02, 0.46]],
+            "judge": "3 cibles tenues à l'écart de l'entraînement, atteintes à moins de 5 cm en 2,5 s",
+            "targets": [[0.57, -0.02, 0.60], [0.46, 0.08, 0.62], [0.59, 0.06, 0.48]],
+            "holdout": "absentes des 12 cibles d'entraînement",
             "seeds": [47001, 47002, 47003],
         },
+        "deterministic": True,
+        "seed_note": "MuJoCo reset est déterministe ; les graines publient l'identité des épisodes, elles ne tirent aucun nombre aléatoire.",
         "budgets": {
             "quadrupede_stand_generations": 12,
             "quadrupede_forward_generations": 55,
@@ -477,7 +480,11 @@ def main() -> int:
         rng = np.random.default_rng(4700)
         home = np.asarray([0.5545, 0.0, 0.6245])
         targets = [[0.55, 0.15, 0.52], [0.48, -0.14, 0.66], [0.62, 0.02, 0.46],
-                   [0.50, 0.10, 0.70], [0.60, -0.08, 0.55]]
+                   [0.50, 0.10, 0.70], [0.60, -0.08, 0.55], [0.50, -0.05, 0.60],
+                   [0.56, 0.10, 0.50], [0.44, 0.00, 0.55], [0.60, -0.10, 0.62],
+                   [0.52, 0.15, 0.58], [0.47, -0.12, 0.48], [0.58, 0.00, 0.68],
+                   [0.47, 0.05, 0.60], [0.45, 0.10, 0.64], [0.58, 0.04, 0.52],
+                   [0.44, 0.06, 0.60], [0.48, 0.10, 0.64], [0.45, 0.04, 0.66]]
         with ProcessPoolExecutor(max_workers=args.workers, initializer=_init_worker,
                                  initargs=("bras",)) as pool:
             mean = np.zeros(n, dtype=np.float64)

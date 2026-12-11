@@ -251,14 +251,22 @@ class MatterPolicy:
     def set_intent(self, text: str, target: list[float] | None = None) -> dict[str, Any]:
         """Language → intent.  This never writes a motor value."""
         folded = _fold(text)
-        self.target = np.asarray(target, dtype=np.float64).reshape(3) if target is not None else self.target
-        if self.kind == "bras" and self.target is not None:
-            self.intent = "reach"
-            self.forward_intent = 0.0
-            self.turn_intent = 0.0
-            return {"intent": self.intent, "target": self.target.tolist()}
-        if any(word in folded for word in ("arrete", "stop", "immobile", "tiens", "repos", "stand")):
+        stop = any(word in folded for word in ("arrete", "stop", "immobile", "tiens", "repos", "stand"))
+        reach_words = any(word in folded for word in ("salue", "leve", "atteins", "reach"))
+        if stop:
+            # A stop always wins: it clears the arm target instead of letting
+            # the previous reach keep the arm busy.
             self.intent, self.forward_intent, self.turn_intent = "stand", 0.0, 0.0
+            self.target = None
+        elif self.kind == "bras":
+            if target is not None:
+                self.target = np.asarray(target, dtype=np.float64).reshape(3)
+            if reach_words or self.target is not None:
+                if self.target is None:
+                    return {"intent": "reach", "error": "cible absente : donne x, y, z dans l'entrée nommée"}
+                self.intent, self.forward_intent, self.turn_intent = "reach", 0.0, 0.0
+                return {"intent": self.intent, "target": self.target.tolist()}
+            return {"intent": self.intent, "understood": False}
         elif any(word in folded for word in ("recule", "arriere", "back")):
             self.intent, self.forward_intent, self.turn_intent = "back", -1.0, 0.0
         elif any(word in folded for word in ("gauche", "left", "tourne", "pivote")):
@@ -267,9 +275,7 @@ class MatterPolicy:
             self.intent, self.forward_intent, self.turn_intent = "right", 0.0, -1.0
         elif any(word in folded for word in ("avance", "marche", "trotte", "forward", "bouge")):
             self.intent, self.forward_intent, self.turn_intent = "forward", 1.0, 0.0
-        elif any(word in folded for word in ("salue", "leve", "atteins", "reach")):
-            if self.kind == "bras" and self.target is None:
-                return {"intent": "reach", "error": "cible absente : donne x, y, z dans l'entrée nommée"}
+        elif reach_words:
             self.intent = "reach"
         else:
             return {"intent": self.intent, "understood": False}

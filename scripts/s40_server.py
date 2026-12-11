@@ -314,12 +314,9 @@ def library_session():
 
 @APP.post("/library/command")
 def library_command():
-    body = request.get_json(silent=True) or {}
-    try:
-        with GENERIC_LOCK:
-            return jsonify(GENERIC.command(body.get("actuator"), float(body.get("value", 0.0))))
-    except Exception as error:  # noqa: BLE001
-        return jsonify({"ok": False, "error": f"{type(error).__name__}: {error}"}), 400
+    # A direct motor write is exactly what S46-B forbids: the matter is the
+    # only writer.  Keep the route to answer the old page honestly.
+    return jsonify({"ok": False, "error": "écriture manuelle supprimée : la matière est l'unique source de mouvement"}), 410
 
 
 @APP.post("/library/mode")
@@ -332,13 +329,7 @@ def library_mode():
                 return jsonify(GENERIC.hold())
         except Exception as error:  # noqa: BLE001
             return jsonify({"ok": False, "error": f"{type(error).__name__}: {error}"}), 400
-    if mode in ("manual", "manuel"):
-        try:
-            with GENERIC_LOCK:
-                return jsonify(GENERIC.manual())
-        except Exception as error:  # noqa: BLE001
-            return jsonify({"ok": False, "error": f"{type(error).__name__}: {error}"}), 400
-    return jsonify({"ok": False, "error": "mode supprimé : le mouvement vient de la matière, pas d'une macro"}), 410
+    return jsonify({"ok": False, "error": "mode supprimé : la matière est l'unique source de mouvement"}), 410
 
 
 @APP.post("/library/trot")

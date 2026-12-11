@@ -144,7 +144,6 @@ a{color:var(--blue);text-decoration:none}
       <div class="stats" id="stats"></div>
       <div class="modebar">
         <button data-mode="hold" class="on">tenir</button>
-        <button data-mode="manual">manuel</button>
         <button class="stop" id="stop">arrêter</button>
         <button id="reset">réinitialiser</button>
         <span class="gaitInfo" id="gaitInfo"></span>
@@ -188,8 +187,6 @@ a{color:var(--blue);text-decoration:none}
       <div class="frow"><label>durée</label><input id="duration" type="number" min="0.02" max="30" step="0.5" value="0.5"><label>s</label></div>
       <div class="forcebuttons">
         <button class="go" id="applyForce">appliquer</button>
-        <button data-quick="forward">pousser avant</button>
-        <button data-quick="up">soulever</button>
         <button class="clear" id="clearForce">arrêter</button>
       </div>
       <div class="forcenow" id="forceNow">aucune force active</div>
@@ -198,7 +195,6 @@ a{color:var(--blue);text-decoration:none}
     <section class="panel">
       <h2>Angles <small id="jointCount"></small></h2>
       <div class="tablewrap"><table><thead><tr><th>articulation</th><th>angle</th><th>cible</th><th>plage</th></tr></thead><tbody id="joints"><tr><td colspan="4" class="note">—</td></tr></tbody></table></div>
-      <div class="frow" style="margin-top:7px"><select id="actuator"></select><input id="mvalue" type="number" step="0.01" value="0" style="width:66px"><button id="sendMotor" style="background:#0a141e;border:1px solid #2a4057;color:var(--dim);border-radius:6px;padding:5px 7px;font-size:9px">envoyer</button><span id="munit" style="font-size:9px;color:var(--dim)">rad</span></div>
     </section>
 
     <section class="panel">
@@ -486,12 +482,6 @@ async function reachTarget(){
   }catch(e){addChat('ai',e.message);}
 }
 
-async function sendMotor(){
-  const actuator=$('actuator').value; if(!actuator)return;
-  try{await api('/library/command',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({actuator,value:Number($('mvalue').value||0)})});await pollOnce();}
-  catch(e){addChat('ai',e.message);}
-}
-
 async function applyForce(){
   const body=$('body').value;
   const force=Number($('fx').value||0), fy=Number($('fy').value||0), fz=Number($('fz').value||0);
@@ -568,21 +558,10 @@ stage.addEventListener('dblclick',()=>camAction('reset'));
 document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
 $('stop').addEventListener('click',async()=>{if(poll)clearTimeout(poll);try{await api('/library/stop',{method:'POST'});}catch(e){} $('stage').innerHTML='<div class="empty">arrêté</div>';$('status').textContent='arrêté';});
 $('reset').addEventListener('click',async()=>{try{await api('/library/reset',{method:'POST'});lastFrameSeq=-1;await pollOnce();}catch(e){addChat('ai',e.message);}});
-$('sendMotor').addEventListener('click',sendMotor);
-$('actuator').addEventListener('change',()=>{const m=(current?.motors||[]).find(x=>x.name===$('actuator').value);if(m)$('mvalue').value=fmt(m.target,3);$('munit').textContent=m?(m.unit==='deg'?'rad':'m'):'—';});
 $('reach').addEventListener('click',reachTarget);
 $('applyForce').addEventListener('click',applyForce);
 $('clearForce').addEventListener('click',clearForce);
 $('duration').addEventListener('keydown',(e)=>{if(e.key==='Enter')applyForce();});
-document.querySelectorAll('[data-quick]').forEach(btn=>btn.addEventListener('click',()=>{
-  const kind=btn.dataset.quick;
-  const yaw=(Number(current?.body?.yaw_deg)||0)*Math.PI/180;
-  $('fx').value=kind==='forward'?Math.round(40*Math.cos(yaw)):0;
-  $('fy').value=kind==='forward'?Math.round(40*Math.sin(yaw)):0;
-  $('fz').value=kind==='up'?60:0;
-  $('mx').value=0;$('my').value=0;$('mz').value=0;$('duration').value=kind==='up'?0.25:0.5;
-  applyForce();
-}));
 document.querySelectorAll('[data-say]').forEach(btn=>btn.addEventListener('click',()=>instruct(btn.dataset.say)));
 $('instructForm').addEventListener('submit',(e)=>{e.preventDefault();instruct($('instruction').value);});
 $('q').addEventListener('input',()=>{clearTimeout(window.__q);window.__q=setTimeout(()=>loadList(true),220);});

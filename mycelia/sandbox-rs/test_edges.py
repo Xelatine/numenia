@@ -11,7 +11,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from mycelia.body.rust_engine import EXE, MUJOCO_BIN, RustSandbox  # noqa: E402
+from mycelia.body.matter import load_policy  # noqa: E402
+from mycelia.body.rust_engine import EXE, MUJOCO_BIN, RustSandbox, RustSandboxError  # noqa: E402
 
 LIBRARY = ROOT / "data" / "lab" / "s46" / "library" / "menagerie"
 GO2 = LIBRARY / "unitree_go2" / "scene.xml"
@@ -46,15 +47,22 @@ def main() -> int:
 
     with RustSandbox() as sandbox:
         sandbox.load(PANDA)
-        reply = sandbox.command("joint1", 0.25)
-        assert reply["seq"] == 1, reply
-        state = sandbox.state()
-        assert state["mode"] == "manuel", state["mode"]
-        assert state["provenance"]["channel"] == "entrée_nommée", state["provenance"]
-        assert state["provenance"]["motors"][0]["id"] == "actuator1", state["provenance"]
-        assert abs(state["motors"][0]["target"] - 0.25) < 1e-6, state["motors"][0]
+        assert not hasattr(sandbox, "command"), "écriture manuelle encore exposée"
+        try:
+            sandbox._call({"cmd": "command", "actuator": "joint1", "value": 0.25})
+        except RustSandboxError as error:
+            assert "commande inconnue" in str(error), str(error)
+        else:
+            raise AssertionError("commande manuelle encore acceptée")
 
-    print("ok: force invalide refusée, seq=1/2, entrée manuelle Panda")
+    policy = load_policy(ROOT / "data" / "lab" / "s46b" / "policy" / "panda_reach.json")
+    policy.set_intent("atteins", target=[0.55, 0.15, 0.52])
+    assert policy.intent == "reach" and policy.target is not None
+    policy.set_intent("tiens-toi")
+    assert policy.intent == "stand", policy.intent
+    assert policy.target is None, "la cible du bras n'a pas été vidée par l'arrêt"
+
+    print("ok: force invalide refusée, seq=1/2, commande manuelle refusée, arrêt du bras")
     return 0
 
 

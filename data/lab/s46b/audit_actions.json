@@ -112,6 +112,36 @@
    "removed": true,
    "replacement": "supprime ; sans matiere, le pont ne compose aucun mouvement",
    "status": "supprime_non_revendique"
+  },
+  {
+   "id": "rust.command",
+   "file": "mycelia/sandbox-rs/src/main.rs",
+   "name": "écriture manuelle d'un moteur",
+   "effect": "une entrée unique hors matière écrit directement une cible",
+   "size_lines": 28,
+   "removed": true,
+   "replacement": "supprimé ; seules les entrées nommées venues de la matière sont acceptées",
+   "status": "supprime"
+  },
+  {
+   "id": "api.manual",
+   "file": "scripts/s40_server.py",
+   "name": "route /library/command et mode manuel",
+   "effect": "HTTP permettait d'écrire une cible moteur sans politique",
+   "size_lines": 12,
+   "removed": true,
+   "replacement": "410 ; la matière est l'unique source",
+   "status": "supprime"
+  },
+  {
+   "id": "ui.force_presets",
+   "file": "mycelia/body/library.html",
+   "name": "boutons pousser avant (40 N) et soulever (60 N)",
+   "effect": "deux forces pré-configurées en un clic, donc deux macros de poussée",
+   "size_lines": 9,
+   "removed": true,
+   "replacement": "champs de force manuels seulement ; aucune compétence de poussée revendiquée",
+   "status": "supprime"
   }
  ],
  "outside_perimeter": [
