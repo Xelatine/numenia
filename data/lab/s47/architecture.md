@@ -551,12 +551,13 @@ zone existante.
 | Interface | entrée `{type: "image.rgb", id, value}` ; sortie `depth.sides/1` ; aucun champ moteur |
 | Barrière | aucun import de `mycelia.core` ; hash du cœur identique avant/après appel |
 | Élève | 15 137 paramètres, né par distillation, code 22 |
-| Autonomie | 47,08 % → **99,17 %** sur 480 paires scellées, sans organe |
+| Autonomie | 47,08 % → **98,96 %** sur 480 paires scellées, sans organe |
 | Ablation | corrélation 0,9944 → −0,1880 sous flou rayon 25 |
-| Budget | 0,6158 % du plancher 15 Go ; 59,99 ms GPU |
+| Budget | 0,6158 % du plancher 15 Go ; 53,43 ms GPU |
 | Limite | scènes synthétiques, profondeur relative, aucun lien moteur encore |
 
 Le protocole complet est dans `data/lab/s48/architecture-greffe.md`. La page
-`/organs` lit l'élève seul ; elle n'appelle pas l'organe. Le gate local appelle
-l'organe sur 15 % des cas de test, mais ne prouve pas encore de baisse d'erreur :
-c'est une limite publiée.
+`/organs` lit l'élève seul. Le bouton `/organs/observe` laisse le gate local
+décider l'appel ; sur le test, il appelle 80 % des cas et ne prouve pas de
+baisse d'erreur : c'est une limite publiée. L'élève est une zone sensorielle
+dédiée, pas le cœur identitaire S40 ni une tête motrice.

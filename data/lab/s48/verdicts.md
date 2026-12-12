@@ -8,15 +8,17 @@ relative. Aucun push.
 ## 1. Résumé
 
 Numenia a reçu un premier organe **déclaré, isolé et ablatable**. Le cœur S40
-est resté intact : **8/8**, holdout **6/8** scellé, hash `c90959d1…`. La matière
-a appris une représentation de profondeur par **distillation** : l'élève de
-15 137 paramètres passe de **47,08 %** à **99,17 %** sur 480 paires de test
-scellées, **sans appeler l'organe**. Le professeur, lui, fait **100 %** sur ces
-mêmes paires.
+est resté intact : **8/8**, holdout **6/8** scellé, hash `c90959d1…`.
+
+La **zone de matière sensorielle** née par distillation — un élève de
+15 137 paramètres, distinct du cœur identitaire et des têtes motrices S46 —
+passe de **47,08 %** à **98,96 %** sur 480 paires de test scellées, **sans
+appeler l'organe**. Le professeur, lui, fait **100 %** sur ces mêmes paires.
 
 Ce chiffre est un succès sur une tâche nommée et un monde synthétique. Ce n'est
 pas une intelligence générale, ni une distance métrique, ni une compréhension
-d'objets. Les limites sont au § 6.
+d'objets. Ce n'est pas non plus le cœur S40 qui apprend ici : c'est une zone
+sensorielle dédiée. Les limites sont au § 6.
 
 ## 2. Acte fondateur
 
@@ -30,7 +32,8 @@ Les trois portes sont tenues :
 - **DÉCLARÉ** : nom, révision, source, SHA-256, taille, licence Apache-2.0,
   étiquette loi 9 `organe-depth-anything-v2-small-5426e4f0` ;
 - **ISOLÉ** : aucun import du cœur, aucun accès aux moteurs, schéma de sortie
-  fermé, hash de `production.pt` identique avant/après appel ;
+  fermé, hash de `production.pt` identique avant/après appel, contrôle réseau
+  hors ligne ;
 - **ABLATABLE** : flou rayon 25 → corrélation **0,9944 → −0,1880**, chute
   **1,1825**.
 
@@ -52,7 +55,7 @@ la règle était : **STOP, ne rien télécharger**.
 | Licence | **Apache-2.0** |
 | Loi 9 | code 20, couverture **100 %** |
 | Téléchargé | 2026-12-12T17:36:13Z |
-| Inférence | `local_files_only=True`, **0 appel réseau** |
+| Inférence | `local_files_only=True`, **0 appel réseau** (test R2) |
 
 ## 4. La distillation
 
@@ -60,17 +63,26 @@ la règle était : **STOP, ne rien télécharger**.
 |---|---|
 | Scènes d'entraînement | 120 |
 | Validation / calibration | 20 / 20 |
-| Test scellé | **40 scènes, 480 paires**, graine 53000, sceau `4c6c18d1…` |
+| Test scellé | **40 scènes, 480 paires**, graine 53000 |
+| Sceau des paires | `7828f603…`, écrit **avant** le chargement de l'organe et le premier pas de gradient |
 | Élève | 15 137 paramètres, initialisation **aléatoire** (graine 48042) |
 | Enseignant | organe, grille 12×16 de proximité relative |
-| Pertes | MSE, 180 époques, MSE finale **0,001002** |
+| Pertes | MSE, 180 époques, MSE finale **0,001997** |
+| Validation | MSE **0,029066** sur 20 scènes |
 | Copie de poids | **0 tenseur** ; architectures disjointes |
 | Journal | **120 lignes**, code 21, 60 Ko |
-| Checkpoint | `depth_student.pt`, SHA-256 dans `build.json` |
+| Checkpoint | `depth_student.pt`, SHA-256 `cec53f4a…` |
 | Loi 9 élève | code 22, couverture **100 %** |
 
-Le test n'a jamais servi à un pas de gradient. Les 120 images du journal sont
+Le test n'a jamais servi à un pas de gradient. Les 480 paires sont dans
+`data/lab/s48/results/test_seal.json`, générées à partir de la profondeur
+MuJoCo, avant le chargement de l'organe. Les 120 images du journal sont
 disjointes des 40 images de test (hashes vérifiés par T48-R5).
+
+**Une seule initialisation.** L'avant et l'après partent du même checkpoint
+`b34333ac…` : la graine 48042 initialise les poids, la graine 48043 ne fait que
+mélanger les exemples. L'ancienne version utilisait deux initialisations
+différentes ; elle a été corrigée et le build a été rejoué.
 
 ## 5. Autonomie et ablation
 
@@ -80,21 +92,21 @@ grande proximité prédite. Vérité : profondeur métrique MuJoCo, grille 12×1
 
 | Mesure | Avant | Après | Professeur |
 |---|---:|---:|---:|
-| Paires justes | 226 / 480 | **476 / 480** | 480 / 480 |
-| Taux | **47,08 %** | **99,17 %** | **100 %** |
-| MAE contre l'organe | 0,3352 | **0,02098** | — |
-| Gain | — | **+52,09 points** | — |
+| Paires justes | 226 / 480 | **475 / 480** | 480 / 480 |
+| Taux | **47,08 %** | **98,96 %** | **100 %** |
+| MAE contre l'organe | 0,3352 | **0,028669** | — |
+| Gain | — | **+51,88 points** | — |
 
-Les quatre échecs de l'élève, publiés cas par cas :
+Les cinq échecs de l'élève, publiés cas par cas :
 
-| Cas | Justes | Paires fausses | Avant |
+| Cas | Justes après | Paires fausses | Avant |
 |---:|---:|---|---:|
-| 20 | 11/12 | 7 | 7/12 |
-| 21 | 11/12 | 5 | 5/12 |
-| 23 | 10/12 | 0, 3 | 3/12 |
+| 3 | 11/12 | 8 | 7/12 |
+| 23 | 9/12 | 0, 3, 5 | 3/12 |
+| 30 | 11/12 | 10 | 8/12 |
 
-L'organe, lui, fait 12/12 sur ces trois cas. L'élève ne copie donc pas parfaitement
-le professeur ; les quatre erreurs restent dans le résultat.
+L'organe, lui, fait 12/12 sur ces trois cas. L'élève ne copie donc pas
+parfaitement le professeur ; les cinq erreurs restent dans le résultat.
 
 | Ablation | Corrélation avec la vérité |
 |---|---:|
@@ -107,6 +119,15 @@ pas un décor : il porte une fonction mesurable. Cela ne prouve pas qu'il est
 bon sur une vraie pièce.
 
 ## 6. Limites honnêtes
+
+| Limite | Ce que cela veut dire |
+|---|---|
+| Profondeur relative | pas de distance métrique, pas de sémantique d'objet |
+| Monde synthétique | 40 scènes MuJoCo, aucune pièce réelle |
+| Élève dédié | ce n'est pas le cœur S40 ni une tête motrice ; aucun mouvement ne l'utilise |
+| Gate sans gain | il appelle 80 % du test et ne réduit pas l'erreur |
+| Identité seulement | 8/8 est une restitution ; le holdout reste 6/8 |
+| Budget partiel | 0,62 % de 15 Go ne prouve pas que les 15 Go suffiront |
 
 ### Ce que l'organe ne fait pas
 
@@ -126,49 +147,53 @@ bon sur une vraie pièce.
    synthétiques. Aucune photo de pièce réelle.
 2. **Pas de sémantique** : l'élève apprend une grille de proximité, pas des
    catégories d'objets.
-3. **Pas de contrôle** : la grille n'est pas encore branchée sur une décision
-   motrice. Le lien vers les moteurs reste la matière S46, pas l'élève vision.
+3. **Pas de contrôle** : la grille n'est pas branchée sur une décision motrice.
    Aucun mouvement de `/library` n'utilise cette grille aujourd'hui ; c'est une
    représentation sensorielle de matière, pas une compétence motrice.
 4. **Pas de généralisation hors distribution** : une nouvelle couleur, une
-   nouvelle géométrie ou une vraie caméra peuvent casser le 99 %.
-5. **Pas de gate utile** : sur 40 cas, le gate appelle 6 fois (15 %) ; l'erreur
-   des cas appelés (0,02234) n'est pas inférieure à celle des non appelés
-   (0,02074). Le gate a une R² de 0,486 sur 20 cas de calibration, mais **il ne
-   prouve pas de gain**. C'est un échec partiel publié, pas un succès.
-6. **Pas de test d'identité à chaque image** : le test 8/8 est fait après la
-   greffe et après la distillation, pas à chaque appel de l'organe.
+   nouvelle géométrie ou une vraie caméra peuvent casser le 98,96 %.
+5. **Pas de gate utile** : sur 40 cas, le gate appelle **32 fois (80 %)** ;
+   l'erreur des cas appelés (0,02885) n'est pas inférieure à celle des non
+   appelés (0,027945). Sa R² de calibration est 0,304 sur 20 cas. Il **ne
+   prouve pas de gain** ; c'est un échec partiel publié.
+6. **Pas de test d'identité à chaque image** : le 8/8 est une restitution du
+   cœur, pas une vérification à chaque appel de l'organe.
 
 ### Ce que le protocole ne prouve pas
 
-- La barrière est testée par imports, `sys.modules`, schéma fermé et hash du
-  fichier du cœur. Elle ne prouve pas l'absence d'une fuite futur si un
-  développeur ajoute un import.
+- La barrière est testée par imports absolus **et relatifs**, `sys.modules`,
+  schéma fermé, hash du fichier du cœur, fichiers de poids inchangés et un
+  appel avec le réseau bloqué. Elle ne prouve pas l'absence d'une fuite future
+  si un développeur ajoute un import.
 - Le test de dilution utilise la **restitution 8/8** ; le holdout 6/8 est lu
   depuis le résultat scellé, pas réévalué (le holdout reste sacré).
+- Aucun commit S48 ne touche `data/lab/s40/core` ni `mycelia/core` : le 8/8
+  courant vaut pour l'acte, la greffe et la distillation. R4 le rejoue après la
+  greffe.
 - Le budget de 15–40 Go est un budget de phase 3 ; l'organe en prend 0,62 %.
   Cela ne prouve pas que les 15 Go suffiront à tous les organes suivants.
 
 ## 7. Tests T48-R1..R7
 
-Fichier : `data/lab/s48/results/suite.json`. **7/7 verts en 28,655 s** (rejeu après l'entrée typée).
+Fichier : `data/lab/s48/results/suite.json`. **7/7 verts en 39,944 s** (rejeu
+après le sceau des paires, l'entrée typée et l'appel orchestré).
 
 | Test | Objet | Résultat | Temps |
 |---|---|---|---:|
-| R1 | acte fondateur : ancienne/nouvelle loi, date, ratification | **vert** — 10/10 contrôles | 0,014 s |
-| R2 | organe déclaré, loi 9, barrière, schéma fermé | **vert** — 12/12 contrôles, entrée moteur refusée | 13,791 s |
-| R3 | ablation : flou rayon 25 | **vert** — chute publique 1,1825 ; 2 cas rejoués | 0,700 s |
-| R4 | dilution identitaire S40 après greffe | **vert** — restitution **8/8**, hash `c909…`, holdout 6/8, sceau OK | 4,346 s |
-| R5 | distillation, autonomie, journal, zéro copie | **vert** — 12/12 contrôles | 0,276 s |
-| R6 | budget d'activation | **vert** — 8/8 contrôles | 0,004 s |
-| R7 | zéro régression | **vert** — `test_s46b` **10/10**, mémoire `f2af…`, dialogues `4ede…`, anatomie 20/20, loi 9 **788/788** | 9,534 s |
+| R1 | acte fondateur : ancienne/nouvelle loi, date, ratification | **vert** — 10/10 contrôles | 0,002 s |
+| R2 | organe déclaré, loi 9, barrière, schéma fermé, réseau | **vert** — 13/13 contrôles, entrée moteur refusée, 0 réseau | 25,007 s |
+| R3 | ablation : flou rayon 25 | **vert** — chute publique 1,1825 ; 2 cas rejoués | 0,636 s |
+| R4 | dilution identitaire S40 après greffe | **vert** — restitution **8/8**, hash `c909…`, holdout 6/8, sceau OK | 4,173 s |
+| R5 | distillation, sceau, autonomie, journal, zéro copie | **vert** — 16/16 contrôles | 0,273 s |
+| R6 | budget d'activation + appel orchestré | **vert** — 9/9 contrôles, organe appelé par le gate | 0,935 s |
+| R7 | zéro régression | **vert** — `test_s46b` **10/10**, mémoire `f2af…`, dialogues `4ede…`, anatomie 20/20, couche froide lisible, loi 9 **788/788** | 8,918 s |
 
-Détail R7 : la suite S46-B imprime `suite: 10/10 verts` ; la mémoire
-sociale garde son digest `f2af0ab3…` ; les dialogues gardent `4ede7a98…` ; les
-trois cartes d'anatomie restent 20/20 ; les cinq têtes actives totalisent
-**788/788** paramètres étiquetés, couverture 100 %, rechargement strict. Le
-journal de poses froid n'est pas figé : S46 l'écrit en direct, il n'entre pas
-dans ce digest.
+Détail R7 : la suite S46-B imprime `suite: 10/10 verts` ; la mémoire sociale
+garde son digest `f2af0ab3…` ; les dialogues gardent `4ede7a98…` ; les trois
+cartes d'anatomie restent 20/20 ; le dernier journal froid `live_*.jsonl` est
+lisible ; les cinq têtes actives totalisent **788/788** paramètres étiquetés,
+couverture 100 %, rechargement strict. Le journal de poses froid n'est pas figé :
+S46 l'écrit en direct, il n'entre pas dans ce digest.
 
 ## 8. Budget d'activation après greffe
 
@@ -176,26 +201,32 @@ dans ce digest.
 |---|---:|---:|
 | Poids de l'organe | 99 173 660 o | 0,6158 % du plancher 15 Go |
 | Installation complète | 99 179 785 o | 0,6158 % |
-| Latence GPU (médiane de 5) | 59,99 ms | — |
-| Latence min / max | 59,12 / 64,96 ms | — |
-| Chargement | 1 081,9 ms | — |
+| Latence GPU (médiane de 5) | 53,431 ms | — |
+| Latence min / max | 52,097 / 54,676 ms | — |
+| Chargement | 1 016,3 ms | — |
 | VRAM | 214 598 656 o | 2,56 % des 8 Go de la carte |
-| RAM du processus | 1 470 451 712 o | — |
+| RAM du processus | 1 469 071 360 o | — |
 | Dataset de mesure | 22 Mo | hors installation |
 | Élève | 67 Ko | hors installation |
 
 Le budget de phase 3 reste à **99,4 % disponible**. Les 15 Go ne sont pas
 remplis par ce premier organe.
 
-## 9. La page `/organs`
+## 9. La page `/organs` et l'orchestrateur
 
 La page liste l'organe déclaré, ses trois drapeaux, sa loi 9, son hash, sa
 licence, son budget et le taux d'autonomie. Elle exécute **l'élève seul** sur un
-cas de test par seconde et affiche une fenêtre glissante de 12 cas. Elle
-n'appelle jamais l'organe.
+cas de test par seconde et affiche une fenêtre glissante de 12 cas.
+
+Le bouton **« observer un cas »** appelle `/organs/observe` : la route
+géométrique reconnaît `image.rgb`, puis le gate local décide. L'organe n'est
+chargé et appelé que si le gate dit oui ; la réponse montre la route, l'erreur
+prédite, le seuil, l'élève seul, puis l'organe s'il a été appelé. Aucun appel
+automatique de l'organe n'existe dans la page.
 
 Le serveur est lancé sur `127.0.0.1:8768` ; la page est servie avec
-`/organs/status` et `/organs/sample`. Aucun CDN.
+`/organs/status`, `/organs/sample` et `/organs/observe`. Aucun CDN. `/health`
+publie `organs.declared=1`, `undeclared_bytes=0` et le hash de l'organe.
 
 ## 10. Commits et état Git
 
@@ -204,8 +235,9 @@ Le serveur est lancé sur `127.0.0.1:8768` ; la page est servie avec
 | `7d4955a` | acte fondateur, loi 26, textes « non déclaré » |
 | `e353634` | choix + manifeste + registre loi 9 de l'organe |
 | `dc6d2d6` | greffe : sensor, orchestrateur, barrière, page `/organs` |
-| distillation | tests T48, verdicts (voir `git log -1 -- data/lab/s48`) |
+| `b31c9a9` | interface typée, refus moteur, cartographie S47 |
+| à venir | sceau des paires, même initialisation, `/organs/observe`, panel live |
 
 Les poids (`data/models/s48/`) et le dataset (22 Mo) ne sont pas versionnés ;
-les manifestes, journaux, résultats et hashes le sont. **Push en attente** :
-aucun push sans ordre explicite.
+les manifestes, journaux, résultats, sceau et hashes le sont. **Push en
+attente** : aucun push sans ordre explicite.

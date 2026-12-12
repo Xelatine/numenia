@@ -28,6 +28,8 @@ main{max-width:1180px;margin:0 auto;padding:10px 24px 40px;display:grid;grid-tem
 .pill.g{background:#123526;color:#6ef0b1}.pill.r{background:#3a1618;color:#ff9494}.pill.a{background:#3a2b10;color:#ffd189}
 ul{margin:6px 0 0 18px;padding:0}li{margin:3px 0;color:#c6d3e2}
 a{color:#8fc6ff;text-decoration:none}a:hover{text-decoration:underline}
+button{background:#17324a;color:#cfe7ff;border:1px solid #2b5a7a;border-radius:9px;padding:8px 11px;font:inherit;font-size:12.5px;cursor:pointer}button:hover{background:#1d405e}button:disabled{opacity:.55;cursor:wait}
+.observe{margin-top:10px;padding:10px;border:1px dashed #2b4054;border-radius:10px;background:#0c131b}.observe b{color:#cfe7ff}
 .small-table{width:100%;border-collapse:collapse;margin-top:6px}.small-table td{padding:5px 0;border-bottom:1px solid #1b2633;font-size:12.5px}.small-table td:last-child{text-align:right}
 footer{max-width:1180px;margin:0 auto;padding:0 24px 30px;color:var(--muted);font-size:12px}
 audio{display:none}
@@ -61,11 +63,11 @@ audio{display:none}
       <div class="row"><span class="k">source</span><span class="v" id="organSource">—</span></div>
       <div class="row"><span class="k">téléchargé</span><span class="v" id="organDate">—</span></div>
     </div>
-    <p class="small" style="margin:10px 0 0">La page n'appelle jamais l'organe : elle exécute l'élève de 15 137 paramètres, né par distillation. Le professeur a servi à l'entraînement, pas à la décision.</p>
+    <p class="small" style="margin:10px 0 0">Le direct n'appelle pas l'organe : il exécute l'élève de 15 137 paramètres, né par distillation. Le bouton d'observation ci-dessous laisse l'orchestrateur décider ; l'organe n'est chargé que si le gate dit oui.</p>
   </section>
 
   <section class="card">
-    <h2>Autonomie de la matière — sans organe</h2>
+    <h2>Autonomie de l'élève vision — sans organe</h2>
     <div class="big green" id="afterRate">—</div>
     <div class="small">cas de test : ordre de profondeur sur <span id="pairs">—</span> paires scellées. <span id="afterRaw">—</span></div>
     <div class="bar"><i id="afterBar"></i></div>
@@ -76,7 +78,7 @@ audio{display:none}
     <div class="row" style="margin-top:10px"><span class="k">taux en direct — élève seul, fenêtre 12</span><span class="v" id="liveRate">—</span></div>
     <div class="row"><span class="k">dernier cas</span><span class="v small" id="liveCase">—</span></div>
     <div class="row"><span class="k">gain avant → après</span><span class="v" id="gain">—</span></div>
-    <p class="small" style="margin:8px 0 0">Tâche nommée : ordre de profondeur, paires à ratio ≥ 1,4, vérité MuJoCo. Ce n'est pas une distance métrique ni une intelligence générale.</p>
+    <p class="small" style="margin:8px 0 0">Tâche nommée : ordre de profondeur, paires à ratio ≥ 1,4, vérité MuJoCo. Ce n'est pas une distance métrique ni une intelligence générale. <b>Le cœur mesuré ici est la zone de matière sensorielle née par distillation, pas le cœur identitaire S40</b> : celui-ci reste verrouillé à 8/8 et n'est jamais réécrit.</p>
   </section>
 
   <section class="card">
@@ -103,6 +105,8 @@ audio{display:none}
     <div class="row"><span class="k">appels sur le test</span><span class="v" id="gateRate">—</span></div>
     <div class="row"><span class="k">erreur appelés / non appelés</span><span class="v" id="gateError">—</span></div>
     <p class="small" id="gateNote" style="margin:8px 0 0"></p>
+    <button id="observeBtn" type="button">observer un cas — l'orchestrateur décide</button>
+    <div class="observe" id="observeResult"><span class="small">Aucun appel d'organe tant que le gate n'a pas dit oui. Clique pour mesurer.</span></div>
   </section>
 
   <section class="card">
@@ -119,8 +123,28 @@ const $=id=>document.getElementById(id);
 const fmt=n=>Number(n).toLocaleString('fr-FR');
 const pct=n=>(100*Number(n)).toFixed(1)+' %';
 const mb=n=>fmt((Number(n)/1e6).toFixed(1))+' Mo';
-let first=true;
 function setText(id,v){$(id).textContent=v;}
+function esc(v){return String(v).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));}
+async function observe(){
+  const btn=$('observeBtn'), box=$('observeResult');
+  btn.disabled=true; box.innerHTML='<span class="small">route → gate → organe…</span>';
+  try{
+    const r=await fetch('/organs/observe',{cache:'no-store'}); const o=await r.json();
+    if(!r.ok||!o.ok) throw new Error(o.error||('HTTP '+r.status));
+    const s=o.student.accuracy, g=o.gate, organ=o.organ;
+    let html='<div class="row"><span class="k">cas / route</span><span class="v">'+o.case.index+' · '+esc(o.route)+'</span></div>';
+    html+='<div class="row"><span class="k">gate</span><span class="v">'+(g.called?'appel':'pas d\'appel')+' · erreur prédite '+g.predicted_error.toFixed(4)+' / seuil '+g.threshold.toFixed(4)+'</span></div>';
+    html+='<div class="row"><span class="k">élève seul</span><span class="v">'+s.correct+'/'+s.total+' ('+pct(s.rate)+')</span></div>';
+    if(organ){
+      html+='<div class="row"><span class="k">organe</span><span class="v">'+organ.accuracy.correct+'/'+organ.accuracy.total+' · zones '+organ.zones.map(x=>Number(x).toFixed(2)).join(' / ')+'</span></div>';
+      html+='<div class="row"><span class="k">latence organe</span><span class="v">'+organ.latency_ms.toFixed(2)+' ms · chargement '+(organ.load_ms||0).toFixed(0)+' ms</span></div>';
+    }
+    html+='<p class="small" style="margin:6px 0 0">'+esc(o.reason)+'</p>';
+    box.innerHTML=html;
+  }catch(e){ box.innerHTML='<span class="small" style="color:var(--red)">erreur : '+esc(e.message)+'</span>'; }
+  finally{ btn.disabled=false; }
+}
+$('observeBtn').addEventListener('click',observe);
 async function refresh(){
   try{
     const r=await fetch('/organs/status',{cache:'no-store'}); const s=await r.json();
@@ -150,7 +174,7 @@ async function refresh(){
     setText('ablationJudge',s.ablation.judge);
     setText('route',g.geometric_route||'aucune');
     setText('gateR2',g.gate_metrics.r2.toFixed(3));
-    setText('gateRate',pct(g.test_call_rate)+' ('+Math.round(g.test_call_rate*40)+'/40)');
+    setText('gateRate',pct(g.test_call_rate)+' ('+Math.round(g.test_call_rate*a.test_cases)+'/'+a.test_cases+')');
     const e1=g.called_mae_mean==null?'—':g.called_mae_mean.toFixed(4);
     const e2=g.not_called_mae_mean==null?'—':g.not_called_mae_mean.toFixed(4);
     setText('gateError',e1+' / '+e2);
@@ -167,14 +191,14 @@ async function refresh(){
     ];
     $('budgetTable').innerHTML=rows.map(([k,v])=>'<tr><td class="k">'+k+'</td><td class="v">'+v+'</td></tr>').join('');
     $('limits').innerHTML=(s.limits||[]).map(x=>'<li>'+x.replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]))+'</li>').join('');
-    setText('coreLine','cœur S40 '+s.core.hash.slice(0,16)+'… · identité '+s.core.identity.passed+'/'+s.core.identity.total+' · holdout '+s.core.holdout.passed+'/'+s.core.holdout.total+' scellé='+s.core.holdout.sealed+' · loi 9 '+pct(s.law9.student.coverage)+' élève');
+    setText('coreLine','cœur S40 '+s.core.hash.slice(0,16)+'…'+(s.core.hash_ok?' ✓':' ✗')+' · identité '+s.core.identity.passed+'/'+s.core.identity.total+' ('+s.core.identity.source+') · holdout '+s.core.holdout.passed+'/'+s.core.holdout.total+' scellé='+s.core.holdout.sealed+' · loi 9 '+pct(s.law9.student.coverage)+' élève');
     $('declaredBadge').textContent=s.flags.declared?'DÉCLARÉ':'REFUSÉ';
     $('declaredBadge').className='badge '+(s.flags.declared?'ok':'warn');
     $('isolatedBadge').textContent=s.flags.isolated?'ISOLÉ':'NON ISOLÉ';
+    $('isolatedBadge').className='badge '+(s.flags.isolated?'ok':'warn');
     $('ablatableBadge').textContent=s.flags.ablatable?'ABLATABLE':'ABLATION FAIBLE';
     $('ablatableBadge').className='badge '+(s.flags.ablatable?'ok':'warn');
     setText('updated','actualisé '+new Date().toLocaleTimeString('fr-FR'));
-    if(first){first=false;}
   }catch(e){
     setText('updated','erreur : '+e.message);
     $('downloadBadge').textContent='organe indisponible';

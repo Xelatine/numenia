@@ -91,8 +91,10 @@ def r2_organ() -> dict:
                 names = [alias.name for alias in node.names]
             elif isinstance(node, ast.ImportFrom):
                 names = [node.module or ""]
+                if node.level and node.level >= 2:
+                    forbidden.append(f"{path.name}:relative-level-{node.level}:{node.module or ''}")
             for name in names:
-                if name.startswith(("mycelia.core", "mycelia.body", "mycelia.salle", "scripts")):
+                if name.startswith(("mycelia.core", "mycelia.body", "mycelia.salle", "mycelia.robot", "scripts")):
                     forbidden.append(f"{path.name}:{name}")
 
     code = (
@@ -102,15 +104,35 @@ def r2_organ() -> dict:
         "print('core_loaded=' + str('mycelia.core' in sys.modules))\n"
     )
     env = dict(os.environ, PYTHONPATH=str(ROOT))
-    probe = subprocess.run([sys.executable, "-c", code], cwd=ROOT, env=env, capture_output=True, text=True, timeout=60)
+    probe = subprocess.run([sys.executable, "-c", code], cwd=ROOT, env=env, capture_output=True, text=True,
+                           encoding="utf-8", errors="replace", timeout=60)
     core_isolated = "core_loaded=False" in probe.stdout and probe.returncode == 0
 
     core_file = CORE / "checkpoints" / "production.pt"
     before = sha256(core_file)
+    model_files = {path: sha256(path) for path in (ROOT / "data" / "models" / "s48").glob("*") if path.is_file()}
     image = Image.open(DATASET / read_json(DATASET / "dataset.json")["splits"]["test"]["rows"][0]["image"]).convert("RGB")
     organ = DepthOrgan().load()
     output = organ.receive({"type": "image.rgb", "id": "test-frame", "value": image})
     after = sha256(core_file)
+    files_unchanged = model_files == {path: sha256(path) for path in model_files}
+    network_probe = subprocess.run(
+        [sys.executable, "-c", (
+            "import socket\n"
+            "def denied(*a, **k): raise RuntimeError('network blocked by test')\n"
+            "socket.create_connection = denied\n"
+            "socket.socket.connect = denied\n"
+            "import mycelia.organs.depth as d\n"
+            "o = d.DepthOrgan().load()\n"
+            "from PIL import Image\n"
+            "im = Image.open(r'" + str(DATASET / read_json(DATASET / 'dataset.json')['splits']['test']['rows'][0]['image']).replace(chr(92), '/') + "').convert('RGB')\n"
+            "out = o.describe(im)\n"
+            "print('network_free', out['output_type'])\n"
+        )],
+        cwd=ROOT, env=dict(os.environ, PYTHONPATH=str(ROOT), HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1"),
+        capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=90,
+    )
+    network_free = network_probe.returncode == 0 and "network_free depth.sides/1" in network_probe.stdout
     schema_ok = not ({"motor", "motors", "target", "joint", "named_inputs", "action"} & set(output))
     try:
         organ.receive({"type": "motor", "id": "FL_thigh", "value": 1.0})
@@ -129,10 +151,12 @@ def r2_organ() -> dict:
         "schema_ferme": schema_ok and output["output_type"] == "depth.sides/1",
         "entree_moteur_refusee": refusal,
         "coeur_inchange": before == after,
-        "organe_ecrit_rien": output.get("writes") == [],
+        "organe_ecrit_rien": output.get("writes") == [] and files_unchanged,
+        "sans_reseau": network_free,
     }
     return {"ok": all(checks.values()), "checks": checks,
-            "forbidden": forbidden, "probe": probe.stdout.strip(), "core_before": before, "core_after": after,
+            "forbidden": forbidden, "probe": (probe.stdout or "").strip(), "network_probe": ((network_probe.stdout or "") + (network_probe.stderr or ""))[-300:],
+            "core_before": before, "core_after": after, "files_unchanged": files_unchanged,
             "output_keys": sorted(output), "latency_ms": output["latency_ms"]}
 
 
@@ -188,10 +212,20 @@ def r5_distillation() -> dict:
     train_hashes = {row["image_sha256"] for row in journal}
     test_hashes = {row["image_sha256"] for row in read_json(DATASET / "dataset.json")["splits"]["test"]["rows"]}
     student = read_json(LAB / "distillation" / "student-law9.json")
+    seal = read_json(LAB / "results" / "test_seal.json")
+    sealed_pairs = [case["pairs"] for case in seal["cases"]]
+    evaluated_pairs = [case["pairs"] for case in autonomy["per_case"]]
+    before_path = ROOT / "data" / "models" / "s48" / "depth_student_before.pt"
+    after_path = ROOT / "data" / "models" / "s48" / "depth_student.pt"
     model, metadata = load_student()
-    digest = sha256(ROOT / "data" / "models" / "s48" / "depth_student.pt")
+    digest = sha256(after_path)
     checks = {
         "test_scelle": read_json(DATASET / "dataset.json")["test_sealed_before_distillation"] is True,
+        "paires_scellees": seal["pairs_sha256"] == build["dataset"]["test_pairs_seal_sha256"] and seal["count"] == 480,
+        "paires_identiques": sealed_pairs == evaluated_pairs,
+        "sceau_avant_eleve": (LAB / "results" / "test_seal.json").stat().st_mtime <= before_path.stat().st_mtime,
+        "meme_initialisation": build["distillation"]["init_checkpoint_sha256"] == build["distillation"]["before_sha256"]
+            and build["distillation"]["init_seed"] == 48042,
         "test_absent_du_journal": not (train_hashes & test_hashes),
         "autonomie_baisse_avant": autonomy["after"]["rate"] > autonomy["before"]["rate"] + 0.2,
         "autonomie_haute": autonomy["after"]["rate"] >= 0.8,
@@ -212,9 +246,12 @@ def r5_distillation() -> dict:
 
 
 def r6_budget() -> dict:
+    from mycelia.organs.panel import OrganPanel
+
     build = read_json(BUILD)
     budget = build["budget"]
     gate = read_json(LAB / "orchestrator" / "gate.json")
+    observed = OrganPanel().observe()
     checks = {
         "poids": budget["weights_bytes"] == 99173660,
         "installation": budget["install_bytes"] == 99179785,
@@ -224,10 +261,14 @@ def r6_budget() -> dict:
         "budget_phase3": budget["phase3_budget_gb"] == {"low": 15, "high": 40},
         "gate_local": gate["downloaded"] is False and gate["born"] == "local",
         "gate_publie": 0.0 <= build["orchestrator"]["test_call_rate"] <= 1.0,
+        "observe_gate": observed.get("ok") is True and observed["gate"]["called"] is True
+            and observed["organ"] is not None and observed["organ"]["accuracy"]["total"] == 12,
     }
     return {"ok": all(checks.values()), "checks": checks,
             "budget": {key: budget[key] for key in ("device", "load_ms", "latency_ms_median", "weights_bytes", "install_bytes", "vram_bytes", "rss_bytes", "disk_share_of_low_budget")},
-            "gate": {key: build["orchestrator"][key] for key in ("test_call_rate", "called_mae_mean", "not_called_mae_mean")}}
+            "gate": {key: build["orchestrator"][key] for key in ("test_call_rate", "called_mae_mean", "not_called_mae_mean")},
+            "observe": {"case": observed.get("case"), "called": observed.get("gate", {}).get("called"),
+                        "organ_accuracy": (observed.get("organ") or {}).get("accuracy")}}
 
 
 def r7_regression() -> dict:
@@ -241,6 +282,14 @@ def r7_regression() -> dict:
     for name in ("bipede", "bras", "quadrupede"):
         blob = read_json(ROOT / "data" / "lab" / "s46" / "anatomie" / f"{name}.json")
         anatomy.append(blob["score"]["exact"] == 20 and blob["score"]["total"] == 20)
+    tracking_files = sorted((ROOT / "data" / "lab" / "s46" / "tracking").glob("live_*.jsonl"))
+    tracking_ok = False
+    if tracking_files:
+        lines = [line for line in tracking_files[-1].read_text(encoding="utf-8").splitlines() if line.strip()]
+        try:
+            tracking_ok = bool(lines) and isinstance(json.loads(lines[-1]), dict)
+        except json.JSONDecodeError:
+            tracking_ok = False
     total = 0
     coverage = []
     for name in ACTIVE:
@@ -252,6 +301,7 @@ def r7_regression() -> dict:
         "memoire_inchangee": memory_hash == "f2af0ab359e4bebb3edc0991afd436ce28561b6a852d1486dcf885995e278c0e",
         "dialogues_inchanges": dialogues_hash == "4ede7a987292e979e418f9534cbabebbb03b45d2995d10bb8a0141f0b36361ee",
         "anatomie_20_20": all(anatomy),
+        "couche_froide_lisible": tracking_ok,
         "loi9_788": total == 788 and all(value == 1.0 for value in coverage),
         "strict": "R6 vert" in output,
     }

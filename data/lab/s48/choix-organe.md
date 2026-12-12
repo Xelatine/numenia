@@ -29,9 +29,9 @@ Le choix est chiffré :
 | Installation complète | **99 179 785 octets** |
 | Part du budget bas de phase 3 (15 Go) | **0,6158 %** |
 | Paramètres | **24 785 089** |
-| Latence GPU, 5 appels | **59,99 ms** médiane (59,12–64,96) |
+| Latence GPU, 5 appels | **53,431 ms** médiane (52,097–54,676) |
 | VRAM mesurée | **214 598 656 octets** |
-| Chargement | **1 081,9 ms** |
+| Chargement | **1 016,3 ms** |
 | Licence | **Apache-2.0** |
 | Réseau à l'inférence | **0 appel** (`local_files_only=True`) |
 

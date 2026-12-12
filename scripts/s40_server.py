@@ -506,7 +506,13 @@ def body_page():
 def organ_panel() -> OrganPanel:
     global ORGAN_PANEL
     if ORGAN_PANEL is None:
-        ORGAN_PANEL = OrganPanel()
+        core_identity = None
+        core_hash = None
+        if ENGINE is not None:
+            from mycelia.core.eval import evaluate_identity
+            core_identity = evaluate_identity(ENGINE.model, ENGINE.tokenizer, CORE / "identity_eval.json")
+            core_hash = ENGINE.status()["model_hash"]
+        ORGAN_PANEL = OrganPanel(core_identity=core_identity, core_hash=core_hash)
     return ORGAN_PANEL
 
 
@@ -530,6 +536,15 @@ def organs_sample():
         with ORGAN_LOCK:
             return send_file(organ_panel().sample_path(), mimetype="image/png")
     except Exception as error:  # noqa: BLE001
+        return jsonify({"ok": False, "error": f"{type(error).__name__}: {error}"}), 503
+
+
+@APP.get("/organs/observe")
+def organs_observe():
+    try:
+        with ORGAN_LOCK:
+            return jsonify(organ_panel().observe())
+    except Exception as error:  # noqa: BLE001 - the page must explain, not die
         return jsonify({"ok": False, "error": f"{type(error).__name__}: {error}"}), 503
 
 

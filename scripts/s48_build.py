@@ -134,6 +134,32 @@ def main() -> int:
     ).hexdigest()
     print(f"test sealed: {len(test_rows)} images, sha256 {test_seal[:16]}…", flush=True)
 
+    # Seal the 480 questions before the organ is loaded and before any
+    # gradient step.  Only the ground-truth depth and the image seeds enter
+    # this manifest; the teacher never sees it until the test read.
+    test_cases = []
+    for row in test_rows:
+        depth = np.load(depth_path(row)).astype(np.float32)
+        valid = (depth > 0) & (depth < 20)
+        pairs = make_pairs(depth, valid, seed=row["seed"] + 77, count=12)
+        if len(pairs) != 12:
+            raise SystemExit(f"paires incomplètes: {row['image']}")
+        test_cases.append({"index": int(row["index"]), "seed": int(row["seed"]), "pairs": pairs})
+    pairs_blob = json.dumps(test_cases, sort_keys=True, separators=(",", ":"))
+    pairs_seal = hashlib.sha256(pairs_blob.encode("utf-8")).hexdigest()
+    pairs_sealed_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    write_json(RESULTS / "test_seal.json", {
+        "schema": "numenia.s48.test-seal/1",
+        "session": SESSION,
+        "sealed_at": pairs_sealed_at,
+        "test_images_sha256": test_seal,
+        "pairs_sha256": pairs_seal,
+        "cases": test_cases,
+        "count": sum(len(case["pairs"]) for case in test_cases),
+        "rule": "pairs are fixed before organ load and before any gradient step",
+    })
+    print(f"test pairs sealed: {sum(len(case['pairs']) for case in test_cases)} pairs, {pairs_seal[:16]}…", flush=True)
+
     organ = DepthOrgan().load()
     print(f"organ loaded on {organ.device} in {organ.load_ms} ms", flush=True)
 
@@ -175,7 +201,15 @@ def main() -> int:
     })
     print(f"student before: {before_info['parameters']} parameters", flush=True)
 
-    student, student_meta = train_student(examples, epochs=180, seed=48043, device=organ.device)
+    student, student_meta = train_student(examples, epochs=180, seed=48043, device=organ.device, model=before_model)
+    student_meta["init_seed"] = 48042
+    student_meta["init_checkpoint_sha256"] = before_info["sha256"]
+    val_errors = []
+    for row in val_teacher:
+        image = Image.open(image_path(row)).convert("RGB")
+        grid = predict_grid(student, image, device=organ.device)
+        val_errors.append(float(np.mean(np.abs(np.asarray(grid) - np.asarray(row["depth_grid"])))))
+    student_meta["validation_mse"] = round(float(np.mean(val_errors)), 6)
     after_info = save_checkpoint(student, STUDENT, metadata=student_meta)
     print(f"student after: {after_info['parameters']} parameters, sha {after_info['sha256'][:16]}…", flush=True)
 
@@ -192,11 +226,9 @@ def main() -> int:
     student = student.to(organ.device).eval()
 
     per_case = []
-    for row, teacher in zip(test_rows, test_teacher):
+    for row, teacher, sealed in zip(test_rows, test_teacher, test_cases):
         image = Image.open(image_path(row)).convert("RGB")
-        depth = np.load(depth_path(row)).astype(np.float32)
-        valid = (depth > 0) & (depth < 20)
-        pairs = make_pairs(depth, valid, seed=row["seed"] + 77, count=12)
+        pairs = sealed["pairs"]
         predicted_before = predict_grid(before_model, image, device=organ.device)
         predicted_after = predict_grid(student, image, device=organ.device)
         teacher_grid = teacher["depth_grid"]
@@ -298,6 +330,8 @@ def main() -> int:
             "split_counts": {key: dataset["splits"][key]["count"] for key in dataset["splits"]},
             "test_seed": dataset["splits"]["test"]["seed"],
             "test_sealed_sha256": test_seal,
+            "test_pairs_seal_sha256": pairs_seal,
+            "test_pairs_sealed_at": pairs_sealed_at,
             "test_sealed_before_distillation": True,
         },
         "organ": {
@@ -310,6 +344,9 @@ def main() -> int:
         "distillation": {
             "train_cases": len(examples), "epochs": student_meta["epochs"],
             "final_train_mse": student_meta["final_train_mse"],
+            "validation_mse": student_meta["validation_mse"],
+            "init_seed": student_meta["init_seed"],
+            "init_checkpoint_sha256": student_meta["init_checkpoint_sha256"],
             "student_parameters": after_info["parameters"],
             "before_sha256": before_info["sha256"], "after_sha256": after_info["sha256"],
             "teacher_weights_copied": 0,

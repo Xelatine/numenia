@@ -111,11 +111,17 @@ def train_student(
     seed: int = 48043,
     device: str | None = None,
     log: bool = True,
+    model: DepthStudent | None = None,
 ) -> tuple[DepthStudent, dict[str, Any]]:
-    """MSE distillation on teacher grids.  Returns a trained, evaluated student."""
+    """MSE distillation on teacher grids.  Returns a trained, evaluated student.
+
+    When ``model`` is given, training starts from that exact checkpoint.  The
+    build passes the same model whose random initialisation it measured, so the
+    before/after comparison uses one initialisation, not two.
+    """
     torch.manual_seed(int(seed))
     device = device or ("cuda" if torch.cuda.is_available() else "cpu")
-    model = DepthStudent().to(device)
+    model = (model if model is not None else DepthStudent()).to(device)
     initial = {key: value.detach().cpu().clone() for key, value in model.state_dict().items()}
     optimizer = torch.optim.Adam(model.parameters(), lr=3e-3)
     xs = torch.stack([_image_tensor(image) for image, _ in examples]).to(device)

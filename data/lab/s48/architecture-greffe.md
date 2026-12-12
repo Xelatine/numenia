@@ -94,16 +94,22 @@ Deux étages :
 Le gate est né localement, jamais téléchargé. Il ne décide **que l'appel** ; il
 n'écrit ni le cœur, ni la matière, ni un moteur.
 
-**Limite mesurée :** sur 40 cas de test, il appelle 6 fois (15 %) ; l'erreur des
-cas appelés (0,02234) n'est pas inférieure à celle des cas non appelés
-(0,02074). Le gate n'a donc **pas prouvé** de gain. C'est publié ; l'autonomie
-est mesurée sans lui, avec l'élève seul.
+**Limite mesurée :** sur 40 cas de test, il appelle 32 fois (80 %) ; l'erreur
+des cas appelés (0,02885) n'est pas inférieure à celle des cas non appelés
+(0,027945). Le gate n'a donc **pas prouvé** de gain (R² de calibration 0,304).
+C'est publié ; l'autonomie est mesurée sans lui, avec l'élève seul. La route
+`/organs/observe` rend ce gate exécutable : l'organe n'est chargé que s'il dit
+oui.
 
 ## 6. Distillation
 
 - 120 scènes d'entraînement, 20 de validation, 20 de calibration, **40 de test
-  scellées avant le premier appel** (graine 53000, SHA-256 du sceau
-  `4c6c18d1…`).
+  scellées avant le premier appel** (graine 53000, sceau des images
+  `4c6c18d1…`). Les **480 paires** sont aussi scellées avant le chargement de
+  l'organe et le premier pas de gradient : `test_seal.json`, sceau
+  `7828f603…`.
+- L'avant et l'après partent de la **même initialisation** (graine 48042,
+  checkpoint `b34333ac…`) ; la graine 48043 ne mélange que les exemples.
 - L'organe décrit chaque scène : grille 12×16 de proximité relative.
 - L'élève part de poids **aléatoires** (graine 48042), apprend par MSE pendant
   180 époques. **Aucun tenseur de l'organe n'est copié** : architectures
@@ -112,7 +118,8 @@ est mesurée sans lui, avec l'élève seul.
   contient que les 120 images d'entraînement.
 - Après gel de l'élève, le test est lu une fois : 480 paires de pixels à ratio
   de profondeur ≥ 1,4. Le point le plus proche doit recevoir la plus grande
-  proximité prédite.
+  proximité prédite : **475/480 (98,96 %)** après, **226/480 (47,08 %)** avant,
+  professeur **480/480**. Les cinq erreurs sont publiées dans `verdicts.md`.
 
 ## 7. Budget d'activation
 
@@ -121,10 +128,10 @@ est mesurée sans lui, avec l'élève seul.
 | Poids de l'organe | 99 173 660 o |
 | Installation complète | 99 179 785 o |
 | Part du budget bas 15 Go | 0,6158 % |
-| Latence GPU, médiane de 5 | 59,99 ms |
-| Chargement | 1 081,9 ms |
+| Latence GPU, médiane de 5 | 53,431 ms |
+| Chargement | 1 016,3 ms |
 | VRAM | 214 598 656 o |
-| RAM du processus (avec dataset et élève) | 1 470 451 712 o |
+| RAM du processus (avec dataset et élève) | 1 469 071 360 o |
 
 Le dataset de mesure (22 Mo) et l'élève (67 Ko) ne font pas partie de
 l'installation de l'organe. Le budget total reste sous 1 % du plancher de
