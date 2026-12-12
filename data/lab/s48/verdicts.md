@@ -236,7 +236,7 @@ publie `organs.declared=1`, `undeclared_bytes=0` et le hash de l'organe.
 | `e353634` | choix + manifeste + registre loi 9 de l'organe |
 | `dc6d2d6` | greffe : sensor, orchestrateur, barrière, page `/organs` |
 | `b31c9a9` | interface typée, refus moteur, cartographie S47 |
-| à venir | sceau des paires, même initialisation, `/organs/observe`, panel live |
+| preuve (12 déc.) | sceau des paires, même initialisation, `/organs/observe`, panel live (voir `git log -1 -- data/lab/s48`) |
 
 Les poids (`data/models/s48/`) et le dataset (22 Mo) ne sont pas versionnés ;
 les manifestes, journaux, résultats, sceau et hashes le sont. **Push en
