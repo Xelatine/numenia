@@ -1,0 +1,199 @@
+{
+ "session": "S48",
+ "schema": "numenia.s48.tests/1",
+ "at": "2026-12-12T17:49:46Z",
+ "seconds": 29.675,
+ "summary": {
+  "passed": 7,
+  "total": 7
+ },
+ "tests": {
+  "R1": {
+   "ok": true,
+   "checks": {
+    "ancienne_loi": true,
+    "nouvelle_loi": true,
+    "date": true,
+    "ratification": true,
+    "trois_portes": true,
+    "stop_sans_ratification": true,
+    "loi_26": true,
+    "ui_non_declare": true,
+    "histoire_ancienne_conservee": true,
+    "identite_verrou": true
+   },
+   "seconds": 0.014
+  },
+  "R2": {
+   "ok": true,
+   "checks": {
+    "manifest": true,
+    "hash": true,
+    "bytes": true,
+    "licence": true,
+    "law9_organ": true,
+    "law9_student": true,
+    "imports_isoles": true,
+    "processus_isole": true,
+    "schema_ferme": true,
+    "coeur_inchange": true,
+    "organe_ecrit_rien": true
+   },
+   "forbidden": [],
+   "probe": "core_loaded=False",
+   "core_before": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+   "core_after": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+   "output_keys": [
+    "confidence",
+    "depth_grid",
+    "input_type",
+    "latency_ms",
+    "law9",
+    "nearest_zone",
+    "ok",
+    "organ",
+    "output_hash",
+    "output_type",
+    "role",
+    "version",
+    "writes",
+    "zones"
+   ],
+   "latency_ms": 524.205,
+   "seconds": 14.402
+  },
+  "R3": {
+   "ok": true,
+   "checks": {
+    "drop_public": true,
+    "clean_public": true,
+    "blurred_public": true,
+    "rerun_effective": true,
+    "cases": true
+   },
+   "rerun": [
+    {
+     "index": 0,
+     "clean": 0.9949,
+     "blurred": -0.109,
+     "drop": 1.1039
+    },
+    {
+     "index": 1,
+     "clean": 0.9928,
+     "blurred": -0.2271,
+     "drop": 1.2199
+    }
+   ],
+   "public": {
+    "clean_correlation_mean": 0.9944,
+    "blurred_correlation_mean": -0.188,
+    "drop": 1.1825
+   },
+   "seconds": 0.754
+  },
+  "R4": {
+   "ok": true,
+   "checks": {
+    "restitution_8_8": true,
+    "hash_c909": true,
+    "holdout_6_8": true,
+    "sceau": true,
+    "pas_de_system_prompt": true
+   },
+   "identity": {
+    "passed": 8,
+    "questions": 8,
+    "floor": 1.0,
+    "exact": 2,
+    "mean_char_f1": 0.8302
+   },
+   "model_hash": "c90959d1a47384d8211f6f4e13138cec6e606d73a71cd15b061e87c819ac3c7b",
+   "holdout_seal": "460f694603e78c39bddb2c01d305df8c71a1f59ca861b135104cfaa9932e8f16",
+   "seconds": 4.58
+  },
+  "R5": {
+   "ok": true,
+   "checks": {
+    "test_scelle": true,
+    "test_absent_du_journal": true,
+    "autonomie_baisse_avant": true,
+    "autonomie_haute": true,
+    "paires": true,
+    "journal_120": true,
+    "journal_law9": true,
+    "eleve_law9": true,
+    "aucune_copie": true,
+    "checkpoint": true,
+    "rechargement_strict": true,
+    "tetes_differentes": true
+   },
+   "autonomy": {
+    "before": {
+     "correct": 226,
+     "total": 480,
+     "rate": 0.4708
+    },
+    "after": {
+     "correct": 476,
+     "total": 480,
+     "rate": 0.9917
+    },
+    "teacher": {
+     "correct": 480,
+     "total": 480,
+     "rate": 1.0
+    },
+    "gain": 0.5209,
+    "test_cases": 40,
+    "test_pairs": 480,
+    "mae_before": 0.335195,
+    "mae_after": 0.020982
+   },
+   "journal_lines": 120,
+   "student_parameters": 15137,
+   "seconds": 0.274
+  },
+  "R6": {
+   "ok": true,
+   "checks": {
+    "poids": true,
+    "installation": true,
+    "part_budget": true,
+    "latence": true,
+    "vram": true,
+    "budget_phase3": true,
+    "gate_local": true,
+    "gate_publie": true
+   },
+   "budget": {
+    "device": "cuda",
+    "load_ms": 1081.855,
+    "latency_ms_median": 59.99,
+    "weights_bytes": 99173660,
+    "install_bytes": 99179785,
+    "vram_bytes": 214598656,
+    "rss_bytes": 1470451712,
+    "disk_share_of_low_budget": 0.006158
+   },
+   "gate": {
+    "test_call_rate": 0.15,
+    "called_mae_mean": 0.022344,
+    "not_called_mae_mean": 0.020741
+   },
+   "seconds": 0.004
+  },
+  "R7": {
+   "ok": true,
+   "checks": {
+    "purge_10_10": true,
+    "memoire_inchangee": true,
+    "loi9_788": true,
+    "strict": true
+   },
+   "tail": "T1 vert \nT2 vert \nT3 vert \nT4 vert Go2 5/5 Panda 2/3\nR1 vert\nR2 vert\nR6 vert\nsuite: 10/10 verts en 4.7 s\n",
+   "law9_parameters": 788,
+   "seconds": 9.645
+  }
+ }
+}

@@ -1,0 +1,96 @@
+{
+ "schema": "numenia.law9.distilled/1",
+ "code": 22,
+ "label": "représentation de matière née par distillation, S48",
+ "coverage": 1.0,
+ "parameters": 15137,
+ "tensors": [
+  {
+   "name": "features.0.weight",
+   "shape": [
+    16,
+    3,
+    5,
+    5
+   ],
+   "parameters": 1200,
+   "code": 22,
+   "label": "représentation de matière née par distillation, S48"
+  },
+  {
+   "name": "features.0.bias",
+   "shape": [
+    16
+   ],
+   "parameters": 16,
+   "code": 22,
+   "label": "représentation de matière née par distillation, S48"
+  },
+  {
+   "name": "features.2.weight",
+   "shape": [
+    32,
+    16,
+    3,
+    3
+   ],
+   "parameters": 4608,
+   "code": 22,
+   "label": "représentation de matière née par distillation, S48"
+  },
+  {
+   "name": "features.2.bias",
+   "shape": [
+    32
+   ],
+   "parameters": 32,
+   "code": 22,
+   "label": "représentation de matière née par distillation, S48"
+  },
+  {
+   "name": "features.4.weight",
+   "shape": [
+    32,
+    32,
+    3,
+    3
+   ],
+   "parameters": 9216,
+   "code": 22,
+   "label": "représentation de matière née par distillation, S48"
+  },
+  {
+   "name": "features.4.bias",
+   "shape": [
+    32
+   ],
+   "parameters": 32,
+   "code": 22,
+   "label": "représentation de matière née par distillation, S48"
+  },
+  {
+   "name": "head.weight",
+   "shape": [
+    1,
+    32,
+    1,
+    1
+   ],
+   "parameters": 32,
+   "code": 22,
+   "label": "représentation de matière née par distillation, S48"
+  },
+  {
+   "name": "head.bias",
+   "shape": [
+    1
+   ],
+   "parameters": 1,
+   "code": 22,
+   "label": "représentation de matière née par distillation, S48"
+  }
+ ],
+ "checkpoint": "data/models/s48/depth_student.pt",
+ "checkpoint_sha256": "4a9088cb276d3b3fdf77ec3c77fd3af36573245b91f6414bcd64364de167b6ea",
+ "teacher_weights_copied": 0
+}
