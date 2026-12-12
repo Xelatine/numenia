@@ -1,0 +1,66 @@
+{
+ "schema": "numenia.s48.organ/1",
+ "name": "depth-anything-v2-small",
+ "zone": "vision.profondeur",
+ "role": "sensor",
+ "version": "5426e4f0f36572d16453bbda7a8389317b1bef99",
+ "revision": "5426e4f0f36572d16453bbda7a8389317b1bef99",
+ "source": "https://huggingface.co/depth-anything/Depth-Anything-V2-Small-hf",
+ "license": {
+  "spdx": "Apache-2.0",
+  "url": "https://huggingface.co/depth-anything/Depth-Anything-V2-Small-hf/blob/main/README.md"
+ },
+ "downloaded_at": "2026-12-12T17:36:13+00:00",
+ "files": [
+  {
+   "name": "model.safetensors",
+   "bytes": 99173660,
+   "sha256": "3152477ce0d8d6978d76b995120de97cb5b928701fd0f817769f59e249a16b70"
+  },
+  {
+   "name": "config.json",
+   "bytes": 950,
+   "sha256": "c56698d3643dde1f83ea2212759e6b31a22b8f827246a36dd007ee8a22b3ff75"
+  },
+  {
+   "name": "preprocessor_config.json",
+   "bytes": 775,
+   "sha256": "d41175c0d889477ca8fc67191e540faef14baf6275157b3fdecf78469e6bbf84"
+  },
+  {
+   "name": "README.md",
+   "bytes": 4400,
+   "sha256": "319566441daaac0c5ed83e75a8fd19bae0863f3275e23f147c06fe0906edf6fb"
+  }
+ ],
+ "weights_bytes": 99173660,
+ "install_bytes": 99179785,
+ "parameters": 24785089,
+ "law9": {
+  "label": "organe-depth-anything-v2-small-5426e4f0",
+  "code": 20,
+  "coverage": 1.0,
+  "tensors": 287,
+  "source": "external-declared"
+ },
+ "interface": {
+  "input": "image.rgb",
+  "input_shape": [
+   180,
+   240,
+   3
+  ],
+  "output": "depth.sides/1",
+  "never_writes": [
+   "core",
+   "matter",
+   "motors"
+  ]
+ },
+ "limits": [
+  "relative depth, not metric distance",
+  "trained on natural images; synthetic scenes are out of distribution",
+  "one frame at a time, no temporal memory",
+  "no object identity"
+ ]
+}
