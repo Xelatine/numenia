@@ -32,6 +32,7 @@ from mycelia.body.style import STYLE_DIR  # noqa: E402
 from mycelia.core.brainmap import build_map_data, load_page, trace_from_snapshot  # noqa: E402
 from mycelia.core.chat import CoreEngine, metric_is_current  # noqa: E402
 from mycelia.core.probe import ActivationProbe, measure_probe_latency  # noqa: E402
+from mycelia.organs.panel import OrganPanel  # noqa: E402
 from mycelia.robot.companion import MotorCompanion  # noqa: E402
 from mycelia.robot.sandbox import MotorSandbox  # noqa: E402
 from mycelia.robot3d.companion import MotorVisionCompanion  # noqa: E402
@@ -55,6 +56,8 @@ SALLE: SalleSession | None = None
 SALLE_OPEN: SalleSession | None = None
 SALLE_ARENA: SalleSession | None = None
 S46: S46Lab | None = None
+ORGAN_PANEL: OrganPanel | None = None
+ORGAN_LOCK = threading.RLock()
 S46_LOCK = threading.RLock()
 GENERIC = GenericSession()
 GENERIC_LOCK = threading.RLock()
@@ -498,6 +501,36 @@ def robot_raw_page():
 @APP.get("/body")
 def body_page():
     return Response((ROOT / "mycelia" / "body" / "body.html").read_text(encoding="utf-8"), mimetype="text/html")
+
+
+def organ_panel() -> OrganPanel:
+    global ORGAN_PANEL
+    if ORGAN_PANEL is None:
+        ORGAN_PANEL = OrganPanel()
+    return ORGAN_PANEL
+
+
+@APP.get("/organs")
+def organs_page():
+    return Response((ROOT / "mycelia" / "body" / "organs.html").read_text(encoding="utf-8"), mimetype="text/html")
+
+
+@APP.get("/organs/status")
+def organs_status():
+    try:
+        with ORGAN_LOCK:
+            return jsonify(organ_panel().status())
+    except Exception as error:  # noqa: BLE001 - the page must explain, not die
+        return jsonify({"ok": False, "error": f"{type(error).__name__}: {error}"}), 503
+
+
+@APP.get("/organs/sample")
+def organs_sample():
+    try:
+        with ORGAN_LOCK:
+            return send_file(organ_panel().sample_path(), mimetype="image/png")
+    except Exception as error:  # noqa: BLE001
+        return jsonify({"ok": False, "error": f"{type(error).__name__}: {error}"}), 503
 
 
 def s46_state_payload() -> dict:

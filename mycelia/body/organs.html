@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numenia — organes déclarés</title>
+<style>
+:root{--bg:#0b0f14;--panel:#111821;--line:#263241;--text:#e8eef6;--muted:#93a4b8;--green:#42d392;--amber:#f5b74b;--red:#ff6b6b;--blue:#7bb7ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1200px 700px at 20% -10%,#172434 0,var(--bg) 60%);color:var(--text);font:14px/1.5 ui-sans-serif,system-ui,"Segoe UI",Arial,sans-serif}
+header{padding:28px 24px 14px;max-width:1180px;margin:0 auto}h1{font-size:26px;margin:0 0 4px;letter-spacing:-.02em}.sub{color:var(--muted);margin:0}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:11px;color:var(--muted);margin-right:6px}
+.badge.ok{color:var(--green);border-color:#245c43}.badge.warn{color:var(--amber);border-color:#6b5122}
+main{max-width:1180px;margin:0 auto;padding:10px 24px 40px;display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,#121b26,#0f151d);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:0 8px 30px #0005}
+.card h2{font-size:15px;margin:0 0 10px;color:#cfe0f3;letter-spacing:.01em}
+.k{color:var(--muted)}.v{color:var(--text)}.small{font-size:12px;color:var(--muted)}
+.organ-head{display:flex;gap:14px;align-items:flex-start;justify-content:space-between}
+.organ-title{font-size:19px;font-weight:650}.organ-zone{color:var(--blue);font-size:12px;margin-top:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin-top:12px}
+.row{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed #1e2a38;padding:6px 0;font-size:12.5px}
+.row:last-child{border-bottom:0}.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11.5px;color:#b9c9dc}
+.big{font-size:34px;font-weight:700;letter-spacing:-.03em}.big.green{color:var(--green)}.big.amber{color:var(--amber)}
+.bar{height:9px;background:#1b2633;border-radius:99px;overflow:hidden;margin:8px 0 4px}.bar>i{display:block;height:100%;background:linear-gradient(90deg,#2b8cff,#42d392);width:0%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat{padding:10px;border:1px solid #1e2a38;border-radius:10px;background:#0d141d}
+.stat .n{font-size:22px;font-weight:650}.stat .l{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.pill{display:inline-block;border-radius:7px;padding:2px 7px;font-size:11px;font-weight:650}
+.pill.g{background:#123526;color:#6ef0b1}.pill.r{background:#3a1618;color:#ff9494}.pill.a{background:#3a2b10;color:#ffd189}
+ul{margin:6px 0 0 18px;padding:0}li{margin:3px 0;color:#c6d3e2}
+a{color:#8fc6ff;text-decoration:none}a:hover{text-decoration:underline}
+.small-table{width:100%;border-collapse:collapse;margin-top:6px}.small-table td{padding:5px 0;border-bottom:1px solid #1b2633;font-size:12.5px}.small-table td:last-child{text-align:right}
+footer{max-width:1180px;margin:0 auto;padding:0 24px 30px;color:var(--muted);font-size:12px}
+audio{display:none}
+</style>
+</head>
+<body>
+<header>
+  <div style="margin-bottom:10px"><span class="badge ok" id="declaredBadge">— déclaré</span><span class="badge ok" id="isolatedBadge">— isolé</span><span class="badge ok" id="ablatableBadge">— ablatable</span><span class="badge" id="downloadBadge">0 poids non déclaré</span></div>
+  <h1>Les organes de Numenia</h1>
+  <p class="sub">Un organe est un <b>sensor</b> ou un <b>enseignant</b>, jamais un cerveau. La décision reste à la matière. <span id="updated" class="small"></span></p>
+</header>
+<main>
+  <section class="card">
+    <h2>Organe 01 — vision.profondeur</h2>
+    <div class="organ-head">
+      <div>
+        <div class="organ-title" id="organName">—</div>
+        <div class="organ-zone" id="organZone">sensor · profondeur relative</div>
+        <div class="small" style="margin-top:6px" id="organLicense">—</div>
+      </div>
+      <div style="text-align:right">
+        <div class="pill g" id="rolePill">SENSOR</div>
+        <div class="small" style="margin-top:6px" id="organSize">—</div>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="row"><span class="k">révision</span><span class="mono" id="organVersion">—</span></div>
+      <div class="row"><span class="k">SHA-256</span><span class="mono" id="organHash">—</span></div>
+      <div class="row"><span class="k">paramètres</span><span class="v" id="organParams">—</span></div>
+      <div class="row"><span class="k">loi 9</span><span class="v" id="organLaw">—</span></div>
+      <div class="row"><span class="k">source</span><span class="v" id="organSource">—</span></div>
+      <div class="row"><span class="k">téléchargé</span><span class="v" id="organDate">—</span></div>
+    </div>
+    <p class="small" style="margin:10px 0 0">La page n'appelle jamais l'organe : elle exécute l'élève de 15 137 paramètres, né par distillation. Le professeur a servi à l'entraînement, pas à la décision.</p>
+  </section>
+
+  <section class="card">
+    <h2>Autonomie de la matière — sans organe</h2>
+    <div class="big green" id="afterRate">—</div>
+    <div class="small">cas de test : ordre de profondeur sur <span id="pairs">—</span> paires scellées. <span id="afterRaw">—</span></div>
+    <div class="bar"><i id="afterBar"></i></div>
+    <div class="two" style="margin-top:12px">
+      <div class="stat"><div class="n" id="beforeRate">—</div><div class="l">avant distillation</div></div>
+      <div class="stat"><div class="n" id="teacherRate">—</div><div class="l">professeur (organe)</div></div>
+    </div>
+    <div class="row" style="margin-top:10px"><span class="k">taux en direct — élève seul, fenêtre 12</span><span class="v" id="liveRate">—</span></div>
+    <div class="row"><span class="k">dernier cas</span><span class="v small" id="liveCase">—</span></div>
+    <div class="row"><span class="k">gain avant → après</span><span class="v" id="gain">—</span></div>
+    <p class="small" style="margin:8px 0 0">Tâche nommée : ordre de profondeur, paires à ratio ≥ 1,4, vérité MuJoCo. Ce n'est pas une distance métrique ni une intelligence générale.</p>
+  </section>
+
+  <section class="card">
+    <h2>Ablation de l'organe</h2>
+    <div class="two">
+      <div class="stat"><div class="n" id="cleanCorr">—</div><div class="l">corrélation propre</div></div>
+      <div class="stat"><div class="n" style="color:var(--red)" id="blurCorr">—</div><div class="l">entrée floutée (rayon 25)</div></div>
+    </div>
+    <div class="row" style="margin-top:10px"><span class="k">chute mesurée</span><span class="v" id="ablationDrop">—</span></div>
+    <div class="row"><span class="k">juge</span><span class="v small" id="ablationJudge">—</span></div>
+    <p class="small" style="margin:8px 0 0">Si le flou ne dégradait pas la fonction, l'organe serait un décor. Ici, la chute est publiée, pas supposée.</p>
+  </section>
+
+  <section class="card">
+    <h2>Budget d'activation</h2>
+    <table class="small-table" id="budgetTable"><tbody></tbody></table>
+    <p class="small" style="margin:8px 0 0">Budget phase 3 : 15–40 Go. La part disque est calculée sur 15 Go. La VRAM est mesurée séparément.</p>
+  </section>
+
+  <section class="card">
+    <h2>Orchestrateur</h2>
+    <div class="row"><span class="k">route géométrique</span><span class="v" id="route">—</span></div>
+    <div class="row"><span class="k">gate local (R² calibration)</span><span class="v" id="gateR2">—</span></div>
+    <div class="row"><span class="k">appels sur le test</span><span class="v" id="gateRate">—</span></div>
+    <div class="row"><span class="k">erreur appelés / non appelés</span><span class="v" id="gateError">—</span></div>
+    <p class="small" id="gateNote" style="margin:8px 0 0"></p>
+  </section>
+
+  <section class="card">
+    <h2>Limites publiées</h2>
+    <ul id="limits"></ul>
+  </section>
+</main>
+<footer>
+  <span class="mono" id="coreLine">—</span><br>
+  <a href="/library">/library</a> · <a href="/body">/body</a> · <a href="/health">/health</a> · <a href="/">chat</a>
+</footer>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>Number(n).toLocaleString('fr-FR');
+const pct=n=>(100*Number(n)).toFixed(1)+' %';
+const mb=n=>fmt((Number(n)/1e6).toFixed(1))+' Mo';
+let first=true;
+function setText(id,v){$(id).textContent=v;}
+async function refresh(){
+  try{
+    const r=await fetch('/organs/status',{cache:'no-store'}); const s=await r.json();
+    if(!r.ok) throw new Error(s.error||('HTTP '+r.status));
+    const o=s.organ, a=s.autonomy, l=s.live, b=s.budget, g=s.orchestrator;
+    setText('organName',o.name); setText('organZone',o.zone+' · '+o.role);
+    setText('organLicense',o.license.spdx+' · '+o.source);
+    setText('organSize',mb(o.install_bytes)+' sur disque');
+    setText('organVersion',o.version.slice(0,16)+'…');
+    setText('organHash',o.hash.slice(0,20)+'…');
+    setText('organParams',fmt(o.parameters));
+    setText('organLaw',o.law9.label+' · '+pct(o.law9.coverage));
+    setText('organSource',o.source.replace('https://',''));
+    setText('organDate',o.downloaded_at);
+    setText('afterRate',pct(a.after.rate));
+    setText('afterRaw',a.after.correct+' / '+a.after.total+' paires');
+    setText('beforeRate',pct(a.before.rate));
+    setText('teacherRate',pct(a.teacher.rate));
+    setText('pairs',a.test_pairs);
+    $('afterBar').style.width=(100*a.after.rate).toFixed(1)+'%';
+    setText('gain','+'+((a.after.rate-a.before.rate)*100).toFixed(1)+' points');
+    setText('liveRate',pct(l.rate)+' ('+l.correct+'/'+l.total+')');
+    setText('liveCase','cas '+l.case.index+' · '+l.case.correct+'/'+l.case.total+' paires justes');
+    setText('cleanCorr',s.ablation.clean_correlation_mean.toFixed(3));
+    setText('blurCorr',s.ablation.blurred_correlation_mean.toFixed(3));
+    setText('ablationDrop',s.ablation.drop.toFixed(3));
+    setText('ablationJudge',s.ablation.judge);
+    setText('route',g.geometric_route||'aucune');
+    setText('gateR2',g.gate_metrics.r2.toFixed(3));
+    setText('gateRate',pct(g.test_call_rate)+' ('+Math.round(g.test_call_rate*40)+'/40)');
+    const e1=g.called_mae_mean==null?'—':g.called_mae_mean.toFixed(4);
+    const e2=g.not_called_mae_mean==null?'—':g.not_called_mae_mean.toFixed(4);
+    setText('gateError',e1+' / '+e2);
+    setText('gateNote', g.gate_gain!==null && g.gate_gain>0 ? 'Le gate appelle les cas où l’erreur est plus forte : gain '+g.gate_gain.toFixed(4)+'. Limite : 20 cas de calibration seulement.' : 'Le gate n’a pas prouvé de gain : les cas appelés ne sont pas plus faux. C’est une limite publiée, pas un succès.');
+    const rows=[
+      ['poids',mb(b.weights_bytes)],
+      ['installation',mb(b.install_bytes)],
+      ['part du budget 15 Go',pct(b.disk_share_of_low_budget)],
+      ['latence médiane',b.latency_ms_median.toFixed(2)+' ms'],
+      ['chargement',b.load_ms.toFixed(0)+' ms'],
+      ['VRAM',b.vram_bytes?mb(b.vram_bytes):'—'],
+      ['RAM du processus',b.rss_bytes?mb(b.rss_bytes):'—'],
+      ['appareil',b.device]
+    ];
+    $('budgetTable').innerHTML=rows.map(([k,v])=>'<tr><td class="k">'+k+'</td><td class="v">'+v+'</td></tr>').join('');
+    $('limits').innerHTML=(s.limits||[]).map(x=>'<li>'+x.replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]))+'</li>').join('');
+    setText('coreLine','cœur S40 '+s.core.hash.slice(0,16)+'… · identité '+s.core.identity.passed+'/'+s.core.identity.total+' · holdout '+s.core.holdout.passed+'/'+s.core.holdout.total+' scellé='+s.core.holdout.sealed+' · loi 9 '+pct(s.law9.student.coverage)+' élève');
+    $('declaredBadge').textContent=s.flags.declared?'DÉCLARÉ':'REFUSÉ';
+    $('declaredBadge').className='badge '+(s.flags.declared?'ok':'warn');
+    $('isolatedBadge').textContent=s.flags.isolated?'ISOLÉ':'NON ISOLÉ';
+    $('ablatableBadge').textContent=s.flags.ablatable?'ABLATABLE':'ABLATION FAIBLE';
+    $('ablatableBadge').className='badge '+(s.flags.ablatable?'ok':'warn');
+    setText('updated','actualisé '+new Date().toLocaleTimeString('fr-FR'));
+    if(first){first=false;}
+  }catch(e){
+    setText('updated','erreur : '+e.message);
+    $('downloadBadge').textContent='organe indisponible';
+  }
+}
+refresh(); setInterval(refresh,1000);
+</script>
+</body>
+</html>
