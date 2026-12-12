@@ -213,10 +213,10 @@ const esc=(v)=>String(v??'').replace(/[&<>"']/g,(c)=>({'&':'&amp;','<':'&lt;','>
 const fmt=(n,d=2)=>n===null||n===undefined||Number.isNaN(Number(n))?'—':Number(n).toFixed(d);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const MODE={hold:'repos',repos:'repos','matière':'matière',manual:'manuel','manuel':'manuel','sécurité':'sécurité',idle:'repos'};
-let index=null,current=null,rows=[],offset=0,limit=240,selected=null,poll=null,currentPath=null,dragging=false,streamSeq=-1,streamSeqAt=0;
+let index=null,current=null,rows=[],offset=0,limit=240,selected=null,events=null,currentPath=null,dragging=false,streamSeq=-1,streamSeqAt=0;
 const camera={azimuth:135,elevation:-20,distance:null,follow:true};
 const chat=[];
-let cameraTimer=null, pollBusy=false, lastPanels=0, cameraDirty=false;
+let cameraTimer=null, lastPanels=0, cameraDirty=false, fallback=null, sseAt=0, stopped=false;
 let trail=[], lastTrailSteps=0;
 
 async function api(url,opt){
@@ -239,7 +239,7 @@ async function loadSummary(){
     const c=s.counts||{};
     $('badges').innerHTML=[badge(`<b>${c.files??0}</b> fichiers`),badge(`<b>${c.compiled??0}</b> compilés`),badge(`<b>${c.robots??0}</b> robots`),badge('0 poids IA')].join('');
     $('assetCount').textContent=`${c.files??0} fichiers`;
-    if(s.session && s.session.ok && !s.session.fallen){ current=s.session; applyState(s.session); startPoll(); }
+    if(s.session && s.session.ok && !s.session.fallen){ current=s.session; applyState(s.session); startEvents(); }
     else if(s.default){ loadModel(s.default); }
   }catch(e){$('badges').innerHTML=badge('index absent'); $('list').innerHTML=`<div class="note err">${esc(e.message)}</div>`;}
 }
@@ -257,27 +257,43 @@ async function loadList(reset=true){
 async function loadModel(path){
   selected=path;
   cameraDirty=false;
-  if(poll){clearTimeout(poll);poll=null;}
+  stopped=false;
+  closeEvents();
   $('stage').innerHTML='<div class="empty">compilation et chargement…</div>';
   $('status').textContent='chargement…';
   try{
     const state=await api('/library/load',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({path})});
-    current=state; applyState(state); startPoll();
+    current=state; applyState(state); startEvents();
   }catch(e){$('stage').innerHTML=`<div class="empty err">${esc(e.message)}</div>`;$('status').textContent='échec';}
   loadList(false);
 }
 
-function startPoll(){
-  if(poll) clearTimeout(poll);
+function closeEvents(){
+  if(events){events.close();events=null;}
+  if(fallback){clearTimeout(fallback);fallback=null;}
+}
+function startFallback(){
+  if(fallback || stopped) return;
   const tick=async()=>{
-    if(pollBusy){poll=setTimeout(tick,50);return;}
-    pollBusy=true;
-    try{const state=await api('/library/session?frame=0');current=state;applyState(state);}
-    catch(e){$('status').textContent='flux coupé';$('status').classList.add('bad');}
-    finally{pollBusy=false;}
-    poll=setTimeout(tick,100);
+    if(events && events.readyState===1 && performance.now()-sseAt<1600){fallback=null;return;}
+    try{await pollOnce();}catch(e){}
+    if(!stopped) fallback=setTimeout(tick,500);
   };
-  poll=setTimeout(tick,100);
+  fallback=setTimeout(tick,500);
+}
+function startEvents(){
+  closeEvents();
+  if(typeof EventSource==='undefined'){startFallback();return;}
+  const source=new EventSource('/library/events');
+  events=source;
+  source.onmessage=(message)=>{
+    sseAt=performance.now();
+    let state;
+    try{state=JSON.parse(message.data);}catch(e){return;}
+    if(state && state.ok!==false){current=state;applyState(state);}
+  };
+  source.onopen=()=>{$('status').classList.remove('bad');};
+  source.onerror=()=>{$('status').textContent='flux coupé';$('status').classList.add('bad');startFallback();};
 }
 
 function applyState(s){
@@ -548,7 +564,7 @@ stage.addEventListener('wheel',(e)=>{
 stage.addEventListener('dblclick',()=>camAction('reset'));
 
 document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
-$('stop').addEventListener('click',async()=>{if(poll)clearTimeout(poll);try{await api('/library/stop',{method:'POST'});}catch(e){} $('stage').innerHTML='<div class="empty">arrêté</div>';$('status').textContent='arrêté';});
+$('stop').addEventListener('click',async()=>{stopped=true;closeEvents();try{await api('/library/stop',{method:'POST'});}catch(e){} $('stage').innerHTML='<div class="empty">arrêté</div>';$('status').textContent='arrêté';});
 $('reset').addEventListener('click',async()=>{try{await api('/library/reset',{method:'POST'});await pollOnce();}catch(e){addChat('ai',e.message);}});
 $('reach').addEventListener('click',reachTarget);
 $('applyForce').addEventListener('click',applyForce);
@@ -560,6 +576,12 @@ $('q').addEventListener('input',()=>{clearTimeout(window.__q);window.__q=setTime
 $('kind').addEventListener('change',()=>loadList(true));
 $('source').addEventListener('change',()=>loadList(true));
 $('more').addEventListener('click',()=>loadList(false));
+
+document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState!=='visible' || stopped)return;
+  if(!events || events.readyState===2)startEvents();
+  pollOnce();
+});
 
 loadSummary().then(()=>loadList(true));
 </script>

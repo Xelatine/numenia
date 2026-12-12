@@ -339,6 +339,34 @@ def library_stream():
                     headers={"Cache-Control": "no-store"})
 
 
+@APP.get("/library/events")
+def library_events():
+    """Push compact state over SSE; browser timers no longer drive the clock."""
+    def events():
+        yield "retry: 1000\n\n"
+        idle = 0
+        idle_sent = False
+        while True:
+            if not GENERIC.running():
+                idle += 1
+                if idle > 20:
+                    return
+                if not idle_sent:
+                    idle_sent = True
+                    yield "event: idle\ndata: {}\n\n"
+                time.sleep(0.5)
+                continue
+            idle = 0
+            idle_sent = False
+            state = GENERIC.state(include_frame=False)
+            payload = json.dumps(state, ensure_ascii=False, separators=(",", ": "))
+            yield f"data: {payload}\n\n"
+            time.sleep(0.1)
+
+    return Response(stream_with_context(events()), mimetype="text/event-stream",
+                    headers={"Cache-Control": "no-store", "X-Accel-Buffering": "no"})
+
+
 @APP.post("/library/command")
 def library_command():
     # A direct motor write is exactly what S46-B forbids: the matter is the
