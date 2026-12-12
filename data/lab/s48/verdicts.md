@@ -79,6 +79,10 @@ Le test n'a jamais servi à un pas de gradient. Les 480 paires sont dans
 MuJoCo, avant le chargement de l'organe. Les 120 images du journal sont
 disjointes des 40 images de test (hashes vérifiés par T48-R5).
 
+Le commit `6638c1e` portait la mesure précédente, **99,17 %**, avec deux
+initialisations différentes. Il est conservé comme étape ; la preuve corrigée
+est `04b1210` et donne **98,96 %**.
+
 **Une seule initialisation.** L'avant et l'après partent du même checkpoint
 `b34333ac…` : la graine 48042 initialise les poids, la graine 48043 ne fait que
 mélanger les exemples. L'ancienne version utilisait deux initialisations
