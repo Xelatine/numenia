@@ -87,8 +87,9 @@ hash différent.
 - **Toucher par zones.** La table S46 contient **72 zones** et **20 000 taxels**.
   La lecture hiérarchique donne 20/20 de discrimination de zone ; une lecture
   calme passe de 20 000 à **3 005 octets** (0,9964 de réduction), un contact
-  réel à **3 372 octets** (0,99575). Les zones existent dans le paquet S46, mais
-  **elles ne sont pas branchées dans `/library`** aujourd'hui.
+  réel à **3 372 octets** (0,99575). La lecture est **active dans l'état `/body`
+  S46** (`inputs.touch`), mais **elle n'est pas branchée dans `/library`**
+  aujourd'hui.
 - **Audio et texte.** Piper `fr_FR-siwis-medium` (63 221 984 octets) et Vosk
   `vosk-model-small-fr-0.22` (68 483 807 octets) sont locaux, hors matière,
   sans appel réseau. Le cycle micro → PCM 16 kHz → Vosk → texte → S40 → Piper →
