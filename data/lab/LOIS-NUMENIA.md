@@ -730,3 +730,33 @@ d'une seconde soit un défaut, pas une attente.
 arrivé tôt : la vitesse d'affichage ne crée aucun token. Compter une réponse
 reculée : elle n'a jamais appelé personne. Laisser le scribe retenir le
 porte-voix — l'archive attend la fin, le premier caractère n'attend pas.
+
+---
+
+## Loi 26 — « 0 poids non déclaré » remplace « 0 octet téléchargé »
+
+**Énoncé.** Un poids d'IA peut entrer dans Numenia seulement s'il est
+**DÉCLARÉ**, **ISOLÉ** et **ABLATABLE**. L'ancienne loi « 0 octet de poids d'IA
+téléchargé » devient « 0 poids NON DÉCLARÉ ». Le cœur S40 reste né localement et
+verrouillé : jamais écrasé, jamais fusionné, hash inchangé. Le test de dilution
+identitaire (8/8 après chaque greffe) est obligatoire pour toujours.
+
+**Preuve — S48, acte fondateur.** L'ancienne formulation est conservée dans
+`mycelia/verdicts_s40.md` et dans l'histoire de la page `/body`. Le manifeste
+d'un organe porte nom, version, source, hash SHA-256, taille, licence et
+étiquette loi 9. L'organe est un sensor ou un enseignant, jamais un cerveau.
+La décision reste à la matière. L'orchestrateur choisit seulement s'il appelle
+l'organe ; il n'écrit ni le cœur ni les moteurs.
+
+**Le code qui la garde.** `data/lab/s48/acte-fondateur.md`,
+`data/lab/s48/organs/manifest.json`, `mycelia/organs/` et la suite
+`data/lab/s48/tests/suite_s48.py` (R1..R7).
+
+**Le test qui la garde vivante.** T48-R1 vérifie l'ancienne et la nouvelle
+formulation, la date et la ratification. T48-R2 vérifie le manifeste et la
+barrière. T48-R4 vérifie l'identité 8/8 après greffe. Un poids sans manifeste
+est refusé ; un organe sans ablation est refusé.
+
+**Ce que la loi interdit.** Appeler « 0 octet » un système qui contient un poids
+téléchargé. Télécharger sans hash, licence ou taille. Présenter un organe comme
+le cerveau. Écrire dans le cœur S40. Remplacer le 8/8 par une moyenne.
