@@ -37,6 +37,10 @@ def main() -> int:
         assert state["ok"], state
         assert state["engine"] == "rust", state
         assert state["frame_jpeg_b64"], "pas d'image"
+        compact = session.state(include_frame=False)
+        assert "frame_jpeg_b64" not in compact, "l'image voyage encore dans l'état compact"
+        frame_seq, frame = session.frame()
+        assert frame_seq > 0 and frame and frame[:3] == b"\xff\xd8\xff", (frame_seq, frame[:3] if frame else None)
         assert not state["fallen"], state["body"]
         assert state["matter"]["policy_hash"], state["matter"]
 

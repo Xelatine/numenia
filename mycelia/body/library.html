@@ -213,7 +213,7 @@ const esc=(v)=>String(v??'').replace(/[&<>"']/g,(c)=>({'&':'&amp;','<':'&lt;','>
 const fmt=(n,d=2)=>n===null||n===undefined||Number.isNaN(Number(n))?'—':Number(n).toFixed(d);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const MODE={hold:'repos',repos:'repos','matière':'matière',manual:'manuel','manuel':'manuel','sécurité':'sécurité',idle:'repos'};
-let index=null,current=null,rows=[],offset=0,limit=240,selected=null,poll=null,lastFrameSeq=-1,currentPath=null,dragging=false;
+let index=null,current=null,rows=[],offset=0,limit=240,selected=null,poll=null,currentPath=null,dragging=false,streamSeq=-1,streamSeqAt=0;
 const camera={azimuth:135,elevation:-20,distance:null,follow:true};
 const chat=[];
 let cameraTimer=null, pollBusy=false, lastPanels=0, cameraDirty=false;
@@ -270,14 +270,14 @@ async function loadModel(path){
 function startPoll(){
   if(poll) clearTimeout(poll);
   const tick=async()=>{
-    if(pollBusy){poll=setTimeout(tick,30);return;}
+    if(pollBusy){poll=setTimeout(tick,50);return;}
     pollBusy=true;
-    try{const state=await api('/library/session');current=state;applyState(state);}
+    try{const state=await api('/library/session?frame=0');current=state;applyState(state);}
     catch(e){$('status').textContent='flux coupé';$('status').classList.add('bad');}
     finally{pollBusy=false;}
-    poll=setTimeout(tick,30);
+    poll=setTimeout(tick,100);
   };
-  poll=setTimeout(tick,30);
+  poll=setTimeout(tick,100);
 }
 
 function applyState(s){
@@ -287,7 +287,7 @@ function applyState(s){
     return;
   }
   $('status').classList.remove('bad');
-  if(s.path!==currentPath){currentPath=s.path;lastFrameSeq=-1;lastPanels=0;trail.length=0;lastTrailSteps=0;}
+  if(s.path!==currentPath){currentPath=s.path;lastPanels=0;trail.length=0;lastTrailSteps=0;streamSeq=-1;streamSeqAt=0;}
   $('model').textContent=s.path||'—';
   $('status').textContent=`${s.fallen?'CHUTE':'stable'} · ${s.mode||'—'} · ${s.engine==='rust'?'Rust':'Python'} · t ${fmt(s.time_s,1)} s`;
   $('status').style.color=s.fallen?'var(--red)':'var(--green)';
@@ -307,18 +307,29 @@ function applyState(s){
     ['position X',fmt(b.x,2)+' m'],['position Y',fmt(b.y,2)+' m'],['hauteur',fmt(b.height,2)+' m'],
     ['assiette',fmt(b.upright,2)],['cap',fmt(b.yaw_deg,0)+'°'],['contacts',s.contacts??'—']
   ].map(([k,v])=>`<div class="stat">${k}<b>${v}</b></div>`).join('');
-  if(s.frame_jpeg_b64){
-    // Keep the image node: rebuilding the whole stage at every frame made
-    // the page flicker and capped the display below the server frame rate.
-    let img=$('stage').querySelector('img');
-    if(!img){
-      $('stage').innerHTML=`<img alt="vue MuJoCo du corps"><canvas class="hud map" id="trail" width="148" height="96"></canvas><span class="hud tl"></span><span class="hud tr"></span><span class="hud bl">glisser = tourner · molette = zoom · double-clic = recentrer</span><div class="cam"><button data-cam="left" title="tourner à gauche">⟲</button><button data-cam="right" title="tourner à droite">⟳</button><button data-cam="in" title="zoomer">+</button><button data-cam="out" title="dézoomer">−</button><button data-cam="reset" title="recentrer">⌂</button><button data-cam="world" title="caméra fixe sur le monde">◎</button></div>`;
-      $('stage').querySelectorAll('[data-cam]').forEach(btn=>btn.addEventListener('click',()=>camAction(btn.dataset.cam)));
-      img=$('stage').querySelector('img');
+  let img=$('stage').querySelector('img');
+  if(!img){
+    // The image is a continuous JPEG stream: one connection, no base64 in
+    // the state loop and no 25 image rebuilds per second in the page.
+    $('stage').innerHTML=`<img alt="vue MuJoCo du corps" src="/library/stream" decoding="async"><canvas class="hud map" id="trail" width="148" height="96"></canvas><span class="hud tl"></span><span class="hud tr"></span><span class="hud bl">glisser = tourner · molette = zoom · double-clic = recentrer</span><div class="cam"><button data-cam="left" title="tourner à gauche">⟲</button><button data-cam="right" title="tourner à droite">⟳</button><button data-cam="in" title="zoomer">+</button><button data-cam="out" title="dézoomer">−</button><button data-cam="reset" title="recentrer">⌂</button><button data-cam="world" title="caméra fixe sur le monde">◎</button></div>`;
+    $('stage').querySelectorAll('[data-cam]').forEach(btn=>btn.addEventListener('click',()=>camAction(btn.dataset.cam)));
+    img=$('stage').querySelector('img');
+    img.addEventListener('error',()=>{
+      if(!img.isConnected)return;
+      setTimeout(()=>{if(img.isConnected)img.src=`/library/stream?t=${Date.now()}`;},800);
+    });
+  }
+  const sceneHud=$('stage').querySelector('.hud.tl');
+  if(sceneHud)sceneHud.textContent=`scène d'origine · ${s.frame_width||640}×${s.frame_height||420} · ${s.engine==='rust'?'moteur Rust':'moteur Python'}`;
+  const homeHud=$('stage').querySelector('.hud.tr');
+  if(homeHud)homeHud.textContent=s.home_key||'sans keyframe';
+  if(Number.isFinite(Number(s.frame_seq))){
+    if(Number(s.frame_seq)!==streamSeq){streamSeq=Number(s.frame_seq);streamSeqAt=performance.now();}
+    else if(document.visibilityState==='visible' && streamSeqAt && performance.now()-streamSeqAt>3000){
+      streamSeqAt=performance.now();
+      const streamImg=$('stage').querySelector('img');
+      if(streamImg)streamImg.src=`/library/stream?t=${Date.now()}`;
     }
-    if(s.frame_seq!==lastFrameSeq){lastFrameSeq=s.frame_seq;img.src=`data:image/jpeg;base64,${s.frame_jpeg_b64}`;}
-    $('stage').querySelector('.hud.tl').textContent=`scène d'origine · ${s.frame_width||640}×${s.frame_height||420} · ${s.engine==='rust'?'moteur Rust':'moteur Python'}`;
-    $('stage').querySelector('.hud.tr').textContent=s.home_key||'sans keyframe';
   }
   let forceHud=$('stage').querySelector('.hud.br');
   if(s.force){
@@ -330,9 +341,6 @@ function applyState(s){
     }
     forceHud.textContent=text;
   }else if(forceHud){forceHud.remove();}
-  if(!s.frame_jpeg_b64 && !$('stage').querySelector('img')){
-    $('stage').innerHTML=`<div class="empty">${esc(s.frame_error||'pas encore de vue')}</div>`;
-  }
   if(!dragging && !cameraDirty && s.camera){
     camera.azimuth=s.camera.azimuth??camera.azimuth;
     camera.elevation=s.camera.elevation??camera.elevation;
@@ -350,7 +358,6 @@ function applyState(s){
     lastPanels=now;
     drawTrail(s);
     renderJoints(s);
-    renderMotors(s);
     renderForce(s);
     renderObservation(s);
   }
@@ -414,21 +421,6 @@ function renderJoints(s){
   }).join('');
 }
 
-function renderMotors(s){
-  const motors=s.motors||[];
-  const select=$('actuator');
-  const names=motors.map(m=>m.name);
-  if(select.dataset.names!==names.join('|')){
-    const previous=select.value;
-    select.innerHTML=names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');
-    select.dataset.names=names.join('|');
-    if(names.includes(previous)) select.value=previous;
-  }
-  const motor=motors.find(m=>m.name===select.value)||motors[0];
-  if(motor && document.activeElement!==$('mvalue')) $('mvalue').value=fmt(motor.target,3);
-  $('munit').textContent=motor?(motor.unit==='deg'?'rad':'m'):'—';
-}
-
 function renderForce(s){
   const force=s.force;
   $('forceNow').innerHTML=force
@@ -459,7 +451,7 @@ async function setMode(mode){
   catch(e){addChat('ai',e.message);}
 }
 async function pollOnce(){
-  try{const s=await api('/library/session');current=s;applyState(s);}catch(e){}
+  try{const s=await api('/library/session?frame=0');current=s;applyState(s);}catch(e){}
 }
 
 async function instruct(text){
@@ -557,7 +549,7 @@ stage.addEventListener('dblclick',()=>camAction('reset'));
 
 document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
 $('stop').addEventListener('click',async()=>{if(poll)clearTimeout(poll);try{await api('/library/stop',{method:'POST'});}catch(e){} $('stage').innerHTML='<div class="empty">arrêté</div>';$('status').textContent='arrêté';});
-$('reset').addEventListener('click',async()=>{try{await api('/library/reset',{method:'POST'});lastFrameSeq=-1;await pollOnce();}catch(e){addChat('ai',e.message);}});
+$('reset').addEventListener('click',async()=>{try{await api('/library/reset',{method:'POST'});await pollOnce();}catch(e){addChat('ai',e.message);}});
 $('reach').addEventListener('click',reachTarget);
 $('applyForce').addEventListener('click',applyForce);
 $('clearForce').addEventListener('click',clearForce);

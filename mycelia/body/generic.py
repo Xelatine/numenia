@@ -580,10 +580,11 @@ class GenericBody:
             "frame_seq": self.frame_seq,
             "frame_ms": round((time.perf_counter() - self.last_frame_at) * 1000.0, 2) if self.last_frame_at else None,
         }
-        if include_frame and self.last_frame is not None:
-            payload["frame_jpeg_b64"] = base64.b64encode(self.last_frame).decode("ascii")
+        if self.last_frame is not None:
             payload["frame_width"] = self.width
             payload["frame_height"] = self.height
+        if include_frame and self.last_frame is not None:
+            payload["frame_jpeg_b64"] = base64.b64encode(self.last_frame).decode("ascii")
         return payload
 
     def close(self) -> None:
@@ -716,7 +717,7 @@ class GenericSession:
                             body.step()
                             body.step()
                         body.render()
-                        self._state = body.state(include_frame=True)
+                        self._state = body.state(include_frame=False)
                         self._state["engine"] = self._engine
                         self._state["rust_error"] = self._rust_error
                         self._state["matter"] = self._matter.state() if self._matter is not None else \
@@ -737,9 +738,16 @@ class GenericSession:
                 rust.close()
             body.close()
 
-    def state(self) -> dict[str, Any]:
+    def state(self, *, include_frame: bool = True) -> dict[str, Any]:
         with self._lock:
             state = dict(self._state)
+            body = self._body
+            if not include_frame:
+                state.pop("frame_jpeg_b64", None)
+        if include_frame and "frame_jpeg_b64" not in state and body is not None and body.last_frame:
+            state["frame_jpeg_b64"] = base64.b64encode(body.last_frame).decode("ascii")
+            state["frame_width"] = body.width
+            state["frame_height"] = body.height
         state["uptime_s"] = round(time.perf_counter() - self._started_at, 2) if self._started_at else None
         state.setdefault("engine", self._engine)
         state["matter"] = self._matter.state() if self._matter is not None else \
@@ -747,6 +755,18 @@ class GenericSession:
         state["matter_error"] = self._matter_error
         state["manual"] = self._manual
         return state
+
+    def frame(self) -> tuple[int, bytes | None]:
+        """Latest rendered JPEG, for the continuous image stream."""
+        with self._lock:
+            body = self._body
+        if body is None:
+            return 0, None
+        return int(body.frame_seq), body.last_frame
+
+    def running(self) -> bool:
+        with self._lock:
+            return bool(self._running and self._body is not None)
 
     def _forward_rust(self, method: str, *args: Any) -> None:
         if self._rust is None:

@@ -268,7 +268,7 @@ def library_page():
 @APP.get("/library/state")
 def library_state():
     with GENERIC_LOCK:
-        session = GENERIC.state()
+        session = GENERIC.state(include_frame=False)
     return jsonify({"ok": True, **index_summary(), "session": session})
 
 
@@ -308,8 +308,35 @@ def library_load():
 
 @APP.get("/library/session")
 def library_session():
+    include_frame = str(request.args.get("frame", "1")).lower() not in ("0", "false", "no")
     with GENERIC_LOCK:
-        return jsonify(GENERIC.state())
+        return jsonify(GENERIC.state(include_frame=include_frame))
+
+
+@APP.get("/library/stream")
+def library_stream():
+    """One continuous JPEG stream; the page no longer polls a base64 image."""
+    def frames():
+        last_seq = -1
+        idle = 0
+        while True:
+            if not GENERIC.running():
+                idle += 1
+                if idle > 500:
+                    return
+            else:
+                idle = 0
+            seq, data = GENERIC.frame()
+            if data and seq != last_seq:
+                last_seq = seq
+                yield (b"--frame\r\nContent-Type: image/jpeg\r\nContent-Length: "
+                       + str(len(data)).encode("ascii") + b"\r\n\r\n" + data + b"\r\n")
+            else:
+                time.sleep(0.01)
+
+    return Response(stream_with_context(frames()),
+                    mimetype="multipart/x-mixed-replace; boundary=frame",
+                    headers={"Cache-Control": "no-store"})
 
 
 @APP.post("/library/command")
