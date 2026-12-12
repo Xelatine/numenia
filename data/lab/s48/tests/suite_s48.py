@@ -109,9 +109,14 @@ def r2_organ() -> dict:
     before = sha256(core_file)
     image = Image.open(DATASET / read_json(DATASET / "dataset.json")["splits"]["test"]["rows"][0]["image"]).convert("RGB")
     organ = DepthOrgan().load()
-    output = organ.describe(image)
+    output = organ.receive({"type": "image.rgb", "id": "test-frame", "value": image})
     after = sha256(core_file)
     schema_ok = not ({"motor", "motors", "target", "joint", "named_inputs", "action"} & set(output))
+    try:
+        organ.receive({"type": "motor", "id": "FL_thigh", "value": 1.0})
+        refusal = False
+    except (TypeError, ValueError):
+        refusal = True
     checks = {
         "manifest": verification["ok"],
         "hash": weights["sha256"] == "3152477ce0d8d6978d76b995120de97cb5b928701fd0f817769f59e249a16b70",
@@ -122,6 +127,7 @@ def r2_organ() -> dict:
         "imports_isoles": not forbidden,
         "processus_isole": core_isolated,
         "schema_ferme": schema_ok and output["output_type"] == "depth.sides/1",
+        "entree_moteur_refusee": refusal,
         "coeur_inchange": before == after,
         "organe_ecrit_rien": output.get("writes") == [],
     }
@@ -230,6 +236,11 @@ def r7_regression() -> dict:
                          cwd=ROOT, env=env, capture_output=True, text=True, timeout=180)
     output = run.stdout + run.stderr
     memory_hash = sha256(MEMORY)
+    dialogues_hash = sha256(ROOT / "data" / "lab" / "s43" / "dialogues.jsonl")
+    anatomy = []
+    for name in ("bipede", "bras", "quadrupede"):
+        blob = read_json(ROOT / "data" / "lab" / "s46" / "anatomie" / f"{name}.json")
+        anatomy.append(blob["score"]["exact"] == 20 and blob["score"]["total"] == 20)
     total = 0
     coverage = []
     for name in ACTIVE:
@@ -239,6 +250,8 @@ def r7_regression() -> dict:
     checks = {
         "purge_10_10": "10/10 verts" in output and run.returncode == 0,
         "memoire_inchangee": memory_hash == "f2af0ab359e4bebb3edc0991afd436ce28561b6a852d1486dcf885995e278c0e",
+        "dialogues_inchanges": dialogues_hash == "4ede7a987292e979e418f9534cbabebbb03b45d2995d10bb8a0141f0b36361ee",
+        "anatomie_20_20": all(anatomy),
         "loi9_788": total == 788 and all(value == 1.0 for value in coverage),
         "strict": "R6 vert" in output,
     }

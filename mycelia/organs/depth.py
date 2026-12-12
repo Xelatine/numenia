@@ -113,6 +113,23 @@ class DepthOrgan:
             raise ValueError("image trop petite")
         return image
 
+    def receive(self, request: dict[str, Any]) -> dict[str, Any]:
+        """Validate the named protocol input before any tensor is touched.
+
+        Shape: ``{type: "image.rgb", id: "frame", value: uint8[H,W,3]}``.
+        A ``type`` other than ``image.rgb`` is refused: the organ has no motor
+        input and no text input in S48.
+        """
+        if not isinstance(request, dict):
+            raise TypeError("entrée nommée attendue : {type, id, value}")
+        if request.get("type") != "image.rgb":
+            raise ValueError(f"type refusé par l'organe : {request.get('type')!r}")
+        if not isinstance(request.get("id"), str) or not request["id"].strip():
+            raise ValueError("id d'entrée manquant")
+        if "value" not in request:
+            raise ValueError("valeur d'image manquante")
+        return self.describe(request["value"])
+
     def describe(self, value: Any) -> dict[str, Any]:
         """One typed call: image -> depth.sides/1.  No motor field exists."""
         if self.model is None:

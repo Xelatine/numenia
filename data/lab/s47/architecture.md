@@ -536,3 +536,27 @@ traces — présence, gestes, dialogues, cartes, films — et non une zone inven
 Les zones partent de ses cinq têtes réelles, de son pont Rust, de son serveur
 Flask, de son rendu mesuré et de ses échecs publiés. Ce qui manque est nommé,
 daté et laissé à la phase 3 ; rien n'est masqué.
+
+## 11. Addendum S48 — zone `vision.profondeur`
+
+Cette zone est **greffée** après la ratification S48. Elle ne remplace aucune
+zone existante.
+
+| Élément | Réel |
+|---|---|
+| Organe | `depth-anything-v2-small`, révision `5426e4f0…` |
+| Rôle | sensor de profondeur relative ; jamais cerveau, jamais moteur |
+| Manifeste | `data/lab/s48/organs/manifest.json` — 99 173 660 o, SHA-256 `3152477c…`, Apache-2.0 |
+| Loi 9 | `organe-depth-anything-v2-small-5426e4f0`, code 20, 24 785 089 paramètres, 100 % |
+| Interface | entrée `{type: "image.rgb", id, value}` ; sortie `depth.sides/1` ; aucun champ moteur |
+| Barrière | aucun import de `mycelia.core` ; hash du cœur identique avant/après appel |
+| Élève | 15 137 paramètres, né par distillation, code 22 |
+| Autonomie | 47,08 % → **99,17 %** sur 480 paires scellées, sans organe |
+| Ablation | corrélation 0,9944 → −0,1880 sous flou rayon 25 |
+| Budget | 0,6158 % du plancher 15 Go ; 59,99 ms GPU |
+| Limite | scènes synthétiques, profondeur relative, aucun lien moteur encore |
+
+Le protocole complet est dans `data/lab/s48/architecture-greffe.md`. La page
+`/organs` lit l'élève seul ; elle n'appelle pas l'organe. Le gate local appelle
+l'organe sur 15 % des cas de test, mais ne prouve pas encore de baisse d'erreur :
+c'est une limite publiée.

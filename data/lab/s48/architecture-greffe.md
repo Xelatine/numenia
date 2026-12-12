@@ -58,8 +58,9 @@ Sortie :
 ```
 
 Le schéma est fermé : aucun champ `motor`, `motors`, `target`, `joint`,
-`named_inputs` ou `action` n'existe. Une entrée qui n'est pas une image RGB est
-refusée par `TypeError` ou `ValueError`.
+`named_inputs` ou `action` n'existe. `DepthOrgan.receive(request)` vérifie le
+type, l'identifiant et la valeur avant tout tenseur ; une entrée qui n'est pas
+une image RGB est refusée par `TypeError` ou `ValueError` (test R2).
 
 ## 4. Barrière
 
@@ -72,7 +73,7 @@ La barrière est testée, pas seulement écrite :
 3. **Fichier** : le SHA-256 de `production.pt` est identique avant et après un
    appel de l'organe.
 4. **Sortie** : le schéma fermé refuse un champ moteur.
-5. **Écriture** : `DepthOrgan.describe` n'écrit aucun fichier. Les seuls écrits
+5. **Écriture** : `DepthOrgan.receive` et `describe` n'écrivent aucun fichier. Les seuls écrits
    de la session sont les checkpoints de l'élève et les journaux de mesure.
 
 Le cœur S40 reste **né localement et verrouillé** : hash `c90959d1…`, identité

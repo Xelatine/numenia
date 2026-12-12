@@ -85,6 +85,17 @@ grande proximité prédite. Vérité : profondeur métrique MuJoCo, grille 12×1
 | MAE contre l'organe | 0,3352 | **0,02098** | — |
 | Gain | — | **+52,09 points** | — |
 
+Les quatre échecs de l'élève, publiés cas par cas :
+
+| Cas | Justes | Paires fausses | Avant |
+|---:|---:|---|---:|
+| 20 | 11/12 | 7 | 7/12 |
+| 21 | 11/12 | 5 | 5/12 |
+| 23 | 10/12 | 0, 3 | 3/12 |
+
+L'organe, lui, fait 12/12 sur ces trois cas. L'élève ne copie donc pas parfaitement
+le professeur ; les quatre erreurs restent dans le résultat.
+
 | Ablation | Corrélation avec la vérité |
 |---|---:|
 | Entrée propre | **0,9944** |
@@ -117,6 +128,8 @@ bon sur une vraie pièce.
    catégories d'objets.
 3. **Pas de contrôle** : la grille n'est pas encore branchée sur une décision
    motrice. Le lien vers les moteurs reste la matière S46, pas l'élève vision.
+   Aucun mouvement de `/library` n'utilise cette grille aujourd'hui ; c'est une
+   représentation sensorielle de matière, pas une compétence motrice.
 4. **Pas de généralisation hors distribution** : une nouvelle couleur, une
    nouvelle géométrie ou une vraie caméra peuvent casser le 99 %.
 5. **Pas de gate utile** : sur 40 cas, le gate appelle 6 fois (15 %) ; l'erreur
@@ -138,21 +151,24 @@ bon sur une vraie pièce.
 
 ## 7. Tests T48-R1..R7
 
-Fichier : `data/lab/s48/results/suite.json`. **7/7 verts en 29,675 s**.
+Fichier : `data/lab/s48/results/suite.json`. **7/7 verts en 28,655 s** (rejeu après l'entrée typée).
 
 | Test | Objet | Résultat | Temps |
 |---|---|---|---:|
 | R1 | acte fondateur : ancienne/nouvelle loi, date, ratification | **vert** — 10/10 contrôles | 0,014 s |
-| R2 | organe déclaré, loi 9, barrière, schéma fermé | **vert** — 11/11 contrôles | 14,402 s |
-| R3 | ablation : flou rayon 25 | **vert** — chute publique 1,1825 ; 2 cas rejoués | 0,754 s |
-| R4 | dilution identitaire S40 après greffe | **vert** — restitution **8/8**, hash `c909…`, holdout 6/8, sceau OK | 4,580 s |
-| R5 | distillation, autonomie, journal, zéro copie | **vert** — 12/12 contrôles | 0,274 s |
+| R2 | organe déclaré, loi 9, barrière, schéma fermé | **vert** — 12/12 contrôles, entrée moteur refusée | 13,791 s |
+| R3 | ablation : flou rayon 25 | **vert** — chute publique 1,1825 ; 2 cas rejoués | 0,700 s |
+| R4 | dilution identitaire S40 après greffe | **vert** — restitution **8/8**, hash `c909…`, holdout 6/8, sceau OK | 4,346 s |
+| R5 | distillation, autonomie, journal, zéro copie | **vert** — 12/12 contrôles | 0,276 s |
 | R6 | budget d'activation | **vert** — 8/8 contrôles | 0,004 s |
-| R7 | zéro régression | **vert** — `test_s46b` **10/10**, mémoire `f2af…`, loi 9 **788/788** | 9,645 s |
+| R7 | zéro régression | **vert** — `test_s46b` **10/10**, mémoire `f2af…`, dialogues `4ede…`, anatomie 20/20, loi 9 **788/788** | 9,534 s |
 
-Détail R7 : la suite S46-B imprime `suite: 10/10 verts en 5,2 s` ; la mémoire
-sociale garde son digest `f2af0ab3…` ; les cinq têtes actives totalisent
-**788/788** paramètres étiquetés, couverture 100 %, rechargement strict.
+Détail R7 : la suite S46-B imprime `suite: 10/10 verts` ; la mémoire
+sociale garde son digest `f2af0ab3…` ; les dialogues gardent `4ede7a98…` ; les
+trois cartes d'anatomie restent 20/20 ; les cinq têtes actives totalisent
+**788/788** paramètres étiquetés, couverture 100 %, rechargement strict. Le
+journal de poses froid n'est pas figé : S46 l'écrit en direct, il n'entre pas
+dans ce digest.
 
 ## 8. Budget d'activation après greffe
 
