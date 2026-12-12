@@ -107,13 +107,16 @@ Le fichier réel s'appelle **`memoire.jsonl`**, pas `memoire.json` :
 | Événements | **9** : 1 présence (code 8) + 8 gestes (codes 3, 4, 5, 6, deux chacun) |
 | Contenu | présence « vu le commanditaire, session … » ; gestes étiquetés « trajectoire de référence scriptée, session … » |
 | Digest SHA-256 | `f2af0ab359e4bebb3edc0991afd436ce28561b6a852d1486dcf885995e278c0e` |
-| Rechargement | strict : digest identique, code connu, libellé présent |
+| Rechargement | `load()` ignore une ligne JSON invalide ; le paquet S44 refuse ce cas ; S46 vérifie le hash, pas le JSON ; T43-R6 vérifie digest, présence et libellés |
 | Dialogues | `data/lab/s43/dialogues.jsonl`, 4 486 octets, 3 cycles vocaux journalisés |
 | Paquet | les deux fichiers entrent dans le paquet S44/S46 ; leur SHA-256 entre dans le hash de matière |
 
 Chaque événement porte un code et un libellé de la loi 9. La mémoire n'est pas
 un tenseur de poids : la loi 9 s'applique ici à l'étiquetage des événements, pas
-à une couverture de paramètres. Le paquet la vérifie octet par octet.
+à une couverture de paramètres. Le chargement seul n'est **pas fail-closed** :
+`MemoireSociale.load()` ignore une ligne invalide. Le test S43 vérifie le digest
+et les événements chargés ; l'export `matter_hashes` parse chaque ligne. Le
+paquet S46 vérifie le hash de matière, pas le JSON de chaque ligne.
 
 ### 1.5 Le journal de poses (S46)
 
@@ -130,7 +133,9 @@ un tenseur de poids : la loi 9 s'applique ici à l'étiquetage des événements,
 
 Le journal est lisible, hachable et rejouable, mais **il n'a pas de chaîne de
 hash par ligne ni de manifeste d'archive automatique**. Les fichiers `live_*.jsonl`
-ne sont pas encore inscrits dans un registre de rétention.
+ne sont pas encore inscrits dans un registre de rétention. **Loi 9 :** le
+journal ne porte pas de code par ligne ; il porte le corps, le mode et son
+hash. C'est une dette d'étiquetage, pas une couverture.
 
 ### 1.6 Le journal de provenance (S46-B T3)
 
@@ -147,20 +152,23 @@ ne sont pas encore inscrits dans un registre de rétention.
 Le direct conserve seulement la **dernière provenance** dans l'état (`provenance`
 et `rust_provenance`). Aucun fichier append-only n'écrit chaque pas de `/library`.
 Cette distinction est importante : T3 prouve la chaîne, il ne prouve pas une
-traçabilité continue.
+traçabilité continue. **Loi 9 :** la ligne de provenance n'a pas de code propre ;
+son `policy_hash` renvoie au checkpoint étiqueté.
 
 ### 1.7 La carte d'anatomie apprise
 
 | Corps | Score exact | Hash de table | Loi 9 |
 |---|---:|---|---|
 | bipède | **20/20** | `0607a5a93c974b1cacbf567e82139290c687a78ab944cf26994391bc87bb40d1` | 100 paramètres, 0 non étiqueté |
-| bras | **20/20** | `f69b1ff6c6a8de21eb1dcacc00b6003a6778f71549fec940d22d5d0fe1e1fd15` | 100 paramètres, 0 non étiqueté |
-| quadrupède | **17/20** | `5d16e230d65cea278fba87446aa53b72773cb7a3e5c05769a40b6c06627693cd` | 100 paramètres, 0 non étiqueté |
+| bras | **20/20** | `a84937c1f52a523a46b5a84168f34fc884df0868d40fb753fa620bb685ae3128` | 100 paramètres, 0 non étiqueté |
+| quadrupède | **20/20** | `d3c92de4ad1290b885fb2ace2caa6bd121f0636039322729681fc7ea4ecff960` | 100 paramètres, 0 non étiqueté |
 
 Chaque carte a été apprise par exploration (20 entrées, amplitude 0,45 rad,
 graine 46001), sans lire les champs `segment`/`axe` pendant l'exploration. Elle
 est stockée dans `data/lab/s46/anatomie/*.json`, avec le registre
-`loi9.jsonl`. Coût de lecture mesuré : 0,317 à 0,331 ms par fichier.
+`loi9.jsonl`. Coût de lecture mesuré : 0,317 à 0,331 ms par fichier. Le journal
+garde un passage antérieur du quadrupède à 17/20 ; le résultat final enregistré
+dans `anatomie_all.json` et dans les trois fichiers est **20/20 partout**.
 
 **Limite :** il n'existe **pas** de carte d'anatomie pour Go2 ni pour Panda.
 Le qualificatif « apprise » ne s'étend pas aux deux corps de `/library`.
@@ -175,9 +183,10 @@ Le qualificatif « apprise » ne s'étend pas aux deux corps de `/library`.
   `/library/events` et `/library/session`.
 - **Image** : un flux MJPEG continu, JPEG 640 × 420, qualité 82, **25–26 images/s**
   mesurées, environ 47 Ko par image. L'image n'est pas dans le bus d'état.
-- **État** : compact, **10 303 octets**, poussé par SSE à **10 Hz** (un événement
-  toutes les 100 ms). L'ancien état complet avec image base64 pesait 57 885
-  octets ; il n'est plus lu dans la boucle.
+- **État** : compact, **10 303 octets sur Go2** (3 967 octets sur Agilex Piper
+  à l'audit ; la taille dépend du nombre de moteurs), poussé par SSE à **10 Hz**
+  (un événement toutes les 100 ms). L'ancien état complet Go2 avec image base64
+  pesait 57 885 octets ; il n'est plus lu dans la boucle.
 - **Repli** : si SSE échoue, sondage `/library/session?frame=0` toutes les 500 ms.
   Le chien de garde de l'image recharge le flux après 3 s sans nouvelle image.
   Une connexion SSE inactive est fermée après **10 s**. L'horloge affichée vient
@@ -214,6 +223,24 @@ matière (poids loi 9)
   répondent **410** ; `GenericSession.manual()` et `command()` lèvent une erreur.
   La matière est l'unique écrivain des cibles.
 
+### 1.10 Les autres branches réelles, hors des cinq têtes
+
+L'inventaire des compétences ne s'arrête pas aux cinq têtes de `/library`.
+Ces branches existent, mais elles ne sont pas des têtes actuelles :
+
+| Branche | Réel | État |
+|---|---|---|
+| S41 bipède 2D | 198 paramètres, politique `3cd7d952…`, 8/8 à 4 s, chute sur 30 s | archivée ; non utilisée par `/library` |
+| S42/S44 motricité 3D | 29 119 paramètres, hash `88dd4927…`, marche CPG + tête linéaire | utilisée par les corps S46 (`branch_s44.pt`) et `/robot` ; pas une tête `/library` |
+| S43 gestes | 1 865 paramètres, hash `d84a45e2…`, 2/4 sur trajectoires scriptées | archivée, remplacée par S45 |
+| S45 gestes | 1 865 paramètres, hash `b7937fa5…`, 1/4 (s'accroupir) | utilisée par `/salle` ; pas une tête `/library` |
+| S45 démonstration | 1 865 paramètres, 13 appris, hash `39d23462…`, C5 0,707 < 0,75 | échec partiel publié |
+
+Les CPG historiques de `body/competences.py` et `robot3d/branch.py` restent une
+dette nommée par S46-B : elles servent les bancs `/body` et `/robot`, jamais
+`/library`. Les cinq têtes restent les seules compétences motrices revendiquées
+par `/library`.
+
 ## 2. La zone mémoire, réécrite
 
 ### 2.1 Définition
@@ -233,7 +260,7 @@ aucun modèle et aucun accès direct aux moteurs.
 | Propriété | Réel |
 |---|---|
 | Support | état compact de `GenericSession`, poussé par SSE `GET /library/events` |
-| Taille | **10 303 octets** par événement |
+| Taille | **10 303 octets** sur Go2 ; 3 967 octets sur Agilex Piper (variable avec le corps) |
 | Fréquence | 10 Hz ; état recalculé à 25 Hz |
 | Contenu | temps serveur, pose, moteurs, cibles, contacts, politique active, loi 9, intent, dernière provenance, force |
 | Durée de vie | un processus ; perdu au `stop`, au `reset` ou au rechargement |
@@ -250,14 +277,16 @@ alourdir l'état. La couche chaude est un **bus d'état**, pas une archive.
 | `memoire.jsonl` | JSONL append-only | 3 622 o | `MemoireSociale.load()`, `summary()`, `recall_text()`, `last_presence()`, `last_gesture()` | digest `f2af0ab3…` ; codes 3-6 et 8 | 0,384 ms (parse complet) |
 | `dialogues.jsonl` | JSONL | 4 486 o | lecture des cycles vocaux | SHA-256 dans le paquet | 0,339 ms |
 | `anatomie/bipede.json` | JSON | 27 284 o | `score`, `rows`, `map_hash` | table `0607a5…` | 0,331 ms |
-| `anatomie/bras.json` | JSON | 26 458 o | idem | table `f69b1f…` | 0,317 ms |
-| `anatomie/quadrupede.json` | JSON | 27 205 o | idem | table `5d16e2…` | 0,322 ms |
+| `anatomie/bras.json` | JSON | 26 458 o | idem | table `a84937…` | 0,317 ms |
+| `anatomie/quadrupede.json` | JSON | 27 205 o | idem | table `d3c92d…` | 0,322 ms |
 | `anatomie/loi9.jsonl` | JSONL | — | registre des 3 cartes | origine 1 | lecture ligne à ligne |
 
 La mémoire sociale est petite et se lit en entier sans coût perceptible. La
 carte d'anatomie est plus chère mais reste sous la milliseconde par corps. Le
-paquet S46 recalcule `memory_sha` et `matter_hash` ; une ligne JSON invalide est
-un refus, pas un événement ignoré.
+paquet S46 recalcule `memory_sha` et `matter_hash`. Une ligne invalide est
+ignorée par `MemoireSociale.load()` ; l'export `matter_hashes` la refuse, mais le
+chargement du paquet S46 ne revalide pas chaque ligne. C'est un manque de
+validation stricte, pas une garantie.
 
 **Ce qu'elle sait, exactement :** une présence (le commanditaire a bougé
 l'avatar), quatre gestes scriptés (lever, saluer, pousser, s'accroupir), trois
@@ -267,10 +296,10 @@ d'épisodes.
 
 ### 2.4 Couche froide — les films de sa vie
 
-| Artefact | Format réel | Taille mesurée | Accès | Hash | Coût mesuré |
+| Artefact | Format réel | Taille mesurée | Accès | Hash / loi 9 | Coût mesuré |
 |---|---|---:|---|---|---:|
-| journal de poses S46 | JSONL 50 Hz, 18 segments (bipède) | 10,4 Mo / 120 s ; 234 Mo sur disque | `PoseRecorder`, `replay_check()`, `read_journal()`, paquet `tracking` | SHA-256 du fichier entier | 426,3 ms (parse 10,4 Mo) ; 6,9 ms (hash) |
-| journal de provenance S46-B | JSONL de test, 15 lignes | 14 060 o | lecture ligne à ligne, test T3 | aucun hash de fichier dans T3 | 0,325 ms (parse complet) |
+| journal de poses S46 | JSONL 50 Hz, 18 segments (bipède) | 10,4 Mo / 120 s ; 234 Mo sur disque | `PoseRecorder`, `replay_check()`, `read_journal()`, paquet `tracking` | SHA-256 du fichier entier ; **pas de code loi 9 par ligne** | 426,3 ms (parse 10,4 Mo) ; 6,9 ms (hash) |
+| journal de provenance S46-B | JSONL de test, 15 lignes | 14 060 o | lecture ligne à ligne, test T3 | aucun hash de fichier dans T3 ; `policy_hash` vers le checkpoint | 0,325 ms (parse complet) |
 
 Le journal de poses est le seul artéfact qui mérite le mot « film » : une ligne
 par 20 ms, 18 segments pour le bipède (tous pour les autres), positions et quaternions. Il est **hachable** au niveau
@@ -288,7 +317,7 @@ avec un hash par pas ou par bloc, et une règle de rotation.
 
 | Lecteur | Couche | Sortie typée | Usage | Coût mesuré |
 |---|---|---|---|---:|
-| HUD `/library` | chaude | état compact (temps, pose, politique, intent) | affichage de vérité | 10 303 o / 10 Hz |
+| HUD `/library` | chaude | état compact (temps, pose, politique, intent) | affichage de vérité | 10 303 o / 10 Hz (Go2) |
 | `/salle` | tiède | `summary()`, `recall_text()`, `last_presence()` | réponse de rappel, route de langage | 0,384 ms |
 | paquet S44/S46 | tiède + froide | `memory_sha`, `dialogues_sha`, `matter_hash`, `tracking.sha256` | transport et vérification octet par octet | lecture complète à l'export/chargement |
 | `/body`, `/robot` (S46) | tiède + froide | `score`, `rows`, `map_hash`, poses 50 Hz | anatomie, rendu, tracking | 0,317–0,331 ms par carte ; 50 Hz en flux |
@@ -421,8 +450,9 @@ d'être dit « compétent ». Un 2/3 Panda reste un 2/3, pas un 3/3.
    peut pas écrire une cible, même en panne.
 
 Coûts mesurés du cycle : contrôle 40 ms, état 100 ms, image 40 ms, état compact
-10 303 octets, image ≈ 47 Ko, SSE ≈ 100 Ko/s, MJPEG ≈ 1,2 Mo/s. Ces chiffres
-décrivent la machine du 12 décembre 2026 ; ils ne sont pas une promesse.
+10 303 octets sur Go2 (3 967 sur Agilex Piper), image ≈ 47 Ko, SSE ≈ 100 Ko/s
+sur Go2 (≈ 40 Ko/s sur Piper), MJPEG ≈ 1,2 Mo/s. Ces chiffres décrivent la
+machine du 12 décembre 2026 ; ils ne sont pas une promesse.
 
 ## 7. Ce que la phase 3 greffe — déclaré, pas construit
 
@@ -450,9 +480,12 @@ reste dans cette liste, pas dans les compétences.
 
 ## 8. Règles permanentes
 
-1. **La loi 9 n'est jamais optionnelle.** Tout artefact Numenia — poids, carte,
-   mémoire, journal — garde son étiquette et son hash. Un octet non étiqueté est
-   un refus.
+1. **La loi 9 n'est jamais optionnelle.** Les poids, les cartes et les événements
+   de mémoire portent déjà leur code et leur hash. Le journal de poses n'a pas
+   encore de code par ligne ; la provenance n'a pas de code propre mais son
+   `policy_hash` pointe vers un checkpoint étiqueté. Ces deux manques sont
+   nommés et restent à combler ; aucun octet non étiqueté ne doit être présenté
+   comme couvert.
 2. **La mémoire ne contourne jamais la chaîne.** Elle influence la décision,
    jamais les moteurs.
 3. **Aucun poids d'IA externe dans la matière.** 0 octet. Piper/Vosk sont des
@@ -493,7 +526,7 @@ reste dans cette liste, pas dans les compétences.
 | Dialogues | `data/lab/s43/dialogues.jsonl` | `4ede7a987292e979e418f9534cbabebbb03b45d2995d10bb8a0141f0b36361ee` |
 | Journal de poses | `data/lab/s46/tracking/live_*.jsonl` | SHA-256 à la fermeture, `replay_check()` |
 | Provenance T3 | `data/lab/s46b/tests/provenance.jsonl` | 15/15 recomposés |
-| Anatomie | `data/lab/s46/anatomie/*.json` | 20/20, 20/20, 17/20 |
+| Anatomie | `data/lab/s46/anatomie/*.json` | 20/20, 20/20, 20/20 |
 | Paquet S46 | `mycelia/body/transport.py` | hash de matière + hash de style séparés |
 
 **Conclusion.** L'architecture n'est plus une page blanche : elle est la
