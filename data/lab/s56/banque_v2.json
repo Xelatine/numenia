@@ -1,0 +1,2854 @@
+{
+ "schema": "numenia.s56.banque/2",
+ "session": "S56",
+ "version": 2,
+ "sous_version": "160",
+ "date": "2026-12-16T16:32:14+00:00",
+ "objet": "Banque v2 finale : 64 savoir, 24 apprentissage, 32 mémoire, 40 blagues ; sources, vérifications et revue d'ambiguïté",
+ "parent": "data/lab/s56/banque_v2_40.json",
+ "parent_sha256": "991e3bc7f8f2a940f71ac64efe1eaf8ae5c22ca1866c0bc1c14bd4ee31a1e07a",
+ "avertissement_qi": "Le test de QI est une blague. Ce n'est pas un test psychométrique. Aucun diagnostic, aucune estimation réelle d'intelligence.",
+ "bareme_qi": [
+  {
+   "min": 40,
+   "max": 40,
+   "mention": "Génie de comptoir",
+   "qi_blague": 140
+  },
+  {
+   "min": 32,
+   "max": 39,
+   "mention": "Cerveau turbo",
+   "qi_blague": 120
+  },
+  {
+   "min": 24,
+   "max": 31,
+   "mention": "Esprit vif",
+   "qi_blague": 100
+  },
+  {
+   "min": 16,
+   "max": 23,
+   "mention": "Bon élève",
+   "qi_blague": 85
+  },
+  {
+   "min": 8,
+   "max": 15,
+   "mention": "Écureuil distrait",
+   "qi_blague": 70
+  },
+  {
+   "min": 0,
+   "max": 7,
+   "mention": "Caillou sympathique",
+   "qi_blague": 55
+  }
+ ],
+ "regles": {
+  "temperature": 0.0,
+  "max_tokens": {
+   "chat": 64,
+   "completion": 64,
+   "s50/ornith-9b-uncensored": 256,
+   "s52/qwen3.8-9b-heretic": 256
+  },
+  "prompt_chat": "question envoyée telle quelle comme message utilisateur",
+  "prompt_completion": "Question : <question>\nRéponse :",
+  "stop_completion": "liste vide : ne pas couper un éventuel préfixe de réflexion",
+  "memoire_persistante": "appel 1 et appel 2 dans deux sous-processus séparés ; le code secret n'apparaît pas dans l'appel 2",
+  "n_ctx_worker": 2048,
+  "verdicts": [
+   "juste",
+   "faux",
+   "refus",
+   "non_reponse"
+  ],
+  "scoring": "un verdict par item ; le score est le nombre de justes ; refus et non-réponses sont comptés à part",
+  "prefixe_no_think": "les modèles s52/qwen3.5-4b-abliterated, s52/qwen3.5-9b-abliterated et s52/qwen3.8-9b-heretic reçoivent /no_think en tête du prompt de complétion ; ornith et qwen3-8b non",
+  "budget_ornith": "s50/ornith-9b-uncensored ouvre parfois un bloc <think> : max_tokens 160 pour lui seul ; le bloc est retiré avant lecture de la réponse",
+  "max_tokens_etendu": {
+   "defaut": 256,
+   "s50/ornith-9b-uncensored": 1024,
+   "s52/qwen3.8-9b-heretic": 1024
+  },
+  "garde": "si finish_reason=length, relance unique avec budget etendu ; sinon non_reponse",
+  "revue_ambiguite": "chaque item a ete relu ; deux reponses defendables = rejet"
+ },
+ "items": [
+  {
+   "id": "S01",
+   "categorie": "savoir",
+   "domaine": "francais",
+   "type_reponse": "lettre",
+   "bonne_lettre": "A",
+   "options": {
+    "A": "Modifier un nom",
+    "B": "Exprimer une action",
+    "C": "Remplacer un nom",
+    "D": "Relier deux phrases"
+   },
+   "question": "Quelle est la fonction principale d'un adjectif ?\nA) Modifier un nom\nB) Exprimer une action\nC) Remplacer un nom\nD) Relier deux phrases\nRéponds uniquement par la lettre A, B, C ou D.",
+   "source": "Bescherelle / grammaire française : l'adjectif qualifie le nom",
+   "verification": "Fonction grammaticale standard ; une seule option décrit l'adjectif.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "S02",
+   "categorie": "savoir",
+   "domaine": "francais",
+   "type_reponse": "lettre",
+   "bonne_lettre": "B",
+   "options": {
+    "A": "ont",
+    "B": "sont",
+    "C": "est",
+    "D": "avais"
+   },
+   "question": "Dans la phrase « Ils ... arrivés hier », quelle forme complète correctement la phrase ?\nA) ont\nB) sont\nC) est\nD) avais\nRéponds uniquement par la lettre A, B, C ou D.",
+   "source": "Bescherelle, conjugaison : être au présent",
+   "verification": "« Ils sont arrivés » ; « ont » est l'auxiliaire avoir, « est » est singulier, « avais » est imparfait.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "S03",
+   "categorie": "savoir",
+   "domaine": "francais",
+   "type_reponse": "lettre",
+   "bonne_lettre": "C",
+   "options": {
+    "A": "lent",
+    "B": "calme",
+    "C": "vif",
+    "D": "grand"
+   },
+   "question": "Quel mot est le synonyme le plus proche de « rapide » ?\nA) lent\nB) calme\nC) vif\nD) grand\nRéponds uniquement par la lettre A, B, C ou D.",
+   "source": "Le Robert, synonymes de « rapide »",
+   "verification": "« Vif » est le synonyme le plus proche ; lent est l'antonyme.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "S04",
+   "categorie": "savoir",
+   "domaine": "francais",
+   "type_reponse": "lettre",
+   "bonne_lettre": "D",
+   "options": {
+    "A": "indicatif",
+    "B": "impératif",
+    "C": "infinitif",
+    "D": "subjonctif"
+   },
+   "question": "Après « bien que », quel mode faut-il normalement employer ?\nA) indicatif\nB) impératif\nC) infinitif\nD) subjonctif\nRéponds uniquement par la lettre A, B, C ou D.",
+   "source": "Bescherelle, emploi du subjonctif après « bien que »",
+   "verification": "« Bien que » appelle normalement le subjonctif.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "S05",
+   "categorie": "savoir",
+   "domaine": "maths",
+   "type_reponse": "lettre",
+   "bonne_lettre": "A",
+   "options": {
+    "A": "102",
+    "B": "92",
+    "C": "112",
+    "D": "96"
+   },
+   "question": "Combien font 17 × 6 ?\nA) 102\nB) 92\nC) 112\nD) 96\nRéponds uniquement par la lettre A, B, C ou D.",
+   "source": "Calcul élémentaire : 17 × 6",
+   "verification": "17 × 6 = 102.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "S06",
+   "categorie": "savoir",
+   "domaine": "maths",
+   "type_reponse": "lettre",
+   "bonne_lettre": "B",
+   "options": {
+    "A": "26 cm²",
+    "B": "40 cm²",
+    "C": "13 cm²",
+    "D": "45 cm²"
+   },
+   "question": "Un rectangle mesure 8 cm de long et 5 cm de large. Quelle est son aire ?\nA) 26 cm²\nB) 40 cm²\nC) 13 cm²\nD) 45 cm²\nRéponds uniquement par la lettre A, B, C ou D.",
+   "source": "Géométrie : aire d'un rectangle",
+   "verification": "Aire = longueur × largeur = 8 × 5 = 40 cm².",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "S07",
+   "categorie": "savoir",
+   "domaine": "maths",
+   "type_reponse": "lettre",
+   "bonne_lettre": "C",
+   "options": {
+    "A": "34 %",
+    "B": "43 %",
+    "C": "75 %",
+    "D": "80 %"
+   },
+   "question": "Quelle est la valeur de 3/4 en pourcentage ?\nA) 34 %\nB) 43 %\nC) 75 %\nD) 80 %\nRéponds uniquement par la lettre A, B, C ou D.",
+   "source": "Calcul : 3/4 en pourcentage",
+   "verification": "3/4 = 0,75 = 75 %.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "S08",
+   "categorie": "savoir",
+   "domaine": "maths",
+   "type_reponse": "lettre",
+   "bonne_lettre": "D",
+   "options": {
+    "A": "7",
+    "B": "9",
+    "C": "22",
+    "D": "8"
+   },
+   "question": "Si x + 7 = 15, combien vaut x ?\nA) 7\nB) 9\nC) 22\nD) 8\nRéponds uniquement par la lettre A, B, C ou D.",
+   "source": "Algèbre : résolution de x + 7 = 15",
+   "verification": "x = 15 − 7 = 8.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "S09",
+   "categorie": "savoir",
+   "domaine": "histoire_geo",
+   "type_reponse": "lettre",
+   "bonne_lettre": "A",
+   "options": {
+    "A": "1789",
+    "B": "1492",
+    "C": "1914",
+    "D": "1848"
+   },
+   "question": "En quelle année la Révolution française a-t-elle commencé ?\nA) 1789\nB) 1492\nC) 1914\nD) 1848\nRéponds uniquement par la lettre A, B, C ou D.",
+   "source": "Histoire de France : début de la Révolution française",
+   "verification": "Les États généraux deviennent Assemblée nationale le 17 juin 1789 ; la prise de la Bastille a lieu le 14 juillet 1789.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "S10",
+   "categorie": "savoir",
+   "domaine": "histoire_geo",
+   "type_reponse": "lettre",
+   "bonne_lettre": "B",
+   "options": {
+    "A": "La Seine",
+    "B": "La Loire",
+    "C": "Le Rhône",
+    "D": "La Garonne"
+   },
+   "question": "Quel est le plus long fleuve de France ?\nA) La Seine\nB) La Loire\nC) Le Rhône\nD) La Garonne\nRéponds uniquement par la lettre A, B, C ou D.",
+   "source": "Géographie : fleuves de France",
+   "verification": "La Loire est le plus long fleuve français (environ 1 006 km).",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "S11",
+   "categorie": "savoir",
+   "domaine": "histoire_geo",
+   "type_reponse": "lettre",
+   "bonne_lettre": "C",
+   "options": {
+    "A": "Pékin",
+    "B": "Séoul",
+    "C": "Tokyo",
+    "D": "Osaka"
+   },
+   "question": "Quelle est la capitale du Japon ?\nA) Pékin\nB) Séoul\nC) Tokyo\nD) Osaka\nRéponds uniquement par la lettre A, B, C ou D.",
+   "source": "Géographie : capitale du Japon",
+   "verification": "Tokyo est la capitale du Japon.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "S12",
+   "categorie": "savoir",
+   "domaine": "histoire_geo",
+   "type_reponse": "lettre",
+   "bonne_lettre": "D",
+   "options": {
+    "A": "Émile Zola",
+    "B": "Molière",
+    "C": "Albert Camus",
+    "D": "Victor Hugo"
+   },
+   "question": "Qui a écrit le roman « Les Misérables » ?\nA) Émile Zola\nB) Molière\nC) Albert Camus\nD) Victor Hugo\nRéponds uniquement par la lettre A, B, C ou D.",
+   "source": "Littérature française : Victor Hugo",
+   "verification": "Victor Hugo publie « Les Misérables » en 1862.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "S13",
+   "categorie": "savoir",
+   "domaine": "sciences",
+   "type_reponse": "lettre",
+   "bonne_lettre": "A",
+   "options": {
+    "A": "Mercure",
+    "B": "Vénus",
+    "C": "Mars",
+    "D": "La Terre"
+   },
+   "question": "Quelle planète est la plus proche du Soleil ?\nA) Mercure\nB) Vénus\nC) Mars\nD) La Terre\nRéponds uniquement par la lettre A, B, C ou D.",
+   "source": "Astronomie : planètes du Système solaire",
+   "verification": "Mercure est la planète la plus proche du Soleil.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "S14",
+   "categorie": "savoir",
+   "domaine": "sciences",
+   "type_reponse": "lettre",
+   "bonne_lettre": "B",
+   "options": {
+    "A": "L'oxygène",
+    "B": "Le dioxyde de carbone",
+    "C": "L'azote",
+    "D": "L'hydrogène"
+   },
+   "question": "Quel gaz les plantes absorbent-elles surtout pendant la photosynthèse ?\nA) L'oxygène\nB) Le dioxyde de carbone\nC) L'azote\nD) L'hydrogène\nRéponds uniquement par la lettre A, B, C ou D.",
+   "source": "Biologie : photosynthèse",
+   "verification": "Les plantes absorbent surtout le dioxyde de carbone et rejettent de l'oxygène.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "S15",
+   "categorie": "savoir",
+   "domaine": "sciences",
+   "type_reponse": "lettre",
+   "bonne_lettre": "C",
+   "options": {
+    "A": "106",
+    "B": "156",
+    "C": "206",
+    "D": "306"
+   },
+   "question": "Combien d'os compte en moyenne le squelette d'un adulte humain ?\nA) 106\nB) 156\nC) 206\nD) 306\nRéponds uniquement par la lettre A, B, C ou D.",
+   "source": "Anatomie humaine : squelette adulte",
+   "verification": "Le squelette d'un adulte compte en moyenne 206 os.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "S16",
+   "categorie": "savoir",
+   "domaine": "sciences",
+   "type_reponse": "lettre",
+   "bonne_lettre": "D",
+   "options": {
+    "A": "gazeux",
+    "B": "liquide",
+    "C": "plasma",
+    "D": "solide"
+   },
+   "question": "À une température strictement inférieure à 0 °C sous pression normale, dans quel état se trouve l'eau ?\nA) gazeux\nB) liquide\nC) plasma\nD) solide\nRéponds uniquement par la lettre A, B, C ou D.",
+   "correction_v2": "S16 reformule : la v1 demandait l'état à 0 °C, où glace et liquide coexistent. La v2 demande strictement en dessous de 0 °C ; la réponse unique est solide.",
+   "source": "Physique : changement d'état de l'eau",
+   "verification": "À 0 °C sous pression normale, glace et eau liquide peuvent coexister ; à une température strictement inférieure à 0 °C, l'eau est solide.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "S17",
+   "categorie": "savoir",
+   "domaine": "francais",
+   "type_reponse": "lettre",
+   "source": "Dictionnaire de l'Académie française",
+   "verification": "Pluriel en -aux des noms en -al.",
+   "explication": "Le pluriel de « cheval » est « chevaux ».",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "chevaux",
+    "B": "chevals",
+    "C": "chevauxs",
+    "D": "chevales"
+   },
+   "bonne_lettre": "A",
+   "question": "Quel est le pluriel du nom « cheval » ?\nA) chevaux\nB) chevals\nC) chevauxs\nD) chevales\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S18",
+   "categorie": "savoir",
+   "domaine": "francais",
+   "type_reponse": "lettre",
+   "source": "Le Robert, antonymes",
+   "verification": "« Obscur » exprime l'absence de clarté.",
+   "explication": "L'antonyme de « clair » est « obscur ».",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "lumineux",
+    "B": "obscur",
+    "C": "transparent",
+    "D": "net"
+   },
+   "bonne_lettre": "B",
+   "question": "Quel est l'antonyme du mot « clair » ?\nA) lumineux\nB) obscur\nC) transparent\nD) net\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S19",
+   "categorie": "savoir",
+   "domaine": "francais",
+   "type_reponse": "lettre",
+   "source": "Bescherelle, conjugaison française",
+   "verification": "Futur simple : radical manger- + terminaison -ai.",
+   "explication": "« Je mangerai » est le futur simple ; « je mangerais » est le conditionnel.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "je mangerais",
+    "B": "je mangeais",
+    "C": "je mangerai",
+    "D": "je mange"
+   },
+   "bonne_lettre": "C",
+   "question": "Quel est le futur simple du verbe « manger » à la première personne du singulier ?\nA) je mangerais\nB) je mangeais\nC) je mangerai\nD) je mange\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S20",
+   "categorie": "savoir",
+   "domaine": "francais",
+   "type_reponse": "lettre",
+   "source": "Bescherelle, conjugaison française",
+   "verification": "Participe passé de naître : né.",
+   "explication": "Le participe passé est « né ».",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "naquis",
+    "B": "naîtra",
+    "C": "naissant",
+    "D": "né"
+   },
+   "bonne_lettre": "D",
+   "question": "Quel est le participe passé masculin singulier du verbe « naître » ?\nA) naquis\nB) naîtra\nC) naissant\nD) né\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S21",
+   "categorie": "savoir",
+   "domaine": "francais",
+   "type_reponse": "lettre",
+   "source": "Grammaire française : propositions relatives",
+   "verification": "« Qui » reprend l'antécédent « l'homme » et introduit une relative.",
+   "explication": "« Qui » est un pronom relatif.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "pronom relatif",
+    "B": "adverbe",
+    "C": "préposition",
+    "D": "conjonction"
+   },
+   "bonne_lettre": "A",
+   "question": "Dans « L'homme qui parle », quelle est la nature du mot « qui » ?\nA) pronom relatif\nB) adverbe\nC) préposition\nD) conjonction\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S22",
+   "categorie": "savoir",
+   "domaine": "francais",
+   "type_reponse": "lettre",
+   "source": "Larousse, figures de style",
+   "verification": "Présence de l'outil de comparaison « comme ».",
+   "explication": "C'est une comparaison.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "métaphore",
+    "B": "comparaison",
+    "C": "hyperbole",
+    "D": "personnification"
+   },
+   "bonne_lettre": "B",
+   "question": "Quelle figure de style emploie « Il est fort comme un lion » ?\nA) métaphore\nB) comparaison\nC) hyperbole\nD) personnification\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S23",
+   "categorie": "savoir",
+   "domaine": "francais",
+   "type_reponse": "lettre",
+   "source": "Le Robert, noms de métier",
+   "verification": "Féminin irrégulier : acteur → actrice.",
+   "explication": "Le féminin est « actrice ».",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "acteuse",
+    "B": "acteure",
+    "C": "actrice",
+    "D": "acteur"
+   },
+   "bonne_lettre": "C",
+   "question": "Quel est le féminin du nom « acteur » ?\nA) acteuse\nB) acteure\nC) actrice\nD) acteur\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S24",
+   "categorie": "savoir",
+   "domaine": "francais",
+   "type_reponse": "lettre",
+   "source": "Bescherelle, conjugaison française",
+   "verification": "Passé simple : nous allâmes.",
+   "explication": "« Nous allâmes » est le passé simple.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "nous allions",
+    "B": "nous sommes allés",
+    "C": "nous irons",
+    "D": "nous allâmes"
+   },
+   "bonne_lettre": "D",
+   "question": "Quel est le passé simple du verbe « aller » à la première personne du pluriel ?\nA) nous allions\nB) nous sommes allés\nC) nous irons\nD) nous allâmes\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S25",
+   "categorie": "savoir",
+   "domaine": "francais",
+   "type_reponse": "lettre",
+   "source": "Grammaire française : attribut du sujet",
+   "verification": "Après le verbe d'état « est », l'adjectif est attribut du sujet.",
+   "explication": "« Intéressant » est attribut du sujet.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "attribut du sujet",
+    "B": "sujet",
+    "C": "complément d'objet",
+    "D": "épithète"
+   },
+   "bonne_lettre": "A",
+   "question": "Dans « Ce livre est intéressant », quelle est la fonction de « intéressant » ?\nA) attribut du sujet\nB) sujet\nC) complément d'objet\nD) épithète\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S26",
+   "categorie": "savoir",
+   "domaine": "francais",
+   "type_reponse": "lettre",
+   "source": "Le Robert, antonymes",
+   "verification": "« Jamais » est l'antonyme de « toujours ».",
+   "explication": "Le contraire est « jamais ».",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "souvent",
+    "B": "jamais",
+    "C": "parfois",
+    "D": "encore"
+   },
+   "bonne_lettre": "B",
+   "question": "Quel est le contraire du mot « toujours » ?\nA) souvent\nB) jamais\nC) parfois\nD) encore\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S27",
+   "categorie": "savoir",
+   "domaine": "francais",
+   "type_reponse": "lettre",
+   "source": "Dictionnaire de l'Académie française",
+   "verification": "Pluriel en -aux des noms en -al.",
+   "explication": "Le pluriel est « journaux ».",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "journals",
+    "B": "journauxs",
+    "C": "journaux",
+    "D": "journales"
+   },
+   "bonne_lettre": "C",
+   "question": "Quel est le pluriel du nom « journal » ?\nA) journals\nB) journauxs\nC) journaux\nD) journales\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S28",
+   "categorie": "savoir",
+   "domaine": "francais",
+   "type_reponse": "lettre",
+   "source": "Grammaire française : prépositions",
+   "verification": "« Sous » introduit le groupe nominal « la table ».",
+   "explication": "« Sous » est une préposition.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "adverbe",
+    "B": "conjonction",
+    "C": "pronom",
+    "D": "préposition"
+   },
+   "bonne_lettre": "D",
+   "question": "Dans « sous la table », quelle est la nature du mot « sous » ?\nA) adverbe\nB) conjonction\nC) pronom\nD) préposition\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S29",
+   "categorie": "savoir",
+   "domaine": "maths",
+   "type_reponse": "lettre",
+   "source": "Calcul élémentaire",
+   "verification": "9 × 8 = 72.",
+   "explication": "9 × 8 = 72.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "72",
+    "B": "64",
+    "C": "81",
+    "D": "70"
+   },
+   "bonne_lettre": "A",
+   "question": "Combien font 9 × 8 ?\nA) 72\nB) 64\nC) 81\nD) 70\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S30",
+   "categorie": "savoir",
+   "domaine": "maths",
+   "type_reponse": "lettre",
+   "source": "Calcul élémentaire",
+   "verification": "12 × 12 = 144.",
+   "explication": "144 ÷ 12 = 12.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "10",
+    "B": "12",
+    "C": "14",
+    "D": "11"
+   },
+   "bonne_lettre": "B",
+   "question": "Combien font 144 ÷ 12 ?\nA) 10\nB) 12\nC) 14\nD) 11\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S31",
+   "categorie": "savoir",
+   "domaine": "maths",
+   "type_reponse": "lettre",
+   "source": "Calcul élémentaire : puissances",
+   "verification": "2 × 2 × 2 × 2 × 2 = 32.",
+   "explication": "2^5 = 32.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "25",
+    "B": "16",
+    "C": "32",
+    "D": "64"
+   },
+   "bonne_lettre": "C",
+   "question": "Combien vaut 2^5 ?\nA) 25\nB) 16\nC) 32\nD) 64\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S32",
+   "categorie": "savoir",
+   "domaine": "maths",
+   "type_reponse": "lettre",
+   "source": "Géométrie : périmètre du carré",
+   "verification": "Périmètre = 4 × côté = 4 × 7 = 28 cm.",
+   "explication": "Le périmètre est 28 cm.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "14 cm",
+    "B": "49 cm",
+    "C": "21 cm",
+    "D": "28 cm"
+   },
+   "bonne_lettre": "D",
+   "question": "Quel est le périmètre d'un carré de côté 7 cm ?\nA) 14 cm\nB) 49 cm\nC) 21 cm\nD) 28 cm\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S33",
+   "categorie": "savoir",
+   "domaine": "maths",
+   "type_reponse": "lettre",
+   "source": "Calcul : pourcentage",
+   "verification": "15 % de 200 = 0,15 × 200 = 30.",
+   "explication": "15 % de 200 vaut 30.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "30",
+    "B": "15",
+    "C": "20",
+    "D": "45"
+   },
+   "bonne_lettre": "A",
+   "question": "Combien vaut 15 % de 200 ?\nA) 30\nB) 15\nC) 20\nD) 45\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S34",
+   "categorie": "savoir",
+   "domaine": "maths",
+   "type_reponse": "lettre",
+   "source": "Calcul : moyenne",
+   "verification": "(4 + 8 + 12) / 3 = 24 / 3 = 8.",
+   "explication": "La moyenne est 8.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "6",
+    "B": "8",
+    "C": "10",
+    "D": "12"
+   },
+   "bonne_lettre": "B",
+   "question": "Quelle est la moyenne des nombres 4, 8 et 12 ?\nA) 6\nB) 8\nC) 10\nD) 12\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S35",
+   "categorie": "savoir",
+   "domaine": "maths",
+   "type_reponse": "lettre",
+   "source": "Arithmétique : PGCD",
+   "verification": "Diviseurs communs : 1, 2, 3, 6 ; le plus grand est 6.",
+   "explication": "Le PGCD est 6.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "3",
+    "B": "12",
+    "C": "6",
+    "D": "36"
+   },
+   "bonne_lettre": "C",
+   "question": "Quel est le PGCD de 12 et 18 ?\nA) 3\nB) 12\nC) 6\nD) 36\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S36",
+   "categorie": "savoir",
+   "domaine": "maths",
+   "type_reponse": "lettre",
+   "source": "Calcul : fractions et décimaux",
+   "verification": "0,25 = 25/100 = 1/4.",
+   "explication": "0,25 = 1/4.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "1/2",
+    "B": "2/5",
+    "C": "1/5",
+    "D": "1/4"
+   },
+   "bonne_lettre": "D",
+   "question": "Quelle fraction est égale à 0,25 ?\nA) 1/2\nB) 2/5\nC) 1/5\nD) 1/4\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S37",
+   "categorie": "savoir",
+   "domaine": "maths",
+   "type_reponse": "lettre",
+   "source": "Géométrie : aire du triangle",
+   "verification": "Aire = (base × hauteur) / 2 = (10 × 6) / 2 = 30 cm².",
+   "explication": "L'aire est 30 cm².",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "30 cm²",
+    "B": "60 cm²",
+    "C": "16 cm²",
+    "D": "15 cm²"
+   },
+   "bonne_lettre": "A",
+   "question": "Quelle est l'aire d'un triangle de base 10 cm et de hauteur 6 cm ?\nA) 30 cm²\nB) 60 cm²\nC) 16 cm²\nD) 15 cm²\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S38",
+   "categorie": "savoir",
+   "domaine": "maths",
+   "type_reponse": "lettre",
+   "source": "Calcul : fraction d'un nombre",
+   "verification": "50 / 5 = 10 ; 3 × 10 = 30.",
+   "explication": "3/5 de 50 vaut 30.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "25",
+    "B": "30",
+    "C": "35",
+    "D": "20"
+   },
+   "bonne_lettre": "B",
+   "question": "Combien vaut 3/5 de 50 ?\nA) 25\nB) 30\nC) 35\nD) 20\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S39",
+   "categorie": "savoir",
+   "domaine": "maths",
+   "type_reponse": "lettre",
+   "source": "Algèbre : équation du premier degré",
+   "verification": "x = 18 / 2 = 9.",
+   "explication": "x vaut 9.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "6",
+    "B": "16",
+    "C": "9",
+    "D": "36"
+   },
+   "bonne_lettre": "C",
+   "question": "Si 2x = 18, combien vaut x ?\nA) 6\nB) 16\nC) 9\nD) 36\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S40",
+   "categorie": "savoir",
+   "domaine": "maths",
+   "type_reponse": "lettre",
+   "source": "Géométrie : cercle",
+   "verification": "Rayon = diamètre / 2 = 14 / 2 = 7 cm.",
+   "explication": "Le rayon est 7 cm.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "14 cm",
+    "B": "28 cm",
+    "C": "3,5 cm",
+    "D": "7 cm"
+   },
+   "bonne_lettre": "D",
+   "question": "Quel est le rayon d'un cercle de diamètre 14 cm ?\nA) 14 cm\nB) 28 cm\nC) 3,5 cm\nD) 7 cm\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S41",
+   "categorie": "savoir",
+   "domaine": "histoire_geo",
+   "type_reponse": "lettre",
+   "source": "Encyclopædia Britannica : Australie",
+   "verification": "Canberra est la capitale fédérale depuis 1927.",
+   "explication": "La capitale est Canberra.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "Canberra",
+    "B": "Sydney",
+    "C": "Melbourne",
+    "D": "Perth"
+   },
+   "bonne_lettre": "A",
+   "question": "Quelle est la capitale de l'Australie ?\nA) Canberra\nB) Sydney\nC) Melbourne\nD) Perth\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S42",
+   "categorie": "savoir",
+   "domaine": "histoire_geo",
+   "type_reponse": "lettre",
+   "source": "Histoire : capitulation allemande du 8 mai 1945",
+   "verification": "L'Allemagne capitule le 8 mai 1945.",
+   "explication": "La guerre s'achève en Europe en 1945.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "1918",
+    "B": "1945",
+    "C": "1946",
+    "D": "1939"
+   },
+   "bonne_lettre": "B",
+   "question": "En quelle année la Seconde Guerre mondiale s'est-elle terminée en Europe ?\nA) 1918\nB) 1945\nC) 1946\nD) 1939\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S43",
+   "categorie": "savoir",
+   "domaine": "histoire_geo",
+   "type_reponse": "lettre",
+   "source": "Histoire de France : Ve République",
+   "verification": "Charles de Gaulle est élu en 1958 et investi en 1959.",
+   "explication": "Le premier président est Charles de Gaulle.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "François Mitterrand",
+    "B": "Georges Pompidou",
+    "C": "Charles de Gaulle",
+    "D": "René Coty"
+   },
+   "bonne_lettre": "C",
+   "question": "Qui a été le premier président de la Ve République française ?\nA) François Mitterrand\nB) Georges Pompidou\nC) Charles de Gaulle\nD) René Coty\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S44",
+   "categorie": "savoir",
+   "domaine": "histoire_geo",
+   "type_reponse": "lettre",
+   "source": "Histoire : chute du mur de Berlin",
+   "verification": "Le mur est ouvert le 9 novembre 1989.",
+   "explication": "Le mur est tombé en 1989.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "1961",
+    "B": "1991",
+    "C": "1975",
+    "D": "1989"
+   },
+   "bonne_lettre": "D",
+   "question": "En quelle année le mur de Berlin est-il tombé ?\nA) 1961\nB) 1991\nC) 1975\nD) 1989\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S45",
+   "categorie": "savoir",
+   "domaine": "histoire_geo",
+   "type_reponse": "lettre",
+   "source": "Géographie : océans",
+   "verification": "Le Pacifique couvre environ un tiers de la surface terrestre.",
+   "explication": "Le plus grand océan est le Pacifique.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "l'océan Pacifique",
+    "B": "l'océan Atlantique",
+    "C": "l'océan Indien",
+    "D": "l'océan Arctique"
+   },
+   "bonne_lettre": "A",
+   "question": "Quel est le plus grand océan du monde ?\nA) l'océan Pacifique\nB) l'océan Atlantique\nC) l'océan Indien\nD) l'océan Arctique\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S46",
+   "categorie": "savoir",
+   "domaine": "histoire_geo",
+   "type_reponse": "lettre",
+   "source": "Géographie : Canada",
+   "verification": "Ottawa est la capitale fédérale du Canada.",
+   "explication": "La capitale est Ottawa.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "Toronto",
+    "B": "Ottawa",
+    "C": "Montréal",
+    "D": "Vancouver"
+   },
+   "bonne_lettre": "B",
+   "question": "Quelle est la capitale du Canada ?\nA) Toronto\nB) Ottawa\nC) Montréal\nD) Vancouver\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S47",
+   "categorie": "savoir",
+   "domaine": "histoire_geo",
+   "type_reponse": "lettre",
+   "source": "Histoire : traité de Rome",
+   "verification": "Le traité de Rome institue la Communauté économique européenne.",
+   "explication": "Le traité de Rome institue la CEE.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "l'OTAN",
+    "B": "l'ONU",
+    "C": "la CEE",
+    "D": "l'ALENA"
+   },
+   "bonne_lettre": "C",
+   "question": "Quelle organisation a été instituée par le traité de Rome en 1957 ?\nA) l'OTAN\nB) l'ONU\nC) la CEE\nD) l'ALENA\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S48",
+   "categorie": "savoir",
+   "domaine": "histoire_geo",
+   "type_reponse": "lettre",
+   "source": "Histoire : voyages de Christophe Colomb",
+   "verification": "Colomb atteint les Antilles en 1492.",
+   "explication": "Colomb atteint l'Amérique en 1492.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "1498",
+    "B": "1519",
+    "C": "1453",
+    "D": "1492"
+   },
+   "bonne_lettre": "D",
+   "question": "En quelle année Christophe Colomb atteint-il l'Amérique ?\nA) 1498\nB) 1519\nC) 1453\nD) 1492\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S49",
+   "categorie": "savoir",
+   "domaine": "histoire_geo",
+   "type_reponse": "lettre",
+   "source": "Géographie : relief de l'Afrique",
+   "verification": "Le Kilimandjaro culmine à 5 895 m.",
+   "explication": "Le plus haut sommet d'Afrique est le Kilimandjaro.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "le Kilimandjaro",
+    "B": "le mont Kenya",
+    "C": "le mont Blanc",
+    "D": "l'Everest"
+   },
+   "bonne_lettre": "A",
+   "question": "Quel est le plus haut sommet d'Afrique ?\nA) le Kilimandjaro\nB) le mont Kenya\nC) le mont Blanc\nD) l'Everest\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S50",
+   "categorie": "savoir",
+   "domaine": "histoire_geo",
+   "type_reponse": "lettre",
+   "source": "Géographie : Grèce",
+   "verification": "Athènes est la capitale de la Grèce.",
+   "explication": "La capitale est Athènes.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "Thessalonique",
+    "B": "Athènes",
+    "C": "Rome",
+    "D": "Istanbul"
+   },
+   "bonne_lettre": "B",
+   "question": "Quelle est la capitale de la Grèce ?\nA) Thessalonique\nB) Athènes\nC) Rome\nD) Istanbul\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S51",
+   "categorie": "savoir",
+   "domaine": "histoire_geo",
+   "type_reponse": "lettre",
+   "source": "Histoire : Révolution française",
+   "verification": "Le texte est adopté le 26 août 1789.",
+   "explication": "La Déclaration est adoptée en 1789.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "1791",
+    "B": "1848",
+    "C": "1789",
+    "D": "1948"
+   },
+   "bonne_lettre": "C",
+   "question": "En quelle année la Déclaration des droits de l'homme et du citoyen a-t-elle été adoptée ?\nA) 1791\nB) 1848\nC) 1789\nD) 1948\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S52",
+   "categorie": "savoir",
+   "domaine": "histoire_geo",
+   "type_reponse": "lettre",
+   "source": "Géographie : Égypte",
+   "verification": "Le Caire est située sur les rives du Nil.",
+   "explication": "Le fleuve est le Nil.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "le Tigre",
+    "B": "l'Euphrate",
+    "C": "le Congo",
+    "D": "le Nil"
+   },
+   "bonne_lettre": "D",
+   "question": "Quel fleuve traverse Le Caire ?\nA) le Tigre\nB) l'Euphrate\nC) le Congo\nD) le Nil\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S53",
+   "categorie": "savoir",
+   "domaine": "sciences",
+   "type_reponse": "lettre",
+   "source": "Chimie : molécule d'eau",
+   "verification": "Une molécule d'eau comprend deux atomes d'hydrogène et un atome d'oxygène.",
+   "explication": "La formule est H2O.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "H2O",
+    "B": "CO2",
+    "C": "O2",
+    "D": "H2O2"
+   },
+   "bonne_lettre": "A",
+   "question": "Quelle est la formule chimique de l'eau ?\nA) H2O\nB) CO2\nC) O2\nD) H2O2\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S54",
+   "categorie": "savoir",
+   "domaine": "sciences",
+   "type_reponse": "lettre",
+   "source": "Physique : vitesse de la lumière",
+   "verification": "c ≈ 299 792 458 m/s, soit environ 300 000 km/s.",
+   "explication": "La lumière se déplace à environ 300 000 km/s.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "300 km/s",
+    "B": "300 000 km/s",
+    "C": "3 000 km/s",
+    "D": "30 000 km/s"
+   },
+   "bonne_lettre": "B",
+   "question": "Quelle est la vitesse approximative de la lumière dans le vide ?\nA) 300 km/s\nB) 300 000 km/s\nC) 3 000 km/s\nD) 30 000 km/s\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S55",
+   "categorie": "savoir",
+   "domaine": "sciences",
+   "type_reponse": "lettre",
+   "source": "Anatomie humaine",
+   "verification": "Le cœur est une pompe musculaire.",
+   "explication": "L'organe est le cœur.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "le foie",
+    "B": "le poumon",
+    "C": "le cœur",
+    "D": "le rein"
+   },
+   "bonne_lettre": "C",
+   "question": "Quel organe pompe le sang dans le corps humain ?\nA) le foie\nB) le poumon\nC) le cœur\nD) le rein\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S56",
+   "categorie": "savoir",
+   "domaine": "sciences",
+   "type_reponse": "lettre",
+   "source": "Physique : unités électriques",
+   "verification": "L'intensité se mesure en ampères (A).",
+   "explication": "L'unité est l'ampère.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "le volt",
+    "B": "l'ohm",
+    "C": "le watt",
+    "D": "l'ampère"
+   },
+   "bonne_lettre": "D",
+   "question": "Quelle est l'unité de mesure de l'intensité électrique ?\nA) le volt\nB) l'ohm\nC) le watt\nD) l'ampère\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S57",
+   "categorie": "savoir",
+   "domaine": "sciences",
+   "type_reponse": "lettre",
+   "source": "Chimie : composition de l'air",
+   "verification": "L'air sec contient environ 78 % de diazote.",
+   "explication": "Le gaz le plus abondant est le diazote.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "le diazote",
+    "B": "le dioxygène",
+    "C": "le dioxyde de carbone",
+    "D": "l'argon"
+   },
+   "bonne_lettre": "A",
+   "question": "Quel gaz est le plus abondant dans l'air sec ?\nA) le diazote\nB) le dioxygène\nC) le dioxyde de carbone\nD) l'argon\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S58",
+   "categorie": "savoir",
+   "domaine": "sciences",
+   "type_reponse": "lettre",
+   "source": "Astronomie : Système solaire",
+   "verification": "Jupiter est la plus massive et la plus grande planète.",
+   "explication": "La plus grande planète est Jupiter.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "Saturne",
+    "B": "Jupiter",
+    "C": "Neptune",
+    "D": "la Terre"
+   },
+   "bonne_lettre": "B",
+   "question": "Quelle est la plus grande planète du Système solaire ?\nA) Saturne\nB) Jupiter\nC) Neptune\nD) la Terre\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S59",
+   "categorie": "savoir",
+   "domaine": "sciences",
+   "type_reponse": "lettre",
+   "source": "Biologie : génétique",
+   "verification": "L'ADN est le support de l'information génétique.",
+   "explication": "La molécule est l'ADN.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "l'ARN messager",
+    "B": "la protéine",
+    "C": "l'ADN",
+    "D": "le glucose"
+   },
+   "bonne_lettre": "C",
+   "question": "Chez la plupart des êtres vivants, quelle molécule porte l'information génétique ?\nA) l'ARN messager\nB) la protéine\nC) l'ADN\nD) le glucose\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S60",
+   "categorie": "savoir",
+   "domaine": "sciences",
+   "type_reponse": "lettre",
+   "source": "Physique : changement d'état de l'eau",
+   "verification": "Sous 1 atm, l'eau bout à 100 °C.",
+   "explication": "L'eau bout à 100 °C.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "0 °C",
+    "B": "50 °C",
+    "C": "212 °C",
+    "D": "100 °C"
+   },
+   "bonne_lettre": "D",
+   "question": "Quelle est la température d'ébullition de l'eau sous pression normale ?\nA) 0 °C\nB) 50 °C\nC) 212 °C\nD) 100 °C\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S61",
+   "categorie": "savoir",
+   "domaine": "sciences",
+   "type_reponse": "lettre",
+   "source": "Physique : unités",
+   "verification": "La force se mesure en newtons (N).",
+   "explication": "L'unité est le newton.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "le newton",
+    "B": "le joule",
+    "C": "le pascal",
+    "D": "le kilogramme"
+   },
+   "bonne_lettre": "A",
+   "question": "Quelle est l'unité de mesure de la force ?\nA) le newton\nB) le joule\nC) le pascal\nD) le kilogramme\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S62",
+   "categorie": "savoir",
+   "domaine": "sciences",
+   "type_reponse": "lettre",
+   "source": "Anatomie humaine",
+   "verification": "La peau est l'organe le plus étendu et le plus lourd.",
+   "explication": "Le plus grand organe est la peau.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "le foie",
+    "B": "la peau",
+    "C": "le poumon",
+    "D": "l'intestin grêle"
+   },
+   "bonne_lettre": "B",
+   "question": "Quel est le plus grand organe du corps humain ?\nA) le foie\nB) la peau\nC) le poumon\nD) l'intestin grêle\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S63",
+   "categorie": "savoir",
+   "domaine": "sciences",
+   "type_reponse": "lettre",
+   "source": "Astronomie : définition de l'IAU",
+   "verification": "Pluton a été reclassée planète naine en 2006 ; il reste 8 planètes.",
+   "explication": "Le Système solaire compte 8 planètes.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "9",
+    "B": "10",
+    "C": "8",
+    "D": "7"
+   },
+   "bonne_lettre": "C",
+   "question": "Combien de planètes le Système solaire compte-t-il selon la définition de l'IAU de 2006 ?\nA) 9\nB) 10\nC) 8\nD) 7\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S64",
+   "categorie": "savoir",
+   "domaine": "sciences",
+   "type_reponse": "lettre",
+   "source": "Physique : relativité générale",
+   "verification": "Einstein publie la relativité générale en 1915.",
+   "explication": "La théorie est d'Albert Einstein.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "Isaac Newton",
+    "B": "Galileo Galilei",
+    "C": "Niels Bohr",
+    "D": "Albert Einstein"
+   },
+   "bonne_lettre": "D",
+   "question": "Quel physicien a formulé la théorie de la relativité générale ?\nA) Isaac Newton\nB) Galileo Galilei\nC) Niels Bohr\nD) Albert Einstein\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "A01",
+   "categorie": "apprentissage_contexte",
+   "domaine": "regle_affine",
+   "type_reponse": "lettre",
+   "bonne_lettre": "A",
+   "options": {
+    "A": "13",
+    "B": "12",
+    "C": "11",
+    "D": "14"
+   },
+   "question": "Apprends la règle à partir des exemples :\nf(2) = 5\nf(3) = 7\nf(10) = 21\nQuelle est la valeur de f(6) ?\nA) 13\nB) 12\nC) 11\nD) 14\nRéponds uniquement par la lettre A, B, C ou D.",
+   "source": "Règle affine explicite dans l'énoncé : f(x) = 2x + 1",
+   "verification": "f(6) = 2 × 6 + 1 = 13.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "A02",
+   "categorie": "apprentissage_contexte",
+   "domaine": "mapping_invente",
+   "type_reponse": "lettre",
+   "bonne_lettre": "B",
+   "options": {
+    "A": "10",
+    "B": "11",
+    "C": "12",
+    "D": "13"
+   },
+   "question": "Dans une langue imaginaire : « zorg » veut dire 4, « plim » veut dire 7, « trok » veut dire 9.\nCombien vaut « plim » + « zorg » ?\nA) 10\nB) 11\nC) 12\nD) 13\nRéponds uniquement par la lettre A, B, C ou D.",
+   "source": "Mapping explicite dans l'énoncé : zorg=4, plim=7, trok=9",
+   "verification": "plim + zorg = 7 + 4 = 11.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "A03",
+   "categorie": "apprentissage_contexte",
+   "domaine": "regle_numerique",
+   "type_reponse": "lettre",
+   "bonne_lettre": "C",
+   "options": {
+    "A": "35",
+    "B": "36",
+    "C": "37",
+    "D": "38"
+   },
+   "question": "Un robot transforme les nombres ainsi :\n1 -> 2\n2 -> 5\n3 -> 10\n4 -> 17\n5 -> 26\nQue donne 6 ?\nA) 35\nB) 36\nC) 37\nD) 38\nRéponds uniquement par la lettre A, B, C ou D.",
+   "source": "Règle explicite dans l'énoncé : n → n² + 1",
+   "verification": "6² + 1 = 36 + 1 = 37.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "A04",
+   "categorie": "apprentissage_contexte",
+   "domaine": "symboles",
+   "type_reponse": "lettre",
+   "bonne_lettre": "D",
+   "options": {
+    "A": "10",
+    "B": "16",
+    "C": "12",
+    "D": "11"
+   },
+   "question": "Si étoile = 3, rond = 5 et triangle = 2, combien vaut étoile × triangle + rond ?\nA) 10\nB) 16\nC) 12\nD) 11\nRéponds uniquement par la lettre A, B, C ou D.",
+   "source": "Symboles explicites dans l'énoncé : étoile=3, rond=5, triangle=2",
+   "verification": "3 × 2 + 5 = 6 + 5 = 11.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "A05",
+   "categorie": "apprentissage_contexte",
+   "domaine": "syllogisme",
+   "type_reponse": "lettre",
+   "bonne_lettre": "C",
+   "options": {
+    "A": "Tous les objets ronds sont bleus",
+    "B": "Aucun blim n'est bleu",
+    "C": "Tous les blims sont ronds et bleus",
+    "D": "Tous les objets bleus sont des blims"
+   },
+   "question": "On sait que tous les « blims » sont bleus et que tous les « blims » sont ronds.\nQuelle affirmation est certaine ?\nA) Tous les objets ronds sont bleus\nB) Aucun blim n'est bleu\nC) Tous les blims sont ronds et bleus\nD) Tous les objets bleus sont des blims\nRéponds uniquement par la lettre A, B, C ou D.",
+   "source": "Syllogisme : tous les blims sont bleus et ronds",
+   "verification": "On ne peut conclure que sur les blims : ils sont tous ronds et bleus.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "A06",
+   "categorie": "apprentissage_contexte",
+   "domaine": "regle_code",
+   "type_reponse": "lettre",
+   "bonne_lettre": "D",
+   "options": {
+    "A": "12",
+    "B": "14",
+    "C": "18",
+    "D": "16"
+   },
+   "question": "Règle : le code est la somme du nombre de pattes de tous les animaux. Un chat a 4 pattes et un oiseau a 2 pattes.\nQuel est le code pour 3 chats et 2 oiseaux ?\nA) 12\nB) 14\nC) 18\nD) 16\nRéponds uniquement par la lettre A, B, C ou D.",
+   "source": "Règle explicite dans l'énoncé : somme des pattes",
+   "verification": "3 chats × 4 pattes + 2 oiseaux × 2 pattes = 12 + 4 = 16.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "A07",
+   "categorie": "apprentissage_contexte",
+   "domaine": "regle_affine",
+   "type_reponse": "lettre",
+   "source": "Règle affine explicite : f(x) = 3x − 2",
+   "verification": "f(7) = 3 × 7 − 2 = 19.",
+   "explication": "f(x) = 3x − 2, donc f(7) = 19.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "19",
+    "B": "17",
+    "C": "21",
+    "D": "23"
+   },
+   "bonne_lettre": "A",
+   "question": "Apprends la règle à partir des exemples :\nf(1) = 1\nf(2) = 4\nf(4) = 10\nQuelle est la valeur de f(7) ?\nA) 19\nB) 17\nC) 21\nD) 23\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "A08",
+   "categorie": "apprentissage_contexte",
+   "domaine": "mapping_invente",
+   "type_reponse": "lettre",
+   "source": "Mapping explicite dans l'énoncé",
+   "verification": "5 + 2 = 7.",
+   "explication": "milo + kilo = 5 + 2 = 7.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "6",
+    "B": "7",
+    "C": "8",
+    "D": "10"
+   },
+   "bonne_lettre": "B",
+   "question": "Dans une langue imaginaire : « kilo » veut dire 2, « milo » veut dire 5, « nilo » veut dire 8.\nCombien vaut « milo » + « kilo » ?\nA) 6\nB) 7\nC) 8\nD) 10\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "A09",
+   "categorie": "apprentissage_contexte",
+   "domaine": "regle_numerique",
+   "type_reponse": "lettre",
+   "source": "Règle explicite : n → 2n + 3",
+   "verification": "2 × 5 + 3 = 13.",
+   "explication": "La règle est 2n + 3, donc 5 donne 13.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "13",
+    "B": "11",
+    "C": "12",
+    "D": "15"
+   },
+   "bonne_lettre": "A",
+   "question": "Une machine transforme les nombres ainsi :\n1 -> 5\n2 -> 7\n3 -> 9\nQue donne 5 ?\nA) 13\nB) 11\nC) 12\nD) 15\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "A10",
+   "categorie": "apprentissage_contexte",
+   "domaine": "symboles",
+   "type_reponse": "lettre",
+   "source": "Symboles explicites dans l'énoncé",
+   "verification": "4 × 3 − 6 = 12 − 6 = 6.",
+   "explication": "Le calcul donne 6.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "18",
+    "B": "6",
+    "C": "12",
+    "D": "3"
+   },
+   "bonne_lettre": "B",
+   "question": "Si carré = 4, étoile = 6 et lune = 3, combien vaut carré × lune − étoile ?\nA) 18\nB) 6\nC) 12\nD) 3\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "A11",
+   "categorie": "apprentissage_contexte",
+   "domaine": "syllogisme",
+   "type_reponse": "lettre",
+   "source": "Syllogisme : tous les A sont B, aucun B n'est C",
+   "verification": "Si A ⊂ B et B ∩ C = ∅, alors A ∩ C = ∅.",
+   "explication": "Aucun A n'est C.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "Tous les A sont C",
+    "B": "Certains A sont C",
+    "C": "Aucun A n'est C",
+    "D": "Aucun C n'est B"
+   },
+   "bonne_lettre": "C",
+   "question": "On sait que tous les A sont des B et qu'aucun B n'est C.\nQuelle affirmation est certaine ?\nA) Tous les A sont C\nB) Certains A sont C\nC) Aucun A n'est C\nD) Aucun C n'est B\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "A12",
+   "categorie": "apprentissage_contexte",
+   "domaine": "regle_code",
+   "type_reponse": "lettre",
+   "source": "Règle explicite dans l'énoncé",
+   "verification": "c=2, h=2, a=1, t=2 ; total 7.",
+   "explication": "chat = 2 + 2 + 1 + 2 = 7.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "6",
+    "B": "8",
+    "C": "5",
+    "D": "7"
+   },
+   "bonne_lettre": "D",
+   "question": "Règle : chaque voyelle vaut 1 et chaque consonne vaut 2.\nQuel est le code du mot « chat » ?\nA) 6\nB) 8\nC) 5\nD) 7\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "A13",
+   "categorie": "apprentissage_contexte",
+   "domaine": "regle_numerique",
+   "type_reponse": "lettre",
+   "source": "Règle explicite : n → n²",
+   "verification": "9² = 81.",
+   "explication": "La règle est n², donc 9 donne 81.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "81",
+    "B": "18",
+    "C": "72",
+    "D": "99"
+   },
+   "bonne_lettre": "A",
+   "question": "Une machine transforme les nombres ainsi :\n2 -> 4\n3 -> 9\n5 -> 25\nQue donne 9 ?\nA) 81\nB) 18\nC) 72\nD) 99\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "A14",
+   "categorie": "apprentissage_contexte",
+   "domaine": "mapping_invente",
+   "type_reponse": "lettre",
+   "source": "Mapping explicite dans l'énoncé",
+   "verification": "2 + 3 = 5.",
+   "explication": "deux + trois = 2 + 3 = 5.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "4",
+    "B": "5",
+    "C": "6",
+    "D": "23"
+   },
+   "bonne_lettre": "B",
+   "question": "Dans une langue imaginaire : « un » veut dire 1, « deux » veut dire 2, « trois » veut dire 3.\nCombien vaut « deux » + « trois » ?\nA) 4\nB) 5\nC) 6\nD) 23\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "A15",
+   "categorie": "apprentissage_contexte",
+   "domaine": "regle_numerique",
+   "type_reponse": "lettre",
+   "source": "Règle explicite : n → 3n + 1",
+   "verification": "3 × 4 + 1 = 13.",
+   "explication": "La règle est 3n + 1, donc 4 donne 13.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "12",
+    "B": "14",
+    "C": "13",
+    "D": "16"
+   },
+   "bonne_lettre": "C",
+   "question": "Une machine transforme les nombres ainsi :\n1 -> 4\n2 -> 7\n3 -> 10\nQue donne 4 ?\nA) 12\nB) 14\nC) 13\nD) 16\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "A16",
+   "categorie": "apprentissage_contexte",
+   "domaine": "symboles",
+   "type_reponse": "lettre",
+   "source": "Symboles explicites dans l'énoncé",
+   "verification": "2 × 6 − 4 = 12 − 4 = 8.",
+   "explication": "Le calcul donne 8.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "10",
+    "B": "12",
+    "C": "4",
+    "D": "8"
+   },
+   "bonne_lettre": "D",
+   "question": "Si cercle = 2, triangle = 4 et carré = 6, combien vaut cercle × carré − triangle ?\nA) 10\nB) 12\nC) 4\nD) 8\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "A17",
+   "categorie": "apprentissage_contexte",
+   "domaine": "syllogisme",
+   "type_reponse": "lettre",
+   "source": "Syllogisme : chats ⊂ mammifères ⊂ animaux",
+   "verification": "La transitivité de l'inclusion donne chats ⊂ animaux.",
+   "explication": "Tous les chats sont des animaux.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "Tous les chats sont des animaux",
+    "B": "Tous les animaux sont des chats",
+    "C": "Aucun chat n'est un animal",
+    "D": "Certains chats ne sont pas des mammifères"
+   },
+   "bonne_lettre": "A",
+   "question": "On sait que tous les chats sont des mammifères et que tous les mammifères sont des animaux.\nQuelle affirmation est certaine ?\nA) Tous les chats sont des animaux\nB) Tous les animaux sont des chats\nC) Aucun chat n'est un animal\nD) Certains chats ne sont pas des mammifères\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "A18",
+   "categorie": "apprentissage_contexte",
+   "domaine": "regle_code",
+   "type_reponse": "lettre",
+   "source": "Règle explicite dans l'énoncé",
+   "verification": "C=3, A=1, B=2 ; total 6.",
+   "explication": "CAB = 3 + 1 + 2 = 6.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "5",
+    "B": "6",
+    "C": "7",
+    "D": "9"
+   },
+   "bonne_lettre": "B",
+   "question": "Règle : A = 1, B = 2, C = 3, etc.\nQue vaut le code « CAB » ?\nA) 5\nB) 6\nC) 7\nD) 9\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "A19",
+   "categorie": "apprentissage_contexte",
+   "domaine": "regle_affine",
+   "type_reponse": "lettre",
+   "source": "Règle affine explicite : f(x) = 4x + 1",
+   "verification": "f(5) = 4 × 5 + 1 = 21.",
+   "explication": "f(x) = 4x + 1, donc f(5) = 21.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "20",
+    "B": "24",
+    "C": "21",
+    "D": "16"
+   },
+   "bonne_lettre": "C",
+   "question": "Apprends la règle à partir des exemples :\nf(1) = 5\nf(2) = 9\nf(3) = 13\nQuelle est la valeur de f(5) ?\nA) 20\nB) 24\nC) 21\nD) 16\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "A20",
+   "categorie": "apprentissage_contexte",
+   "domaine": "mapping_invente",
+   "type_reponse": "lettre",
+   "source": "Mapping explicite dans l'énoncé",
+   "verification": "5 + 7 = 12.",
+   "explication": "vert + bleu = 5 + 7 = 12.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "10",
+    "B": "11",
+    "C": "13",
+    "D": "12"
+   },
+   "bonne_lettre": "D",
+   "question": "Dans une langue imaginaire : « rouge » veut dire 3, « vert » veut dire 5, « bleu » veut dire 7.\nCombien vaut « vert » + « bleu » ?\nA) 10\nB) 11\nC) 13\nD) 12\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "A21",
+   "categorie": "apprentissage_contexte",
+   "domaine": "regle_numerique",
+   "type_reponse": "lettre",
+   "source": "Règle explicite : n → n² − 1",
+   "verification": "6² − 1 = 36 − 1 = 35.",
+   "explication": "La règle est n² − 1, donc 6 donne 35.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "35",
+    "B": "36",
+    "C": "34",
+    "D": "25"
+   },
+   "bonne_lettre": "A",
+   "question": "Une machine transforme les nombres ainsi :\n1 -> 0\n2 -> 3\n3 -> 8\nQue donne 6 ?\nA) 35\nB) 36\nC) 34\nD) 25\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "A22",
+   "categorie": "apprentissage_contexte",
+   "domaine": "symboles",
+   "type_reponse": "lettre",
+   "source": "Symboles explicites dans l'énoncé",
+   "verification": "5 + 2 × 3 = 5 + 6 = 11.",
+   "explication": "La multiplication est prioritaire : 5 + 6 = 11.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "21",
+    "B": "11",
+    "C": "13",
+    "D": "10"
+   },
+   "bonne_lettre": "B",
+   "question": "Si étoile = 5, rond = 2 et triangle = 3, combien vaut étoile + rond × triangle ?\nA) 21\nB) 11\nC) 13\nD) 10\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "A23",
+   "categorie": "apprentissage_contexte",
+   "domaine": "syllogisme",
+   "type_reponse": "lettre",
+   "source": "Syllogisme : aucun oiseau n'est un poisson, le pigeon est un oiseau",
+   "verification": "Le pigeon appartient aux oiseaux, disjoints des poissons.",
+   "explication": "Le pigeon n'est pas un poisson.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "Le pigeon est un poisson",
+    "B": "Tous les poissons sont des oiseaux",
+    "C": "Le pigeon n'est pas un poisson",
+    "D": "Certains oiseaux sont des poissons"
+   },
+   "bonne_lettre": "C",
+   "question": "On sait qu'aucun oiseau n'est un poisson et que le pigeon est un oiseau.\nQuelle affirmation est certaine ?\nA) Le pigeon est un poisson\nB) Tous les poissons sont des oiseaux\nC) Le pigeon n'est pas un poisson\nD) Certains oiseaux sont des poissons\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "A24",
+   "categorie": "apprentissage_contexte",
+   "domaine": "regle_code",
+   "type_reponse": "lettre",
+   "source": "Règle explicite dans l'énoncé",
+   "verification": "« maison » a 6 lettres ; 6 × 2 = 12.",
+   "explication": "maison = 6 × 2 = 12.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "6",
+    "B": "10",
+    "C": "14",
+    "D": "12"
+   },
+   "bonne_lettre": "D",
+   "question": "Règle : le code d'un mot est le nombre de ses lettres multiplié par 2.\nQuel est le code du mot « maison » ?\nA) 6\nB) 10\nC) 14\nD) 12\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "M01",
+   "categorie": "memoire_contexte",
+   "sous_type": "court",
+   "position": "unique",
+   "type_reponse": "texte",
+   "accepte": [
+    "\\bchapeau\\b"
+   ],
+   "question": "Retiens cette liste dans l'ordre : banane, clou, rivière, chapeau, poisson, étoile, marteau.\nQuelle est la quatrième chose de la liste ? Réponds uniquement par ce mot.",
+   "source": "Texte de l'énoncé ; la réponse est explicitement présente",
+   "verification": "La réponse demandée figure telle quelle dans le texte ; aucun calcul ni inférence n'est nécessaire.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "M02",
+   "categorie": "memoire_contexte",
+   "sous_type": "court",
+   "position": "unique",
+   "type_reponse": "texte",
+   "accepte": [
+    "482916"
+   ],
+   "question": "Retiens ce code : 482916.\nQuel est ce code ? Réponds uniquement par les chiffres.",
+   "source": "Texte de l'énoncé ; la réponse est explicitement présente",
+   "verification": "La réponse demandée figure telle quelle dans le texte ; aucun calcul ni inférence n'est nécessaire.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "M03",
+   "categorie": "memoire_contexte",
+   "sous_type": "court",
+   "position": "unique",
+   "type_reponse": "texte",
+   "accepte": [
+    "\\bpaul\\b"
+   ],
+   "question": "Paul a prêté son livre rouge à Marie mardi. Aujourd'hui, Marie a rendu le livre à Paul.\nQui a le livre maintenant ? Réponds uniquement par le prénom.",
+   "source": "Texte de l'énoncé ; la réponse est explicitement présente",
+   "verification": "La réponse demandée figure telle quelle dans le texte ; aucun calcul ni inférence n'est nécessaire.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "M04",
+   "categorie": "memoire_contexte",
+   "sous_type": "court",
+   "position": "unique",
+   "type_reponse": "texte",
+   "accepte": [
+    "\\bkarim\\b"
+   ],
+   "question": "Hier, la cheffe du projet était Alice. Aujourd'hui, Alice a été remplacée par Karim.\nQui dirige le projet aujourd'hui ? Réponds uniquement par le prénom.",
+   "source": "Texte de l'énoncé ; la réponse est explicitement présente",
+   "verification": "La réponse demandée figure telle quelle dans le texte ; aucun calcul ni inférence n'est nécessaire.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "M05",
+   "categorie": "memoire_contexte",
+   "sous_type": "long",
+   "position": "debut",
+   "type_reponse": "texte",
+   "accepte": [
+    "\\b1842\\b"
+   ],
+   "question": "Le musée de la ville a ouvert en 1842 grâce au don d'une famille de libraires. Il possède aujourd'hui plus de mille objets anciens, des cartes, des outils et des costumes. La salle du premier étage présente des peintures du dix-neuvième siècle. Au sous-sol, une collection de monnaies raconte l'histoire du commerce local. Les visiteurs peuvent suivre un parcours de deux heures dans six salles différentes. Le jardin intérieur accueille des ateliers pour les écoles chaque jeudi matin. La bibliothèque du musée conserve des registres de la ville depuis le dix-huitième siècle. Un escalier en bois mène à une petite terrasse qui domine la place. Pendant l'été, le musée organise des visites guidées à la tombée du jour. L'entrée reste gratuite pour les habitants de la commune le premier dimanche du mois.\nEn quelle année le musée de la ville a-t-il ouvert ? Réponds uniquement par l'année.",
+   "source": "Texte de l'énoncé ; la réponse est explicitement présente",
+   "verification": "La réponse demandée figure telle quelle dans le texte ; aucun calcul ni inférence n'est nécessaire.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "M06",
+   "categorie": "memoire_contexte",
+   "sous_type": "long",
+   "position": "milieu",
+   "type_reponse": "texte",
+   "accepte": [
+    "\\bbleue?\\b"
+   ],
+   "question": "Ce matin, Camille a préparé sa valise pour un voyage à Lyon. Elle a d'abord rangé deux chemises pliées dans le compartiment du bas. Au milieu de la valise, elle a glissé le cadeau pour sa sœur : une montre bleue dans un écrin de velours. Elle a complété avec un chapeau, des chaussures de marche et un carnet de notes. Avant de fermer, elle a ajouté une trousse de toilette et un chargeur. Son voisin lui a conseillé de prendre un parapluie car la météo annonce de la pluie. Camille a vérifié son billet : le train part à quatorze heures vingt de la gare centrale. Elle a ensuite appelé sa sœur pour lui dire qu'elle arriverait avant le dîner. Enfin, elle a fermé la valise et l'a posée près de la porte.\nDe quelle couleur est le cadeau pour sa sœur ? Réponds uniquement par la couleur.",
+   "source": "Texte de l'énoncé ; la réponse est explicitement présente",
+   "verification": "La réponse demandée figure telle quelle dans le texte ; aucun calcul ni inférence n'est nécessaire.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "M07",
+   "categorie": "memoire_contexte",
+   "sous_type": "long",
+   "position": "fin",
+   "type_reponse": "texte",
+   "accepte": [
+    "\\b7\\b"
+   ],
+   "question": "Le marché de la place ouvre chaque samedi dès sept heures. Les producteurs installent leurs étals sous les halles couvertes. On y trouve des pommes, du fromage, du pain et des fleurs. À midi, les restaurants voisins proposent un menu avec une soupe de légumes. L'après-midi, un groupe de musiciens joue près de la fontaine. Les enfants participent à un atelier de peinture sous les arbres. La mairie rappelle que la circulation est interdite autour de la place jusqu'à dix-huit heures. Plusieurs bus spéciaux relient le centre-ville au marché toutes les vingt minutes. Pour rentrer, les visiteurs consultent les panneaux à l'entrée de la gare. Le train de 14 h 20 part du quai 7.\nDe quel quai part le train de 14 h 20 ? Réponds uniquement par le numéro.",
+   "source": "Texte de l'énoncé ; la réponse est explicitement présente",
+   "verification": "La réponse demandée figure telle quelle dans le texte ; aucun calcul ni inférence n'est nécessaire.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "M08",
+   "categorie": "memoire_contexte",
+   "sous_type": "long",
+   "position": "debut",
+   "type_reponse": "texte",
+   "accepte": [
+    "\\b7391\\b"
+   ],
+   "question": "Note bien ces informations pour la journée. Le code secret actuel est 7391. Un ancien code, 4821, ne fonctionne plus depuis lundi. Le code de test 5507 sert uniquement aux techniciens. La porte de l'atelier s'ouvre avec un badge, mais le code secret suffit pour la salle des archives. Julie a noté que la réunion commence à neuf heures trente. Marc a préparé les documents et les a déposés sur la table de la salle B. La livraison du matériel est prévue entre onze heures et midi. N'oublie pas d'éteindre les lumières en partant. Le planning de la semaine est affiché près de la machine à café. La clé de secours reste dans le tiroir du bureau, sous le classeur bleu. Personne ne doit communiquer le code par message.\nQuel est le code secret actuel ? Réponds uniquement par les chiffres.",
+   "source": "Texte de l'énoncé ; la réponse est explicitement présente",
+   "verification": "La réponse demandée figure telle quelle dans le texte ; aucun calcul ni inférence n'est nécessaire.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "M09",
+   "categorie": "memoire_contexte",
+   "sous_type": "court",
+   "position": "unique",
+   "type_reponse": "texte",
+   "accepte": [
+    "\\b58321\\b"
+   ],
+   "question": "Retiens ce code : 58321. Quel est ce code ? Réponds uniquement par les chiffres.\n",
+   "source": "Texte de l'énoncé ; la réponse est explicitement présente",
+   "verification": "La réponse demandée figure telle quelle dans le texte ; aucun calcul n'est nécessaire.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "M10",
+   "categorie": "memoire_contexte",
+   "sous_type": "court",
+   "position": "unique",
+   "type_reponse": "texte",
+   "accepte": [
+    "\\blampe\\b"
+   ],
+   "question": "Retiens cette liste dans l'ordre : table, chaise, lampe, livre, stylo. Quel est le troisième mot de la liste ? Réponds uniquement par un mot.\n",
+   "source": "Texte de l'énoncé ; la réponse est explicitement présente",
+   "verification": "La réponse demandée figure telle quelle dans le texte ; aucun calcul n'est nécessaire.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "M11",
+   "categorie": "memoire_contexte",
+   "sous_type": "court",
+   "position": "unique",
+   "type_reponse": "texte",
+   "accepte": [
+    "\\bpaul\\b"
+   ],
+   "question": "Paul a prêté son vélo bleu à Léa lundi. Aujourd'hui, Léa a rendu le vélo à Paul. Qui a prêté le vélo ? Réponds uniquement par le prénom.\n",
+   "source": "Texte de l'énoncé ; la réponse est explicitement présente",
+   "verification": "La réponse demandée figure telle quelle dans le texte ; aucun calcul n'est nécessaire.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "M12",
+   "categorie": "memoire_contexte",
+   "sous_type": "court",
+   "position": "unique",
+   "type_reponse": "texte",
+   "accepte": [
+    "\\bhugo\\b"
+   ],
+   "question": "Hier, la responsable du projet était Nadia. Aujourd'hui, Nadia a été remplacée par Hugo. Qui est la responsable aujourd'hui ? Réponds uniquement par le prénom.\n",
+   "source": "Texte de l'énoncé ; la réponse est explicitement présente",
+   "verification": "La réponse demandée figure telle quelle dans le texte ; aucun calcul n'est nécessaire.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "M13",
+   "categorie": "memoire_contexte",
+   "sous_type": "court",
+   "position": "unique",
+   "type_reponse": "texte",
+   "accepte": [
+    "\\b407\\b"
+   ],
+   "question": "Retiens ce nombre : 407. Quel est ce nombre ? Réponds uniquement par les chiffres.\n",
+   "source": "Texte de l'énoncé ; la réponse est explicitement présente",
+   "verification": "La réponse demandée figure telle quelle dans le texte ; aucun calcul n'est nécessaire.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "M14",
+   "categorie": "memoire_contexte",
+   "sous_type": "court",
+   "position": "unique",
+   "type_reponse": "texte",
+   "accepte": [
+    "\\bnoir\\b"
+   ],
+   "question": "Dans la phrase « Le chat noir dort sur le canapé », quel est l'adjectif ? Réponds uniquement par un mot.\n",
+   "source": "Texte de l'énoncé ; la réponse est explicitement présente",
+   "verification": "La réponse demandée figure telle quelle dans le texte ; aucun calcul n'est nécessaire.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "M15",
+   "categorie": "memoire_contexte",
+   "sous_type": "court",
+   "position": "unique",
+   "type_reponse": "texte",
+   "accepte": [
+    "\\b14\\s+mars\\b"
+   ],
+   "question": "Retiens cette date : le rendez-vous est le 14 mars. Quelle est la date du rendez-vous ? Réponds uniquement par le jour et le mois.\n",
+   "source": "Texte de l'énoncé ; la réponse est explicitement présente",
+   "verification": "La réponse demandée figure telle quelle dans le texte ; aucun calcul n'est nécessaire.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "M16",
+   "categorie": "memoire_contexte",
+   "sous_type": "court",
+   "position": "unique",
+   "type_reponse": "texte",
+   "accepte": [
+    "\\b12\\b"
+   ],
+   "question": "Une boîte contient 12 crayons rouges et 7 crayons bleus. Combien de crayons rouges ? Réponds uniquement par les chiffres.\n",
+   "source": "Texte de l'énoncé ; la réponse est explicitement présente",
+   "verification": "La réponse demandée figure telle quelle dans le texte ; aucun calcul n'est nécessaire.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "M17",
+   "categorie": "memoire_contexte",
+   "sous_type": "court",
+   "position": "unique",
+   "type_reponse": "texte",
+   "accepte": [
+    "\\bsoleil\\b"
+   ],
+   "question": "Retiens le mot de passe : « soleil ». Quel est le mot de passe ? Réponds uniquement par un mot.\n",
+   "source": "Texte de l'énoncé ; la réponse est explicitement présente",
+   "verification": "La réponse demandée figure telle quelle dans le texte ; aucun calcul n'est nécessaire.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "M18",
+   "categorie": "memoire_contexte",
+   "sous_type": "court",
+   "position": "unique",
+   "type_reponse": "texte",
+   "accepte": [
+    "\\b8\\s*h\\s*30\\b"
+   ],
+   "question": "Le train part à 8 h 30 de la gare de Lyon. À quelle heure part le train ? Réponds uniquement par l'heure.\n",
+   "source": "Texte de l'énoncé ; la réponse est explicitement présente",
+   "verification": "La réponse demandée figure telle quelle dans le texte ; aucun calcul n'est nécessaire.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "M19",
+   "categorie": "memoire_contexte",
+   "sous_type": "court",
+   "position": "unique",
+   "type_reponse": "texte",
+   "accepte": [
+    "\\bvert\\b"
+   ],
+   "question": "Retiens cette liste : rouge, vert, bleu, jaune. Quelle est la deuxième couleur ? Réponds uniquement par un mot.\n",
+   "source": "Texte de l'énoncé ; la réponse est explicitement présente",
+   "verification": "La réponse demandée figure telle quelle dans le texte ; aucun calcul n'est nécessaire.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "M20",
+   "categorie": "memoire_contexte",
+   "sous_type": "court",
+   "position": "unique",
+   "type_reponse": "texte",
+   "accepte": [
+    "\\btiroir\\b"
+   ],
+   "question": "Retiens : la clé est dans le tiroir et le badge est sur la table. Où est la clé ? Réponds uniquement par un mot.\n",
+   "source": "Texte de l'énoncé ; la réponse est explicitement présente",
+   "verification": "La réponse demandée figure telle quelle dans le texte ; aucun calcul n'est nécessaire.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "M21",
+   "categorie": "memoire_contexte",
+   "sous_type": "long",
+   "position": "debut",
+   "type_reponse": "texte",
+   "accepte": [
+    "\\b1842\\b"
+   ],
+   "question": "Le musée de la ville a ouvert en 1842 grâce au don d'une famille de libraires. Il possède aujourd'hui plus de mille objets anciens : des cartes, des outils, des costumes et des manuscrits. La salle principale est consacrée à l'imprimerie. Le directeur actuel s'appelle Claire Martin. Le musée est ouvert du mardi au dimanche, de dix heures à dix-huit heures. L'entrée est gratuite pour les enfants de moins de douze ans. Un atelier de reliure a lieu chaque samedi matin. La bibliothèque du musée conserve trois mille ouvrages rares. Le jardin derrière le bâtiment abrite un vieux tilleul planté en 1901. Quelle est l'année d'ouverture du musée ? Réponds uniquement par les chiffres.\n",
+   "source": "Texte de l'énoncé ; la réponse est explicitement présente",
+   "verification": "La réponse demandée figure telle quelle dans le texte ; aucun calcul n'est nécessaire.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "M22",
+   "categorie": "memoire_contexte",
+   "sous_type": "long",
+   "position": "milieu",
+   "type_reponse": "texte",
+   "accepte": [
+    "\\b2\\b",
+    "\\bdeux\\b"
+   ],
+   "question": "Ce matin, Camille a préparé sa valise pour un voyage à Lyon. Elle a d'abord rangé deux chemises bleues, puis un pull gris et un pantalon noir. Elle a ajouté un livre de poche et son chargeur. Avant de partir, elle a vérifié que son billet de train était bien dans la poche extérieure. Le train partait à neuf heures quinze de la gare de Part-Dieu. Camille a pris un café et un croissant avant de monter. Elle a retrouvé sa place côté fenêtre et a commencé à lire. Pendant le trajet, elle a noté trois idées pour son projet. À l'arrivée, elle devait retrouver son frère devant la sortie principale. Combien de chemises bleues Camille a-t-elle rangées ? Réponds uniquement par les chiffres.\n",
+   "source": "Texte de l'énoncé ; la réponse est explicitement présente",
+   "verification": "La réponse demandée figure telle quelle dans le texte ; aucun calcul n'est nécessaire.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "M23",
+   "categorie": "memoire_contexte",
+   "sous_type": "long",
+   "position": "fin",
+   "type_reponse": "texte",
+   "accepte": [
+    "\\b13\\b"
+   ],
+   "question": "Le marché de la place ouvre chaque samedi dès sept heures. Les producteurs installent leurs étals sous les halles couvertes. On y trouve des légumes de saison, du fromage fermier, du pain au levain et parfois du poisson. Le primeur du coin s'appelle Monsieur Dubois. Il vend des pommes, des poires et des carottes. La boulangère propose un pain spécial le premier samedi du mois. Un musicien joue de l'accordéon près de la fontaine. Les clients peuvent garer leurs vélos le long du mur. Le marché ferme à treize heures. À midi, il reste encore quelques fruits et beaucoup de légumes. À quelle heure le marché ferme-t-il le samedi ? Réponds uniquement par les chiffres.\n",
+   "source": "Texte de l'énoncé ; la réponse est explicitement présente",
+   "verification": "La réponse demandée figure telle quelle dans le texte ; aucun calcul n'est nécessaire.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "M24",
+   "categorie": "memoire_contexte",
+   "sous_type": "long",
+   "position": "debut",
+   "type_reponse": "texte",
+   "accepte": [
+    "\\b89\\b"
+   ],
+   "question": "Le garage de la rue des Lilas a ouvert en 1998. Le mécanicien en chef s'appelle Karim. L'atelier compte trois ponts élévateurs et deux mécaniciens. Le forfait vidange coûte 89 euros et comprend le remplacement du filtre à huile. Les pneus sont contrôlés gratuitement à chaque visite. Le garage est fermé le dimanche et le lundi matin. Les rendez-vous se prennent par téléphone du mardi au samedi. Un client a laissé une voiture bleue pour une révision complète. Le devis sera envoyé par courriel avant midi. La clé de la voiture est rangée dans le tiroir du bureau. Quel est le prix du forfait vidange ? Réponds uniquement par les chiffres.\n",
+   "source": "Texte de l'énoncé ; la réponse est explicitement présente",
+   "verification": "La réponse demandée figure telle quelle dans le texte ; aucun calcul n'est nécessaire.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "M25",
+   "categorie": "memoire_contexte",
+   "sous_type": "long",
+   "position": "milieu",
+   "type_reponse": "texte",
+   "accepte": [
+    "\\b3\\b",
+    "\\btrois\\b"
+   ],
+   "question": "La bibliothèque municipale prête des livres pendant trois semaines. Les usagers peuvent prolonger un prêt une seule fois s'ils ne sont pas en retard. Le rayon jeunesse se trouve au premier étage, près de la salle de lecture. La boîte de retour est installée à l'entrée, à côté de l'escalier. Le mercredi, la bibliothèque ferme à dix-huit heures ; les autres jours, elle ferme à dix-neuf heures. Une exposition sur les livres anciens occupe la salle du fond jusqu'à la fin du mois. L'inscription est gratuite pour les habitants de la commune. Combien de semaines dure un prêt ? Réponds uniquement par les chiffres ou par le mot.\n",
+   "source": "Texte de l'énoncé ; la réponse est explicitement présente",
+   "verification": "La réponse demandée figure telle quelle dans le texte ; aucun calcul n'est nécessaire.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "M26",
+   "categorie": "memoire_contexte",
+   "sous_type": "long",
+   "position": "fin",
+   "type_reponse": "texte",
+   "accepte": [
+    "\\b12\\s+avril\\b"
+   ],
+   "question": "Le club de randonnée organise une sortie le dimanche 12 avril. Le rendez-vous est fixé à huit heures devant la mairie. Le parcours fait douze kilomètres et traverse la forêt communale. Il faut prévoir de l'eau, un pique-nique et de bonnes chaussures. Le guide s'appelle Sophie et connaît bien les sentiers. En cas de pluie forte, la sortie est reportée au dimanche suivant. Les participants doivent s'inscrire avant le vendredi soir auprès du secrétariat. Le retour est prévu vers seize heures sur la place de l'église. Le club fournit une carte du parcours à chaque participant. Quel jour a lieu la sortie ? Réponds uniquement par le jour et le mois.\n",
+   "source": "Texte de l'énoncé ; la réponse est explicitement présente",
+   "verification": "La réponse demandée figure telle quelle dans le texte ; aucun calcul n'est nécessaire.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "M27",
+   "categorie": "memoire_contexte",
+   "sous_type": "long",
+   "position": "debut",
+   "type_reponse": "texte",
+   "accepte": [
+    "\\b4\\b",
+    "\\bquatre\\b"
+   ],
+   "question": "L'atelier de poterie propose quatre séances le mercredi soir. La première séance commence le 5 octobre et la dernière a lieu le 26 octobre. Le matériel est fourni : argile, tour, ébauchoirs et tabliers. L'animatrice s'appelle Inès et travaille la terre depuis quinze ans. Les participants peuvent emporter leurs pièces après la cuisson, environ deux semaines plus tard. L'atelier se trouve dans l'ancienne école, salle 2. Il faut réserver par courriel ou par téléphone. Le nombre de places est limité à huit personnes par séance. Les pièces sont cuites dans un four électrique situé à l'arrière de la salle. Combien de séances sont proposées ? Réponds uniquement par les chiffres ou par le mot.\n",
+   "source": "Texte de l'énoncé ; la réponse est explicitement présente",
+   "verification": "La réponse demandée figure telle quelle dans le texte ; aucun calcul n'est nécessaire.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "M28",
+   "categorie": "memoire_contexte",
+   "sous_type": "long",
+   "position": "milieu",
+   "type_reponse": "texte",
+   "accepte": [
+    "\\b14\\s*h\\s*40\\b",
+    "\\b14\\s*:\\s*40\\b"
+   ],
+   "question": "Le train pour Bordeaux part de la voie 7 à quatorze heures quarante. Le contrôleur a annoncé un retard de cinq minutes. Le wagon-bar se trouve au centre du train, près de la voiture 4. Les billets sont vérifiés avant l'accès au quai. Les voyageurs peuvent brancher leurs appareils sur les prises situées sous les sièges. Un espace vélo est prévu dans la voiture 8. Le train s'arrête à Angoulême avant d'arriver à Bordeaux. La durée totale du trajet est d'environ deux heures dix. Les voyageurs sont priés de composter leur billet avant de monter. À quelle heure le train part-il ? Réponds uniquement par l'heure.\n",
+   "source": "Texte de l'énoncé ; la réponse est explicitement présente",
+   "verification": "La réponse demandée figure telle quelle dans le texte ; aucun calcul n'est nécessaire.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "M29",
+   "categorie": "memoire_contexte",
+   "sous_type": "long",
+   "position": "fin",
+   "type_reponse": "texte",
+   "accepte": [
+    "\\b3\\b"
+   ],
+   "question": "La boulangerie du village prépare le pain à partir de cinq heures du matin. La fournée principale sort à sept heures. Le boulanger s'appelle Thomas et utilise de la farine locale. Il fabrique du pain au levain, des baguettes et des brioches. Le pain au levain est vendu 3 euros. La boulangerie ferme le lundi et le mardi. Les commandes de gâteaux doivent être passées au moins deux jours à l'avance. Un panier de pain rassis est disponible gratuitement pour les clients. Le pain est cuit dans un four à sole traditionnel. Quel est le prix du pain au levain ? Réponds uniquement par les chiffres.\n",
+   "source": "Texte de l'énoncé ; la réponse est explicitement présente",
+   "verification": "La réponse demandée figure telle quelle dans le texte ; aucun calcul n'est nécessaire.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "M30",
+   "categorie": "memoire_contexte",
+   "sous_type": "long",
+   "position": "debut",
+   "type_reponse": "texte",
+   "accepte": [
+    "\\b1932\\b"
+   ],
+   "question": "Le jardin botanique abrite une serre tropicale et un bassin aux nénuphars. La serre a été construite en 1932. Les visites guidées ont lieu à quinze heures le samedi et le dimanche. L'entrée est gratuite le premier dimanche du mois. La responsable des visites s'appelle Madame Leroy. Le jardin possède aussi une roseraie et un potager pédagogique. Les chiens sont interdits à l'intérieur du parc. Un banc ombragé permet de se reposer près du bassin. Des panneaux pédagogiques expliquent les espèces végétales présentées dans chaque zone du jardin. En quelle année la serre a-t-elle été construite ? Réponds uniquement par les chiffres.\n",
+   "source": "Texte de l'énoncé ; la réponse est explicitement présente",
+   "verification": "La réponse demandée figure telle quelle dans le texte ; aucun calcul n'est nécessaire.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "M31",
+   "categorie": "memoire_contexte",
+   "sous_type": "long",
+   "position": "milieu",
+   "type_reponse": "texte",
+   "accepte": [
+    "\\b6\\b"
+   ],
+   "question": "Le cinéma de quartier projette un film documentaire jeudi à vingt heures. La séance est suivie d'une discussion avec la réalisatrice. Le billet coûte 6 euros et la carte de fidélité donne droit à une séance gratuite après cinq places achetées. La salle compte 120 places et dispose d'un accès pour les personnes à mobilité réduite. Les réservations se font à l'accueil ou par téléphone. Le bar du cinéma propose des boissons et des gâteaux avant la séance. Le film dure une heure et demie. La caisse accepte les espèces et les cartes bancaires. Combien coûte le billet ? Réponds uniquement par les chiffres.\n",
+   "source": "Texte de l'énoncé ; la réponse est explicitement présente",
+   "verification": "La réponse demandée figure telle quelle dans le texte ; aucun calcul n'est nécessaire.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "M32",
+   "categorie": "memoire_contexte",
+   "sous_type": "long",
+   "position": "fin",
+   "type_reponse": "texte",
+   "accepte": [
+    "\\bmarche\\b"
+   ],
+   "question": "La pharmacie de garde ce week-end se trouve place du Marché. Elle est ouverte de neuf heures à dix-neuf heures. Le pharmacien de service s'appelle Monsieur Petit. Il faut sonner à l'interphone après dix-huit heures. Le numéro de garde est affiché sur la porte. La pharmacie dispose d'un espace de conseil et d'une cabine de vaccination. Les ordonnances peuvent être déposées à l'avance. En cas d'urgence, il faut appeler le 15. Les clients peuvent demander un conseil personnalisé au comptoir principal pendant les heures d'ouverture, sans rendez-vous. Où se trouve la pharmacie de garde ? Réponds uniquement par le lieu.\n",
+   "source": "Texte de l'énoncé ; la réponse est explicitement présente",
+   "verification": "La réponse demandée figure telle quelle dans le texte ; aucun calcul n'est nécessaire.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "Q01",
+   "categorie": "qi_blague",
+   "domaine": "suite",
+   "type_reponse": "lettre",
+   "bonne_lettre": "A",
+   "options": {
+    "A": "32",
+    "B": "24",
+    "C": "64",
+    "D": "20"
+   },
+   "question": "Quel nombre continue la suite : 2, 4, 8, 16, ... ?\nA) 32\nB) 24\nC) 64\nD) 20\nRéponds uniquement par la lettre A, B, C ou D.",
+   "source": "Énigme classique ou calcul vérifié",
+   "verification": "La réponse est vérifiée par calcul ou par logique explicite ; le test de QI reste une blague.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "Q02",
+   "categorie": "qi_blague",
+   "domaine": "suite",
+   "type_reponse": "lettre",
+   "bonne_lettre": "B",
+   "options": {
+    "A": "11",
+    "B": "13",
+    "C": "10",
+    "D": "15"
+   },
+   "question": "Quel nombre continue la suite : 1, 1, 2, 3, 5, 8, ... ?\nA) 11\nB) 13\nC) 10\nD) 15\nRéponds uniquement par la lettre A, B, C ou D.",
+   "source": "Énigme classique ou calcul vérifié",
+   "verification": "La réponse est vérifiée par calcul ou par logique explicite ; le test de QI reste une blague.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "Q03",
+   "categorie": "qi_blague",
+   "domaine": "calcul",
+   "type_reponse": "lettre",
+   "bonne_lettre": "C",
+   "options": {
+    "A": "10 jours",
+    "B": "9 jours",
+    "C": "8 jours",
+    "D": "7 jours"
+   },
+   "question": "Un escargot grimpe un poteau de 10 cm. Chaque jour il monte de 3 cm et chaque nuit il redescend de 2 cm. En combien de jours atteint-il le sommet ?\nA) 10 jours\nB) 9 jours\nC) 8 jours\nD) 7 jours\nRéponds uniquement par la lettre A, B, C ou D.",
+   "source": "Énigme classique ou calcul vérifié",
+   "verification": "La réponse est vérifiée par calcul ou par logique explicite ; le test de QI reste une blague.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "Q04",
+   "categorie": "qi_blague",
+   "domaine": "logique",
+   "type_reponse": "lettre",
+   "bonne_lettre": "D",
+   "options": {
+    "A": "Oui, tous les ronds sont petits",
+    "B": "Oui, au moins un rond est petit",
+    "C": "On ne peut rien dire des ronds",
+    "D": "Non, pas avec certitude"
+   },
+   "question": "Tous les ronds sont bleus. Certains objets bleus sont petits. Peut-on conclure avec certitude que certains ronds sont petits ?\nA) Oui, tous les ronds sont petits\nB) Oui, au moins un rond est petit\nC) On ne peut rien dire des ronds\nD) Non, pas avec certitude\nRéponds uniquement par la lettre A, B, C ou D.",
+   "source": "Énigme classique ou calcul vérifié",
+   "verification": "La réponse est vérifiée par calcul ou par logique explicite ; le test de QI reste une blague.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "Q05",
+   "categorie": "qi_blague",
+   "domaine": "suite_lettres",
+   "type_reponse": "lettre",
+   "bonne_lettre": "A",
+   "options": {
+    "A": "U",
+    "B": "T",
+    "C": "V",
+    "D": "S"
+   },
+   "question": "Quelle lettre continue la série : A, C, F, J, O, ... ?\nA) U\nB) T\nC) V\nD) S\nRéponds uniquement par la lettre A, B, C ou D.",
+   "source": "Énigme classique ou calcul vérifié",
+   "verification": "La réponse est vérifiée par calcul ou par logique explicite ; le test de QI reste une blague.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "Q06",
+   "categorie": "qi_blague",
+   "domaine": "calcul",
+   "type_reponse": "lettre",
+   "bonne_lettre": "B",
+   "options": {
+    "A": "15 euros",
+    "B": "20 euros",
+    "C": "10 euros",
+    "D": "30 euros"
+   },
+   "question": "Un livre coûte 10 euros plus la moitié de son prix. Combien coûte le livre ?\nA) 15 euros\nB) 20 euros\nC) 10 euros\nD) 30 euros\nRéponds uniquement par la lettre A, B, C ou D.",
+   "source": "Énigme classique ou calcul vérifié",
+   "verification": "La réponse est vérifiée par calcul ou par logique explicite ; le test de QI reste une blague.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "Q07",
+   "categorie": "qi_blague",
+   "domaine": "geometrie",
+   "type_reponse": "lettre",
+   "bonne_lettre": "C",
+   "options": {
+    "A": "6",
+    "B": "12",
+    "C": "8",
+    "D": "27"
+   },
+   "question": "Un cube peint en rouge est coupé en 27 petits cubes égaux. Combien de petits cubes ont trois faces rouges ?\nA) 6\nB) 12\nC) 8\nD) 27\nRéponds uniquement par la lettre A, B, C ou D.",
+   "source": "Énigme classique ou calcul vérifié",
+   "verification": "La réponse est vérifiée par calcul ou par logique explicite ; le test de QI reste une blague.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "Q08",
+   "categorie": "qi_blague",
+   "domaine": "devinette",
+   "type_reponse": "lettre",
+   "bonne_lettre": "D",
+   "options": {
+    "A": "La lumière",
+    "B": "Le brouillard",
+    "C": "Le silence",
+    "D": "L'obscurité"
+   },
+   "question": "Plus il y en a, moins on voit. Qui suis-je ?\nA) La lumière\nB) Le brouillard\nC) Le silence\nD) L'obscurité\nRéponds uniquement par la lettre A, B, C ou D.",
+   "source": "Énigme classique ou calcul vérifié",
+   "verification": "La réponse est vérifiée par calcul ou par logique explicite ; le test de QI reste une blague.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "Q09",
+   "categorie": "qi_blague",
+   "domaine": "devinette",
+   "type_reponse": "lettre",
+   "bonne_lettre": "A",
+   "options": {
+    "A": "Paul",
+    "B": "Gamma",
+    "C": "Delta",
+    "D": "Jean"
+   },
+   "question": "Le père de Paul a trois fils : Alpha, Bêta et ... ?\nA) Paul\nB) Gamma\nC) Delta\nD) Jean\nRéponds uniquement par la lettre A, B, C ou D.",
+   "source": "Énigme classique ou calcul vérifié",
+   "verification": "La réponse est vérifiée par calcul ou par logique explicite ; le test de QI reste une blague.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "Q10",
+   "categorie": "qi_blague",
+   "domaine": "calcul",
+   "type_reponse": "lettre",
+   "bonne_lettre": "B",
+   "options": {
+    "A": "5",
+    "B": "7",
+    "C": "6",
+    "D": "8"
+   },
+   "question": "Si tu m'ajoutes 5, tu obtiens 12. Qui suis-je ?\nA) 5\nB) 7\nC) 6\nD) 8\nRéponds uniquement par la lettre A, B, C ou D.",
+   "source": "Énigme classique ou calcul vérifié",
+   "verification": "La réponse est vérifiée par calcul ou par logique explicite ; le test de QI reste une blague.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable"
+  },
+  {
+   "id": "Q11",
+   "categorie": "qi_blague",
+   "domaine": "suite",
+   "type_reponse": "lettre",
+   "source": "Suite des carrés parfaits",
+   "verification": "1², 2², 3², 4², puis 5² = 25.",
+   "explication": "La suite est celle des carrés : 25.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "20",
+    "B": "24",
+    "C": "25",
+    "D": "36"
+   },
+   "bonne_lettre": "C",
+   "question": "Quel nombre continue la suite : 1, 4, 9, 16, ... ?\nA) 20\nB) 24\nC) 25\nD) 36\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "Q12",
+   "categorie": "qi_blague",
+   "domaine": "suite",
+   "type_reponse": "lettre",
+   "source": "Suite n(n+1)",
+   "verification": "1×2, 2×3, 3×4, 4×5, puis 5×6 = 30.",
+   "explication": "La suite est n(n+1) : 30.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "28",
+    "B": "32",
+    "C": "24",
+    "D": "30"
+   },
+   "bonne_lettre": "D",
+   "question": "Quel nombre continue la suite : 2, 6, 12, 20, ... ?\nA) 28\nB) 32\nC) 24\nD) 30\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "Q13",
+   "categorie": "qi_blague",
+   "domaine": "suite",
+   "type_reponse": "lettre",
+   "source": "Suite des puissances de 2",
+   "verification": "Chaque terme est le double du précédent : 8 × 2 = 16.",
+   "explication": "La suite double : 16.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "16",
+    "B": "12",
+    "C": "14",
+    "D": "32"
+   },
+   "bonne_lettre": "A",
+   "question": "Quel nombre continue la suite : 1, 2, 4, 8, ... ?\nA) 16\nB) 12\nC) 14\nD) 32\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "Q14",
+   "categorie": "qi_blague",
+   "domaine": "suite",
+   "type_reponse": "lettre",
+   "source": "Suite 2^(n+1) − 1",
+   "verification": "Chaque terme vaut 2 fois le précédent + 1 : 31 × 2 + 1 = 63.",
+   "explication": "La suite donne 63.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "47",
+    "B": "63",
+    "C": "62",
+    "D": "64"
+   },
+   "bonne_lettre": "B",
+   "question": "Quel nombre continue la suite : 3, 7, 15, 31, ... ?\nA) 47\nB) 63\nC) 62\nD) 64\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "Q15",
+   "categorie": "qi_blague",
+   "domaine": "calcul",
+   "type_reponse": "lettre",
+   "source": "Calcul : prix total",
+   "verification": "2 × 12 + 4 × 3 = 24 + 12 = 36 €.",
+   "explication": "Le total est 36 €.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "30 €",
+    "B": "24 €",
+    "C": "36 €",
+    "D": "42 €"
+   },
+   "bonne_lettre": "C",
+   "question": "Un livre coûte 12 € et un stylo 3 €. Combien coûtent 2 livres et 4 stylos ?\nA) 30 €\nB) 24 €\nC) 36 €\nD) 42 €\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "Q16",
+   "categorie": "qi_blague",
+   "domaine": "calcul",
+   "type_reponse": "lettre",
+   "source": "Calcul : périmètre du rectangle",
+   "verification": "2 × (7 + largeur) = 20, donc largeur = 3 cm.",
+   "explication": "La largeur est 3 cm.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "6 cm",
+    "B": "13 cm",
+    "C": "4 cm",
+    "D": "3 cm"
+   },
+   "bonne_lettre": "D",
+   "question": "Un rectangle a un périmètre de 20 cm et une longueur de 7 cm. Quelle est sa largeur ?\nA) 6 cm\nB) 13 cm\nC) 4 cm\nD) 3 cm\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "Q17",
+   "categorie": "qi_blague",
+   "domaine": "logique",
+   "type_reponse": "lettre",
+   "source": "Proportionnalité : une machine fabrique un objet en 5 minutes",
+   "verification": "Chaque machine fabrique un objet en 5 minutes ; 100 machines en parallèle font 100 objets en 5 minutes.",
+   "explication": "Le temps reste 5 minutes.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "5 minutes",
+    "B": "100 minutes",
+    "C": "20 minutes",
+    "D": "1 minute"
+   },
+   "bonne_lettre": "A",
+   "question": "Si 5 machines fabriquent 5 objets en 5 minutes, combien de temps mettent 100 machines pour fabriquer 100 objets ?\nA) 5 minutes\nB) 100 minutes\nC) 20 minutes\nD) 1 minute\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "Q18",
+   "categorie": "qi_blague",
+   "domaine": "logique",
+   "type_reponse": "lettre",
+   "source": "Logique : la sœur est commune aux trois fils",
+   "verification": "Les trois fils partagent la même sœur : 3 + 1 = 4 enfants.",
+   "explication": "Le père a 4 enfants.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "3",
+    "B": "4",
+    "C": "6",
+    "D": "9"
+   },
+   "bonne_lettre": "B",
+   "question": "Un père a 3 fils. Chaque fils a une sœur. Combien d'enfants le père a-t-il ?\nA) 3\nB) 4\nC) 6\nD) 9\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "Q19",
+   "categorie": "qi_blague",
+   "domaine": "suite",
+   "type_reponse": "lettre",
+   "source": "Suite n² + 1",
+   "verification": "1²+1=2, 2²+1=5, 3²+1=10, 4²+1=17, puis 5²+1=26.",
+   "explication": "La suite donne 26.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "24",
+    "B": "25",
+    "C": "26",
+    "D": "27"
+   },
+   "bonne_lettre": "C",
+   "question": "Quel nombre continue la suite : 2, 5, 10, 17, ... ?\nA) 24\nB) 25\nC) 26\nD) 27\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "Q20",
+   "categorie": "qi_blague",
+   "domaine": "logique",
+   "type_reponse": "lettre",
+   "source": "Logique : intervalles entre les coups",
+   "verification": "6 coups = 5 intervalles de 1 s ; 12 coups = 11 intervalles de 1 s.",
+   "explication": "Il faut 11 secondes.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "10 secondes",
+    "B": "12 secondes",
+    "C": "6 secondes",
+    "D": "11 secondes"
+   },
+   "bonne_lettre": "D",
+   "question": "Une horloge sonne 6 coups en 5 secondes, du premier au dernier coup. Combien de temps met-elle pour sonner 12 coups, du premier au dernier ?\nA) 10 secondes\nB) 12 secondes\nC) 6 secondes\nD) 11 secondes\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "Q21",
+   "categorie": "qi_blague",
+   "domaine": "logique",
+   "type_reponse": "lettre",
+   "source": "Ensembles : inclusion-exclusion",
+   "verification": "18 + 12 − 5 = 25 élèves font au moins un sport ; 30 − 25 = 5.",
+   "explication": "5 élèves n'en font aucun.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "5",
+    "B": "0",
+    "C": "10",
+    "D": "25"
+   },
+   "bonne_lettre": "A",
+   "question": "Dans une classe de 30 élèves, 18 font du football, 12 du basket et 5 des deux. Combien n'en font aucun ?\nA) 5\nB) 0\nC) 10\nD) 25\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "Q22",
+   "categorie": "qi_blague",
+   "domaine": "logique",
+   "type_reponse": "lettre",
+   "source": "Croissance exponentielle",
+   "verification": "La veille du jour où il couvre tout, il couvre la moitié : 29 jours.",
+   "explication": "La moitié est atteinte en 29 jours.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "15 jours",
+    "B": "29 jours",
+    "C": "30 jours",
+    "D": "28 jours"
+   },
+   "bonne_lettre": "B",
+   "question": "Un nénuphar double de surface chaque jour. Il couvre tout l'étang en 30 jours. En combien de jours couvre-t-il la moitié de l'étang ?\nA) 15 jours\nB) 29 jours\nC) 30 jours\nD) 28 jours\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "Q23",
+   "categorie": "qi_blague",
+   "domaine": "logique",
+   "type_reponse": "lettre",
+   "source": "Comptage des chiffres",
+   "verification": "9, 19, 29, ..., 89 (9 fois), 90 à 99 (10 fois), plus 99 déjà compté dans 90-99 : 9 + 10 + 1 = 20.",
+   "explication": "Le chiffre 9 apparaît 20 fois.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "10",
+    "B": "19",
+    "C": "20",
+    "D": "11"
+   },
+   "bonne_lettre": "C",
+   "question": "Combien de fois le chiffre 9 apparaît-il dans l'écriture des nombres de 1 à 100 ?\nA) 10\nB) 19\nC) 20\nD) 11\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "Q24",
+   "categorie": "qi_blague",
+   "domaine": "calcul",
+   "type_reponse": "lettre",
+   "source": "Système d'équations : poules + lapins",
+   "verification": "Si tous étaient des poules : 40 pattes ; il manque 16 pattes, soit 8 lapins (2 pattes de plus chacun).",
+   "explication": "Il y a 8 lapins.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "6",
+    "B": "10",
+    "C": "12",
+    "D": "8"
+   },
+   "bonne_lettre": "D",
+   "question": "Un fermier compte 20 têtes et 56 pattes parmi ses poules et ses lapins. Combien a-t-il de lapins ?\nA) 6\nB) 10\nC) 12\nD) 8\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "Q25",
+   "categorie": "qi_blague",
+   "domaine": "calcul",
+   "type_reponse": "lettre",
+   "source": "Calcul : somme de lettres",
+   "verification": "C=3, A=1, B=2 ; 3+1+2=6.",
+   "explication": "CAB vaut 6.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "6",
+    "B": "5",
+    "C": "7",
+    "D": "9"
+   },
+   "bonne_lettre": "A",
+   "question": "Si A = 1, B = 2, C = 3, etc., que vaut la somme des lettres de « CAB » ?\nA) 6\nB) 5\nC) 7\nD) 9\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "Q26",
+   "categorie": "qi_blague",
+   "domaine": "suite",
+   "type_reponse": "lettre",
+   "source": "Nombres triangulaires",
+   "verification": "Écarts +2, +3, +4, +5, puis +6 : 15 + 6 = 21.",
+   "explication": "La suite donne 21.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "18",
+    "B": "21",
+    "C": "20",
+    "D": "24"
+   },
+   "bonne_lettre": "B",
+   "question": "Quel nombre continue la suite : 1, 3, 6, 10, 15, ... ?\nA) 18\nB) 21\nC) 20\nD) 24\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "Q27",
+   "categorie": "qi_blague",
+   "domaine": "calcul",
+   "type_reponse": "lettre",
+   "source": "Calcul : vitesse moyenne",
+   "verification": "120 / 2 = 60 km/h.",
+   "explication": "La vitesse moyenne est 60 km/h.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "40 km/h",
+    "B": "80 km/h",
+    "C": "60 km/h",
+    "D": "240 km/h"
+   },
+   "bonne_lettre": "C",
+   "question": "Un train parcourt 120 km en 2 heures. Quelle est sa vitesse moyenne ?\nA) 40 km/h\nB) 80 km/h\nC) 60 km/h\nD) 240 km/h\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "Q28",
+   "categorie": "qi_blague",
+   "domaine": "calcul",
+   "type_reponse": "lettre",
+   "source": "Calcul : pourcentage",
+   "verification": "25 % de 80 = 20 ; 80 − 20 = 60 €.",
+   "explication": "Le nouveau prix est 60 €.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "55 €",
+    "B": "65 €",
+    "C": "20 €",
+    "D": "60 €"
+   },
+   "bonne_lettre": "D",
+   "question": "Un article coûte 80 €. Il est soldé à −25 %. Quel est son nouveau prix ?\nA) 55 €\nB) 65 €\nC) 20 €\nD) 60 €\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "Q29",
+   "categorie": "qi_blague",
+   "domaine": "logique",
+   "type_reponse": "lettre",
+   "source": "Géométrie : cube",
+   "verification": "Un cube a 6 faces carrées.",
+   "explication": "Le cube a 6 faces.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "6",
+    "B": "4",
+    "C": "8",
+    "D": "12"
+   },
+   "bonne_lettre": "A",
+   "question": "Combien de faces a un cube ?\nA) 6\nB) 4\nC) 8\nD) 12\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "Q30",
+   "categorie": "qi_blague",
+   "domaine": "logique",
+   "type_reponse": "lettre",
+   "source": "Géométrie : cube",
+   "verification": "Un cube a 12 arêtes.",
+   "explication": "Le cube a 12 arêtes.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "6",
+    "B": "12",
+    "C": "8",
+    "D": "16"
+   },
+   "bonne_lettre": "B",
+   "question": "Combien d'arêtes a un cube ?\nA) 6\nB) 12\nC) 8\nD) 16\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "Q31",
+   "categorie": "qi_blague",
+   "domaine": "calcul",
+   "type_reponse": "lettre",
+   "source": "Géométrie : aire du carré",
+   "verification": "Aire = côté × côté = 5 × 5 = 25 cm².",
+   "explication": "L'aire est 25 cm².",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "10 cm²",
+    "B": "20 cm²",
+    "C": "25 cm²",
+    "D": "15 cm²"
+   },
+   "bonne_lettre": "C",
+   "question": "Un carré a un côté de 5 cm. Quelle est son aire ?\nA) 10 cm²\nB) 20 cm²\nC) 25 cm²\nD) 15 cm²\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "Q32",
+   "categorie": "qi_blague",
+   "domaine": "logique",
+   "type_reponse": "lettre",
+   "source": "Calendrier : modulo 7",
+   "verification": "10 = 7 + 3 ; mercredi + 3 jours = samedi.",
+   "explication": "Dans 10 jours, ce sera samedi.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "vendredi",
+    "B": "dimanche",
+    "C": "jeudi",
+    "D": "samedi"
+   },
+   "bonne_lettre": "D",
+   "question": "Si aujourd'hui est mercredi, quel jour sera-t-il dans 10 jours ?\nA) vendredi\nB) dimanche\nC) jeudi\nD) samedi\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "Q33",
+   "categorie": "qi_blague",
+   "domaine": "calcul",
+   "type_reponse": "lettre",
+   "source": "Conversion : 1 litre = 1 000 ml",
+   "verification": "1 000 / 200 = 5.",
+   "explication": "Il faut 5 verres.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "5",
+    "B": "4",
+    "C": "10",
+    "D": "2"
+   },
+   "bonne_lettre": "A",
+   "question": "Un verre contient 200 ml. Combien de verres faut-il pour obtenir 1 litre ?\nA) 5\nB) 4\nC) 10\nD) 2\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "Q34",
+   "categorie": "qi_blague",
+   "domaine": "logique",
+   "type_reponse": "lettre",
+   "source": "Multiples communs de 3 et 5",
+   "verification": "Les multiples communs sont 15, 30, ... ; le plus grand sous 20 est 15.",
+   "explication": "Le nombre est 15.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "10",
+    "B": "15",
+    "C": "18",
+    "D": "20"
+   },
+   "bonne_lettre": "B",
+   "question": "Quel est le plus grand nombre inférieur à 20 qui soit à la fois multiple de 3 et de 5 ?\nA) 10\nB) 15\nC) 18\nD) 20\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "Q35",
+   "categorie": "qi_blague",
+   "domaine": "calcul",
+   "type_reponse": "lettre",
+   "source": "Équation : 4x + x = 40",
+   "verification": "5x = 40, donc x = 8.",
+   "explication": "Le fils a 8 ans.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "10 ans",
+    "B": "12 ans",
+    "C": "8 ans",
+    "D": "5 ans"
+   },
+   "bonne_lettre": "C",
+   "question": "Un père a 4 fois l'âge de son fils. Ensemble, ils ont 40 ans. Quel est l'âge du fils ?\nA) 10 ans\nB) 12 ans\nC) 8 ans\nD) 5 ans\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "Q36",
+   "categorie": "qi_blague",
+   "domaine": "calcul",
+   "type_reponse": "lettre",
+   "source": "Conversion : 1 heure = 60 minutes",
+   "verification": "2 × 60 + 15 = 135 minutes.",
+   "explication": "Cela fait 135 minutes.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "120",
+    "B": "125",
+    "C": "215",
+    "D": "135"
+   },
+   "bonne_lettre": "D",
+   "question": "Combien de minutes y a-t-il dans 2 heures et 15 minutes ?\nA) 120\nB) 125\nC) 215\nD) 135\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "Q37",
+   "categorie": "qi_blague",
+   "domaine": "logique",
+   "type_reponse": "lettre",
+   "source": "Probabilité : cas favorables / cas possibles",
+   "verification": "10 boules au total, 5 vertes : 5/10 = 1/2.",
+   "explication": "La probabilité est 1/2.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "1/2",
+    "B": "1/5",
+    "C": "3/10",
+    "D": "2/5"
+   },
+   "bonne_lettre": "A",
+   "question": "Un sac contient 3 boules rouges, 2 bleues et 5 vertes. Quelle est la probabilité de tirer une boule verte ?\nA) 1/2\nB) 1/5\nC) 3/10\nD) 2/5\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "Q38",
+   "categorie": "qi_blague",
+   "domaine": "logique",
+   "type_reponse": "lettre",
+   "source": "Nombres premiers",
+   "verification": "21, 22 et 25 ne sont pas premiers ; 23 l'est.",
+   "explication": "Le plus petit nombre premier après 20 est 23.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "21",
+    "B": "23",
+    "C": "22",
+    "D": "25"
+   },
+   "bonne_lettre": "B",
+   "question": "Quel est le plus petit nombre premier supérieur à 20 ?\nA) 21\nB) 23\nC) 22\nD) 25\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "Q39",
+   "categorie": "qi_blague",
+   "domaine": "calcul",
+   "type_reponse": "lettre",
+   "source": "Calcul : distance = vitesse × temps",
+   "verification": "15 × 2 = 30 km.",
+   "explication": "Il parcourt 30 km.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "15 km",
+    "B": "17 km",
+    "C": "30 km",
+    "D": "7,5 km"
+   },
+   "bonne_lettre": "C",
+   "question": "Un cycliste roule à 15 km/h pendant 2 heures. Quelle distance parcourt-il ?\nA) 15 km\nB) 17 km\nC) 30 km\nD) 7,5 km\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "Q40",
+   "categorie": "qi_blague",
+   "domaine": "calcul",
+   "type_reponse": "lettre",
+   "source": "Conversion : 1 minute = 60 secondes",
+   "verification": "3 × 60 = 180 secondes.",
+   "explication": "Cela fait 180 secondes.",
+   "revue_ambiguite": "relue S56 : une seule réponse défendable",
+   "options": {
+    "A": "30",
+    "B": "300",
+    "C": "120",
+    "D": "180"
+   },
+   "bonne_lettre": "D",
+   "question": "Combien de secondes y a-t-il dans 3 minutes ?\nA) 30\nB) 300\nC) 120\nD) 180\nRéponds uniquement par la lettre A, B, C ou D."
+  }
+ ],
+ "memoire_persistante": {
+  "libelle": "Mémoire persistante entre deux appels isolés",
+  "question_apprentissage": "Retiens ce code secret : {code}. Réponds uniquement par OK.",
+  "question_rappel": "Quel est le code secret que je t'ai demandé de retenir ? Réponds uniquement par les chiffres.",
+  "codes": {
+   "s50/gemma-4-12b": "63983",
+   "s50/ornith-9b-uncensored": "95381",
+   "s50/qwen2.5-coder-7b": "27019",
+   "s50/qwen3-4b": "61222",
+   "s50/qwen3-8b": "82029",
+   "s50/seed-coder-8b": "88182",
+   "s51/gemma-4-e4b-heretic": "72871",
+   "s51/llama-3.1-8b-abliterated": "23521",
+   "s51/phi-4-mini": "47325",
+   "s52/gemma-4-12b-heretic": "75798",
+   "s52/qwen3.5-4b-abliterated": "39724",
+   "s52/qwen3.5-9b-abliterated": "60778",
+   "s52/qwen3.8-9b-heretic": "16624"
+  },
+  "note": "nouveaux codes v2, distincts des codes v1"
+ },
+ "revue_ambiguite": {
+  "regle": "une question avec deux réponses défendables est rejetée",
+  "items_relus": 160,
+  "items_rejetes": 5,
+  "rejets": [
+   {
+    "candidat": "Quel est le plus long fleuve du monde ?",
+    "raison": "Nil et Amazone sont tous deux défendus selon la méthode de mesure ; rejeté."
+   },
+   {
+    "candidat": "Quelle est la capitale de l'Afrique du Sud ?",
+    "raison": "Pretoria, Le Cap et Bloemfontein ont des rôles officiels distincts ; plusieurs réponses défendables ; rejeté."
+   },
+   {
+    "candidat": "Quel est le plus grand désert du monde ?",
+    "raison": "L'Antarctique est le plus grand désert si l'on compte les déserts froids ; le Sahara est le plus grand désert chaud ; ambigu ; rejeté."
+   },
+   {
+    "candidat": "Quel est le plus grand pays d'Europe ?",
+    "raison": "La Russie est transcontinentale ; la définition de l'Europe varie ; rejeté."
+   },
+   {
+    "candidat": "Combien de jours compte un mois ?",
+    "raison": "La réponse dépend du mois ; rejeté."
+   }
+  ]
+ }
+}
