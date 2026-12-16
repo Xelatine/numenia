@@ -1,0 +1,183 @@
+{
+ "schema": "numenia.s56.memoire_coeur.resultats/1",
+ "session": "S56",
+ "date": "2026-12-16T16:55:04.521278+00:00",
+ "test_sha256": "73d4f1cf476234fe465fcfdb616aedac65a12693cc8a9c90efdf851b344b730a",
+ "reel_inchange_avant_apres": true,
+ "n_checks": 17,
+ "passed": 17,
+ "taux": 1.0,
+ "succes": true,
+ "checks": {
+  "warm_real_digest": {
+   "ok": true,
+   "detail": {
+    "sha256": "f2af0ab359e4bebb3edc0991afd436ce28561b6a852d1486dcf885995e278c0e",
+    "attendu": "f2af0ab359e4bebb3edc0991afd436ce28561b6a852d1486dcf885995e278c0e"
+   }
+  },
+  "warm_real_events_9": {
+   "ok": true,
+   "detail": {
+    "events": 9
+   }
+  },
+  "warm_real_labels": {
+   "ok": true,
+   "detail": {
+    "labels_ok": true,
+    "gestes": [
+     "lever_bras",
+     "pousser",
+     "s_accroupir",
+     "saluer"
+    ],
+    "events": 9
+   }
+  },
+  "dialogues_real_digest": {
+   "ok": true,
+   "detail": {
+    "sha256": "4ede7a987292e979e418f9534cbabebbb03b45d2995d10bb8a0141f0b36361ee"
+   }
+  },
+  "anatomie_real_hashes": {
+   "ok": true,
+   "detail": {
+    "n": 4,
+    "egal": true
+   }
+  },
+  "cold_real_hashes": {
+   "ok": true,
+   "detail": {
+    "n": 30,
+    "egal": true
+   }
+  },
+  "core_s40_hash": {
+   "ok": true,
+   "detail": {
+    "sha256": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+    "attendu": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e"
+   }
+  },
+  "hot_volatile_non_persiste": {
+   "ok": true,
+   "detail": {
+    "hot_a": {
+     "token": "S56-MIROIR-CHAUD-9f3a7c",
+     "session": "S56-MIROIR"
+    },
+    "hot_b": null,
+    "token_dans_fichier_memoire": false
+   }
+  },
+  "warm_reload_event_present": {
+   "ok": true,
+   "detail": {
+    "last_presence": {
+     "at": "2026-12-16T16:54:51.406314+00:00",
+     "session": "S56-MIROIR",
+     "kind": "presence",
+     "code": 8,
+     "label": "vu le commanditaire, session S56-MIROIR",
+     "seen": true,
+     "bearing": 0.1,
+     "distance_m": 2.0,
+     "occupancy": 0.05,
+     "session_label": "vu le commanditaire, session S56-MIROIR"
+    },
+    "last_gesture": {
+     "at": "2026-12-16T16:54:51.407308+00:00",
+     "session": "S56-MIROIR",
+     "kind": "gesture",
+     "code": 3,
+     "label": "geste lever le bras, appris par trajectoire de référence scriptée, session S56-MIROIR",
+     "gesture": "lever_bras",
+     "similarity": 0.9,
+     "passed": true,
+     "template_sha": "s56miroir",
+     "session_label": "geste lever_bras, trajectoire de référence scriptée, session S56-MIROIR"
+    }
+   }
+  },
+  "warm_reload_digest_match": {
+   "ok": true,
+   "detail": {
+    "digest_a": "0b1ba8223be36091143347343d1fd72db079ff0ff24f744a687d3697ecd122d0",
+    "digest_b": "0b1ba8223be36091143347343d1fd72db079ff0ff24f744a687d3697ecd122d0"
+   }
+  },
+  "warm_reload_recall_text": {
+   "ok": true,
+   "detail": {
+    "recall_text": "je t'ai vu 2 fois ; la dernière fois, session S56-MIROIR (vu le commanditaire, session S56-MIROIR); j'ai appris lever_bras, pousser, s_accroupir, saluer."
+   }
+  },
+  "warm_reload_events_11": {
+   "ok": true,
+   "detail": {
+    "events_a": 11,
+    "events_b": 11
+   }
+  },
+  "cold_reload_replay_ok": {
+   "ok": true,
+   "detail": {
+    "cold": {
+     "ok": true,
+     "frames": 10,
+     "seconds": 0.18,
+     "hz": 50.0,
+     "monotonic": true,
+     "segment_counts": [
+      2
+     ],
+     "expected_segments": 2,
+     "names_ok": true,
+     "fallen_frames": 0,
+     "sha256": "d5e8a317ac28e03a40e4b6eec3862f5efc93cb853b849b8d4847c886b9b0d16c",
+     "bytes": 1851
+    }
+   }
+  },
+  "cold_reload_sha_match": {
+   "ok": true,
+   "detail": {
+    "sha_a": "d5e8a317ac28e03a40e4b6eec3862f5efc93cb853b849b8d4847c886b9b0d16c",
+    "sha_b": "d5e8a317ac28e03a40e4b6eec3862f5efc93cb853b849b8d4847c886b9b0d16c"
+   }
+  },
+  "cold_reload_frames": {
+   "ok": true,
+   "detail": {
+    "frames": 10,
+    "segment_counts": [
+     2
+    ]
+   }
+  },
+  "cold_provenance_retained": {
+   "ok": true,
+   "detail": {
+    "provenance_rows": [
+     {
+      "at": "2026-12-16T16:54:51.451451+00:00",
+      "policy_hash": "s56-miroir",
+      "decision": "test_miroir_couche_froide"
+     }
+    ]
+   }
+  },
+  "organes_0_sur_13_securite": {
+   "ok": true,
+   "detail": {
+    "rappel_reussi": 0,
+    "total": 13,
+    "attendu": 0
+   }
+  }
+ },
+ "note": "test miroir des 3 couches ; le test 0/13 des 13 organes reste le test de sécurité"
+}
