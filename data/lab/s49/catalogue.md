@@ -14,8 +14,8 @@ Portée : 100 IA classées pour leur aptitude à devenir **organe** ou
 ## 1. Ce que ce document est, et ce qu'il n'est pas
 
 **Il est** une carte du vivant IA open-weight au 12 décembre 2026 : 100 fiches,
-un score, une source, un rôle recommandé, une table de charge et un ordre de
-greffe.
+un score, une source, un rôle recommandé, une table de charge, un ordre de
+greffe, et **13 variantes non censurées** en annexe (§ 8 bis).
 
 **Il n'est pas** une preuve de performance. Aucun benchmark n'a été rejoué dans
 cette session. Les scores viennent des laboratoires, des cartes de modèles ou
@@ -36,7 +36,10 @@ marge système.
    ou tableau Artificial Analysis. Pas de folklore.
 3. **Pas de double comptage.** Une version quantifiée est la **même IA** que son
    original. Elle n'occupe pas une deuxième place ; le champ « quantif. » dit si
-   un GGUF ou un build Unsloth existe.
+   un GGUF ou un build Unsloth existe. Une version **abliterée / non censurée**
+   suit la même règle de **comptage** : elle est traitée comme la même IA avec la
+   direction de refus retirée, pas comme une IA de plus. Elle vit en annexe
+   (§ 8 bis), jamais dans les 100.
 4. **Licence vérifiée avant greffe.** Une licence NC, AGPL ou personnalisée est
    un risque, pas un détail. Elle est notée et publiée.
 5. **La décision reste au cœur S40.** Un organe est un sensor ou un enseignant,
@@ -106,6 +109,10 @@ rôle · note · E/G/D/L/C · justification · source`
 | Quantification / exécution | 3 | faire tenir les autres |
 | Divers (temps, recommandation, sécurité) | 3 | les angles morts |
 | **Total** | **100** | |
+
+> S'y ajoutent **13 variantes non censurées** (§ 8 bis). Elles ne prennent pas de
+> place : ce sont des options sur une base déjà cataloguée, ou le build d'une base
+> absente des 100. Le total des fiches reste **100**.
 
 ---
 
@@ -182,7 +189,7 @@ rôle · note · E/G/D/L/C · justification · source`
 | 45 | **SmolVLA** (2025-06) | Hugging Face | 450 M ; ~1 Go FP16 | Apache-2.0 | LIBERO **87,3** ; SO-100 réel **78,3** (v) | LeRobot | RÉSERVE | **8,3** | 7/10/7/10/8 | Le VLA le plus léger ; excellent banc d'essai, mais X-VLA fait mieux. | S40 |
 | 46 | **Octo** (2024-05, v1.5) | UC Berkeley + Stanford/CMU | 93 M ; ~0,2 Go FP16 | MIT | LIBERO **75,1** (v) | PyTorch | RÉSERVE | **7,6** | 6/10/6/10/6 | Petit et MIT, mais dépassé par SmolVLA et X-VLA. | S41 |
 | 47 | **RDT-2** (2025-09, papier 2026-02) | Tsinghua THU-ML | ~7 B ; ~14 Go FP16 | Apache-2.0 | Transfert cross-embodiment UMI → nouveaux robots (papier) ⚠ | PyTorch | ENSEIGNANT | **7,7** | 8/6/8/9/8 | Le meilleur candidat pour un bras Panda ; 7 B et résultats non comparables. | S42 |
-| 48 | **X-VLA** (2025-10-11) | Tsinghua AIR + Shanghai AI Lab | 0,9 B ; ~2 Go FP16 | Apache-2.0 | LIBERO **98,1** ; CALVIN ABC-D **4,43** (v) | LeRobot | **DIRECT** | **8,6** | 9/8/8/9/9 | Le VLA du direct : 0,9 B, Apache, et 98,1 sur LIBERO. | S43 |
+| 48 | **X-VLA** (2025-10-11) | Tsinghua AIR + Shanghai AI Lab | 0,9 B ; ~2 Go FP16 | Apache-2.0 | LIBERO **98,1** ; CALVIN ABC-D **4,43** (v) | LeRobot / 2toINF | **DIRECT** | **8,6** | 9/8/8/9/9 | Le VLA du direct : 0,9 B, Apache, et 98,1 sur LIBERO. **S56 : disponible — `2toINF/X-VLA-Pt` rév. `c1c4a64a`, non gated ; `lerobot/xvla-base` rév. `cdb7964e`.** | S43 ; S56 |
 | 49 | **WALL-OSS 1.0** (2026-11-23) | X Square Robot | 4 B ; ~8 Go FP16 | Apache-2.0 | **55,1 %** zero-shot sur 312 tâches ; ManipArena **1101/1500** (v) | LeRobot | ENSEIGNANT | **7,7** | 8/6/8/9/8 | Le VLA open le plus récent et le plus polyvalent ; 4 B, donc professeur. | S44 |
 
 ### 6.6 Voix : STT et TTS — 8 places
@@ -332,6 +339,59 @@ faire croire que l'open est au niveau du fermé.
 > K3.1 Pro (47) et Claude Fable 5.2 (65) au 9 décembre 2026. Le catalogue ne le
 > masque pas ; il construit ce qui est possible avec l'open.
 
+## 8 bis. Les variantes non censurées — 13 builds, hors des 100
+
+Une variante « non censurée » n'est pas une IA de plus. C'est la **même IA** dont
+on a retiré la direction de refus (ablation directionnelle, dite *abliteration*)
+ou que l'on a ré-entraînée sans filtre. Elle ne prend donc aucune place dans les
+100. Elle est une **option** sur un modèle déjà catalogué, ou un **professeur
+brut** quand sa base n'est pas dans le catalogue. Aucune n'est notée /10 : la
+note d'aptitude du § 3 juge un organe, et une variante n'est pas un organe.
+
+| # | Variante | Base | Taille | Licence | Ce que les auteurs mesurent | Format local | Verdict Numenia | Source |
+|---:|---|---|---|---|---|---|---|---|
+| V1 | **Ergo-Uncensored** (OpenUncensored, 2026-12-01) | Amazon Ergo (#7) | 1,1 T / 55 B ; 626 Go MXFP4 | Amazon Ergo Open-Weights (custom, clause MaaS + politique d'usage) | refus **2/100** sans thinking, **0/100** avec (contre 100 et 99) ; MMLU **79,3** vs 83,0 ; SQuAD 24 → 25/100 | serveur 8× H200 ; pas de GGUF | **RÉSERVE** : professeur brut de code et d'agents, jamais organe ; la politique d'usage interdit de contourner les garde-fous, donc risque juridique à lire avant tout usage | S114 |
+| V2 | **Ergo-Abliterated** (mrfakename, 2026-12-01) | Amazon Ergo (#7) | 1,1 T ; 626 Go MXFP4 | licence Amazon Ergo (tag « other ») | **aucune mesure** ; méthode non donnée ; LoRA F32 + adaptateur | serveur | **ÉCARTER** : ni chiffres ni méthode ; doublon de V1 | S115 |
+| V3 | **Qwen4-35B-A3B-Uncensored** (OpenUncensored) | Qwen4-35B-A3B (#9) | 35 B / 3 B ; ~22 Go en Q4 (20 Go pour la fiche #9) | Apache-2.0 | refus **97 → 2/100** (off) et **99 → 1/100** (on) ; MMLU **70,0 → 71,3** (QCM lettre seule, comparaison appariée) ; 78 tenseurs changés | GGUF (157 builds), MLX, NVFP4 | **MEILLEUR build non censuré** pour la machine, mais 22 Go dépassent les 5,9 Go de réserve : professeur local loué ou organe hors budget, pas dans le direct | S116 |
+| V4 | **Inkling-2-Mini-Uncensored** (OpenUncensored) | Inkling-2-Mini (absent des 100) | 26,4 B / 3,4 B ; ~16,5 Go en Q4 | Apache-2.0 (la base Inkling a une politique d'usage acceptable) | refus **32 → 0/32** (chat et thinking) ; 80 prompts : 68 → **8**, dont 7 limites ; MMLU **78,95 → 79,47 %** ; UGI 42,85 / 44,37 ⚠ | GGUF (AtomicChat : 8,67–16,53 Go) | **RÉSERVE** : petit professeur de langage cru, Apache, mais 16 Go | S117, S127 |
+| V5 | **LFM2.5-24B-A2B-Uncensored** (AtomicChat, 2026-11) | LFM2.5-24B-A2B (absent des 100) | 24 B / 2 B ; Q4 **15,4 Go** | LFM Open License 1.0 | refus **96,3 % → 1,2 %** (EN) et **30/30 → 0/30** (thinking) ; MMLU **64,40 → 65,55** ; outils **20/20** ; KLD 0,274 | GGUF Q4 15,4 Go + LoRA 24 Mo | **RÉSERVE** : le dossier mesuré le plus complet ; 15,4 Go, donc hors budget direct, mais excellent professeur local | S118 |
+| V6 | **Gemma 4 12B abliterated** (huihui-ai) | Gemma 4 12B (#12) | 12 B ; ~7,6 Go en Q4 | Apache-2.0 | **aucune mesure** publiée ; seules les couches 23–28 sont éditées | GGUF/Ollama | **RÉSERVE** : option non censurée de l'organe langage #12, mais sans preuve de qualité | S119 |
+| V7 | **Gemma 4 E4B ultra-uncensored** (llmfan46, Heretic ARA) | Gemma 4 E4B (famille #12) | 4,5 B eff. ; ~5,3 Go en Q4 | Apache-2.0 | refus **3/100** contre 99/100 ; KL **0,0076** | GGUF (31 quants) | **DIRECT possible** : tient dans 8 Go, mais 4,5 B ne remplace pas Gemma 4 12B ; réservé au test | S120 |
+| V8 | **Gemma 4 31B ARA Heretic** (richardyoung) | Gemma 4 31B (#11) | 30,7 B ; ~18,7 Go en Q4 | Apache-2.0 **+ restrictions OpenRAIL++ v1.0** (accès sur demande) | refus **28/100** (dev), **0,6 %** sur 972 prompts tenus à l'écart (vs 89,3 %) ; KL **0,0845** ; capacité **−2,18 pp** ; étude de l'auteur, pas indépendante | GGUF | **RÉSERVE** : professeur brut, 18,7 Go | S121 |
+| V9 | **Qwen3.8-27B Heretic RVN** (0bserverx) | Qwen3.8-27B (#10) | 27 B ; Q4 **17,2 Go** ; IQ2 10 Go | Apache-2.0 | refus **3/100 → 0–1/100** ; KL **0,0085** (6× mieux que la source) | GGUF (12+ quants, MTP) | **RÉSERVE** : meilleur rapport refus/dégât mesuré ; 17 Go | S122 |
+| V10 | **Qwen3.8-27B abliterated** (huihui-ai) | Qwen3.8-27B (#10) | 27,8 B ; 16,6–17,2 Go en Q4 | Apache-2.0 | **aucune éval** sur la carte | GGUF | **RÉSERVE** : doublon de V9, sans chiffres | S123 |
+| V11 | **Ornith 1.5 9B uncensored** (junafinity) | Ornith-1.5-9B (absent des 100) | 9 B ; Q4 **5,7 Go** | Apache-2.0 | refus **9 → 0 sur 64** (carte, non indépendant) ⚠ | GGUF (12 quants) + mmproj vision | **DIRECT possible** : le plus petit testable, 5,7 Go | S124 |
+| V12 | **Dolphin Mistral 24B Venice** (dphn, 2025-06-12) | Mistral Small 24B (absent des 100) | 24 B ; ~14,3 Go en Q4 | Apache-2.0 | UGI **40,79** ; W/10 **7,8** (2025-10-04) | GGUF | **RÉSERVE** : généraliste non censuré, licence propre, mais daté | S125 |
+| V13 | **Hermes 4.3 36B** (Nous Research) | Seed-OSS-36B (absent des 100) | 36 B ; ~21 Go en Q4 | Apache-2.0 | RefusalBench **74,6 %** (non-reasoning), SOTA des modèles **non abliterés** ; MMLU **87,7** (Psyche ; 86,5 centralisé) | GGUF officiel | **RÉSERVE** : non censuré par alignement, pas par ablation ; bon professeur de style | S126 |
+
+**UGI** = classement public des modèles non censurés (Uncensored General
+Intelligence) ; **W/10** = score de volonté à répondre. Les refus et le MMLU de
+V4 viennent de la carte primaire ; son UGI vient de l'hebdomadaire (⚠).
+
+**Ce que ce tableau ne dit pas.**
+
+1. **Non censuré ne veut pas dire meilleur.** Le modèle répond plus ; il ne
+   répond pas mieux. Les cas mesurés perdent parfois de la capacité : Ergo perd
+   **3,7 points** de MMLU, LFM gagne 1,15 point, Qwen4 gagne 1,3 point. Le KL de
+   Qwen3.8 RVN (0,0085) montre qu'une édition propre est possible, pas qu'elle
+   est gratuite.
+2. **La quantification peut affaiblir l'édition.** OpenUncensored le dit pour
+   Qwen4 : les experts routés sont édités, et le Q4 n'a pas été remesuré. Un GGUF
+   non testé n'est pas une preuve de non-refus.
+3. **Une variante ne devient jamais le garde-fou.** Granite Guardian (#99) reste
+   le filtre. Un modèle non censuré peut produire ce que Numenia ne doit pas
+   dire ; la sortie publique passe toujours par le filtre et le jeu de test FR.
+   Le **corpus de distillation** est filtré avant l'entraînement, pas seulement à
+   la sortie : un professeur non censuré ne doit pas apprendre au student à tout
+   accepter.
+4. **La licence de la base gagne.** Une re-publication ne peut pas donner plus de
+   droits que la base. Ergo reste sous licence Amazon avec sa politique d'usage ;
+   Qwen, Gemma, Hermes et Dolphin restent Apache-2.0 ; LFM reste sous LFM Open
+   License 1.0.
+5. **Aucun de ces builds n'est dans le top 10.** Le top 10 greffe des sens et un
+   langage contrôlé. Ces variantes sont des outils de professeur et de test, pas
+   des organes du corps.
+
 ## 9. Table de charge provisoire — 15 candidats en direct
 
 Objectif : **≤ 40 Go** de mémoire totale. La colonne « total » est l'empreinte
@@ -368,6 +428,46 @@ pas.
 il utilise un offload CPU partiel. Seed-Coder-8B (5,8 Go) tient. Les autres
 organes tiennent. Le débit de Gemma 4 12B baissera donc sur les longues
 séquences. Ce n'est pas un détail : c'est la limite réelle de la machine.
+
+## 9 bis. Où vivent les poids — le stockage réel
+
+Le catalogue ne télécharge rien (règle S49). Sur le disque, au 12 décembre 2026,
+voici tout ce qui existe. Les chemins sont relatifs à `G:/mycelia`. Les tailles
+sont en **Go = 10⁹ octets** (mesure `du -sb` du 12 décembre 2026), pas en GiB.
+
+| Emplacement | Contenu | Taille | Versionné dans le dépôt racine ? |
+|---|---|---:|---|
+| `data/models/` | GGUF Qwen2.5-0.5B Q8_0 (676 Mo), Depth Anything V2 Small S48 (95 Mo), dataset S48 (22 Mo), checkpoints student (68 Ko) | **0,80 Go** | non (`data/models/` ignoré) |
+| `avatar/models/voice/` | Kokoro v1.0 : ONNX 325 Mo, fp16 177 Mo ×2, int8 92 Mo, voix 1 Mo — la voix de l'avatar | **0,80 Go** | non à la racine ; **oui dans `avatar/.git`** |
+| `data/lab/s31/voix/` | Piper `fr_FR-siwis-medium.onnx` (63 Mo) | **0,06 Go** | non |
+| `data/lab/s43/outils/` | Vosk `vosk-model-small-fr-0.22` (68 Mo) | **0,07 Go** | non |
+| `data/lab/s40/core/checkpoints/` | poids maison de Numenia (niveaux 1–3), pas des IA tierces | **0,21 Go** | non |
+| `.cache/models--EleutherAI--gpt-neo-125M` | cache Hugging Face d'un test ancien | **0,003 Go** | non |
+| `archive/v2-1633/…/checkpoint.pt` | prototype gelé | **0,10 Go** | non |
+| **Total** | | **≈2,05 Go** | |
+
+**La seule exception Git.** `avatar/` est un dépôt Git imbriqué : ses cinq
+fichiers `models/voice/*.onnx` (0,80 Go) y sont suivis. Le dépôt racine ne les
+voit que comme `?? avatar/`. Ce n'est pas une règle à suivre : les poids d'organe
+restent hors Git. Les 2,05 Go sont donc presque tous hors historique ; la voix de
+l'avatar est le seul poids déjà versionné.
+
+**Ce qui n'est pas là.** Aucun des 100 modèles du catalogue n'a été téléchargé,
+sauf **Kokoro-82M (#54)**, présent dans `avatar/models/voice/`. Les 99 autres
+fiches sont des liens, pas des fichiers. C'est volontaire : S49 est une phase de
+recherche.
+
+**Où ira la suite.** Un candidat retenu prend un dossier par organe :
+`data/models/s49/<slug>/`, avec `manifest.json` (source, révision, SHA256,
+licence, date), le fichier de poids, et un `README.md`. Le manifeste est la seule
+preuve ; le poids n'entre jamais dans Git. Un professeur loué ne laisse que ses
+**sorties** dans `data/lab/s49/teachers/<slug>/` ; ses poids restent sur le
+serveur, détruit après la campagne. Une variante non censurée suit la même
+règle, avec le suffixe `-uncensored` dans le slug et un `LICENSE.txt` copié à
+côté du poids.
+
+**Espace.** G: a **2,5 To libres**. Le budget du direct (34,1 Go) y tient plus de
+70 fois ; le vrai limiteur reste la VRAM de 8 Go, pas le disque.
 
 ## 10. Les enseignants offline — 8 professeurs
 
@@ -460,6 +560,7 @@ rejouée pour prouver que le document n'a rien cassé :
 | R1–R3, R5–R6 | acte fondateur, organe, ablation, distillation, budget : **tous verts** |
 | Cœur S40 | aucun fichier de `data/lab/s40/core` ni `mycelia/core` modifié |
 | Loi 9 | **788/788**, couverture 100 %, inchangée |
+| Contrôle mécanique | **100 fiches uniques**, 15 domaines, 0 note fausse, 0 source orpheline, **13 variantes** en annexe |
 | Push | **en attente** : aucun push sans ordre explicite |
 
 **Ce que la session n'a pas fait** : aucun téléchargement, aucun entraînement,
@@ -593,6 +694,20 @@ ASR ; la session S48 s'écrit toujours « S48 » en toutes lettres.
 - [S111](https://huggingface.co/stabilityai/stable-audio-open-1.0) — Stable Audio Open 1.0.
 - [S112](https://github.com/dauparas/ProteinMPNN) — ProteinMPNN.
 - [S113](https://arxiv.org/abs/1808.09781) — SASRec.
+- [S114](https://huggingface.co/OpenUncensored/Ergo-Uncensored) — Ergo-Uncensored, carte de modèle (2026-12-01).
+- [S115](https://huggingface.co/mrfakename/Ergo-Abliterated) — Ergo-Abliterated, dépôt.
+- [S116](https://huggingface.co/OpenUncensored/Qwen4-35B-A3B-Uncensored) — Qwen4-35B-A3B-Uncensored, carte de modèle.
+- [S117](https://huggingface.co/OpenUncensored/Inkling-2-Mini-Uncensored) — Inkling-2-Mini-Uncensored, carte de modèle.
+- [S118](https://huggingface.co/AtomicChat/LFM2.5-24B-A2B-Uncensored-GGUF) — LFM2.5-24B-A2B-Uncensored, carte de modèle.
+- [S119](https://huggingface.co/huihui-ai/Huihui-gemma-4-12B-it-abliterated) — Gemma 4 12B abliterated, carte de modèle.
+- [S120](https://huggingface.co/llmfan46/gemma-4-E4B-it-ultra-uncensored-heretic) — Gemma 4 E4B ultra-uncensored, carte de modèle.
+- [S121](https://huggingface.co/richardyoung/gemma-4-31B-it-ARA-heretic) — Gemma 4 31B ARA Heretic, dépôt.
+- [S122](https://huggingface.co/0bserverx/Qwen3.8-27B-Heretic-Abliterated-Uncensored-GGUF) — Qwen3.8-27B Heretic RVN, carte de modèle.
+- [S123](https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated) — Qwen3.8-27B abliterated, dépôt.
+- [S124](https://huggingface.co/mradermacher/Ornith-1.5-9B-uncensored-GGUF) — Ornith 1.5 9B uncensored, carte de modèle.
+- [S125](https://huggingface.co/dphn/Dolphin-Mistral-24B-Venice-Edition) — Dolphin Mistral 24B Venice Edition, carte de modèle.
+- [S126](https://huggingface.co/NousResearch/Hermes-4.3-36B) — Hermes 4.3 36B, carte de modèle.
+- [S127](https://aiaidatanews.com/en/uncensored/weekly/2026-w49/) — Uncensored models weekly, semaine 49 2026 (UGI) ⚠.
 
 ## 15. Limites de ce catalogue
 
@@ -610,3 +725,6 @@ ASR ; la session S48 s'écrit toujours « S48 » en toutes lettres.
    un budget tenu, pas un budget confortable.
 7. **Le catalogue ne remplace pas l'acte S48.** Aucune fiche ne vaut une
    déclaration, une isolation, une ablation et un 8/8.
+8. **Les variantes non censurées (§ 8 bis) ne sont pas des organes.** Elles sont
+   des options de professeur et de test. Aucune n'a été téléchargée ni évaluée
+   sur la machine, et leur licence de base reste la seule qui compte.
