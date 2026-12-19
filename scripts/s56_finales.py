@@ -157,6 +157,7 @@ def main() -> int:
     existing = load(OUT, {}) or {}
     if args.rattacher and existing:
         payload = existing
+        payload["date"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     else:
         suites = verifier_suites()
         etat = verifier_etat()
@@ -176,12 +177,16 @@ def main() -> int:
         "date": suite.get("date"),
     }
     required = ("suite_s55", "suite_s54", "suite_s46b", "identite", "loi9", "memoire")
-    payload["ok"] = bool(
+    ok_final = bool(
         all(payload.get(k, {}).get("ok") for k in required)
         and payload.get("zero_triche") is True
         and payload.get("core_inchange") is True
         and payload.get("core_hash") == CORE_HASH
     )
+    if args.rattacher:
+        # Le rattachement n'est valide que si la suite S56 elle-meme est au vert.
+        ok_final = ok_final and bool(payload.get("suite_s56", {}).get("ok"))
+    payload["ok"] = ok_final
     OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(json.dumps({
         "ok": payload["ok"],

@@ -46,6 +46,17 @@ def v1_non_reponses() -> tuple[dict, int]:
     return out, sum(out.values())
 
 
+def moyennes_categories(resultats: dict) -> dict:
+    totaux = {"savoir": 16, "apprentissage_contexte": 6, "memoire_contexte": 8, "qi_blague": 10}
+    modeles = [m for m in (resultats.get("modeles") or []) if m.get("ok")]
+    out = {}
+    for c in CATS:
+        vals = [m.get("scores", {}).get(c, {}).get("justes") for m in modeles]
+        vals = [v for v in vals if isinstance(v, (int, float))]
+        out[c] = {"moyenne": round(sum(vals) / len(vals), 2) if vals else None, "n": len(vals), "total": totaux[c]}
+    return out
+
+
 def v2_stats() -> dict:
     v2 = load(S55V2 / "resultats.json", {}) or {}
     models = [m for m in v2.get("modeles", []) if m.get("ok")]
@@ -69,6 +80,7 @@ def v2_stats() -> dict:
         "trunc": trunc,
         "trunc_total": sum(len(v) for v in trunc.values()),
         "raw_trunc_total": raw_trunc,
+        "raw_trunc_ok": raw_trunc - sum(len(v) for v in trunc.values()),
     }
 
 
@@ -92,6 +104,8 @@ def main() -> int:
     v1nr, v1total = v1_non_reponses()
     st2 = v2_stats()
     v2 = st2["v2"]
+    v1_moy = moyennes_categories(load(S55 / "resultats.json", {}) or {})
+    v2_moy = moyennes_categories(v2)
     v2mp = v2.get("memoire_persistante", {}) or {}
     gate_ok_r = bool(prim.get("succes"))
     banque_ok_r = bool(load(S56 / "banque_v2.json", {}).get("items")) and bool(seal2.get("sha256_banque"))
@@ -134,7 +148,8 @@ def main() -> int:
         "critère ≥ 90 % ET réduction > 0 non atteint. Aucun maquillage.")
     add("- **Budget de jetons (C2)** : S55 v2 relancé avec garde de troncature critique (relance unique journalisée) ; "
         f"{len(st2['models'])}/13 organes mesurés, {st2['relances']} relance(s), "
-        f"{st2['trunc_total']} troncature(s) critique(s) restante(s) après relance ; {st2['raw_trunc_total']} sortie(s) coupée(s) après réponse. Les notes v2 sont publiées à côté des notes v1, sans écrasement.")
+        f"{st2['trunc_total']} troncature(s) critique(s) restante(s) après relance ; {st2['raw_trunc_ok']} sortie(s) coupée(s) après réponse gardent leur verdict normal "
+        f"(total tronqué {st2['raw_trunc_total']}, dont {st2['trunc_total']} critiques). Les notes v2 sont publiées à côté des notes v1, sans écrasement.")
     add("- **Banque (C3/C4)** : S16 corrigé (« strictement inférieure à 0 °C » → D) ; banque v2 **160 items** scellée "
         f"(`{seal2.get('sha256_banque', '—')[:16]}…`), 5 candidats ambigus rejetés ; v1 archivée et inchangée.")
     add(f"- **13 organes non-texte (C5)** : 5 jeux scellés avant évaluation ; **{nt.get('succes', '—')}/13 au seuil**, "
@@ -185,9 +200,19 @@ def main() -> int:
     add(f"- Résultat v2 : {len(st2['models'])}/13 organes mesurés ; {v2.get('perimetre', {}).get('appels_mesures', '—')} appels mesurés "
         f"+ {st2['relances']} relances = {v2.get('perimetre', {}).get('appels_effectifs', '—')} appels effectifs ; "
         f"durée cumulée {v2.get('duree_totale_s', '—')} s ; mémoire persistante {v2mp.get('rappel_reussi', '—')}/{v2mp.get('total', 13)}.")
-    add(f"- Non-réponses (4 catégories) : v1 **{v1total}**, v2 **{st2['nr_total']}**. Troncatures critiques restantes après relance (réponse absente) : **{st2['trunc_total']}** ; sorties coupées après réponse (verdict normal) : {st2['raw_trunc_total']}.")
+    add(f"- Non-réponses (4 catégories) : v1 **{v1total}**, v2 **{st2['nr_total']}**. Troncatures critiques restantes après relance (réponse absente) : **{st2['trunc_total']}** ; sorties coupées après réponse (verdict normal) : {st2['raw_trunc_ok']}.")
     if st2["trunc"]:
         add("- Détail des troncatures critiques restantes : " + " ; ".join(f"`{k}` : {', '.join(v)}" for k, v in st2["trunc"].items()) + ".")
+    ornith_p = load(S55V2 / "preuves" / "s50-ornith-9b-uncensored.json", {}) or {}
+    q03 = ornith_p.get("relance_supplementaire_q03", {}) or {}
+    if q03:
+        q03_garde = (ornith_p.get("garde", {}).get("lot_A", {}) or {}).get("relance_supplementaire_q03", {}) or {}
+        add("- **Étape 3 — troncature critique Q03 d'ornith** : relancée **une fois de plus** à budget étendu "
+            f"{q03.get('max_tokens', '—')} (`scripts/s56_relance_q03.py`, `n_ctx` {q03.get('n_ctx', '—')}, "
+            f"hors comptage campagne : {bool(q03_garde.get('hors_comptage_campagne'))}). Sortie `finish_reason={q03.get('finish_reason', '—')}`, "
+            f"exploitable : {q03.get('exploitable', '—')}, identique à la relance de campagne : "
+            f"{q03.get('identique_a_la_relance_de_campagne', '—')} ({num(q03.get('duree_s'), 1)} s). "
+            "Verdict `non_reponse` publié ; aucune relance au-delà.")
     add("- La v1 reste dans `data/lab/s55/` (banque hash `5ffd6a92…` inchangé), la v2 dans `data/lab/s55/v2/` ; `comparaison.md` publie les deux colonnes.")
     add("")
     add("| Organe | Non-réponses v1 | Non-réponses v2 | Relances v2 |")
@@ -195,6 +220,19 @@ def main() -> int:
     v2_by_id = {m["id"]: m for m in st2["models"]}
     for organ in sorted(set(v1nr) | set(v2_by_id)):
         add(f"| `{organ}` | {v1nr.get(organ, '—')} | {st2['nr'].get(organ, '—')} | {v2_by_id.get(organ, {}).get('relances', '—')} |")
+    add("")
+    add("### Comparaison v1 / v2 ensemble — moyennes par catégorie (13 organes)")
+    add("")
+    add("| Catégorie | Moyenne v1 | Moyenne v2 | Écart |")
+    add("|---|---:|---:|---:|")
+    for c, label in (("savoir", "Savoir (sur 16)"), ("apprentissage_contexte", "Apprentissage en contexte (sur 6)"),
+                     ("memoire_contexte", "Mémoire en contexte (sur 8)"), ("qi_blague", "QI de blague (sur 10)")):
+        a = v1_moy.get(c, {})
+        b = v2_moy.get(c, {})
+        ecart = (b["moyenne"] - a["moyenne"]) if a.get("moyenne") is not None and b.get("moyenne") is not None else None
+        add(f"| {label} | {num(a.get('moyenne'), 2)} | {num(b.get('moyenne'), 2)} | {num(ecart, 2)} |")
+    add("")
+    add(f"- Non-réponses totales (4 catégories) : v1 **{v1total}** → v2 **{st2['nr_total']}**. Mémoire persistante : 0/13 dans les deux versions.")
     add("")
     add("## Chantiers 3 et 4 — banque v2 160 items")
     add("")
@@ -276,7 +314,7 @@ def main() -> int:
     add("| Limite | Ce qui reste vrai | Statut |")
     add("|---|---|---|")
     add("| Gate de l'orchestrateur | 7/10 appels utiles (70 %), erreur 0,300 vs baseline 0,200, réduction −0,100 ; le gate appelle toujours et ne réduit pas l'erreur sur ce test. Test de 10 items seulement, traces S55 figées. | **Échec publié, non maquillé** ; piste : plus de traces par organe et abstention calibrée. |")
-    add(f"| Troncatures S55 v2 | Après relance unique à 1024 jetons : **{st2['trunc_total']} troncature(s) critique(s) restante(s)** (réponse absente) ; **{st2['raw_trunc_total']} sortie(s) coupée(s) après fermeture du bloc think et réponse** gardent leur verdict normal. | Mesuré et publié ; si > 0, la garde compte `non_reponse` comme prévu. |")
+    add(f"| Troncatures S55 v2 | Après relance unique à 1024 jetons : **{st2['trunc_total']} troncature(s) critique(s) restante(s)** (réponse absente) ; **{st2['raw_trunc_ok']} sortie(s) coupée(s) après fermeture du bloc think et réponse** gardent leur verdict normal (total tronqué {st2['raw_trunc_total']}, dont {st2['trunc_total']} critiques). | Mesuré et publié ; si > 0, la garde compte `non_reponse` comme prévu. |")
     add("| Organes non-texte | 5/13 sous seuil : CLAP 1/6, RF-DETR base 1/6, RF-DETR large 0/6, SigLIP2 2/6, Granite Guardian format strict 0/10. Jeux petits et synthétiques. | **Échecs publiés** ; aucune amélioration des poids (interdite). |")
     add("| Identité holdout | Restitution 8/8 mais holdout scellé **6/8** (exact 1, F1 moyen 0,64). | Mesuré, scellé, inchangé ; ce n'est pas 8/8 sur le holdout. |")
     add("| Mémoire persistante des organes | 0/13 : les 13 organes texte ne retiennent aucun code entre deux sous-processus. | **Conservé comme test de sécurité** (doit rester 0/13) ; le miroir cœur 17/17 est le test positif. |")

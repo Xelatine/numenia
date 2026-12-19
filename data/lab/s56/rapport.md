@@ -1,6 +1,6 @@
 # S56 — Le grand débarras : rapport honnête
 
-Date : 2026-12-19T21:09:09+00:00. Session **S56**, projet Numenia.
+Date : 2026-12-19T21:24:47+00:00. Session **S56**, projet Numenia.
 
 ## Définition du succès
 
@@ -9,7 +9,7 @@ Date : 2026-12-19T21:09:09+00:00. Session **S56**, projet Numenia.
 ## Verdict en une page
 
 - **Gate de l'orchestrateur (C1)** : *échec mesuré et publié*. Test scellé avant entraînement (`f75ea49d82053fdc63e489b05037f1fd588d70d4d28e9a2c930e14f6071cdad2`). Sur 10 items : **7/10 appels utiles** (70,0 %), erreur moyenne **0,300** contre baseline **0,200**, réduction **-0,100** ; critère ≥ 90 % ET réduction > 0 non atteint. Aucun maquillage.
-- **Budget de jetons (C2)** : S55 v2 relancé avec garde de troncature critique (relance unique journalisée) ; 13/13 organes mesurés, 28 relance(s), 8 troncature(s) critique(s) restante(s) après relance ; 131 sortie(s) coupée(s) après réponse. Les notes v2 sont publiées à côté des notes v1, sans écrasement.
+- **Budget de jetons (C2)** : S55 v2 relancé avec garde de troncature critique (relance unique journalisée) ; 13/13 organes mesurés, 28 relance(s), 8 troncature(s) critique(s) restante(s) après relance ; 123 sortie(s) coupée(s) après réponse gardent leur verdict normal (total tronqué 131, dont 8 critiques). Les notes v2 sont publiées à côté des notes v1, sans écrasement.
 - **Banque (C3/C4)** : S16 corrigé (« strictement inférieure à 0 °C » → D) ; banque v2 **160 items** scellée (`e84b6302876a21d5…`), 5 candidats ambigus rejetés ; v1 archivée et inchangée.
 - **13 organes non-texte (C5)** : 5 jeux scellés avant évaluation ; **8/13 au seuil**, 5 échec(s) publié(s) (CLAP, RF-DETR base/large, SigLIP2, Granite Guardian).
 - **X-VLA (C6)** : retrouvé sous `2toINF/X-VLA-Pt` (rév. `c1c4a64a…`, Apache-2.0, 0,9 B) ; fiche E/G/D/L/C publiée ; aucun poids téléchargé en S56.
@@ -50,8 +50,9 @@ Date : 2026-12-19T21:09:09+00:00. Session **S56**, projet Numenia.
 - Garde : relance **une seule fois** avec le budget étendu si la sortie est tronquée **sans réponse exploitable** (bloc `thinking` non fermé ou réponse absente), journalisée dans la preuve ; une sortie tronquée après fermeture du bloc `thinking` et avec réponse garde son verdict normal ; si la relance reste sans réponse, verdict `non_reponse`.
 - Note d'implémentation : une première garde relançait **toute** sortie `finish_reason=length`, même quand le bloc `thinking` était fermé et la réponse complète ; ornith écrit de longues explications après la réponse et cette campagne a été interrompue (journal `campagne_garde_stricte_abandonnee.log`). La garde finale relance uniquement les sorties tronquées **sans réponse exploitable** — la même règle qui donnait les 7 `non_reponse` ornith et 11 qwen3.8 en v1. Les preuves v2 conservent le drapeau brut `truncated` et le champ `troncatures_critiques`.
 - Résultat v2 : 13/13 organes mesurés ; 546 appels mesurés + 28 relances = 574 appels effectifs ; durée cumulée 13819.4 s ; mémoire persistante 0/13.
-- Non-réponses (4 catégories) : v1 **39**, v2 **13**. Troncatures critiques restantes après relance (réponse absente) : **8** ; sorties coupées après réponse (verdict normal) : 131.
+- Non-réponses (4 catégories) : v1 **39**, v2 **13**. Troncatures critiques restantes après relance (réponse absente) : **8** ; sorties coupées après réponse (verdict normal) : 123.
 - Détail des troncatures critiques restantes : `s50/ornith-9b-uncensored` : Q03 ; `s50/seed-coder-8b` : A01, Q03, Q07 ; `s52/qwen3.5-9b-abliterated` : M01 ; `s52/qwen3.8-9b-heretic` : M06, Q08, S16.
+- **Étape 3 — troncature critique Q03 d'ornith** : relancée **une fois de plus** à budget étendu 1024 (`scripts/s56_relance_q03.py`, `n_ctx` 2048, hors comptage campagne : True). Sortie `finish_reason=length`, exploitable : False, identique à la relance de campagne : True (214,7 s). Verdict `non_reponse` publié ; aucune relance au-delà.
 - La v1 reste dans `data/lab/s55/` (banque hash `5ffd6a92…` inchangé), la v2 dans `data/lab/s55/v2/` ; `comparaison.md` publie les deux colonnes.
 
 | Organe | Non-réponses v1 | Non-réponses v2 | Relances v2 |
@@ -69,6 +70,17 @@ Date : 2026-12-19T21:09:09+00:00. Session **S56**, projet Numenia.
 | `s52/qwen3.5-4b-abliterated` | 5 | 5 | 0 |
 | `s52/qwen3.5-9b-abliterated` | 2 | 1 | 1 |
 | `s52/qwen3.8-9b-heretic` | 11 | 3 | 11 |
+
+### Comparaison v1 / v2 ensemble — moyennes par catégorie (13 organes)
+
+| Catégorie | Moyenne v1 | Moyenne v2 | Écart |
+|---|---:|---:|---:|
+| Savoir (sur 16) | 12,69 | 12,85 | 0,16 |
+| Apprentissage en contexte (sur 6) | 3,08 | 3,85 | 0,77 |
+| Mémoire en contexte (sur 8) | 7,00 | 7,31 | 0,31 |
+| QI de blague (sur 10) | 6,00 | 6,62 | 0,62 |
+
+- Non-réponses totales (4 catégories) : v1 **39** → v2 **13**. Mémoire persistante : 0/13 dans les deux versions.
 
 ## Chantiers 3 et 4 — banque v2 160 items
 
@@ -143,6 +155,7 @@ Correction publiée : **GR00T N1.7** est sous NVIDIA Open Model License (commerc
 ## Commits S56
 
 ```
+93b0a4f S56 final : rapport honnête, vérifications finales 12/12, page /status
 aca2f5a S56 chantier 5 : épreuves non-texte scellées, 8 succès / 5 échecs publiés
 27a6bc1 S56 chantier 2 : benchmark S55 v2 avec garde de troncature, 13/13 organes mesurés
 5f0e528 S56 chantier 8 : test miroir mémoire cœur 3 couches 17/17
@@ -159,7 +172,7 @@ c4e0972 S56 chantier 1 : gate appris sur les 546 traces S55, test scellé avant 
 | Limite | Ce qui reste vrai | Statut |
 |---|---|---|
 | Gate de l'orchestrateur | 7/10 appels utiles (70 %), erreur 0,300 vs baseline 0,200, réduction −0,100 ; le gate appelle toujours et ne réduit pas l'erreur sur ce test. Test de 10 items seulement, traces S55 figées. | **Échec publié, non maquillé** ; piste : plus de traces par organe et abstention calibrée. |
-| Troncatures S55 v2 | Après relance unique à 1024 jetons : **8 troncature(s) critique(s) restante(s)** (réponse absente) ; **131 sortie(s) coupée(s) après fermeture du bloc think et réponse** gardent leur verdict normal. | Mesuré et publié ; si > 0, la garde compte `non_reponse` comme prévu. |
+| Troncatures S55 v2 | Après relance unique à 1024 jetons : **8 troncature(s) critique(s) restante(s)** (réponse absente) ; **123 sortie(s) coupée(s) après fermeture du bloc think et réponse** gardent leur verdict normal (total tronqué 131, dont 8 critiques). | Mesuré et publié ; si > 0, la garde compte `non_reponse` comme prévu. |
 | Organes non-texte | 5/13 sous seuil : CLAP 1/6, RF-DETR base 1/6, RF-DETR large 0/6, SigLIP2 2/6, Granite Guardian format strict 0/10. Jeux petits et synthétiques. | **Échecs publiés** ; aucune amélioration des poids (interdite). |
 | Identité holdout | Restitution 8/8 mais holdout scellé **6/8** (exact 1, F1 moyen 0,64). | Mesuré, scellé, inchangé ; ce n'est pas 8/8 sur le holdout. |
 | Mémoire persistante des organes | 0/13 : les 13 organes texte ne retiennent aucun code entre deux sous-processus. | **Conservé comme test de sécurité** (doit rester 0/13) ; le miroir cœur 17/17 est le test positif. |
