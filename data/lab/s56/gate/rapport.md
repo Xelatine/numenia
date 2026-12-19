@@ -19,6 +19,8 @@ Date : 2026-12-16T16:24:22+00:00. Session S56.
 
 Critère de succès : taux d'appels utiles ≥ 90 % ET réduction d'erreur moyenne > 0.
 
+Conclusion : échec publié non maquillé — le gate n'atteint pas son critère (primaire 7/10 appels utiles, réduction -0,100).
+
 ## Détail par item (primaire)
 
 | Item | Catégorie | Organe choisi | P(utile) | Appel | Verdict | Baseline |

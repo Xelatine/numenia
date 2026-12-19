@@ -605,6 +605,13 @@ def ecrire_rapport(model: dict, evaluation: dict) -> None:
         "",
         "Critère de succès : taux d'appels utiles ≥ 90 % ET réduction d'erreur moyenne > 0.",
         "",
+        (
+            "Conclusion : échec publié non maquillé — le gate n'atteint pas son critère "
+            f"(primaire {prim['appels_utiles']}/10 appels utiles, réduction {prim['reduction_erreur']:+.3f})."
+            if not prim["succes"]
+            else f"Conclusion : succès — primaire {prim['appels_utiles']}/10 utiles, réduction {prim['reduction_erreur']:+.3f}."
+        ),
+        "",
         "## Détail par item (primaire)",
         "",
         "| Item | Catégorie | Organe choisi | P(utile) | Appel | Verdict | Baseline |",

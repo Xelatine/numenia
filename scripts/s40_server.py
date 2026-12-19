@@ -1361,6 +1361,16 @@ def salle_fusion():
         return jsonify({"ok": False, "error": f"{type(error).__name__}: {error}"}), 500
 
 
+@APP.get("/status")
+def s56_status_page():
+    try:
+        from s56_status import render_status
+        return Response(render_status(), mimetype="text/html; charset=utf-8")
+    except Exception as error:  # noqa: BLE001 - la page doit rester lisible
+        body = f"<h1>S56 status indisponible</h1><pre>{type(error).__name__}: {error}</pre>"
+        return Response(body, status=503, mimetype="text/html; charset=utf-8")
+
+
 def main() -> None:
     global ENGINE, PROBE_LATENCY, COMPANION, ROBOT3D, COMPANION3D, SALLE, SALLE_OPEN, SALLE_ARENA, S44_INFO, S46
     parser = argparse.ArgumentParser()

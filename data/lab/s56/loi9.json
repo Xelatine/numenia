@@ -1,0 +1,58 @@
+{
+ "schema": "numenia.s56.loi9/1",
+ "session": "S56",
+ "date": "2026-12-19T21:09:15+00:00",
+ "journal": {
+  "path": "data/lab/s56/loi9.jsonl",
+  "sha256": "bbcaadb1f5a5eeff57687b867dbb15f9cdd5664bada69c8e453786a9b5f03465",
+  "n_evenements": 12,
+  "n_etiquetes": 12,
+  "n_artefacts_presents": 12,
+  "taux_etiquetage": 1.0,
+  "etiquettes": [
+   "S56-gate-scellement",
+   "S56-gate-entrainement",
+   "S56-gate-evaluation",
+   "S56-banque-v2",
+   "S56-non-texte",
+   "S56-xvla",
+   "S56-licences",
+   "S56-memoire-coeur",
+   "S56-identite",
+   "S56-s55-v2",
+   "S56-suite",
+   "S56-verifications"
+  ]
+ },
+ "coeur_s40": {
+  "fichier": "data/lab/s40/core/checkpoints/production.pt",
+  "sha256": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+  "sha256_attendu": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+  "hash_inchange": true,
+  "validate_avant": {
+   "ok": true,
+   "missing": [],
+   "bad_codes": [],
+   "parameters": 124
+  },
+  "validate_apres_rechargement_strict": {
+   "ok": true,
+   "missing": [],
+   "bad_codes": [],
+   "parameters": 124
+  },
+  "origin_hash_avant": "c7dff10e1f1d189c790eccea1794f21d215863b0c9abe762935a0900ab11dc21",
+  "origin_hash_apres": "c7dff10e1f1d189c790eccea1794f21d215863b0c9abe762935a0900ab11dc21",
+  "origin_hash_stable": true,
+  "all_state_hash_avant": "c90959d1a47384d8211f6f4e13138cec6e606d73a71cd15b061e87c819ac3c7b",
+  "all_state_hash_apres": "c90959d1a47384d8211f6f4e13138cec6e606d73a71cd15b061e87c819ac3c7b",
+  "all_state_hash_stable": true,
+  "events": {},
+  "events_stables": true,
+  "parametres": 124,
+  "origines_total": 42099712,
+  "ok": true
+ },
+ "ok": true,
+ "note": "100 % des nouveaux evenements S56 portent origine, session, etiquette et date ; le rechargement strict du coeur S40 garde les buffers d'origine."
+}
