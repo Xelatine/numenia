@@ -1,0 +1,67 @@
+{
+ "schema": "numenia.s54.preuve/1",
+ "session": "S54",
+ "id": "s50/parakeet-tdt-0.6b-v3",
+ "capacite": "audio.transcription",
+ "ok": true,
+ "types": {
+  "entree": "audio.wav/1",
+  "sortie": "texte/1"
+ },
+ "sorties": {
+  "principal": {
+   "audio": "parole",
+   "texte": "Coucou, moi c'est Niha, ton avatar. On va bien s'amuser ensemble aujourd'hui, tu vas voir."
+  },
+  "perturbe": {
+   "audio": "silence",
+   "texte": ""
+  }
+ },
+ "dependance": {
+  "identique": false,
+  "difference_observee": true,
+  "extrait_principal": "Coucou, moi c'est Niha, ton avatar. On va bien s'amuser ensemble aujourd'hui, tu vas voir.",
+  "extrait_perturbe": ""
+ },
+ "ablation_service": {
+  "mode": "ablation de routage : retrait de l'organe de la table, refus direct type, decision de route sans lui",
+  "organe_retire_du_routage": "s50/parakeet-tdt-0.6b-v3",
+  "refus_direct": {
+   "ok": false,
+   "erreur": {
+    "code": "organe_desactive",
+    "message": "organe retire de la table de routage"
+   }
+  },
+  "route_sans_organe": {
+   "ok": false,
+   "capacite": "audio.transcription",
+   "choix": null,
+   "candidats": null,
+   "candidats_avant": [
+    "s50/parakeet-tdt-0.6b-v3"
+   ],
+   "erreur": {
+    "code": "organe_desactive",
+    "message": "tous les organes de cette capacite sont retires de la table de routage"
+   },
+   "effet": "plus aucun candidat pour cette capacite : refus type organe_desactive"
+  },
+  "refus_observe": true
+ },
+ "worker": {
+  "classe": "ParakeetForTDT",
+  "chargement_s": 8.24,
+  "calcul_s": 1.59,
+  "appareil": "cpu"
+ },
+ "duree_worker_s": 21.96,
+ "isolation": {
+  "processus_separe": true,
+  "hors_ligne": true,
+  "coeur_avant": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+  "coeur_apres": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+  "coeur_inchange": true
+ }
+}

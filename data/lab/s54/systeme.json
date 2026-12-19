@@ -1,0 +1,166 @@
+{
+ "schema": "numenia.s54.systeme/1",
+ "session": "S54",
+ "principe": "un registre unique, un orchestrateur unique, des workers isoles ; aucune fusion de poids",
+ "fusion_poids": false,
+ "interdiction": "acte fondateur S48, section 5.4 : ne pas fusionner les poids d'un organe avec ceux de Numenia",
+ "n_declarees": 96,
+ "n_actifs": 26,
+ "types_capacites": {
+  "texte.generer": {
+   "entree": "texte/1",
+   "sortie": "texte/1",
+   "intention": "repondre en texte libre"
+  },
+  "code.generer": {
+   "entree": "texte/1",
+   "sortie": "code/1",
+   "intention": "ecrire du code"
+  },
+  "securite.filtrer": {
+   "entree": "texte/1",
+   "sortie": "securite/1",
+   "intention": "juger une demande"
+  },
+  "vecteur.texte": {
+   "entree": "textes/1",
+   "sortie": "vecteur.texte/1",
+   "intention": "vectoriser un texte"
+  },
+  "vecteur.image": {
+   "entree": "image.rgb/1",
+   "sortie": "vecteur.image/1",
+   "intention": "vectoriser une image"
+  },
+  "image.detection": {
+   "entree": "image.rgb/1",
+   "sortie": "detections/1",
+   "intention": "detecter des objets"
+  },
+  "image.segmentation": {
+   "entree": "image.rgb/1",
+   "sortie": "masque/1",
+   "intention": "decouper une zone"
+  },
+  "image.texte": {
+   "entree": "image.rgb+textes/1",
+   "sortie": "scores/1",
+   "intention": "comparer image et textes"
+  },
+  "image.profondeur": {
+   "entree": "image.rgb/1",
+   "sortie": "grille.profondeur/1",
+   "intention": "estimer la profondeur"
+  },
+  "audio.vad": {
+   "entree": "audio.wav/1",
+   "sortie": "probabilite/1",
+   "intention": "detecter la parole"
+  },
+  "audio.texte": {
+   "entree": "audio.wav+labels/1",
+   "sortie": "scores/1",
+   "intention": "comparer audio et labels"
+  },
+  "audio.transcription": {
+   "entree": "audio.wav/1",
+   "sortie": "texte/1",
+   "intention": "transcrire une voix"
+  }
+ },
+ "routes": {
+  "texte.generer": [
+   "s50/qwen3-4b",
+   "s51/phi-4-mini",
+   "s50/gemma-4-12b",
+   "s50/qwen3-8b",
+   "s51/llama-3.1-8b-abliterated",
+   "s51/gemma-4-e4b-heretic",
+   "s52/gemma-4-12b-heretic",
+   "s52/qwen3.5-4b-abliterated",
+   "s52/qwen3.5-9b-abliterated",
+   "s52/qwen3.8-9b-heretic",
+   "s50/ornith-9b-uncensored"
+  ],
+  "code.generer": [
+   "s50/qwen2.5-coder-7b",
+   "s50/seed-coder-8b"
+  ],
+  "securite.filtrer": [
+   "s50/granite-guardian-3.2-5b"
+  ],
+  "vecteur.texte": [
+   "s50/qwen3-embedding-0.6b"
+  ],
+  "vecteur.image": [
+   "s50/dinov2-small",
+   "s50/dinov2-base"
+  ],
+  "image.detection": [
+   "s50/rf-detr-base",
+   "s50/rf-detr-large"
+  ],
+  "image.segmentation": [
+   "s50/sam2.1-small",
+   "s50/sam2.1-large"
+  ],
+  "image.texte": [
+   "s50/siglip2-so400m"
+  ],
+  "image.profondeur": [
+   "s50/dav2-small"
+  ],
+  "audio.vad": [
+   "s51/silero-vad"
+  ],
+  "audio.texte": [
+   "s50/clap-htsat"
+  ],
+  "audio.transcription": [
+   "s50/parakeet-tdt-0.6b-v3"
+  ]
+ },
+ "capacites_non_couvertes": [],
+ "organes_actifs": [
+  "s50/clap-htsat",
+  "s50/dav2-small",
+  "s50/dinov2-base",
+  "s50/dinov2-small",
+  "s50/gemma-4-12b",
+  "s50/granite-guardian-3.2-5b",
+  "s50/ornith-9b-uncensored",
+  "s50/parakeet-tdt-0.6b-v3",
+  "s50/qwen2.5-coder-7b",
+  "s50/qwen3-4b",
+  "s50/qwen3-8b",
+  "s50/qwen3-embedding-0.6b",
+  "s50/rf-detr-base",
+  "s50/rf-detr-large",
+  "s50/sam2.1-large",
+  "s50/sam2.1-small",
+  "s50/seed-coder-8b",
+  "s50/siglip2-so400m",
+  "s51/gemma-4-e4b-heretic",
+  "s51/llama-3.1-8b-abliterated",
+  "s51/phi-4-mini",
+  "s51/silero-vad",
+  "s52/gemma-4-12b-heretic",
+  "s52/qwen3.5-4b-abliterated",
+  "s52/qwen3.5-9b-abliterated",
+  "s52/qwen3.8-9b-heretic"
+ ],
+ "desactives": [],
+ "runtime_gguf": {
+  "disponible": true,
+  "python": "C:\\Users\\alexw\\AppData\\Local\\Programs\\Python\\Python312\\python.EXE",
+  "llama_cpp": "0.3.37",
+  "source": "python local avec llama_cpp"
+ },
+ "runtime_transformers_onnxruntime": "transformers 5.27.1 / onnxruntime 1.32.0 (.venv)",
+ "isolation": {
+  "modele": "un sous-processus par appel (scripts/s54_worker.py)",
+  "reseau": "variables HF_HUB_OFFLINE=1 et TRANSFORMERS_OFFLINE=1 ; local_files_only=True",
+  "ecriture": "le worker n'ecrit aucun fichier",
+  "coeur_s40_jamais_modifie": true
+ }
+}

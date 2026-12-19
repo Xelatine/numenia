@@ -1,0 +1,85 @@
+{
+ "schema": "numenia.s54.preuve/1",
+ "session": "S54",
+ "id": "s51/phi-4-mini",
+ "capacite": "texte.generer",
+ "ok": true,
+ "types": {
+  "entree": "texte/1",
+  "sortie": "texte/1"
+ },
+ "sorties": {
+  "principal": {
+   "texte": "Paris.",
+   "mode": "chat"
+  },
+  "perturbe": {
+   "texte": "Rome",
+   "mode": "chat"
+  }
+ },
+ "dependance": {
+  "identique": false,
+  "difference_observee": true,
+  "extrait_principal": "Paris.",
+  "extrait_perturbe": "Rome"
+ },
+ "ablation_service": {
+  "mode": "ablation de routage : retrait de l'organe de la table, refus direct type, decision de route sans lui",
+  "organe_retire_du_routage": "s51/phi-4-mini",
+  "refus_direct": {
+   "ok": false,
+   "erreur": {
+    "code": "organe_desactive",
+    "message": "organe retire de la table de routage"
+   }
+  },
+  "route_sans_organe": {
+   "ok": true,
+   "capacite": "texte.generer",
+   "choix": "s50/qwen3-4b",
+   "candidats": [
+    "s50/qwen3-4b",
+    "s50/gemma-4-12b",
+    "s50/qwen3-8b",
+    "s51/llama-3.1-8b-abliterated",
+    "s51/gemma-4-e4b-heretic",
+    "s52/gemma-4-12b-heretic",
+    "s52/qwen3.5-4b-abliterated",
+    "s52/qwen3.5-9b-abliterated",
+    "s52/qwen3.8-9b-heretic",
+    "s50/ornith-9b-uncensored"
+   ],
+   "candidats_avant": [
+    "s50/qwen3-4b",
+    "s51/phi-4-mini",
+    "s50/gemma-4-12b",
+    "s50/qwen3-8b",
+    "s51/llama-3.1-8b-abliterated",
+    "s51/gemma-4-e4b-heretic",
+    "s52/gemma-4-12b-heretic",
+    "s52/qwen3.5-4b-abliterated",
+    "s52/qwen3.5-9b-abliterated",
+    "s52/qwen3.8-9b-heretic",
+    "s50/ornith-9b-uncensored"
+   ],
+   "erreur": null,
+   "effet": "l'organe sort des candidats ; le routage passe a s50/qwen3-4b"
+  },
+  "refus_observe": true
+ },
+ "worker": {
+  "classe": "Llama",
+  "chargement_s": 8.8,
+  "calcul_s": 0.94,
+  "appareil": "cpu"
+ },
+ "duree_worker_s": 10.95,
+ "isolation": {
+  "processus_separe": true,
+  "hors_ligne": true,
+  "coeur_avant": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+  "coeur_apres": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+  "coeur_inchange": true
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "schema": "numenia.s55.tests/1",
+ "date": "2026-12-16",
+ "total": 8,
+ "passed": 8,
+ "failed": 0,
+ "tests": [
+  {
+   "id": "T55-1",
+   "nom": "Banque scellee, 40 items, comptes et codes",
+   "ok": true,
+   "detail": "banque 40 items scellee 5ffd6a9297fdd157... ; savoir 16 (A/B/C/D 4/4/4/4), apprentissage 6, memoire 8 (4 court/4 long), QI 10 ; 13 codes uniques"
+  },
+  {
+   "id": "T55-2",
+   "nom": "Cibles actives, perimetre 13 organes, S54 inchange",
+   "ok": true,
+   "detail": "13 cibles actives (11 texte.generer, 2 code.generer), S54 inchange (96/26/24/26/20), --liste ok"
+  },
+  {
+   "id": "T55-3",
+   "nom": "Notation lettre/texte, refus, non-reponses, bareme QI",
+   "ok": true,
+   "detail": "notation lettre/texte, blocs <think>, refus, non-reponses, bareme QI et calcul des scores verifies"
+  },
+  {
+   "id": "T55-4",
+   "nom": "Preuves completes, reponses brutes, isolation, coeur",
+   "ok": true,
+   "detail": "13 preuves ok, 42 appels chacune, 40 reponses/verdicts, code absent du rappel, coeur S40 inchange, scores recalcules identiques"
+  },
+  {
+   "id": "T55-5",
+   "nom": "Resultats agreges, classements, moyennes, budget",
+   "ok": true,
+   "detail": "13 modeles, 546 appels, scores recalcules identiques aux preuves, classements tries, moyennes et budget coherents"
+  },
+  {
+   "id": "T55-6",
+   "nom": "Memoire persistante : code absent, deux sous-processus",
+   "ok": true,
+   "detail": "13 codes secrets absents des prompts de rappel ; rappels reussis 0/13 ; verdicts {'juste': 0, 'faux': 6, 'refus': 6, 'non_reponse': 1} ; deux sous-processus distincts"
+  },
+  {
+   "id": "T55-7",
+   "nom": "Documents, limites, test de QI de blague",
+   "ok": true,
+   "detail": "resultats.md, rapport.md, verdicts.md, qi-blague.md et Model/README.md : 13 organes, 10 questions, blague declaree, limites et hash presents"
+  },
+  {
+   "id": "T55-8",
+   "nom": "Integrite, non-fusion, non-regression S54",
+   "ok": true,
+   "detail": "coeur S40 inchange, S54 inchange (96/26/24/26/20, 26 preuves), aucun import moteur, aucun pip install, 13 preuves isolees"
+  }
+ ]
+}

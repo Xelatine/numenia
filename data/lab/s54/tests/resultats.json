@@ -1,0 +1,69 @@
+{
+ "schema": "numenia.s54.tests/1",
+ "date": "2026-12-16",
+ "total": 10,
+ "passed": 10,
+ "failed": 0,
+ "tests": [
+  {
+   "id": "T54-1",
+   "nom": "Registre unique des 96 declarations",
+   "ok": true,
+   "detail": "96 declarations uniques, statuts {'organe_non_execute': 24, 'enseignant': 26, 'actif': 26, 'reserve': 20}"
+  },
+  {
+   "id": "T54-2",
+   "nom": "Portes, manifestes, loi 9 et coeur S40 inchange",
+   "ok": true,
+   "detail": "coeur S40 inchange 9bf75c7732d5de0e..., 0 fusion, 0 greffe, 0 entrainement, table desactives vide"
+  },
+  {
+   "id": "T54-3",
+   "nom": "Preuves d'appel, ablation de routage, isolation",
+   "ok": true,
+   "detail": "26 preuves ok, sensibilite 26/26, ablation de routage 26/26"
+  },
+  {
+   "id": "T54-4",
+   "nom": "Routes, capacites, ordre de priorite et types",
+   "ok": true,
+   "detail": "12 capacites couvertes, 26 organes routes une fois, ordre de priorite verifie"
+  },
+  {
+   "id": "T54-5",
+   "nom": "Isolation statique orchestrateur / worker",
+   "ok": true,
+   "detail": "orchestrateur sans moteur, worker sans ecriture ni coeur, offline forke, code mort whisper retire"
+  },
+  {
+   "id": "T54-6",
+   "nom": "Appels reels via l'orchestrateur, refus types et entrees invalides",
+   "ok": true,
+   "detail": "silero parole 0.9899 / silence 0.0443 ; qwen3-4b -> 'Paris' ; refus types et 8 entrees invalides verifies"
+  },
+  {
+   "id": "T54-7",
+   "nom": "CLI : liste, refus, desactivation et reactivation persistantes",
+   "ok": true,
+   "detail": "CLI --liste, refus inconnu, --desactiver/--reactiver persistants (refus seul ou repli) verifies"
+  },
+  {
+   "id": "T54-8",
+   "nom": "Fichiers, registre.md coherent, preuves et echec conserve",
+   "ok": true,
+   "detail": "7 fichiers, registre.md avec 26 lignes actives oui|oui, 26 preuves + 1 echec conserve"
+  },
+  {
+   "id": "T54-9",
+   "nom": "Documents, plan et non-fusion",
+   "ok": true,
+   "detail": "rapport, verdicts, plan, registre.md et README : 96 declarations, 26 actifs, 24 bloques, 0 fusion, section 5.4"
+  },
+  {
+   "id": "T54-10",
+   "nom": "Runtime absent et classement de l'echec Q4_0_4_4",
+   "ok": true,
+   "detail": "runtime GGUF absent -> refus runtime_absent sans traceback ; worker -> RuntimeAbsent ; qwen2.5-7b non execute"
+  }
+ ]
+}

@@ -1,0 +1,106 @@
+{
+ "schema": "numenia.s54.preuve/1",
+ "session": "S54",
+ "id": "s50/sam2.1-large",
+ "capacite": "image.segmentation",
+ "ok": true,
+ "types": {
+  "entree": "image.rgb/1",
+  "sortie": "masque/1"
+ },
+ "sorties": {
+  "principal": {
+   "image": "synthetic:formes",
+   "formes": [
+    1,
+    1,
+    3,
+    256,
+    256
+   ],
+   "ious": [
+    0.988,
+    0.4455,
+    0.8858
+   ],
+   "aires_masques": [
+    0.1894,
+    0.5754,
+    0.2041
+   ]
+  },
+  "perturbe": {
+   "image": "synthetic:noir",
+   "formes": [
+    1,
+    1,
+    3,
+    256,
+    256
+   ],
+   "ious": [
+    0.0103,
+    0.9869,
+    0.438
+   ],
+   "aires_masques": [
+    0.0032,
+    0.999,
+    0.0261
+   ]
+  }
+ },
+ "dependance": {
+  "ious_formes": [
+   0.988,
+   0.4455,
+   0.8858
+  ],
+  "ious_noir": [
+   0.0103,
+   0.9869,
+   0.438
+  ],
+  "difference_observee": true
+ },
+ "ablation_service": {
+  "mode": "ablation de routage : retrait de l'organe de la table, refus direct type, decision de route sans lui",
+  "organe_retire_du_routage": "s50/sam2.1-large",
+  "refus_direct": {
+   "ok": false,
+   "erreur": {
+    "code": "organe_desactive",
+    "message": "organe retire de la table de routage"
+   }
+  },
+  "route_sans_organe": {
+   "ok": true,
+   "capacite": "image.segmentation",
+   "choix": "s50/sam2.1-small",
+   "candidats": [
+    "s50/sam2.1-small"
+   ],
+   "candidats_avant": [
+    "s50/sam2.1-small",
+    "s50/sam2.1-large"
+   ],
+   "erreur": null,
+   "effet": "l'organe sort des candidats ; le routage passe a s50/sam2.1-small"
+  },
+  "refus_observe": true
+ },
+ "worker": {
+  "classe": "Sam2Model",
+  "chargement_s": 3.13,
+  "calcul_s": 15.69,
+  "appareil": "cpu"
+ },
+ "duree_worker_s": 30.75,
+ "isolation": {
+  "processus_separe": true,
+  "hors_ligne": true,
+  "coeur_avant": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+  "coeur_apres": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+  "coeur_inchange": true
+ }
+}

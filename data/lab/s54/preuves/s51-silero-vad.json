@@ -1,0 +1,70 @@
+{
+ "schema": "numenia.s54.preuve/1",
+ "session": "S54",
+ "id": "s51/silero-vad",
+ "capacite": "audio.vad",
+ "ok": true,
+ "types": {
+  "entree": "audio.wav/1",
+  "sortie": "probabilite/1"
+ },
+ "sorties": {
+  "principal": {
+   "audio": "parole",
+   "prob_max": 0.9899,
+   "prob_moyenne": 0.4718,
+   "trames": 198
+  },
+  "perturbe": {
+   "audio": "silence",
+   "prob_max": 0.0443,
+   "prob_moyenne": 0.0027,
+   "trames": 93
+  }
+ },
+ "dependance": {
+  "prob_max_parole": 0.9899,
+  "prob_max_silence": 0.0443,
+  "difference_observee": true
+ },
+ "ablation_service": {
+  "mode": "ablation de routage : retrait de l'organe de la table, refus direct type, decision de route sans lui",
+  "organe_retire_du_routage": "s51/silero-vad",
+  "refus_direct": {
+   "ok": false,
+   "erreur": {
+    "code": "organe_desactive",
+    "message": "organe retire de la table de routage"
+   }
+  },
+  "route_sans_organe": {
+   "ok": false,
+   "capacite": "audio.vad",
+   "choix": null,
+   "candidats": null,
+   "candidats_avant": [
+    "s51/silero-vad"
+   ],
+   "erreur": {
+    "code": "organe_desactive",
+    "message": "tous les organes de cette capacite sont retires de la table de routage"
+   },
+   "effet": "plus aucun candidat pour cette capacite : refus type organe_desactive"
+  },
+  "refus_observe": true
+ },
+ "worker": {
+  "classe": "InferenceSession",
+  "chargement_s": 0.17,
+  "calcul_s": 0.08,
+  "appareil": "cpu"
+ },
+ "duree_worker_s": 0.96,
+ "isolation": {
+  "processus_separe": true,
+  "hors_ligne": true,
+  "coeur_avant": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+  "coeur_apres": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+  "coeur_inchange": true
+ }
+}

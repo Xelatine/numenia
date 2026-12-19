@@ -1,0 +1,130 @@
+{
+ "schema": "numenia.s54.preuve/1",
+ "session": "S54",
+ "id": "s50/rf-detr-base",
+ "capacite": "image.detection",
+ "ok": true,
+ "types": {
+  "entree": "image.rgb/1",
+  "sortie": "detections/1"
+ },
+ "sorties": {
+  "principal": {
+   "image": "synthetic:formes",
+   "requetes": 300,
+   "classes": 91,
+   "score_max": 0.4336,
+   "detections_sup_0_5": 0,
+   "boites_top": [
+    {
+     "score": 0.4336,
+     "boite": [
+      0.3125,
+      0.8672,
+      0.2601,
+      0.1544
+     ]
+    },
+    {
+     "score": 0.1718,
+     "boite": [
+      0.7669,
+      0.482,
+      0.2897,
+      0.3834
+     ]
+    },
+    {
+     "score": 0.0643,
+     "boite": [
+      0.4076,
+      0.4645,
+      0.387,
+      0.5142
+     ]
+    }
+   ]
+  },
+  "perturbe": {
+   "image": "synthetic:noir",
+   "requetes": 300,
+   "classes": 91,
+   "score_max": 0.1199,
+   "detections_sup_0_5": 0,
+   "boites_top": [
+    {
+     "score": 0.1199,
+     "boite": [
+      0.4997,
+      0.4997,
+      1.0,
+      0.9983
+     ]
+    },
+    {
+     "score": 0.0244,
+     "boite": [
+      0.6126,
+      0.4954,
+      0.7725,
+      0.9892
+     ]
+    },
+    {
+     "score": 0.0229,
+     "boite": [
+      0.1842,
+      0.4997,
+      0.3692,
+      0.996
+     ]
+    }
+   ]
+  }
+ },
+ "dependance": {
+  "score_max_formes": 0.4336,
+  "score_max_noir": 0.1199,
+  "difference_observee": true
+ },
+ "ablation_service": {
+  "mode": "ablation de routage : retrait de l'organe de la table, refus direct type, decision de route sans lui",
+  "organe_retire_du_routage": "s50/rf-detr-base",
+  "refus_direct": {
+   "ok": false,
+   "erreur": {
+    "code": "organe_desactive",
+    "message": "organe retire de la table de routage"
+   }
+  },
+  "route_sans_organe": {
+   "ok": true,
+   "capacite": "image.detection",
+   "choix": "s50/rf-detr-large",
+   "candidats": [
+    "s50/rf-detr-large"
+   ],
+   "candidats_avant": [
+    "s50/rf-detr-base",
+    "s50/rf-detr-large"
+   ],
+   "erreur": null,
+   "effet": "l'organe sort des candidats ; le routage passe a s50/rf-detr-large"
+  },
+  "refus_observe": true
+ },
+ "worker": {
+  "classe": "RfDetrForObjectDetection",
+  "chargement_s": 0.89,
+  "calcul_s": 1.18,
+  "appareil": "cpu"
+ },
+ "duree_worker_s": 13.57,
+ "isolation": {
+  "processus_separe": true,
+  "hors_ligne": true,
+  "coeur_avant": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+  "coeur_apres": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+  "coeur_inchange": true
+ }
+}

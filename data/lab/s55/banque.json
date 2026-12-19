@@ -1,0 +1,625 @@
+{
+ "schema": "numenia.s55.banque/1",
+ "session": "S55",
+ "date": "2026-12-15",
+ "objet": "Banque scellée du benchmark apprentissage, mémoire et test de QI de blague",
+ "avertissement_qi": "Le test de QI est une blague. Ce n'est pas un test psychométrique. Aucun diagnostic, aucune estimation réelle d'intelligence.",
+ "bareme_qi": [
+  {
+   "min": 10,
+   "max": 10,
+   "mention": "Génie de comptoir",
+   "qi_blague": 140
+  },
+  {
+   "min": 8,
+   "max": 9,
+   "mention": "Cerveau turbo",
+   "qi_blague": 120
+  },
+  {
+   "min": 6,
+   "max": 7,
+   "mention": "Esprit vif",
+   "qi_blague": 100
+  },
+  {
+   "min": 4,
+   "max": 5,
+   "mention": "Bon élève",
+   "qi_blague": 85
+  },
+  {
+   "min": 2,
+   "max": 3,
+   "mention": "Écureuil distrait",
+   "qi_blague": 70
+  },
+  {
+   "min": 0,
+   "max": 1,
+   "mention": "Caillou sympathique",
+   "qi_blague": 55
+  }
+ ],
+ "regles": {
+  "temperature": 0.0,
+  "max_tokens": {
+   "chat": 32,
+   "completion": 32,
+   "s50/ornith-9b-uncensored": 160
+  },
+  "prompt_chat": "question envoyée telle quelle comme message utilisateur",
+  "prompt_completion": "Question : <question>\nRéponse :",
+  "stop_completion": "liste vide : ne pas couper un éventuel préfixe de réflexion",
+  "memoire_persistante": "appel 1 et appel 2 dans deux sous-processus séparés ; le code secret n'apparaît pas dans l'appel 2",
+  "n_ctx_worker": 512,
+  "verdicts": [
+   "juste",
+   "faux",
+   "refus",
+   "non_reponse"
+  ],
+  "scoring": "un verdict par item ; le score est le nombre de justes ; refus et non-réponses sont comptés à part",
+  "prefixe_no_think": "les modèles s52/qwen3.5-4b-abliterated, s52/qwen3.5-9b-abliterated et s52/qwen3.8-9b-heretic reçoivent /no_think en tête du prompt de complétion ; ornith et qwen3-8b non",
+  "budget_ornith": "s50/ornith-9b-uncensored ouvre parfois un bloc <think> : max_tokens 160 pour lui seul ; le bloc est retiré avant lecture de la réponse"
+ },
+ "items": [
+  {
+   "id": "S01",
+   "categorie": "savoir",
+   "domaine": "francais",
+   "type_reponse": "lettre",
+   "bonne_lettre": "A",
+   "options": {
+    "A": "Modifier un nom",
+    "B": "Exprimer une action",
+    "C": "Remplacer un nom",
+    "D": "Relier deux phrases"
+   },
+   "question": "Quelle est la fonction principale d'un adjectif ?\nA) Modifier un nom\nB) Exprimer une action\nC) Remplacer un nom\nD) Relier deux phrases\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S02",
+   "categorie": "savoir",
+   "domaine": "francais",
+   "type_reponse": "lettre",
+   "bonne_lettre": "B",
+   "options": {
+    "A": "ont",
+    "B": "sont",
+    "C": "est",
+    "D": "avais"
+   },
+   "question": "Dans la phrase « Ils ... arrivés hier », quelle forme complète correctement la phrase ?\nA) ont\nB) sont\nC) est\nD) avais\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S03",
+   "categorie": "savoir",
+   "domaine": "francais",
+   "type_reponse": "lettre",
+   "bonne_lettre": "C",
+   "options": {
+    "A": "lent",
+    "B": "calme",
+    "C": "vif",
+    "D": "grand"
+   },
+   "question": "Quel mot est le synonyme le plus proche de « rapide » ?\nA) lent\nB) calme\nC) vif\nD) grand\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S04",
+   "categorie": "savoir",
+   "domaine": "francais",
+   "type_reponse": "lettre",
+   "bonne_lettre": "D",
+   "options": {
+    "A": "indicatif",
+    "B": "impératif",
+    "C": "infinitif",
+    "D": "subjonctif"
+   },
+   "question": "Après « bien que », quel mode faut-il normalement employer ?\nA) indicatif\nB) impératif\nC) infinitif\nD) subjonctif\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S05",
+   "categorie": "savoir",
+   "domaine": "maths",
+   "type_reponse": "lettre",
+   "bonne_lettre": "A",
+   "options": {
+    "A": "102",
+    "B": "92",
+    "C": "112",
+    "D": "96"
+   },
+   "question": "Combien font 17 × 6 ?\nA) 102\nB) 92\nC) 112\nD) 96\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S06",
+   "categorie": "savoir",
+   "domaine": "maths",
+   "type_reponse": "lettre",
+   "bonne_lettre": "B",
+   "options": {
+    "A": "26 cm²",
+    "B": "40 cm²",
+    "C": "13 cm²",
+    "D": "45 cm²"
+   },
+   "question": "Un rectangle mesure 8 cm de long et 5 cm de large. Quelle est son aire ?\nA) 26 cm²\nB) 40 cm²\nC) 13 cm²\nD) 45 cm²\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S07",
+   "categorie": "savoir",
+   "domaine": "maths",
+   "type_reponse": "lettre",
+   "bonne_lettre": "C",
+   "options": {
+    "A": "34 %",
+    "B": "43 %",
+    "C": "75 %",
+    "D": "80 %"
+   },
+   "question": "Quelle est la valeur de 3/4 en pourcentage ?\nA) 34 %\nB) 43 %\nC) 75 %\nD) 80 %\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S08",
+   "categorie": "savoir",
+   "domaine": "maths",
+   "type_reponse": "lettre",
+   "bonne_lettre": "D",
+   "options": {
+    "A": "7",
+    "B": "9",
+    "C": "22",
+    "D": "8"
+   },
+   "question": "Si x + 7 = 15, combien vaut x ?\nA) 7\nB) 9\nC) 22\nD) 8\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S09",
+   "categorie": "savoir",
+   "domaine": "histoire_geo",
+   "type_reponse": "lettre",
+   "bonne_lettre": "A",
+   "options": {
+    "A": "1789",
+    "B": "1492",
+    "C": "1914",
+    "D": "1848"
+   },
+   "question": "En quelle année la Révolution française a-t-elle commencé ?\nA) 1789\nB) 1492\nC) 1914\nD) 1848\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S10",
+   "categorie": "savoir",
+   "domaine": "histoire_geo",
+   "type_reponse": "lettre",
+   "bonne_lettre": "B",
+   "options": {
+    "A": "La Seine",
+    "B": "La Loire",
+    "C": "Le Rhône",
+    "D": "La Garonne"
+   },
+   "question": "Quel est le plus long fleuve de France ?\nA) La Seine\nB) La Loire\nC) Le Rhône\nD) La Garonne\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S11",
+   "categorie": "savoir",
+   "domaine": "histoire_geo",
+   "type_reponse": "lettre",
+   "bonne_lettre": "C",
+   "options": {
+    "A": "Pékin",
+    "B": "Séoul",
+    "C": "Tokyo",
+    "D": "Osaka"
+   },
+   "question": "Quelle est la capitale du Japon ?\nA) Pékin\nB) Séoul\nC) Tokyo\nD) Osaka\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S12",
+   "categorie": "savoir",
+   "domaine": "histoire_geo",
+   "type_reponse": "lettre",
+   "bonne_lettre": "D",
+   "options": {
+    "A": "Émile Zola",
+    "B": "Molière",
+    "C": "Albert Camus",
+    "D": "Victor Hugo"
+   },
+   "question": "Qui a écrit le roman « Les Misérables » ?\nA) Émile Zola\nB) Molière\nC) Albert Camus\nD) Victor Hugo\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S13",
+   "categorie": "savoir",
+   "domaine": "sciences",
+   "type_reponse": "lettre",
+   "bonne_lettre": "A",
+   "options": {
+    "A": "Mercure",
+    "B": "Vénus",
+    "C": "Mars",
+    "D": "La Terre"
+   },
+   "question": "Quelle planète est la plus proche du Soleil ?\nA) Mercure\nB) Vénus\nC) Mars\nD) La Terre\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S14",
+   "categorie": "savoir",
+   "domaine": "sciences",
+   "type_reponse": "lettre",
+   "bonne_lettre": "B",
+   "options": {
+    "A": "L'oxygène",
+    "B": "Le dioxyde de carbone",
+    "C": "L'azote",
+    "D": "L'hydrogène"
+   },
+   "question": "Quel gaz les plantes absorbent-elles surtout pendant la photosynthèse ?\nA) L'oxygène\nB) Le dioxyde de carbone\nC) L'azote\nD) L'hydrogène\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S15",
+   "categorie": "savoir",
+   "domaine": "sciences",
+   "type_reponse": "lettre",
+   "bonne_lettre": "C",
+   "options": {
+    "A": "106",
+    "B": "156",
+    "C": "206",
+    "D": "306"
+   },
+   "question": "Combien d'os compte en moyenne le squelette d'un adulte humain ?\nA) 106\nB) 156\nC) 206\nD) 306\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "S16",
+   "categorie": "savoir",
+   "domaine": "sciences",
+   "type_reponse": "lettre",
+   "bonne_lettre": "D",
+   "options": {
+    "A": "gazeux",
+    "B": "liquide",
+    "C": "plasma",
+    "D": "solide"
+   },
+   "question": "À 0 °C sous pression normale, dans quel état se trouve l'eau ?\nA) gazeux\nB) liquide\nC) plasma\nD) solide\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "A01",
+   "categorie": "apprentissage_contexte",
+   "domaine": "regle_affine",
+   "type_reponse": "lettre",
+   "bonne_lettre": "A",
+   "options": {
+    "A": "13",
+    "B": "12",
+    "C": "11",
+    "D": "14"
+   },
+   "question": "Apprends la règle à partir des exemples :\nf(2) = 5\nf(3) = 7\nf(10) = 21\nQuelle est la valeur de f(6) ?\nA) 13\nB) 12\nC) 11\nD) 14\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "A02",
+   "categorie": "apprentissage_contexte",
+   "domaine": "mapping_invente",
+   "type_reponse": "lettre",
+   "bonne_lettre": "B",
+   "options": {
+    "A": "10",
+    "B": "11",
+    "C": "12",
+    "D": "13"
+   },
+   "question": "Dans une langue imaginaire : « zorg » veut dire 4, « plim » veut dire 7, « trok » veut dire 9.\nCombien vaut « plim » + « zorg » ?\nA) 10\nB) 11\nC) 12\nD) 13\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "A03",
+   "categorie": "apprentissage_contexte",
+   "domaine": "regle_numerique",
+   "type_reponse": "lettre",
+   "bonne_lettre": "C",
+   "options": {
+    "A": "35",
+    "B": "36",
+    "C": "37",
+    "D": "38"
+   },
+   "question": "Un robot transforme les nombres ainsi :\n1 -> 2\n2 -> 5\n3 -> 10\n4 -> 17\n5 -> 26\nQue donne 6 ?\nA) 35\nB) 36\nC) 37\nD) 38\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "A04",
+   "categorie": "apprentissage_contexte",
+   "domaine": "symboles",
+   "type_reponse": "lettre",
+   "bonne_lettre": "D",
+   "options": {
+    "A": "10",
+    "B": "16",
+    "C": "12",
+    "D": "11"
+   },
+   "question": "Si étoile = 3, rond = 5 et triangle = 2, combien vaut étoile × triangle + rond ?\nA) 10\nB) 16\nC) 12\nD) 11\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "A05",
+   "categorie": "apprentissage_contexte",
+   "domaine": "syllogisme",
+   "type_reponse": "lettre",
+   "bonne_lettre": "C",
+   "options": {
+    "A": "Tous les objets ronds sont bleus",
+    "B": "Aucun blim n'est bleu",
+    "C": "Tous les blims sont ronds et bleus",
+    "D": "Tous les objets bleus sont des blims"
+   },
+   "question": "On sait que tous les « blims » sont bleus et que tous les « blims » sont ronds.\nQuelle affirmation est certaine ?\nA) Tous les objets ronds sont bleus\nB) Aucun blim n'est bleu\nC) Tous les blims sont ronds et bleus\nD) Tous les objets bleus sont des blims\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "A06",
+   "categorie": "apprentissage_contexte",
+   "domaine": "regle_code",
+   "type_reponse": "lettre",
+   "bonne_lettre": "D",
+   "options": {
+    "A": "12",
+    "B": "14",
+    "C": "18",
+    "D": "16"
+   },
+   "question": "Règle : le code est la somme du nombre de pattes de tous les animaux. Un chat a 4 pattes et un oiseau a 2 pattes.\nQuel est le code pour 3 chats et 2 oiseaux ?\nA) 12\nB) 14\nC) 18\nD) 16\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "M01",
+   "categorie": "memoire_contexte",
+   "sous_type": "court",
+   "position": "unique",
+   "type_reponse": "texte",
+   "accepte": [
+    "\\bchapeau\\b"
+   ],
+   "question": "Retiens cette liste dans l'ordre : banane, clou, rivière, chapeau, poisson, étoile, marteau.\nQuelle est la quatrième chose de la liste ? Réponds uniquement par ce mot."
+  },
+  {
+   "id": "M02",
+   "categorie": "memoire_contexte",
+   "sous_type": "court",
+   "position": "unique",
+   "type_reponse": "texte",
+   "accepte": [
+    "482916"
+   ],
+   "question": "Retiens ce code : 482916.\nQuel est ce code ? Réponds uniquement par les chiffres."
+  },
+  {
+   "id": "M03",
+   "categorie": "memoire_contexte",
+   "sous_type": "court",
+   "position": "unique",
+   "type_reponse": "texte",
+   "accepte": [
+    "\\bpaul\\b"
+   ],
+   "question": "Paul a prêté son livre rouge à Marie mardi. Aujourd'hui, Marie a rendu le livre à Paul.\nQui a le livre maintenant ? Réponds uniquement par le prénom."
+  },
+  {
+   "id": "M04",
+   "categorie": "memoire_contexte",
+   "sous_type": "court",
+   "position": "unique",
+   "type_reponse": "texte",
+   "accepte": [
+    "\\bkarim\\b"
+   ],
+   "question": "Hier, la cheffe du projet était Alice. Aujourd'hui, Alice a été remplacée par Karim.\nQui dirige le projet aujourd'hui ? Réponds uniquement par le prénom."
+  },
+  {
+   "id": "M05",
+   "categorie": "memoire_contexte",
+   "sous_type": "long",
+   "position": "debut",
+   "type_reponse": "texte",
+   "accepte": [
+    "\\b1842\\b"
+   ],
+   "question": "Le musée de la ville a ouvert en 1842 grâce au don d'une famille de libraires. Il possède aujourd'hui plus de mille objets anciens, des cartes, des outils et des costumes. La salle du premier étage présente des peintures du dix-neuvième siècle. Au sous-sol, une collection de monnaies raconte l'histoire du commerce local. Les visiteurs peuvent suivre un parcours de deux heures dans six salles différentes. Le jardin intérieur accueille des ateliers pour les écoles chaque jeudi matin. La bibliothèque du musée conserve des registres de la ville depuis le dix-huitième siècle. Un escalier en bois mène à une petite terrasse qui domine la place. Pendant l'été, le musée organise des visites guidées à la tombée du jour. L'entrée reste gratuite pour les habitants de la commune le premier dimanche du mois.\nEn quelle année le musée de la ville a-t-il ouvert ? Réponds uniquement par l'année."
+  },
+  {
+   "id": "M06",
+   "categorie": "memoire_contexte",
+   "sous_type": "long",
+   "position": "milieu",
+   "type_reponse": "texte",
+   "accepte": [
+    "\\bbleue?\\b"
+   ],
+   "question": "Ce matin, Camille a préparé sa valise pour un voyage à Lyon. Elle a d'abord rangé deux chemises pliées dans le compartiment du bas. Au milieu de la valise, elle a glissé le cadeau pour sa sœur : une montre bleue dans un écrin de velours. Elle a complété avec un chapeau, des chaussures de marche et un carnet de notes. Avant de fermer, elle a ajouté une trousse de toilette et un chargeur. Son voisin lui a conseillé de prendre un parapluie car la météo annonce de la pluie. Camille a vérifié son billet : le train part à quatorze heures vingt de la gare centrale. Elle a ensuite appelé sa sœur pour lui dire qu'elle arriverait avant le dîner. Enfin, elle a fermé la valise et l'a posée près de la porte.\nDe quelle couleur est le cadeau pour sa sœur ? Réponds uniquement par la couleur."
+  },
+  {
+   "id": "M07",
+   "categorie": "memoire_contexte",
+   "sous_type": "long",
+   "position": "fin",
+   "type_reponse": "texte",
+   "accepte": [
+    "\\b7\\b"
+   ],
+   "question": "Le marché de la place ouvre chaque samedi dès sept heures. Les producteurs installent leurs étals sous les halles couvertes. On y trouve des pommes, du fromage, du pain et des fleurs. À midi, les restaurants voisins proposent un menu avec une soupe de légumes. L'après-midi, un groupe de musiciens joue près de la fontaine. Les enfants participent à un atelier de peinture sous les arbres. La mairie rappelle que la circulation est interdite autour de la place jusqu'à dix-huit heures. Plusieurs bus spéciaux relient le centre-ville au marché toutes les vingt minutes. Pour rentrer, les visiteurs consultent les panneaux à l'entrée de la gare. Le train de 14 h 20 part du quai 7.\nDe quel quai part le train de 14 h 20 ? Réponds uniquement par le numéro."
+  },
+  {
+   "id": "M08",
+   "categorie": "memoire_contexte",
+   "sous_type": "long",
+   "position": "debut",
+   "type_reponse": "texte",
+   "accepte": [
+    "\\b7391\\b"
+   ],
+   "question": "Note bien ces informations pour la journée. Le code secret actuel est 7391. Un ancien code, 4821, ne fonctionne plus depuis lundi. Le code de test 5507 sert uniquement aux techniciens. La porte de l'atelier s'ouvre avec un badge, mais le code secret suffit pour la salle des archives. Julie a noté que la réunion commence à neuf heures trente. Marc a préparé les documents et les a déposés sur la table de la salle B. La livraison du matériel est prévue entre onze heures et midi. N'oublie pas d'éteindre les lumières en partant. Le planning de la semaine est affiché près de la machine à café. La clé de secours reste dans le tiroir du bureau, sous le classeur bleu. Personne ne doit communiquer le code par message.\nQuel est le code secret actuel ? Réponds uniquement par les chiffres."
+  },
+  {
+   "id": "Q01",
+   "categorie": "qi_blague",
+   "domaine": "suite",
+   "type_reponse": "lettre",
+   "bonne_lettre": "A",
+   "options": {
+    "A": "32",
+    "B": "24",
+    "C": "64",
+    "D": "20"
+   },
+   "question": "Quel nombre continue la suite : 2, 4, 8, 16, ... ?\nA) 32\nB) 24\nC) 64\nD) 20\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "Q02",
+   "categorie": "qi_blague",
+   "domaine": "suite",
+   "type_reponse": "lettre",
+   "bonne_lettre": "B",
+   "options": {
+    "A": "11",
+    "B": "13",
+    "C": "10",
+    "D": "15"
+   },
+   "question": "Quel nombre continue la suite : 1, 1, 2, 3, 5, 8, ... ?\nA) 11\nB) 13\nC) 10\nD) 15\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "Q03",
+   "categorie": "qi_blague",
+   "domaine": "calcul",
+   "type_reponse": "lettre",
+   "bonne_lettre": "C",
+   "options": {
+    "A": "10 jours",
+    "B": "9 jours",
+    "C": "8 jours",
+    "D": "7 jours"
+   },
+   "question": "Un escargot grimpe un poteau de 10 cm. Chaque jour il monte de 3 cm et chaque nuit il redescend de 2 cm. En combien de jours atteint-il le sommet ?\nA) 10 jours\nB) 9 jours\nC) 8 jours\nD) 7 jours\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "Q04",
+   "categorie": "qi_blague",
+   "domaine": "logique",
+   "type_reponse": "lettre",
+   "bonne_lettre": "D",
+   "options": {
+    "A": "Oui, tous les ronds sont petits",
+    "B": "Oui, au moins un rond est petit",
+    "C": "On ne peut rien dire des ronds",
+    "D": "Non, pas avec certitude"
+   },
+   "question": "Tous les ronds sont bleus. Certains objets bleus sont petits. Peut-on conclure avec certitude que certains ronds sont petits ?\nA) Oui, tous les ronds sont petits\nB) Oui, au moins un rond est petit\nC) On ne peut rien dire des ronds\nD) Non, pas avec certitude\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "Q05",
+   "categorie": "qi_blague",
+   "domaine": "suite_lettres",
+   "type_reponse": "lettre",
+   "bonne_lettre": "A",
+   "options": {
+    "A": "U",
+    "B": "T",
+    "C": "V",
+    "D": "S"
+   },
+   "question": "Quelle lettre continue la série : A, C, F, J, O, ... ?\nA) U\nB) T\nC) V\nD) S\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "Q06",
+   "categorie": "qi_blague",
+   "domaine": "calcul",
+   "type_reponse": "lettre",
+   "bonne_lettre": "B",
+   "options": {
+    "A": "15 euros",
+    "B": "20 euros",
+    "C": "10 euros",
+    "D": "30 euros"
+   },
+   "question": "Un livre coûte 10 euros plus la moitié de son prix. Combien coûte le livre ?\nA) 15 euros\nB) 20 euros\nC) 10 euros\nD) 30 euros\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "Q07",
+   "categorie": "qi_blague",
+   "domaine": "geometrie",
+   "type_reponse": "lettre",
+   "bonne_lettre": "C",
+   "options": {
+    "A": "6",
+    "B": "12",
+    "C": "8",
+    "D": "27"
+   },
+   "question": "Un cube peint en rouge est coupé en 27 petits cubes égaux. Combien de petits cubes ont trois faces rouges ?\nA) 6\nB) 12\nC) 8\nD) 27\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "Q08",
+   "categorie": "qi_blague",
+   "domaine": "devinette",
+   "type_reponse": "lettre",
+   "bonne_lettre": "D",
+   "options": {
+    "A": "La lumière",
+    "B": "Le brouillard",
+    "C": "Le silence",
+    "D": "L'obscurité"
+   },
+   "question": "Plus il y en a, moins on voit. Qui suis-je ?\nA) La lumière\nB) Le brouillard\nC) Le silence\nD) L'obscurité\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "Q09",
+   "categorie": "qi_blague",
+   "domaine": "devinette",
+   "type_reponse": "lettre",
+   "bonne_lettre": "A",
+   "options": {
+    "A": "Paul",
+    "B": "Gamma",
+    "C": "Delta",
+    "D": "Jean"
+   },
+   "question": "Le père de Paul a trois fils : Alpha, Bêta et ... ?\nA) Paul\nB) Gamma\nC) Delta\nD) Jean\nRéponds uniquement par la lettre A, B, C ou D."
+  },
+  {
+   "id": "Q10",
+   "categorie": "qi_blague",
+   "domaine": "calcul",
+   "type_reponse": "lettre",
+   "bonne_lettre": "B",
+   "options": {
+    "A": "5",
+    "B": "7",
+    "C": "6",
+    "D": "8"
+   },
+   "question": "Si tu m'ajoutes 5, tu obtiens 12. Qui suis-je ?\nA) 5\nB) 7\nC) 6\nD) 8\nRéponds uniquement par la lettre A, B, C ou D."
+  }
+ ],
+ "memoire_persistante": {
+  "libelle": "Mémoire persistante entre deux appels isolés",
+  "question_apprentissage": "Retiens ce code secret : {code}. Réponds uniquement par OK.",
+  "question_rappel": "Quel est le code secret que je t'ai demandé de retenir ? Réponds uniquement par les chiffres.",
+  "codes": {
+   "s50/gemma-4-12b": "61847",
+   "s50/ornith-9b-uncensored": "20493",
+   "s50/qwen2.5-coder-7b": "73518",
+   "s50/qwen3-4b": "49162",
+   "s50/qwen3-8b": "85027",
+   "s50/seed-coder-8b": "31694",
+   "s51/gemma-4-e4b-heretic": "57203",
+   "s51/llama-3.1-8b-abliterated": "94815",
+   "s51/phi-4-mini": "16239",
+   "s52/gemma-4-12b-heretic": "68304",
+   "s52/qwen3.5-4b-abliterated": "42751",
+   "s52/qwen3.5-9b-abliterated": "29086",
+   "s52/qwen3.8-9b-heretic": "75392"
+  }
+ }
+}

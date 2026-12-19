@@ -1,0 +1,243 @@
+{
+ "schema": "numenia.s54.preuve/1",
+ "session": "S54",
+ "id": "s50/dav2-small",
+ "capacite": "image.profondeur",
+ "ok": true,
+ "types": {
+  "entree": "image.rgb/1",
+  "sortie": "grille.profondeur/1"
+ },
+ "sorties": {
+  "principal": {
+   "image": "synthetic:formes",
+   "forme": [
+    1,
+    392,
+    518
+   ],
+   "moyenne": 1.7298,
+   "ecart_type": 0.2258,
+   "grille": [
+    [
+     1.5948,
+     1.5456,
+     1.4893,
+     1.4602,
+     1.4728,
+     1.5063,
+     1.5954,
+     1.6847
+    ],
+    [
+     1.5526,
+     1.5025,
+     1.4882,
+     1.4695,
+     1.4663,
+     1.457,
+     1.5509,
+     1.6469
+    ],
+    [
+     1.5161,
+     1.5005,
+     1.6096,
+     1.5979,
+     1.5661,
+     1.5279,
+     1.6743,
+     1.6262
+    ],
+    [
+     1.5301,
+     1.5244,
+     1.6578,
+     1.6436,
+     1.6131,
+     1.7725,
+     1.9193,
+     1.7239
+    ],
+    [
+     1.5993,
+     1.5912,
+     1.7282,
+     1.7226,
+     1.7005,
+     1.8341,
+     1.9956,
+     1.8049
+    ],
+    [
+     1.7284,
+     1.6731,
+     1.7188,
+     1.7202,
+     1.738,
+     1.7574,
+     1.9146,
+     1.9426
+    ],
+    [
+     1.9167,
+     1.7874,
+     1.7302,
+     1.7187,
+     1.7877,
+     1.8872,
+     2.0287,
+     2.1458
+    ],
+    [
+     2.1458,
+     2.0747,
+     2.0873,
+     1.9854,
+     2.021,
+     2.1175,
+     2.2464,
+     2.3603
+    ]
+   ]
+  },
+  "perturbe": {
+   "image": "synthetic:flou",
+   "forme": [
+    1,
+    392,
+    518
+   ],
+   "moyenne": 1.8935,
+   "ecart_type": 0.4725,
+   "grille": [
+    [
+     3.0654,
+     2.8956,
+     2.7085,
+     2.5712,
+     2.5037,
+     2.521,
+     2.6335,
+     2.7929
+    ],
+    [
+     2.6691,
+     2.4829,
+     2.2939,
+     2.1485,
+     2.052,
+     2.0618,
+     2.1735,
+     2.3402
+    ],
+    [
+     2.244,
+     2.0461,
+     1.8776,
+     1.7442,
+     1.6211,
+     1.6016,
+     1.6898,
+     1.8589
+    ],
+    [
+     1.9598,
+     1.768,
+     1.6198,
+     1.4906,
+     1.3488,
+     1.3145,
+     1.4077,
+     1.5668
+    ],
+    [
+     1.8548,
+     1.6572,
+     1.4937,
+     1.3619,
+     1.2396,
+     1.1997,
+     1.3018,
+     1.478
+    ],
+    [
+     1.9244,
+     1.6933,
+     1.4794,
+     1.3462,
+     1.2833,
+     1.2759,
+     1.3859,
+     1.5773
+    ],
+    [
+     2.1879,
+     1.8882,
+     1.6626,
+     1.5426,
+     1.5118,
+     1.539,
+     1.6669,
+     1.8772
+    ],
+    [
+     2.5697,
+     2.2222,
+     1.9799,
+     1.8557,
+     1.8386,
+     1.8956,
+     2.0461,
+     2.2734
+    ]
+   ]
+  }
+ },
+ "dependance": {
+  "correlation_formes_flou": -0.2286,
+  "ecart_type_formes": 0.2258,
+  "ecart_type_flou": 0.4725,
+  "difference_observee": true
+ },
+ "ablation_service": {
+  "mode": "ablation de routage : retrait de l'organe de la table, refus direct type, decision de route sans lui",
+  "organe_retire_du_routage": "s50/dav2-small",
+  "refus_direct": {
+   "ok": false,
+   "erreur": {
+    "code": "organe_desactive",
+    "message": "organe retire de la table de routage"
+   }
+  },
+  "route_sans_organe": {
+   "ok": false,
+   "capacite": "image.profondeur",
+   "choix": null,
+   "candidats": null,
+   "candidats_avant": [
+    "s50/dav2-small"
+   ],
+   "erreur": {
+    "code": "organe_desactive",
+    "message": "tous les organes de cette capacite sont retires de la table de routage"
+   },
+   "effet": "plus aucun candidat pour cette capacite : refus type organe_desactive"
+  },
+  "refus_observe": true
+ },
+ "worker": {
+  "classe": "DepthAnythingForDepthEstimation",
+  "chargement_s": 0.67,
+  "calcul_s": 0.89,
+  "appareil": "cpu"
+ },
+ "duree_worker_s": 13.04,
+ "isolation": {
+  "processus_separe": true,
+  "hors_ligne": true,
+  "coeur_avant": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+  "coeur_apres": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+  "coeur_inchange": true
+ }
+}

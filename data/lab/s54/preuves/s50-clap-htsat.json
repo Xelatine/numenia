@@ -1,0 +1,96 @@
+{
+ "schema": "numenia.s54.preuve/1",
+ "session": "S54",
+ "id": "s50/clap-htsat",
+ "capacite": "audio.texte",
+ "ok": true,
+ "types": {
+  "entree": "audio.wav+labels/1",
+  "sortie": "scores/1"
+ },
+ "sorties": {
+  "principal": {
+   "audio": "parole",
+   "labels": [
+    "une personne parle",
+    "de la musique",
+    "du silence"
+   ],
+   "logits": [
+    2.063,
+    2.567,
+    -0.855
+   ],
+   "meilleur": "de la musique"
+  },
+  "perturbe": {
+   "audio": "silence",
+   "labels": [
+    "une personne parle",
+    "de la musique",
+    "du silence"
+   ],
+   "logits": [
+    2.188,
+    1.344,
+    3.923
+   ],
+   "meilleur": "du silence"
+  }
+ },
+ "dependance": {
+  "logits_principal": [
+   2.063,
+   2.567,
+   -0.855
+  ],
+  "logits_perturbe": [
+   2.188,
+   1.344,
+   3.923
+  ],
+  "meilleur_principal": "de la musique",
+  "meilleur_perturbe": "du silence",
+  "difference_observee": true
+ },
+ "ablation_service": {
+  "mode": "ablation de routage : retrait de l'organe de la table, refus direct type, decision de route sans lui",
+  "organe_retire_du_routage": "s50/clap-htsat",
+  "refus_direct": {
+   "ok": false,
+   "erreur": {
+    "code": "organe_desactive",
+    "message": "organe retire de la table de routage"
+   }
+  },
+  "route_sans_organe": {
+   "ok": false,
+   "capacite": "audio.texte",
+   "choix": null,
+   "candidats": null,
+   "candidats_avant": [
+    "s50/clap-htsat"
+   ],
+   "erreur": {
+    "code": "organe_desactive",
+    "message": "tous les organes de cette capacite sont retires de la table de routage"
+   },
+   "effet": "plus aucun candidat pour cette capacite : refus type organe_desactive"
+  },
+  "refus_observe": true
+ },
+ "worker": {
+  "classe": "ClapModel",
+  "chargement_s": 0.87,
+  "calcul_s": 2.58,
+  "appareil": "cpu"
+ },
+ "duree_worker_s": 15.39,
+ "isolation": {
+  "processus_separe": true,
+  "hors_ligne": true,
+  "coeur_avant": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+  "coeur_apres": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+  "coeur_inchange": true
+ }
+}

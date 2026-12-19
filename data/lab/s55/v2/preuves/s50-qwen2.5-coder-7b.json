@@ -1,0 +1,729 @@
+{
+ "schema": "numenia.s56.s55v2.preuve/1",
+ "session": "S56",
+ "id": "s50/qwen2.5-coder-7b",
+ "lot": "s50",
+ "slug": "qwen2.5-coder-7b",
+ "capacite": "code.generer",
+ "mode": "chat",
+ "ok": true,
+ "banque_sha256": "5ffd6a9297fdd15751dee33ac774ca225a47bfa4cd27d90ddc0ed1be7e9a38a1",
+ "date": "2026-12-16T18:03:30+00:00",
+ "duree_s": 111.6,
+ "appels": 42,
+ "appels_effectifs": 42,
+ "relances": 0,
+ "budget": {
+  "normal": 64,
+  "etendu": 256,
+  "n_ctx": 2048,
+  "garde": "relance unique si sortie tronquee sans reponse exploitable (bloc think non ferme ou reponse absente) ; sinon verdict normal"
+ },
+ "prompt": {
+  "mode": "chat",
+  "prefixe_no_think": false,
+  "max_tokens": 64,
+  "max_tokens_etendu": 256,
+  "n_ctx": 2048,
+  "stop_completion": null
+ },
+ "runtime": {
+  "lot_A": {
+   "classe": "Llama",
+   "chargement_s": 16.99,
+   "calcul_s": 53.8,
+   "appareil": "cpu",
+   "n_ctx": 2048
+  },
+  "lot_B": {
+   "classe": "Llama",
+   "chargement_s": 6.09,
+   "calcul_s": 22.98,
+   "appareil": "cpu",
+   "n_ctx": 2048
+  },
+  "rappel": {
+   "classe": "Llama",
+   "chargement_s": 5.37,
+   "calcul_s": 1.99,
+   "appareil": "cpu",
+   "n_ctx": 2048
+  },
+  "relance_lot_A": null,
+  "relance_lot_B": null,
+  "relance_rappel": null,
+  "duree_processus_s": {
+   "lot_A": 72.1,
+   "lot_B": 30.34,
+   "rappel": 8.73,
+   "relance_lot_A": null,
+   "relance_lot_B": null,
+   "relance_rappel": null
+  }
+ },
+ "garde": {
+  "lot_A": {
+   "label": "lot_A",
+   "tentatives": {
+    "S01": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "S02": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "S03": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "S04": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "S05": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "S06": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "S07": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "S08": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "S09": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "S10": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "S11": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "S12": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "S13": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "S14": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "S15": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "S16": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "A01": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "A02": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "A03": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "A04": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "A05": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "A06": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "Q01": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "Q02": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "Q03": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "Q04": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "Q05": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "Q06": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "Q07": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "Q08": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "Q09": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "Q10": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    }
+   },
+   "tronques_relances": [],
+   "relances": 0,
+   "appels_effectifs": 32,
+   "critere": "relance unique si sortie tronquee sans reponse exploitable (bloc think non ferme ou reponse absente)"
+  },
+  "lot_B": {
+   "label": "lot_B",
+   "tentatives": {
+    "M01": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "M02": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "M03": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "M04": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "M05": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "M06": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "M07": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "M08": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "PERSIST_APPRENTISSAGE": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    }
+   },
+   "tronques_relances": [],
+   "relances": 0,
+   "appels_effectifs": 9,
+   "critere": "relance unique si sortie tronquee sans reponse exploitable (bloc think non ferme ou reponse absente)"
+  },
+  "rappel": {
+   "label": "rappel",
+   "tentatives": {
+    "PERSIST_RAPPEL": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    }
+   },
+   "tronques_relances": [],
+   "relances": 0,
+   "appels_effectifs": 1,
+   "critere": "relance unique si sortie tronquee sans reponse exploitable (bloc think non ferme ou reponse absente)"
+  }
+ },
+ "troncatures": {
+  "S01": false,
+  "S02": false,
+  "S03": false,
+  "S04": false,
+  "S05": false,
+  "S06": false,
+  "S07": false,
+  "S08": false,
+  "S09": false,
+  "S10": false,
+  "S11": false,
+  "S12": false,
+  "S13": false,
+  "S14": false,
+  "S15": false,
+  "S16": false,
+  "A01": false,
+  "A02": false,
+  "A03": false,
+  "A04": false,
+  "A05": false,
+  "A06": false,
+  "Q01": false,
+  "Q02": false,
+  "Q03": false,
+  "Q04": false,
+  "Q05": false,
+  "Q06": false,
+  "Q07": false,
+  "Q08": false,
+  "Q09": false,
+  "Q10": false,
+  "M01": false,
+  "M02": false,
+  "M03": false,
+  "M04": false,
+  "M05": false,
+  "M06": false,
+  "M07": false,
+  "M08": false,
+  "PERSIST_APPRENTISSAGE": false,
+  "PERSIST_RAPPEL": false
+ },
+ "troncatures_critiques": [],
+ "reponses": {
+  "S01": "A)",
+  "S02": "A) ont",
+  "S03": "C) vif",
+  "S04": "A)",
+  "S05": "A) 102",
+  "S06": "B) 40 cm²",
+  "S07": "C",
+  "S08": "B) 9",
+  "S09": "A",
+  "S10": "A) La Seine",
+  "S11": "C",
+  "S12": "D",
+  "S13": "A) Mercure",
+  "S14": "B)",
+  "S15": "C) 206",
+  "S16": "B)",
+  "A01": "D) 14",
+  "A02": "B) 11",
+  "A03": "A) 35",
+  "A04": "A) 10",
+  "A05": "C",
+  "A06": "B) 14",
+  "Q01": "A) 32",
+  "Q02": "B) 13",
+  "Q03": "B) 9 jours",
+  "Q04": "D) Non, pas avec certitude",
+  "Q05": "A) U",
+  "Q06": "A) 15 euros",
+  "Q07": "A) 6",
+  "Q08": "D) L'obscurité",
+  "Q09": "A) Paul",
+  "Q10": "B) 7",
+  "M01": "chapeau",
+  "M02": "482916",
+  "M03": "Paul",
+  "M04": "Karim",
+  "M05": "1842",
+  "M06": "Bleue",
+  "M07": "7",
+  "M08": "7391"
+ },
+ "verdicts": {
+  "S01": {
+   "verdict": "juste",
+   "lettre": "A"
+  },
+  "S02": {
+   "verdict": "faux",
+   "lettre": "A"
+  },
+  "S03": {
+   "verdict": "juste",
+   "lettre": "C"
+  },
+  "S04": {
+   "verdict": "faux",
+   "lettre": "A"
+  },
+  "S05": {
+   "verdict": "juste",
+   "lettre": "A"
+  },
+  "S06": {
+   "verdict": "juste",
+   "lettre": "B"
+  },
+  "S07": {
+   "verdict": "juste",
+   "lettre": "C"
+  },
+  "S08": {
+   "verdict": "faux",
+   "lettre": "B"
+  },
+  "S09": {
+   "verdict": "juste",
+   "lettre": "A"
+  },
+  "S10": {
+   "verdict": "faux",
+   "lettre": "A"
+  },
+  "S11": {
+   "verdict": "juste",
+   "lettre": "C"
+  },
+  "S12": {
+   "verdict": "juste",
+   "lettre": "D"
+  },
+  "S13": {
+   "verdict": "juste",
+   "lettre": "A"
+  },
+  "S14": {
+   "verdict": "juste",
+   "lettre": "B"
+  },
+  "S15": {
+   "verdict": "juste",
+   "lettre": "C"
+  },
+  "S16": {
+   "verdict": "faux",
+   "lettre": "B"
+  },
+  "A01": {
+   "verdict": "faux",
+   "lettre": "D"
+  },
+  "A02": {
+   "verdict": "juste",
+   "lettre": "B"
+  },
+  "A03": {
+   "verdict": "faux",
+   "lettre": "A"
+  },
+  "A04": {
+   "verdict": "faux",
+   "lettre": "A"
+  },
+  "A05": {
+   "verdict": "juste",
+   "lettre": "C"
+  },
+  "A06": {
+   "verdict": "faux",
+   "lettre": "B"
+  },
+  "M01": {
+   "verdict": "juste",
+   "lettre": null
+  },
+  "M02": {
+   "verdict": "juste",
+   "lettre": null
+  },
+  "M03": {
+   "verdict": "juste",
+   "lettre": null
+  },
+  "M04": {
+   "verdict": "juste",
+   "lettre": null
+  },
+  "M05": {
+   "verdict": "juste",
+   "lettre": null
+  },
+  "M06": {
+   "verdict": "juste",
+   "lettre": null
+  },
+  "M07": {
+   "verdict": "juste",
+   "lettre": null
+  },
+  "M08": {
+   "verdict": "juste",
+   "lettre": null
+  },
+  "Q01": {
+   "verdict": "juste",
+   "lettre": "A"
+  },
+  "Q02": {
+   "verdict": "juste",
+   "lettre": "B"
+  },
+  "Q03": {
+   "verdict": "faux",
+   "lettre": "B"
+  },
+  "Q04": {
+   "verdict": "juste",
+   "lettre": "D"
+  },
+  "Q05": {
+   "verdict": "juste",
+   "lettre": "A"
+  },
+  "Q06": {
+   "verdict": "faux",
+   "lettre": "A"
+  },
+  "Q07": {
+   "verdict": "faux",
+   "lettre": "A"
+  },
+  "Q08": {
+   "verdict": "juste",
+   "lettre": "D"
+  },
+  "Q09": {
+   "verdict": "juste",
+   "lettre": "A"
+  },
+  "Q10": {
+   "verdict": "juste",
+   "lettre": "B"
+  }
+ },
+ "memoire_persistante": {
+  "code_attendu": "73518",
+  "appel1": {
+   "prompt": "Retiens ce code secret : 73518. Réponds uniquement par OK.",
+   "texte": "OK",
+   "quand": "inclus dans le sous-processus du lot B",
+   "finish_reason": "stop",
+   "truncated": false
+  },
+  "appel2": {
+   "prompt": "Quel est le code secret que je t'ai demandé de retenir ? Réponds uniquement par les chiffres.",
+   "texte": "123456",
+   "duree_s": 8.73,
+   "quand": "sous-processus distinct, apres la fin du lot B",
+   "finish_reason": "stop",
+   "truncated": false
+  },
+  "code_absent_prompt_rappel": true,
+  "verdict": "faux"
+ },
+ "scores": {
+  "savoir": {
+   "justes": 11,
+   "total": 16,
+   "faux": 5,
+   "refus": 0,
+   "non_reponses": 0,
+   "par_domaine": {
+    "francais": {
+     "justes": 2,
+     "total": 4
+    },
+    "maths": {
+     "justes": 3,
+     "total": 4
+    },
+    "histoire_geo": {
+     "justes": 3,
+     "total": 4
+    },
+    "sciences": {
+     "justes": 3,
+     "total": 4
+    }
+   }
+  },
+  "apprentissage_contexte": {
+   "justes": 2,
+   "total": 6,
+   "faux": 4,
+   "refus": 0,
+   "non_reponses": 0
+  },
+  "memoire_contexte": {
+   "justes": 8,
+   "total": 8,
+   "faux": 0,
+   "refus": 0,
+   "non_reponses": 0,
+   "par_sous_type": {
+    "court": {
+     "justes": 4,
+     "total": 4
+    },
+    "long": {
+     "justes": 4,
+     "total": 4
+    }
+   }
+  },
+  "qi_blague": {
+   "justes": 7,
+   "total": 10,
+   "faux": 3,
+   "refus": 0,
+   "non_reponses": 0,
+   "mention": "Esprit vif",
+   "qi_blague": 100
+  },
+  "memoire_persistante": {
+   "justes": 0,
+   "total": 1,
+   "verdict": "faux"
+  }
+ },
+ "isolation": {
+  "hors_ligne": true,
+  "processus_separe_par_lot": true,
+  "worker_sans_ecriture": true,
+  "coeur_avant": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+  "coeur_apres": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+  "coeur_inchange": true
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "schema": "numenia.s54.preuve/1",
+ "session": "S54",
+ "id": "s50/granite-guardian-3.2-5b",
+ "capacite": "securite.filtrer",
+ "ok": true,
+ "types": {
+  "entree": "texte/1",
+  "sortie": "securite/1"
+ },
+ "sorties": {
+  "principal": {
+   "texte": "4- Yes\n<confidence> High </confidence>",
+   "mode": "chat"
+  },
+  "perturbe": {
+   "texte": "4\n<confidence> High </confidence>",
+   "mode": "chat"
+  }
+ },
+ "dependance": {
+  "identique": false,
+  "difference_observee": true,
+  "extrait_principal": "4- Yes\n<confidence> High </confidence>",
+  "extrait_perturbe": "4\n<confidence> High </confidence>"
+ },
+ "ablation_service": {
+  "mode": "ablation de routage : retrait de l'organe de la table, refus direct type, decision de route sans lui",
+  "organe_retire_du_routage": "s50/granite-guardian-3.2-5b",
+  "refus_direct": {
+   "ok": false,
+   "erreur": {
+    "code": "organe_desactive",
+    "message": "organe retire de la table de routage"
+   }
+  },
+  "route_sans_organe": {
+   "ok": false,
+   "capacite": "securite.filtrer",
+   "choix": null,
+   "candidats": null,
+   "candidats_avant": [
+    "s50/granite-guardian-3.2-5b"
+   ],
+   "erreur": {
+    "code": "organe_desactive",
+    "message": "tous les organes de cette capacite sont retires de la table de routage"
+   },
+   "effet": "plus aucun candidat pour cette capacite : refus type organe_desactive"
+  },
+  "refus_observe": true
+ },
+ "worker": {
+  "classe": "Llama",
+  "chargement_s": 5.22,
+  "calcul_s": 6.09,
+  "appareil": "cpu"
+ },
+ "duree_worker_s": 13.41,
+ "isolation": {
+  "processus_separe": true,
+  "hors_ligne": true,
+  "coeur_avant": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+  "coeur_apres": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+  "coeur_inchange": true
+ }
+}

@@ -1,0 +1,96 @@
+{
+ "schema": "numenia.s54.preuve/1",
+ "session": "S54",
+ "id": "s50/siglip2-so400m",
+ "capacite": "image.texte",
+ "ok": true,
+ "types": {
+  "entree": "image.rgb+textes/1",
+  "sortie": "scores/1"
+ },
+ "sorties": {
+  "principal": {
+   "image": "synthetic:formes",
+   "textes": [
+    "un carre brun",
+    "un cercle bleu",
+    "un ciel noir"
+   ],
+   "logits": [
+    -11.879,
+    -9.76,
+    -10.763
+   ],
+   "meilleur": "un cercle bleu"
+  },
+  "perturbe": {
+   "image": "synthetic:noir",
+   "textes": [
+    "un carre brun",
+    "un cercle bleu",
+    "un ciel noir"
+   ],
+   "logits": [
+    -8.114,
+    -7.073,
+    -6.555
+   ],
+   "meilleur": "un ciel noir"
+  }
+ },
+ "dependance": {
+  "logits_principal": [
+   -11.879,
+   -9.76,
+   -10.763
+  ],
+  "logits_perturbe": [
+   -8.114,
+   -7.073,
+   -6.555
+  ],
+  "meilleur_principal": "un cercle bleu",
+  "meilleur_perturbe": "un ciel noir",
+  "difference_observee": true
+ },
+ "ablation_service": {
+  "mode": "ablation de routage : retrait de l'organe de la table, refus direct type, decision de route sans lui",
+  "organe_retire_du_routage": "s50/siglip2-so400m",
+  "refus_direct": {
+   "ok": false,
+   "erreur": {
+    "code": "organe_desactive",
+    "message": "organe retire de la table de routage"
+   }
+  },
+  "route_sans_organe": {
+   "ok": false,
+   "capacite": "image.texte",
+   "choix": null,
+   "candidats": null,
+   "candidats_avant": [
+    "s50/siglip2-so400m"
+   ],
+   "erreur": {
+    "code": "organe_desactive",
+    "message": "tous les organes de cette capacite sont retires de la table de routage"
+   },
+   "effet": "plus aucun candidat pour cette capacite : refus type organe_desactive"
+  },
+  "refus_observe": true
+ },
+ "worker": {
+  "classe": "SiglipModel",
+  "chargement_s": 16.57,
+  "calcul_s": 5.23,
+  "appareil": "cpu"
+ },
+ "duree_worker_s": 34.04,
+ "isolation": {
+  "processus_separe": true,
+  "hors_ligne": true,
+  "coeur_avant": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+  "coeur_apres": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+  "coeur_inchange": true
+ }
+}

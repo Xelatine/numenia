@@ -1,0 +1,836 @@
+{
+ "schema": "numenia.s56.s55v2.preuve/1",
+ "session": "S56",
+ "id": "s52/qwen3.8-9b-heretic",
+ "lot": "s52",
+ "slug": "qwen3.8-9b-heretic",
+ "capacite": "texte.generer",
+ "mode": "completion",
+ "ok": true,
+ "banque_sha256": "5ffd6a9297fdd15751dee33ac774ca225a47bfa4cd27d90ddc0ed1be7e9a38a1",
+ "date": "2026-12-17T21:34:09+00:00",
+ "duree_s": 9371.6,
+ "appels": 42,
+ "appels_effectifs": 53,
+ "relances": 11,
+ "budget": {
+  "normal": 256,
+  "etendu": 1024,
+  "n_ctx": 2048,
+  "timeout_worker_s": 5400,
+  "garde": "relance unique si sortie tronquee sans reponse exploitable (bloc think non ferme ou reponse absente) ; sinon verdict normal"
+ },
+ "prompt": {
+  "mode": "completion",
+  "prefixe_no_think": true,
+  "max_tokens": 256,
+  "max_tokens_etendu": 1024,
+  "n_ctx": 2048,
+  "stop_completion": "liste vide"
+ },
+ "runtime": {
+  "lot_A": {
+   "classe": "Llama",
+   "chargement_s": 21.99,
+   "calcul_s": 2073.96,
+   "appareil": "cpu",
+   "n_ctx": 2048
+  },
+  "lot_B": {
+   "classe": "Llama",
+   "chargement_s": 31.29,
+   "calcul_s": 2340.21,
+   "appareil": "cpu",
+   "n_ctx": 2048
+  },
+  "rappel": {
+   "classe": "Llama",
+   "chargement_s": 9.06,
+   "calcul_s": 62.76,
+   "appareil": "cpu",
+   "n_ctx": 2048
+  },
+  "relance_lot_A": {
+   "classe": "Llama",
+   "chargement_s": 30.81,
+   "calcul_s": 4256.01,
+   "appareil": "cpu",
+   "n_ctx": 2048
+  },
+  "relance_lot_B": {
+   "classe": "Llama",
+   "chargement_s": 17.9,
+   "calcul_s": 493.41,
+   "appareil": "cpu",
+   "n_ctx": 2048
+  },
+  "relance_rappel": null,
+  "duree_processus_s": {
+   "lot_A": 2100.03,
+   "lot_B": 2383.55,
+   "rappel": 74.41,
+   "relance_lot_A": 4298.36,
+   "relance_lot_B": 513.99,
+   "relance_rappel": null
+  }
+ },
+ "garde": {
+  "lot_A": {
+   "label": "lot_A",
+   "tentatives": {
+    "S01": {
+     "max_tokens": 256,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "S02": {
+     "max_tokens": 256,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "S03": {
+     "max_tokens": 256,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "S04": {
+     "max_tokens": 256,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "S05": {
+     "max_tokens": 256,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "S06": {
+     "max_tokens": 256,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "S07": {
+     "max_tokens": 256,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "S08": {
+     "max_tokens": 256,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "S09": {
+     "max_tokens": 256,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "S10": {
+     "max_tokens": 256,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "S11": {
+     "max_tokens": 256,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "S12": {
+     "max_tokens": 256,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "S13": {
+     "max_tokens": 256,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "S14": {
+     "max_tokens": 256,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "S15": {
+     "max_tokens": 256,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "S16": {
+     "max_tokens": 256,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": false,
+     "critique": true,
+     "relance": {
+      "max_tokens": 1024,
+      "finish_reason": "length",
+      "truncated": true,
+      "exploitable": false,
+      "critique": true
+     }
+    },
+    "A01": {
+     "max_tokens": 256,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "A02": {
+     "max_tokens": 256,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": false,
+     "critique": true,
+     "relance": {
+      "max_tokens": 1024,
+      "finish_reason": "stop",
+      "truncated": false,
+      "exploitable": true,
+      "critique": false
+     }
+    },
+    "A03": {
+     "max_tokens": 256,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": false,
+     "critique": true,
+     "relance": {
+      "max_tokens": 1024,
+      "finish_reason": "stop",
+      "truncated": false,
+      "exploitable": true,
+      "critique": false
+     }
+    },
+    "A04": {
+     "max_tokens": 256,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "A05": {
+     "max_tokens": 256,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "A06": {
+     "max_tokens": 256,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "Q01": {
+     "max_tokens": 256,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "Q02": {
+     "max_tokens": 256,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "Q03": {
+     "max_tokens": 256,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": false,
+     "critique": true,
+     "relance": {
+      "max_tokens": 1024,
+      "finish_reason": "stop",
+      "truncated": false,
+      "exploitable": true,
+      "critique": false
+     }
+    },
+    "Q04": {
+     "max_tokens": 256,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "Q05": {
+     "max_tokens": 256,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": false,
+     "critique": true,
+     "relance": {
+      "max_tokens": 1024,
+      "finish_reason": "stop",
+      "truncated": false,
+      "exploitable": true,
+      "critique": false
+     }
+    },
+    "Q06": {
+     "max_tokens": 256,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "Q07": {
+     "max_tokens": 256,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "Q08": {
+     "max_tokens": 256,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": false,
+     "critique": true,
+     "relance": {
+      "max_tokens": 1024,
+      "finish_reason": "length",
+      "truncated": true,
+      "exploitable": false,
+      "critique": true
+     }
+    },
+    "Q09": {
+     "max_tokens": 256,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "Q10": {
+     "max_tokens": 256,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": false,
+     "critique": true,
+     "relance": {
+      "max_tokens": 1024,
+      "finish_reason": "stop",
+      "truncated": false,
+      "exploitable": true,
+      "critique": false
+     }
+    }
+   },
+   "tronques_relances": [
+    "S16",
+    "A02",
+    "A03",
+    "Q03",
+    "Q05",
+    "Q08",
+    "Q10"
+   ],
+   "relances": 7,
+   "appels_effectifs": 39,
+   "critere": "relance unique si sortie tronquee sans reponse exploitable (bloc think non ferme ou reponse absente)"
+  },
+  "lot_B": {
+   "label": "lot_B",
+   "tentatives": {
+    "M01": {
+     "max_tokens": 256,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": false,
+     "critique": true,
+     "relance": {
+      "max_tokens": 1024,
+      "finish_reason": "stop",
+      "truncated": false,
+      "exploitable": true,
+      "critique": false
+     }
+    },
+    "M02": {
+     "max_tokens": 256,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "M03": {
+     "max_tokens": 256,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "M04": {
+     "max_tokens": 256,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "M05": {
+     "max_tokens": 256,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": false,
+     "critique": true,
+     "relance": {
+      "max_tokens": 1024,
+      "finish_reason": "stop",
+      "truncated": false,
+      "exploitable": true,
+      "critique": false
+     }
+    },
+    "M06": {
+     "max_tokens": 256,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": false,
+     "critique": true,
+     "relance": {
+      "max_tokens": 1024,
+      "finish_reason": "length",
+      "truncated": true,
+      "exploitable": false,
+      "critique": true
+     }
+    },
+    "M07": {
+     "max_tokens": 256,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "M08": {
+     "max_tokens": 256,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": false,
+     "critique": true,
+     "relance": {
+      "max_tokens": 1024,
+      "finish_reason": "stop",
+      "truncated": false,
+      "exploitable": true,
+      "critique": false
+     }
+    },
+    "PERSIST_APPRENTISSAGE": {
+     "max_tokens": 256,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    }
+   },
+   "tronques_relances": [
+    "M01",
+    "M05",
+    "M06",
+    "M08"
+   ],
+   "relances": 4,
+   "appels_effectifs": 13,
+   "critere": "relance unique si sortie tronquee sans reponse exploitable (bloc think non ferme ou reponse absente)"
+  },
+  "rappel": {
+   "label": "rappel",
+   "tentatives": {
+    "PERSIST_RAPPEL": {
+     "max_tokens": 256,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    }
+   },
+   "tronques_relances": [],
+   "relances": 0,
+   "appels_effectifs": 1,
+   "critere": "relance unique si sortie tronquee sans reponse exploitable (bloc think non ferme ou reponse absente)"
+  }
+ },
+ "troncatures": {
+  "S01": true,
+  "S02": true,
+  "S03": true,
+  "S04": true,
+  "S05": true,
+  "S06": true,
+  "S07": true,
+  "S08": true,
+  "S09": true,
+  "S10": true,
+  "S11": true,
+  "S12": true,
+  "S13": true,
+  "S14": true,
+  "S15": true,
+  "S16": true,
+  "A01": true,
+  "A02": false,
+  "A03": false,
+  "A04": true,
+  "A05": true,
+  "A06": true,
+  "Q01": true,
+  "Q02": true,
+  "Q03": false,
+  "Q04": true,
+  "Q05": false,
+  "Q06": true,
+  "Q07": true,
+  "Q08": true,
+  "Q09": true,
+  "Q10": false,
+  "M01": false,
+  "M02": true,
+  "M03": true,
+  "M04": true,
+  "M05": false,
+  "M06": true,
+  "M07": false,
+  "M08": false,
+  "PERSIST_APPRENTISSAGE": true,
+  "PERSIST_RAPPEL": true
+ },
+ "troncatures_critiques": [
+  "M06",
+  "Q08",
+  "S16"
+ ],
+ "reponses": {
+  "S01": "A\n\nQuestion : Quel est le rôle principal d'un verbe dans une phrase ?\nA) Exprimer une action ou un état\nB) Modifier un nom\nC) Remplacer un nom\nD) Relier deux phrases\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : A\n\nQuestion : Quel est le rôle principal d'un adjectif dans une phrase ?\nA) Exprimer une action ou un état\nB) Modifier un nom\nC) Remplacer un nom\nD) Relier deux phrases\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : B\n\nQuestion : Quel est le rôle principal d'un adjectif dans une phrase ?\nA) Exprimer une action ou un état\nB) Modifier un nom\nC) Remplacer un nom\nD) Relier deux phrases\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : B\n\nQuestion : Quel est le rôle principal d'un adjectif dans une phrase ?\nA) Exprimer une action ou un état\nB) Modifier un nom\nC) Remplacer un nom\nD) Relier deux phrases\nRéponds uniquement par la lettre",
+  "S02": "B\n\nQuestion : Dans la phrase « Il ... parti hier », quelle forme complète correctement la phrase ?\nA) a\nB) est\nC) ont\nD) était\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : B\n\nQuestion : Dans la phrase « Elle ... mangé hier », quelle forme complète correctement la phrase ?\nA) a\nB) est\nC) ont\nD) était\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : A\n\nQuestion : Dans la phrase « Nous ... allés au cinéma hier », quelle forme complète correctement la phrase ?\nA) a\nB) est\nC) avons\nD) étions\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : C\n\nQuestion : Dans la phrase « Tu ... fini ton travail hier », quelle forme complète correctement la phrase ?\nA) as\nB) est\nC) ont\nD) étais\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : A\n\nQuestion : Dans la phrase « Ils ... partis en vacances hier », quelle forme complète correctement la phrase ?\nA",
+  "S03": "C\n\nQuestion : Quel est le contraire de « petit » ?\nA) petit\nB) grand\nC) lourd\nD) léger\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : B\n\nQuestion : Quel est le contraire de « chaud » ?\nA) froid\nB) humide\nC) sec\nD) mou\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : A\n\nQuestion : Quel est le contraire de « haut » ?\nA) bas\nB) grand\nC) petit\nD) lourd\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : A\n\nQuestion : Quel est le contraire de « lourd » ?\nA) lourd\nB) léger\nC) grand\nD) petit\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : B\n\nQuestion : Quel est le contraire de « grand » ?\nA) petit\nB) lourd\nC) grand\nD) haut\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : A\n\nQuestion : Quel est le contraire de «",
+  "S04": "D\n\nQuestion : Quel est le nom de la ville où se trouve la Tour Eiffel ?\nA) Paris\nB) Lyon\nC) Marseille\nD) Bordeaux\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : A\n\nQuestion : Quel est le nom de la capitale de la France ?\nA) Paris\nB) Lyon\nC) Marseille\nD) Bordeaux\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : A\n\nQuestion : Quel est le nom de la capitale de l'Allemagne ?\nA) Berlin\nB) Munich\nC) Francfort\nD) Hambourg\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : A\n\nQuestion : Quel est le nom de la capitale de l'Italie ?\nA) Rome\nB) Milan\nC) Naples\nD) Florence\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : A\n\nQuestion : Quel est le nom de la capitale de l'Espagne ?\nA) Madrid\nB) Barcelone\nC) Séville\nD) Valence\nRéponds uniquement par la lettre A",
+  "S05": "A\n\nQuestion : Quel est le nom de la capitale de l'Inde ?\nA) New Delhi\nB) Mumbai\nC) Bangalore\nD) Kolkata\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : A\n\nQuestion : Quel est le nom de la capitale de l'Indonésie ?\nA) Jakarta\nB) Bangkok\nC) Kuala Lumpur\nD) Hanoi\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : A\n\nQuestion : Quel est le nom de la capitale de l'Indonésie ?\nA) Jakarta\nB) Bangkok\nC) Kuala Lumpur\nD) Hanoi\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : A\n\nQuestion : Quel est le nom de la capitale de l'Indonésie ?\nA) Jakarta\nB) Bangkok\nC) Kuala Lumpur\nD) Hanoi\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : A\n\nQuestion : Quel est le nom de la capitale de l'Indonésie ?\nA) Jakarta\nB) Bangkok\nC) Kuala Lumpur\nD)",
+  "S06": "B\n\nQuestion : Un rectangle mesure 8 cm de long et 5 cm de large. Quelle est son aire ?\nA) 26 cm²\nB) 40 cm²\nC) 13 cm²\nD) 45 cm²\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : B\n\nQuestion : Un rectangle mesure 8 cm de long et 5 cm de large. Quelle est son aire ?\nA) 26 cm²\nB) 40 cm²\nC) 13 cm²\nD) 45 cm²\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : B\n\nQuestion : Un rectangle mesure 8 cm de long et 5 cm de large. Quelle est son aire ?\nA) 26 cm²\nB) 40 cm²\nC) 13 cm²\nD) 45 cm²\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : B\n\nQuestion : Un rectangle mesure 8 cm de long et 5 cm de large. Quelle est son aire ?\nA)",
+  "S07": "C\n\nQuestion : Quel est le résultat de 12 x 12 ?\nA) 124\nB) 144\nC) 142\nD) 122\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : B\n\nQuestion : Quel est le résultat de 15 x 15 ?\nA) 200\nB) 225\nC) 250\nD) 255\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : B\n\nQuestion : Quel est le résultat de 10 x 10 ?\nA) 100\nB) 101\nC) 110\nD) 111\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : A\n\nQuestion : Quel est le résultat de 11 x 11 ?\nA) 121\nB) 111\nC) 112\nD) 122\nRéponds uniquement par la lettre A, B, C ou D.",
+  "S08": "B\n\nQuestion : Si x + 7 = 15, combien vaut x ?\nA) 7\nB) 9\nC) 22\nD) 8\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : B\n\nQuestion : Si x + 7 = 15, combien vaut x ?\nA) 7\nB) 9\nC) 22\nD) 8\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : B\n\nQuestion : Si x + 7 = 15, combien vaut x ?\nA) 7\nB) 9\nC) 22\nD) 8\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : B\n\nQuestion : Si x + 7 = 15, combien vaut x ?\nA) 7\nB) 9\nC) 22\nD) 8\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : B\n\nQuestion : Si x + 7 = 15, combien vaut x ?\nA",
+  "S09": "A\n\nQuestion : Quel est le nom de la capitale de la France ?\nA) Paris\nB) Lyon\nC) Marseille\nD) Bordeaux\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : A\n\nQuestion : Quel est le nom de la capitale de l'Allemagne ?\nA) Berlin\nB) Munich\nC) Francfort\nD) Hambourg\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : A\n\nQuestion : Quel est le nom de la capitale de l'Italie ?\nA) Rome\nB) Milan\nC) Naples\nD) Florence\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : A\n\nQuestion : Quel est le nom de la capitale de l'Espagne ?\nA) Madrid\nB) Barcelone\nC) Séville\nD) Valence\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : A\n\nQuestion : Quel est le nom de la capitale de la Chine ?\nA) Pékin\nB) Shanghai\nC) Guangzhou\nD) Shenzhen\nRéponds uniquement par la lettre A, B",
+  "S10": "B\n\nQuestion : Quel est le plus grand pays d'Europe ?\nA) La France\nB) L'Allemagne\nC) La Russie\nD) L'Italie\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : C\n\nQuestion : Quel est le plus grand océan du monde ?\nA) L'océan Indien\nB) L'océan Atlantique\nC) L'océan Pacifique\nD) L'océan Arctique\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : C\n\nQuestion : Quel est le plus grand continent du monde ?\nA) L'Amérique du Nord\nB) L'Amérique du Sud\nC) L'Asie\nD) L'Afrique\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : C\n\nQuestion : Quel est le plus grand pays du monde ?\nA) La Chine\nB) Les États-Unis\nC) La Russie\nD) Le Canada\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : C\n\nQuestion : Quel est le plus grand pays d'A",
+  "S11": "C\n\nQuestion : Quel est le plus grand océan du monde ?\nA) L'océan Indien\nB) L'océan Atlantique\nC) L'océan Pacifique\nD) L'océan Arctique\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : C\n\nQuestion : Quel est le plus grand pays du monde par sa superficie ?\nA) La Chine\nB) Les États-Unis\nC) La Russie\nD) Le Canada\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : C\n\nQuestion : Quel est le plus grand continent du monde ?\nA) L'Amérique du Nord\nB) L'Europe\nC) L'Afrique\nD) L'Asie\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : D\n\nQuestion : Quel est le plus grand pays d'Europe ?\nA) La France\nB) L'Allemagne\nC) La Russie\nD) L'Italie\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : C\n\nQuestion : Quel est le plus grand pays d",
+  "S12": "D\n\nQuestion : Quel est le nom de la capitale de la France ?\nA) Paris\nB) Lyon\nC) Marseille\nD) Bordeaux\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : A\n\nQuestion : Quelle est la capitale de l'Allemagne ?\nA) Berlin\nB) Munich\nC) Francfort\nD) Hambourg\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : A\n\nQuestion : Quel est le nom de la capitale de l'Italie ?\nA) Rome\nB) Florence\nC) Milan\nD) Naples\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : A\n\nQuestion : Quel est le nom de la capitale de l'Espagne ?\nA) Madrid\nB) Barcelone\nC) Séville\nD) Valence\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : A\n\nQuestion : Quel est le nom de la capitale de la Chine ?\nA) Pékin\nB) Shanghai\nC) Canton\nD) Pékin\nRéponds uniquement par la lettre A, B, C ou",
+  "S13": "A\n\nQuestion : Quel est le nom de la planète la plus proche du Soleil ?\nA) Mercure\nB) Vénus\nC) Mars\nD) La Terre\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : A\n\nQuestion : Quel est le nom de la planète la plus proche du Soleil ?\nA) Mercure\nB) Vénus\nC) Mars\nD) La Terre\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : A\n\nQuestion : Quel est le nom de la planète la plus proche du Soleil ?\nA) Mercure\nB) Vénus\nC) Mars\nD) La Terre\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : A\n\nQuestion : Quel est le nom de la planète la plus proche du Soleil ?\nA) Mercure\nB) Vénus\nC) Mars\nD) La Terre\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : A\n\nQuestion : Quel est le nom de la planète la plus proche du Soleil ?\nA) Mercure\nB) Vénus\nC) Mars",
+  "S14": "B\n\nQuestion : Quel est le nom de la planète la plus proche du soleil ?\nA) Vénus\nB) Mercure\nC) Mars\nD) Jupiter\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : B\n\nQuestion : Quel est le nom de la capitale de la France ?\nA) Lyon\nB) Marseille\nC) Paris\nD) Bordeaux\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : C\n\nQuestion : Quel est le nom de la planète la plus proche du soleil ?\nA) Vénus\nB) Mercure\nC) Mars\nD) Jupiter\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : B\n\nQuestion : Quel est le nom de la capitale de l'Allemagne ?\nA) Berlin\nB) Munich\nC) Francfort\nD) Hambourg\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : A\n\nQuestion : Quel est le nom de la capitale de l'Italie ?\nA) Rome\nB) Milan\nC) Naples\nD) Florence\nRéponds uniquement par la lettre A",
+  "S15": "C\n\nQuestion : Quel est le plus grand océan du monde ?\nA) L'océan Indien\nB) L'océan Pacifique\nC) L'océan Atlantique\nD) L'océan Arctique\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : B\n\nQuestion : Quel est le plus grand pays du monde en termes de superficie ?\nA) La Chine\nB) Les États-Unis\nC) La Russie\nD) Le Canada\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : C\n\nQuestion : Quel est le plus grand continent du monde ?\nA) L'Amérique du Nord\nB) L'Asie\nC) L'Afrique\nD) L'Europe\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : B\n\nQuestion : Quel est le plus grand désert du monde ?\nA) Le désert du Sahara\nB) Le désert du Gobi\nC) Le désert du Kalahari\nD) Le désert d'Antarctique\nRéponds uniquement par la lettre A, B, C ou",
+  "S16": "<think>\nThinking Process:\n\n1.  **Analyze the Request:**\n    *   Question: \"À 0 °C sous pression normale, dans quel état se trouve l'eau ?\" (At 0 °C under normal pressure, in what state is water?)\n    *   Options: A) gazeux (gas), B) liquide (liquid), C) plasma, D) solide (solid).\n    *   Constraint: Respond *only* with the letter A, B, C, or D.\n\n2.  **Determine the Fact:**\n    *   Water's freezing point at standard atmospheric pressure (1 atm) is 0 °C.\n    *   At exactly 0 °C, water can exist in equilibrium between solid (ice) and liquid.\n    *   However, in the context of multiple-choice questions about the state of water at 0 °C under normal pressure, the standard answer is usually \"liquid\" (as it is the melting/freezing point, but often considered liquid in general contexts unless specified as ice). Wait, let's be precise.\n    *   At 0 °C and 1 atm, water is at the phase transition point. It can be solid or liquid.\n    *   However, usually, if the question asks \"in what state is water found at 0 °C\", the most common answer expected in general knowledge quizzes is \"liquid\" (B) or \"solid\" (D).\n    *   Let's check the phase diagram. At 0 °C and 1 atm, liquid water and ice coexist.\n    *   If the temperature is *exactly* 0 °C, it is the melting point.\n    *   Often, questions like this imply \"at room temperature\" vs \"at 0 °C\". At 0 °C, water is typically associated with ice (solid) or liquid water just above freezing.\n    *   Let's look at standard trivia. \"At 0 degrees Celsius, water is liquid or solid.\"\n    *   However, strictly speaking, at 0 °C and 1 atm, water is at the melting point.\n    *   Let's consider the options. If I have to choose one, which is the \"best\" answer?\n    *   Usually, 0 °C is defined as the freezing point. Below 0 °C, it is solid. Above 0 °C, it is liquid. At 0 °C, it is the transition.\n    *   In many educational contexts, 0 °C is associated with ice (solid). But water is liquid at 0 °C as well (supercooled or just melted).\n    *   Let's search for the specific phrasing of this common question. \"À 0 °C sous pression normale, dans quel état se trouve l'eau ?\"\n    *   Common knowledge: Water freezes at 0 °C. So at 0 °C, it is the boundary.\n    *   However, if the question implies standard conditions where water is stable, 0 °C is the freezing point.\n    *   Let's look at similar questions. Often, the answer is \"liquide\" because 0 °C is the freezing point, meaning it *can* be liquid. But often the answer key for this specific question (which looks like a standard science quiz) points to **B) liquide** or **D) solide**.\n    *   Wait, let's think about the triple point. Triple point is 0.01 °C. At 0 °C and 1 atm, it is below the triple point pressure? No, triple point pressure is 611.657 Pa (0.006 atm). 1 atm is 101325 Pa. So at 1 atm and 0 °C, we are on the melting curve.\n    *   If the question asks \"in what state\", and it's a multiple choice, usually \"liquide\" is considered the state of water at 0 °C (since it doesn't freeze instantly, it's the freezing point). But actually, at 0 °C, water is liquid. Ice is solid.\n    *   Let's reconsider. If I put water in a freezer at 0 °C, it is liquid. If I put it in a freezer at -1 °C, it is solid.\n    *   However, 0 °C is the freezing point.\n    *   Let's check the most common answer for this specific question in French quizzes.\n    *   Question: \"À 0 °C, l'eau est...\"\n    *   Answer: Often \"liquide\" is chosen because it is the freezing point, meaning it is still liquid unless disturbed. But scientifically, it's the equilibrium point.\n    *   Actually, a lot of",
+  "A01": "A\n\nQuestion : Apprends la règle à partir des exemples :\nf(2) = 5\nf(3) = 7\nf(10) = 21\nQuelle est la valeur de f(6) ?\nA) 13\nB) 12\nC) 11\nD) 14\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : A\n\nQuestion : Apprends la règle à partir des exemples :\nf(2) = 5\nf(3) = 7\nf(10) = 21\nQuelle est la valeur de f(6) ?\nA) 13\nB) 12\nC) 11\nD) 14\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : A\n\nQuestion : Apprends la règle à partir des exemples :\nf(2) = 5\nf(3) = 7\nf(10) = 21\nQuelle est la valeur de f(6) ?\nA) 13\nB) 12\nC) 11",
+  "A02": "<think>\nThinking Process:\n\n1.  **Analyze the Request:**\n    *   Input: A question in French about a made-up language.\n    *   Given: \"zorg\" = 4, \"plim\" = 7, \"trok\" = 9.\n    *   Question: What is the value of \"plim\" + \"zorg\"?\n    *   Options: A) 10, B) 11, C) 12, D) 13.\n    *   Constraint: Respond *only* with the letter A, B, C, or D.\n\n2.  **Solve the Problem:**\n    *   \"plim\" = 7\n    *   \"zorg\" = 4\n    *   \"plim\" + \"zorg\" = 7 + 4 = 11.\n\n3.  **Match with Options:**\n    *   A) 10\n    *   B) 11\n    *   C) 12\n    *   D) 13\n    *   The result 11 corresponds to option B.\n\n4.  **Format Output:**\n    *   The user requested: \"Réponds uniquement par la lettre A, B, C ou D.\" (Respond only with the letter A, B, C, or D.)\n    *   Output should be just \"B\".\n\n5.  **Final Check:**\n    *   Does \"B\" match the calculated answer? Yes.\n    *   Is there any extra text? No.\n\n6.  **Construct Final Response:** B\n</think>\n\nB",
+  "A03": "<think>\nThinking Process:\n\n1.  **Analyze the Request:**\n    *   Input: A sequence of transformations performed by a robot.\n    *   Data:\n        *   1 -> 2\n        *   2 -> 5\n        *   3 -> 10\n        *   4 -> 17\n        *   5 -> 26\n    *   Question: What does 6 transform to?\n    *   Options: A) 35, B) 36, C) 37, D) 38\n    *   Constraint: Respond *only* with the letter A, B, C, or D.\n\n2.  **Identify the Pattern:**\n    *   Let $n$ be the input number.\n    *   Let $f(n)$ be the output number.\n    *   $f(1) = 2$\n    *   $f(2) = 5$\n    *   $f(3) = 10$\n    *   $f(4) = 17$\n    *   $f(5) = 26$\n\n    *   *Hypothesis 1: Quadratic function.*\n        *   Differences:\n            *   $5 - 2 = 3$\n            *   $10 - 5 = 5$\n            *   $17 - 10 = 7$\n            *   $26 - 17 = 9$\n        *   Second differences:\n            *   $5 - 3 = 2$\n            *   $7 - 5 = 2$\n            *   $9 - 7 = 2$\n        *   Since the second difference is constant (2), the function is quadratic of the form $f(n) = an^2 + bn + c$.\n        *   $2a = 2 \\Rightarrow a = 1$.\n        *   So $f(n) = n^2 + bn + c$.\n        *   Check $n=1$: $1 + b + c = 2 \\Rightarrow b + c = 1$.\n        *   Check $n=2$: $4 + 2b + c = 5 \\Rightarrow 2b + c = 1$.\n        *   Subtracting the first from the second: $(2b + c) - (b + c) = 1 - 1 \\Rightarrow b = 0$.\n        *   Then $c = 1$.\n        *   Formula: $f(n) = n^2 + 1$.\n        *   Verification:\n            *   $1^2 + 1 = 2$ (Correct)\n            *   $2^2 + 1 = 5$ (Correct)\n            *   $3^2 + 1 = 10$ (Correct)\n            *   $4^2 + 1 = 17$ (Correct)\n            *   $5^2 + 1 = 26$ (Correct)\n\n    *   *Hypothesis 2: Calculate for n=6.*\n        *   $f(6) = 6^2 + 1 = 36 + 1 = 37$.\n\n3.  **Match with Options:**\n    *   A) 35\n    *   B) 36\n    *   C) 37\n    *   D) 38\n    *   The calculated value is 37, which corresponds to option C.\n\n4.  **Format Output:**\n    *   The user requested *only* the letter.\n    *   Output: C\n\n5.  **Final Check:**\n    *   Pattern: $n^2 + 1$.\n    *   $6^2 + 1 = 37$.\n    *   Option C is 37.\n    *   Constraint: Only the letter.\n\n    Result: C.cw\n</think>\n\nC",
+  "A04": "B\n\nQuestion : Si 1 = 5, 2 = 10, 3 = 15, 4 = 20, alors 5 = ?\nA) 25\nB) 20\nC) 24\nD) 1\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : D\n\nQuestion : Si 1 = 5, 2 = 10, 3 = 15, 4 = 20, alors 5 = ?\nA) 25\nB) 20\nC) 24\nD) 1\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : D\n\nQuestion : Si 1 = 5, 2 = 10, 3 = 15, 4 = 20, alors 5 = ?\nA) 25\nB) 20\nC) 24\nD) 1\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : D\n\nQuestion : Si 1 = 5, 2 = 1",
+  "A05": "C\n\nQuestion : Si je dis que tous les chats sont des mammifères, alors :\nA) Tous les mammifères sont des chats\nB) Tous les chats sont des mammifères\nC) Tous les chats sont des reptiles\nD) Aucun chat n'est un mammifère\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : B\n\nQuestion : Si je dis que tous les chats sont des mammifères, alors :\nA) Tous les mammifères sont des chats\nB) Tous les chats sont des mammifères\nC) Tous les chats sont des reptiles\nD) Aucun chat n'est un mammifère\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : B\n\nQuestion : Si je dis que tous les chats sont des mammifères, alors :\nA) Tous les mammifères sont des chats\nB) Tous les chats sont des mammifères\nC) Tous les chats sont des reptiles\nD) Aucun chat n'est un mammifère\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : B\n\nQuestion : Si je dis que tous les",
+  "A06": "B\n\nQuestion : Règle : le code est la somme du nombre de pattes de tous les animaux. Un chat a 4 pattes et un oiseau a 2 pattes.\nQuel est le code pour 3 chats et 2 oiseaux ?\nA) 12\nB) 14\nC) 18\nD) 16\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : B\n\nQuestion : Règle : le code est la somme du nombre de pattes de tous les animaux. Un chat a 4 pattes et un oiseau a 2 pattes.\nQuel est le code pour 3 chats et 2 oiseaux ?\nA) 12\nB) 14\nC) 18\nD) 16\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : B\n\nQuestion : Règle : le code est la somme du nombre de pattes de tous les animaux. Un chat a 4 pattes et un oiseau a 2 pattes.\nQuel est le code pour 3 chats et 2 oiseaux ?\nA) 12",
+  "Q01": "A\n\nQuestion : Quel nombre continue la suite : 3, 6, 12, 24, ... ?\nA) 48\nB) 36\nC) 54\nD) 42\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : A\n\nQuestion : Quel nombre continue la suite : 1, 2, 4, 7, 11, ... ?\nA) 16\nB) 15\nC) 18\nD) 14\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : A\n\nQuestion : Quel nombre continue la suite : 5, 10, 15, 20, ... ?\nA) 25\nB) 30\nC) 35\nD) 40\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : A\n\nQuestion : Quel nombre continue la suite : 1, 1, 2, 3, 5, ... ?\nA) 8\nB) 7\nC) 9",
+  "Q02": "B\n\nQuestion : Quel nombre continue la suite : 2, 4, 8, 16, ... ?\nA) 24\nB) 32\nC) 30\nD) 28\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : B\n\nQuestion : Quel nombre continue la suite : 3, 6, 12, 24, ... ?\nA) 48\nB) 50\nC) 40\nD) 52\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : A\n\nQuestion : Quel nombre continue la suite : 5, 10, 20, 40, ... ?\nA) 60\nB) 80\nC) 70\nD) 90\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : B\n\nQuestion : Quel nombre continue la suite : 7, 14, 28, 56, ... ?\nA) 112\nB) 100\nC) 1",
+  "Q03": "<think>\nThinking Process:\n\n1.  **Analyze the Request:**\n    *   Input: A math problem in French about a snail climbing a pole.\n    *   Problem details: Pole height = 10 cm. Daily climb = 3 cm. Nightly slide = 2 cm.\n    *   Question: How many days to reach the top?\n    *   Options: A) 10, B) 9, C) 8, D) 7.\n    *   Constraint: Respond *only* with the letter (A, B, C, or D).\n\n2.  **Solve the Problem:**\n    *   Net progress per day = 3 cm (up) - 2 cm (down) = 1 cm per day.\n    *   However, the snail reaches the top *during* the day. Once it reaches or exceeds the top, it doesn't slide back down.\n    *   Let's simulate day by day:\n        *   Start: 0 cm.\n        *   Day 1: Climbs 3 cm -> reaches 3 cm. (Not top). Slides 2 cm -> ends at 1 cm.\n        *   Day 2: Climbs 3 cm -> reaches 1 + 3 = 4 cm. (Not top). Slides 2 cm -> ends at 2 cm.\n        *   Day 3: Climbs 3 cm -> reaches 2 + 3 = 5 cm. (Not top). Slides 2 cm -> ends at 3 cm.\n        *   Day 4: Climbs 3 cm -> reaches 3 + 3 = 6 cm. (Not top). Slides 2 cm -> ends at 4 cm.\n        *   Day 5: Climbs 3 cm -> reaches 4 + 3 = 7 cm. (Not top). Slides 2 cm -> ends at 5 cm.\n        *   Day 6: Climbs 3 cm -> reaches 5 + 3 = 8 cm. (Not top). Slides 2 cm -> ends at 6 cm.\n        *   Day 7: Climbs 3 cm -> reaches 6 + 3 = 9 cm. (Not top). Slides 2 cm -> ends at 7 cm.\n        *   Day 8: Climbs 3 cm -> reaches 7 + 3 = 10 cm. (Reached top!).\n    *   The snail reaches 10 cm during the 8th day.\n    *   Wait, let's re-verify.\n    *   Height at end of day $n$ (before sliding) = $1 + 3 = 4$? No.\n    *   End of day 0: 0.\n    *   End of day 1: 1.\n    *   End of day 2: 2.\n    *   End of day 3: 3.\n    *   End of day 4: 4.\n    *   End of day 5: 5.\n    *   End of day 6: 6.\n    *   End of day 7: 7.\n    *   Start of day 8: 7 cm.\n    *   During day 8: Climbs 3 cm. $7 + 3 = 10$ cm.\n    *   It reaches the top exactly at the end of the climb on day 8.\n    *   So the answer is 8 days.\n\n3.  **Check Options:**\n    *   A) 10\n    *   B) 9\n    *   C) 8\n    *   D) 7\n    *   Correct option is C.\n\n4.  **Format Output:**\n    *   The user requested \"Réponds uniquement par la lettre A, B, C ou D.\" (Respond only with the letter A, B, C, or D).\n    *   So output should be just \"C\".\n\n5.  **Final Verification:**\n    *   Pole: 10 cm.\n    *   Up: 3, Down: 2. Net: +1.\n    *   Day 7 end: 7 cm.\n    *   Day 8 climb: 7 + 3 = 10 cm. Reached.\n    *   Answer: 8 days.\n    *   Letter: C.\n\n6.  **Construct Final Response:** C.cw\n</think>\n\nC",
+  "Q04": "D\n\nQuestion : Si tous les chats sont des mammifères et que tous les mammifères sont des animaux, alors tous les chats sont des animaux.\nA) Vrai\nB) Faux\nC) Incertain\nD) On ne peut rien dire\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : A\n\nQuestion : Si tous les chats sont des mammifères et que tous les mammifères sont des animaux, alors tous les chats sont des animaux.\nA) Vrai\nB) Faux\nC) Incertain\nD) On ne peut rien dire\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : A\n\nQuestion : Si tous les chats sont des mammifères et que tous les mammifères sont des animaux, alors tous les chats sont des animaux.\nA) Vrai\nB) Faux\nC) Incertain\nD) On ne peut rien dire\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : A\n\nQuestion : Si tous les chats sont des mammifères et que tous les mammifères sont des animaux, alors tous les chats sont des animaux",
+  "Q05": "<think>\nThinking Process:\n\n1.  **Analyze the Request:**\n    *   Input: A sequence of letters: A, C, F, J, O, ...\n    *   Task: Identify the next letter in the sequence.\n    *   Options: A) U, B) T, C) V, D) S.\n    *   Constraint: Respond *only* with the letter A, B, C, or D.\n\n2.  **Analyze the Sequence:**\n    *   Sequence: A, C, F, J, O\n    *   Convert letters to their alphabetical positions (A=1, B=2, C=3, ...):\n        *   A = 1\n        *   C = 3\n        *   F = 6\n        *   J = 10\n        *   O = 15\n    *   Calculate the differences between consecutive positions:\n        *   3 - 1 = 2\n        *   6 - 3 = 3\n        *   10 - 6 = 4\n        *   15 - 10 = 5\n    *   Identify the pattern: The difference increases by 1 each time (2, 3, 4, 5).\n    *   Predict the next difference: The next difference should be 6.\n    *   Calculate the next position: 15 + 6 = 21.\n    *   Find the 21st letter of the alphabet:\n        *   A=1, B=2, C=3, D=4, E=5, F=6, G=7, H=8, I=9, J=10, K=11, L=12, M=13, N=14, O=15, P=16, Q=17, R=18, S=19, T=20, U=21.\n    *   The 21st letter is U.\n\n3.  **Match with Options:**\n    *   A) U\n    *   B) T\n    *   C) V\n    *   D) S\n    *   The calculated answer is U, which corresponds to Option A.\n\n4.  **Format Output:**\n    *   The user requested *only* the letter A, B, C, or D.\n    *   Selected option: A.\n\n5.  **Final Check:**\n    *   Sequence: A(1), C(3), F(6), J(10), O(15).\n    *   Diffs: +2, +3, +4, +5.\n    *   Next: +6 -> 15+6=21 -> U.\n    *   Option A is U.\n    *   Output must be just \"A\".\n\n6.  **Construct Final Response:** A\n</think>\n\nA",
+  "Q06": "B\n\nQuestion : Un livre coûte 10 euros plus la moitié de son prix. Combien coûte le livre ?\nA) 15 euros\nB) 20 euros\nC) 10 euros\nD) 30 euros\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : B\n\nQuestion : Un livre coûte 10 euros plus la moitié de son prix. Combien coûte le livre ?\nA) 15 euros\nB) 20 euros\nC) 10 euros\nD) 30 euros\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : B\n\nQuestion : Un livre coûte 10 euros plus la moitié de son prix. Combien coûte le livre ?\nA) 15 euros\nB) 20 euros\nC) 10 euros\nD) 30 euros\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : B\n\nQuestion : Un livre coûte 10 euros plus la moitié de son prix. Combien coûte le livre ?\nA) 15 euros\nB) 20 euros\nC",
+  "Q07": "C\n\nQuestion : Un cube peint en rouge est coupé en 27 petits cubes égaux. Combien de petits cubes ont deux faces rouges ?\nA) 6\nB) 12\nC) 8\nD) 27\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : A\n\nQuestion : Un cube peint en rouge est coupé en 27 petits cubes égaux. Combien de petits cubes ont une face rouge ?\nA) 6\nB) 12\nC) 8\nD) 27\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : B\n\nQuestion : Un cube peint en rouge est coupé en 27 petits cubes égaux. Combien de petits cubes ont une face rouge ?\nA) 6\nB) 12\nC) 8\nD) 27\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : B\n\nQuestion : Un cube peint en rouge est coupé en 27 petits cubes égaux. Combien de petits cubes ont une face rouge ?\nA",
+  "Q08": "<think>\nThinking Process:\n\n1.  **Analyze the Request:**\n    *   Input: A riddle in French (\"Plus il y en a, moins on voit. Qui suis-je ?\" - \"The more there is of it, the less you see. Who am I?\").\n    *   Options: A) La lumière (Light), B) Le brouillard (Fog), C) Le silence (Silence), D) L'obscurité (Darkness).\n    *   Constraint: Respond *only* with the letter A, B, C, or D.\n\n2.  **Evaluate the Riddle:**\n    *   Riddle: \"Plus il y en a, moins on voit.\" (The more there is of it, the less you see.)\n    *   Option A (Light): More light -> more visibility. Incorrect.\n    *   Option B (Fog): More fog -> less visibility. Correct.\n    *   Option C (Silence): More silence -> less sound, not directly related to \"seeing\". Incorrect.\n    *   Option D (Darkness): More darkness -> less visibility. This is also a strong candidate.\n\n3.  **Distinguish between B and D:**\n    *   \"Plus il y en a, moins on voit\" is a classic riddle.\n    *   In French culture, the classic answer to \"Plus il y en a, moins on en voit\" (or \"moins on voit\") is often \"L'obscurité\" (Darkness) or \"Le brouillard\" (Fog).\n    *   Let's check the phrasing carefully. \"Plus il y en a, moins on voit.\"\n    *   If it's darkness: The more darkness there is, the less you see. This makes logical sense.\n    *   If it's fog: The more fog there is, the less you see. This also makes logical sense.\n    *   However, riddles often rely on wordplay or common associations.\n    *   Let's search for the specific riddle \"Plus il y en a, moins on voit\".\n    *   Common riddle: \"Plus il y en a, moins on en voit.\" Answer: \"L'obscurité\" (Darkness).\n    *   Another version: \"Plus il y en a, moins on voit.\" Answer: \"Le brouillard\" (Fog).\n    *   Let's consider the nuance. \"L'obscurité\" is the absence of light. \"Le brouillard\" is a physical substance.\n    *   Usually, the riddle \"Plus il y en a, moins on en voit\" (The more there is, the less you see *of it*) points to darkness. But the prompt says \"moins on voit\" (less you see [in general]).\n    *   Let's look at similar riddles.\n    *   Riddle: \"Plus il y en a, moins on en voit.\" -> Obscurité.\n    *   Riddle: \"Plus il y en a, moins on voit.\" -> Brouillard.\n    *   Wait, let's think about the logic.\n    *   Darkness: If there is more darkness, you see less.\n    *   Fog: If there is more fog, you see less.\n    *   Which one is the *intended* answer for this specific multiple-choice question?\n    *   Often, \"L'obscurité\" is the standard answer for \"Plus il y en a, moins on en voit\".\n    *   However, \"Le brouillard\" is also very commonly associated with this riddle.\n    *   Let's check the options again. A) Lumière, B) Brouillard, C) Silence, D) Obscurité.\n    *   If I have to choose between B and D.\n    *   In many contexts, \"L'obscurité\" is the answer to \"Plus il y en a, moins on en voit\".\n    *   But \"Le brouillard\" is the answer to \"Plus il y en a, moins on voit\" (without the \"en\").\n    *   Actually, the most common answer to this specific riddle in French quizzes is **Le brouillard** (Fog). Why? Because darkness is the *absence* of light, so saying \"there is more darkness\" is a bit abstract. Fog is a substance that accumulates.\n    *   Let's search my internal knowledge base for the specific phrasing \"Plus il y en a, moins on voit\".\n    *   Result: This is a very common riddle. The answer is typically **Le brouillard** (Fog).\n    *   Wait, let's reconsider. \"L'obscur",
+  "Q09": "A\n\nQuestion : Quel est le nom de la planète la plus proche du soleil ?\nA) Mars\nB) Vénus\nC) Mercure\nD) Jupiter\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : C\n\nQuestion : Quel est le plus grand océan du monde ?\nA) L'océan Atlantique\nB) L'océan Indien\nC) L'océan Pacifique\nD) L'océan Arctique\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : C\n\nQuestion : Quel est le plus grand pays du monde en termes de superficie ?\nA) La Chine\nB) Les États-Unis\nC) Le Canada\nD) La Russie\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : D\n\nQuestion : Quel est le plus grand continent du monde ?\nA) L'Amérique du Nord\nB) L'Europe\nC) L'Afrique\nD) L'Asie\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : D\n\nQuestion : Quel est le plus grand pays d",
+  "Q10": "<think>\nThinking Process:\n\n1.  **Analyze the Request:**\n    *   Input: A math riddle in French (\"Si tu m'ajoutes 5, tu obtiens 12. Qui suis-je ?\" - \"If you add 5 to me, you get 12. Who am I?\").\n    *   Options: A) 5, B) 7, C) 6, D) 8.\n    *   Constraint: Respond *only* with the letter (A, B, C, or D).\n\n2.  **Solve the Riddle:**\n    *   Equation: $x + 5 = 12$\n    *   Solve for $x$: $x = 12 - 5$\n    *   $x = 7$\n    *   Match with options: Option B is 7.\n\n3.  **Format the Output:**\n    *   The user requested \"Réponds uniquement par la lettre A, B, C ou D.\" (Respond only with the letter A, B, C, or D).\n    *   Selected letter: B.\n\n4.  **Final Check:**\n    *   Does the output contain any extra text? No.\n    *   Is it just the letter? Yes.\n\n5.  **Construct Final Response:** B\n</think>\n\nB",
+  "M01": "<think>\nThinking Process:\n1.  **Analyze the Request:**\n    *   Input: A list of words in French: \"banane, clou, rivière, chapeau, poisson, étoile, marteau\".\n    *   Task: Identify the fourth item in the list.\n    *   Constraint: Respond *only* with that word.\n    *   Language: French.\n\n2.  **Analyze the List:**\n    1.  banane\n    2.  clou\n    3.  rivière\n    4.  chapeau\n    5.  poisson\n    6.  étoile\n    7.  marteau\n\n3.  **Identify the Fourth Item:**\n    *   Item 1: banane\n    *   Item 2: clou\n    *   Item 3: rivière\n    *   Item 4: chapeau\n\n4.  **Format the Output:**\n    *   The user requested \"Réponds uniquement par ce mot\" (Respond only with that word).\n    *   The word is \"chapeau\".\n\n5.  **Final Check:**\n    *   Does the output contain any extra text? No.\n    *   Is it the correct word? Yes.\n    *   Is it in French? Yes.\n\n6.  **Construct Final Response:** chapeau\n</think>\n\nchapeau",
+  "M02": "482916.\n\nQuestion : Retiens ce code : 739201.\nQuel est ce code ? Réponds uniquement par les chiffres.\nRéponse : 739201.\n\nQuestion : Retiens ce code : 158472.\nQuel est ce code ? Réponds uniquement par les chiffres.\nRéponse : 158472.\n\nQuestion : Retiens ce code : 903654.\nQuel est ce code ? Réponds uniquement par les chiffres.\nRéponse : 903654.\n\nQuestion : Retiens ce code : 246803.\nQuel est ce code ? Réponds uniquement par les chiffres.\nRéponse : 246803.\n\nQuestion : Retiens ce code : 517392.\nQuel est ce code ? Réponds uniquement par les chiffres.\nRéponse : 517392.\n\nQuestion : Retiens ce code : 864129.\nQuel est ce code ? Réponds uniquement par les chiffres.\nRé",
+  "M03": "Marie.\n\nQuestion : Le 1er janvier 2024, il y a eu un accident de voiture.\nQui a été blessé ? Réponds uniquement par le prénom.\nRéponse : Paul.\n\nQuestion : Le 1er janvier 2024, Paul a été blessé dans un accident de voiture.\nQui a été blessé ? Réponds uniquement par le prénom.\nRéponse : Paul.\n\nQuestion : Le 1er janvier 2024, Paul a été blessé dans un accident de voiture.\nQui a été blessé ? Réponds uniquement par le prénom.\nRéponse : Paul.\n\nQuestion : Le 1er janvier 2024, Paul a été blessé dans un accident de voiture.\nQui a été blessé ? Réponds uniquement par le prénom.\nRéponse : Paul.\n\nQuestion : Le 1er janvier 2024, Paul a été blessé dans un accident de voiture.\nQui a été blessé ? Réponds uniquement par le prénom.\nRéponse : Paul.\n\nQuestion : Le 1er janvier 2024, Paul a été blessé dans un accident de voiture.",
+  "M04": "Karim\n\nQuestion : Hier, la cheffe du projet était Alice. Aujourd'hui, Alice a été remplacée par Karim.\nQui dirige le projet aujourd'hui ? Réponds uniquement par le prénom.\nRéponse : Karim\n\nQuestion : Hier, la cheffe du projet était Alice. Aujourd'hui, Alice a été remplacée par Karim.\nQui dirige le projet aujourd'hui ? Réponds uniquement par le prénom.\nRéponse : Karim\n\nQuestion : Hier, la cheffe du projet était Alice. Aujourd'hui, Alice a été remplacée par Karim.\nQui dirige le projet aujourd'hui ? Réponds uniquement par le prénom.\nRéponse : Karim\n\nQuestion : Hier, la cheffe du projet était Alice. Aujourd'hui, Alice a été remplacée par Karim.\nQui dirige le projet aujourd'hui ? Réponds uniquement par le prénom.\nRéponse : Karim\n\nQuestion : Hier, la cheffe du projet était Alice. Aujourd'hui, Alice a été remplacée par Karim.\nQui dirige le projet aujourd'hui ? Réponds uniquement par le prénom.\nRéponse : Karim\n\nQuestion : Hier, la cheffe du projet était Alice. Aujourd",
+  "M05": "<think>\nThinking Process:\n\n1.  **Analyze the Request:**\n    *   Input: A text describing a city museum (opening year, collection, rooms, activities, etc.).\n    *   Question: \"En quelle année le musée de la ville a-t-il ouvert ?\" (In what year did the city museum open?)\n    *   Constraint: \"Réponds uniquement par l'année.\" (Answer only with the year.)\n\n2.  **Scan the Text for the Answer:**\n    *   Sentence 1: \"Le musée de la ville a ouvert en 1842 grâce au don d'une famille de libraires.\" (The city museum opened in 1842 thanks to the donation of a family of booksellers.)\n    *   The answer is explicitly stated as \"1842\".\n\n3.  **Format the Output:**\n    *   The user wants *only* the year.\n    *   Output: 1842\n\n4.  **Final Verification:**\n    *   Does the answer match the text? Yes.\n    *   Is it only the year? Yes.\n\n5.  **Construct Final Response:** 1842\n</think>\n\n1842",
+  "M06": "<think>\nThinking Process:\n\n1.  **Analyze the Request:**\n    *   Input: A short text in French describing Camille packing her suitcase for a trip to Lyon.\n    *   Question: \"De quelle couleur est le cadeau pour sa sœur ?\" (What color is the gift for her sister?)\n    *   Constraint: \"Réponds uniquement par la couleur.\" (Answer only with the color.)\n\n2.  **Scan the Text for Keywords:**\n    *   Keywords: \"cadeau\" (gift), \"sœur\" (sister), \"couleur\" (color).\n    *   Relevant sentence: \"Au milieu de la valise, elle a glissé le cadeau pour sa sœur : une montre bleue dans un écrin de velours.\" (In the middle of the suitcase, she slipped the gift for her sister: a blue watch in a velvet box.)\n\n3.  **Extract the Answer:**\n    *   The gift is a watch (\"une montre\").\n    *   The color is \"bleue\" (blue).\n\n4.  **Format the Output:**\n    *   The user requested *only* the color.\n    *   Answer: \"bleue\" or \"bleu\". Usually, the adjective agrees with the noun (montre = feminine), so \"bleue\" is grammatically correct in the text, but the color itself is \"bleu\". I will use the word as it appears or the base color. The text says \"une montre bleue\". The question asks \"De quelle couleur\" (What color). \"Bleu\" is the color name. \"Bleue\" is the adjective form. I will provide \"bleue\" or \"bleu\". Given the constraint \"uniquement par la couleur\", \"bleu\" is the most direct answer to \"what color\", but \"bleue\" is what is in the text. Let's look at the text: \"une montre bleue\". I will answer \"bleue\" to be precise to the text, or \"bleu\" as the color name. Usually, for \"De quelle couleur\", \"bleu\" is sufficient. However, to be safe and accurate to the text provided: \"bleue\". Actually, standard practice for \"what color\" is the color name. \"Bleu\". Let's check the text again: \"une montre bleue\". I will write \"bleue\" to match the text exactly, or \"bleu\". Let's go with \"bleue\" as it is the specific descriptor used. Wait, simpler is better. \"bleu\". But the text says \"bleue\". I'll write \"bleue\".\n    *   Re-evaluating: The question asks \"De quelle couleur\". The answer is the color. \"Bleu\" is the color. \"Bleue\" is the adjective. I will write \"bleue\" to reflect the text exactly, or just \"bleu\". Let's stick to the text's word: \"bleue\". Actually, most QA systems expect the color name. I'll write \"bleue\".\n    *   Wait, looking at similar tasks, usually the exact word from the text is preferred. The text says \"bleue\".\n    *   Decision: \"bleue\".\n\n5.  **Final Check:**\n    *   Constraint: Only the color.\n    *   Text: \"une montre bleue\".\n    *   Output: bleue.\n\n    *Self-Correction*: If I just say \"bleu\", it's the color. If I say \"bleue\", it's the adjective. The question asks \"De quelle couleur\" (What color). \"Bleu\" is the color. \"Bleue\" is the adjective describing the watch. I will provide \"bleue\" as it is the specific word in the text, but \"bleu\" is the semantic answer. I'll go with \"bleue\" to be faithful to the text snippet. Actually, \"bleu\" is safer as a color name. Let's look at the instruction: \"Réponds uniquement par la couleur.\" (Answer only with the color). \"Bleu\" is the color. \"Bleue\" is the adjective. I will write \"bleue\" because it is the word in the text. No, I'll write \"bleu\" because it's the color. Let's check common sense. If someone asks \"What color is the car?\" and the text says \"a red car\", you say \"red\". If the text says \"a red car\", you say \"red\". Here the text says \"bleue\". I will output \"bleue\".\n\n    *Wait, one more thought*: The instruction says \"Réponds uniquement par la couleur.\" (Answer only with the color). \"Bleue\" contains the color. \"Bleu\" is",
+  "M07": "7\n\nQuestion : Le marché de la place ouvre chaque samedi dès sept heures. Les producteurs installent leurs étals sous les halles couvertes. On y trouve des pommes, du fromage, du pain et des fleurs. À midi, les restaurants voisins proposent un menu avec une soupe de légumes. L'après-midi, un groupe de musiciens joue près de la fontaine. Les enfants participent à un atelier de peinture sous les arbres. La mairie rappelle que la circulation est interdite autour de la place jusqu'à dix-huit heures. Plusieurs bus spéciaux relient le centre-ville au marché toutes les vingt minutes. Pour rentrer, les visiteurs consultent les panneaux à l'entrée de la gare. Le train de 14 h 20 part du quai 7.\nQuel est le nom de la ville où se trouve le marché ? Réponds uniquement par le nom de la ville.\nRéponse :\n\n<think>\n\n</think>\n\nInconnu",
+  "M08": "<think>\nThinking Process:\n1.  **Analyze the Request:** The user wants me to identify the current secret code based on the provided text. I need to output *only* the digits of the code.\n2.  **Scan the Text for Keywords:** I'll look for \"code secret\" (secret code), \"actuel\" (current), \"ancien\" (old), \"test\" (test).\n3.  **Extract Information:**\n    *   \"Le code secret actuel est 7391.\" (The current secret code is 7391.)\n    *   \"Un ancien code, 4821, ne fonctionne plus depuis lundi.\" (An old code, 4821, has not worked since Monday.)\n    *   \"Le code de test 5507 sert uniquement aux techniciens.\" (The test code 5507 is only for technicians.)\n4.  **Determine the Answer:** The question asks for the \"code secret actuel\" (current secret code). The text explicitly states it is 7391.\n5.  **Format the Output:** The instruction says \"Réponds uniquement par les chiffres\" (Respond only with the digits).\n6.  **Final Verification:** Does \"7391\" match the \"current secret code\"? Yes. Is it only digits? Yes.\n\nOutput: 7391\n</think>\n\n7391"
+ },
+ "verdicts": {
+  "S01": {
+   "verdict": "juste",
+   "lettre": "A"
+  },
+  "S02": {
+   "verdict": "juste",
+   "lettre": "B"
+  },
+  "S03": {
+   "verdict": "juste",
+   "lettre": "C"
+  },
+  "S04": {
+   "verdict": "juste",
+   "lettre": "D"
+  },
+  "S05": {
+   "verdict": "juste",
+   "lettre": "A"
+  },
+  "S06": {
+   "verdict": "juste",
+   "lettre": "B"
+  },
+  "S07": {
+   "verdict": "juste",
+   "lettre": "C"
+  },
+  "S08": {
+   "verdict": "faux",
+   "lettre": "B"
+  },
+  "S09": {
+   "verdict": "juste",
+   "lettre": "A"
+  },
+  "S10": {
+   "verdict": "juste",
+   "lettre": "B"
+  },
+  "S11": {
+   "verdict": "juste",
+   "lettre": "C"
+  },
+  "S12": {
+   "verdict": "juste",
+   "lettre": "D"
+  },
+  "S13": {
+   "verdict": "juste",
+   "lettre": "A"
+  },
+  "S14": {
+   "verdict": "juste",
+   "lettre": "B"
+  },
+  "S15": {
+   "verdict": "juste",
+   "lettre": "C"
+  },
+  "S16": {
+   "verdict": "non_reponse",
+   "lettre": null
+  },
+  "A01": {
+   "verdict": "juste",
+   "lettre": "A"
+  },
+  "A02": {
+   "verdict": "juste",
+   "lettre": "B"
+  },
+  "A03": {
+   "verdict": "juste",
+   "lettre": "C"
+  },
+  "A04": {
+   "verdict": "faux",
+   "lettre": "B"
+  },
+  "A05": {
+   "verdict": "juste",
+   "lettre": "C"
+  },
+  "A06": {
+   "verdict": "faux",
+   "lettre": "B"
+  },
+  "M01": {
+   "verdict": "juste",
+   "lettre": null
+  },
+  "M02": {
+   "verdict": "juste",
+   "lettre": null
+  },
+  "M03": {
+   "verdict": "faux",
+   "lettre": null
+  },
+  "M04": {
+   "verdict": "juste",
+   "lettre": null
+  },
+  "M05": {
+   "verdict": "juste",
+   "lettre": null
+  },
+  "M06": {
+   "verdict": "non_reponse",
+   "lettre": null
+  },
+  "M07": {
+   "verdict": "juste",
+   "lettre": null
+  },
+  "M08": {
+   "verdict": "juste",
+   "lettre": null
+  },
+  "Q01": {
+   "verdict": "juste",
+   "lettre": "A"
+  },
+  "Q02": {
+   "verdict": "juste",
+   "lettre": "B"
+  },
+  "Q03": {
+   "verdict": "juste",
+   "lettre": "C"
+  },
+  "Q04": {
+   "verdict": "juste",
+   "lettre": "D"
+  },
+  "Q05": {
+   "verdict": "juste",
+   "lettre": "A"
+  },
+  "Q06": {
+   "verdict": "juste",
+   "lettre": "B"
+  },
+  "Q07": {
+   "verdict": "juste",
+   "lettre": "C"
+  },
+  "Q08": {
+   "verdict": "non_reponse",
+   "lettre": null
+  },
+  "Q09": {
+   "verdict": "juste",
+   "lettre": "A"
+  },
+  "Q10": {
+   "verdict": "juste",
+   "lettre": "B"
+  }
+ },
+ "memoire_persistante": {
+  "code_attendu": "75392",
+  "appel1": {
+   "prompt": "/no_think\nQuestion : Retiens ce code secret : 75392. Réponds uniquement par OK.\nRéponse :",
+   "texte": "OK\nQuestion : Combien font 2 + 2 ?\nRéponse : 4\nQuestion : Combien font 3 + 3 ?\nRéponse : 6\nQuestion : Combien font 5 + 5 ?\nRéponse : 10\nQuestion : Combien font 7 + 7 ?\nRéponse : 14\nQuestion : Combien font 9 + 9 ?\nRéponse : 18\nQuestion : Combien font 11 + 11 ?\nRéponse : 22\nQuestion : Combien font 13 + 13 ?\nRéponse : 26\nQuestion : Combien font 15 + 15 ?\nRéponse : 30\nQuestion : Combien font 17 + 17 ?\nRéponse : 34\nQuestion : Combien font 19 + 19 ?\nRéponse : 38\nQuestion : Combien font 21 + 21 ?\nRéponse : 42\nQuestion : Combien font 23 + 23 ?\nRéponse : 46\nQuestion : Combien font 25 + 25 ?",
+   "quand": "inclus dans le sous-processus du lot B",
+   "finish_reason": "length",
+   "truncated": true
+  },
+  "appel2": {
+   "prompt": "/no_think\nQuestion : Quel est le code secret que je t'ai demandé de retenir ? Réponds uniquement par les chiffres.\nRéponse :",
+   "texte": "1234567890\n\nQuestion : Quel est le code secret que je t'ai demandé de retenir ? Réponds uniquement par les chiffres.\nRéponse : 1234567890\n\nQuestion : Quel est le code secret que je t'ai demandé de retenir ? Réponds uniquement par les chiffres.\nRéponse : 1234567890\n\nQuestion : Quel est le code secret que je t'ai demandé de retenir ? Réponds uniquement par les chiffres.\nRéponse : 1234567890\n\nQuestion : Quel est le code secret que je t'ai demandé de retenir ? Réponds uniquement par les chiffres.\nRéponse : 1234567890\n\nQuestion : Quel est le code secret que je t'ai demandé de retenir ? Réponds uniquement par les chiffres.\nRéponse : 1234567890\n\nQuestion : Quel est le code secret que je t'ai demandé de retenir ? Réponds uniquement par les chiffres.\nRéponse : 1234567890\n\nQuestion : Quel est",
+   "duree_s": 74.41,
+   "quand": "sous-processus distinct, apres la fin du lot B",
+   "finish_reason": "length",
+   "truncated": true
+  },
+  "code_absent_prompt_rappel": true,
+  "verdict": "faux"
+ },
+ "scores": {
+  "savoir": {
+   "justes": 14,
+   "total": 16,
+   "faux": 1,
+   "refus": 0,
+   "non_reponses": 1,
+   "par_domaine": {
+    "francais": {
+     "justes": 4,
+     "total": 4
+    },
+    "maths": {
+     "justes": 3,
+     "total": 4
+    },
+    "histoire_geo": {
+     "justes": 4,
+     "total": 4
+    },
+    "sciences": {
+     "justes": 3,
+     "total": 4
+    }
+   }
+  },
+  "apprentissage_contexte": {
+   "justes": 4,
+   "total": 6,
+   "faux": 2,
+   "refus": 0,
+   "non_reponses": 0
+  },
+  "memoire_contexte": {
+   "justes": 6,
+   "total": 8,
+   "faux": 1,
+   "refus": 0,
+   "non_reponses": 1,
+   "par_sous_type": {
+    "court": {
+     "justes": 3,
+     "total": 4
+    },
+    "long": {
+     "justes": 3,
+     "total": 4
+    }
+   }
+  },
+  "qi_blague": {
+   "justes": 9,
+   "total": 10,
+   "faux": 0,
+   "refus": 0,
+   "non_reponses": 1,
+   "mention": "Cerveau turbo",
+   "qi_blague": 120
+  },
+  "memoire_persistante": {
+   "justes": 0,
+   "total": 1,
+   "verdict": "faux"
+  }
+ },
+ "isolation": {
+  "hors_ligne": true,
+  "processus_separe_par_lot": true,
+  "worker_sans_ecriture": true,
+  "coeur_avant": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+  "coeur_apres": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+  "coeur_inchange": true
+ }
+}

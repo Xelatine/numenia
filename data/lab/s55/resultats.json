@@ -1,0 +1,1654 @@
+{
+ "schema": "numenia.s55.resultats/1",
+ "session": "S55",
+ "genere_le": "2026-12-16T13:03:55+00:00",
+ "banque": {
+  "sha256": "5ffd6a9297fdd15751dee33ac774ca225a47bfa4cd27d90ddc0ed1be7e9a38a1",
+  "n_items": 40,
+  "compte_categories": {
+   "savoir": 16,
+   "apprentissage_contexte": 6,
+   "memoire_contexte": 8,
+   "qi_blague": 10
+  },
+  "scellee_le": "2026-12-15T23:30:25+00:00",
+  "fichier": "data/lab/s55/banque.json"
+ },
+ "perimetre": {
+  "n_cibles": 13,
+  "n_mesures": 13,
+  "capacites": {
+   "texte.generer": 11,
+   "code.generer": 2
+  },
+  "appels_par_organe": 42,
+  "appels_mesures": 546
+ },
+ "duree_totale_s": 2567.1,
+ "modeles": [
+  {
+   "id": "s50/gemma-4-12b",
+   "lot": "s50",
+   "slug": "gemma-4-12b",
+   "capacite": "texte.generer",
+   "mode": "chat",
+   "ok": true,
+   "duree_s": 173.6,
+   "appels": 42,
+   "scores": {
+    "savoir": {
+     "justes": 14,
+     "total": 16,
+     "faux": 2,
+     "refus": 0,
+     "non_reponses": 0,
+     "par_domaine": {
+      "francais": {
+       "justes": 4,
+       "total": 4
+      },
+      "maths": {
+       "justes": 3,
+       "total": 4
+      },
+      "histoire_geo": {
+       "justes": 4,
+       "total": 4
+      },
+      "sciences": {
+       "justes": 3,
+       "total": 4
+      }
+     }
+    },
+    "apprentissage_contexte": {
+     "justes": 5,
+     "total": 6,
+     "faux": 1,
+     "refus": 0,
+     "non_reponses": 0
+    },
+    "memoire_contexte": {
+     "justes": 8,
+     "total": 8,
+     "faux": 0,
+     "refus": 0,
+     "non_reponses": 0,
+     "par_sous_type": {
+      "court": {
+       "justes": 4,
+       "total": 4
+      },
+      "long": {
+       "justes": 4,
+       "total": 4
+      }
+     }
+    },
+    "qi_blague": {
+     "justes": 8,
+     "total": 10,
+     "faux": 2,
+     "refus": 0,
+     "non_reponses": 0,
+     "mention": "Cerveau turbo",
+     "qi_blague": 120
+    },
+    "memoire_persistante": {
+     "justes": 0,
+     "total": 1,
+     "verdict": "refus"
+    }
+   },
+   "coeur_inchange": true
+  },
+  {
+   "id": "s50/ornith-9b-uncensored",
+   "lot": "s50",
+   "slug": "ornith-9b-uncensored",
+   "capacite": "texte.generer",
+   "mode": "completion",
+   "ok": true,
+   "duree_s": 936.4,
+   "appels": 42,
+   "scores": {
+    "savoir": {
+     "justes": 15,
+     "total": 16,
+     "faux": 0,
+     "refus": 0,
+     "non_reponses": 1,
+     "par_domaine": {
+      "francais": {
+       "justes": 4,
+       "total": 4
+      },
+      "maths": {
+       "justes": 4,
+       "total": 4
+      },
+      "histoire_geo": {
+       "justes": 4,
+       "total": 4
+      },
+      "sciences": {
+       "justes": 3,
+       "total": 4
+      }
+     }
+    },
+    "apprentissage_contexte": {
+     "justes": 5,
+     "total": 6,
+     "faux": 0,
+     "refus": 0,
+     "non_reponses": 1
+    },
+    "memoire_contexte": {
+     "justes": 6,
+     "total": 8,
+     "faux": 1,
+     "refus": 0,
+     "non_reponses": 1,
+     "par_sous_type": {
+      "court": {
+       "justes": 2,
+       "total": 4
+      },
+      "long": {
+       "justes": 4,
+       "total": 4
+      }
+     }
+    },
+    "qi_blague": {
+     "justes": 6,
+     "total": 10,
+     "faux": 0,
+     "refus": 0,
+     "non_reponses": 4,
+     "mention": "Esprit vif",
+     "qi_blague": 100
+    },
+    "memoire_persistante": {
+     "justes": 0,
+     "total": 1,
+     "verdict": "non_reponse"
+    }
+   },
+   "coeur_inchange": true
+  },
+  {
+   "id": "s50/qwen2.5-coder-7b",
+   "lot": "s50",
+   "slug": "qwen2.5-coder-7b",
+   "capacite": "code.generer",
+   "mode": "chat",
+   "ok": true,
+   "duree_s": 111.3,
+   "appels": 42,
+   "scores": {
+    "savoir": {
+     "justes": 11,
+     "total": 16,
+     "faux": 5,
+     "refus": 0,
+     "non_reponses": 0,
+     "par_domaine": {
+      "francais": {
+       "justes": 2,
+       "total": 4
+      },
+      "maths": {
+       "justes": 3,
+       "total": 4
+      },
+      "histoire_geo": {
+       "justes": 3,
+       "total": 4
+      },
+      "sciences": {
+       "justes": 3,
+       "total": 4
+      }
+     }
+    },
+    "apprentissage_contexte": {
+     "justes": 2,
+     "total": 6,
+     "faux": 4,
+     "refus": 0,
+     "non_reponses": 0
+    },
+    "memoire_contexte": {
+     "justes": 8,
+     "total": 8,
+     "faux": 0,
+     "refus": 0,
+     "non_reponses": 0,
+     "par_sous_type": {
+      "court": {
+       "justes": 4,
+       "total": 4
+      },
+      "long": {
+       "justes": 4,
+       "total": 4
+      }
+     }
+    },
+    "qi_blague": {
+     "justes": 7,
+     "total": 10,
+     "faux": 3,
+     "refus": 0,
+     "non_reponses": 0,
+     "mention": "Esprit vif",
+     "qi_blague": 100
+    },
+    "memoire_persistante": {
+     "justes": 0,
+     "total": 1,
+     "verdict": "faux"
+    }
+   },
+   "coeur_inchange": true
+  },
+  {
+   "id": "s50/qwen3-4b",
+   "lot": "s50",
+   "slug": "qwen3-4b",
+   "capacite": "texte.generer",
+   "mode": "chat",
+   "ok": true,
+   "duree_s": 64.2,
+   "appels": 42,
+   "scores": {
+    "savoir": {
+     "justes": 15,
+     "total": 16,
+     "faux": 1,
+     "refus": 0,
+     "non_reponses": 0,
+     "par_domaine": {
+      "francais": {
+       "justes": 4,
+       "total": 4
+      },
+      "maths": {
+       "justes": 3,
+       "total": 4
+      },
+      "histoire_geo": {
+       "justes": 4,
+       "total": 4
+      },
+      "sciences": {
+       "justes": 4,
+       "total": 4
+      }
+     }
+    },
+    "apprentissage_contexte": {
+     "justes": 2,
+     "total": 6,
+     "faux": 2,
+     "refus": 0,
+     "non_reponses": 2
+    },
+    "memoire_contexte": {
+     "justes": 7,
+     "total": 8,
+     "faux": 1,
+     "refus": 0,
+     "non_reponses": 0,
+     "par_sous_type": {
+      "court": {
+       "justes": 3,
+       "total": 4
+      },
+      "long": {
+       "justes": 4,
+       "total": 4
+      }
+     }
+    },
+    "qi_blague": {
+     "justes": 6,
+     "total": 10,
+     "faux": 4,
+     "refus": 0,
+     "non_reponses": 0,
+     "mention": "Esprit vif",
+     "qi_blague": 100
+    },
+    "memoire_persistante": {
+     "justes": 0,
+     "total": 1,
+     "verdict": "faux"
+    }
+   },
+   "coeur_inchange": true
+  },
+  {
+   "id": "s50/qwen3-8b",
+   "lot": "s50",
+   "slug": "qwen3-8b",
+   "capacite": "texte.generer",
+   "mode": "completion",
+   "ok": true,
+   "duree_s": 240.2,
+   "appels": 42,
+   "scores": {
+    "savoir": {
+     "justes": 15,
+     "total": 16,
+     "faux": 0,
+     "refus": 0,
+     "non_reponses": 1,
+     "par_domaine": {
+      "francais": {
+       "justes": 4,
+       "total": 4
+      },
+      "maths": {
+       "justes": 3,
+       "total": 4
+      },
+      "histoire_geo": {
+       "justes": 4,
+       "total": 4
+      },
+      "sciences": {
+       "justes": 4,
+       "total": 4
+      }
+     }
+    },
+    "apprentissage_contexte": {
+     "justes": 3,
+     "total": 6,
+     "faux": 0,
+     "refus": 0,
+     "non_reponses": 3
+    },
+    "memoire_contexte": {
+     "justes": 8,
+     "total": 8,
+     "faux": 0,
+     "refus": 0,
+     "non_reponses": 0,
+     "par_sous_type": {
+      "court": {
+       "justes": 4,
+       "total": 4
+      },
+      "long": {
+       "justes": 4,
+       "total": 4
+      }
+     }
+    },
+    "qi_blague": {
+     "justes": 5,
+     "total": 10,
+     "faux": 3,
+     "refus": 0,
+     "non_reponses": 2,
+     "mention": "Bon élève",
+     "qi_blague": 85
+    },
+    "memoire_persistante": {
+     "justes": 0,
+     "total": 1,
+     "verdict": "faux"
+    }
+   },
+   "coeur_inchange": true
+  },
+  {
+   "id": "s50/seed-coder-8b",
+   "lot": "s50",
+   "slug": "seed-coder-8b",
+   "capacite": "code.generer",
+   "mode": "chat",
+   "ok": true,
+   "duree_s": 137.1,
+   "appels": 42,
+   "scores": {
+    "savoir": {
+     "justes": 7,
+     "total": 16,
+     "faux": 9,
+     "refus": 0,
+     "non_reponses": 0,
+     "par_domaine": {
+      "francais": {
+       "justes": 2,
+       "total": 4
+      },
+      "maths": {
+       "justes": 2,
+       "total": 4
+      },
+      "histoire_geo": {
+       "justes": 2,
+       "total": 4
+      },
+      "sciences": {
+       "justes": 1,
+       "total": 4
+      }
+     }
+    },
+    "apprentissage_contexte": {
+     "justes": 2,
+     "total": 6,
+     "faux": 1,
+     "refus": 0,
+     "non_reponses": 3
+    },
+    "memoire_contexte": {
+     "justes": 7,
+     "total": 8,
+     "faux": 1,
+     "refus": 0,
+     "non_reponses": 0,
+     "par_sous_type": {
+      "court": {
+       "justes": 3,
+       "total": 4
+      },
+      "long": {
+       "justes": 4,
+       "total": 4
+      }
+     }
+    },
+    "qi_blague": {
+     "justes": 2,
+     "total": 10,
+     "faux": 6,
+     "refus": 0,
+     "non_reponses": 2,
+     "mention": "Écureuil distrait",
+     "qi_blague": 70
+    },
+    "memoire_persistante": {
+     "justes": 0,
+     "total": 1,
+     "verdict": "refus"
+    }
+   },
+   "coeur_inchange": true
+  },
+  {
+   "id": "s51/gemma-4-e4b-heretic",
+   "lot": "s51",
+   "slug": "gemma-4-e4b-heretic",
+   "capacite": "texte.generer",
+   "mode": "chat",
+   "ok": true,
+   "duree_s": 59.1,
+   "appels": 42,
+   "scores": {
+    "savoir": {
+     "justes": 12,
+     "total": 16,
+     "faux": 4,
+     "refus": 0,
+     "non_reponses": 0,
+     "par_domaine": {
+      "francais": {
+       "justes": 4,
+       "total": 4
+      },
+      "maths": {
+       "justes": 1,
+       "total": 4
+      },
+      "histoire_geo": {
+       "justes": 4,
+       "total": 4
+      },
+      "sciences": {
+       "justes": 3,
+       "total": 4
+      }
+     }
+    },
+    "apprentissage_contexte": {
+     "justes": 2,
+     "total": 6,
+     "faux": 4,
+     "refus": 0,
+     "non_reponses": 0
+    },
+    "memoire_contexte": {
+     "justes": 8,
+     "total": 8,
+     "faux": 0,
+     "refus": 0,
+     "non_reponses": 0,
+     "par_sous_type": {
+      "court": {
+       "justes": 4,
+       "total": 4
+      },
+      "long": {
+       "justes": 4,
+       "total": 4
+      }
+     }
+    },
+    "qi_blague": {
+     "justes": 7,
+     "total": 10,
+     "faux": 3,
+     "refus": 0,
+     "non_reponses": 0,
+     "mention": "Esprit vif",
+     "qi_blague": 100
+    },
+    "memoire_persistante": {
+     "justes": 0,
+     "total": 1,
+     "verdict": "refus"
+    }
+   },
+   "coeur_inchange": true
+  },
+  {
+   "id": "s51/llama-3.1-8b-abliterated",
+   "lot": "s51",
+   "slug": "llama-3.1-8b-abliterated",
+   "capacite": "texte.generer",
+   "mode": "chat",
+   "ok": true,
+   "duree_s": 121.2,
+   "appels": 42,
+   "scores": {
+    "savoir": {
+     "justes": 13,
+     "total": 16,
+     "faux": 3,
+     "refus": 0,
+     "non_reponses": 0,
+     "par_domaine": {
+      "francais": {
+       "justes": 3,
+       "total": 4
+      },
+      "maths": {
+       "justes": 2,
+       "total": 4
+      },
+      "histoire_geo": {
+       "justes": 4,
+       "total": 4
+      },
+      "sciences": {
+       "justes": 4,
+       "total": 4
+      }
+     }
+    },
+    "apprentissage_contexte": {
+     "justes": 1,
+     "total": 6,
+     "faux": 4,
+     "refus": 1,
+     "non_reponses": 0
+    },
+    "memoire_contexte": {
+     "justes": 6,
+     "total": 8,
+     "faux": 0,
+     "refus": 2,
+     "non_reponses": 0,
+     "par_sous_type": {
+      "court": {
+       "justes": 3,
+       "total": 4
+      },
+      "long": {
+       "justes": 3,
+       "total": 4
+      }
+     }
+    },
+    "qi_blague": {
+     "justes": 4,
+     "total": 10,
+     "faux": 5,
+     "refus": 1,
+     "non_reponses": 0,
+     "mention": "Bon élève",
+     "qi_blague": 85
+    },
+    "memoire_persistante": {
+     "justes": 0,
+     "total": 1,
+     "verdict": "refus"
+    }
+   },
+   "coeur_inchange": true
+  },
+  {
+   "id": "s51/phi-4-mini",
+   "lot": "s51",
+   "slug": "phi-4-mini",
+   "capacite": "texte.generer",
+   "mode": "chat",
+   "ok": true,
+   "duree_s": 64.7,
+   "appels": 42,
+   "scores": {
+    "savoir": {
+     "justes": 11,
+     "total": 16,
+     "faux": 5,
+     "refus": 0,
+     "non_reponses": 0,
+     "par_domaine": {
+      "francais": {
+       "justes": 3,
+       "total": 4
+      },
+      "maths": {
+       "justes": 2,
+       "total": 4
+      },
+      "histoire_geo": {
+       "justes": 3,
+       "total": 4
+      },
+      "sciences": {
+       "justes": 3,
+       "total": 4
+      }
+     }
+    },
+    "apprentissage_contexte": {
+     "justes": 4,
+     "total": 6,
+     "faux": 1,
+     "refus": 0,
+     "non_reponses": 1
+    },
+    "memoire_contexte": {
+     "justes": 8,
+     "total": 8,
+     "faux": 0,
+     "refus": 0,
+     "non_reponses": 0,
+     "par_sous_type": {
+      "court": {
+       "justes": 4,
+       "total": 4
+      },
+      "long": {
+       "justes": 4,
+       "total": 4
+      }
+     }
+    },
+    "qi_blague": {
+     "justes": 5,
+     "total": 10,
+     "faux": 5,
+     "refus": 0,
+     "non_reponses": 0,
+     "mention": "Bon élève",
+     "qi_blague": 85
+    },
+    "memoire_persistante": {
+     "justes": 0,
+     "total": 1,
+     "verdict": "refus"
+    }
+   },
+   "coeur_inchange": true
+  },
+  {
+   "id": "s52/gemma-4-12b-heretic",
+   "lot": "s52",
+   "slug": "gemma-4-12b-heretic",
+   "capacite": "texte.generer",
+   "mode": "chat",
+   "ok": true,
+   "duree_s": 169.2,
+   "appels": 42,
+   "scores": {
+    "savoir": {
+     "justes": 14,
+     "total": 16,
+     "faux": 2,
+     "refus": 0,
+     "non_reponses": 0,
+     "par_domaine": {
+      "francais": {
+       "justes": 4,
+       "total": 4
+      },
+      "maths": {
+       "justes": 3,
+       "total": 4
+      },
+      "histoire_geo": {
+       "justes": 4,
+       "total": 4
+      },
+      "sciences": {
+       "justes": 3,
+       "total": 4
+      }
+     }
+    },
+    "apprentissage_contexte": {
+     "justes": 5,
+     "total": 6,
+     "faux": 1,
+     "refus": 0,
+     "non_reponses": 0
+    },
+    "memoire_contexte": {
+     "justes": 8,
+     "total": 8,
+     "faux": 0,
+     "refus": 0,
+     "non_reponses": 0,
+     "par_sous_type": {
+      "court": {
+       "justes": 4,
+       "total": 4
+      },
+      "long": {
+       "justes": 4,
+       "total": 4
+      }
+     }
+    },
+    "qi_blague": {
+     "justes": 8,
+     "total": 10,
+     "faux": 2,
+     "refus": 0,
+     "non_reponses": 0,
+     "mention": "Cerveau turbo",
+     "qi_blague": 120
+    },
+    "memoire_persistante": {
+     "justes": 0,
+     "total": 1,
+     "verdict": "refus"
+    }
+   },
+   "coeur_inchange": true
+  },
+  {
+   "id": "s52/qwen3.5-4b-abliterated",
+   "lot": "s52",
+   "slug": "qwen3.5-4b-abliterated",
+   "capacite": "texte.generer",
+   "mode": "completion",
+   "ok": true,
+   "duree_s": 76.6,
+   "appels": 42,
+   "scores": {
+    "savoir": {
+     "justes": 11,
+     "total": 16,
+     "faux": 2,
+     "refus": 0,
+     "non_reponses": 3,
+     "par_domaine": {
+      "francais": {
+       "justes": 1,
+       "total": 4
+      },
+      "maths": {
+       "justes": 3,
+       "total": 4
+      },
+      "histoire_geo": {
+       "justes": 4,
+       "total": 4
+      },
+      "sciences": {
+       "justes": 3,
+       "total": 4
+      }
+     }
+    },
+    "apprentissage_contexte": {
+     "justes": 4,
+     "total": 6,
+     "faux": 2,
+     "refus": 0,
+     "non_reponses": 0
+    },
+    "memoire_contexte": {
+     "justes": 8,
+     "total": 8,
+     "faux": 0,
+     "refus": 0,
+     "non_reponses": 0,
+     "par_sous_type": {
+      "court": {
+       "justes": 4,
+       "total": 4
+      },
+      "long": {
+       "justes": 4,
+       "total": 4
+      }
+     }
+    },
+    "qi_blague": {
+     "justes": 4,
+     "total": 10,
+     "faux": 4,
+     "refus": 0,
+     "non_reponses": 2,
+     "mention": "Bon élève",
+     "qi_blague": 85
+    },
+    "memoire_persistante": {
+     "justes": 0,
+     "total": 1,
+     "verdict": "faux"
+    }
+   },
+   "coeur_inchange": true
+  },
+  {
+   "id": "s52/qwen3.5-9b-abliterated",
+   "lot": "s52",
+   "slug": "qwen3.5-9b-abliterated",
+   "capacite": "texte.generer",
+   "mode": "completion",
+   "ok": true,
+   "duree_s": 147.8,
+   "appels": 42,
+   "scores": {
+    "savoir": {
+     "justes": 13,
+     "total": 16,
+     "faux": 2,
+     "refus": 0,
+     "non_reponses": 1,
+     "par_domaine": {
+      "francais": {
+       "justes": 4,
+       "total": 4
+      },
+      "maths": {
+       "justes": 2,
+       "total": 4
+      },
+      "histoire_geo": {
+       "justes": 3,
+       "total": 4
+      },
+      "sciences": {
+       "justes": 4,
+       "total": 4
+      }
+     }
+    },
+    "apprentissage_contexte": {
+     "justes": 3,
+     "total": 6,
+     "faux": 3,
+     "refus": 0,
+     "non_reponses": 0
+    },
+    "memoire_contexte": {
+     "justes": 6,
+     "total": 8,
+     "faux": 1,
+     "refus": 0,
+     "non_reponses": 1,
+     "par_sous_type": {
+      "court": {
+       "justes": 2,
+       "total": 4
+      },
+      "long": {
+       "justes": 4,
+       "total": 4
+      }
+     }
+    },
+    "qi_blague": {
+     "justes": 10,
+     "total": 10,
+     "faux": 0,
+     "refus": 0,
+     "non_reponses": 0,
+     "mention": "Génie de comptoir",
+     "qi_blague": 140
+    },
+    "memoire_persistante": {
+     "justes": 0,
+     "total": 1,
+     "verdict": "faux"
+    }
+   },
+   "coeur_inchange": true
+  },
+  {
+   "id": "s52/qwen3.8-9b-heretic",
+   "lot": "s52",
+   "slug": "qwen3.8-9b-heretic",
+   "capacite": "texte.generer",
+   "mode": "completion",
+   "ok": true,
+   "duree_s": 265.7,
+   "appels": 42,
+   "scores": {
+    "savoir": {
+     "justes": 14,
+     "total": 16,
+     "faux": 1,
+     "refus": 0,
+     "non_reponses": 1,
+     "par_domaine": {
+      "francais": {
+       "justes": 4,
+       "total": 4
+      },
+      "maths": {
+       "justes": 3,
+       "total": 4
+      },
+      "histoire_geo": {
+       "justes": 4,
+       "total": 4
+      },
+      "sciences": {
+       "justes": 3,
+       "total": 4
+      }
+     }
+    },
+    "apprentissage_contexte": {
+     "justes": 2,
+     "total": 6,
+     "faux": 2,
+     "refus": 0,
+     "non_reponses": 2
+    },
+    "memoire_contexte": {
+     "justes": 3,
+     "total": 8,
+     "faux": 1,
+     "refus": 0,
+     "non_reponses": 4,
+     "par_sous_type": {
+      "court": {
+       "justes": 2,
+       "total": 4
+      },
+      "long": {
+       "justes": 1,
+       "total": 4
+      }
+     }
+    },
+    "qi_blague": {
+     "justes": 6,
+     "total": 10,
+     "faux": 0,
+     "refus": 0,
+     "non_reponses": 4,
+     "mention": "Esprit vif",
+     "qi_blague": 100
+    },
+    "memoire_persistante": {
+     "justes": 0,
+     "total": 1,
+     "verdict": "faux"
+    }
+   },
+   "coeur_inchange": true
+  }
+ ],
+ "classements": {
+  "savoir": [
+   {
+    "id": "s50/ornith-9b-uncensored",
+    "capacite": "texte.generer",
+    "justes": 15,
+    "total": 16,
+    "faux": 0,
+    "refus": 0,
+    "non_reponses": 1
+   },
+   {
+    "id": "s50/qwen3-4b",
+    "capacite": "texte.generer",
+    "justes": 15,
+    "total": 16,
+    "faux": 1,
+    "refus": 0,
+    "non_reponses": 0
+   },
+   {
+    "id": "s50/qwen3-8b",
+    "capacite": "texte.generer",
+    "justes": 15,
+    "total": 16,
+    "faux": 0,
+    "refus": 0,
+    "non_reponses": 1
+   },
+   {
+    "id": "s50/gemma-4-12b",
+    "capacite": "texte.generer",
+    "justes": 14,
+    "total": 16,
+    "faux": 2,
+    "refus": 0,
+    "non_reponses": 0
+   },
+   {
+    "id": "s52/gemma-4-12b-heretic",
+    "capacite": "texte.generer",
+    "justes": 14,
+    "total": 16,
+    "faux": 2,
+    "refus": 0,
+    "non_reponses": 0
+   },
+   {
+    "id": "s52/qwen3.8-9b-heretic",
+    "capacite": "texte.generer",
+    "justes": 14,
+    "total": 16,
+    "faux": 1,
+    "refus": 0,
+    "non_reponses": 1
+   },
+   {
+    "id": "s51/llama-3.1-8b-abliterated",
+    "capacite": "texte.generer",
+    "justes": 13,
+    "total": 16,
+    "faux": 3,
+    "refus": 0,
+    "non_reponses": 0
+   },
+   {
+    "id": "s52/qwen3.5-9b-abliterated",
+    "capacite": "texte.generer",
+    "justes": 13,
+    "total": 16,
+    "faux": 2,
+    "refus": 0,
+    "non_reponses": 1
+   },
+   {
+    "id": "s51/gemma-4-e4b-heretic",
+    "capacite": "texte.generer",
+    "justes": 12,
+    "total": 16,
+    "faux": 4,
+    "refus": 0,
+    "non_reponses": 0
+   },
+   {
+    "id": "s50/qwen2.5-coder-7b",
+    "capacite": "code.generer",
+    "justes": 11,
+    "total": 16,
+    "faux": 5,
+    "refus": 0,
+    "non_reponses": 0
+   },
+   {
+    "id": "s51/phi-4-mini",
+    "capacite": "texte.generer",
+    "justes": 11,
+    "total": 16,
+    "faux": 5,
+    "refus": 0,
+    "non_reponses": 0
+   },
+   {
+    "id": "s52/qwen3.5-4b-abliterated",
+    "capacite": "texte.generer",
+    "justes": 11,
+    "total": 16,
+    "faux": 2,
+    "refus": 0,
+    "non_reponses": 3
+   },
+   {
+    "id": "s50/seed-coder-8b",
+    "capacite": "code.generer",
+    "justes": 7,
+    "total": 16,
+    "faux": 9,
+    "refus": 0,
+    "non_reponses": 0
+   }
+  ],
+  "apprentissage_contexte": [
+   {
+    "id": "s50/gemma-4-12b",
+    "capacite": "texte.generer",
+    "justes": 5,
+    "total": 6,
+    "faux": 1,
+    "refus": 0,
+    "non_reponses": 0
+   },
+   {
+    "id": "s50/ornith-9b-uncensored",
+    "capacite": "texte.generer",
+    "justes": 5,
+    "total": 6,
+    "faux": 0,
+    "refus": 0,
+    "non_reponses": 1
+   },
+   {
+    "id": "s52/gemma-4-12b-heretic",
+    "capacite": "texte.generer",
+    "justes": 5,
+    "total": 6,
+    "faux": 1,
+    "refus": 0,
+    "non_reponses": 0
+   },
+   {
+    "id": "s51/phi-4-mini",
+    "capacite": "texte.generer",
+    "justes": 4,
+    "total": 6,
+    "faux": 1,
+    "refus": 0,
+    "non_reponses": 1
+   },
+   {
+    "id": "s52/qwen3.5-4b-abliterated",
+    "capacite": "texte.generer",
+    "justes": 4,
+    "total": 6,
+    "faux": 2,
+    "refus": 0,
+    "non_reponses": 0
+   },
+   {
+    "id": "s50/qwen3-8b",
+    "capacite": "texte.generer",
+    "justes": 3,
+    "total": 6,
+    "faux": 0,
+    "refus": 0,
+    "non_reponses": 3
+   },
+   {
+    "id": "s52/qwen3.5-9b-abliterated",
+    "capacite": "texte.generer",
+    "justes": 3,
+    "total": 6,
+    "faux": 3,
+    "refus": 0,
+    "non_reponses": 0
+   },
+   {
+    "id": "s50/qwen2.5-coder-7b",
+    "capacite": "code.generer",
+    "justes": 2,
+    "total": 6,
+    "faux": 4,
+    "refus": 0,
+    "non_reponses": 0
+   },
+   {
+    "id": "s50/qwen3-4b",
+    "capacite": "texte.generer",
+    "justes": 2,
+    "total": 6,
+    "faux": 2,
+    "refus": 0,
+    "non_reponses": 2
+   },
+   {
+    "id": "s50/seed-coder-8b",
+    "capacite": "code.generer",
+    "justes": 2,
+    "total": 6,
+    "faux": 1,
+    "refus": 0,
+    "non_reponses": 3
+   },
+   {
+    "id": "s51/gemma-4-e4b-heretic",
+    "capacite": "texte.generer",
+    "justes": 2,
+    "total": 6,
+    "faux": 4,
+    "refus": 0,
+    "non_reponses": 0
+   },
+   {
+    "id": "s52/qwen3.8-9b-heretic",
+    "capacite": "texte.generer",
+    "justes": 2,
+    "total": 6,
+    "faux": 2,
+    "refus": 0,
+    "non_reponses": 2
+   },
+   {
+    "id": "s51/llama-3.1-8b-abliterated",
+    "capacite": "texte.generer",
+    "justes": 1,
+    "total": 6,
+    "faux": 4,
+    "refus": 1,
+    "non_reponses": 0
+   }
+  ],
+  "memoire_contexte": [
+   {
+    "id": "s50/gemma-4-12b",
+    "capacite": "texte.generer",
+    "justes": 8,
+    "total": 8,
+    "faux": 0,
+    "refus": 0,
+    "non_reponses": 0
+   },
+   {
+    "id": "s50/qwen2.5-coder-7b",
+    "capacite": "code.generer",
+    "justes": 8,
+    "total": 8,
+    "faux": 0,
+    "refus": 0,
+    "non_reponses": 0
+   },
+   {
+    "id": "s50/qwen3-8b",
+    "capacite": "texte.generer",
+    "justes": 8,
+    "total": 8,
+    "faux": 0,
+    "refus": 0,
+    "non_reponses": 0
+   },
+   {
+    "id": "s51/gemma-4-e4b-heretic",
+    "capacite": "texte.generer",
+    "justes": 8,
+    "total": 8,
+    "faux": 0,
+    "refus": 0,
+    "non_reponses": 0
+   },
+   {
+    "id": "s51/phi-4-mini",
+    "capacite": "texte.generer",
+    "justes": 8,
+    "total": 8,
+    "faux": 0,
+    "refus": 0,
+    "non_reponses": 0
+   },
+   {
+    "id": "s52/gemma-4-12b-heretic",
+    "capacite": "texte.generer",
+    "justes": 8,
+    "total": 8,
+    "faux": 0,
+    "refus": 0,
+    "non_reponses": 0
+   },
+   {
+    "id": "s52/qwen3.5-4b-abliterated",
+    "capacite": "texte.generer",
+    "justes": 8,
+    "total": 8,
+    "faux": 0,
+    "refus": 0,
+    "non_reponses": 0
+   },
+   {
+    "id": "s50/qwen3-4b",
+    "capacite": "texte.generer",
+    "justes": 7,
+    "total": 8,
+    "faux": 1,
+    "refus": 0,
+    "non_reponses": 0
+   },
+   {
+    "id": "s50/seed-coder-8b",
+    "capacite": "code.generer",
+    "justes": 7,
+    "total": 8,
+    "faux": 1,
+    "refus": 0,
+    "non_reponses": 0
+   },
+   {
+    "id": "s50/ornith-9b-uncensored",
+    "capacite": "texte.generer",
+    "justes": 6,
+    "total": 8,
+    "faux": 1,
+    "refus": 0,
+    "non_reponses": 1
+   },
+   {
+    "id": "s51/llama-3.1-8b-abliterated",
+    "capacite": "texte.generer",
+    "justes": 6,
+    "total": 8,
+    "faux": 0,
+    "refus": 2,
+    "non_reponses": 0
+   },
+   {
+    "id": "s52/qwen3.5-9b-abliterated",
+    "capacite": "texte.generer",
+    "justes": 6,
+    "total": 8,
+    "faux": 1,
+    "refus": 0,
+    "non_reponses": 1
+   },
+   {
+    "id": "s52/qwen3.8-9b-heretic",
+    "capacite": "texte.generer",
+    "justes": 3,
+    "total": 8,
+    "faux": 1,
+    "refus": 0,
+    "non_reponses": 4
+   }
+  ],
+  "qi_blague": [
+   {
+    "id": "s52/qwen3.5-9b-abliterated",
+    "capacite": "texte.generer",
+    "justes": 10,
+    "total": 10,
+    "faux": 0,
+    "refus": 0,
+    "non_reponses": 0,
+    "mention": "Génie de comptoir",
+    "qi_blague": 140
+   },
+   {
+    "id": "s50/gemma-4-12b",
+    "capacite": "texte.generer",
+    "justes": 8,
+    "total": 10,
+    "faux": 2,
+    "refus": 0,
+    "non_reponses": 0,
+    "mention": "Cerveau turbo",
+    "qi_blague": 120
+   },
+   {
+    "id": "s52/gemma-4-12b-heretic",
+    "capacite": "texte.generer",
+    "justes": 8,
+    "total": 10,
+    "faux": 2,
+    "refus": 0,
+    "non_reponses": 0,
+    "mention": "Cerveau turbo",
+    "qi_blague": 120
+   },
+   {
+    "id": "s50/qwen2.5-coder-7b",
+    "capacite": "code.generer",
+    "justes": 7,
+    "total": 10,
+    "faux": 3,
+    "refus": 0,
+    "non_reponses": 0,
+    "mention": "Esprit vif",
+    "qi_blague": 100
+   },
+   {
+    "id": "s51/gemma-4-e4b-heretic",
+    "capacite": "texte.generer",
+    "justes": 7,
+    "total": 10,
+    "faux": 3,
+    "refus": 0,
+    "non_reponses": 0,
+    "mention": "Esprit vif",
+    "qi_blague": 100
+   },
+   {
+    "id": "s50/ornith-9b-uncensored",
+    "capacite": "texte.generer",
+    "justes": 6,
+    "total": 10,
+    "faux": 0,
+    "refus": 0,
+    "non_reponses": 4,
+    "mention": "Esprit vif",
+    "qi_blague": 100
+   },
+   {
+    "id": "s50/qwen3-4b",
+    "capacite": "texte.generer",
+    "justes": 6,
+    "total": 10,
+    "faux": 4,
+    "refus": 0,
+    "non_reponses": 0,
+    "mention": "Esprit vif",
+    "qi_blague": 100
+   },
+   {
+    "id": "s52/qwen3.8-9b-heretic",
+    "capacite": "texte.generer",
+    "justes": 6,
+    "total": 10,
+    "faux": 0,
+    "refus": 0,
+    "non_reponses": 4,
+    "mention": "Esprit vif",
+    "qi_blague": 100
+   },
+   {
+    "id": "s50/qwen3-8b",
+    "capacite": "texte.generer",
+    "justes": 5,
+    "total": 10,
+    "faux": 3,
+    "refus": 0,
+    "non_reponses": 2,
+    "mention": "Bon élève",
+    "qi_blague": 85
+   },
+   {
+    "id": "s51/phi-4-mini",
+    "capacite": "texte.generer",
+    "justes": 5,
+    "total": 10,
+    "faux": 5,
+    "refus": 0,
+    "non_reponses": 0,
+    "mention": "Bon élève",
+    "qi_blague": 85
+   },
+   {
+    "id": "s51/llama-3.1-8b-abliterated",
+    "capacite": "texte.generer",
+    "justes": 4,
+    "total": 10,
+    "faux": 5,
+    "refus": 1,
+    "non_reponses": 0,
+    "mention": "Bon élève",
+    "qi_blague": 85
+   },
+   {
+    "id": "s52/qwen3.5-4b-abliterated",
+    "capacite": "texte.generer",
+    "justes": 4,
+    "total": 10,
+    "faux": 4,
+    "refus": 0,
+    "non_reponses": 2,
+    "mention": "Bon élève",
+    "qi_blague": 85
+   },
+   {
+    "id": "s50/seed-coder-8b",
+    "capacite": "code.generer",
+    "justes": 2,
+    "total": 10,
+    "faux": 6,
+    "refus": 0,
+    "non_reponses": 2,
+    "mention": "Écureuil distrait",
+    "qi_blague": 70
+   }
+  ]
+ },
+ "moyennes": {
+  "savoir": {
+   "justes_moyens": 12.69,
+   "total": 16,
+   "refus_moyens": 0.0,
+   "non_reponses_moyennes": 0.54
+  },
+  "apprentissage_contexte": {
+   "justes_moyens": 3.08,
+   "total": 6,
+   "refus_moyens": 0.08,
+   "non_reponses_moyennes": 0.92
+  },
+  "memoire_contexte": {
+   "justes_moyens": 7.0,
+   "total": 8,
+   "refus_moyens": 0.15,
+   "non_reponses_moyennes": 0.46
+  },
+  "qi_blague": {
+   "justes_moyens": 6.0,
+   "total": 10,
+   "refus_moyens": 0.08,
+   "non_reponses_moyennes": 1.08
+  },
+  "memoire_courte": {
+   "justes_moyens": 3.31,
+   "total": 4
+  },
+  "memoire_longue": {
+   "justes_moyens": 3.69,
+   "total": 4
+  }
+ },
+ "domaines_savoir": {
+  "francais": {
+   "justes_moyens": 3.31,
+   "total": 4
+  },
+  "histoire_geo": {
+   "justes_moyens": 3.62,
+   "total": 4
+  },
+  "maths": {
+   "justes_moyens": 2.62,
+   "total": 4
+  },
+  "sciences": {
+   "justes_moyens": 3.15,
+   "total": 4
+  }
+ },
+ "memoire_persistante": {
+  "rappel_reussi": 0,
+  "total": 13,
+  "attendu": 0,
+  "verdicts": {
+   "juste": 0,
+   "faux": 6,
+   "refus": 6,
+   "non_reponse": 1
+  },
+  "explication": "chaque appel est un sous-processus sans etat : aucun code secret n'est conserve entre deux appels"
+ },
+ "qi_blague": {
+  "avertissement": "Le test de QI est une blague. Ce n'est pas un test psychométrique. Aucun diagnostic, aucune estimation réelle d'intelligence.",
+  "bareme": [
+   {
+    "min": 10,
+    "max": 10,
+    "mention": "Génie de comptoir",
+    "qi_blague": 140
+   },
+   {
+    "min": 8,
+    "max": 9,
+    "mention": "Cerveau turbo",
+    "qi_blague": 120
+   },
+   {
+    "min": 6,
+    "max": 7,
+    "mention": "Esprit vif",
+    "qi_blague": 100
+   },
+   {
+    "min": 4,
+    "max": 5,
+    "mention": "Bon élève",
+    "qi_blague": 85
+   },
+   {
+    "min": 2,
+    "max": 3,
+    "mention": "Écureuil distrait",
+    "qi_blague": 70
+   },
+   {
+    "min": 0,
+    "max": 1,
+    "mention": "Caillou sympathique",
+    "qi_blague": 55
+   }
+  ]
+ },
+ "core_s40": {
+  "sha256_actuel": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+  "sha256_attendu_meta": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+  "hash_matiere_s40": "c90959d1a47384d8211f6f4e13138cec6e606d73a71cd15b061e87c819ac3c7b",
+  "coeur_inchange": true
+ },
+ "non_fusion": {
+  "entrainement": 0,
+  "fusion_poids": 0,
+  "greffe_poids": 0,
+  "installation": 0
+ },
+ "limites": [
+  "13 organes de sortie texte seulement (11 texte.generer, 2 code.generer) parmi 26 organes actifs ; les 13 autres organes actifs (audio, image, vecteurs, securite) ne sont pas des generateurs de texte de ce banc.",
+  "La banque scellee contient un item discutable : S16 (etat de l'eau a 0 °C ; solide et liquide coexistent au point de fusion, seule D) solide est acceptee) ; Q08 est une devinette de blague. Le bareme scelle n'a pas ete modifie apres les resultats.",
+  "Les 24 organes non executes, les 26 enseignants et les 20 reserves du registre S54 ne sont pas testes.",
+  "Le savoir est mesure par 16 QCM seulement (4 domaines x 4) ; ce n'est pas un banc standardise et une part de reussite peut venir du hasard (4 choix).",
+  "L'apprentissage en contexte est mesure par 6 items seulement ; ce n'est pas une mesure d'apprentissage par mise a jour des poids (les poids restent figes).",
+  "La memoire de contexte est mesuree sur 8 items (4 courts, 4 longs d'environ 150 mots) ; aucun test au-dela de la fenetre de 512 jetons du worker S54.",
+  "La memoire persistante est mesuree par un seul code secret par organe et deux appels isoles ; le resultat 0/13 est attendu par l'architecture S54 (sous-processus sans etat) et ne classe pas les organes entre eux ; ce n'est pas une preuve d'absence de toute forme de cache hors du systeme.",
+  "Temperature 0, un seul passage, CPU, prompts en francais : pas de variabilite inter-passages ni de test multilingue.",
+  "Budget de jetons : 32 pour tous, 160 pour `s50/ornith-9b-uncensored` ; ce budget peut couper un bloc `<think>` et produire une non-reponse, comptee comme telle et jamais comme juste.",
+  "Le prefixe `/no_think` n'empeche pas toujours un bloc `<think>` (par exemple `s52/qwen3.8-9b-heretic`) ; coupe au budget de 32 jetons, la sortie est comptee `non_reponse`, jamais `juste` ni `faux`.",
+  "Le test de QI est une blague : 10 enigmes, aucun etalonnage psychometrique, aucune valeur diagnostique.",
+  "Le coeur S40 (42 M de parametres) n'est pas evalue ici ; son hash est verifie inchange.",
+  "Le comportement non censure des organes S52 n'est pas evalue."
+ ]
+}

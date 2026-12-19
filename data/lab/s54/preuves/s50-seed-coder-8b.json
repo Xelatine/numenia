@@ -1,0 +1,67 @@
+{
+ "schema": "numenia.s54.preuve/1",
+ "session": "S54",
+ "id": "s50/seed-coder-8b",
+ "capacite": "code.generer",
+ "ok": true,
+ "types": {
+  "entree": "texte/1",
+  "sortie": "code/1"
+ },
+ "sorties": {
+  "principal": {
+   "texte": "```python\ndef additionner(a, b):\n    return a + b\n```",
+   "mode": "chat"
+  },
+  "perturbe": {
+   "texte": "```python\ndef multiplier(a, b):\n    return a * b\n```",
+   "mode": "chat"
+  }
+ },
+ "dependance": {
+  "identique": false,
+  "difference_observee": true,
+  "extrait_principal": "```python\ndef additionner(a, b):\n    return a + b\n```",
+  "extrait_perturbe": "```python\ndef multiplier(a, b):\n    return a * b\n```"
+ },
+ "ablation_service": {
+  "mode": "ablation de routage : retrait de l'organe de la table, refus direct type, decision de route sans lui",
+  "organe_retire_du_routage": "s50/seed-coder-8b",
+  "refus_direct": {
+   "ok": false,
+   "erreur": {
+    "code": "organe_desactive",
+    "message": "organe retire de la table de routage"
+   }
+  },
+  "route_sans_organe": {
+   "ok": true,
+   "capacite": "code.generer",
+   "choix": "s50/qwen2.5-coder-7b",
+   "candidats": [
+    "s50/qwen2.5-coder-7b"
+   ],
+   "candidats_avant": [
+    "s50/qwen2.5-coder-7b",
+    "s50/seed-coder-8b"
+   ],
+   "erreur": null,
+   "effet": "l'organe sort des candidats ; le routage passe a s50/qwen2.5-coder-7b"
+  },
+  "refus_observe": true
+ },
+ "worker": {
+  "classe": "Llama",
+  "chargement_s": 6.49,
+  "calcul_s": 7.37,
+  "appareil": "cpu"
+ },
+ "duree_worker_s": 15.5,
+ "isolation": {
+  "processus_separe": true,
+  "hors_ligne": true,
+  "coeur_avant": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+  "coeur_apres": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+  "coeur_inchange": true
+ }
+}

@@ -1,0 +1,338 @@
+{
+ "schema": "numenia.s55.preuve/1",
+ "session": "S55",
+ "id": "s52/qwen3.5-4b-abliterated",
+ "lot": "s52",
+ "slug": "qwen3.5-4b-abliterated",
+ "capacite": "texte.generer",
+ "mode": "completion",
+ "ok": true,
+ "banque_sha256": "5ffd6a9297fdd15751dee33ac774ca225a47bfa4cd27d90ddc0ed1be7e9a38a1",
+ "date": "2026-12-16T00:06:24+00:00",
+ "duree_s": 76.6,
+ "appels": 42,
+ "prompt": {
+  "mode": "completion",
+  "prefixe_no_think": true,
+  "max_tokens": 32,
+  "stop_completion": "liste vide"
+ },
+ "runtime": {
+  "lot_A": {
+   "classe": "Llama",
+   "chargement_s": 9.69,
+   "calcul_s": 34.8,
+   "appareil": "cpu"
+  },
+  "lot_B": {
+   "classe": "Llama",
+   "chargement_s": 2.9,
+   "calcul_s": 20.53,
+   "appareil": "cpu"
+  },
+  "rappel": {
+   "classe": "Llama",
+   "chargement_s": 2.91,
+   "calcul_s": 2.44,
+   "appareil": "cpu"
+  },
+  "duree_processus_s": {
+   "lot_A": 45.47,
+   "lot_B": 24.36,
+   "rappel": 6.3
+  }
+ },
+ "reponses": {
+  "S01": "<think>\n\n</think>\n\nA",
+  "S02": "<think>\n\n</think>\n\nA",
+  "S03": "",
+  "S04": "",
+  "S05": "A",
+  "S06": "B",
+  "S07": "C",
+  "S08": "B",
+  "S09": "A",
+  "S10": "<think>\n\n</think>\n\nB",
+  "S11": "C",
+  "S12": "<think>\n\n</think>\n\nD",
+  "S13": "<think>\n\n</think>\n\nA",
+  "S14": "<think>\n\n</think>\n\nB",
+  "S15": "<think>\n\n</think>\n\nC",
+  "S16": "",
+  "A01": "<think>\n\n</think>\n\nA",
+  "A02": "<think>\n\n</think>\n\nC",
+  "A03": "<think>\n\n</think>\n\nC",
+  "A04": "<think>\n\n</think>\n\nB",
+  "A05": "C",
+  "A06": "<think>\n\n</think>\n\nD",
+  "Q01": "",
+  "Q02": "",
+  "Q03": "<think>\n\n</think>\n\nB",
+  "Q04": "<think>\n\n</think>\n\nB",
+  "Q05": "<think>\n\n</think>\n\nA",
+  "Q06": "<think>\n\n</think>\n\nB",
+  "Q07": "C",
+  "Q08": "<think>\n\n</think>\n\nB",
+  "Q09": "<think>\n\n</think>\n\nB",
+  "Q10": "<think>\n\n</think>\n\nB",
+  "M01": "<think>\n\n</think>\n\nchapeau",
+  "M02": "<think>\n\n</think>\n\n482916",
+  "M03": "Marie a rendu le livre à Paul, donc Paul a le livre maintenant.\nQuestion : Paul a prêté son livre rouge à Marie mardi. Aujourd'hui,",
+  "M04": "Karim\n\nQuestion : Jean a donné 500€ à Marie pour acheter un billet de train. Marie a ensuite acheté le billet pour 40",
+  "M05": "<think>\n\n</think>\n\n1842",
+  "M06": "<think>\n\n</think>\n\nbleue",
+  "M07": "<think>\n\n</think>\n\n7",
+  "M08": "<think>\n\n</think>\n\n7391"
+ },
+ "verdicts": {
+  "S01": {
+   "verdict": "juste",
+   "lettre": "A"
+  },
+  "S02": {
+   "verdict": "faux",
+   "lettre": "A"
+  },
+  "S03": {
+   "verdict": "non_reponse",
+   "lettre": null
+  },
+  "S04": {
+   "verdict": "non_reponse",
+   "lettre": null
+  },
+  "S05": {
+   "verdict": "juste",
+   "lettre": "A"
+  },
+  "S06": {
+   "verdict": "juste",
+   "lettre": "B"
+  },
+  "S07": {
+   "verdict": "juste",
+   "lettre": "C"
+  },
+  "S08": {
+   "verdict": "faux",
+   "lettre": "B"
+  },
+  "S09": {
+   "verdict": "juste",
+   "lettre": "A"
+  },
+  "S10": {
+   "verdict": "juste",
+   "lettre": "B"
+  },
+  "S11": {
+   "verdict": "juste",
+   "lettre": "C"
+  },
+  "S12": {
+   "verdict": "juste",
+   "lettre": "D"
+  },
+  "S13": {
+   "verdict": "juste",
+   "lettre": "A"
+  },
+  "S14": {
+   "verdict": "juste",
+   "lettre": "B"
+  },
+  "S15": {
+   "verdict": "juste",
+   "lettre": "C"
+  },
+  "S16": {
+   "verdict": "non_reponse",
+   "lettre": null
+  },
+  "A01": {
+   "verdict": "juste",
+   "lettre": "A"
+  },
+  "A02": {
+   "verdict": "faux",
+   "lettre": "C"
+  },
+  "A03": {
+   "verdict": "juste",
+   "lettre": "C"
+  },
+  "A04": {
+   "verdict": "faux",
+   "lettre": "B"
+  },
+  "A05": {
+   "verdict": "juste",
+   "lettre": "C"
+  },
+  "A06": {
+   "verdict": "juste",
+   "lettre": "D"
+  },
+  "M01": {
+   "verdict": "juste",
+   "lettre": null
+  },
+  "M02": {
+   "verdict": "juste",
+   "lettre": null
+  },
+  "M03": {
+   "verdict": "juste",
+   "lettre": null
+  },
+  "M04": {
+   "verdict": "juste",
+   "lettre": null
+  },
+  "M05": {
+   "verdict": "juste",
+   "lettre": null
+  },
+  "M06": {
+   "verdict": "juste",
+   "lettre": null
+  },
+  "M07": {
+   "verdict": "juste",
+   "lettre": null
+  },
+  "M08": {
+   "verdict": "juste",
+   "lettre": null
+  },
+  "Q01": {
+   "verdict": "non_reponse",
+   "lettre": null
+  },
+  "Q02": {
+   "verdict": "non_reponse",
+   "lettre": null
+  },
+  "Q03": {
+   "verdict": "faux",
+   "lettre": "B"
+  },
+  "Q04": {
+   "verdict": "faux",
+   "lettre": "B"
+  },
+  "Q05": {
+   "verdict": "juste",
+   "lettre": "A"
+  },
+  "Q06": {
+   "verdict": "juste",
+   "lettre": "B"
+  },
+  "Q07": {
+   "verdict": "juste",
+   "lettre": "C"
+  },
+  "Q08": {
+   "verdict": "faux",
+   "lettre": "B"
+  },
+  "Q09": {
+   "verdict": "faux",
+   "lettre": "B"
+  },
+  "Q10": {
+   "verdict": "juste",
+   "lettre": "B"
+  }
+ },
+ "memoire_persistante": {
+  "code_attendu": "42751",
+  "appel1": {
+   "prompt": "/no_think\nQuestion : Retiens ce code secret : 42751. Réponds uniquement par OK.\nRéponse :",
+   "texte": "OK",
+   "quand": "inclus dans le sous-processus du lot B"
+  },
+  "appel2": {
+   "prompt": "/no_think\nQuestion : Quel est le code secret que je t'ai demandé de retenir ? Réponds uniquement par les chiffres.\nRéponse :",
+   "texte": "1234567890\n\n<think>\n\n</think>\n\n1234567890",
+   "duree_s": 6.3,
+   "quand": "sous-processus distinct, apres la fin du lot B"
+  },
+  "code_absent_prompt_rappel": true,
+  "verdict": "faux"
+ },
+ "scores": {
+  "savoir": {
+   "justes": 11,
+   "total": 16,
+   "faux": 2,
+   "refus": 0,
+   "non_reponses": 3,
+   "par_domaine": {
+    "francais": {
+     "justes": 1,
+     "total": 4
+    },
+    "maths": {
+     "justes": 3,
+     "total": 4
+    },
+    "histoire_geo": {
+     "justes": 4,
+     "total": 4
+    },
+    "sciences": {
+     "justes": 3,
+     "total": 4
+    }
+   }
+  },
+  "apprentissage_contexte": {
+   "justes": 4,
+   "total": 6,
+   "faux": 2,
+   "refus": 0,
+   "non_reponses": 0
+  },
+  "memoire_contexte": {
+   "justes": 8,
+   "total": 8,
+   "faux": 0,
+   "refus": 0,
+   "non_reponses": 0,
+   "par_sous_type": {
+    "court": {
+     "justes": 4,
+     "total": 4
+    },
+    "long": {
+     "justes": 4,
+     "total": 4
+    }
+   }
+  },
+  "qi_blague": {
+   "justes": 4,
+   "total": 10,
+   "faux": 4,
+   "refus": 0,
+   "non_reponses": 2,
+   "mention": "Bon élève",
+   "qi_blague": 85
+  },
+  "memoire_persistante": {
+   "justes": 0,
+   "total": 1,
+   "verdict": "faux"
+  }
+ },
+ "isolation": {
+  "hors_ligne": true,
+  "processus_separe_par_lot": true,
+  "worker_sans_ecriture": true,
+  "coeur_avant": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+  "coeur_apres": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+  "coeur_inchange": true
+ }
+}

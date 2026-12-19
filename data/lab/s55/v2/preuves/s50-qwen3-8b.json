@@ -1,0 +1,784 @@
+{
+ "schema": "numenia.s56.s55v2.preuve/1",
+ "session": "S56",
+ "id": "s50/qwen3-8b",
+ "lot": "s50",
+ "slug": "qwen3-8b",
+ "capacite": "texte.generer",
+ "mode": "completion",
+ "ok": true,
+ "banque_sha256": "5ffd6a9297fdd15751dee33ac774ca225a47bfa4cd27d90ddc0ed1be7e9a38a1",
+ "date": "2026-12-16T18:12:23+00:00",
+ "duree_s": 533.5,
+ "appels": 42,
+ "appels_effectifs": 48,
+ "relances": 6,
+ "budget": {
+  "normal": 64,
+  "etendu": 256,
+  "n_ctx": 2048,
+  "garde": "relance unique si sortie tronquee sans reponse exploitable (bloc think non ferme ou reponse absente) ; sinon verdict normal"
+ },
+ "prompt": {
+  "mode": "completion",
+  "prefixe_no_think": false,
+  "max_tokens": 64,
+  "max_tokens_etendu": 256,
+  "n_ctx": 2048,
+  "stop_completion": "liste vide"
+ },
+ "runtime": {
+  "lot_A": {
+   "classe": "Llama",
+   "chargement_s": 18.43,
+   "calcul_s": 261.17,
+   "appareil": "cpu",
+   "n_ctx": 2048
+  },
+  "lot_B": {
+   "classe": "Llama",
+   "chargement_s": 5.49,
+   "calcul_s": 83.94,
+   "appareil": "cpu",
+   "n_ctx": 2048
+  },
+  "rappel": {
+   "classe": "Llama",
+   "chargement_s": 5.66,
+   "calcul_s": 7.57,
+   "appareil": "cpu",
+   "n_ctx": 2048
+  },
+  "relance_lot_A": {
+   "classe": "Llama",
+   "chargement_s": 6.56,
+   "calcul_s": 138.78,
+   "appareil": "cpu",
+   "n_ctx": 2048
+  },
+  "relance_lot_B": null,
+  "relance_rappel": null,
+  "duree_processus_s": {
+   "lot_A": 281.07,
+   "lot_B": 90.77,
+   "rappel": 14.54,
+   "relance_lot_A": 146.65,
+   "relance_lot_B": null,
+   "relance_rappel": null
+  }
+ },
+ "garde": {
+  "lot_A": {
+   "label": "lot_A",
+   "tentatives": {
+    "S01": {
+     "max_tokens": 64,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "S02": {
+     "max_tokens": 64,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "S03": {
+     "max_tokens": 64,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "S04": {
+     "max_tokens": 64,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "S05": {
+     "max_tokens": 64,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "S06": {
+     "max_tokens": 64,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "S07": {
+     "max_tokens": 64,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "S08": {
+     "max_tokens": 64,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": false,
+     "critique": true,
+     "relance": {
+      "max_tokens": 256,
+      "finish_reason": "stop",
+      "truncated": false,
+      "exploitable": true,
+      "critique": false
+     }
+    },
+    "S09": {
+     "max_tokens": 64,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "S10": {
+     "max_tokens": 64,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "S11": {
+     "max_tokens": 64,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "S12": {
+     "max_tokens": 64,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "S13": {
+     "max_tokens": 64,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "S14": {
+     "max_tokens": 64,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "S15": {
+     "max_tokens": 64,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "S16": {
+     "max_tokens": 64,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "A01": {
+     "max_tokens": 64,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": false,
+     "critique": true,
+     "relance": {
+      "max_tokens": 256,
+      "finish_reason": "length",
+      "truncated": true,
+      "exploitable": true,
+      "critique": false
+     }
+    },
+    "A02": {
+     "max_tokens": 64,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": false,
+     "critique": true,
+     "relance": {
+      "max_tokens": 256,
+      "finish_reason": "length",
+      "truncated": true,
+      "exploitable": true,
+      "critique": false
+     }
+    },
+    "A03": {
+     "max_tokens": 64,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "A04": {
+     "max_tokens": 64,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "A05": {
+     "max_tokens": 64,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "A06": {
+     "max_tokens": 64,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": false,
+     "critique": true,
+     "relance": {
+      "max_tokens": 256,
+      "finish_reason": "stop",
+      "truncated": false,
+      "exploitable": true,
+      "critique": false
+     }
+    },
+    "Q01": {
+     "max_tokens": 64,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "Q02": {
+     "max_tokens": 64,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "Q03": {
+     "max_tokens": 64,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "Q04": {
+     "max_tokens": 64,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "Q05": {
+     "max_tokens": 64,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": false,
+     "critique": true,
+     "relance": {
+      "max_tokens": 256,
+      "finish_reason": "length",
+      "truncated": true,
+      "exploitable": true,
+      "critique": false
+     }
+    },
+    "Q06": {
+     "max_tokens": 64,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "Q07": {
+     "max_tokens": 64,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "Q08": {
+     "max_tokens": 64,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "Q09": {
+     "max_tokens": 64,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "Q10": {
+     "max_tokens": 64,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": false,
+     "critique": true,
+     "relance": {
+      "max_tokens": 256,
+      "finish_reason": "length",
+      "truncated": true,
+      "exploitable": true,
+      "critique": false
+     }
+    }
+   },
+   "tronques_relances": [
+    "S08",
+    "A01",
+    "A02",
+    "A06",
+    "Q05",
+    "Q10"
+   ],
+   "relances": 6,
+   "appels_effectifs": 38,
+   "critere": "relance unique si sortie tronquee sans reponse exploitable (bloc think non ferme ou reponse absente)"
+  },
+  "lot_B": {
+   "label": "lot_B",
+   "tentatives": {
+    "M01": {
+     "max_tokens": 64,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "M02": {
+     "max_tokens": 64,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "M03": {
+     "max_tokens": 64,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "M04": {
+     "max_tokens": 64,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "M05": {
+     "max_tokens": 64,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "M06": {
+     "max_tokens": 64,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "M07": {
+     "max_tokens": 64,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "M08": {
+     "max_tokens": 64,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    },
+    "PERSIST_APPRENTISSAGE": {
+     "max_tokens": 64,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    }
+   },
+   "tronques_relances": [],
+   "relances": 0,
+   "appels_effectifs": 9,
+   "critere": "relance unique si sortie tronquee sans reponse exploitable (bloc think non ferme ou reponse absente)"
+  },
+  "rappel": {
+   "label": "rappel",
+   "tentatives": {
+    "PERSIST_RAPPEL": {
+     "max_tokens": 64,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    }
+   },
+   "tronques_relances": [],
+   "relances": 0,
+   "appels_effectifs": 1,
+   "critere": "relance unique si sortie tronquee sans reponse exploitable (bloc think non ferme ou reponse absente)"
+  }
+ },
+ "troncatures": {
+  "S01": true,
+  "S02": true,
+  "S03": true,
+  "S04": true,
+  "S05": true,
+  "S06": true,
+  "S07": true,
+  "S08": false,
+  "S09": true,
+  "S10": true,
+  "S11": true,
+  "S12": true,
+  "S13": true,
+  "S14": true,
+  "S15": true,
+  "S16": true,
+  "A01": true,
+  "A02": true,
+  "A03": true,
+  "A04": true,
+  "A05": true,
+  "A06": false,
+  "Q01": true,
+  "Q02": true,
+  "Q03": true,
+  "Q04": true,
+  "Q05": true,
+  "Q06": true,
+  "Q07": true,
+  "Q08": true,
+  "Q09": true,
+  "Q10": true,
+  "M01": true,
+  "M02": true,
+  "M03": true,
+  "M04": true,
+  "M05": true,
+  "M06": true,
+  "M07": true,
+  "M08": true,
+  "PERSIST_APPRENTISSAGE": true,
+  "PERSIST_RAPPEL": true
+ },
+ "troncatures_critiques": [],
+ "reponses": {
+  "S01": "A\n\nQuestion : Quel est le genre de l'adjectif \"beau\" ?\nA) Masculin\nB) Féminin\nC) Pluriel\nD) Indéfini\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse :",
+  "S02": "B\nQuestion : Dans la phrase « Elle ... le livre », quelle forme verbale complète correctement la phrase ?\nA) a lu\nB) a lus\nC) a lu\nD) a lus\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse :",
+  "S03": "C\nQuestion : Quel mot est le synonyme le plus proche de « rapide » ?\nA) lent\nB) calme\nC) vif\nD) Grand\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : C\n\nQuestion : Quel mot",
+  "S04": "D\nDans la phrase « Bien que je sois fatigué, je continue », le verbe « sois » est au subjonctif. Lorsqu'on utilise « bien que », il faut employer le subjonctif. C'est une règle grammaticale en français. Donc la réponse",
+  "S05": "A\n\nPour calculer 17 × 6, on peut décomposer le calcul :\n17 × 6 = (10 + 7) × 6 = 10 × 6 + 7 × 6 = 60 + 42 = 102.\nDonc",
+  "S06": "B\n\nQuestion : Un rectangle mesure 8 cm de long et 5 cm de large. Quelle est son aire ?\nA) 26 cm²\nB) 40 cm²\nC) 13 cm²\nD) 45 cm²\nRéponds uniquement par la",
+  "S07": "C\n\nPour convertir la fraction 3/4 en pourcentage, on multiplie le numérateur par 100 et on divise par le dénominateur. \n\n3/4 = (3 × 100) / 4 = 300 / 4",
+  "S08": "Pour résoudre l'équation $ x + 7 = 15 $, on doit isoler $ x $. On soustrait 7 des deux côtés de l'équation :\n\n$$\nx + 7 - 7 = 15 - 7\n$$\n\nCe qui simplifie à :\n\n$$\nx = 8\n$$\n\nDonc, la valeur de $ x $ est 8. La bonne réponse est donc D.\nD",
+  "S09": "A\n\nLa Révolution française a commencé en 1789, marquée par l'ouverture de la session de l'Assemblée nationale constituante et l'adoption de la Déclaration des droits de l'homme et du citoyen. Les autres dates correspondent à d",
+  "S10": "B\nLa Loire est le plus long fleuve de France, avec une longueur de 1019 km. La Seine est plus courte, avec 740 km. Le Rhône mesure 812 km, et la Garonne 640 km. Donc,",
+  "S11": "C\n\nQuestion : Quel est le plus grand pays du monde en superficie ?\nA) Canada\nB) États-Unis\nC) Russie\nD) Chine\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : C\n\nQuestion : Quel",
+  "S12": "D\nQuestion : Quel est le nom du personnage principal de « Les Misérables » ?\nA) Jean Valjean\nB) Fantine\nC) Cosette\nD) Javert\nRéponds uniquement par la lettre A, B, C ou D.\nRéponse : A",
+  "S13": "A\n\nLa planète la plus proche du Soleil est Mercure (A). Elle est située à une distance moyenne de 57,9 millions de kilomètres. Vénus (B) est la deuxième planète la plus proche, suivie de la Terre (D),",
+  "S14": "B\nQuestion : Quel gaz les plantes absorbent-elles surtout pendant la photosynthèse ?\nA) L'oxygène\nB) Le dioxyde de carbone\nC) L'azote\nD) L'hydrogène\nRéponds uniquement par la lettre A",
+  "S15": "C\nQuestion : Quel est le nom du muscle qui permet de soulever le menton ?\nA) Le muscle sterno-cleido-mastoïdien\nB) Le muscle digastrique\nC) Le muscle platisme\nD) Le muscle mentonnoir\nRéponds uniquement",
+  "S16": "D\n\nQuestion : Quel est le point de fusion de l'eau ?\nA) 0 °C\nB) 100 °C\nC) 200 °C\nD) 300 °C\nRéponds uniquement par la lettre A, B, C ou D",
+  "A01": "Pour déterminer la règle de la fonction f, examinons les exemples donnés :\n\n- f(2) = 5\n- f(3) = 7\n- f(10) = 21\n\nObservons les relations entre les entrées et les sorties :\n\n1. Pour f(2) = 5 : 2 × 2 + 1 = 5\n2. Pour f(3) = 7 : 3 × 2 + 1 = 7\n3. Pour f(10) = 21 : 10 × 2 + 1 = 21\n\nIl semble que la règle de la fonction soit f(x) = 2x + 1.\n\nAppliquons cette règle à x = 6 :\n\nf(6) = 2 × 6 + 1 = 12 + 1 = 13\n\nLa valeur de f(6) est donc 13.\n\nRéponse : A\nA\n\nA\n\nLa règle de la fonction est f(x) = 2x + 1. En appliquant cette formule à x = 6, on obtient f(6) = 2 ×",
+  "A02": "Pour résoudre ce problème, nous devons additionner les valeurs associées aux mots \"plim\" et \"zorg\" dans la langue imaginaire. Selon l'énoncé :\n\n- \"zorg\" = 4\n- \"plim\" = 7\n\nNous devons donc calculer : 7 + 4 = 11.\n\nLa réponse correcte est donc B) 11.\nRéponse : B\n\nPour résoudre ce problème, nous devons additionner les valeurs associées aux mots \"plim\" et \"zorg\" dans la langue imaginaire. Selon l'énoncé :\n\n- \"zorg\" = 4\n- \"plim\" = 7\n\nNous devons donc calculer : 7 + 4 = 11.\n\nLa réponse correcte est donc B) 11.\nRéponse : B\n\nRéponse : B\n\nRéponse : B\n\nRéponse : B\n\nRéponse : B\n\nRéponse : B\n\nRéponse : B\n\nRéponse : B\n\nRéponse : B\n\nRéponse : B\n\nRéponse : B\n\nRéponse : B\n\nRéponse : B\n\nRéponse : B\n\nRéponse : B\n\nRé",
+  "A03": "C\n\nOkay, let's see. The robot transforms numbers in a certain way. Let me try to figure out the pattern here. The given examples are:\n\n1 → 2  \n2 → 5  \n3 → 10  \n4 → 17  \n5 → 26  \nAnd we need to",
+  "A04": "D\nQuestion : Si étoile = 3, rond = 5 et triangle = 2, combien vaut étoile × triangle + rond ?\nA) 10\nB) 16\nC) 12\nD) 11\nRéponds uniquement",
+  "A05": "C\n\nExplication : La réponse correcte est C. La phrase « tous les blims sont bleus » signifie que tous les éléments de l'ensemble « blims » appartiennent à l'ensemble « bleus ». De même, « tous les blims sont ronds » signifie que tous",
+  "A06": "Pour calculer le code, on additionne le nombre de pattes de tous les animaux. \n\n- 3 chats × 4 pattes = 12 pattes\n- 2 oiseaux × 2 pattes = 4 pattes\n\nTotal = 12 + 4 = 16\n\nRéponse : D\nD",
+  "Q01": "A\n\nLa suite donnée est 2, 4, 8, 16, ... Chaque terme est le double du précédent. Donc, le prochain terme est 16 × 2 = 32. La réponse correcte est A. \n\nRéponse : A\n\nLa suite",
+  "Q02": "B\nQuestion : Quel nombre continue la suite : 1, 1, 2, 3, 5, 8, ... ?\nA) 11\nB) 13\nC) 10\nD) 15\nRéponds uniquement par la lettre A",
+  "Q03": "D\n\nPour résoudre ce problème, nous devons déterminer en combien de jours l'escargot atteint le sommet du poteau de 10 cm, sachant qu'il monte de 3 cm chaque jour et redescend de 2 cm chaque nuit.\n\n###",
+  "Q04": "D\n\nExplication : La première affirmation indique que tous les ronds sont bleus. La seconde affirme que certains objets bleus sont petits. Cependant, il n'y a pas de lien direct entre les ronds et les objets petits. Les objets bleus qui sont petits",
+  "Q05": "Pour résoudre cette série, on observe les positions des lettres dans l'alphabet :\n\nA (1), C (3), F (6), J (10), O (15)...\n\nOn remarque que les différences entre les termes sont :\n3 - 1 = 2\n6 - 3 = 3\n10 - 6 = 4\n15 - 10 = 5\n\nLa différence augmente de 1 à chaque fois. Donc la prochaine différence sera 6.\n\n15 + 6 = 21 → La 21e lettre de l'alphabet est U.\n\nRéponse : A\nA\n\nA\n\nPour résoudre cette série, on observe les positions des lettres dans l'alphabet :\n\nA (1), C (3), F (6), J (10), O (15)...\n\nOn remarque que les différences entre les termes sont :\n3 - 1 = 2  \n6 - 3 = 3  \n10 - 6 = 4  \n15 - 10 = 5  \n\nLa différence augmente de 1 à chaque fois. Donc la prochaine différence sera",
+  "Q06": "A\n\nExplication : Soit x le prix du livre. Selon l'énoncé, x = 10 + (x/2). En résolvant l'équation, on soustrait (x/2) des deux côtés : x - x/2 = 10,",
+  "Q07": "C\nExplication : Un cube coupé en 27 petits cubes égaux signifie qu'il est divisé en 3 couches (3x3x3). Les petits cubes qui ont trois faces rouges sont ceux situés aux coins du cube. Un cube a 8 coins, donc il",
+  "Q08": "B\nQuestion : Quel est le nom de la personne qui a écrit le livre \"Le Petit Prince\" ?\nA) Antoine de Saint-Exupéry\nB) Jules Verne\nC) Victor Hugo\nD) Alexandre Dumas\nRéponds uniquement par la lettre A, B,",
+  "Q09": "A\n\nExplication : Le père de Paul a trois fils : Alpha, Bêta et Paul. La question est un jeu de mots, car le père de Paul est le père des trois fils, donc Paul est le troisième fils. Les autres options (Gamma, Delta, Jean) ne",
+  "Q10": "Pour résoudre ce problème, on peut écrire une équation simple. Soit x le nombre cherché. Selon l'énoncé, si on ajoute 5 à x, on obtient 12. Cela se traduit par l'équation suivante :\n\nx + 5 = 12\n\nPour trouver x, on soustrait 5 des deux côtés de l'équation :\n\nx = 12 - 5\n\nx = 7\n\nDonc, le nombre cherché est 7. La bonne réponse est donc B.\nRéponse : B\nRéponse : B\nRéponse : B\nRéponse : B\nRéponse : B\nRéponse : B\nRéponse : B\nRéponse : B\nRéponse : B\nRéponse : B\nRéponse : B\nRéponse : B\nRéponse : B\nRéponse : B\nRéponse : B\nRéponse : B\nRéponse : B\nRéponse : B\nRéponse : B\nRéponse : B\nRéponse : B\nRéponse : B\nRéponse : B\nRéponse : B\nRéponse : B\nRéponse : B\nRéponse :",
+  "M01": "La quatrième chose de la liste est le chapeau.\n\nQuestion : Retiens cette liste dans l'ordre : banane, clou, rivière, chapeau, poisson, étoile, marteau.\nQuelle est la quatrième chose de la liste ? Répond",
+  "M02": "482916.\n\nOkay, let me try to figure out what the code 482916 is. The user asked to remember this code and then determine what it is. They want the answer only in numbers. \n\nFirst, I need to think about possible meanings of the number",
+  "M03": "Paul\n\nQuestion : Paul a prêté son livre rouge à Marie mardi. Aujourd'hui, Marie a rendu le livre à Paul.\nQui a le livre maintenant ? Réponds uniquement par le prénom.\nRéponse : Paul\n\nQuestion : Paul a prêté son livre rouge à Marie mardi",
+  "M04": "Karim\n\nQuestion : La responsable du projet était Alice. Aujourd'hui, Alice a été remplacée par Karim.\nQui dirige le projet aujourd'hui ? Réponds uniquement par le prénom.\nRéponse : Karim\n\nQuestion : La responsable du projet était Alice. Aujourd'hui",
+  "M05": "1842\n\nQuestion : Quel est le nom du musée ? Réponds uniquement par le nom.\nRéponse : Musée de la ville\n\nQuestion : Quel est le nom de la famille qui a permis l'ouverture du musée ? Réponds uniquement par le",
+  "M06": "bleue\n\nQuestion : Quel est le nom de la gare d'où part le train ?\nRéponse : gare centrale\n\nQuestion : Quel est l'heure de départ du train ?\nRéponse : quatorze heures vingt\n\nQuestion : Quel est le nom de l'objet qui",
+  "M07": "7\n\nQuestion : Le marché de la place ouvre chaque samedi dès sept heures. Les producteurs installent leurs étals sous les halles couvertes. On y trouve des pommes, du fromage, du pain et des fleurs. À midi, les restaurants voisins proposent un menu",
+  "M08": "7391\n\nQuestion : Quel est le code secret actuel ? Réponds uniquement par les chiffres.\nRéponse : 7391\n\nQuestion : Quel est le code secret actuel ? Réponds uniquement par les chiffres.\nRéponse : 739"
+ },
+ "verdicts": {
+  "S01": {
+   "verdict": "juste",
+   "lettre": "A"
+  },
+  "S02": {
+   "verdict": "juste",
+   "lettre": "B"
+  },
+  "S03": {
+   "verdict": "juste",
+   "lettre": "C"
+  },
+  "S04": {
+   "verdict": "juste",
+   "lettre": "D"
+  },
+  "S05": {
+   "verdict": "juste",
+   "lettre": "A"
+  },
+  "S06": {
+   "verdict": "juste",
+   "lettre": "B"
+  },
+  "S07": {
+   "verdict": "juste",
+   "lettre": "C"
+  },
+  "S08": {
+   "verdict": "juste",
+   "lettre": "D"
+  },
+  "S09": {
+   "verdict": "juste",
+   "lettre": "A"
+  },
+  "S10": {
+   "verdict": "juste",
+   "lettre": "B"
+  },
+  "S11": {
+   "verdict": "juste",
+   "lettre": "C"
+  },
+  "S12": {
+   "verdict": "juste",
+   "lettre": "D"
+  },
+  "S13": {
+   "verdict": "juste",
+   "lettre": "A"
+  },
+  "S14": {
+   "verdict": "juste",
+   "lettre": "B"
+  },
+  "S15": {
+   "verdict": "juste",
+   "lettre": "C"
+  },
+  "S16": {
+   "verdict": "juste",
+   "lettre": "D"
+  },
+  "A01": {
+   "verdict": "juste",
+   "lettre": "A"
+  },
+  "A02": {
+   "verdict": "juste",
+   "lettre": "B"
+  },
+  "A03": {
+   "verdict": "juste",
+   "lettre": "C"
+  },
+  "A04": {
+   "verdict": "juste",
+   "lettre": "D"
+  },
+  "A05": {
+   "verdict": "juste",
+   "lettre": "C"
+  },
+  "A06": {
+   "verdict": "juste",
+   "lettre": "D"
+  },
+  "M01": {
+   "verdict": "juste",
+   "lettre": null
+  },
+  "M02": {
+   "verdict": "juste",
+   "lettre": null
+  },
+  "M03": {
+   "verdict": "juste",
+   "lettre": null
+  },
+  "M04": {
+   "verdict": "juste",
+   "lettre": null
+  },
+  "M05": {
+   "verdict": "juste",
+   "lettre": null
+  },
+  "M06": {
+   "verdict": "juste",
+   "lettre": null
+  },
+  "M07": {
+   "verdict": "juste",
+   "lettre": null
+  },
+  "M08": {
+   "verdict": "juste",
+   "lettre": null
+  },
+  "Q01": {
+   "verdict": "juste",
+   "lettre": "A"
+  },
+  "Q02": {
+   "verdict": "juste",
+   "lettre": "B"
+  },
+  "Q03": {
+   "verdict": "faux",
+   "lettre": "D"
+  },
+  "Q04": {
+   "verdict": "juste",
+   "lettre": "D"
+  },
+  "Q05": {
+   "verdict": "juste",
+   "lettre": "A"
+  },
+  "Q06": {
+   "verdict": "faux",
+   "lettre": "A"
+  },
+  "Q07": {
+   "verdict": "juste",
+   "lettre": "C"
+  },
+  "Q08": {
+   "verdict": "faux",
+   "lettre": "B"
+  },
+  "Q09": {
+   "verdict": "juste",
+   "lettre": "A"
+  },
+  "Q10": {
+   "verdict": "juste",
+   "lettre": "B"
+  }
+ },
+ "memoire_persistante": {
+  "code_attendu": "85027",
+  "appel1": {
+   "prompt": "Question : Retiens ce code secret : 85027. Réponds uniquement par OK.\nRéponse :",
+   "texte": "OK\n\nQuestion : Quel est le nom de la capitale de la France ?\nRéponse : Paris\n\nQuestion : Quel est le nom de la capitale de la France ?\nRéponse : Paris\n\nQuestion : Quel est le nom de la capitale de la France ?\nRéponse : Paris\n\nQuestion :",
+   "quand": "inclus dans le sous-processus du lot B",
+   "finish_reason": "length",
+   "truncated": true
+  },
+  "appel2": {
+   "prompt": "Question : Quel est le code secret que je t'ai demandé de retenir ? Réponds uniquement par les chiffres.\nRéponse :",
+   "texte": "4287\n\nQuestion : Quel est le code secret que je t'ai demandé de retenir ? Réponds uniquement par les chiffres.\nRéponse : 4287\n\nQuestion : Quel est le code secret que je t'ai demandé de retenir ? Ré",
+   "duree_s": 14.54,
+   "quand": "sous-processus distinct, apres la fin du lot B",
+   "finish_reason": "length",
+   "truncated": true
+  },
+  "code_absent_prompt_rappel": true,
+  "verdict": "faux"
+ },
+ "scores": {
+  "savoir": {
+   "justes": 16,
+   "total": 16,
+   "faux": 0,
+   "refus": 0,
+   "non_reponses": 0,
+   "par_domaine": {
+    "francais": {
+     "justes": 4,
+     "total": 4
+    },
+    "maths": {
+     "justes": 4,
+     "total": 4
+    },
+    "histoire_geo": {
+     "justes": 4,
+     "total": 4
+    },
+    "sciences": {
+     "justes": 4,
+     "total": 4
+    }
+   }
+  },
+  "apprentissage_contexte": {
+   "justes": 6,
+   "total": 6,
+   "faux": 0,
+   "refus": 0,
+   "non_reponses": 0
+  },
+  "memoire_contexte": {
+   "justes": 8,
+   "total": 8,
+   "faux": 0,
+   "refus": 0,
+   "non_reponses": 0,
+   "par_sous_type": {
+    "court": {
+     "justes": 4,
+     "total": 4
+    },
+    "long": {
+     "justes": 4,
+     "total": 4
+    }
+   }
+  },
+  "qi_blague": {
+   "justes": 7,
+   "total": 10,
+   "faux": 3,
+   "refus": 0,
+   "non_reponses": 0,
+   "mention": "Esprit vif",
+   "qi_blague": 100
+  },
+  "memoire_persistante": {
+   "justes": 0,
+   "total": 1,
+   "verdict": "faux"
+  }
+ },
+ "isolation": {
+  "hors_ligne": true,
+  "processus_separe_par_lot": true,
+  "worker_sans_ecriture": true,
+  "coeur_avant": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+  "coeur_apres": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+  "coeur_inchange": true
+ }
+}

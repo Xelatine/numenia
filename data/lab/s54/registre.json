@@ -1,0 +1,3198 @@
+{
+ "schema": "numenia.s54.registre/1",
+ "session": "S54",
+ "date": "2026-12-15",
+ "source_anatomie": "data/lab/s53/anatomie.json",
+ "n": 96,
+ "compte_statuts": {
+  "reserve": 20,
+  "organe_non_execute": 24,
+  "actif": 26,
+  "enseignant": 26
+ },
+ "compte_roles": {
+  "ORGANE": 50,
+  "ENSEIGNANT": 26,
+  "RESERVE": 20
+ },
+ "entrees": [
+  {
+   "id": "s50/ace-step",
+   "lot": "s50",
+   "slug": "ace-step",
+   "chemin": "data/models/s50/ace-step",
+   "domaine": "audio",
+   "role": "RESERVE",
+   "famille": "diffusion audio",
+   "licence": "apache-2.0",
+   "octets_poids": 8258880480,
+   "formats": [
+    "safetensors"
+   ],
+   "statut": "reserve",
+   "capacite": null,
+   "motif": "role reserve : catalogue, non appele pendant S54",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 13,
+    "octets": 8275794359,
+    "revision": "82cd0d7b6322bd28cd4e830fe675ddb6180ce36c",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-ace-step-82cd0d7b",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 1901
+   }
+  },
+  {
+   "id": "s50/chronos-2",
+   "lot": "s50",
+   "slug": "chronos-2",
+   "chemin": "data/models/s50/chronos-2",
+   "domaine": "temps",
+   "role": "ORGANE",
+   "famille": "encodeur T5 + tete de prevision (series temporelles)",
+   "licence": "apache-2.0",
+   "octets_poids": 477930472,
+   "formats": [
+    "safetensors"
+   ],
+   "statut": "organe_non_execute",
+   "capacite": null,
+   "motif": "classe Chronos2 absente de transformers 5.27.1 ; AutoModel a charge T5Model, sans tete de prevision",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 3,
+    "octets": 477939312,
+    "revision": "29ec3766d36d6f73f0696f85560a422f50e8498c",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-chronos-2-29ec3766",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 170
+   }
+  },
+  {
+   "id": "s50/clap-htsat",
+   "lot": "s50",
+   "slug": "clap-htsat",
+   "chemin": "data/models/s50/clap-htsat",
+   "domaine": "audio",
+   "role": "ORGANE",
+   "famille": "encodeur audio-texte (contraste)",
+   "licence": "apache-2.0",
+   "octets_poids": 614525833,
+   "formats": [
+    "bin"
+   ],
+   "statut": "actif",
+   "capacite": "audio.texte",
+   "motif": null,
+   "runtime": "transformers 5.27.1 / onnxruntime 1.32.0 (.venv)",
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 9,
+    "octets": 617900277,
+    "revision": "8fa0f1c6d0433df6e97c127f64b2a1d6c0dcda8a",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-clap-htsat-8fa0f1c6",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": null
+   }
+  },
+  {
+   "id": "s50/clap-large",
+   "lot": "s50",
+   "slug": "clap-large",
+   "chemin": "data/models/s50/clap-large",
+   "domaine": "audio",
+   "role": "RESERVE",
+   "famille": "encodeur audio-texte (contraste)",
+   "licence": "apache-2.0",
+   "octets_poids": 776444665,
+   "formats": [
+    "bin"
+   ],
+   "statut": "reserve",
+   "capacite": null,
+   "motif": "role reserve : catalogue, non appele pendant S54",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 9,
+    "octets": 779814369,
+    "revision": "ada0c23a36c4e8582805bb38fec3905903f18b41",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-clap-large-ada0c23a",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": null
+   }
+  },
+  {
+   "id": "s50/da3-base",
+   "lot": "s50",
+   "slug": "da3-base",
+   "chemin": "data/models/s50/da3-base",
+   "domaine": "vision-3d",
+   "role": "ORGANE",
+   "famille": "profondeur / reconstruction 3D",
+   "licence": "apache-2.0",
+   "octets_poids": 541518028,
+   "formats": [
+    "safetensors"
+   ],
+   "statut": "organe_non_execute",
+   "capacite": null,
+   "motif": "architecture Depth Anything 3 personnalisee (config sans model_type) non prise en charge",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 3,
+    "octets": 541524915,
+    "revision": "f4a6c9b3c95e41c82048423d3493a81ec3fa810e",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-da3-base-f4a6c9b3",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 437
+   }
+  },
+  {
+   "id": "s50/da3-small",
+   "lot": "s50",
+   "slug": "da3-small",
+   "chemin": "data/models/s50/da3-small",
+   "domaine": "vision-3d",
+   "role": "ORGANE",
+   "famille": "profondeur / reconstruction 3D",
+   "licence": "apache-2.0",
+   "octets_poids": 137248940,
+   "formats": [
+    "safetensors"
+   ],
+   "statut": "organe_non_execute",
+   "capacite": null,
+   "motif": "architecture Depth Anything 3 personnalisee (config sans model_type) non prise en charge",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 3,
+    "octets": 137254836,
+    "revision": "e08cab65ca0ec38e7826075418411ab90cab4da3",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-da3-small-e08cab65",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 437
+   }
+  },
+  {
+   "id": "s50/dav2-small",
+   "lot": "s50",
+   "slug": "dav2-small",
+   "chemin": "data/models/s50/dav2-small",
+   "domaine": "vision-3d",
+   "role": "ORGANE",
+   "famille": "profondeur / reconstruction 3D",
+   "licence": "apache-2.0",
+   "octets_poids": 99173660,
+   "formats": [
+    "safetensors"
+   ],
+   "statut": "actif",
+   "capacite": "image.profondeur",
+   "motif": null,
+   "runtime": "transformers 5.27.1 / onnxruntime 1.32.0 (.venv)",
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 4,
+    "octets": 99179785,
+    "revision": "5426e4f0f36572d16453bbda7a8389317b1bef99",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-dav2-small-5426e4f0",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 287
+   }
+  },
+  {
+   "id": "s50/dinov2-base",
+   "lot": "s50",
+   "slug": "dinov2-base",
+   "chemin": "data/models/s50/dinov2-base",
+   "domaine": "vision",
+   "role": "ORGANE",
+   "famille": "encodeur vision (ViT auto-supervise)",
+   "licence": "apache-2.0",
+   "octets_poids": 346345912,
+   "formats": [
+    "safetensors"
+   ],
+   "statut": "actif",
+   "capacite": "vecteur.image",
+   "motif": null,
+   "runtime": "transformers 5.27.1 / onnxruntime 1.32.0 (.venv)",
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 4,
+    "octets": 346349943,
+    "revision": "f9e44c814b77203eaa57a6bdbbd535f21ede1415",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-dinov2-base-f9e44c81",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 223
+   }
+  },
+  {
+   "id": "s50/dinov2-small",
+   "lot": "s50",
+   "slug": "dinov2-small",
+   "chemin": "data/models/s50/dinov2-small",
+   "domaine": "vision",
+   "role": "ORGANE",
+   "famille": "encodeur vision (ViT auto-supervise)",
+   "licence": "apache-2.0",
+   "octets_poids": 88249960,
+   "formats": [
+    "safetensors"
+   ],
+   "statut": "actif",
+   "capacite": "vecteur.image",
+   "motif": null,
+   "runtime": "transformers 5.27.1 / onnxruntime 1.32.0 (.venv)",
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 4,
+    "octets": 88253976,
+    "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-dinov2-small-ed25f3a3",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 223
+   }
+  },
+  {
+   "id": "s50/dolphin3-llama-8b",
+   "lot": "s50",
+   "slug": "dolphin3-llama-8b",
+   "chemin": "data/models/s50/dolphin3-llama-8b",
+   "domaine": "langage",
+   "role": "RESERVE",
+   "famille": "transformeur causal dense",
+   "licence": "llama3.1",
+   "octets_poids": 4920749472,
+   "formats": [
+    "gguf"
+   ],
+   "statut": "reserve",
+   "capacite": null,
+   "motif": "role reserve : catalogue, non appele pendant S54",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 2,
+    "octets": 4920763688,
+    "revision": "a6274707ba8c5f12d4521eabbce1b318bb2f27f5",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-dolphin3-llama-8b-a6274707",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 292
+   }
+  },
+  {
+   "id": "s50/dots-ocr",
+   "lot": "s50",
+   "slug": "dots-ocr",
+   "chemin": "data/models/s50/dots-ocr",
+   "domaine": "vlm",
+   "role": "RESERVE",
+   "famille": "VLM OCR (documents)",
+   "licence": "mit",
+   "octets_poids": 6078431736,
+   "formats": [
+    "safetensors"
+   ],
+   "statut": "reserve",
+   "capacite": null,
+   "motif": "role reserve : catalogue, non appele pendant S54",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 19,
+    "octets": 6090156718,
+    "revision": "c0111ce6bc07803dbc267932ffef0ae3a51dc951",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-dots-ocr-c0111ce6",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 643
+   }
+  },
+  {
+   "id": "s50/fun-cosyvoice3",
+   "lot": "s50",
+   "slug": "fun-cosyvoice3",
+   "chemin": "data/models/s50/fun-cosyvoice3",
+   "domaine": "voix",
+   "role": "ENSEIGNANT",
+   "famille": "TTS (texte -> audio)",
+   "licence": "apache-2.0",
+   "octets_poids": 9743192252,
+   "formats": [
+    "onnx",
+    "pt",
+    "safetensors"
+   ],
+   "statut": "enseignant",
+   "capacite": null,
+   "motif": "role enseignant : distillation hors ligne, non appele pendant S54",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 18,
+    "octets": 9747392347,
+    "revision": "29e01c4e8d000f4bcd70751be16fa94bf3d85a18",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-fun-cosyvoice3-29e01c4e",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 290
+   }
+  },
+  {
+   "id": "s50/gemma-4-12b",
+   "lot": "s50",
+   "slug": "gemma-4-12b",
+   "chemin": "data/models/s50/gemma-4-12b",
+   "domaine": "langage",
+   "role": "ORGANE",
+   "famille": "transformeur causal dense",
+   "licence": "apache-2.0",
+   "octets_poids": 7121861440,
+   "formats": [
+    "gguf"
+   ],
+   "statut": "actif",
+   "capacite": "texte.generer",
+   "motif": null,
+   "runtime": "llama_cpp 0.3.37 (python systeme)",
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 3,
+    "octets": 7121895188,
+    "revision": "fc034cfff751157913579611efad8462ac1be606",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-gemma-4-12b-fc034cff",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 667
+   }
+  },
+  {
+   "id": "s50/gpt-oss-20b",
+   "lot": "s50",
+   "slug": "gpt-oss-20b",
+   "chemin": "data/models/s50/gpt-oss-20b",
+   "domaine": "langage",
+   "role": "ENSEIGNANT",
+   "famille": "transformeur causal MoE",
+   "licence": "apache-2.0",
+   "octets_poids": 11624759488,
+   "formats": [
+    "gguf"
+   ],
+   "statut": "enseignant",
+   "capacite": null,
+   "motif": "role enseignant : distillation hors ligne, non appele pendant S54",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 3,
+    "octets": 11624769967,
+    "revision": "d449b42d93e1c2c7bda5312f5c25c8fb91dfa9b4",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-gpt-oss-20b-d449b42d",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 459
+   }
+  },
+  {
+   "id": "s50/gr00t-n1.6-3b",
+   "lot": "s50",
+   "slug": "gr00t-n1.6-3b",
+   "chemin": "data/models/s50/gr00t-n1.6-3b",
+   "domaine": "embodied",
+   "role": "ENSEIGNANT",
+   "famille": "VLA (VLM + DiT d'actions)",
+   "licence": "nvidia-oneway-noncommercial-2022",
+   "octets_poids": 6573374552,
+   "formats": [
+    "safetensors"
+   ],
+   "statut": "enseignant",
+   "capacite": null,
+   "motif": "role enseignant : distillation hors ligne, non appele pendant S54",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 12,
+    "octets": 6573786519,
+    "revision": "d0814e7ecb19202e7c8468b46098b0b7ef3a6d61",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-gr00t-n1.6-3b-d0814e7e",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 1106
+   }
+  },
+  {
+   "id": "s50/granite-guardian-3.2-5b",
+   "lot": "s50",
+   "slug": "granite-guardian-3.2-5b",
+   "chemin": "data/models/s50/granite-guardian-3.2-5b",
+   "domaine": "securite",
+   "role": "ORGANE",
+   "famille": "transformeur causal dense",
+   "licence": "apache-2.0",
+   "octets_poids": 3510080224,
+   "formats": [
+    "gguf"
+   ],
+   "statut": "actif",
+   "capacite": "securite.filtrer",
+   "motif": null,
+   "runtime": "llama_cpp 0.3.37 (python systeme)",
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 2,
+    "octets": 3510083617,
+    "revision": "83f220eb3e964c793870fe4ffee2ef7363b1933f",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-granite-guardian-3.2-5b-83f220eb",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 254
+   }
+  },
+  {
+   "id": "s50/hermes-4-14b",
+   "lot": "s50",
+   "slug": "hermes-4-14b",
+   "chemin": "data/models/s50/hermes-4-14b",
+   "domaine": "langage",
+   "role": "ENSEIGNANT",
+   "famille": "transformeur causal dense",
+   "licence": "apache-2.0",
+   "octets_poids": 9001753696,
+   "formats": [
+    "gguf"
+   ],
+   "statut": "enseignant",
+   "capacite": null,
+   "motif": "role enseignant : distillation hors ligne, non appele pendant S54",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 2,
+    "octets": 9001757179,
+    "revision": "0fa884a1e16fc2a1abbcbfff998e5c11f55baa4b",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-hermes-4-14b-0fa884a1",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 443
+   }
+  },
+  {
+   "id": "s50/kokoro-82m",
+   "lot": "s50",
+   "slug": "kokoro-82m",
+   "chemin": "data/models/s50/kokoro-82m",
+   "domaine": "voix",
+   "role": "ORGANE",
+   "famille": "TTS (texte -> audio)",
+   "licence": "apache-2.0",
+   "octets_poids": 355476935,
+   "formats": [
+    "pt",
+    "pth"
+   ],
+   "statut": "organe_non_execute",
+   "capacite": null,
+   "motif": "format PyTorch .pth/.pt sans module kokoro local",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 68,
+    "octets": 361307019,
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-kokoro-82m-f3ff3571",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": null
+   }
+  },
+  {
+   "id": "s50/mast3r",
+   "lot": "s50",
+   "slug": "mast3r",
+   "chemin": "data/models/s50/mast3r",
+   "domaine": "vision-3d",
+   "role": "ENSEIGNANT",
+   "famille": "profondeur / reconstruction 3D",
+   "licence": "cc-by-nc-sa-4.0",
+   "octets_poids": 2754661648,
+   "formats": [
+    "safetensors"
+   ],
+   "statut": "enseignant",
+   "capacite": null,
+   "motif": "role enseignant : distillation hors ligne, non appele pendant S54",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 3,
+    "octets": 2754664075,
+    "revision": "06e7259f34c3060f322df5cb0c7b9094f57e41fc",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-mast3r-06e7259f",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 1009
+   }
+  },
+  {
+   "id": "s50/metric3d-large",
+   "lot": "s50",
+   "slug": "metric3d-large",
+   "chemin": "data/models/s50/metric3d-large",
+   "domaine": "vision-3d",
+   "role": "RESERVE",
+   "famille": "profondeur / reconstruction 3D",
+   "licence": "bsd-2-clause",
+   "octets_poids": 1647972663,
+   "formats": [
+    "pth"
+   ],
+   "statut": "reserve",
+   "capacite": null,
+   "motif": "role reserve : catalogue, non appele pendant S54",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 1,
+    "octets": 1647972663,
+    "revision": "80d2d1410afb4b23cd9d18c6be9144483d4b70b6",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-metric3d-large-80d2d141",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": null
+   }
+  },
+  {
+   "id": "s50/minicpm-v-4",
+   "lot": "s50",
+   "slug": "minicpm-v-4",
+   "chemin": "data/models/s50/minicpm-v-4",
+   "domaine": "vlm",
+   "role": "ORGANE",
+   "famille": "transformeur causal multimodal (VLM)",
+   "licence": "apache-2.0",
+   "octets_poids": 8119153016,
+   "formats": [
+    "safetensors"
+   ],
+   "statut": "organe_non_execute",
+   "capacite": null,
+   "motif": "architecture VLM MiniCPMV personnalisee non prise en charge (8,12 Go)",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 18,
+    "octets": 8124244897,
+    "revision": "c0d840f2874630f618bb5e6b23c697de4d76f055",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-minicpm-v-4-c0d840f2",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 741
+   }
+  },
+  {
+   "id": "s50/octo-base",
+   "lot": "s50",
+   "slug": "octo-base",
+   "chemin": "data/models/s50/octo-base",
+   "domaine": "embodied",
+   "role": "RESERVE",
+   "famille": "VLA (transformeur + tete de diffusion)",
+   "licence": "mit",
+   "octets_poids": 810587047,
+   "formats": [
+    "checkpoint",
+    "msgpack"
+   ],
+   "statut": "reserve",
+   "capacite": null,
+   "motif": "role reserve : catalogue, non appele pendant S54",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 7,
+    "octets": 810625123,
+    "revision": "39d6c88fdbbcf6f841481a7d732f68c612d04609",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-octo-base-39d6c88f",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": null
+   }
+  },
+  {
+   "id": "s50/octo-small",
+   "lot": "s50",
+   "slug": "octo-small",
+   "chemin": "data/models/s50/octo-small",
+   "domaine": "embodied",
+   "role": "RESERVE",
+   "famille": "VLA (transformeur + tete de diffusion)",
+   "licence": "mit",
+   "octets_poids": 547434919,
+   "formats": [
+    "checkpoint",
+    "msgpack"
+   ],
+   "statut": "reserve",
+   "capacite": null,
+   "motif": "role reserve : catalogue, non appele pendant S54",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 7,
+    "octets": 547472981,
+    "revision": "03d88976c54a58e10480d2043a8c762b35bc2611",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-octo-small-03d88976",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": null
+   }
+  },
+  {
+   "id": "s50/openvla-7b",
+   "lot": "s50",
+   "slug": "openvla-7b",
+   "chemin": "data/models/s50/openvla-7b",
+   "domaine": "embodied",
+   "role": "RESERVE",
+   "famille": "VLA (LLM + tete d'actions)",
+   "licence": "mit",
+   "octets_poids": 15082600824,
+   "formats": [
+    "safetensors"
+   ],
+   "statut": "reserve",
+   "capacite": null,
+   "motif": "role reserve : catalogue, non appele pendant S54",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 17,
+    "octets": 15085152363,
+    "revision": "47a0ec7fc4ec123775a391911046cf33cf9ed83f",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-openvla-7b-47a0ec7f",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 982
+   }
+  },
+  {
+   "id": "s50/ornith-9b-uncensored",
+   "lot": "s50",
+   "slug": "ornith-9b-uncensored",
+   "chemin": "data/models/s50/ornith-9b-uncensored",
+   "domaine": "langage",
+   "role": "ORGANE",
+   "famille": "transformeur causal dense",
+   "licence": "apache-2.0",
+   "octets_poids": 5629109408,
+   "formats": [
+    "gguf"
+   ],
+   "statut": "actif",
+   "capacite": "texte.generer",
+   "motif": null,
+   "runtime": "llama_cpp 0.3.37 (python systeme)",
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 2,
+    "octets": 5629113584,
+    "revision": "6fd9d4f96fc8efe5032032a2635898f744903d01",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-ornith-9b-uncensored-6fd9d4f9",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 427
+   }
+  },
+  {
+   "id": "s50/paddleocr-vl",
+   "lot": "s50",
+   "slug": "paddleocr-vl",
+   "chemin": "data/models/s50/paddleocr-vl",
+   "domaine": "vision",
+   "role": "ORGANE",
+   "famille": "VLM OCR (documents)",
+   "licence": "apache-2.0",
+   "octets_poids": 2130942093,
+   "formats": [
+    "paddle",
+    "safetensors"
+   ],
+   "statut": "organe_non_execute",
+   "capacite": null,
+   "motif": "format Paddle (.pdiparams/.pdmodel) et architecture PaddleOCRVL sans executeur local",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 23,
+    "octets": 2144162395,
+    "revision": "967022274027de13da6925a6ea615ac60c298aa8",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-paddleocr-vl-96702227",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 620
+   }
+  },
+  {
+   "id": "s50/parakeet-tdt-0.6b-v3",
+   "lot": "s50",
+   "slug": "parakeet-tdt-0.6b-v3",
+   "chemin": "data/models/s50/parakeet-tdt-0.6b-v3",
+   "domaine": "voix",
+   "role": "ORGANE",
+   "famille": "STT (audio -> texte)",
+   "licence": "cc-by-4.0",
+   "octets_poids": 5731619056,
+   "formats": [
+    "gguf",
+    "nemo",
+    "safetensors"
+   ],
+   "statut": "actif",
+   "capacite": "audio.transcription",
+   "motif": null,
+   "runtime": "transformers 5.27.1 / onnxruntime 1.32.0 (.venv)",
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 10,
+    "octets": 5732826158,
+    "revision": "541d1f99c6b0c3cd0b11a95167540bb8edefd82b",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-parakeet-tdt-0.6b-v3-541d1f99",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 723
+   }
+  },
+  {
+   "id": "s50/qwen2.5-coder-7b",
+   "lot": "s50",
+   "slug": "qwen2.5-coder-7b",
+   "chemin": "data/models/s50/qwen2.5-coder-7b",
+   "domaine": "code",
+   "role": "ORGANE",
+   "famille": "transformeur causal dense",
+   "licence": "apache-2.0",
+   "octets_poids": 4683073504,
+   "formats": [
+    "gguf"
+   ],
+   "statut": "actif",
+   "capacite": "code.generer",
+   "motif": null,
+   "runtime": "llama_cpp 0.3.37 (python systeme)",
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 2,
+    "octets": 4683080307,
+    "revision": "0ecf11859560b2bf42e703207f9371186d02245f",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-qwen2.5-coder-7b-0ecf1185",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 339
+   }
+  },
+  {
+   "id": "s50/qwen3-30b-a3b",
+   "lot": "s50",
+   "slug": "qwen3-30b-a3b",
+   "chemin": "data/models/s50/qwen3-30b-a3b",
+   "domaine": "langage",
+   "role": "ENSEIGNANT",
+   "famille": "transformeur causal MoE",
+   "licence": "apache-2.0",
+   "octets_poids": 17690497440,
+   "formats": [
+    "gguf"
+   ],
+   "statut": "enseignant",
+   "capacite": null,
+   "motif": "role enseignant : distillation hors ligne, non appele pendant S54",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 2,
+    "octets": 17690509393,
+    "revision": "eea7b2be5805a5f151f8847ede8e5f9a9284bf77",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-qwen3-30b-a3b-eea7b2be",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 579
+   }
+  },
+  {
+   "id": "s50/qwen3-4b",
+   "lot": "s50",
+   "slug": "qwen3-4b",
+   "chemin": "data/models/s50/qwen3-4b",
+   "domaine": "langage",
+   "role": "ORGANE",
+   "famille": "transformeur causal dense",
+   "licence": "apache-2.0",
+   "octets_poids": 2497281120,
+   "formats": [
+    "gguf"
+   ],
+   "statut": "actif",
+   "capacite": "texte.generer",
+   "motif": null,
+   "runtime": "llama_cpp 0.3.37 (python systeme)",
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 2,
+    "octets": 2497292327,
+    "revision": "a06e946bb6b655725eafa393f4a9745d460374c9",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-qwen3-4b-a06e946b",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 398
+   }
+  },
+  {
+   "id": "s50/qwen3-8b",
+   "lot": "s50",
+   "slug": "qwen3-8b",
+   "chemin": "data/models/s50/qwen3-8b",
+   "domaine": "langage",
+   "role": "ORGANE",
+   "famille": "transformeur causal dense",
+   "licence": "apache-2.0",
+   "octets_poids": 5027784512,
+   "formats": [
+    "gguf"
+   ],
+   "statut": "actif",
+   "capacite": "texte.generer",
+   "motif": null,
+   "runtime": "llama_cpp 0.3.37 (python systeme)",
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 3,
+    "octets": 5027805385,
+    "revision": "a6adef130ffb23ddaf1a62fec9dced968c9bc482",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-qwen3-8b-a6adef13",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 399
+   }
+  },
+  {
+   "id": "s50/qwen3-asr-0.6b",
+   "lot": "s50",
+   "slug": "qwen3-asr-0.6b",
+   "chemin": "data/models/s50/qwen3-asr-0.6b",
+   "domaine": "voix",
+   "role": "ORGANE",
+   "famille": "STT (audio -> texte)",
+   "licence": "apache-2.0",
+   "octets_poids": 1876091704,
+   "formats": [
+    "safetensors"
+   ],
+   "statut": "organe_non_execute",
+   "capacite": null,
+   "motif": "poids qwen3_asr incompatibles avec l'implementation transformers 5.27.1 (cles thinker.* non chargees, poids manquants)",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 9,
+    "octets": 1880618159,
+    "revision": "5eb144179a02acc5e5ba31e748d22b0cf3e303b0",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-qwen3-asr-0.6b-5eb14417",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 612
+   }
+  },
+  {
+   "id": "s50/qwen3-asr-1.7b",
+   "lot": "s50",
+   "slug": "qwen3-asr-1.7b",
+   "chemin": "data/models/s50/qwen3-asr-1.7b",
+   "domaine": "voix",
+   "role": "ENSEIGNANT",
+   "famille": "STT (audio -> texte)",
+   "licence": "apache-2.0",
+   "octets_poids": 4698521512,
+   "formats": [
+    "safetensors"
+   ],
+   "statut": "enseignant",
+   "capacite": null,
+   "motif": "role enseignant : distillation hors ligne, non appele pendant S54",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 11,
+    "octets": 4703112789,
+    "revision": "7278e1e70fe206f11671096ffdd38061171dd6e5",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-qwen3-asr-1.7b-7278e1e7",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 708
+   }
+  },
+  {
+   "id": "s50/qwen3-embedding-0.6b",
+   "lot": "s50",
+   "slug": "qwen3-embedding-0.6b",
+   "chemin": "data/models/s50/qwen3-embedding-0.6b",
+   "domaine": "memoire",
+   "role": "ORGANE",
+   "famille": "encodeur de texte (embeddings)",
+   "licence": "apache-2.0",
+   "octets_poids": 1191586416,
+   "formats": [
+    "safetensors"
+   ],
+   "statut": "actif",
+   "capacite": "vecteur.texte",
+   "motif": null,
+   "runtime": "transformers 5.27.1 / onnxruntime 1.32.0 (.venv)",
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 11,
+    "octets": 1207487471,
+    "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-qwen3-embedding-0.6b-97b0c614",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 310
+   }
+  },
+  {
+   "id": "s50/qwen3-tts-0.6b",
+   "lot": "s50",
+   "slug": "qwen3-tts-0.6b",
+   "chemin": "data/models/s50/qwen3-tts-0.6b",
+   "domaine": "voix",
+   "role": "ORGANE",
+   "famille": "TTS (texte -> audio)",
+   "licence": "apache-2.0",
+   "octets_poids": 2511637364,
+   "formats": [
+    "safetensors"
+   ],
+   "statut": "organe_non_execute",
+   "capacite": null,
+   "motif": "classe Qwen3TTS absente de transformers 5.27.1",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 12,
+    "octets": 2516104532,
+    "revision": "5d83992436eae1d760afd27aff78a71d676296fc",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-qwen3-tts-0.6b-5d839924",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 974
+   }
+  },
+  {
+   "id": "s50/qwen3-tts-1.7b",
+   "lot": "s50",
+   "slug": "qwen3-tts-1.7b",
+   "chemin": "data/models/s50/qwen3-tts-1.7b",
+   "domaine": "voix",
+   "role": "ENSEIGNANT",
+   "famille": "TTS (texte -> audio)",
+   "licence": "apache-2.0",
+   "octets_poids": 4539706836,
+   "formats": [
+    "safetensors"
+   ],
+   "statut": "enseignant",
+   "capacite": null,
+   "motif": "role enseignant : distillation hors ligne, non appele pendant S54",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 12,
+    "octets": 4544228181,
+    "revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-qwen3-tts-1.7b-fd4b2543",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 976
+   }
+  },
+  {
+   "id": "s50/qwen3-vl-8b",
+   "lot": "s50",
+   "slug": "qwen3-vl-8b",
+   "chemin": "data/models/s50/qwen3-vl-8b",
+   "domaine": "vlm",
+   "role": "ORGANE",
+   "famille": "transformeur causal multimodal (VLM)",
+   "licence": "apache-2.0",
+   "octets_poids": 6186815904,
+   "formats": [
+    "gguf"
+   ],
+   "statut": "organe_non_execute",
+   "capacite": null,
+   "motif": "GGUF multimodal : llama_cpp 0.3.37 local ne charge pas le projecteur mmproj",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 3,
+    "octets": 6186824941,
+    "revision": "b93a7ee713758252c555be4210c00540df954dc2",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-qwen3-vl-8b-b93a7ee7",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 399
+   }
+  },
+  {
+   "id": "s50/rf-detr-base",
+   "lot": "s50",
+   "slug": "rf-detr-base",
+   "chemin": "data/models/s50/rf-detr-base",
+   "domaine": "vision",
+   "role": "ORGANE",
+   "famille": "detection (DETR temps reel)",
+   "licence": "apache-2.0",
+   "octets_poids": 128757944,
+   "formats": [
+    "safetensors"
+   ],
+   "statut": "actif",
+   "capacite": "image.detection",
+   "motif": null,
+   "runtime": "transformers 5.27.1 / onnxruntime 1.32.0 (.venv)",
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 4,
+    "octets": 128768850,
+    "revision": "7b95b089788e6c7db56d5ea9b0a07ca08ea6ac0a",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-rf-detr-base-7b95b089",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 487
+   }
+  },
+  {
+   "id": "s50/rf-detr-large",
+   "lot": "s50",
+   "slug": "rf-detr-large",
+   "chemin": "data/models/s50/rf-detr-large",
+   "domaine": "vision",
+   "role": "ORGANE",
+   "famille": "detection (DETR temps reel)",
+   "licence": "apache-2.0",
+   "octets_poids": 135795376,
+   "formats": [
+    "safetensors"
+   ],
+   "statut": "actif",
+   "capacite": "image.detection",
+   "motif": null,
+   "runtime": "transformers 5.27.1 / onnxruntime 1.32.0 (.venv)",
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 4,
+    "octets": 135806310,
+    "revision": "f62f7dd5252b61097cbace33886045816dadbde9",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-rf-detr-large-f62f7dd5",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 509
+   }
+  },
+  {
+   "id": "s50/sam2.1-large",
+   "lot": "s50",
+   "slug": "sam2.1-large",
+   "chemin": "data/models/s50/sam2.1-large",
+   "domaine": "vision",
+   "role": "ORGANE",
+   "famille": "segmentation (encodeur Hiera + decodeur de masques)",
+   "licence": "apache-2.0",
+   "octets_poids": 897897416,
+   "formats": [
+    "safetensors"
+   ],
+   "statut": "actif",
+   "capacite": "image.segmentation",
+   "motif": null,
+   "runtime": "transformers 5.27.1 / onnxruntime 1.32.0 (.venv)",
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 7,
+    "octets": 897928381,
+    "revision": "665f8e2ad61cf5f53d65644ff27c8ee525124610",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-sam2.1-large-665f8e2a",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 901
+   }
+  },
+  {
+   "id": "s50/sam2.1-small",
+   "lot": "s50",
+   "slug": "sam2.1-small",
+   "chemin": "data/models/s50/sam2.1-small",
+   "domaine": "vision",
+   "role": "ORGANE",
+   "famille": "segmentation (encodeur Hiera + decodeur de masques)",
+   "licence": "apache-2.0",
+   "octets_poids": 184305280,
+   "formats": [
+    "safetensors"
+   ],
+   "statut": "actif",
+   "capacite": "image.segmentation",
+   "motif": null,
+   "runtime": "transformers 5.27.1 / onnxruntime 1.32.0 (.venv)",
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 7,
+    "octets": 184336196,
+    "revision": "ee5bba1d82bb8749febdf90f45e84b687142ba03",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-sam2.1-small-ee5bba1d",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 517
+   }
+  },
+  {
+   "id": "s50/seed-coder-8b",
+   "lot": "s50",
+   "slug": "seed-coder-8b",
+   "chemin": "data/models/s50/seed-coder-8b",
+   "domaine": "code",
+   "role": "ORGANE",
+   "famille": "transformeur causal dense",
+   "licence": "mit",
+   "octets_poids": 5071410624,
+   "formats": [
+    "gguf"
+   ],
+   "statut": "actif",
+   "capacite": "code.generer",
+   "motif": null,
+   "runtime": "llama_cpp 0.3.37 (python systeme)",
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 3,
+    "octets": 5071419121,
+    "revision": "d94c768a507fc138c3b792b7a65a4db8938a0f15",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-seed-coder-8b-d94c768a",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 291
+   }
+  },
+  {
+   "id": "s50/siglip2-so400m",
+   "lot": "s50",
+   "slug": "siglip2-so400m",
+   "chemin": "data/models/s50/siglip2-so400m",
+   "domaine": "vision",
+   "role": "ORGANE",
+   "famille": "encodeur image-texte (contraste)",
+   "licence": "apache-2.0",
+   "octets_poids": 4544143072,
+   "formats": [
+    "safetensors"
+   ],
+   "statut": "actif",
+   "capacite": "image.texte",
+   "motif": null,
+   "runtime": "transformers 5.27.1 / onnxruntime 1.32.0 (.venv)",
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 8,
+    "octets": 4582799248,
+    "revision": "e8e487298228002f3d8a82e0cd5c8ea9c567f57f",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-siglip2-so400m-e8e48729",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 888
+   }
+  },
+  {
+   "id": "s50/smollm3-3b",
+   "lot": "s50",
+   "slug": "smollm3-3b",
+   "chemin": "data/models/s50/smollm3-3b",
+   "domaine": "langage",
+   "role": "RESERVE",
+   "famille": "transformeur causal dense",
+   "licence": "apache-2.0",
+   "octets_poids": 1915306528,
+   "formats": [
+    "gguf"
+   ],
+   "statut": "reserve",
+   "capacite": null,
+   "motif": "role reserve : catalogue, non appele pendant S54",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 2,
+    "octets": 1915323028,
+    "revision": "a7bc17204c8a326d6bd6e466e076959eddae2025",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-smollm3-3b-a7bc1720",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 326
+   }
+  },
+  {
+   "id": "s50/smolvla",
+   "lot": "s50",
+   "slug": "smolvla",
+   "chemin": "data/models/s50/smolvla",
+   "domaine": "embodied",
+   "role": "ORGANE",
+   "famille": "VLA (VLM + expert d'actions)",
+   "licence": "apache-2.0",
+   "octets_poids": 906713800,
+   "formats": [
+    "safetensors"
+   ],
+   "statut": "organe_non_execute",
+   "capacite": null,
+   "motif": "politique LeRobot SmolVLA sans runtime local installe",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 7,
+    "octets": 906723311,
+    "revision": "5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-smolvla-5e8d12a6",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 512
+   }
+  },
+  {
+   "id": "s50/unidepth-vitb14",
+   "lot": "s50",
+   "slug": "unidepth-vitb14",
+   "chemin": "data/models/s50/unidepth-vitb14",
+   "domaine": "vision-3d",
+   "role": "ENSEIGNANT",
+   "famille": "profondeur / reconstruction 3D",
+   "licence": "cc-by-nc-4.0",
+   "octets_poids": 457726148,
+   "formats": [
+    "safetensors"
+   ],
+   "statut": "enseignant",
+   "capacite": null,
+   "motif": "role enseignant : distillation hors ligne, non appele pendant S54",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 3,
+    "octets": 457730028,
+    "revision": "6830c15e415da7f94babbe0e83b46e1a04bc28ea",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-unidepth-vitb14-6830c15e",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 352
+   }
+  },
+  {
+   "id": "s50/unidepth-vits14",
+   "lot": "s50",
+   "slug": "unidepth-vits14",
+   "chemin": "data/models/s50/unidepth-vits14",
+   "domaine": "vision-3d",
+   "role": "ENSEIGNANT",
+   "famille": "profondeur / reconstruction 3D",
+   "licence": "cc-by-nc-4.0",
+   "octets_poids": 136777580,
+   "formats": [
+    "safetensors"
+   ],
+   "statut": "enseignant",
+   "capacite": null,
+   "motif": "role enseignant : distillation hors ligne, non appele pendant S54",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 3,
+    "octets": 136781460,
+    "revision": "038c238f06c87b6c2f5b3749fd51fbf442b1f218",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-unidepth-vits14-038c238f",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 352
+   }
+  },
+  {
+   "id": "s50/vggt-1b",
+   "lot": "s50",
+   "slug": "vggt-1b",
+   "chemin": "data/models/s50/vggt-1b",
+   "domaine": "vision-3d",
+   "role": "ENSEIGNANT",
+   "famille": "profondeur / reconstruction 3D",
+   "licence": "cc-by-nc-4.0",
+   "octets_poids": 5026367224,
+   "formats": [
+    "safetensors"
+   ],
+   "statut": "enseignant",
+   "capacite": null,
+   "motif": "role enseignant : distillation hors ligne, non appele pendant S54",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 3,
+    "octets": 5026369346,
+    "revision": "860abec7937da0a4c03c41d3c269c366e82abdf9",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-vggt-1b-860abec7",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 1797
+   }
+  },
+  {
+   "id": "s50/vjepa2-vitl",
+   "lot": "s50",
+   "slug": "vjepa2-vitl",
+   "chemin": "data/models/s50/vjepa2-vitl",
+   "domaine": "vlm",
+   "role": "ENSEIGNANT",
+   "famille": "encodeur video auto-supervise (ViT)",
+   "licence": "mit",
+   "octets_poids": 1303947864,
+   "formats": [
+    "safetensors"
+   ],
+   "statut": "enseignant",
+   "capacite": null,
+   "motif": "role enseignant : distillation hors ligne, non appele pendant S54",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 4,
+    "octets": 1303953151,
+    "revision": "b3c1679b7c34d3255ef3547f27c7b226aefab26f",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-vjepa2-vitl-b3c1679b",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 587
+   }
+  },
+  {
+   "id": "s50/whisper-large-v3-turbo",
+   "lot": "s50",
+   "slug": "whisper-large-v3-turbo",
+   "chemin": "data/models/s50/whisper-large-v3-turbo",
+   "domaine": "voix",
+   "role": "RESERVE",
+   "famille": "STT (audio -> texte)",
+   "licence": "mit",
+   "octets_poids": 1617824864,
+   "formats": [
+    "safetensors"
+   ],
+   "statut": "reserve",
+   "capacite": null,
+   "motif": "role reserve : catalogue, non appele pendant S54",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 12,
+    "octets": 1622464535,
+    "revision": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-whisper-large-v3-turbo-41f01f3f",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 587
+   }
+  },
+  {
+   "id": "s51/act-aloha",
+   "lot": "s51",
+   "slug": "act-aloha",
+   "chemin": "data/models/s51/act-aloha",
+   "domaine": "embodied",
+   "role": "ORGANE",
+   "famille": "politique robotique (ACT, transformeur + VAE)",
+   "licence": "apache-2.0",
+   "octets_poids": 206766776,
+   "formats": [
+    "safetensors"
+   ],
+   "statut": "organe_non_execute",
+   "capacite": null,
+   "motif": "politique LeRobot ACT sans runtime local installe",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 9,
+    "octets": 206845919,
+    "revision": "27aff44aa5fdde6442ecfbb38cfa41d6a8edbd4f",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-act-aloha-27aff44a",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 246
+   }
+  },
+  {
+   "id": "s51/audiogen-medium",
+   "lot": "s51",
+   "slug": "audiogen-medium",
+   "chemin": "data/models/s51/audiogen-medium",
+   "domaine": "audio",
+   "role": "ORGANE",
+   "famille": "transformeur autoregressif audio",
+   "licence": "cc-by-nc-4.0",
+   "octets_poids": 3914196102,
+   "formats": [
+    "bin"
+   ],
+   "statut": "organe_non_execute",
+   "capacite": null,
+   "motif": "format .bin AudioGen sans bibliotheque audiocraft installee",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 3,
+    "octets": 3914198342,
+    "revision": "1277dd7dfd8fa57a205a70acc5de0ee90804502f",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-audiogen-medium-1277dd7d",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": null
+   }
+  },
+  {
+   "id": "s51/audioldm2-large",
+   "lot": "s51",
+   "slug": "audioldm2-large",
+   "chemin": "data/models/s51/audioldm2-large",
+   "domaine": "audio",
+   "role": "ORGANE",
+   "famille": "diffusion audio",
+   "licence": "cc-by-nc-sa-4.0",
+   "octets_poids": 5958866688,
+   "formats": [
+    "safetensors"
+   ],
+   "statut": "organe_non_execute",
+   "capacite": null,
+   "motif": "pipeline AudioLDM2 personnalise sans diffusers installe",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 27,
+    "octets": 5965461893,
+    "revision": "4b0b875a9e0c5305dfc917da808584e50e1c7ed4",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-audioldm2-large-4b0b875a",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 4546
+   }
+  },
+  {
+   "id": "s51/chroma",
+   "lot": "s51",
+   "slug": "chroma",
+   "chemin": "data/models/s51/chroma",
+   "domaine": "image",
+   "role": "RESERVE",
+   "famille": "diffusion image",
+   "licence": "apache-2.0",
+   "octets_poids": 5432053920,
+   "formats": [
+    "gguf"
+   ],
+   "statut": "reserve",
+   "capacite": null,
+   "motif": "role reserve : catalogue, non appele pendant S54",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 2,
+    "octets": 5432057830,
+    "revision": "f73313e53e7c07bc68957bd58d350d7a941ce57b",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-chroma-f73313e5",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 643
+   }
+  },
+  {
+   "id": "s51/deepseek-v4-flash-abliterated",
+   "lot": "s51",
+   "slug": "deepseek-v4-flash-abliterated",
+   "chemin": "data/models/s51/deepseek-v4-flash-abliterated",
+   "domaine": "langage",
+   "role": "ENSEIGNANT",
+   "famille": "transformeur causal MoE",
+   "licence": "mit",
+   "octets_poids": 86720111488,
+   "formats": [
+    "gguf"
+   ],
+   "statut": "enseignant",
+   "capacite": null,
+   "motif": "role enseignant : distillation hors ligne, non appele pendant S54",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 4,
+    "octets": 86720126897,
+    "revision": "a8dfba9c1e43bdf324ee2c7787ed01c70975ffb4",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-deepseek-v4-flash-abliterated-a8dfba9c",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 1328
+   }
+  },
+  {
+   "id": "s51/depth-pro",
+   "lot": "s51",
+   "slug": "depth-pro",
+   "chemin": "data/models/s51/depth-pro",
+   "domaine": "vision-3d",
+   "role": "ORGANE",
+   "famille": "profondeur / reconstruction 3D",
+   "licence": "apple-amlr",
+   "octets_poids": 1904185492,
+   "formats": [
+    "safetensors"
+   ],
+   "statut": "organe_non_execute",
+   "capacite": null,
+   "motif": "processeur DepthPro exige torchvision (absent, aucune installation autorisee)",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 4,
+    "octets": 1904196512,
+    "revision": "de816c8ce7168afcb231f96d501d72b869d0beda",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-depth-pro-de816c8c",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 1407
+   }
+  },
+  {
+   "id": "s51/diffusion-policy",
+   "lot": "s51",
+   "slug": "diffusion-policy",
+   "chemin": "data/models/s51/diffusion-policy",
+   "domaine": "embodied",
+   "role": "ORGANE",
+   "famille": "politique robotique (diffusion, CNN + DDPM)",
+   "licence": "apache-2.0",
+   "octets_poids": 1050862480,
+   "formats": [
+    "safetensors"
+   ],
+   "statut": "organe_non_execute",
+   "capacite": null,
+   "motif": "politique de diffusion personnalisee (CNN+DDPM) sans runtime local",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 9,
+    "octets": 1050950958,
+    "revision": "046fc281b07dcb97b191aaf3d48b457347f3dabe",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-diffusion-policy-046fc281",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 225
+   }
+  },
+  {
+   "id": "s51/f5-tts",
+   "lot": "s51",
+   "slug": "f5-tts",
+   "chemin": "data/models/s51/f5-tts",
+   "domaine": "voix",
+   "role": "ORGANE",
+   "famille": "TTS (texte -> audio)",
+   "licence": "cc-by-nc-4.0",
+   "octets_poids": 5394072197,
+   "formats": [
+    "pt",
+    "safetensors"
+   ],
+   "statut": "organe_non_execute",
+   "capacite": null,
+   "motif": "architecture F5-TTS personnalisee sans code local executable",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 7,
+    "octets": 5394100427,
+    "revision": "84e5a410d9cead4de2f847e7c9369a6440bdfaca",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-f5-tts-84e5a410",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 1100
+   }
+  },
+  {
+   "id": "s51/faster-whisper-large-v3",
+   "lot": "s51",
+   "slug": "faster-whisper-large-v3",
+   "chemin": "data/models/s51/faster-whisper-large-v3",
+   "domaine": "voix",
+   "role": "ORGANE",
+   "famille": "STT (audio -> texte)",
+   "licence": "mit",
+   "octets_poids": 3087284237,
+   "formats": [
+    "bin"
+   ],
+   "statut": "organe_non_execute",
+   "capacite": null,
+   "motif": "format CTranslate2 .bin sans module ctranslate2 installe",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 6,
+    "octets": 3090837754,
+    "revision": "edaa852ec7e145841d8ffdb056a99866b5f0a478",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-faster-whisper-large-v3-edaa852e",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": null
+   }
+  },
+  {
+   "id": "s51/flux-text-encoders",
+   "lot": "s51",
+   "slug": "flux-text-encoders",
+   "chemin": "data/models/s51/flux-text-encoders",
+   "domaine": "image",
+   "role": "RESERVE",
+   "famille": "composant diffusion image (encodeurs)",
+   "licence": "apache-2.0",
+   "octets_poids": 5140079056,
+   "formats": [
+    "safetensors"
+   ],
+   "statut": "reserve",
+   "capacite": null,
+   "motif": "role reserve : catalogue, non appele pendant S54",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 3,
+    "octets": 5140079305,
+    "revision": "6af2a98e3f615bdfa612fbd85da93d1ed5f69ef5",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-flux-text-encoders-6af2a98e",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 416
+   }
+  },
+  {
+   "id": "s51/flux-vae",
+   "lot": "s51",
+   "slug": "flux-vae",
+   "chemin": "data/models/s51/flux-vae",
+   "domaine": "image",
+   "role": "RESERVE",
+   "famille": "composant diffusion image (VAE)",
+   "licence": "apache-2.0",
+   "octets_poids": 167666902,
+   "formats": [
+    "safetensors"
+   ],
+   "statut": "reserve",
+   "capacite": null,
+   "motif": "role reserve : catalogue, non appele pendant S54",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 2,
+    "octets": 167667676,
+    "revision": "da548cfb003bdeebaff6da0211fc8fbc67cb563a",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-flux-vae-da548cfb",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 244
+   }
+  },
+  {
+   "id": "s51/flux1-dev",
+   "lot": "s51",
+   "slug": "flux1-dev",
+   "chemin": "data/models/s51/flux1-dev",
+   "domaine": "image",
+   "role": "RESERVE",
+   "famille": "diffusion image",
+   "licence": "other",
+   "octets_poids": 17246524772,
+   "formats": [
+    "safetensors"
+   ],
+   "statut": "reserve",
+   "capacite": null,
+   "motif": "role reserve : catalogue, non appele pendant S54",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 2,
+    "octets": 17246533457,
+    "revision": "10cf201a3d49f7ff4de84d6a97d6a32cdfa8cb86",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-flux1-dev-10cf201a",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 1442
+   }
+  },
+  {
+   "id": "s51/gemma-3-27b",
+   "lot": "s51",
+   "slug": "gemma-3-27b",
+   "chemin": "data/models/s51/gemma-3-27b",
+   "domaine": "vlm",
+   "role": "ENSEIGNANT",
+   "famille": "transformeur causal multimodal (VLM)",
+   "licence": "gemma",
+   "octets_poids": 17404428128,
+   "formats": [
+    "gguf"
+   ],
+   "statut": "enseignant",
+   "capacite": null,
+   "motif": "role enseignant : distillation hors ligne, non appele pendant S54",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 4,
+    "octets": 17404454780,
+    "revision": "7cd0121f2530b00e42c4df952d4cad4418c0b3c1",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-gemma-3-27b-7cd0121f",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 808
+   }
+  },
+  {
+   "id": "s51/gemma-4-31b",
+   "lot": "s51",
+   "slug": "gemma-4-31b",
+   "chemin": "data/models/s51/gemma-4-31b",
+   "domaine": "langage",
+   "role": "ENSEIGNANT",
+   "famille": "transformeur causal dense",
+   "licence": "apache-2.0",
+   "octets_poids": 18323733440,
+   "formats": [
+    "gguf"
+   ],
+   "statut": "enseignant",
+   "capacite": null,
+   "motif": "role enseignant : distillation hors ligne, non appele pendant S54",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 4,
+    "octets": 18323768739,
+    "revision": "c1ac76e99d5513b141e8adde7288b85c3f9c32ec",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-gemma-4-31b-c1ac76e9",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 833
+   }
+  },
+  {
+   "id": "s51/gemma-4-e4b-heretic",
+   "lot": "s51",
+   "slug": "gemma-4-e4b-heretic",
+   "chemin": "data/models/s51/gemma-4-e4b-heretic",
+   "domaine": "langage",
+   "role": "ORGANE",
+   "famille": "transformeur causal dense",
+   "licence": "apache-2.0",
+   "octets_poids": 6326841696,
+   "formats": [
+    "gguf"
+   ],
+   "statut": "actif",
+   "capacite": "texte.generer",
+   "motif": null,
+   "runtime": "llama_cpp 0.3.37 (python systeme)",
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 3,
+    "octets": 6326874445,
+    "revision": "93619707525a1c3d95ca011b4058ac0907043be5",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-gemma-4-e4b-heretic-93619707",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 1411
+   }
+  },
+  {
+   "id": "s51/juggernaut-xl-v9",
+   "lot": "s51",
+   "slug": "juggernaut-xl-v9",
+   "chemin": "data/models/s51/juggernaut-xl-v9",
+   "domaine": "image",
+   "role": "RESERVE",
+   "famille": "diffusion image",
+   "licence": "creativeml-openrail-m",
+   "octets_poids": 7105348188,
+   "formats": [
+    "safetensors"
+   ],
+   "statut": "reserve",
+   "capacite": null,
+   "motif": "role reserve : catalogue, non appele pendant S54",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 2,
+    "octets": 7105358724,
+    "revision": "cf419233522daa0b9ea36c3aff98fa2cab1fb0fb",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-juggernaut-xl-v9-cf419233",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 2513
+   }
+  },
+  {
+   "id": "s51/llama-3.1-8b-abliterated",
+   "lot": "s51",
+   "slug": "llama-3.1-8b-abliterated",
+   "chemin": "data/models/s51/llama-3.1-8b-abliterated",
+   "domaine": "langage",
+   "role": "ORGANE",
+   "famille": "transformeur causal dense",
+   "licence": "llama3.1",
+   "octets_poids": 4920739200,
+   "formats": [
+    "gguf"
+   ],
+   "statut": "actif",
+   "capacite": "texte.generer",
+   "motif": null,
+   "runtime": "llama_cpp 0.3.37 (python systeme)",
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 2,
+    "octets": 4920743030,
+    "revision": "6948e1fbb43f27d9d86d7774ef5cdc237602b74c",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-llama-3.1-8b-abliterated-6948e1fb",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 292
+   }
+  },
+  {
+   "id": "s51/llama-3.2-11b-vision-abliterated",
+   "lot": "s51",
+   "slug": "llama-3.2-11b-vision-abliterated",
+   "chemin": "data/models/s51/llama-3.2-11b-vision-abliterated",
+   "domaine": "vlm",
+   "role": "ENSEIGNANT",
+   "famille": "transformeur causal multimodal (VLM)",
+   "licence": "llama3.2",
+   "octets_poids": 13876911040,
+   "formats": [
+    "gguf"
+   ],
+   "statut": "enseignant",
+   "capacite": null,
+   "motif": "role enseignant : distillation hors ligne, non appele pendant S54",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 3,
+    "octets": 13876911069,
+    "revision": "fd9fc54451f6d5f98cca13af00dd58431376b407",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-llama-3.2-11b-vision-abliterated-fd9fc544",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 512
+   }
+  },
+  {
+   "id": "s51/ltx-video",
+   "lot": "s51",
+   "slug": "ltx-video",
+   "chemin": "data/models/s51/ltx-video",
+   "domaine": "video",
+   "role": "RESERVE",
+   "famille": "diffusion video",
+   "licence": "other",
+   "octets_poids": 25187763960,
+   "formats": [
+    "safetensors"
+   ],
+   "statut": "reserve",
+   "capacite": null,
+   "motif": "role reserve : catalogue, non appele pendant S54",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 17,
+    "octets": 25187905337,
+    "revision": "8984fa25007f376c1a299016d0957a37a2f797bb",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-ltx-video-8984fa25",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 1353
+   }
+  },
+  {
+   "id": "s51/minicpm-v-2.6",
+   "lot": "s51",
+   "slug": "minicpm-v-2.6",
+   "chemin": "data/models/s51/minicpm-v-2.6",
+   "domaine": "vlm",
+   "role": "ORGANE",
+   "famille": "transformeur causal multimodal (VLM)",
+   "licence": "apache-2.0",
+   "octets_poids": 5725514496,
+   "formats": [
+    "gguf"
+   ],
+   "statut": "organe_non_execute",
+   "capacite": null,
+   "motif": "GGUF multimodal : llama_cpp local ne charge pas le projecteur mmproj",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 3,
+    "octets": 5725516340,
+    "revision": "48fe6436abf57b3df6ec34f73cdc1fb4b740acb0",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-minicpm-v-2.6-48fe6436",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 455
+   }
+  },
+  {
+   "id": "s51/mistral-small-24b-abliterated",
+   "lot": "s51",
+   "slug": "mistral-small-24b-abliterated",
+   "chemin": "data/models/s51/mistral-small-24b-abliterated",
+   "domaine": "langage",
+   "role": "ENSEIGNANT",
+   "famille": "transformeur causal dense",
+   "licence": "apache-2.0",
+   "octets_poids": 14333910176,
+   "formats": [
+    "gguf"
+   ],
+   "statut": "enseignant",
+   "capacite": null,
+   "motif": "role enseignant : distillation hors ligne, non appele pendant S54",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 2,
+    "octets": 14333914013,
+    "revision": "291984fbe3109769b0eabc0f3e20570eac7a6604",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-mistral-small-24b-abliterated-291984fb",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 363
+   }
+  },
+  {
+   "id": "s51/musicgen-large",
+   "lot": "s51",
+   "slug": "musicgen-large",
+   "chemin": "data/models/s51/musicgen-large",
+   "domaine": "audio",
+   "role": "ORGANE",
+   "famille": "transformeur autoregressif audio",
+   "licence": "cc-by-nc-4.0",
+   "octets_poids": 6514108999,
+   "formats": [
+    "bin"
+   ],
+   "statut": "organe_non_execute",
+   "capacite": null,
+   "motif": "format .bin MusicGen sans bibliotheque audiocraft installee",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 7,
+    "octets": 6517343137,
+    "revision": "15ccdc92099879e47b6da12c350cdb71d4eab3ca",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-musicgen-large-15ccdc92",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": null
+   }
+  },
+  {
+   "id": "s51/pelican-vl-7b",
+   "lot": "s51",
+   "slug": "pelican-vl-7b",
+   "chemin": "data/models/s51/pelican-vl-7b",
+   "domaine": "vlm",
+   "role": "ORGANE",
+   "famille": "transformeur causal multimodal (VLM)",
+   "licence": "apache-2.0",
+   "octets_poids": 6037235520,
+   "formats": [
+    "gguf"
+   ],
+   "statut": "organe_non_execute",
+   "capacite": null,
+   "motif": "GGUF multimodal : llama_cpp local ne charge pas le projecteur mmproj",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 3,
+    "octets": 6037239658,
+    "revision": "bdc974f6a06944a48116cd8d8830a2349cc28cdf",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-pelican-vl-7b-bdc974f6",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 519
+   }
+  },
+  {
+   "id": "s51/phi-4-mini",
+   "lot": "s51",
+   "slug": "phi-4-mini",
+   "chemin": "data/models/s51/phi-4-mini",
+   "domaine": "langage",
+   "role": "ORGANE",
+   "famille": "transformeur causal dense",
+   "licence": "mit",
+   "octets_poids": 2491874272,
+   "formats": [
+    "gguf"
+   ],
+   "statut": "actif",
+   "capacite": "texte.generer",
+   "motif": null,
+   "runtime": "llama_cpp 0.3.37 (python systeme)",
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 3,
+    "octets": 2491910263,
+    "revision": "78eb92a46fc37e6b524df991ed9aca9bc6aa7b80",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-phi-4-mini-78eb92a4",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 196
+   }
+  },
+  {
+   "id": "s51/pony-v6-xl",
+   "lot": "s51",
+   "slug": "pony-v6-xl",
+   "chemin": "data/models/s51/pony-v6-xl",
+   "domaine": "image",
+   "role": "RESERVE",
+   "famille": "diffusion image",
+   "licence": "cdla-permissive-2.0",
+   "octets_poids": 7272682212,
+   "formats": [
+    "safetensors"
+   ],
+   "statut": "reserve",
+   "capacite": null,
+   "motif": "role reserve : catalogue, non appele pendant S54",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 3,
+    "octets": 7272687620,
+    "revision": "14885f1c01d7723bcbf676773def286c1fd733bc",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-pony-v6-xl-14885f1c",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 2765
+   }
+  },
+  {
+   "id": "s51/qwen-image-2.1",
+   "lot": "s51",
+   "slug": "qwen-image-2.1",
+   "chemin": "data/models/s51/qwen-image-2.1",
+   "domaine": "image",
+   "role": "ENSEIGNANT",
+   "famille": "diffusion image",
+   "licence": "other",
+   "octets_poids": 33115613408,
+   "formats": [
+    "safetensors"
+   ],
+   "statut": "enseignant",
+   "capacite": null,
+   "motif": "role enseignant : distillation hors ligne, non appele pendant S54",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 26,
+    "octets": 33131615131,
+    "revision": "d26bb61231c349cf6b7896fa83353113880e1ba3",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-qwen-image-2.1-d26bb612",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 1285
+   }
+  },
+  {
+   "id": "s51/qwen2.5-vl-7b",
+   "lot": "s51",
+   "slug": "qwen2.5-vl-7b",
+   "chemin": "data/models/s51/qwen2.5-vl-7b",
+   "domaine": "vlm",
+   "role": "ORGANE",
+   "famille": "transformeur causal multimodal (VLM)",
+   "licence": "apache-2.0",
+   "octets_poids": 6037235424,
+   "formats": [
+    "gguf"
+   ],
+   "statut": "organe_non_execute",
+   "capacite": null,
+   "motif": "GGUF multimodal : llama_cpp local ne charge pas le projecteur mmproj",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 4,
+    "octets": 6037255564,
+    "revision": "68bb8bc4b7df5289c143aaec0ab477a7d4051aab",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-qwen2.5-vl-7b-68bb8bc4",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 519
+   }
+  },
+  {
+   "id": "s51/qwen3-14b-abliterated",
+   "lot": "s51",
+   "slug": "qwen3-14b-abliterated",
+   "chemin": "data/models/s51/qwen3-14b-abliterated",
+   "domaine": "langage",
+   "role": "ENSEIGNANT",
+   "famille": "transformeur causal dense",
+   "licence": "apache-2.0",
+   "octets_poids": 9001753408,
+   "formats": [
+    "gguf"
+   ],
+   "statut": "enseignant",
+   "capacite": null,
+   "motif": "role enseignant : distillation hors ligne, non appele pendant S54",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 2,
+    "octets": 9001756873,
+    "revision": "53729450c82efabb1b3a00ea4637df10240b1719",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-qwen3-14b-abliterated-53729450",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 443
+   }
+  },
+  {
+   "id": "s51/qwen3.8-27b-abliterated",
+   "lot": "s51",
+   "slug": "qwen3.8-27b-abliterated",
+   "chemin": "data/models/s51/qwen3.8-27b-abliterated",
+   "domaine": "langage",
+   "role": "ENSEIGNANT",
+   "famille": "transformeur causal dense",
+   "licence": "apache-2.0",
+   "octets_poids": 16547400800,
+   "formats": [
+    "gguf"
+   ],
+   "statut": "enseignant",
+   "capacite": null,
+   "motif": "role enseignant : distillation hors ligne, non appele pendant S54",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 2,
+    "octets": 16547406067,
+    "revision": "63f0b4ce0fbb19442e45370140bf294fe4b1977e",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-qwen3.8-27b-abliterated-63f0b4ce",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 851
+   }
+  },
+  {
+   "id": "s51/sdxl-base",
+   "lot": "s51",
+   "slug": "sdxl-base",
+   "chemin": "data/models/s51/sdxl-base",
+   "domaine": "image",
+   "role": "RESERVE",
+   "famille": "diffusion image",
+   "licence": "openrail++",
+   "octets_poids": 6938078334,
+   "formats": [
+    "safetensors"
+   ],
+   "statut": "reserve",
+   "capacite": null,
+   "motif": "role reserve : catalogue, non appele pendant S54",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 3,
+    "octets": 6938101111,
+    "revision": "462165984030d82259a11f4367a4eed129e94a7b",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-sdxl-base-46216598",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 2515
+   }
+  },
+  {
+   "id": "s51/silero-vad",
+   "lot": "s51",
+   "slug": "silero-vad",
+   "chemin": "data/models/s51/silero-vad",
+   "domaine": "voix",
+   "role": "ORGANE",
+   "famille": "VAD (CNN/GRU, ONNX)",
+   "licence": "mit",
+   "octets_poids": 10953176,
+   "formats": [
+    "onnx"
+   ],
+   "statut": "actif",
+   "capacite": "audio.vad",
+   "motif": null,
+   "runtime": "transformers 5.27.1 / onnxruntime 1.32.0 (.venv)",
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 10,
+    "octets": 10954310,
+    "revision": "e71cae966052b992a7eca6b17738916ce0eca4ec",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-silero-vad-e71cae96",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": null
+   }
+  },
+  {
+   "id": "s51/smolvlm2-2.2b",
+   "lot": "s51",
+   "slug": "smolvlm2-2.2b",
+   "chemin": "data/models/s51/smolvlm2-2.2b",
+   "domaine": "vlm",
+   "role": "ENSEIGNANT",
+   "famille": "transformeur causal multimodal (VLM)",
+   "licence": "apache-2.0",
+   "octets_poids": 8987224056,
+   "formats": [
+    "safetensors"
+   ],
+   "statut": "enseignant",
+   "capacite": null,
+   "motif": "role enseignant : distillation hors ligne, non appele pendant S54",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 15,
+    "octets": 8992153965,
+    "revision": "be92141c8d0ceb98596a923c308ac2bbb4a7c466",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-smolvlm2-2.2b-be92141c",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 657
+   }
+  },
+  {
+   "id": "s51/video-depth-anything-small",
+   "lot": "s51",
+   "slug": "video-depth-anything-small",
+   "chemin": "data/models/s51/video-depth-anything-small",
+   "domaine": "vision-3d",
+   "role": "ORGANE",
+   "famille": "profondeur / reconstruction 3D",
+   "licence": "apache-2.0",
+   "octets_poids": 116440756,
+   "formats": [
+    "pth"
+   ],
+   "statut": "organe_non_execute",
+   "capacite": null,
+   "motif": "format .pth personnalise sans code local executable",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 2,
+    "octets": 116441867,
+    "revision": "256875362cff76724b920335dfb4b29dd611f66e",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-video-depth-anything-small-25687536",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": null
+   }
+  },
+  {
+   "id": "s51/wan2.2-ti2v-5b",
+   "lot": "s51",
+   "slug": "wan2.2-ti2v-5b",
+   "chemin": "data/models/s51/wan2.2-ti2v-5b",
+   "domaine": "video",
+   "role": "RESERVE",
+   "famille": "diffusion video",
+   "licence": "apache-2.0",
+   "octets_poids": 34179993972,
+   "formats": [
+    "pth",
+    "safetensors"
+   ],
+   "statut": "reserve",
+   "capacite": null,
+   "motif": "role reserve : catalogue, non appele pendant S54",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 15,
+    "octets": 34201537690,
+    "revision": "921dbaf3f1674a56f47e83fb80a34bac8a8f203e",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-wan2.2-ti2v-5b-921dbaf3",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 825
+   }
+  },
+  {
+   "id": "s51/xtts-v2",
+   "lot": "s51",
+   "slug": "xtts-v2",
+   "chemin": "data/models/s51/xtts-v2",
+   "domaine": "voix",
+   "role": "ORGANE",
+   "famille": "TTS (texte -> audio)",
+   "licence": "other",
+   "octets_poids": 2086199391,
+   "formats": [
+    "pth"
+   ],
+   "statut": "organe_non_execute",
+   "capacite": null,
+   "motif": "format Coqui XTTS .pth sans module TTS local",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 17,
+    "octets": 2089345719,
+    "revision": "6c2b0d75eae4b7047358e3b6bd9325f857d43f77",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-xtts-v2-6c2b0d75",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": null
+   }
+  },
+  {
+   "id": "s51/z-image-turbo",
+   "lot": "s51",
+   "slug": "z-image-turbo",
+   "chemin": "data/models/s51/z-image-turbo",
+   "domaine": "image",
+   "role": "RESERVE",
+   "famille": "diffusion image",
+   "licence": "apache-2.0",
+   "octets_poids": 12168299735,
+   "formats": [
+    "safetensors"
+   ],
+   "statut": "reserve",
+   "capacite": null,
+   "motif": "role reserve : catalogue, non appele pendant S54",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 4,
+    "octets": 12168304520,
+    "revision": "6fc90a3b1b653e935a0d175e260736de25b84df5",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-z-image-turbo-6fc90a3b",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 1889
+   }
+  },
+  {
+   "id": "s52/gemma-4-12b-heretic",
+   "lot": "s52",
+   "slug": "gemma-4-12b-heretic",
+   "chemin": "data/models/s52/gemma-4-12b-heretic",
+   "domaine": "langage",
+   "role": "ORGANE",
+   "famille": "transformeur causal dense",
+   "licence": "apache-2.0",
+   "octets_poids": 7381382496,
+   "formats": [
+    "gguf"
+   ],
+   "statut": "actif",
+   "capacite": "texte.generer",
+   "motif": null,
+   "runtime": "llama_cpp 0.3.37 (python systeme)",
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 2,
+    "octets": 7381389327,
+    "revision": "ca1e60be3a69f79a699ff85c9c3f97a1614e5617",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-gemma-4-12b-heretic-ca1e60be",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 667
+   }
+  },
+  {
+   "id": "s52/gemma-4-26b-heretic",
+   "lot": "s52",
+   "slug": "gemma-4-26b-heretic",
+   "chemin": "data/models/s52/gemma-4-26b-heretic",
+   "domaine": "langage",
+   "role": "ENSEIGNANT",
+   "famille": "transformeur causal MoE",
+   "licence": "apache-2.0",
+   "octets_poids": 16796015136,
+   "formats": [
+    "gguf"
+   ],
+   "statut": "enseignant",
+   "capacite": null,
+   "motif": "role enseignant : distillation hors ligne, non appele pendant S54",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 2,
+    "octets": 16796048285,
+    "revision": "382b5e6e0009dcb51be50c8301aeb1512442c449",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-gemma-4-26b-heretic-382b5e6e",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 658
+   }
+  },
+  {
+   "id": "s52/gemma-4-31b-heretic",
+   "lot": "s52",
+   "slug": "gemma-4-31b-heretic",
+   "chemin": "data/models/s52/gemma-4-31b-heretic",
+   "domaine": "langage",
+   "role": "ENSEIGNANT",
+   "famille": "transformeur causal dense",
+   "licence": "apache-2.0",
+   "octets_poids": 18687064992,
+   "formats": [
+    "gguf"
+   ],
+   "statut": "enseignant",
+   "capacite": null,
+   "motif": "role enseignant : distillation hors ligne, non appele pendant S54",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 2,
+    "octets": 18687070190,
+    "revision": "fc33534ae3f26650903a64105512b7bd42841328",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-gemma-4-31b-heretic-fc33534a",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 833
+   }
+  },
+  {
+   "id": "s52/lfm2.5-24b-uncensored",
+   "lot": "s52",
+   "slug": "lfm2.5-24b-uncensored",
+   "chemin": "data/models/s52/lfm2.5-24b-uncensored",
+   "domaine": "langage",
+   "role": "ENSEIGNANT",
+   "famille": "transformeur causal MoE",
+   "licence": "lfm-open-license-1.0",
+   "octets_poids": 15359771360,
+   "formats": [
+    "gguf"
+   ],
+   "statut": "enseignant",
+   "capacite": null,
+   "motif": "role enseignant : distillation hors ligne, non appele pendant S54",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 3,
+    "octets": 15359793463,
+    "revision": "b0f357bb729bcf03269e7f138cd4d30060515dee",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-lfm2.5-24b-uncensored-b0f357bb",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 428
+   }
+  },
+  {
+   "id": "s52/qwen2.5-7b-abliterated",
+   "lot": "s52",
+   "slug": "qwen2.5-7b-abliterated",
+   "chemin": "data/models/s52/qwen2.5-7b-abliterated",
+   "domaine": "langage",
+   "role": "ORGANE",
+   "famille": "transformeur causal dense",
+   "licence": "apache-2.0",
+   "octets_poids": 4431392000,
+   "formats": [
+    "gguf"
+   ],
+   "statut": "organe_non_execute",
+   "capacite": null,
+   "motif": "quantification GGUF Q4_0_4_4 (type 31) supprimee de llama.cpp 0.3.37 (TYPE_Q4_0_4_4 REMOVED) : chargement impossible ; conversion de poids non faite",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 2,
+    "octets": 4431398405,
+    "revision": "57457b9c12a88552f6ae116c1a3302c33ecb9460",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-qwen2.5-7b-abliterated-57457b9c",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 339
+   }
+  },
+  {
+   "id": "s52/qwen2.5-vl-7b-abliterated",
+   "lot": "s52",
+   "slug": "qwen2.5-vl-7b-abliterated",
+   "chemin": "data/models/s52/qwen2.5-vl-7b-abliterated",
+   "domaine": "vlm",
+   "role": "ENSEIGNANT",
+   "famille": "transformeur causal multimodal (VLM)",
+   "licence": "apache-2.0",
+   "octets_poids": 16584414544,
+   "formats": [
+    "safetensors"
+   ],
+   "statut": "enseignant",
+   "capacite": null,
+   "motif": "role enseignant : distillation hors ligne, non appele pendant S54",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 16,
+    "octets": 16595967154,
+    "revision": "fa935a7958b3669b194c7ba4d1cfcebbe222641d",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-qwen2.5-vl-7b-abliterated-fa935a79",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 729
+   }
+  },
+  {
+   "id": "s52/qwen3.5-4b-abliterated",
+   "lot": "s52",
+   "slug": "qwen3.5-4b-abliterated",
+   "chemin": "data/models/s52/qwen3.5-4b-abliterated",
+   "domaine": "langage",
+   "role": "ORGANE",
+   "famille": "transformeur causal dense",
+   "licence": "apache-2.0",
+   "octets_poids": 2707514688,
+   "formats": [
+    "gguf"
+   ],
+   "statut": "actif",
+   "capacite": "texte.generer",
+   "motif": null,
+   "runtime": "llama_cpp 0.3.37 (python systeme)",
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 2,
+    "octets": 2707519276,
+    "revision": "9d3aebb998fcf084086a3d1c60c31035fcfbf8e1",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-qwen3.5-4b-abliterated-9d3aebb9",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 426
+   }
+  },
+  {
+   "id": "s52/qwen3.5-9b-abliterated",
+   "lot": "s52",
+   "slug": "qwen3.5-9b-abliterated",
+   "chemin": "data/models/s52/qwen3.5-9b-abliterated",
+   "domaine": "langage",
+   "role": "ORGANE",
+   "famille": "transformeur causal dense",
+   "licence": "apache-2.0",
+   "octets_poids": 5627045248,
+   "formats": [
+    "gguf"
+   ],
+   "statut": "actif",
+   "capacite": "texte.generer",
+   "motif": null,
+   "runtime": "llama_cpp 0.3.37 (python systeme)",
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 2,
+    "octets": 5627049837,
+    "revision": "419ca34f424adbd9276c09e0271cb6b718e8da1d",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-qwen3.5-9b-abliterated-419ca34f",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 427
+   }
+  },
+  {
+   "id": "s52/qwen3.8-9b-heretic",
+   "lot": "s52",
+   "slug": "qwen3.8-9b-heretic",
+   "chemin": "data/models/s52/qwen3.8-9b-heretic",
+   "domaine": "langage",
+   "role": "ORGANE",
+   "famille": "transformeur causal dense",
+   "licence": "apache-2.0",
+   "octets_poids": 5780091232,
+   "formats": [
+    "gguf"
+   ],
+   "statut": "actif",
+   "capacite": "texte.generer",
+   "motif": null,
+   "runtime": "llama_cpp 0.3.37 (python systeme)",
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 2,
+    "octets": 5780095834,
+    "revision": "a5938404d09d736ce4cfcd8548f02f61209e30c4",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-qwen3.8-9b-heretic-a5938404",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 442
+   }
+  },
+  {
+   "id": "s52/qwen4-35b-a3b-abliterated",
+   "lot": "s52",
+   "slug": "qwen4-35b-a3b-abliterated",
+   "chemin": "data/models/s52/qwen4-35b-a3b-abliterated",
+   "domaine": "langage",
+   "role": "ENSEIGNANT",
+   "famille": "transformeur causal MoE",
+   "licence": "apache-2.0",
+   "octets_poids": 35184587040,
+   "formats": [
+    "gguf"
+   ],
+   "statut": "enseignant",
+   "capacite": null,
+   "motif": "role enseignant : distillation hors ligne, non appele pendant S54",
+   "runtime": null,
+   "declare": true,
+   "manifeste": {
+    "valide": true,
+    "fichiers": 4,
+    "octets": 35184770781,
+    "revision": "4506910f25535c114bb2139213518677e6c1335e",
+    "problemes": []
+   },
+   "law9": {
+    "etiquette": "organe-qwen4-35b-a3b-abliterated-4506910f",
+    "code": 20,
+    "origine": "externe-declaree",
+    "portee": "tous les tenseurs du fichier declare portent l'origine externe declaree",
+    "tenseurs_lus": 911
+   }
+  }
+ ]
+}

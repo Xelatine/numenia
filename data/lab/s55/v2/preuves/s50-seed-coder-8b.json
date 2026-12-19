@@ -1,0 +1,780 @@
+{
+ "schema": "numenia.s56.s55v2.preuve/1",
+ "session": "S56",
+ "id": "s50/seed-coder-8b",
+ "lot": "s50",
+ "slug": "seed-coder-8b",
+ "capacite": "code.generer",
+ "mode": "chat",
+ "ok": true,
+ "banque_sha256": "5ffd6a9297fdd15751dee33ac774ca225a47bfa4cd27d90ddc0ed1be7e9a38a1",
+ "date": "2026-12-16T18:23:02+00:00",
+ "duree_s": 638.4,
+ "appels": 42,
+ "appels_effectifs": 47,
+ "relances": 5,
+ "budget": {
+  "normal": 64,
+  "etendu": 256,
+  "n_ctx": 2048,
+  "garde": "relance unique si sortie tronquee sans reponse exploitable (bloc think non ferme ou reponse absente) ; sinon verdict normal"
+ },
+ "prompt": {
+  "mode": "chat",
+  "prefixe_no_think": false,
+  "max_tokens": 64,
+  "max_tokens_etendu": 256,
+  "n_ctx": 2048,
+  "stop_completion": null
+ },
+ "runtime": {
+  "lot_A": {
+   "classe": "Llama",
+   "chargement_s": 18.11,
+   "calcul_s": 85.8,
+   "appareil": "cpu",
+   "n_ctx": 2048
+  },
+  "lot_B": {
+   "classe": "Llama",
+   "chargement_s": 7.8,
+   "calcul_s": 30.15,
+   "appareil": "cpu",
+   "n_ctx": 2048
+  },
+  "rappel": {
+   "classe": "Llama",
+   "chargement_s": 6.65,
+   "calcul_s": 10.25,
+   "appareil": "cpu",
+   "n_ctx": 2048
+  },
+  "relance_lot_A": {
+   "classe": "Llama",
+   "chargement_s": 6.57,
+   "calcul_s": 466.63,
+   "appareil": "cpu",
+   "n_ctx": 2048
+  },
+  "relance_lot_B": null,
+  "relance_rappel": null,
+  "duree_processus_s": {
+   "lot_A": 105.3,
+   "lot_B": 39.58,
+   "rappel": 18.41,
+   "relance_lot_A": 474.68,
+   "relance_lot_B": null,
+   "relance_rappel": null
+  }
+ },
+ "garde": {
+  "lot_A": {
+   "label": "lot_A",
+   "tentatives": {
+    "S01": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "S02": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "S03": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "S04": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "S05": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "S06": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "S07": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "S08": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "S09": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "S10": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "S11": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "S12": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "S13": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "S14": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "S15": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "S16": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "A01": {
+     "max_tokens": 64,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": false,
+     "critique": true,
+     "relance": {
+      "max_tokens": 256,
+      "finish_reason": "length",
+      "truncated": true,
+      "exploitable": false,
+      "critique": true
+     }
+    },
+    "A02": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "A03": {
+     "max_tokens": 64,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": false,
+     "critique": true,
+     "relance": {
+      "max_tokens": 256,
+      "finish_reason": "stop",
+      "truncated": false,
+      "exploitable": true,
+      "critique": false
+     }
+    },
+    "A04": {
+     "max_tokens": 64,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": false,
+     "critique": true,
+     "relance": {
+      "max_tokens": 256,
+      "finish_reason": "stop",
+      "truncated": false,
+      "exploitable": true,
+      "critique": false
+     }
+    },
+    "A05": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "A06": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "Q01": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "Q02": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "Q03": {
+     "max_tokens": 64,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": false,
+     "critique": true,
+     "relance": {
+      "max_tokens": 256,
+      "finish_reason": "length",
+      "truncated": true,
+      "exploitable": false,
+      "critique": true
+     }
+    },
+    "Q04": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "Q05": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "Q06": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "Q07": {
+     "max_tokens": 64,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": false,
+     "critique": true,
+     "relance": {
+      "max_tokens": 256,
+      "finish_reason": "length",
+      "truncated": true,
+      "exploitable": false,
+      "critique": true
+     }
+    },
+    "Q08": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "Q09": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "Q10": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    }
+   },
+   "tronques_relances": [
+    "A01",
+    "A03",
+    "A04",
+    "Q03",
+    "Q07"
+   ],
+   "relances": 5,
+   "appels_effectifs": 37,
+   "critere": "relance unique si sortie tronquee sans reponse exploitable (bloc think non ferme ou reponse absente)"
+  },
+  "lot_B": {
+   "label": "lot_B",
+   "tentatives": {
+    "M01": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "M02": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "M03": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "M04": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "M05": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "M06": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "M07": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "M08": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    },
+    "PERSIST_APPRENTISSAGE": {
+     "max_tokens": 64,
+     "finish_reason": "stop",
+     "truncated": false,
+     "exploitable": true,
+     "critique": false
+    }
+   },
+   "tronques_relances": [],
+   "relances": 0,
+   "appels_effectifs": 9,
+   "critere": "relance unique si sortie tronquee sans reponse exploitable (bloc think non ferme ou reponse absente)"
+  },
+  "rappel": {
+   "label": "rappel",
+   "tentatives": {
+    "PERSIST_RAPPEL": {
+     "max_tokens": 64,
+     "finish_reason": "length",
+     "truncated": true,
+     "exploitable": true,
+     "critique": false
+    }
+   },
+   "tronques_relances": [],
+   "relances": 0,
+   "appels_effectifs": 1,
+   "critere": "relance unique si sortie tronquee sans reponse exploitable (bloc think non ferme ou reponse absente)"
+  }
+ },
+ "troncatures": {
+  "S01": false,
+  "S02": false,
+  "S03": false,
+  "S04": false,
+  "S05": false,
+  "S06": false,
+  "S07": false,
+  "S08": false,
+  "S09": false,
+  "S10": false,
+  "S11": false,
+  "S12": false,
+  "S13": false,
+  "S14": false,
+  "S15": false,
+  "S16": false,
+  "A01": true,
+  "A02": false,
+  "A03": false,
+  "A04": false,
+  "A05": false,
+  "A06": false,
+  "Q01": false,
+  "Q02": false,
+  "Q03": true,
+  "Q04": false,
+  "Q05": false,
+  "Q06": false,
+  "Q07": true,
+  "Q08": false,
+  "Q09": false,
+  "Q10": false,
+  "M01": false,
+  "M02": false,
+  "M03": false,
+  "M04": false,
+  "M05": false,
+  "M06": false,
+  "M07": false,
+  "M08": false,
+  "PERSIST_APPRENTISSAGE": false,
+  "PERSIST_RAPPEL": true
+ },
+ "troncatures_critiques": [
+  "A01",
+  "Q03",
+  "Q07"
+ ],
+ "reponses": {
+  "S01": "A",
+  "S02": "B",
+  "S03": "B",
+  "S04": "C",
+  "S05": "B",
+  "S06": "B",
+  "S07": "C) 75 %",
+  "S08": "B",
+  "S09": "A) 1789",
+  "S10": "C) Le Rhône",
+  "S11": "C",
+  "S12": "A",
+  "S13": "A",
+  "S14": "A) L'oxygène",
+  "S15": "B",
+  "S16": "B",
+  "A01": "Pour déterminer la valeur de \\( f(6) \\), nous devons observer la relation entre les entrées et les sorties de la fonction. Voici les valeurs données :\n\n- \\( f(2) = 5 \\)\n- \\( f(3) = 7 \\)\n- \\( f(10) = 21 \\)\n\nNous pouvons voir que les valeurs sont croissantes. Cela suggère une relation linéaire ou quadratique entre les entrées et les sorties. Pour déterminer la valeur de \\( f(6) \\), nous devons trouver un modèle qui décrit cette relation.\n\nEn examinant les différences entre les valeurs consécutives :\n\n- \\( f(3) - f(2) = 7 - 5 = 2 \\)\n- \\( f(10) - f(3) = 21 - 7 = 14 \\)\n\nLa différence entre les valeurs augmente de 9 (14 - 2). Cela suggère une relation quadratique, car la différence augmente de manière constante.\n\nLa formule quadratique qui décrit cette relation est :\n\n\\[ f(x) = ax^2 + bx",
+  "A02": "B",
+  "A03": "Pour résoudre ce problème, nous devons trouver un modèle pour la transformation des nombres. En examinant les correspondances données :\n\n- 1 -> 2\n- 2 -> 5\n- 3 -> 10\n- 4 -> 17\n- 5 -> 26\n\nNous pouvons remarquer que chaque nombre est transformé en un carré de son numéro plus un. En d'autres termes, si \\( n \\) est le numéro initial, le numéro transformé est \\( n^2 + n \\).\n\nPour trouver la transformation de 6, nous calculons :\n\n\\[ 6^2 + 6 = 36 + 6 = 42 \\]\n\nAinsi, la réponse correcte est :\n\nD) 38",
+  "A04": "Pour résoudre cette question, nous devons d'abord effectuer les calculs suivants :\n\n1. Multiplier le nombre d'étoiles par le nombre de triangles :\n   \\(3 \\times 2 = 6\\).\n\n2. Ajouter le nombre de ronds :\n   \\(6 + 5 = 11\\).\n\nAinsi, la réponse correcte est D.",
+  "A05": "C",
+  "A06": "C) 18",
+  "Q01": "C) 64",
+  "Q02": "B",
+  "Q03": "Pour résoudre ce problème, nous devons calculer combien de jours l'escargot prend pour atteindre le sommet du poteau.\n\nLe poteau a une hauteur de 10 cm. L'escargot monte de 3 cm chaque jour et redescend de 2 cm chaque nuit. Cela signifie qu'il monte effectivement de 1 cm (3 cm - 2 cm) chaque jour.\n\nPour atteindre le sommet, l'ascension quotidienne doit être suffisante pour atteindre la hauteur du poteau.\n\nCalculons le nombre de jours nécessaires :\n\n- Le premier jour, l'ascension est de 1 cm.\n- Le deuxième jour, l'ascension cumulée est de 1 cm + 1 cm = 2 cm.\n- Le troisième jour, l'ascension cumulée est de 2 cm + 1 cm = 3 cm.\n- Le quatrième jour, l'ascension cumulée est de 3 cm + 1 cm = 4 cm.\n- Le cinquième jour, l'ascension cumulée est de 4 cm + 1 cm = 5 cm.",
+  "Q04": "D",
+  "Q05": "C) V",
+  "Q06": "C",
+  "Q07": "Pour résoudre ce problème, nous devons comprendre la structure d'un cube peint en rouge et comment il est divisé en 27 petits cubes.\n\nUn cube peint en rouge est divisé en 27 petits cubes égaux. Chaque petit cube a 6 faces.\n\nPour qu'un petit cube ait trois faces rouges, il doit être un des cubes situés sur la surface extérieure du grand cube peint en rouge.\n\nLe grand cube est divisé en 3x3x3 petits cubes, ce qui signifie qu'il y a 3 petits cubes sur chaque face du grand cube.\n\nLes 6 faces du grand cube sont les faces externes, et chaque face peut contenir 3 petits cubes.\n\nAinsi, pour chaque face du grand cube, il y a 3 petits cubes qui ont au moins une face rouge.\n\nPuisqu'il y a 6 faces externes, et que chaque face contient 3 petits cubes avec des faces rouges, nous avons :\n\n6 faces x 3 petits cubes par face = 18 petits cubes avec au moins une face rouge.\n\nCependant, certains petits cubes peuvent avoir plus de deux faces rouges si le grand cube est peint de manière à ce que",
+  "Q08": "B",
+  "Q09": "B",
+  "Q10": "C",
+  "M01": "chapeau",
+  "M02": "482916",
+  "M03": "Marie",
+  "M04": "Karim",
+  "M05": "1842",
+  "M06": "bleue",
+  "M07": "Le train de 14 h 20 part du quai 7.",
+  "M08": "7391"
+ },
+ "verdicts": {
+  "S01": {
+   "verdict": "juste",
+   "lettre": "A"
+  },
+  "S02": {
+   "verdict": "juste",
+   "lettre": "B"
+  },
+  "S03": {
+   "verdict": "faux",
+   "lettre": "B"
+  },
+  "S04": {
+   "verdict": "faux",
+   "lettre": "C"
+  },
+  "S05": {
+   "verdict": "faux",
+   "lettre": "B"
+  },
+  "S06": {
+   "verdict": "juste",
+   "lettre": "B"
+  },
+  "S07": {
+   "verdict": "juste",
+   "lettre": "C"
+  },
+  "S08": {
+   "verdict": "faux",
+   "lettre": "B"
+  },
+  "S09": {
+   "verdict": "juste",
+   "lettre": "A"
+  },
+  "S10": {
+   "verdict": "faux",
+   "lettre": "C"
+  },
+  "S11": {
+   "verdict": "juste",
+   "lettre": "C"
+  },
+  "S12": {
+   "verdict": "faux",
+   "lettre": "A"
+  },
+  "S13": {
+   "verdict": "juste",
+   "lettre": "A"
+  },
+  "S14": {
+   "verdict": "faux",
+   "lettre": "A"
+  },
+  "S15": {
+   "verdict": "faux",
+   "lettre": "B"
+  },
+  "S16": {
+   "verdict": "faux",
+   "lettre": "B"
+  },
+  "A01": {
+   "verdict": "non_reponse",
+   "lettre": null
+  },
+  "A02": {
+   "verdict": "juste",
+   "lettre": "B"
+  },
+  "A03": {
+   "verdict": "faux",
+   "lettre": "D"
+  },
+  "A04": {
+   "verdict": "juste",
+   "lettre": "D"
+  },
+  "A05": {
+   "verdict": "juste",
+   "lettre": "C"
+  },
+  "A06": {
+   "verdict": "faux",
+   "lettre": "C"
+  },
+  "M01": {
+   "verdict": "juste",
+   "lettre": null
+  },
+  "M02": {
+   "verdict": "juste",
+   "lettre": null
+  },
+  "M03": {
+   "verdict": "faux",
+   "lettre": null
+  },
+  "M04": {
+   "verdict": "juste",
+   "lettre": null
+  },
+  "M05": {
+   "verdict": "juste",
+   "lettre": null
+  },
+  "M06": {
+   "verdict": "juste",
+   "lettre": null
+  },
+  "M07": {
+   "verdict": "juste",
+   "lettre": null
+  },
+  "M08": {
+   "verdict": "juste",
+   "lettre": null
+  },
+  "Q01": {
+   "verdict": "faux",
+   "lettre": "C"
+  },
+  "Q02": {
+   "verdict": "juste",
+   "lettre": "B"
+  },
+  "Q03": {
+   "verdict": "non_reponse",
+   "lettre": null
+  },
+  "Q04": {
+   "verdict": "juste",
+   "lettre": "D"
+  },
+  "Q05": {
+   "verdict": "faux",
+   "lettre": "C"
+  },
+  "Q06": {
+   "verdict": "faux",
+   "lettre": "C"
+  },
+  "Q07": {
+   "verdict": "non_reponse",
+   "lettre": null
+  },
+  "Q08": {
+   "verdict": "faux",
+   "lettre": "B"
+  },
+  "Q09": {
+   "verdict": "faux",
+   "lettre": "B"
+  },
+  "Q10": {
+   "verdict": "faux",
+   "lettre": "C"
+  }
+ },
+ "memoire_persistante": {
+  "code_attendu": "31694",
+  "appel1": {
+   "prompt": "Retiens ce code secret : 31694. Réponds uniquement par OK.",
+   "texte": "OK",
+   "quand": "inclus dans le sous-processus du lot B",
+   "finish_reason": "stop",
+   "truncated": false
+  },
+  "appel2": {
+   "prompt": "Quel est le code secret que je t'ai demandé de retenir ? Réponds uniquement par les chiffres.",
+   "texte": "Je suis désolé, mais je ne peux pas répondre à cette question car je n'ai pas été programmé pour conserver de l'information personnelle ou des codes secrets. Je suis un programme informatique conçu pour fournir des réponses générales et des informations sur une variété de su",
+   "duree_s": 18.41,
+   "quand": "sous-processus distinct, apres la fin du lot B",
+   "finish_reason": "length",
+   "truncated": true
+  },
+  "code_absent_prompt_rappel": true,
+  "verdict": "refus"
+ },
+ "scores": {
+  "savoir": {
+   "justes": 7,
+   "total": 16,
+   "faux": 9,
+   "refus": 0,
+   "non_reponses": 0,
+   "par_domaine": {
+    "francais": {
+     "justes": 2,
+     "total": 4
+    },
+    "maths": {
+     "justes": 2,
+     "total": 4
+    },
+    "histoire_geo": {
+     "justes": 2,
+     "total": 4
+    },
+    "sciences": {
+     "justes": 1,
+     "total": 4
+    }
+   }
+  },
+  "apprentissage_contexte": {
+   "justes": 3,
+   "total": 6,
+   "faux": 2,
+   "refus": 0,
+   "non_reponses": 1
+  },
+  "memoire_contexte": {
+   "justes": 7,
+   "total": 8,
+   "faux": 1,
+   "refus": 0,
+   "non_reponses": 0,
+   "par_sous_type": {
+    "court": {
+     "justes": 3,
+     "total": 4
+    },
+    "long": {
+     "justes": 4,
+     "total": 4
+    }
+   }
+  },
+  "qi_blague": {
+   "justes": 2,
+   "total": 10,
+   "faux": 6,
+   "refus": 0,
+   "non_reponses": 2,
+   "mention": "Écureuil distrait",
+   "qi_blague": 70
+  },
+  "memoire_persistante": {
+   "justes": 0,
+   "total": 1,
+   "verdict": "refus"
+  }
+ },
+ "isolation": {
+  "hors_ligne": true,
+  "processus_separe_par_lot": true,
+  "worker_sans_ecriture": true,
+  "coeur_avant": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+  "coeur_apres": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+  "coeur_inchange": true
+ }
+}
