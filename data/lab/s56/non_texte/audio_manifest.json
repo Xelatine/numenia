@@ -1,0 +1,66 @@
+{
+ "schema": "numenia.s56.audio/1",
+ "source": "archive/supprime-2026-12-13/avatar/static/samples/01_jf_tebukuro.wav",
+ "source_transcription": "Coucou, moi c'est Niha, ton avatar. On va bien s'amuser ensemble aujourd'hui, tu vas voir.",
+ "labels_clap": [
+  "une personne parle",
+  "de la musique",
+  "du silence",
+  "du bruit blanc"
+ ],
+ "clips": [
+  {
+   "id": "parole_propre",
+   "path": "data/lab/s56/non_texte/audio/parole_propre.wav",
+   "attendu": "une personne parle",
+   "transcription": "Coucou, moi c'est Niha, ton avatar. On va bien s'amuser ensemble aujourd'hui, tu vas voir.",
+   "duree_s": 6.336
+  },
+  {
+   "id": "parole_bruit10",
+   "path": "data/lab/s56/non_texte/audio/parole_bruit10.wav",
+   "attendu": "une personne parle",
+   "transcription": "Coucou, moi c'est Niha, ton avatar. On va bien s'amuser ensemble aujourd'hui, tu vas voir.",
+   "duree_s": 6.336
+  },
+  {
+   "id": "parole_bruit5",
+   "path": "data/lab/s56/non_texte/audio/parole_bruit5.wav",
+   "attendu": "une personne parle",
+   "transcription": "Coucou, moi c'est Niha, ton avatar. On va bien s'amuser ensemble aujourd'hui, tu vas voir.",
+   "duree_s": 6.336
+  },
+  {
+   "id": "silence",
+   "path": "data/lab/s56/non_texte/audio/silence.wav",
+   "attendu": "du silence",
+   "duree_s": 3.0
+  },
+  {
+   "id": "bruit",
+   "path": "data/lab/s56/non_texte/audio/bruit.wav",
+   "attendu": "du bruit blanc",
+   "duree_s": 3.0
+  },
+  {
+   "id": "musique",
+   "path": "data/lab/s56/non_texte/audio/musique.wav",
+   "attendu": "de la musique",
+   "duree_s": 3.0
+  }
+ ],
+ "vad_attendu": {
+  "parole_propre": true,
+  "parole_bruit10": true,
+  "parole_bruit5": true,
+  "silence": false,
+  "bruit": false,
+  "musique": false
+ },
+ "parakeet_clips": [
+  "parole_propre",
+  "parole_bruit10",
+  "parole_bruit5"
+ ],
+ "note": "parole = voix réelle 01_jf_tebukuro.wav (transcription S54 connue) ; silence/bruit/musique synthétiques scellés."
+}
