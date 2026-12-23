@@ -220,7 +220,7 @@ main{max-width:980px;margin:0 auto;padding:26px 18px 60px}h1{font-size:23px;marg
 #fusion{display:none}.ok{color:var(--accent)}.bad{color:var(--bad)}a{color:var(--accent)}code{color:#c6d4e6}
 </style></head><body><main>
 <h1>Numenia <span>S40</span> — un seul cerveau</h1>
-<div class="sub">Transformeur causal local, identité gravée dans les poids, loi 9 native, fusion sous verdict. <a href="/brainmap">Ouvrir la carte /brainmap</a></div>
+<div class="sub">Transformeur causal local, identité gravée dans les poids, loi 9 native, fusion sous verdict. <a href="/brainmap">Ouvrir la carte /brainmap</a> · <a href="/egalite">Tableau de vérité /egalite (S60)</a></div>
 <div class="panel"><div id="log"></div>
 <div class="row"><input id="q" type="text" autocomplete="off" placeholder="parle à Numenia…"><button id="send">Envoyer</button></div>
 <div class="muted" style="margin-top:8px">Session directe : production. Pour apprendre un fait, ouvre une session sandbox et dis par exemple « mon nom de code est Zephyr ».</div></div>
@@ -1368,6 +1368,16 @@ def s56_status_page():
         return Response(render_status(), mimetype="text/html; charset=utf-8")
     except Exception as error:  # noqa: BLE001 - la page doit rester lisible
         body = f"<h1>S56 status indisponible</h1><pre>{type(error).__name__}: {error}</pre>"
+        return Response(body, status=503, mimetype="text/html; charset=utf-8")
+
+
+@APP.get("/egalite")
+def s60_egalite_page():
+    try:
+        from s60_status import render_status
+        return Response(render_status(), mimetype="text/html; charset=utf-8")
+    except Exception as error:  # noqa: BLE001 - la page doit rester lisible
+        body = f"<h1>S60 egalite indisponible</h1><pre>{type(error).__name__}: {error}</pre>"
         return Response(body, status=503, mimetype="text/html; charset=utf-8")
 
 

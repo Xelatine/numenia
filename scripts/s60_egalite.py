@@ -2090,6 +2090,8 @@ def _organe_detail(cle: str, res: dict) -> list[dict]:
 
 
 def _causes(cle: str, ligne: dict, res: dict, det: list[dict]) -> str:
+    if ligne.get("verdict") == "🟢":
+        return ""
     taches = res.get("taches", {})
     if cle == "texte":
         t = taches.get("texte", {})
@@ -2194,46 +2196,57 @@ def _fiches(egal: dict, res: dict, ch: dict) -> list[dict]:
                 cause_s = f"le meilleur organe texte est a {l['ratio_pct']} % de l'enseignant ; ecart de taille/quantification Q4_K_M et de pre-traitement du prompt" if l["ratio_pct"] is not None else "enseignant non mesurable"
                 action = "S61 : comparer le poids d'origine (non quantifie ou Q5/Q6) de l'organe le plus proche, verifier le prompt, puis distillation ciblee si l'ecart persiste"
                 cout = "faible (0,5 j, quantification/prompt) a moyen (2-3 j, distillation ciblee)"
+                pistes = "quantification Q4_K_M (tester Q5/Q6) ; pre-traitement prompt/max_tokens 128 ; greffe incomplete (distillation ciblee S61)"
             elif cle == "audio":
                 cause_s = "organe 0,6 Md vs enseignant 1,7 Md ; bruit ajoute et normalisation 16 kHz/padding"
                 action = "S61 : tester un organe STT plus grand (qwen3-asr-0.6b non executable : corriger la greffe transformers) et un pre-traitement anti-bruit"
                 cout = "moyen (1-2 j, greffe/pre-traitement)"
+                pistes = "quantification du STT ; pre-traitement anti-bruit/16 kHz ; greffe incomplete (qwen3-asr-0.6b non executable, organe 0,6 Md)"
             elif cle == "profondeur":
                 cause_s = "enseignant non executable hors ligne (code custom UniDepth/MASt3R/VGGT absent, config sans model_type) ; aucun score enseignant"
                 action = "S61 : fournir le code de configuration local (sans installation reseau) ou declarer un enseignant de profondeur executable, puis rejouer les 10 scenes scellees ; d'ici la publier l'AbsRel de l'organe seul"
                 cout = "moyen (1 jour d'integration locale) a eleve (re-distillation profondeur)"
+                pistes = "quantification (sans objet, enseignant non execute) ; pre-traitement GT profondeur inverse/alignement d'echelle (deja applique) ; greffe incomplete (code modele enseignant absent, aucun enseignant executable)"
             elif cle == "segmentation":
                 cause_s = "aucun enseignant segmentation declare au catalogue ; reference frere sam2.1-small vs large"
                 action = "S61 : declarer un enseignant de segmentation (ou acter que la competence est sans maître) ; comparer sam2.1-small au grand modele frere"
                 cout = "faible (0,5 j, declaration) a moyen (evaluer un enseignant)"
+                pistes = "quantification (sans objet) ; pre-traitement point/masque 16x16 (deja aligne) ; greffe incomplete (aucun enseignant declare)"
             elif cle == "embedding":
                 cause_s = "aucun enseignant embedding/vecteurs declare au catalogue ; organe texte seul, frere dinov2-base pour l'image"
                 action = "S61 : declarer un enseignant d'embedding ou acter la competence sans maître ; verifier recall@3 et un jeu d'images plus dur"
                 cout = "faible (0,5 j, declaration) a moyen (1 j, jeu enrichi)"
+                pistes = "quantification (sans objet) ; pre-traitement normalisation/recall@k ; greffe incomplete (aucun enseignant declare)"
             else:
                 cause_s = "aucun organe VLM greffe dans les 26 actifs S54 ; aucun enseignant VLM declare"
                 action = "S61 : decider de la greffe VLM (qwen3-vl-8b / minicpm-v-4 non executes) ou acter l'absence ; pas de test VLM possible sans organe"
                 cout = "eleve (greffe VLM, 1-3 j)"
-            fiche = {"cible": f"compétence {l['domaine']}", "cle": cle, "type": "competence", "verdict": l["verdict"], "ratio_pct": l["ratio_pct"], "ecart_pct": l["ecart_pct"], "cause_suspectee": cause_s, "action_proposee": action, "cout_estime": cout, "detail": cause}
+                pistes = "quantification (sans objet) ; pre-traitement (sans objet) ; greffe incomplete (organe et enseignant VLM absents)"
+            fiche = {"cible": f"compétence {l['domaine']}", "cle": cle, "type": "competence", "verdict": l["verdict"], "ratio_pct": l["ratio_pct"], "ecart_pct": l["ecart_pct"], "cause_suspectee": cause_s, "action_proposee": action, "cout_estime": cout, "pistes": pistes, "detail": cause}
             fiches.append(fiche)
-            for d in egal["details_par_organe"]:
-                if d["verdict"] in ("🟡", "🔴") and d["competence"].lower().startswith(l["domaine"].split(" (")[0].lower()[:4]):
-                    if cle == "texte":
-                        sous = f"organe {d['organe']} : {d['ratio_pct']} % de l'enseignant ({fmt_score(d['score'])} contre {fmt_score(d['score_enseignant'])}, ecart {round(100 - d['ratio_pct'], 1)} %)"
-                        c2 = "ecart de reponse sur question(s) ou sortie tronquee ; poids Q4_K_M ; ecart de taille avec l'enseignant 14B"
-                        a2 = "S61 : verifier le prompt et les sorties tronquees, comparer un poids moins quantifie, puis distillation ciblee"
-                        k2 = "faible (0,5 j, prompt/quantification) a moyen (2-3 j, distillation ciblee)"
-                    elif cle == "audio":
-                        sous = f"organe {d['organe']} : {d['ratio_pct']} % de l'enseignant (WER {fmt_score(d['score'])} contre {fmt_score(d['score_enseignant'])})"
-                        c2 = "organe 0,6 Md vs enseignant 1,7 Md ; bruit et normalisation 16 kHz"
-                        a2 = "S61 : tester un STT plus grand ou un pre-traitement anti-bruit"
-                        k2 = "moyen (1-2 j)"
-                    else:
-                        continue
-                    fiches.append({"cible": sous, "cle": cle, "type": "organe", "organe": d["organe"], "verdict": d["verdict"], "ratio_pct": d["ratio_pct"], "ecart_pct": round(100 - d["ratio_pct"], 1) if d["ratio_pct"] is not None else None, "cause_suspectee": c2, "action_proposee": a2, "cout_estime": k2, "detail": ""})
+    for d in egal["details_par_organe"]:
+        if d.get("score_enseignant") is None or d["verdict"] not in ("🟡", "🔴"):
+            continue
+        if d["competence"].startswith("Texte"):
+            sous = f"organe {d['organe']} : {d['ratio_pct']} % de l'enseignant ({fmt_score(d['score'])} contre {fmt_score(d['score_enseignant'])}, ecart {round(100 - d['ratio_pct'], 1)} %)"
+            c2 = "ecart de reponse sur question(s) ou sortie tronquee ; poids Q4_K_M ; ecart de taille avec l'enseignant 14B"
+            a2 = "S61 : verifier le prompt et les sorties tronquees, comparer un poids moins quantifie, puis distillation ciblee"
+            k2 = "faible (0,5 j, prompt/quantification) a moyen (2-3 j, distillation ciblee)"
+            p2 = "quantification Q4_K_M (tester Q5/Q6) ; pre-traitement prompt unique, max_tokens 128 (raisonnement coupe) ; greffe incomplete (4-9B contre 14B, distillation ciblee)"
+            cle = "texte"
+        elif d["competence"].startswith("Audio"):
+            sous = f"organe {d['organe']} : {d['ratio_pct']} % de l'enseignant (WER {fmt_score(d['score'])} contre {fmt_score(d['score_enseignant'])})"
+            c2 = "organe 0,6 Md vs enseignant 1,7 Md ; bruit et normalisation 16 kHz"
+            a2 = "S61 : tester un STT plus grand ou un pre-traitement anti-bruit"
+            k2 = "moyen (1-2 j)"
+            p2 = "quantification du STT ; pre-traitement anti-bruit/16 kHz ; greffe incomplete (0,6 Md contre 1,7 Md)"
+            cle = "audio"
+        else:
+            continue
+        fiches.append({"cible": sous, "cle": cle, "type": "organe", "organe": d["organe"], "verdict": d["verdict"], "ratio_pct": d["ratio_pct"], "ecart_pct": round(100 - d["ratio_pct"], 1) if d["ratio_pct"] is not None else None, "cause_suspectee": c2, "action_proposee": a2, "cout_estime": k2, "pistes": p2, "detail": ""})
     gate_chantier = ch.get("chantier_gate")
     if gate_chantier:
-        fiches.append({"cible": "gate S56 (chaine complete)", "cle": "gate", "type": "gate", "verdict": "🔴", "ratio_pct": None, "ecart_pct": None, "cause_suspectee": gate_chantier["cause_suspectee"], "action_proposee": gate_chantier["action_proposee"], "cout_estime": gate_chantier["cout_estime"], "detail": "cibles : " + ", ".join(gate_chantier["cibles"])})
+        fiches.append({"cible": "gate S56 (chaine complete)", "cle": "gate", "type": "gate", "verdict": "🔴", "ratio_pct": None, "ecart_pct": None, "cause_suspectee": gate_chantier["cause_suspectee"], "action_proposee": gate_chantier["action_proposee"], "cout_estime": gate_chantier["cout_estime"], "pistes": "quantification (sans objet) ; pre-traitement du routage (features S55 inadaptees aux questions ouvertes, seuil 0,7772) ; greffe incomplete du gate (pas de feature de type de question ouverte)", "detail": "cibles : " + ", ".join(gate_chantier["cibles"])})
     return fiches
 
 
@@ -2279,19 +2292,20 @@ def _table_details(egal: dict) -> str:
         ens = f"{d['enseignant']} : {_cell_score(d['score_enseignant'], 'bas' if d['competence'].startswith(('Audio', 'Profondeur')) else 'haut')}" if d["enseignant"] else "aucun"
         score = _cell_score(d["score"], "bas" if d["competence"].startswith(("Audio", "Profondeur")) else "haut")
         ratio = f"{d['ratio_pct']}" if d["ratio_pct"] is not None else "n/d"
-        ecart = f"{round(100 - d['ratio_pct'], 1)} %" if d["ratio_pct"] is not None else "n/d"
+        ecart = f"{round(100 - d['ratio_pct'], 1)} %" if (d["ratio_pct"] is not None and d["ratio_pct"] < 95) else ("—" if d["ratio_pct"] is not None else "n/d")
         out.append(f"| {d['organe']} | {d['competence']} | {ens} | {score} | {ratio} | {d['verdict']} | {ecart} |")
     return "\n".join(out)
 
 
 def _table_fiches(fiches: list[dict]) -> str:
-    out = ["| Cible | Verdict | Ratio % | Cause suspectée | Action proposée | Coût estimé |", "|---|---|---|---|---|---|"]
+    out = ["| Cible | Verdict | Ratio % | Cause suspectée | Action proposée | Coût estimé | Trois pistes |", "|---|---|---|---|---|---|---|"]
     for f in fiches:
         ratio = f"{f['ratio_pct']}" if f.get("ratio_pct") is not None else "n/d"
         cause = (f["cause_suspectee"] or "").replace("|", "/")
         action = (f["action_proposee"] or "").replace("|", "/")
         cout = (f["cout_estime"] or "").replace("|", "/")
-        out.append(f"| {f['cible']} | {f['verdict']} | {ratio} | {cause} | {action} | {cout} |")
+        pistes = (f.get("pistes") or "").replace("|", "/")
+        out.append(f"| {f['cible']} | {f['verdict']} | {ratio} | {cause} | {action} | {cout} | {pistes} |")
     return "\n".join(out)
 
 
@@ -2329,7 +2343,9 @@ def _table_chaine(egal: dict, res: dict, ch: dict) -> str:
         verdict_gate = l["chaine"].get("verdict_gate") or "—"
         if cle == "texte":
             g = l["chaine"].get("gate") or {}
-            verdict_gate += f" (appels {g.get('n_appels', '—')}/8, organes {g.get('organes_choisis')})"
+            choisis = g.get("organes_choisis") or {}
+            organes_txt = ", ".join(f"{k} ×{v}" for k, v in choisis.items()) or "aucun"
+            verdict_gate += f" (appels {g.get('n_appels', '—')}/8 ; {organes_txt})"
         out.append(f"| {l['domaine']} | {ens_cell} | {org_cell} | {ch_cell} | {verdict_gate} |")
     return "\n".join(out)
 
@@ -2342,10 +2358,12 @@ def _table_limites(egal: dict, res: dict) -> str:
     out.append("| Appariement texte : un seul enseignant de référence | `s50/hermes-4-14b` (rôle ENSEIGNANT, 14B, poids Q4_K_M hash vérifiés) ; `s50/qwen3-30b-a3b` (17,7 Go) n'a pas été retenu après probe (21,8 Go de mémoire de travail, pagination sur 32 Go). Aucun lien de distillation n'est archivé : l'appariement par domaine est déclaré avant mesure. |")
     out.append("| Audio : un seul clip source décliné en 4 variantes | transcript de référence connu seulement pour `01_jf_tebukuro` (6,3 s) ; propre + bruit blanc 15/10/5 dB. Mesure la fidélité et la robustesse au bruit, pas la généralisation à d'autres voix. |")
     out.append("| Jeu texte : 8 questions ouvertes | 8 questions (français 2, maths 2, histoire 1, géographie 1, sciences 2), notation binaire par regex scellée ; petit nombre, ne mesure pas la qualité rédactionnelle. Pas de QCM, pas de LLM juge. |")
-    out.append("| Profondeur : 10 scènes du split test S48 | scènes réutilisées telles quelles (copie hashée) ; AbsRel après alignement d'échelle médian sur grille 45×60, pas une métrique métrique absolue. |")
+    out.append("| Profondeur : 10 scènes du split test S48 | scènes réutilisées telles quelles (copie hashée) ; le .npy scellé est la profondeur métrique brute, le modèle sort une carte de proximité : le GT est transformé en profondeur inverse (1/max(gt, 0,2), proche = grand, convention Depth Anything V2 et juge S48) puis AbsRel après alignement d'échelle médian sur grille 45×60 ; ce n'est pas une profondeur métrique absolue. |")
     out.append("| Latence et mémoire | latence = durée worker (chargement + calcul) par item ; mémoire = pic RSS du processus worker. Le chargement d'un modèle est recompté à chaque appel worker isolé ; ce n'est pas une mesure de production à chaud. |")
     out.append("| 26 organes actifs, 6 compétences | les organes hors périmètre (code, sécurité, détection, image.texte, audio.vad, audio.texte) ne sont pas mesurés ici ; voir `appariement.json`. |")
     out.append("| Quantification | enseignants et organes texte sont en GGUF Q4_K_M (poids d'origine du catalogue) ; l'effet de quantification n'est pas isolé. |")
+    out.append("| Conditions texte : mode chat unique, 128 jetons | le jeu scellé fixe le prompt unique, le mode chat, la température 0 et max_tokens 128 ; 5 organes texte ont un mode completion dans leur spec S54 et ont été appelés en mode chat pour l'égalité des conditions. Les sorties de raisonnement (qwen3-8b, qwen3.5) sont comptées telles quelles dans la limite de 128 jetons ; les sorties tronquées sont publiées. |")
+    out.append("| Audio : enseignant sans contexte ni langue | qwen3-asr-1.7b reçoit le même clip seul que l'organe (aucun texte de contexte, aucune indication de langue) ; en production un contexte peut améliorer l'enseignant. Le clip source unique décliné en 4 variantes reste une limite de généralisation. |")
     return "\n".join(out)
 
 
@@ -2365,7 +2383,8 @@ def generer_egalite_md(egal: dict, res: dict, ch: dict, fiches: list[dict]) -> s
         "- Verdict : 🟢 ≥ 95 % · 🟡 85–95 % · 🔴 < 85 %.",
         "- Sous 95 %, l'écart exact est publié, avec trois pistes (quantification, pré-traitement, greffe incomplète) dans les fiches chantier.",
         "- Aucune retouche du jeu : l'enseignant et l'élève passent le même test scellé, quelle que soit l'issue.",
-        "- La colonne « Organe seul (score) » retient le **meilleur organe mesuré** pour la compétence (N8); le détail par organe donne tous les ratios, y compris l'organe par défaut de la route S54.",
+        "- La colonne « Organe seul (score) » retient le **meilleur organe mesuré** pour la compétence ; le détail par organe donne tous les ratios, y compris l'organe par défaut de la route S54.",
+        "- Pour le texte, les 11 organes et l'enseignant reçoivent le même prompt unique en mode chat, température 0, max_tokens 128 (le jeu scellé le fixe) ; les sorties de raisonnement sont comptées telles quelles.",
         "",
         "## Tableau de vérité — une ligne par compétence",
         "",
@@ -2403,14 +2422,15 @@ def generer_egalite_md(egal: dict, res: dict, ch: dict, fiches: list[dict]) -> s
         for f in fiches:
             if f["type"] == "competence":
                 lignes += [
-                    f"### Fiche chantier — {f['cible']} ({f['verdict']}, ratio {f['ratio_pct'] if f['ratio_pct'] is not None else 'n/d'} %)",
+                    f"### Fiche chantier — {f['cible']} ({f['verdict']}, ratio {str(f['ratio_pct']) + ' %' if f['ratio_pct'] is not None else 'n/d'})",
                     f"- Cause suspectée : {f['cause_suspectee']}",
                     f"- Action proposée : {f['action_proposee']}",
                     f"- Coût estimé : {f['cout_estime']}",
+                    f"- Trois pistes : {f.get('pistes')}",
                     f"- Mesure publiée : {f['detail']}",
                     "",
                 ]
-        lignes.append("Les fiches organe par organe sont dans le tableau ci-dessus et dans `data/lab/s60/rapport.md`.")
+        lignes.append(f"Toutes les fiches ({len(fiches)} : compétences, organes sous 95 % face à un enseignant mesuré, gate) sont dans le tableau ci-dessus ; les fiches compétence détaillées suivent.")
     else:
         lignes.append("Aucun échec : aucune fiche chantier ouverte.")
     lignes += [
@@ -2457,8 +2477,10 @@ def generer_rapport_md(egal: dict, res: dict, ch: dict, fiches: list[dict], seal
         _table_lignes(egal),
         "",
         f"Bilan : **{egal['n_egales']} compétences égales** (🟢 ≥ 95 %), **{egal['n_retard']} en retard documenté** (🟡/🔴 ou non mesurable). "
-        f"Le meilleur organe est publié par compétence ; le détail par organe donne les {sum(1 for d in egal['details_par_organe'] if d['score'] is not None)} organes mesurés, "
-        f"dont {sum(1 for d in egal['details_par_organe'] if d['verdict'] != '🟢')} sous 95 %.",
+        f"Le meilleur organe est publié par compétence ; le détail par organe donne les {sum(1 for d in egal['details_par_organe'] if d['score'] is not None)} organes mesurés : "
+        f"{sum(1 for d in egal['details_par_organe'] if d['score'] is not None and d.get('score_enseignant') is not None)} face à un enseignant mesuré "
+        f"(dont {sum(1 for d in egal['details_par_organe'] if d.get('score_enseignant') is not None and d['verdict'] != '🟢')} sous 95 %, publiés en fiches) et "
+        f"{sum(1 for d in egal['details_par_organe'] if d.get('score_enseignant') is None)} sans enseignant mesurable (n/d publié).",
         "",
         "### Enseignants appariés (déclarés avant toute exécution, `appariement.json`)",
         "",
@@ -2479,7 +2501,7 @@ def generer_rapport_md(egal: dict, res: dict, ch: dict, fiches: list[dict], seal
         "|---|---|---|---|---|",
         f"| Texte | questions ouvertes, grille regex scellée, prompt unique, chat, T=0, max_tokens {MAX_TOKENS_TEXTE} | 8 questions (français 2, maths 2, histoire 1, géographie 1, sciences 2) | taux de bonnes réponses | `{seal['fichiers_scelles']['texte.json']['sha256'][:16]}…` |",
         f"| Audio | 1 clip source décliné en 4 (propre + bruit blanc 15/10/5 dB), 16 kHz | 4 clips | WER (principal), CER | `{seal['fichiers_scelles']['audio.json']['sha256'][:16]}…` |",
-        f"| Profondeur | 10 scènes S48 (image + GT .npy) copiées telles quelles | 10 scènes | AbsRel après alignement d'échelle médian, grille 45×60 | `{seal['fichiers_scelles']['profondeur.json']['sha256'][:16]}…` |",
+        f"| Profondeur | 10 scènes S48 (image + GT .npy) copiées telles quelles | 10 scènes | AbsRel après alignement d'échelle médian, grille 45×60, GT en profondeur inverse (convention S48) | `{seal['fichiers_scelles']['profondeur.json']['sha256'][:16]}…` |",
         f"| Segmentation | 8 images neuves (seeds 6101–6108), point donné, masque GT 16×16 | 8 images | IoU moyen 16×16 | `{seal['fichiers_scelles']['segmentation.json']['sha256'][:16]}…` |",
         f"| Embedding texte | 24 phrases neuves, 8 thèmes × 3 | 24 textes | recall@1, recall@3 | `{seal['fichiers_scelles']['embedding.json']['sha256'][:16]}…` |",
         f"| Embedding image | 16 images neuves (8 paires objet décalé) | 16 images | recall@1 symétrique | `{seal['fichiers_scelles']['embedding.json']['sha256'][:16]}…` |",
@@ -2558,8 +2580,8 @@ def generer_rapport_md(egal: dict, res: dict, ch: dict, fiches: list[dict], seal
                 f"- Cause suspectée : {f['cause_suspectee']}",
                 f"- Action proposée : {f['action_proposee']}",
                 f"- Coût estimé : {f['cout_estime']}",
+                f"- Trois pistes : {f.get('pistes')}",
                 f"- Mesure publiée : {f['detail']}",
-                "- Trois pistes : (1) quantification — poids Q4_K_M, tester un poids d'origine ou Q5/Q6 ; (2) pré-traitement — prompt/normalisation, 16 kHz/padding, alignement d'échelle ; (3) greffe incomplète — code/architecture manquants ou organe sous-dimensionné, distillation ciblée S61.",
                 "",
             ]
     else:

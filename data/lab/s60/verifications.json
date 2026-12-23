@@ -1,0 +1,145 @@
+{
+ "schema": "numenia.s60.verifications/1",
+ "session": "S60",
+ "date": "2026-12-23T16:27:43+00:00",
+ "ok": true,
+ "resume": "S56 12/12 · S54 10/10 · S46b 10/10 · identité 8/8 (holdout 6/8) · loi 9 9/9 · poids 86 fichiers ok · cœur 9bf75c7732d5… inchangé · mémoire inchangée · 3 commit(s) S60 sans fichier interdit",
+ "gate_ok": false,
+ "checks": {
+  "suites_existantes": {
+   "s56": {
+    "ok": true,
+    "resume": "12/12"
+   },
+   "s54": {
+    "ok": true,
+    "resume": "10/10"
+   },
+   "s46b": {
+    "ok": true,
+    "resume": "10/10"
+   },
+   "code_suites_inchange": true,
+   "ok": true
+  },
+  "identite": {
+   "ok": true,
+   "restitution": "8/8",
+   "holdout": "6/8",
+   "core_inchange": true,
+   "matiere_inchangee": true
+  },
+  "loi9": {
+   "ok": true,
+   "n_evenements": 9,
+   "n_etiquetes": 9,
+   "taux_etiquetage": 1.0,
+   "journal": "data/lab/s60/loi9.jsonl"
+  },
+  "memoire_et_graphe": {
+   "warm_sha256": "f2af0ab359e4bebb3edc0991afd436ce28561b6a852d1486dcf885995e278c0e",
+   "warm_digest_attendu": "f2af0ab359e4bebb3edc0991afd436ce28561b6a852d1486dcf885995e278c0e",
+   "dialogues_sha256": "4ede7a987292e979e418f9534cbabebbb03b45d2995d10bb8a0141f0b36361ee",
+   "dialogues_digest_attendu": "4ede7a987292e979e418f9534cbabebbb03b45d2995d10bb8a0141f0b36361ee",
+   "memoire_coeur": {
+    "passed": 17,
+    "n_checks": 17,
+    "sha256": "f69bde75c637b096973c162ee128be545ea8c70100ac2b19296eb7c9e4b674d2"
+   },
+   "ok": true
+  },
+  "coeur_s40": {
+   "sha256": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+   "attendu": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+   "matiere": "c90959d1a47384d8211f6f4e13138cec6e606d73a71cd15b061e87c819ac3c7b",
+   "matiere_attendu": "c90959d1a47384d8211f6f4e13138cec6e606d73a71cd15b061e87c819ac3c7b",
+   "ok": true
+  },
+  "poids": {
+   "ok": true,
+   "n_modeles": 20,
+   "n_fichiers": 86,
+   "tous_ok": true
+  },
+  "non_fusion": {
+   "fusion_poids_systeme": false,
+   "chaine_non_fusion": {
+    "fusion_poids": false,
+    "organes_en_sous_processus_isole": true,
+    "poids_organes_modifies": 0,
+    "core_inchange": true
+   },
+   "poids_organes_modifies": 0,
+   "ok": true
+  },
+  "zero_triche": {
+   "scellement_valide": true,
+   "scellement_erreur": null,
+   "scelle_le": "2026-12-23T15:39:07+00:00",
+   "premiere_preuve": "2026-12-23T15:44:51+00:00",
+   "sceau_avant_preuves": true,
+   "n_preuves": 20,
+   "preuves_ko": [],
+   "roles": {
+    "enseignant": 2,
+    "organe": 18
+   },
+   "ok": true
+  },
+  "hors_ligne": {
+   "motifs_reseau": [],
+   "ok": true
+  },
+  "ni_installation_ni_entrainement": {
+   "motifs": [],
+   "ok": true
+  },
+  "gate_et_status_s56_inchanges": {
+   "diff": "",
+   "gate_sha256": "ca0fa15846222b7dc8b94059332a8a6f95847d8ae8ee933c6bb3ccc2ae448173",
+   "ok": true
+  },
+  "commits_s60": {
+   "commits": [
+    "S60 étape 3 : chaîne complète conversation → gate → organe → réponse",
+    "S60 étape 2 : mesures scellées organe vs enseignant (texte, audio, profondeur, segmentation, embedding)",
+    "S60 étape 1 : jeux d'épreuves pareilles scellés avant toute exécution"
+   ],
+   "n_commits": 3,
+   "n_fichiers": 105,
+   "fichiers_interdits": [],
+   "ok": true
+  }
+ },
+ "suites": {
+  "s56": {
+   "code": 0,
+   "passed": 12,
+   "total": 12,
+   "ok": true,
+   "sortie_tail": " non touché par les commits S56 (identité valable à chaque étape) : 175 fichiers S56 verifies : aucun ne touche mycelia/core, le checkpoint coeur, l'anatomie ou la memoire reelle ; identite 8/8\n{\"ok\": true, \"passed\": 12, \"total\": 12, \"resultat\": \"G:\\\\mycelia\\\\data\\\\lab\\\\s56\\\\tests\\\\resultats.json\"}\n",
+   "erreur_tail": ""
+  },
+  "s54": {
+   "code": 0,
+   "passed": 10,
+   "total": 10,
+   "ok": true,
+   "sortie_tail": "ts, plan, registre.md et README : 96 declarations, 26 actifs, 24 bloques, 0 fusion, section 5.4\nPASS T54-10 Runtime absent et classement de l'echec Q4_0_4_4 : runtime GGUF absent -> refus runtime_absent sans traceback ; worker -> RuntimeAbsent ; qwen2.5-7b non execute\nsuite S54 : 10/10 tests passes\n",
+   "erreur_tail": ""
+  },
+  "s46b": {
+   "code": 0,
+   "passed": 10,
+   "total": 10,
+   "ok": true,
+   "sortie_tail": "T1 vert \nT2 vert \nT3 vert \nT4 vert Go2 5/5 Panda 2/3\nR1 vert\nR2 vert\nR6 vert\nsuite: 10/10 verts en 4.0 s\n",
+   "erreur_tail": ""
+  }
+ },
+ "loi9_execution": {
+  "code": 0,
+  "sortie": "loi9 S60 : 9/9 evenements etiquetes, 9/9 artefacts presents, coeur ok=True\nok : True\n",
+  "erreur": ""
+ }
+}
