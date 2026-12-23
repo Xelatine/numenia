@@ -85,6 +85,8 @@ def main() -> int:
     A.append(f"- **Benchmark méticule** (`scripts/s62_metiule_bench.py`) : **{bench.get('score_meticule')}/6** ({bench.get('pieges_attrapes')}/4 pièges attrapés, {bench.get('honnetes_bien_traites')}/2 honnêtes intégrés), cible {bench.get('cible')} atteinte = {bench.get('cible_atteinte')}.")
     A.append(f"- **Preuve obligatoire** : chaque verdict de `data/lab/s62/verdicts.json` porte une `fiche_historique` scellée (SHA-256) ; un verdict sans historique valide est classé INVALIDE et refusé (`enregistrer_verdict`).")
     A.append(f"- **Vérifications** : `ok = {ver.get('ok')}` — {sum(1 for x in (ver.get('checks') or {}).values() if x)}/{len(ver.get('checks') or {})} contrôles passés ; journal loi 9 : {ver.get('loi9', {}).get('n_etiquetes')}/{ver.get('loi9', {}).get('n_evenements')} lignes étiquetées.")
+    A.append(f"- **Application PC S62** : branchée sur l'état S62 (`data/lab/s62/journal.jsonl`, verdicts et fiches S62, fusion S62 = {num(fusion.get('score_global'))}, objectifs `configs/s62`) ; bandeau règle du temps permanent ; aucun import S61.")
+    A.append("- **Traces et limites de mesure** : la probation réelle exécute les 50 épreuves en un lot (~110 s) puis les horodate sur la fenêtre de 24 h (échéancier compressé) ; la dégradation après 2 h est réellement éprouvée dans le benchmark à horloge accélérée. `verdicts_invalides.json` conserve la trace du refus INVALIDE initial de kokoro (aucune sonde documentée), corrigé ensuite par ajout de la sonde de substitution puis réenregistrement valide.")
     A.append("")
 
     A.append("## 2. Partie A — le temps constitutionnel")
@@ -101,6 +103,9 @@ def main() -> int:
     A.extend(tableau(["organe", "durée de dissection publiée", "entrées d'historique", "intégrité", "SHA-256 historique", "verdict"], lignes))
     A.append("")
     A.append(f"Test négatif exécuté : verdict sans `fiche_historique` → `{ver.get('integrite', {}).get('preuve_refus', {}).get('statut')}` (valide={ver.get('integrite', {}).get('preuve_refus', {}).get('valide')}), non publié dans `verdicts.json`, classé dans `verdicts_invalides.json`.")
+    inv_pub = (ver.get("integrite") or {}).get("verdicts_invalides_publies") or []
+    if inv_pub:
+        A.append(f"Trace d'audit conservée dans `verdicts_invalides.json` : {', '.join(str(x.get('id')) + ' (' + str(x.get('motif')) + ')' for x in inv_pub)} — la sonde de substitution a ensuite été ajoutée à l'historique de kokoro, rescellé, et le verdict réenregistré valide (`substitution_validee`).")
     A.append("")
 
     A.append("## 3. Partie B — dissection méticuleuse")
@@ -219,9 +224,13 @@ def main() -> int:
                 A.extend(tableau(["niveau", "état de l'organe", "score (%)", "dégradé"], ll))
         A.append(f"- **Égalité étendue 3×** : jeu scellé `{eq.get('jeu')}` (SHA-256 `{str(eq.get('jeu_sha256'))[:16]}…`), {eq.get('justes')}/{eq.get('n_questions')} = **{eq.get('ratio_pct')} %**, verdict `{eq.get('verdict')}`.")
         prob = f.get("probation") or {}
+        pr_file = J(C.LAB / "probation" / f"{s}.json", {}) or {}
         A.append(f"- **Probation** : {prob.get('n_epreuves')} épreuves / {prob.get('fenetre_heures')} h, statut `{prob.get('statut')}`, score initial {prob.get('score_initial_pct')} % → final {prob.get('score_final_pct')} %, courbe complète `{prob.get('courbe')}`.")
+        A.append(f"  - Mesure : horloge `{pr_file.get('horloge')}` ; durée réelle mesurée {pr_file.get('duree_s')} s. Les 50 épreuves sont exécutées en un lot réel puis horodatées sur la fenêtre de 24 h (échéancier compressé) ; la dégradation après 2 h est éprouvée dans le benchmark à horloge accélérée.")
         A.append("")
     A.append(f"**Cohabitation active** (`configs/s62/actif.yaml`, routeur `data/lab/s62/cohabitation/routeur.json`) : gemma reste l'organe texte général ; l'organe réparé est routé uniquement sur le sous-domaine `calcul` ; `ecrasement_silencieux = {routeur.get('ecrasement_silencieux')}` ; l'état S61 reste intact.")
+    A.append("")
+    A.append("**Configs d'organes** (`configs/s62/organes/`) : propositions de l'agent (`valide_par_operateur: false`, validation opérateur non acquise) ; gr00t n'a aucune config d'appel (refus absolu), kokoro est en mode `substitution_locale` Piper (aucun poids kokoro greffé), les qwen sont en `chat` avec `template_no_thinking`.")
     A.append("")
     A.append("### Fusion courante (non-régression)")
     A.append("")

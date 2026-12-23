@@ -1,7 +1,7 @@
 {
  "schema": "numenia.s62.verifications/1",
  "session": "S62",
- "date": "2026-12-23T23:19:17+00:00",
+ "date": "2026-12-23T23:33:45+00:00",
  "ok": true,
  "checks": {
   "suites_s56_12_12": true,
@@ -19,9 +19,9 @@
   "probation_50_epreuves_24h": true,
   "bench_6_sur_6_quatre_pieges": true,
   "fusion_s62_non_regression_et_s61_intacte": true,
-  "configs_et_cohabitation_sans_ecrasement": true,
-  "app_quatre_ecrans_et_regle_du_temps": true,
-  "hors_ligne_et_aucun_timeout_global": true,
+  "configs_par_capacite_et_propositions_operateur": true,
+  "app_quatre_ecrans_branchee_s62_et_regle_du_temps": true,
+  "hors_ligne_aucun_timeout_global_et_flou_50_passes": true,
   "commits_s62": true,
   "soumission_qwen_traitee": true
  },
@@ -49,7 +49,7 @@
  "identite": {
   "schema": "numenia.s62.identite/1",
   "session": "S62",
-  "date": "2026-12-23T23:19:15+00:00",
+  "date": "2026-12-23T23:33:43+00:00",
   "core_file_sha256": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
   "core_inchange": true,
   "matiere_hash": "c90959d1a47384d8211f6f4e13138cec6e606d73a71cd15b061e87c819ac3c7b",
@@ -66,8 +66,8 @@
  },
  "loi9": {
   "ok": true,
-  "n_evenements": 21,
-  "n_etiquetes": 21,
+  "n_evenements": 23,
+  "n_etiquetes": 23,
   "taux_etiquetage": 1.0,
   "tous_etiquetes": true,
   "journal": "data/lab/s62/journal.jsonl",
@@ -354,8 +354,8 @@
   },
   "regle_du_temps": "un verdict rendu en 5 minutes est suspect — un verdict rendu après une nuit est normal",
   "horloge": "acceleree : 1 tick = 1 h simulee ; durees simulees et durees reelles publiees separement",
-  "duree_reelle_s": 3.5,
-  "duree_simulee_h": 75.358
+  "duree_reelle_s": 3.63,
+  "duree_simulee_h": 76.158
  },
  "fusion": {
   "ok": true,
@@ -478,7 +478,7 @@
     "fichier": "configs/s62/organes/s50__qwen3-8b.yaml",
     "preprocess": "template_no_thinking",
     "capacite": "texte.generer",
-    "reparation_retenue": "template_no_thinking"
+    "valide_par_operateur": false
    },
    "s52__qwen3.5-4b-abliterated": {
     "ok": true,
@@ -486,15 +486,23 @@
     "fichier": "configs/s62/organes/s52__qwen3.5-4b-abliterated.yaml",
     "preprocess": "template_no_thinking",
     "capacite": "texte.generer",
-    "reparation_retenue": "template_no_thinking"
+    "valide_par_operateur": false
    },
    "s50__kokoro-82m": {
     "ok": true,
     "statut": "substitution_validee",
     "fichier": "configs/s62/organes/s50__kokoro-82m.yaml",
-    "preprocess": "none",
-    "capacite": "audio.synthese",
-    "reparation_retenue": null
+    "mode": "substitution_locale",
+    "moteur": "piper_local",
+    "modele": null,
+    "valide_par_operateur": false
+   },
+   "s50__gr00t-n1.6-3b": {
+    "ok": true,
+    "statut": "refuse_licence_non_commerciale",
+    "fichier": "configs/s62/organes/s50__gr00t-n1.6-3b.yaml",
+    "appel": null,
+    "valide_par_operateur": false
    }
   },
   "actif_yaml": {
@@ -511,8 +519,7 @@
      "date": "2026-12-23T23:04:25+00:00"
     }
    }
-  },
-  "s61_actif_present": true
+  }
  },
  "app": {
   "ok": true,
@@ -520,7 +527,7 @@
    "organes": {
     "libelle": "ORGANES — fiches, verdicts d'égalité, greffe",
     "contient_mot": true,
-    "lignes": 8,
+    "lignes": 4,
     "boutons": 4,
     "boutons_attendus": true,
     "style_phosphore": true
@@ -528,7 +535,7 @@
    "objectifs": {
     "libelle": "OBJECTIFS — l'agent propose, l'opérateur valide",
     "contient_mot": true,
-    "lignes": 3,
+    "lignes": 0,
     "boutons": 5,
     "boutons_attendus": true,
     "style_phosphore": true
@@ -536,7 +543,7 @@
    "fusion": {
     "libelle": "FUSION — vérité du corps entier",
     "contient_mot": true,
-    "lignes": 10,
+    "lignes": 8,
     "boutons": 1,
     "boutons_attendus": true,
     "style_phosphore": true
@@ -544,17 +551,17 @@
    "journal": {
     "libelle": "JOURNAL — la vie de Numenia en continu (loi 9)",
     "contient_mot": true,
-    "lignes": 21,
+    "lignes": 23,
     "boutons": 1,
     "boutons_attendus": true,
     "style_phosphore": true
    }
   },
   "terminal_octets": {
-   "organes": 2151,
-   "objectifs": 587,
-   "fusion": 1302,
-   "journal": 4691
+   "organes": 1804,
+   "objectifs": 343,
+   "fusion": 1184,
+   "journal": 6652
   },
   "fenetre_tk": true,
   "erreur": null,
@@ -562,6 +569,9 @@
   "regle_du_temps": "un verdict rendu en 5 minutes est suspect — un verdict rendu après une nuit est normal",
   "bandeau_dans_ui": true,
   "regle_dans_journal": true,
+  "app_branchee_s62": true,
+  "app_sources_s62": true,
+  "app_donnees_s62": true,
   "style": "vert phosphore local PC (#020a04 / #39ff14), fenetre Tkinter native sans serveur web",
   "navigateur": false,
   "port": null
@@ -578,6 +588,7 @@
    "s62_fusion.py",
    "s62_reprise.py",
    "s62_metiule_bench.py",
+   "s62_planificateur.py",
    "numenia_loop_s62.py",
    "s62_verifs.py",
    "s62_rapport.py",
@@ -594,18 +605,25 @@
    "s62_reprise.py": true
   },
   "probation_50_epreuves_24h": true,
-  "modele_flou_plafond_50_passes_et_plan": true,
+  "modele_flou_50_passes_plan_test": true,
+  "preuve_modele_flou": {
+   "passes": 50,
+   "classe": "polyvalent hypothétique",
+   "plan_test": true
+  },
+  "app_sans_import_s61": true,
   "regle_du_temps": "un verdict rendu en 5 minutes est suspect — un verdict rendu après une nuit est normal"
  },
  "commits": {
   "ok": true,
   "commits_s62": [
+   "S62 cloture : boucle sans pression de duree, verifications 20/20, rapport final verifie (phrase finale exacte), journal loi 9 21/21",
    "S62 partie D : benchmark meticule 6 modeles, 4 pieges attrapes, cible 6/6 (moteur simule, horloge acceleree, degradation 2 h et courbe complete)",
    "S62 partie C : reprise des 2 qwen et refus S61 (portes sondees, cohabitation sans ecrasement, probation 50 epreuves sur 24 h, fusion 1.0, S61 intacte)",
    "S62 partie B : dissection meticuleuse (24 sondes, seuils reels, quantification par paliers, refus vers portes, reparation qwen mesuree)",
    "S62 partie A : le temps constitutionnel (regle affichee journal et app, fiche_historique obligatoire, verdicts sans historique refuses)"
   ],
-  "n_commits_s62": 4,
+  "n_commits_s62": 5,
   "fichiers_interdits": [],
   "suites_s61_et_coeur_inchanges": true,
   "diff_sensibles": "",

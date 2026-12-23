@@ -2,32 +2,11 @@ schema: numenia.s62.config.organe/1
 session: S62
 id: s50__kokoro-82m
 source_id: s50/kokoro-82m
-propose_par: 'agent S62 (meticule : dissection profonde, portes sondees, probation)'
+capacite: audio.synthese
 statut: substitution_validee
-valide_par_operateur: true
-date: '2026-12-23T23:08:38+00:00'
+valide_par_operateur: false
+date: '2026-12-23T23:29:39+00:00'
 fiche: data/lab/s62/organes/s50__kokoro-82m.json
-appel:
-  capacite: audio.synthese
-  modele_id: s50/kokoro-82m
-  modele: null
-  mode: chat
-  preprocess: none
-  max_tokens: 128
-  temperature: 0.0
-  seuil_gate: 0.95
-  quand_appeler: selon le routeur de cohabitation (sous-domaine calcul) ou la porte
-    de substitution ; jamais d'ecrasement silencieux
-budget:
-  poids_go: 0.36
-  pire_cas_mo: null
-  tient: null
-portes: {}
-ablation_courbe: null
-egalite_etendue: null
-cohabitation: null
-probation: {}
-reparation_retenue: null
 duree_dissection_s: 21.418
 fiche_historique_sha256: 794429017e47052e2d700c2bd45dde0688234c359c0df29a8280873d58b91043
 loi9:
@@ -35,3 +14,58 @@ loi9:
   session: S62
   label: config organe S62 s50__kokoro-82m
   origine: S62
+propose_par: agent S62 (refus technique transforme en porte de substitution locale)
+appel:
+  capacite: audio.synthese
+  mode: substitution_locale
+  moteur: piper_local
+  voix: data/lab/s31/voix/fr_FR-siwis-medium.onnx
+  modele: null
+  poids_originaires_greffes: false
+  quand_appeler: toute synthese vocale locale via la porte de substitution ; les poids
+    kokoro ne sont pas greffes
+portes:
+  substitution:
+    ok: true
+    preuve: 'refus technique transforme en porte : substitution locale validee'
+    voies:
+    - voie: 1
+      nom: runtime_natif
+      ok: false
+      detail: module kokoro absent, module misaki absent, aucun code d'inference kokoro
+        local ; aucun telechargement autorise
+    - voie: 2
+      nom: substitution_runtime_local
+      ok: true
+      detail: 'substitution validee : texte -> parole avec Piper local (data/lab/s31/voix/fr_FR-siwis-medium.onnx),
+        WAV 65580 octets en 1.713 s ; aller-retour voix -> texte Parakeet : « La réponse
+        est 12. »'
+    - voie: 3
+      nom: portage_leger
+      ok: false
+      detail: 'poids lisibles par torch (state_dict charge), mais la logique d''inference
+        kokoro (StyleTTS2 + phonemiseur misaki) est absente : portage leger non abouti,
+        bloquants listes'
+substitution:
+  substitut:
+    capacite: audio.synthese
+    substitut:
+      runtime: piper local (voix deja presente)
+      voix: data/lab/s31/voix/fr_FR-siwis-medium.onnx
+    test:
+      tts:
+        ok: true
+        fichier: data/lab/s62/substitution/kokoro_tts_piper.wav
+        octets: 65580
+        duree_s: 1.713
+        voix: data/lab/s31/voix/fr_FR-siwis-medium.onnx
+        moteur: piper local (voix deja presente, aucun telechargement)
+      stt_ok: true
+      stt_texte: La réponse est 12.
+      duree_s: 16.707
+    greffe_poids_originaires: false
+  voies_examinees: 3
+budget:
+  poids_go: 0.36
+  chargee: false
+  note: 'poids originaires non charges : substitution Piper locale deja presente'

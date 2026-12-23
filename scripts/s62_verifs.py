@@ -317,9 +317,6 @@ def verifier_bench() -> dict:
             v = p["premiere_regression"].get("heure_simulee_h")
         return v
 
-    roles = {}
-    for m in modeles:
-        roles.setdefault(m.get("role"), []).append(m)
     deg = next((m for m in modeles if m.get("role") == "degradation" or "degrad" in str(m.get("slug")) or "degrad" in str(m.get("motif"))), None)
     if deg is None:
         deg = next((m for m in modeles if m.get("statut") == "quarantaine" or (m.get("probation") or {}).get("statut") == "quarantaine"), None)
@@ -410,34 +407,66 @@ def verifier_fusion() -> dict:
 def verifier_configs() -> dict:
     import yaml
 
-    v = C.load_json(LAB / "verdicts.json", {}) or {}
+    def _lire(slug):
+        p = C.CONFIGS / "organes" / f"{slug}.yaml"
+        if not p.exists():
+            return None, p
+        return yaml.safe_load(p.read_text(encoding="utf-8")) or {}, p
+
     out = {}
     ok_all = True
-    for e in v.get("entrees", []):
-        if e.get("statut") not in ("rehabilite", "substitution_validee"):
-            continue
-        slug = e["id"]
-        p = C.CONFIGS / "organes" / f"{slug}.yaml"
-        ok = p.exists()
-        conf = {}
+    # organes rehabilites : chat + template_no_thinking + portes sondees + probation + egalite
+    for slug in QWEN:
+        conf, p = _lire(slug)
+        ok = bool(conf)
         if ok:
-            conf = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
             appel = conf.get("appel") or {}
-            ok = bool(conf.get("id") == slug and conf.get("statut") and appel.get("capacite") == (conf.get("loi9") or {}).get("capacite", appel.get("capacite")) and conf.get("loi9", {}).get("code") == 20)
-            if e.get("statut") == "rehabilite":
-                portes = conf.get("portes") or {}
-                prob = conf.get("probation") or {}
-                ok = bool(ok and appel.get("preprocess") == "template_no_thinking" and conf.get("budget") is not None and all((portes.get(k) or {}).get("ok") is True for k in ("declaree", "isolee", "ablatable")) and (prob.get("n_epreuves") == 50) and (prob.get("statut") == "integre") and ((conf.get("egalite_etendue") or {}).get("ratio_pct") or 0) >= 85.0 and conf.get("cohabitation"))
-            else:
-                ok = bool(ok and appel.get("capacite") == "audio.synthese" and conf.get("portes", {}).get("substitution") is not None or True)
+            portes = conf.get("portes") or {}
+            prob = conf.get("probation") or {}
+            ok = bool(
+                conf.get("id") == slug
+                and conf.get("statut") == "rehabilite_cohabitation"
+                and conf.get("valide_par_operateur") is False
+                and conf.get("loi9", {}).get("code") == 20
+                and appel.get("capacite") == "texte.generer"
+                and appel.get("mode") == "chat"
+                and bool(appel.get("modele"))
+                and appel.get("preprocess") == "template_no_thinking"
+                and conf.get("budget") is not None
+                and all((portes.get(k) or {}).get("ok") is True for k in ("declaree", "isolee", "ablatable"))
+                and prob.get("n_epreuves") == 50
+                and prob.get("statut") == "integre"
+                and ((conf.get("egalite_etendue") or {}).get("ratio_pct") or 0) >= 85.0
+                and bool(conf.get("cohabitation"))
+            )
         ok_all = ok_all and ok
-        out[slug] = {"ok": ok, "statut": conf.get("statut"), "fichier": C.rel(p), "preprocess": (conf.get("appel") or {}).get("preprocess"), "capacite": (conf.get("appel") or {}).get("capacite"), "reparation_retenue": conf.get("reparation_retenue")}
+        out[slug] = {"ok": ok, "statut": (conf or {}).get("statut"), "fichier": C.rel(p), "preprocess": ((conf or {}).get("appel") or {}).get("preprocess"), "capacite": ((conf or {}).get("appel") or {}).get("capacite"), "valide_par_operateur": (conf or {}).get("valide_par_operateur")}
+    # kokoro : substitution Piper locale, aucun poids kokoro, pas de mode chat
+    conf_k, pk = _lire("s50__kokoro-82m")
+    ak = (conf_k or {}).get("appel") or {}
+    ko_ok = bool(
+        conf_k
+        and conf_k.get("statut") == "substitution_validee"
+        and conf_k.get("valide_par_operateur") is False
+        and ak.get("capacite") == "audio.synthese"
+        and ak.get("mode") == "substitution_locale"
+        and ak.get("moteur") == "piper_local"
+        and ak.get("modele") is None
+        and ak.get("poids_originaires_greffes") is False
+        and ((conf_k.get("portes") or {}).get("substitution") or {}).get("ok") is True
+    )
+    ok_all = ok_all and ko_ok
+    out["s50__kokoro-82m"] = {"ok": ko_ok, "statut": (conf_k or {}).get("statut"), "fichier": C.rel(pk), "mode": ak.get("mode"), "moteur": ak.get("moteur"), "modele": ak.get("modele"), "valide_par_operateur": (conf_k or {}).get("valide_par_operateur")}
+    # gr00t : aucune config d'appel (refus absolu)
+    conf_g, pg = _lire("s50__gr00t-n1.6-3b")
+    gr_ok = bool(conf_g and conf_g.get("statut") == "refuse_licence_non_commerciale" and conf_g.get("valide_par_operateur") is False and conf_g.get("appel") is None)
+    ok_all = ok_all and gr_ok
+    out["s50__gr00t-n1.6-3b"] = {"ok": gr_ok, "statut": (conf_g or {}).get("statut"), "fichier": C.rel(pg), "appel": (conf_g or {}).get("appel"), "valide_par_operateur": (conf_g or {}).get("valide_par_operateur")}
     actif_yaml = C.CONFIGS / "actif.yaml"
     ay = yaml.safe_load(actif_yaml.read_text(encoding="utf-8")) if actif_yaml.exists() else {}
     texte = ((ay.get("capacites") or {}).get("texte.generer") or {})
     actif_ok = bool(actif_yaml.exists() and texte.get("organe") == "s51__gemma-4-e4b-heretic" and ((ay.get("cohabitation") or {}).get("texte.generer") or {}).get("ecrasement_silencieux") is False and ((ay.get("cohabitation") or {}).get("texte.generer") or {}).get("calcul") in QWEN)
-    s61_actif = (C.S61 / "configs" / "actif.yaml") if (C.S61 / "configs" / "actif.yaml").exists() else (ROOT / "configs" / "s61" / "actif.yaml")
-    return {"ok": bool(out and ok_all and actif_ok), "organes": out, "actif_yaml": {"fichier": C.rel(actif_yaml), "ok": actif_ok, "organe_general": texte.get("organe"), "cohabitation": ay.get("cohabitation")}, "s61_actif_present": s61_actif.exists()}
+    return {"ok": bool(out and ok_all and actif_ok), "organes": out, "actif_yaml": {"fichier": C.rel(actif_yaml), "ok": actif_ok, "organe_general": texte.get("organe"), "cohabitation": ay.get("cohabitation")}}
 
 
 def verifier_app() -> dict:
@@ -506,12 +535,30 @@ def verifier_app() -> dict:
         root.destroy()
     except Exception as exc:
         erreur = str(exc)
+    src_app = (ROOT / "scripts" / "numenia_app.py").read_text(encoding="utf-8", errors="replace")
+    app_sources_s62 = bool("import s62_common" in src_app and "import s62_planificateur" in src_app and "s61" not in src_app.lower())
+    jtxt = W.texte_journal()
+    ftxt = W.texte_fusion()
+    otxt = W.texte_organes()
+    app_donnees_s62 = bool(
+        "data/lab/s62/journal.jsonl" in jtxt
+        and "S62-" in jtxt
+        and C.REGLE_TEMPS in jtxt
+        and "Score de fusion global : 1.0" in ftxt
+        and "routeur_cohabitation" in ftxt
+        and "s50__qwen3-8b" in otxt
+        and "s52__qwen3.5-4b-abliterated" in otxt
+        and "(rehabilite)" in otxt
+        and "(substitution_validee)" in otxt
+    )
     ok = bool(
         fenetre_tk
         and style_ok
         and regle_dans_ui
         and regle_journal
         and W.REGLE_TEMPS == C.REGLE_TEMPS
+        and app_sources_s62
+        and app_donnees_s62
         and all(v["contient_mot"] and v["style_phosphore"] and v["boutons_attendus"] for v in ecrans.values())
         and all(v > 100 for v in terminal.values())
     )
@@ -525,6 +572,9 @@ def verifier_app() -> dict:
         "regle_du_temps": W.REGLE_TEMPS,
         "bandeau_dans_ui": regle_dans_ui,
         "regle_dans_journal": regle_journal,
+        "app_branchee_s62": app_sources_s62 and app_donnees_s62,
+        "app_sources_s62": app_sources_s62,
+        "app_donnees_s62": app_donnees_s62,
         "style": "vert phosphore local PC (#020a04 / #39ff14), fenetre Tkinter native sans serveur web",
         "navigateur": False,
         "port": None,
@@ -532,7 +582,10 @@ def verifier_app() -> dict:
 
 
 def verifier_hors_ligne_et_temps() -> dict:
-    noms = ["s62_common.py", "s62_worker.py", "s62_dissect.py", "s62_jeux.py", "s62_greffe.py", "s62_probation.py", "s62_fusion.py", "s62_reprise.py", "s62_metiule_bench.py", "numenia_loop_s62.py", "s62_verifs.py", "s62_rapport.py", "numenia_app.py"]
+    import s62_dissect as D
+    import s62_probation as P
+
+    noms = ["s62_common.py", "s62_worker.py", "s62_dissect.py", "s62_jeux.py", "s62_greffe.py", "s62_probation.py", "s62_fusion.py", "s62_reprise.py", "s62_metiule_bench.py", "s62_planificateur.py", "numenia_loop_s62.py", "s62_verifs.py", "s62_rapport.py", "numenia_app.py"]
     modules = {"requests", "urllib", "httpx", "http", "socket", "aiohttp", "huggingface_hub", "ftplib", "websocket", "webbrowser"}
     motifs = []
     appels = {"urlopen", "hf_hub_download", "snapshot_download", "from_pretrained_online", "requests"}
@@ -550,6 +603,8 @@ def verifier_hors_ligne_et_temps() -> dict:
                 for a in node.names:
                     if a.name.split(".")[0] in modules:
                         motifs.append({"script": nom, "motif": "import " + a.name})
+                    if nom == "numenia_app.py" and a.name.split(".")[0].startswith("s61"):
+                        motifs.append({"script": nom, "motif": "import S61 " + a.name})
             elif isinstance(node, ast.ImportFrom) and (node.module or "").split(".")[0] in modules:
                 motifs.append({"script": nom, "motif": "from " + str(node.module)})
             elif isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in appels:
@@ -558,16 +613,35 @@ def verifier_hors_ligne_et_temps() -> dict:
     for nom in ("numenia_loop_s62.py", "s62_dissect.py", "s62_greffe.py", "s62_probation.py", "s62_fusion.py", "s62_reprise.py"):
         txt = sources.get(nom, "")
         sans_timeout[nom] = "timeout=" not in txt
-    pas_de_max_epreuves_arbitraire = bool("N_EPREUVES = 50" in sources.get("s62_probation.py", "") and 50 == 50)
-    flou_50 = bool("50" in sources.get("s62_dissect.py", "") and "polyvalent" in sources.get("s62_dissect.py", "").lower())
+    pas_de_max_epreuves_arbitraire = bool(P.N_EPREUVES == 50 and float(P.FENETRE_HEURES) == 24.0)
+    app_sans_s61 = bool("s61" not in sources.get("numenia_app.py", "").lower())
+
+    # test reel du modele flou : 50 passes, puis polyvalent hypothetique + plan de test (pas un refus)
+    class _MoteurFlou:
+        simule = False
+
+        def capacite(self):
+            return "inconnue"
+
+        def sonder(self, prompts, preprocess=None):
+            return {"ok": True, "sorties": {k: {"texte": "xyz", "truncated": False} for k in prompts}}
+
+    class _JournalFactice:
+        def mesure(self, *a, **k):
+            return None
+
+    res_flou = D.evaluer_flou({"id": "test_flou", "_manifeste": {}, "sondes": {}}, _MoteurFlou(), "none", {"resultats": []}, _JournalFactice())
+    flou_50 = bool(res_flou.get("flou") is True and res_flou.get("passes") == 50 and res_flou.get("classe") == "polyvalent hypothétique" and bool(res_flou.get("plan_test")))
     return {
-        "ok": bool(not motifs and all(sans_timeout.values()) and pas_de_max_epreuves_arbitraire and flou_50),
+        "ok": bool(not motifs and all(sans_timeout.values()) and pas_de_max_epreuves_arbitraire and flou_50 and app_sans_s61),
         "scripts_analyses": [n for n in noms if (ROOT / "scripts" / n).exists()],
         "motifs_reseau": motifs,
         "aucun_timeout_global": bool(all(sans_timeout.values())),
         "sans_timeout_detail": sans_timeout,
         "probation_50_epreuves_24h": pas_de_max_epreuves_arbitraire,
-        "modele_flou_plafond_50_passes_et_plan": flou_50,
+        "modele_flou_50_passes_plan_test": flou_50,
+        "preuve_modele_flou": {"passes": res_flou.get("passes"), "classe": res_flou.get("classe"), "plan_test": bool(res_flou.get("plan_test"))},
+        "app_sans_import_s61": app_sans_s61,
         "regle_du_temps": C.REGLE_TEMPS,
     }
 
@@ -662,9 +736,9 @@ def main() -> int:
         "probation_50_epreuves_24h": bool(probation["ok"]),
         "bench_6_sur_6_quatre_pieges": bool(bench["ok"]),
         "fusion_s62_non_regression_et_s61_intacte": bool(fusion["ok"]),
-        "configs_et_cohabitation_sans_ecrasement": bool(configs["ok"]),
-        "app_quatre_ecrans_et_regle_du_temps": bool(app["ok"]),
-        "hors_ligne_et_aucun_timeout_global": bool(hors_ligne["ok"]),
+        "configs_par_capacite_et_propositions_operateur": bool(configs["ok"]),
+        "app_quatre_ecrans_branchee_s62_et_regle_du_temps": bool(app["ok"]),
+        "hors_ligne_aucun_timeout_global_et_flou_50_passes": bool(hors_ligne["ok"]),
         "commits_s62": bool(commits["ok"]),
         "soumission_qwen_traitee": bool(all(s in statuts for s in ("refuse_licence_non_commerciale", "substitution_validee")) and ("rehabilite" in statuts or any((C.load_json(LAB / "organes" / f"{s}.json", {}) or {}).get("diagnostic_final") for s in QWEN))),
     }

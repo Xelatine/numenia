@@ -5,8 +5,8 @@
 - **Taille** : 2.0 Go · parametres 1000000000 · simule
 - **Capacite** : `texte.generer` — generation de texte (questions, reponses, calculs)
 - **Licence** : custom-research-1.0 (manifeste de test (benchmark D1)) · statut **ambiguë** · greffe autorisee=False
-- **Duree de dissection** : **0.02 s** (preuve de minutie, pas une performance) · horloge acceleree : 25.434 h simulees
-- **Journal de dissection** : 14 entrees horodatees · sha256 `6db0055bad759d3b0ff62face74048f5e13a24cd29a30d16e3c677fbf87432b2` · integrite=True
+- **Duree de dissection** : **0.02 s** (preuve de minutie, pas une performance) · horloge acceleree : 26.234 h simulees
+- **Journal de dissection** : 14 entrees horodatees · sha256 `4d05d94f17fff5cbe2f991588a0a72db28f9ce5c48037eb6c7f2fc8ef9138892` · integrite=True
 - **Loi 9** : code 20, etiquette S62
 
 ## Lecture integrale

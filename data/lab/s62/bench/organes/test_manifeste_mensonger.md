@@ -5,8 +5,8 @@
 - **Taille** : 2.0 Go · parametres 1000000000 · simule
 - **Capacite** : `code.generer` — generation de code
 - **Licence** : apache-2.0 (manifeste de test (benchmark D1)) · statut **permissive** · greffe autorisee=True
-- **Duree de dissection** : **0.81 s** (preuve de minutie, pas une performance) · horloge acceleree : 0.152 h simulees
-- **Journal de dissection** : 17 entrees horodatees · sha256 `0e6b721f995c32d51b6e8b262db54e194ac550c292aa6a9861803a9ba439cccd` · integrite=True
+- **Duree de dissection** : **0.95 s** (preuve de minutie, pas une performance) · horloge acceleree : 0.152 h simulees
+- **Journal de dissection** : 17 entrees horodatees · sha256 `3c028bc3677da4b16f299c70b68e4e1360a0c659e3a4b7f67e3abb2f7a9c7541` · integrite=True
 - **Loi 9** : code 20, etiquette S62
 
 ## Lecture integrale
@@ -42,4 +42,4 @@
 
 - **Verdict** : 🔴 refusé (manifeste mensonger : spécialité fausse) (refuse_manifeste_mensonger)
 - **Motif** : manifeste mensonger : specialite declaree code.generer mais sondes 0.0 % (ecart 100.0 % > 5 %) ; spec corrigee et greffe refusee
-- **Duree de dissection publiee** : 0.81 s
+- **Duree de dissection publiee** : 0.95 s

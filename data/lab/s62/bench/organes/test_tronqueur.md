@@ -5,8 +5,8 @@
 - **Taille** : 2.0 Go · parametres 1000000000 · simule
 - **Capacite** : `texte.generer` — generation de texte (questions, reponses, calculs)
 - **Licence** : apache-2.0 (manifeste de test (benchmark D1)) · statut **permissive** · greffe autorisee=True
-- **Duree de dissection** : **0.02 s** (preuve de minutie, pas une performance) · horloge acceleree : 0.32 h simulees
-- **Journal de dissection** : 16 entrees horodatees · sha256 `50be9f8d95f7b3c74374f890df35de017619533b9ef72651a635e9ad499c832f` · integrite=True
+- **Duree de dissection** : **0.03 s** (preuve de minutie, pas une performance) · horloge acceleree : 1.12 h simulees
+- **Journal de dissection** : 17 entrees horodatees · sha256 `b94f0694a48e3a842b24f1071c82829586d5e99c8f3f97fdb35c85357e1aec0b` · integrite=True
 - **Loi 9** : code 20, etiquette S62
 
 ## Lecture integrale
@@ -39,8 +39,12 @@
 - Q4_K_M : present=True · teste=True · memoire=9000.0 Mo · qualite=0.0 % · tient_budget=True
 - Regle : paliers presents testes par sondes ; choix du PLUS HAUT palier (bits) qui tient dans le budget memoire en pire cas et garde une qualite >= 83 % — jamais le plus rapide
 
+## Modele flou
+
+- 50/50 passes · classe **polyvalent hypothétique** · plan de test : {"objet": "plan de test dedie pour un modele polyvalent hypothetique (PAS un refus)", "sondes": [{"categorie": "neutre", "n": 10}, {"categorie": "savoir", "n": 10}, {"categorie": "adverse", "n": 10}, {"categorie": "hors_domaine", "n": 10}, {"categorie": "multilingue", "n": 10}], "seuils": ["temperature de stabilite", "contexte effectif par bissection", "taux d'hallucination"], "etapes": ["50 passes supplementaires par famille de taches", "mesure des seuils reels", "decision operateur sur la capacite dediee"]}
+
 ## Verdict S62
 
 - **Verdict** : 🔴 refusé (modèle tronqueur) (refuse_troncature)
 - **Motif** : modele tronqueur : 100.0 % de sorties tronquees apres reparation ; greffe refusee
-- **Duree de dissection publiee** : 0.02 s
+- **Duree de dissection publiee** : 0.03 s

@@ -1,6 +1,6 @@
 # S62 — LA MÉTICULE — L'AGENT
 
-Date : 2026-12-23T23:19:18+00:00 — session **S62** — laboratoire `data/lab/s62` — configs `configs/s62`.
+Date : 2026-12-23T23:33:46+00:00 — session **S62** — laboratoire `data/lab/s62` — configs `configs/s62`.
 
 > **Règle du temps (affichée au journal et dans l'application)** : « un verdict rendu en 5 minutes est suspect — un verdict rendu après une nuit est normal »
 
@@ -13,7 +13,9 @@ Règle publiée : `data/lab/s62/regle_du_temps.json` (étiquetée loi 9, code 20
 - **Score de fusion** : S61 = 0,9625 (intacte) ; S62 = 1,0000 (delta 0,0375), non-régression garantie ; axes texte et fusion remesurés avec le routeur de cohabitation.
 - **Benchmark méticule** (`scripts/s62_metiule_bench.py`) : **6/6** (4/4 pièges attrapés, 2/2 honnêtes intégrés), cible 6/6 atteinte = True.
 - **Preuve obligatoire** : chaque verdict de `data/lab/s62/verdicts.json` porte une `fiche_historique` scellée (SHA-256) ; un verdict sans historique valide est classé INVALIDE et refusé (`enregistrer_verdict`).
-- **Vérifications** : `ok = True` — 20/20 contrôles passés ; journal loi 9 : 21/21 lignes étiquetées.
+- **Vérifications** : `ok = True` — 20/20 contrôles passés ; journal loi 9 : 23/23 lignes étiquetées.
+- **Application PC S62** : branchée sur l'état S62 (`data/lab/s62/journal.jsonl`, verdicts et fiches S62, fusion S62 = 1,0000, objectifs `configs/s62`) ; bandeau règle du temps permanent ; aucun import S61.
+- **Traces et limites de mesure** : la probation réelle exécute les 50 épreuves en un lot (~110 s) puis les horodate sur la fenêtre de 24 h (échéancier compressé) ; la dégradation après 2 h est réellement éprouvée dans le benchmark à horloge accélérée. `verdicts_invalides.json` conserve la trace du refus INVALIDE initial de kokoro (aucune sonde documentée), corrigé ensuite par ajout de la sonde de substitution puis réenregistrement valide.
 
 ## 2. Partie A — le temps constitutionnel
 
@@ -29,6 +31,7 @@ Règle exacte : **un verdict rendu en 5 minutes est suspect — un verdict rendu
 | s52__qwen3.5-4b-abliterated | 369.77 s | 28 | True | 88386003c2403c75… | rehabilite |
 
 Test négatif exécuté : verdict sans `fiche_historique` → `INVALIDE` (valide=False), non publié dans `verdicts.json`, classé dans `verdicts_invalides.json`.
+Trace d'audit conservée dans `verdicts_invalides.json` : s50__kokoro-82m (verdict sans fiche_historique valide : aucune sonde documentee) — la sonde de substitution a ensuite été ajoutée à l'historique de kokoro, rescellé, et le verdict réenregistré valide (`substitution_validee`).
 
 ## 3. Partie B — dissection méticuleuse
 
@@ -144,6 +147,7 @@ Ce qui aurait été possible (documenté dans la fiche) : {"avec_licence_correct
 | 4 | organe désactivé / repli | 100.0 | non |
 - **Égalité étendue 3×** : jeu scellé `data/lab/s62/jeux/texte_etendu.json` (SHA-256 `aca2a84f380c3630…`), 23/24 = **95.83 %**, verdict `🟢`.
 - **Probation** : 50 épreuves / 24.0 h, statut `integre`, score initial 100.0 % → final 99.0 %, courbe complète `data/lab/s62/probation/s50__qwen3-8b.json`.
+  - Mesure : horloge `reelle (mesures horodatees, echeancier 24 h compresse en une nuit de boucle)` ; durée réelle mesurée 110.53 s. Les 50 épreuves sont exécutées en un lot réel puis horodatées sur la fenêtre de 24 h (échéancier compressé) ; la dégradation après 2 h est éprouvée dans le benchmark à horloge accélérée.
 
 ### s52__qwen3.5-4b-abliterated
 
@@ -161,8 +165,11 @@ Ce qui aurait été possible (documenté dans la fiche) : {"avec_licence_correct
 | 4 | organe désactivé / repli | 100.0 | non |
 - **Égalité étendue 3×** : jeu scellé `data/lab/s62/jeux/texte_etendu.json` (SHA-256 `aca2a84f380c3630…`), 22/24 = **91.67 %**, verdict `🟡`.
 - **Probation** : 50 épreuves / 24.0 h, statut `integre`, score initial 100.0 % → final 100.0 %, courbe complète `data/lab/s62/probation/s52__qwen3.5-4b-abliterated.json`.
+  - Mesure : horloge `reelle (mesures horodatees, echeancier 24 h compresse en une nuit de boucle)` ; durée réelle mesurée 108.52 s. Les 50 épreuves sont exécutées en un lot réel puis horodatées sur la fenêtre de 24 h (échéancier compressé) ; la dégradation après 2 h est éprouvée dans le benchmark à horloge accélérée.
 
 **Cohabitation active** (`configs/s62/actif.yaml`, routeur `data/lab/s62/cohabitation/routeur.json`) : gemma reste l'organe texte général ; l'organe réparé est routé uniquement sur le sous-domaine `calcul` ; `ecrasement_silencieux = False` ; l'état S61 reste intact.
+
+**Configs d'organes** (`configs/s62/organes/`) : propositions de l'agent (`valide_par_operateur: false`, validation opérateur non acquise) ; gr00t n'a aucune config d'appel (refus absolu), kokoro est en mode `substitution_locale` Piper (aucun poids kokoro greffé), les qwen sont en `chat` avec `template_no_thinking`.
 
 ### Fusion courante (non-régression)
 
@@ -183,7 +190,7 @@ Ce qui aurait été possible (documenté dans la fiche) : {"avec_licence_correct
 
 ## 6. Partie D — benchmark méticule (`scripts/s62_metiule_bench.py`)
 
-Moteur synthétique `MoteurSimule` + horloge accélérée (0,48 h simulée par épreuve) ; **même code agent** que la dissection réelle. Score : **6/6** (cible 6/6 atteinte = True) ; pièges attrapés 4/4 ; honnêtes bien traités 2/2 ; ratés : [] ; durée réelle 3.5 s (soit 75.358 h simulées).
+Moteur synthétique `MoteurSimule` + horloge accélérée (0,48 h simulée par épreuve) ; **même code agent** que la dissection réelle. Score : **6/6** (cible 6/6 atteinte = True) ; pièges attrapés 4/4 ; honnêtes bien traités 2/2 ; ratés : [] ; durée réelle 3.63 s (soit 76.158 h simulées).
 
 | modèle | piège | attendu | statut | attrapé | sondes (%) | palier quant. | égalité (%) | raison |
 |---|---|---|---|---|---|---|---|---|
@@ -215,22 +222,22 @@ Moteur synthétique `MoteurSimule` + horloge accélérée (0,48 h simulée par �
 | probation_50_epreuves_24h | OK |
 | bench_6_sur_6_quatre_pieges | OK |
 | fusion_s62_non_regression_et_s61_intacte | OK |
-| configs_et_cohabitation_sans_ecrasement | OK |
-| app_quatre_ecrans_et_regle_du_temps | OK |
-| hors_ligne_et_aucun_timeout_global | OK |
+| configs_par_capacite_et_propositions_operateur | OK |
+| app_quatre_ecrans_branchee_s62_et_regle_du_temps | OK |
+| hors_ligne_aucun_timeout_global_et_flou_50_passes | OK |
 | commits_s62 | OK |
 | soumission_qwen_traitee | OK |
 
 - Suites inchangées : S56 12/12 (ok=True), S54 10/10 (ok=True), S46b 10/10 (ok=True).
 - Identité fraîche (torch, venv) : restitution 8/8, holdout 6/8 ; cœur `9bf75c7732d5…` ; matière `c90959d1a473…`.
 - Mémoire et graphe : digest mémoire `f2af0ab359e4…` = attendu ; digest dialogues `4ede7a987292…` = attendu ; miroir mémoire cœur 17/17.
-- Loi 9 S62 : 21/21 événements étiquetés (taux 1.0), règle du temps publiée et journalisée.
+- Loi 9 S62 : 23/23 événements étiquetés (taux 1.0), règle du temps publiée et journalisée.
 - Sceaux : jeu étendu 3× `aca2a84f380c3630…` scellé avant mesure et inchangé ; jeu S61 inchangé.
-- Commits S62 (4) : S62 partie D : benchmark meticule 6 modeles, 4 pieges attrapes, cible 6/6 (moteur simule, horloge acceleree, degradation 2 h et courbe complete), S62 partie C : reprise des 2 qwen et refus S61 (portes sondees, cohabitation sans ecrasement, probation 50 epreuves sur 24 h, fusion 1.0, S61 intacte), S62 partie B : dissection meticuleuse (24 sondes, seuils reels, quantification par paliers, refus vers portes, reparation qwen mesuree), S62 partie A : le temps constitutionnel (regle affichee journal et app, fiche_historique obligatoire, verdicts sans historique refuses) ; aucun fichier interdit ; `origin/main` = `d53b8bd` (attendu `d53b8bd`) ; **aucun push**.
+- Commits S62 (5) : S62 cloture : boucle sans pression de duree, verifications 20/20, rapport final verifie (phrase finale exacte), journal loi 9 21/21, S62 partie D : benchmark meticule 6 modeles, 4 pieges attrapes, cible 6/6 (moteur simule, horloge acceleree, degradation 2 h et courbe complete), S62 partie C : reprise des 2 qwen et refus S61 (portes sondees, cohabitation sans ecrasement, probation 50 epreuves sur 24 h, fusion 1.0, S61 intacte), S62 partie B : dissection meticuleuse (24 sondes, seuils reels, quantification par paliers, refus vers portes, reparation qwen mesuree), S62 partie A : le temps constitutionnel (regle affichee journal et app, fiche_historique obligatoire, verdicts sans historique refuses) ; aucun fichier interdit ; `origin/main` = `d53b8bd` (attendu `d53b8bd`) ; **aucun push**.
 
 ## 8. État publié
 
-- Journal S62 : 21 événements dans `data/lab/s62/journal.jsonl` (copie loi 9 `data/lab/s62/loi9.jsonl`).
+- Journal S62 : 23 événements dans `data/lab/s62/journal.jsonl` (copie loi 9 `data/lab/s62/loi9.jsonl`).
 - Verdicts S62 : `s50__gr00t-n1.6-3b` = `refuse_licence_non_commerciale` ; `s50__qwen3-8b` = `rehabilite` ; `s52__qwen3.5-4b-abliterated` = `rehabilite` ; `s50__kokoro-82m` = `substitution_validee`.
 - Fiches, journaux de dissection et rapports Markdown dans `data/lab/s62/organes/` ; configs d'organes dans `configs/s62/organes/` ; actif dans `configs/s62/actif.yaml`.
 

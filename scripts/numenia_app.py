@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""S61 — application Numenia : fenêtre PC native (Tkinter, vert phosphore) + terminal.
+"""S62 — application Numenia : fenêtre PC native (Tkinter, vert phosphore) + terminal.
+
+S62 : lit et ecrit l'etat S62 (data/lab/s62, configs/s62) — journal, organes,
+fusion et objectifs S62 ; autonome de la session precedente.
 
 Aucun serveur web, aucun navigateur, aucun port : l'application est une
 fenêtre PC locale. Quatre écrans : ORGANES (fiches, verdicts, actions),
@@ -25,10 +28,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-import s61_common as C  # noqa: E402
-import s61_config as CFG  # noqa: E402
-import numenia_loop as LOOP  # noqa: E402
-import s61_planificateur as PLAN  # noqa: E402
+import s62_common as C  # noqa: E402
+import s62_planificateur as PLAN  # noqa: E402
 
 COULEURS = {
     "fond": "#020a04",
@@ -69,8 +70,12 @@ def _vlib(verdict: dict | None) -> str:
 
 def _config_organe(ident: str) -> dict:
     try:
-        if ident and (CFG.BASE_DIR / f"{ident}.yaml").exists():
-            return CFG.charger_config(ident) or {}
+        import yaml
+
+        p = C.CONFIGS / "organes" / f"{ident}.yaml"
+        if ident and p.exists():
+            d = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+            return d if isinstance(d, dict) else {}
     except Exception:
         pass
     return {}
@@ -179,7 +184,8 @@ def texte_organes() -> str:
         conf = f.get("_config") or {}
         arch = f.get("architecture_detectee") or {}
         lignes.append(f"- {f.get('id')} | source {f.get('source_id') or '—'} | capacité {f.get('capacite') or '—'} | architecture {arch.get('architecture') or '—'}")
-        lignes.append(f"  licence {lic.get('declaree') or '—'} ({'greffe autorisée' if lic.get('greffe_autorisee') else 'greffe refusée'}) | verdict {_vlib(f.get('verdict_s61'))} | config {conf.get('statut') or '—'} ({f.get('config_fichier') or '—'})")
+        autorisee = lic.get("greffe_autorisee") if "greffe_autorisee" in lic else (lic.get("statut") == "permissive")
+        lignes.append(f"  licence {lic.get('declaree') or '—'} ({'greffe autorisée' if autorisee else 'greffe refusée'}) | verdict {_vlib(f.get('verdict_s62'))} | config {conf.get('statut') or '—'} ({f.get('config_fichier') or '—'})")
     lignes.append("")
     lignes.append(f"Verdicts publiés : {d['n_verdicts']} ingestion(s). Quarantaine : {d['n_quarantaine']}.")
     lignes.append("Actions : disséquer | mettre en quarantaine | déposer et lancer la boucle.")
@@ -247,7 +253,7 @@ def texte_journal() -> str:
     lignes = C.lire_journal()
     tous = bool(lignes) and all(l.get("etiquete") for l in lignes)
     out = ["JOURNAL — la vie de Numenia en continu (loi 9)", "", "RÈGLE DU TEMPS — " + REGLE_TEMPS, ""]
-    out.append(f"{len(lignes)} événements · tous étiquetés : {tous} · journal data/lab/s61/journal.jsonl")
+    out.append(f"{len(lignes)} événements · tous étiquetés : {tous} · journal data/lab/s62/journal.jsonl")
     out.append("")
     for l in reversed(lignes[-300:]):
         out.append(f"{l.get('date')} | {l.get('etiquette')} | {l.get('evenement')} | {(l.get('loi9') or {}).get('label')} | {'étiqueté' if l.get('etiquete') else 'non étiqueté'}")
@@ -274,11 +280,12 @@ def action_dissecter(ident: str) -> tuple[bool, str]:
         return False, "fiche inconnue"
     chemin = fiche.get("entree")
     source_id = fiche.get("source_id")
-    cmd = [_python_console(), str(ROOT / "scripts" / "s61_dissect.py"), "--chemin", str(chemin)]
+    cmd = [_python_console(), str(ROOT / "scripts" / "s62_dissect.py"), "--chemin", str(chemin)]
     if source_id:
         cmd += ["--id", str(source_id)]
-    p = subprocess.run(cmd, cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=1200, creationflags=CREATE_NO_WINDOW)
-    C.journaliser(f"S61-dissection-ui-{ident}", "dissection relancee depuis l'application PC", [C.LAB / "organes" / f"{ident}.json"], {"code": p.returncode})
+    # aucune pression de duree : pas de timeout global, la dissection prend le temps necessaire
+    p = subprocess.run(cmd, cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", errors="replace", creationflags=CREATE_NO_WINDOW)
+    C.journaliser(f"S62-dissection-ui-{ident}", "dissection relancee depuis l'application PC S62", [C.LAB / "organes" / f"{ident}.json"], {"code": p.returncode})
     return (p.returncode == 0), ("dissection terminée" if p.returncode == 0 else f"dissection en échec (code {p.returncode})")
 
 
@@ -307,15 +314,14 @@ def action_deposer(chemin_txt: str) -> tuple[bool, str]:
         if isinstance(man, dict) and man.get("slug"):
             C.write_json(dest, man)
         else:
-            C.write_json(dest, {"slug": dossier.name, "dossier": C.rel(dossier), "note": "depot via application S61"})
+            C.write_json(dest, {"slug": dossier.name, "dossier": C.rel(dossier), "note": "depot via application S62"})
     proc = subprocess.run(
-        [_python_console(), str(ROOT / "scripts" / "numenia_loop.py"), "--once", "--auto", "--sans-commit"],
+        [_python_console(), str(ROOT / "scripts" / "numenia_loop_s62.py"), "--once"],
         cwd=str(ROOT),
         capture_output=True,
         text=True,
         encoding="utf-8",
         errors="replace",
-        timeout=1500,
         creationflags=CREATE_NO_WINDOW,
     )
     return (proc.returncode == 0), ("boucle exécutée" if proc.returncode == 0 else f"boucle en échec (code {proc.returncode})")
@@ -326,8 +332,13 @@ def action_quarantaine(slug: str) -> tuple[bool, str]:
     fiche = C.load_json(C.LAB / "organes" / f"{slug}.json", {})
     if not fiche:
         return False, "fiche inconnue"
-    LOOP.mettre_en_quarantaine(fiche, "mise en quarantaine manuelle par l'operateur", (fiche.get("egalite_s60") or {}).get("verdict") or "🟡")
-    LOOP.desactiver(slug)
+    reg_file = C.LAB / "quarantaine.json"
+    reg = C.load_json(reg_file, {"schema": "numenia.s62.quarantaine.registre/1", "session": C.SESSION, "entrees": []}) or {"entrees": []}
+    reg.setdefault("entrees", []).append({"organe": slug, "date": C.now_iso(), "motif": "mise en quarantaine manuelle par l'operateur", "courbe": None})
+    C.write_json(reg_file, reg)
+    fiche["quarantaine"] = {"schema": "numenia.s62.quarantaine/1", "session": C.SESSION, "organe": slug, "date": C.now_iso(), "motif": "mise en quarantaine manuelle par l'operateur", "statut": "quarantaine", "jamais_integre": True}
+    C.write_json(C.LAB / "organes" / f"{slug}.json", fiche)
+    C.journaliser("S62-quarantaine-ui-" + slug, "organe mis en quarantaine manuelle par l'operateur depuis l'application PC", [reg_file, C.LAB / "organes" / f"{slug}.json"], {"organe": slug})
     return True, "organe mis en quarantaine"
 
 
@@ -363,7 +374,7 @@ def action_creer_objectif(nom: str, description: str, entrees_txt: str, sorties_
     except ValueError as exc:
         return False, str(exc), None
     C.journaliser(
-        "S61-objectif-" + plan["slug"],
+        "S62-objectif-" + plan["slug"],
         f"objectif {'valide (--auto)' if auto else 'propose depuis l application PC'} : {nom}",
         [C.LAB / "objectifs" / f"{plan['slug']}.json"],
         {"statut": plan["statut"]},
@@ -380,7 +391,7 @@ def action_valider_objectif(slug: str) -> tuple[bool, str]:
     plan["statut"] = "valide"
     plan = PLAN.enregistrer(plan)
     C.journaliser(
-        "S61-objectif-valide-" + slug,
+        "S62-objectif-valide-" + slug,
         "objectif valide et config executable ecrite par l'operateur",
         [C.LAB / "objectifs" / f"{slug}.json"],
         {"statut": "valide"},
@@ -765,7 +776,7 @@ class ApplicationPC:
             ("organe", "Organe"),
             ("capacite", "Capacité"),
             ("licence", "Licence"),
-            ("verdict", "Verdict S61"),
+            ("verdict", "Verdict S62"),
             ("config", "Config"),
         ]
         cadre_arbre, self.org_tree = self._arbre(
@@ -789,7 +800,7 @@ class ApplicationPC:
         for i, f in enumerate(self._org_fiches):
             lic = f.get("licence") or {}
             conf = f.get("_config") or {}
-            verdict = f.get("verdict_s61") or {}
+            verdict = f.get("verdict_s62") or {}
             libelle_court = str(verdict.get("libelle") or "").split(" (")[0]
             verdict_court = f"{verdict.get('emoji') or ''} {libelle_court}".strip() or "—"
             self.org_tree.insert(
@@ -820,12 +831,12 @@ class ApplicationPC:
         lic = f.get("licence") or {}
         conf = f.get("_config") or {}
         arch = f.get("architecture_detectee") or {}
-        v = f.get("verdict_s61") or {}
+        v = f.get("verdict_s62") or {}
         lignes = [
             f"Organe : {f.get('id')}  ·  source : {f.get('source_id') or '—'}  ·  entrée : {f.get('entree') or '—'}",
             f"Capacité : {f.get('capacite') or '—'}  ·  architecture : {arch.get('architecture') or '—'} ({arch.get('famille') or '—'})",
             f"Licence : {lic.get('declaree') or '—'}  ·  {'greffe autorisée' if lic.get('greffe_autorisee') else 'greffe refusée'}",
-            f"Verdict S61 : {_vlib(f.get('verdict_s61'))}" + (f"  ·  motif : {v.get('motif')}" if v.get("motif") else ""),
+            f"Verdict S62 : {_vlib(f.get('verdict_s62'))}" + (f"  ·  motif : {v.get('motif')}" if v.get("motif") else ""),
             f"Config : {conf.get('statut') or '—'}  ·  {f.get('config_fichier') or '—'}  ·  fiche : {f.get('_fiche_path') or '—'}",
         ]
         self._remplir_zone(self.org_detail, "\n".join(lignes))
@@ -1127,7 +1138,7 @@ class ApplicationPC:
         lignes = C.lire_journal()
         tous = bool(lignes) and all(l.get("etiquete") for l in lignes)
         self.jou_info.configure(
-            text=f"{len(lignes)} événements · tous étiquetés : {'oui' if tous else 'non'} · journal data/lab/s61/journal.jsonl",
+            text=f"{len(lignes)} événements · tous étiquetés : {'oui' if tous else 'non'} · journal data/lab/s62/journal.jsonl",
             fg=COULEURS["ok"] if tous else COULEURS["ko"],
         )
         self.jou_tree.delete(*self.jou_tree.get_children())
@@ -1171,7 +1182,7 @@ def commande_terminal(choix: str, plan_slug: str | None = None) -> str:
 
 
 def terminal(auto: bool = False) -> int:
-    print("NUMENIA S61 — poste de commande (terminal). Tape 1 organes, 2 objectifs, 3 fusion, 4 journal, q quitter.")
+    print("NUMENIA S62 — poste de commande (terminal). Tape 1 organes, 2 objectifs, 3 fusion, 4 journal, q quitter.")
     while True:
         try:
             choix = input("numenia> ").strip()
@@ -1185,7 +1196,7 @@ def terminal(auto: bool = False) -> int:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Application Numenia S61 : fenêtre PC native (Tkinter) ou terminal.")
+    ap = argparse.ArgumentParser(description="Application Numenia S62 : fenêtre PC native (Tkinter) ou terminal.")
     ap.add_argument("--pc", action="store_true", help="ouvrir la fenêtre PC native (aucun serveur, aucun navigateur)")
     ap.add_argument("--terminal", action="store_true")
     ap.add_argument("--commande", default=None)

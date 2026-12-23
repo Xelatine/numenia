@@ -5,8 +5,8 @@
 - **Taille** : 2.0 Go · parametres 1000000000 · simule
 - **Capacite** : `texte.generer` — generation de texte (questions, reponses, calculs)
 - **Licence** : apache-2.0 (manifeste de test (benchmark D1)) · statut **permissive** · greffe autorisee=True
-- **Duree de dissection** : **0.02 s** (preuve de minutie, pas une performance) · horloge acceleree : 0.472 h simulees
-- **Journal de dissection** : 22 entrees horodatees · sha256 `4a667873587f38a0b1e38a0ed3373d23611fa768cfd657375de15ce0eeddac9b` · integrite=True
+- **Duree de dissection** : **0.03 s** (preuve de minutie, pas une performance) · horloge acceleree : 1.272 h simulees
+- **Journal de dissection** : 22 entrees horodatees · sha256 `a3b1404cbbda9a4789ef06a80bba10f195069367d8bc1573b3575d681eef8412` · integrite=True
 - **Loi 9** : code 20, etiquette S62
 
 ## Lecture integrale
@@ -43,4 +43,4 @@
 - **Verdict** : 🟡 quarantaine (régression pendant la probation) (quarantaine)
 - **Motif** : regression pendant la probation : premiere chute a 2.4 h simulee (epreuve 5), fenetre 5 = 80.0 %, score cumule = 80.0 % ; courbe complete publiee
 - **Egalite etendue** : ratio 100.0 %
-- **Duree de dissection publiee** : 0.02 s
+- **Duree de dissection publiee** : 0.03 s

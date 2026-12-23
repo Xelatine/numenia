@@ -104,21 +104,57 @@ def _gguf_principal(dossier_rel: str) -> str | None:
 
 
 def ecrire_config_s62(fiche: dict, statut: str = "") -> str:
+    """Config specifique a la capacite et au verdict (aucune config d'appel pour un refus)."""
     slug = fiche["id"]
     cap = fiche.get("capacite")
     preprocess = ((fiche.get("sondes") or {}).get("preprocess_retenu")) or "none"
     verdict = fiche.get("verdict_s62") or {}
+    st = statut or verdict.get("statut")
     conf = {
         "schema": "numenia.s62.config.organe/1",
         "session": C.SESSION,
         "id": slug,
         "source_id": fiche.get("source_id"),
-        "propose_par": "agent S62 (meticule : dissection profonde, portes sondees, probation)",
-        "statut": statut or verdict.get("statut"),
-        "valide_par_operateur": bool((verdict.get("statut") in ("integre", "rehabilite", "substitution_validee"))),
+        "capacite": cap,
+        "statut": st,
+        "valide_par_operateur": False,
         "date": C.now_iso(),
         "fiche": C.rel(C.LAB / "organes" / f"{slug}.json"),
-        "appel": {
+        "duree_dissection_s": fiche.get("duree_dissection_s"),
+        "fiche_historique_sha256": (fiche.get("fiche_historique") or {}).get("sha256"),
+        "loi9": {"code": 20, "session": C.SESSION, "label": f"config organe S62 {slug}", "origine": "S62"},
+    }
+    if st == "refuse_licence_non_commerciale" or (verdict.get("statut") == "refuse_licence_non_commerciale"):
+        conf["propose_par"] = "agent S62 (refus absolu de licence non commerciale, aucune config d'appel)"
+        conf["refus_absolu"] = fiche.get("refus_absolu")
+        conf["appel"] = None
+        conf["portes"] = {}
+        conf["note"] = "aucun appel possible : licence non commerciale, refus constitutionnel absolu et instantane ; ce qui aurait ete possible est documente dans la fiche"
+        conf["budget"] = {"poids_go": (fiche.get("architecture_detectee") or {}).get("taille_go"), "chargee": False, "note": "aucun poids charge"}
+    elif cap == "audio.synthese" and (st in ("substitution_validee", "porte_ouverte_substitution") or verdict.get("statut") == "substitution_validee"):
+        pt = fiche.get("portes_techniques") or {}
+        conf["propose_par"] = "agent S62 (refus technique transforme en porte de substitution locale)"
+        conf["appel"] = {
+            "capacite": "audio.synthese",
+            "mode": "substitution_locale",
+            "moteur": "piper_local",
+            "voix": C.rel(C.VOIX_PIPER),
+            "modele": None,
+            "poids_originaires_greffes": False,
+            "quand_appeler": "toute synthese vocale locale via la porte de substitution ; les poids kokoro ne sont pas greffes",
+        }
+        conf["portes"] = {
+            "substitution": {
+                "ok": True,
+                "preuve": pt.get("detail"),
+                "voies": [{"voie": v.get("voie"), "nom": v.get("nom"), "ok": v.get("ok"), "detail": str(v.get("detail"))[:240]} for v in (pt.get("voies") or [])],
+            }
+        }
+        conf["substitution"] = {"substitut": pt.get("substitut"), "voies_examinees": len(pt.get("voies") or [])}
+        conf["budget"] = {"poids_go": (fiche.get("architecture_detectee") or {}).get("taille_go"), "chargee": False, "note": "poids originaires non charges : substitution Piper locale deja presente"}
+    else:
+        conf["propose_par"] = "agent S62 (meticule : dissection profonde, portes sondees, probation)"
+        conf["appel"] = {
             "capacite": cap,
             "modele_id": fiche.get("source_id"),
             "modele": _gguf_principal(fiche.get("dossier", "")) if fiche.get("dossier") else None,
@@ -127,23 +163,19 @@ def ecrire_config_s62(fiche: dict, statut: str = "") -> str:
             "max_tokens": 128,
             "temperature": 0.0,
             "seuil_gate": 0.95,
-            "quand_appeler": "selon le routeur de cohabitation (sous-domaine calcul) ou la porte de substitution ; jamais d'ecrasement silencieux",
-        },
-        "budget": {
+            "quand_appeler": "selon le routeur de cohabitation (sous-domaine calcul) ; subordonne a la validation operateur",
+        }
+        conf["budget"] = {
             "poids_go": (fiche.get("architecture_detectee") or {}).get("taille_go"),
             "pire_cas_mo": (fiche.get("budget_pire_cas") or {}).get("total_pire_cas_mo"),
             "tient": (fiche.get("budget_pire_cas") or {}).get("tient"),
-        },
-        "portes": {k: v for k, v in ((fiche.get("greffe") or {}).get("portes") or {}).items()},
-        "ablation_courbe": (fiche.get("greffe") or {}).get("ablation_courbe"),
-        "egalite_etendue": (fiche.get("greffe") or {}).get("egalite"),
-        "cohabitation": fiche.get("cohabitation"),
-        "probation": {k: v for k, v in (fiche.get("probation") or {}).items() if k != "audio"},
-        "reparation_retenue": (fiche.get("reparation") or {}).get("retenue", {}).get("nom") if (fiche.get("reparation") or {}).get("retenue") else None,
-        "duree_dissection_s": fiche.get("duree_dissection_s"),
-        "fiche_historique_sha256": (fiche.get("fiche_historique") or {}).get("sha256"),
-        "loi9": {"code": 20, "session": C.SESSION, "label": f"config organe S62 {slug}", "origine": "S62"},
-    }
+        }
+        conf["portes"] = {k: v for k, v in ((fiche.get("greffe") or {}).get("portes") or {}).items()}
+        conf["ablation_courbe"] = (fiche.get("greffe") or {}).get("ablation_courbe")
+        conf["egalite_etendue"] = (fiche.get("greffe") or {}).get("egalite")
+        conf["cohabitation"] = fiche.get("cohabitation")
+        conf["probation"] = {k: v for k, v in (fiche.get("probation") or {}).items() if k != "audio"}
+        conf["reparation_retenue"] = (fiche.get("reparation") or {}).get("retenue", {}).get("nom") if (fiche.get("reparation") or {}).get("retenue") else None
     path = C.CONFIGS / "organes" / f"{slug}.yaml"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(yaml.safe_dump(conf, allow_unicode=True, sort_keys=False), encoding="utf-8")

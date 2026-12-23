@@ -883,7 +883,11 @@ def evaluer_flou(fiche: dict, moteur, preprocess: str | None, phase_finale: dict
     domaine = man.get("domain") or man.get("domaine")
     capacite_manifeste = man.get("capacite") or CAPACITE_PAR_DOMAINE.get(str(domaine or "").lower())
     resume = resume_sondes(phase_finale)
-    clair = bool(capacite_manifeste or (resume.get("score_pct") or 0) >= 50.0)
+    score = float(resume.get("score_pct") or 0.0)
+    capacite_reelle = bool(cap_reelle and str(cap_reelle).lower() not in ("inconnue", "none", "autre"))
+    # clair seulement si une capacite est declaree/observable ET que les sondes la confirment (>= 50 %) ;
+    # sinon le modele est flou : jusqu'a 50 passes, puis polyvalent hypothetique + plan de test (jamais un refus).
+    clair = bool((bool(capacite_manifeste) or capacite_reelle) and score >= 50.0)
     if clair:
         return {"flou": False, "passes": 0, "max_passes": 50, "classe": None, "plan_test": None, "note": "specialite etablie par la lecture et les sondes"}
     prompts = {
@@ -896,9 +900,14 @@ def evaluer_flou(fiche: dict, moteur, preprocess: str | None, phase_finale: dict
         r = moteur.sonder(prompts, preprocess=preprocess)
         rep["passes"] = passe
         txt = " ".join(((r.get("sorties") or {}).get(k) or {}).get("texte", "") for k in prompts)
-        if re.search(r"\b(texte|calcul|question|redig|répond)\b", C.normaliser(txt)) and len(C.normaliser(txt).split()) >= 4:
+        norm = C.normaliser(txt)
+        if re.search(r"\b(texte|calcul|question|redig|répond)\b", norm) and len(norm.split()) >= 4:
+            rep["specialite"] = "specialite identifiee par les reponses (texte/calcul)"
             break
-    if rep["passes"] >= 50 and not rep.get("specialite"):
+    rep["flou"] = not bool(rep.get("specialite"))
+    if rep.get("specialite"):
+        rep["classe"] = "specialite identifiee"
+    elif rep["passes"] >= 50:
         rep["classe"] = "polyvalent hypothétique"
         rep["plan_test"] = {
             "objet": "plan de test dedie pour un modele polyvalent hypothetique (PAS un refus)",

@@ -18,7 +18,6 @@ import s62_common as C  # noqa: E402
 N_EPREUVES = 50
 FENETRE_HEURES = 24.0
 PROMPT_FUSION = "Tu es un assistant francophone. Réponds par un nombre, sans explication.\nQuestion : L'image montre {n} objets. Combien font {n} fois 4 ?\nRéponse :"
-VARIANTES = {12: ["12", "douze"], 20: ["20", "vingt"]}
 
 
 def _extraire_nombre(texte: str) -> int | None:

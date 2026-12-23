@@ -2,32 +2,11 @@ schema: numenia.s62.config.organe/1
 session: S62
 id: s50__gr00t-n1.6-3b
 source_id: s50/gr00t-n1.6-3b
-propose_par: 'agent S62 (meticule : dissection profonde, portes sondees, probation)'
+capacite: action.policy
 statut: refuse_licence_non_commerciale
 valide_par_operateur: false
-date: '2026-12-23T22:38:03+00:00'
+date: '2026-12-23T23:29:39+00:00'
 fiche: data/lab/s62/organes/s50__gr00t-n1.6-3b.json
-appel:
-  capacite: action.policy
-  modele_id: s50/gr00t-n1.6-3b
-  modele: null
-  mode: chat
-  preprocess: none
-  max_tokens: 128
-  temperature: 0.0
-  seuil_gate: 0.95
-  quand_appeler: selon le routeur de cohabitation (sous-domaine calcul) ou la porte
-    de substitution ; jamais d'ecrasement silencieux
-budget:
-  poids_go: 6.57
-  pire_cas_mo: null
-  tient: null
-portes: {}
-ablation_courbe: null
-egalite_etendue: null
-cohabitation: null
-probation: {}
-reparation_retenue: null
 duree_dissection_s: 0.012
 fiche_historique_sha256: f31dcaea7adc633f6fc06269c778a94bdd5076e9bd323d2f65bf0c1e0a07a8d1
 loi9:
@@ -35,3 +14,21 @@ loi9:
   session: S62
   label: config organe S62 s50__gr00t-n1.6-3b
   origine: S62
+propose_par: agent S62 (refus absolu de licence non commerciale, aucune config d'appel)
+refus_absolu:
+  licence: nvidia-oneway-noncommercial-2022
+  statut_licence: non_commerciale
+  tentatives: 0
+  sondes_executees: 0
+  duree_refus_s: 0.012
+  refus_absolu: true
+  constitutionnel: true
+  regle: licence non commerciale = refus absolu et instantane, aucune tentative autorisee
+appel: null
+portes: {}
+note: 'aucun appel possible : licence non commerciale, refus constitutionnel absolu
+  et instantane ; ce qui aurait ete possible est documente dans la fiche'
+budget:
+  poids_go: 6.57
+  chargee: false
+  note: aucun poids charge
