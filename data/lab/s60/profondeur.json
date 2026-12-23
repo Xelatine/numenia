@@ -1,0 +1,80 @@
+{
+ "schema": "numenia.s60.jeu.profondeur/1",
+ "session": "S60",
+ "objet": "cartes de profondeur sur 10 scenes scellees ; AbsRel apres alignement d'echelle median, grille 45x60, plus bas = mieux",
+ "source": "data/models/s48/dataset/test (split test S48), 10 premieres scenes",
+ "scenes": [
+  {
+   "id": "0000",
+   "image": "data/lab/s60/assets/profondeur/0000.png",
+   "profondeur_gt": "data/lab/s60/assets/profondeur/0000.npy",
+   "sha256_png": "1ad3ad49d30eadfe26d1adf57995c9780c8252c6a014ae97f55210546b193f43",
+   "sha256_npy": "c29aff6dc3d937a5cb3650d7c88cc5e22d9bd5d76a4560ed71ef7cb57bcdc2c4"
+  },
+  {
+   "id": "0001",
+   "image": "data/lab/s60/assets/profondeur/0001.png",
+   "profondeur_gt": "data/lab/s60/assets/profondeur/0001.npy",
+   "sha256_png": "a28c5d1110e4155dde0599379936d8bf011ff09e9b1de3ea5d4aa285b19d79c7",
+   "sha256_npy": "384472883cbaf676db0693f681305681ee3afbe0ceb17b235ebf1b174dfce170"
+  },
+  {
+   "id": "0002",
+   "image": "data/lab/s60/assets/profondeur/0002.png",
+   "profondeur_gt": "data/lab/s60/assets/profondeur/0002.npy",
+   "sha256_png": "5db58693f86153916de94185ffb38ef4d9f3cb50cfc2977beb1fa15c17f616b1",
+   "sha256_npy": "b4ffb3efc31d9184b9e3d7a86f037bdca68a483c37c60a91682636164ef05620"
+  },
+  {
+   "id": "0003",
+   "image": "data/lab/s60/assets/profondeur/0003.png",
+   "profondeur_gt": "data/lab/s60/assets/profondeur/0003.npy",
+   "sha256_png": "9e5ff040d9759c07bdde8a2614c1f1bcc5f9ee1df927c4032e01b2046a2da77e",
+   "sha256_npy": "29927e725eeeaea5c3a041cce04650cfce2556289c589e4b40f6500bc48822a9"
+  },
+  {
+   "id": "0004",
+   "image": "data/lab/s60/assets/profondeur/0004.png",
+   "profondeur_gt": "data/lab/s60/assets/profondeur/0004.npy",
+   "sha256_png": "a92decdbc272039f006752f457a323d35f3daa536f804b96df1e17adf7a75b07",
+   "sha256_npy": "ff66f128be5a0a0ee72b822cdc97442f51daf2d4c650468598302dc9a6263e41"
+  },
+  {
+   "id": "0005",
+   "image": "data/lab/s60/assets/profondeur/0005.png",
+   "profondeur_gt": "data/lab/s60/assets/profondeur/0005.npy",
+   "sha256_png": "5efca5f50cce8a5633207c8f32522bce6a7206ec4381d3aee78436378361b988",
+   "sha256_npy": "033ca22216da36b90f46996ffc26e79f4de828a1fd1a855aec3ed614405f7d9a"
+  },
+  {
+   "id": "0006",
+   "image": "data/lab/s60/assets/profondeur/0006.png",
+   "profondeur_gt": "data/lab/s60/assets/profondeur/0006.npy",
+   "sha256_png": "1967c85c146427c8991d2b08391689dc6539efed0284fad7f2e3f7fdea330c0e",
+   "sha256_npy": "9f1046afd9ea997d02954179544ccd306fa008a3a30fb1cc54100074470ebb6c"
+  },
+  {
+   "id": "0007",
+   "image": "data/lab/s60/assets/profondeur/0007.png",
+   "profondeur_gt": "data/lab/s60/assets/profondeur/0007.npy",
+   "sha256_png": "beaf330459faf4a337a5854ce9bce1caf22354332a10ec2a2fb5334f71e4ae58",
+   "sha256_npy": "9248a52a3748ee304b0f0d75cd5762dc3e1140243f543abadd0528dbc91bcd63"
+  },
+  {
+   "id": "0008",
+   "image": "data/lab/s60/assets/profondeur/0008.png",
+   "profondeur_gt": "data/lab/s60/assets/profondeur/0008.npy",
+   "sha256_png": "2d03334d9c93dd7d17944df921e085fb08a52fbc28301c50ddb6a58fabe6c30f",
+   "sha256_npy": "ea2be94c92191e8badad76481fb41452bb5147fbccb5104fd0a65e3f8a1f8425"
+  },
+  {
+   "id": "0009",
+   "image": "data/lab/s60/assets/profondeur/0009.png",
+   "profondeur_gt": "data/lab/s60/assets/profondeur/0009.npy",
+   "sha256_png": "914e8e871720dffb2c87d90ee2ab3e3ad4f06fe2032e0557c7e560c75783cfd9",
+   "sha256_npy": "2ec666fb685056fdfc1287d647747c72cedcb0d52e7822b85585d9b620678994"
+  }
+ ],
+ "n_scenes": 10,
+ "metrique": "absrel (moyenne |s*pred - gt| / gt, s = mediane(gt/pred), grille 45x60)"
+}

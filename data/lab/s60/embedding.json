@@ -1,0 +1,293 @@
+{
+ "schema": "numenia.s60.jeu.embedding/1",
+ "session": "S60",
+ "objet": "retrouver les voisins attendus : recall@k ; plus haut = mieux",
+ "texte": {
+  "textes": [
+   {
+    "id": "E01_a",
+    "theme": "cuisine",
+    "texte": "La recette de la tarte aux pommes est simple."
+   },
+   {
+    "id": "E01_b",
+    "theme": "cuisine",
+    "texte": "On fait cuire les pâtes dans l'eau bouillante."
+   },
+   {
+    "id": "E01_c",
+    "theme": "cuisine",
+    "texte": "Le chef prépare une sauce au beurre et à l'ail."
+   },
+   {
+    "id": "E02_a",
+    "theme": "voyage",
+    "texte": "Le train pour Marseille part à huit heures."
+   },
+   {
+    "id": "E02_b",
+    "theme": "voyage",
+    "texte": "Nous avons réservé un hôtel près de la gare."
+   },
+   {
+    "id": "E02_c",
+    "theme": "voyage",
+    "texte": "L'avion décolle vers midi avec une heure de retard."
+   },
+   {
+    "id": "E03_a",
+    "theme": "sport",
+    "texte": "L'équipe de football a gagné le match trois buts à un."
+   },
+   {
+    "id": "E03_b",
+    "theme": "sport",
+    "texte": "Le coureur termine le marathon complètement épuisé."
+   },
+   {
+    "id": "E03_c",
+    "theme": "sport",
+    "texte": "Le nageur s'entraîne chaque matin dans le bassin."
+   },
+   {
+    "id": "E04_a",
+    "theme": "animaux",
+    "texte": "Le chat dort sur le canapé près de la fenêtre."
+   },
+   {
+    "id": "E04_b",
+    "theme": "animaux",
+    "texte": "La chèvre broute l'herbe dans le pré."
+   },
+   {
+    "id": "E04_c",
+    "theme": "animaux",
+    "texte": "Les oiseaux chantent dans les arbres le matin."
+   },
+   {
+    "id": "E05_a",
+    "theme": "meteo",
+    "texte": "Il pleut fort depuis le début de la matinée."
+   },
+   {
+    "id": "E05_b",
+    "theme": "meteo",
+    "texte": "Le ciel est couvert et le vent souffle."
+   },
+   {
+    "id": "E05_c",
+    "theme": "meteo",
+    "texte": "Une tempête de neige bloque la route de montagne."
+   },
+   {
+    "id": "E06_a",
+    "theme": "ecole",
+    "texte": "Les élèves écrivent la leçon dans leur cahier."
+   },
+   {
+    "id": "E06_b",
+    "theme": "ecole",
+    "texte": "Le professeur corrige les copies de mathématiques."
+   },
+   {
+    "id": "E06_c",
+    "theme": "ecole",
+    "texte": "La classe visite le musée jeudi après-midi."
+   },
+   {
+    "id": "E07_a",
+    "theme": "musique",
+    "texte": "Le pianiste joue une sonate de Beethoven."
+   },
+   {
+    "id": "E07_b",
+    "theme": "musique",
+    "texte": "La guitare électrique résonne dans la salle."
+   },
+   {
+    "id": "E07_c",
+    "theme": "musique",
+    "texte": "Le chanteur répète avec l'orchestre avant le concert."
+   },
+   {
+    "id": "E08_a",
+    "theme": "jardin",
+    "texte": "Il faut arroser les tomates chaque soir d'été."
+   },
+   {
+    "id": "E08_b",
+    "theme": "jardin",
+    "texte": "Les fleurs sauvages poussent au bord du sentier."
+   },
+   {
+    "id": "E08_c",
+    "theme": "jardin",
+    "texte": "Le jardinier taille la haie avec un sécateur."
+   }
+  ],
+  "n_textes": 24,
+  "themes": [
+   "cuisine",
+   "voyage",
+   "sport",
+   "animaux",
+   "meteo",
+   "ecole",
+   "musique",
+   "jardin"
+  ],
+  "metrique": "recall@1 (top-1 d'un autre texte a le meme theme) et recall@3 (un des 3 premiers a le meme theme)"
+ },
+ "image": {
+  "images": [
+   {
+    "id": "I01_base",
+    "fichier": "data/lab/s60/assets/embedding/image/I01_base.png",
+    "sha256": "d47ba4c28468210c14264c43483509adda457af6f1ec8c96512516e83c70dd15",
+    "forme": "cercle",
+    "seed": 6201
+   },
+   {
+    "id": "I01_pos",
+    "fichier": "data/lab/s60/assets/embedding/image/I01_pos.png",
+    "sha256": "18b2b4cc5b3e895d62e30ab94bcd6068e7fb013df940bdea00e79260bd072fbe",
+    "forme": "cercle",
+    "seed": 6202
+   },
+   {
+    "id": "I02_base",
+    "fichier": "data/lab/s60/assets/embedding/image/I02_base.png",
+    "sha256": "fcfa1d960c9f1742dc5c98c0df508623ef5d5f11b528d0a822181a0ecb39123a",
+    "forme": "rectangle",
+    "seed": 6203
+   },
+   {
+    "id": "I02_pos",
+    "fichier": "data/lab/s60/assets/embedding/image/I02_pos.png",
+    "sha256": "2480c45e76f16b789c9efdf93550fbd9907145f880196c9f5236a58f313f7da1",
+    "forme": "rectangle",
+    "seed": 6204
+   },
+   {
+    "id": "I03_base",
+    "fichier": "data/lab/s60/assets/embedding/image/I03_base.png",
+    "sha256": "1170dd01bfae3e1abcfb99148d8643d620ce1c4b3381b9cb9b00a6d1b9d13f0e",
+    "forme": "triangle",
+    "seed": 6205
+   },
+   {
+    "id": "I03_pos",
+    "fichier": "data/lab/s60/assets/embedding/image/I03_pos.png",
+    "sha256": "86e5de9f88b4e11a862af3cb8003dc4e9fa106dcc90fa7ff98e7ef5029ca0910",
+    "forme": "triangle",
+    "seed": 6206
+   },
+   {
+    "id": "I04_base",
+    "fichier": "data/lab/s60/assets/embedding/image/I04_base.png",
+    "sha256": "f8148c01f911c6d4ea01cb9698550882c3e2530a627234d6c6ab4bdb27792117",
+    "forme": "losange",
+    "seed": 6207
+   },
+   {
+    "id": "I04_pos",
+    "fichier": "data/lab/s60/assets/embedding/image/I04_pos.png",
+    "sha256": "0cbf0f1e78086f2d356f7336681e1372dea7d7b3e48c92556ffbedd3e98b4c7d",
+    "forme": "losange",
+    "seed": 6208
+   },
+   {
+    "id": "I05_base",
+    "fichier": "data/lab/s60/assets/embedding/image/I05_base.png",
+    "sha256": "84215b1c97d8c2465e0dd3e9ee344e19a6bca6e2c3c6de2adfd0ac7b5d51d48d",
+    "forme": "cercle",
+    "seed": 6209
+   },
+   {
+    "id": "I05_pos",
+    "fichier": "data/lab/s60/assets/embedding/image/I05_pos.png",
+    "sha256": "3c28d77174472eaf937788aca5f8196d817b484a2e0f77c4dfa1c4e232634ff4",
+    "forme": "cercle",
+    "seed": 6210
+   },
+   {
+    "id": "I06_base",
+    "fichier": "data/lab/s60/assets/embedding/image/I06_base.png",
+    "sha256": "324dd98c2a555d93e64afe81c64e35a70395497b183a6dd50ac92017ebdc91aa",
+    "forme": "rectangle",
+    "seed": 6211
+   },
+   {
+    "id": "I06_pos",
+    "fichier": "data/lab/s60/assets/embedding/image/I06_pos.png",
+    "sha256": "2fd6cf1245a42fb31ac7d0bf2375d2903fa0855c3f2cfc958600e567301b3c2c",
+    "forme": "rectangle",
+    "seed": 6212
+   },
+   {
+    "id": "I07_base",
+    "fichier": "data/lab/s60/assets/embedding/image/I07_base.png",
+    "sha256": "acc26f4de31c3b9381d371c038b666a67c9876ceab2ae8e0eacf9cb9886be502",
+    "forme": "triangle",
+    "seed": 6213
+   },
+   {
+    "id": "I07_pos",
+    "fichier": "data/lab/s60/assets/embedding/image/I07_pos.png",
+    "sha256": "605f9b8543a4b5c89526f1f76fab81f8ad19ce5d9f718f2975c75edf481f8581",
+    "forme": "triangle",
+    "seed": 6214
+   },
+   {
+    "id": "I08_base",
+    "fichier": "data/lab/s60/assets/embedding/image/I08_base.png",
+    "sha256": "0925abbfeb0e49ebba37c17d8553713c908335c8bd4c7915db1daef703f5e2a3",
+    "forme": "losange",
+    "seed": 6215
+   },
+   {
+    "id": "I08_pos",
+    "fichier": "data/lab/s60/assets/embedding/image/I08_pos.png",
+    "sha256": "c62cc74fe5282512fe962263816daceab8410e226b43d8ec359cce4de5b506dd",
+    "forme": "losange",
+    "seed": 6216
+   }
+  ],
+  "paires": [
+   {
+    "base": "I01_base",
+    "positif": "I01_pos"
+   },
+   {
+    "base": "I02_base",
+    "positif": "I02_pos"
+   },
+   {
+    "base": "I03_base",
+    "positif": "I03_pos"
+   },
+   {
+    "base": "I04_base",
+    "positif": "I04_pos"
+   },
+   {
+    "base": "I05_base",
+    "positif": "I05_pos"
+   },
+   {
+    "base": "I06_base",
+    "positif": "I06_pos"
+   },
+   {
+    "base": "I07_base",
+    "positif": "I07_pos"
+   },
+   {
+    "base": "I08_base",
+    "positif": "I08_pos"
+   }
+  ],
+  "n_images": 16,
+  "metrique": "recall@1 symetrique sur 16 images : le plus proche d'une image doit etre sa paire (meme objet decale)"
+ }
+}

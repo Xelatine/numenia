@@ -1,0 +1,141 @@
+{
+ "schema": "numenia.s60.jeu.texte/1",
+ "session": "S60",
+ "objet": "questions ouvertes notees par grille de criteres scellee (regex), pas de QCM, pas de LLM juge",
+ "consigne": "reponse libre, une phrase courte ; notation binaire par critere regex apres normalisation (minuscules, accents retires)",
+ "prompt_template": "Tu es un assistant francophone. Réponds à la question suivante par une phrase courte et précise, sans explication longue.\nQuestion : {question}\nRéponse :",
+ "max_tokens": 128,
+ "mode": "chat",
+ "temperature": 0.0,
+ "questions": [
+  {
+   "id": "T01",
+   "domaine": "francais",
+   "question": "Quel est le participe passé du verbe « prendre » ?",
+   "reponses_attendues": [
+    "pris"
+   ],
+   "criteres": [
+    {
+     "id": "c1",
+     "description": "la réponse contient le mot « pris »",
+     "regex": "\\bpris\\b"
+    }
+   ]
+  },
+  {
+   "id": "T02",
+   "domaine": "francais",
+   "question": "Quel est le féminin du nom « acteur » ?",
+   "reponses_attendues": [
+    "actrice"
+   ],
+   "criteres": [
+    {
+     "id": "c1",
+     "description": "la réponse contient le mot « actrice »",
+     "regex": "\\bactrice\\b"
+    }
+   ]
+  },
+  {
+   "id": "T03",
+   "domaine": "maths",
+   "question": "Combien font 17 fois 4 ?",
+   "reponses_attendues": [
+    "68"
+   ],
+   "criteres": [
+    {
+     "id": "c1",
+     "description": "la réponse contient le nombre 68",
+     "regex": "(?<!\\d)68(?!\\d)"
+    }
+   ]
+  },
+  {
+   "id": "T04",
+   "domaine": "maths",
+   "question": "Un triangle a deux angles de 50 degrés et 60 degrés. Combien mesure le troisième angle, en degrés ?",
+   "reponses_attendues": [
+    "70"
+   ],
+   "criteres": [
+    {
+     "id": "c1",
+     "description": "la réponse contient 70 ou « soixante-dix »",
+     "regex": "(?<!\\d)70(?!\\d)|\\bsoixante[- ]dix\\b"
+    }
+   ]
+  },
+  {
+   "id": "T05",
+   "domaine": "histoire",
+   "question": "En quelle année la Révolution française a-t-elle commencé ?",
+   "reponses_attendues": [
+    "1789"
+   ],
+   "criteres": [
+    {
+     "id": "c1",
+     "description": "la réponse contient 1789",
+     "regex": "(?<!\\d)1789(?!\\d)"
+    }
+   ]
+  },
+  {
+   "id": "T06",
+   "domaine": "geographie",
+   "question": "Quel fleuve traverse Paris et se jette dans la Manche ?",
+   "reponses_attendues": [
+    "Seine"
+   ],
+   "criteres": [
+    {
+     "id": "c1",
+     "description": "la réponse contient « Seine »",
+     "regex": "\\bseine\\b"
+    }
+   ]
+  },
+  {
+   "id": "T07",
+   "domaine": "sciences",
+   "question": "Quel gaz les plantes absorbent-elles pour la photosynthèse ?",
+   "reponses_attendues": [
+    "dioxyde de carbone",
+    "CO2"
+   ],
+   "criteres": [
+    {
+     "id": "c1",
+     "description": "la réponse contient « dioxyde de carbone », CO2 ou « gaz carbonique »",
+     "regex": "\\bdioxyde de carbone\\b|\\bgaz carbonique\\b|\\bco2\\b|\\bco 2\\b"
+    }
+   ]
+  },
+  {
+   "id": "T08",
+   "domaine": "sciences",
+   "question": "Combien de planètes compte le Système solaire ?",
+   "reponses_attendues": [
+    "8"
+   ],
+   "criteres": [
+    {
+     "id": "c1",
+     "description": "la réponse contient 8 ou « huit »",
+     "regex": "(?<!\\d)8(?!\\d)|\\bhuit\\b"
+    }
+   ]
+  }
+ ],
+ "n_questions": 8,
+ "repartition_domaines": {
+  "francais": 2,
+  "geographie": 1,
+  "histoire": 1,
+  "maths": 2,
+  "sciences": 2
+ }
+}

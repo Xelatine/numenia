@@ -1,0 +1,50 @@
+{
+ "schema": "numenia.s60.jeu.audio/1",
+ "session": "S60",
+ "objet": "transcription de clips scelles ; WER et CER moyens, plus bas = mieux",
+ "source": "archive/supprime-2026-12-13/avatar/static/samples/01_jf_tebukuro.wav",
+ "source_sha256": "a78485348f4cc5bebb35edf46a38c01cc1a235ea312d494b7d5a976e17d70aaa",
+ "transcript_reference": "Coucou, moi c'est Niha, ton avatar. On va bien s'amuser ensemble aujourd'hui, tu vas voir.",
+ "transcript_source": "transcription de reference connue du clip 01_jf_tebukuro (archive avatar)",
+ "limite": "un seul clip source (6,3 s) decline en 4 variantes (propre + bruit blanc 15/10/5 dB) ; mesure la fidelite et la robustesse au bruit, pas la generalisation a d'autres voix",
+ "clips": [
+  {
+   "id": "A01_propre",
+   "fichier": "data/lab/s60/assets/audio/A01_propre.wav",
+   "sha256": "ce47c6b5c0b8e3a220bb0aa65e037ef324bc62bf003de11e7ea4620360eefa91",
+   "duree_s": 6.336,
+   "snr_db": null,
+   "seed_bruit": null
+  },
+  {
+   "id": "A02_bruit_15db",
+   "fichier": "data/lab/s60/assets/audio/A02_bruit_15db.wav",
+   "sha256": "141fd9e3efe830ea59d811a2246f5310c23bfb95e11bf8f2ddd87d00da26d3b0",
+   "duree_s": 6.336,
+   "snr_db": 15,
+   "seed_bruit": 6001
+  },
+  {
+   "id": "A03_bruit_10db",
+   "fichier": "data/lab/s60/assets/audio/A03_bruit_10db.wav",
+   "sha256": "c8c2140408ae48549b32f6b77f514730c441f809982ea41a1846e7e8a88aec5e",
+   "duree_s": 6.336,
+   "snr_db": 10,
+   "seed_bruit": 6002
+  },
+  {
+   "id": "A04_bruit_5db",
+   "fichier": "data/lab/s60/assets/audio/A04_bruit_5db.wav",
+   "sha256": "cf8105b59224a8eda144c1b3c08da09f534fbbf11b20dc047f3f77a4297ed33f",
+   "duree_s": 6.336,
+   "snr_db": 5,
+   "seed_bruit": 6003
+  }
+ ],
+ "n_clips": 4,
+ "metriques": [
+  "wer",
+  "cer"
+ ],
+ "normalisation": "minuscules, accents et ponctuation retires, jetons separes par des espaces"
+}

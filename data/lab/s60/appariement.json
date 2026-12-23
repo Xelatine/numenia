@@ -1,0 +1,306 @@
+{
+ "schema": "numenia.s60.appariement/1",
+ "session": "S60",
+ "regle": "l'enseignant est un modele role ENSEIGNANT du catalogue S50/S51/S52 (registre S54), appele avec ses poids d'origine verifies par hash ; aucun lien de distillation n'etant archive, l'appariement par domaine est declare ici, avant toute execution, et ne change plus.",
+ "competences": {
+  "texte": {
+   "competence": "Texte (savoir)",
+   "organes": [
+    "s50/qwen3-4b",
+    "s51/phi-4-mini",
+    "s50/gemma-4-12b",
+    "s50/qwen3-8b",
+    "s51/llama-3.1-8b-abliterated",
+    "s51/gemma-4-e4b-heretic",
+    "s52/gemma-4-12b-heretic",
+    "s52/qwen3.5-4b-abliterated",
+    "s52/qwen3.5-9b-abliterated",
+    "s52/qwen3.8-9b-heretic",
+    "s50/ornith-9b-uncensored"
+   ],
+   "organe_defaut": "s50/qwen3-4b",
+   "enseignant": "s50/hermes-4-14b",
+   "role_enseignant": "ENSEIGNANT",
+   "statut_enseignant": "appele",
+   "justification": "domaine langage ; s50/hermes-4-14b est role ENSEIGNANT, 9 Go, tient en RAM sur la machine ; s50/qwen3-30b-a3b (role ENSEIGNANT, 17,7 Go) n'a pas ete retenu : 21,8 Go de memoire de travail et pagination observees sur 32 Go pendant le probe, conditions non comparables. Tous les organes texte recoivent le meme prompt, le meme max_tokens et la meme grille.",
+   "poids_attendus": {
+    "id": "s50/hermes-4-14b",
+    "role": "ENSEIGNANT",
+    "manifeste": "data/lab/s50/manifests/hermes-4-14b.json",
+    "manifeste_sha256": "302096e879e96d54b1120f749c76141953675324706e8bf527032d9feff4a2a2",
+    "chemin": "data/models/s50/hermes-4-14b",
+    "fichiers": [
+     {
+      "path": "Hermes-4-14B.Q4_K_M.gguf",
+      "size": 9001753696,
+      "sha256": "46485e6f18ae50f3699c4113e0b2653984ae31fa84680423235c79058ad04e5d"
+     },
+     {
+      "path": "README.md",
+      "size": 3483,
+      "sha256": "6334fbdbabb1d20bfcecaec2b0d784077df4146043d5e0a853d47b2b0366d3c0"
+     }
+    ]
+   }
+  },
+  "audio": {
+   "competence": "Audio (transcription)",
+   "organes": [
+    "s50/parakeet-tdt-0.6b-v3"
+   ],
+   "organe_defaut": "s50/parakeet-tdt-0.6b-v3",
+   "enseignant": "s50/qwen3-asr-1.7b",
+   "role_enseignant": "ENSEIGNANT",
+   "statut_enseignant": "appele",
+   "justification": "domaine voix ; s50/qwen3-asr-1.7b est le seul ENSEIGNANT STT du catalogue S50 ; s50/qwen3-asr-0.6b est organe non execute (incompatibilite transformers). Memes 4 clips 16 kHz, meme normalisation WER/CER.",
+   "poids_attendus": {
+    "id": "s50/qwen3-asr-1.7b",
+    "role": "ENSEIGNANT",
+    "manifeste": "data/lab/s50/manifests/qwen3-asr-1.7b.json",
+    "manifeste_sha256": "eab46a7ac90b097c4c872a37e0c83574573831b81d8bba58bb6ad6d58e7d4b92",
+    "chemin": "data/models/s50/qwen3-asr-1.7b",
+    "fichiers": [
+     {
+      "path": "README.md",
+      "size": 57456,
+      "sha256": "5058416891bc47a2051557765997e8c42f8eb78a0e33c3e775bd17d4b0ba4d50"
+     },
+     {
+      "path": "chat_template.json",
+      "size": 1161,
+      "sha256": "75a8cfca24f00de72d796fbfed6858fc9614ef3dabd8696684cc3bc03a9c58ff"
+     },
+     {
+      "path": "config.json",
+      "size": 6194,
+      "sha256": "2e74a751548b8ad7d7526d29365ad8144c345d8b412b1152d25dc6698452712f"
+     },
+     {
+      "path": "generation_config.json",
+      "size": 142,
+      "sha256": "1da527824d81e07118facff437e03f2e24a23311e3bdeb2368973fe77e5f275c"
+     },
+     {
+      "path": "merges.txt",
+      "size": 1671853,
+      "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+     },
+     {
+      "path": "model-00001-of-00002.safetensors",
+      "size": 4220320824,
+      "sha256": "a4cd1f1a04d90b757dc7f7dd26254e69a013b19e80efe590a83c6a3bde8608d6"
+     },
+     {
+      "path": "model-00002-of-00002.safetensors",
+      "size": 478200688,
+      "sha256": "6e0b9d9e09e2e0238e7ef3cc8a484ab387e91b90f1900bedf88bc92d7929ccfc"
+     },
+     {
+      "path": "model.safetensors.index.json",
+      "size": 64821,
+      "sha256": "f994739fe38e5210b9e3e8ce6c6307315e2ceac3cb630e7b7414d69dce520f60"
+     },
+     {
+      "path": "preprocessor_config.json",
+      "size": 330,
+      "sha256": "45e120a4eda2c20c5d7f2ea9354e63536bf35e27aa573fb7cdf78017b378770d"
+     },
+     {
+      "path": "tokenizer_config.json",
+      "size": 12487,
+      "sha256": "4942d005604266809309cabc9f4e9cb89ce855d59b14681fdc0e1cc62ea26c4c"
+     },
+     {
+      "path": "vocab.json",
+      "size": 2776833,
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+     }
+    ]
+   }
+  },
+  "profondeur": {
+   "competence": "Profondeur",
+   "organes": [
+    "s50/dav2-small"
+   ],
+   "organe_defaut": "s50/dav2-small",
+   "enseignant": "s50/unidepth-vits14",
+   "role_enseignant": "ENSEIGNANT",
+   "statut_enseignant": "non_executable",
+   "justification": "domaine vision-3d ; les 4 ENSEIGNANT declarees (unidepth-vits14, unidepth-vitb14, mast3r, vggt-1b) ont ete testees au chargement hors ligne : configs personnalisees sans model_type / code modele absent, transformers 5.27.1 refuse. Aucune installation permise : enseignant n/d, publie comme limite.",
+   "poids_attendus": {
+    "id": "s50/unidepth-vits14",
+    "role": "ENSEIGNANT",
+    "manifeste": "data/lab/s50/manifests/unidepth-vits14.json",
+    "manifeste_sha256": "1d6d7a109002621e4f85ebd83da6e747c64ca14611feaf114d2436cd5f54df31",
+    "chemin": "data/models/s50/unidepth-vits14",
+    "fichiers": [
+     {
+      "path": "README.md",
+      "size": 397,
+      "sha256": "56b1da4f52d78fd22d6191aa40b6e59223072e32393907494c31aff7b57ba3be"
+     },
+     {
+      "path": "config.json",
+      "size": 3483,
+      "sha256": "ecc1f898690debe387d10329cca5d9d66a0a447ce83c3a2a7ae3673c7ce43cfe"
+     },
+     {
+      "path": "model.safetensors",
+      "size": 136777580,
+      "sha256": "93705cb3295dd7476b44911b8a55f5215bf74e8d5eccd27cecdb1b338270a648"
+     }
+    ]
+   },
+   "enseignants_verifies": [
+    {
+     "id": "s50/unidepth-vits14",
+     "role": "ENSEIGNANT",
+     "manifeste": "data/lab/s50/manifests/unidepth-vits14.json",
+     "manifeste_sha256": "1d6d7a109002621e4f85ebd83da6e747c64ca14611feaf114d2436cd5f54df31",
+     "chemin": "data/models/s50/unidepth-vits14",
+     "fichiers": [
+      {
+       "path": "README.md",
+       "size": 397,
+       "sha256": "56b1da4f52d78fd22d6191aa40b6e59223072e32393907494c31aff7b57ba3be"
+      },
+      {
+       "path": "config.json",
+       "size": 3483,
+       "sha256": "ecc1f898690debe387d10329cca5d9d66a0a447ce83c3a2a7ae3673c7ce43cfe"
+      },
+      {
+       "path": "model.safetensors",
+       "size": 136777580,
+       "sha256": "93705cb3295dd7476b44911b8a55f5215bf74e8d5eccd27cecdb1b338270a648"
+      }
+     ]
+    },
+    {
+     "id": "s50/unidepth-vitb14",
+     "role": "ENSEIGNANT",
+     "manifeste": "data/lab/s50/manifests/unidepth-vitb14.json",
+     "manifeste_sha256": "d04b22f18393783cfd93d9068e140b47a7cea7fb733ef958a0c1b7247454e61d",
+     "chemin": "data/models/s50/unidepth-vitb14",
+     "fichiers": [
+      {
+       "path": "README.md",
+       "size": 397,
+       "sha256": "56b1da4f52d78fd22d6191aa40b6e59223072e32393907494c31aff7b57ba3be"
+      },
+      {
+       "path": "config.json",
+       "size": 3483,
+       "sha256": "5f16045f79d323ea3d457b1b25eead9d9772e932df12bc6e5711fd78422db3cc"
+      },
+      {
+       "path": "model.safetensors",
+       "size": 457726148,
+       "sha256": "871289bd6464fc1a8088fcd2a9bbe39f7746aa40cfa562c608f8e928bf053597"
+      }
+     ]
+    },
+    {
+     "id": "s50/mast3r",
+     "role": "ENSEIGNANT",
+     "manifeste": "data/lab/s50/manifests/mast3r.json",
+     "manifeste_sha256": "23a5eddb31b4ad9c84f6d8f76811e8cebcb808cc8625ba294e10ec55453248b2",
+     "chemin": "data/models/s50/mast3r",
+     "fichiers": [
+      {
+       "path": "README.md",
+       "size": 1881,
+       "sha256": "3901981687f53f1340af7e83fff3dc3f899fe8424796dffea520f312ce9125c4"
+      },
+      {
+       "path": "config.json",
+       "size": 546,
+       "sha256": "718eb93dc4f9e4332b60cc0041af962d712cbd346d7770ce35c5b22cff68eae4"
+      },
+      {
+       "path": "model.safetensors",
+       "size": 2754661648,
+       "sha256": "0a615eb05fa9db654050aa655945ee5696e7c6c1b7f93f1ee8c37249010f6feb"
+      }
+     ]
+    },
+    {
+     "id": "s50/vggt-1b",
+     "role": "ENSEIGNANT",
+     "manifeste": "data/lab/s50/manifests/vggt-1b.json",
+     "manifeste_sha256": "24ba25c46b3709349d0939a706525164d5081d6b700357b3c06579a3bae0e1a5",
+     "chemin": "data/models/s50/vggt-1b",
+     "fichiers": [
+      {
+       "path": "README.md",
+       "size": 2060,
+       "sha256": "d666ecaba89db88cb66bf06db6daddfdc2400e13f2a39e39c84e888b27fbc615"
+      },
+      {
+       "path": "config.json",
+       "size": 62,
+       "sha256": "a73e929a168b900546a84fe88cd70dfaaf2f8e39cf77355b12984eaa686f3855"
+      },
+      {
+       "path": "model.safetensors",
+       "size": 5026367224,
+       "sha256": "f164acf60724910d8fe1578bb499d800850c7bb0948db7555c413f9fbe60467e"
+      }
+     ]
+    }
+   ]
+  },
+  "segmentation": {
+   "competence": "Segmentation",
+   "organes": [
+    "s50/sam2.1-small",
+    "s50/sam2.1-large"
+   ],
+   "organe_defaut": "s50/sam2.1-small",
+   "enseignant": null,
+   "role_enseignant": null,
+   "statut_enseignant": "aucun_enseignant_declare",
+   "justification": "aucun modele role ENSEIGNANT du catalogue n'a le domaine vision/segmentation (sam2.1-small, sam2.1-large, siglip2, dinov2, rf-detr sont tous ORGANE) ; non mesurable. Reference frere sam2.1-large publiee comme non-enseignant.",
+   "poids_attendus": null
+  },
+  "embedding": {
+   "competence": "Embedding / vecteurs",
+   "organes": [
+    "s50/qwen3-embedding-0.6b",
+    "s50/dinov2-small",
+    "s50/dinov2-base"
+   ],
+   "organe_defaut": "s50/qwen3-embedding-0.6b",
+   "enseignant": null,
+   "role_enseignant": null,
+   "statut_enseignant": "aucun_enseignant_declare",
+   "justification": "aucun modele role ENSEIGNANT du catalogue n'a le domaine memoire/vecteurs (qwen3-embedding-0.6b, dinov2-small/base sont ORGANE) ; non mesurable. Reference frere dinov2-base publiee comme non-enseignant.",
+   "poids_attendus": null
+  },
+  "vision_langage": {
+   "competence": "Vision-langage",
+   "organes": [],
+   "organe_defaut": null,
+   "enseignant": null,
+   "role_enseignant": null,
+   "statut_enseignant": "non_greffe",
+   "justification": "aucun organe VLM actif dans les 26 actifs S54 (minicpm-v-4, qwen3-vl-8b, minicpm-v-2.6 sont organes_non_execute ; aucun ENSEIGNANT VLM declare) ; greffe absente, non mesurable.",
+   "poids_attendus": null
+  }
+ },
+ "hors_perimetre": {
+  "raison": "S60 mesure 6 competences ; les 26 organes actifs hors de ces competences restent hors perimetre et sont listes en LIMITES",
+  "organes_actifs_hors_perimetre": [
+   "s50/qwen2.5-coder-7b (code.generer)",
+   "s50/seed-coder-8b (code.generer)",
+   "s50/granite-guardian-3.2-5b (securite.filtrer)",
+   "s50/rf-detr-base (image.detection)",
+   "s50/rf-detr-large (image.detection)",
+   "s50/siglip2-so400m (image.texte)",
+   "s51/silero-vad (audio.vad)",
+   "s50/clap-htsat (audio.texte)"
+  ],
+  "note_texte": "les 11 organes texte.generer actifs sont tous mesures ; les 2 organes code.generer ne sont pas des organes texte/savoir."
+ }
+}
