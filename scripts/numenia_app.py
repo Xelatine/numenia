@@ -53,6 +53,9 @@ COULEURS = {
 # doivent pas ouvrir de console quand la fenêtre tourne sans console.
 CREATE_NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0) if sys.platform.startswith("win") else 0
 
+# S62 — la regle du temps, affichee dans l'application (bandeau permanent + journal)
+REGLE_TEMPS = "un verdict rendu en 5 minutes est suspect — un verdict rendu après une nuit est normal"
+
 
 # ---------------------------------------------------------------------------
 # Donnees (lues sur disque, sans interface)
@@ -243,7 +246,7 @@ def texte_fusion() -> str:
 def texte_journal() -> str:
     lignes = C.lire_journal()
     tous = bool(lignes) and all(l.get("etiquete") for l in lignes)
-    out = ["JOURNAL — la vie de Numenia en continu (loi 9)", ""]
+    out = ["JOURNAL — la vie de Numenia en continu (loi 9)", "", "RÈGLE DU TEMPS — " + REGLE_TEMPS, ""]
     out.append(f"{len(lignes)} événements · tous étiquetés : {tous} · journal data/lab/s61/journal.jsonl")
     out.append("")
     for l in reversed(lignes[-300:]):
@@ -435,7 +438,7 @@ class ApplicationPC:
         self._plan_selection: str | None = None
         self._org_fiches: list[dict] = []
         self._obj_plans: list[dict] = []
-        root.title("Numenia S61 — Pont universel (application PC)")
+        root.title("Numenia S62 — La méticule (application PC)")
         root.configure(bg=COULEURS["fond"])
         root.geometry("1180x780")
         root.minsize(960, 640)
@@ -497,14 +500,21 @@ class ApplicationPC:
         tk = self.tk
         entete = tk.Frame(self.root, bg=COULEURS["fond"])
         entete.pack(side="top", fill="x", padx=16, pady=(12, 0))
-        tk.Label(entete, text="NUMENIA // PONT UNIVERSEL S61", bg=COULEURS["fond"], fg=COULEURS["texte"], font=("Courier New", 18, "bold")).pack(anchor="w")
+        tk.Label(entete, text="NUMENIA // LA MÉTICULE S62", bg=COULEURS["fond"], fg=COULEURS["texte"], font=("Courier New", 18, "bold")).pack(anchor="w")
         tk.Label(
             entete,
             text="Application PC locale — fenêtre native, aucun navigateur, aucun serveur, aucun port",
             bg=COULEURS["fond"],
             fg=COULEURS["doux"],
             font=("Courier New", 9),
-        ).pack(anchor="w", pady=(2, 8))
+        ).pack(anchor="w", pady=(2, 2))
+        tk.Label(
+            entete,
+            text="RÈGLE DU TEMPS — " + REGLE_TEMPS,
+            bg=COULEURS["fond"],
+            fg=COULEURS["warn"],
+            font=("Courier New", 9, "bold"),
+        ).pack(anchor="w", pady=(0, 6))
         barre = tk.Frame(entete, bg=COULEURS["fond"])
         barre.pack(anchor="w", pady=(0, 8))
         for nom in self.ORDRE:
