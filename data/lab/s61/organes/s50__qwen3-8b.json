@@ -1,0 +1,205 @@
+{
+ "schema": "numenia.s61.organe/1",
+ "session": "S61",
+ "date": "2026-12-23T17:51:18+00:00",
+ "id": "s50__qwen3-8b",
+ "source_id": "s50/qwen3-8b",
+ "entree": "models/inbox/qwen3-8b.json",
+ "manifeste": "models/inbox/qwen3-8b.json",
+ "manifeste_sha256": "1cc86abafb1704f5fcf99ef367cb5d41c0eb97d11d398feedeb4c8cf8ede233f",
+ "dossier": "data/models/s50/qwen3-8b",
+ "empreinte_poids": "10d3430932bd3403413da5a4c7c140727804a0a8a7d9dbd99f46586b30bfc791",
+ "role_catalogue": "ORGANE",
+ "domaine_declare": "langage",
+ "licence": {
+  "declaree": "apache-2.0",
+  "source": "carte Hugging Face (S50)",
+  "non_commerciale": false,
+  "permissive": true,
+  "extraits": [],
+  "greffe_autorisee": true,
+  "regle": "licence non commerciale ou inconnue = refus de greffe publie"
+ },
+ "anatomie": {
+  "formats": [
+   "gguf"
+  ],
+  "poids_octets": 5027784512,
+  "params": 8190735360,
+  "quants": {
+   "Q6_K": 37,
+   "F32": 145,
+   "Q4_K": 217
+  },
+  "quantifiable": "deja quantifie (Q4_K)",
+  "architecture": "qwen3",
+  "famille": "transformeur causal dense",
+  "configs": [
+   {
+    "path": "config.json",
+    "model_type": "qwen3",
+    "class_name": [
+     "Qwen3ForCausalLM"
+    ],
+    "layers": 36,
+    "hidden": 4096,
+    "heads": 32,
+    "vocab": 151936,
+    "context": 40960
+   }
+  ],
+  "tokenizer": {},
+  "meta_extraite": {
+   "general.architecture": "qwen3",
+   "general.type": "model",
+   "general.name": "Qwen3-8B",
+   "general.basename": "Qwen3-8B",
+   "general.quantized_by": "Unsloth",
+   "general.size_label": "8B",
+   "general.repo_url": "https://huggingface.co/unsloth",
+   "qwen3.block_count": 36,
+   "qwen3.context_length": 40960,
+   "qwen3.embedding_length": 4096,
+   "qwen3.feed_forward_length": 12288,
+   "qwen3.attention.head_count": 32,
+   "qwen3.attention.head_count_kv": 8,
+   "qwen3.rope.freq_base": 1000000.0,
+   "qwen3.attention.layer_norm_rms_epsilon": 9.999999974752427e-07,
+   "qwen3.attention.key_length": 128,
+   "qwen3.attention.value_length": 128,
+   "general.quantization_version": 2,
+   "general.file_type": 15
+  },
+  "tenseurs_lus": 399,
+  "erreurs_lecture": []
+ },
+ "architecture_detectee": {
+  "famille": "transformeur causal dense",
+  "architecture": "qwen3",
+  "formats": [
+   "gguf"
+  ],
+  "parametres": 8190735360,
+  "quantification": "deja quantifie (Q4_K)",
+  "taille_octets": 5027784512,
+  "taille_go": 5.03,
+  "couches": 36
+ },
+ "modalites": {
+  "entree": [
+   "texte"
+  ],
+  "sortie": [
+   "texte"
+  ]
+ },
+ "capacite": "texte.generer",
+ "tache_probable": "generation de texte (questions, reponses, calculs)",
+ "tache_estimee_par": "anatomie + sonde",
+ "budget_memoire": {
+  "poids_go": 5.03,
+  "memoire_travail_estimee_mo": 6534.7,
+  "regle": "1,25 x poids + 250 Mo (estimation avant sonde)",
+  "memoire_observee_mo": 8054.9
+ },
+ "dependances": {
+  "dependances": [
+   {
+    "nom": "llama_cpp (runtime python local)",
+    "disponible": true
+   }
+  ],
+  "toutes_disponibles": true
+ },
+ "fichiers": [
+  {
+   "path": "data/models/s50/qwen3-8b/Qwen3-8B-Q4_K_M.gguf",
+   "bytes": 5027784512,
+   "sha256": "120307ba529eb2439d6c430d94104dabd578497bc7bfe7e322b5d9933b449bd4"
+  },
+  {
+   "path": "data/models/s50/qwen3-8b/config.json",
+   "bytes": 754,
+   "sha256": "044d62050d8fad299daf9f88cc37ed1b4e44c4b0ee7410c14699b71ab5538241"
+  }
+ ],
+ "law9": {
+  "label": "organe-s50__qwen3-8b-10d34309",
+  "code": 20,
+  "coverage": 1.0,
+  "tensors": 399,
+  "source": "external-declared"
+ },
+ "greffe": {
+  "statut": "refuse",
+  "raisons": [
+   "egalite S60 sous le seuil 95 % : ratio 87.5 %"
+  ],
+  "portes": {
+   "declaree": {
+    "ok": true,
+    "schema": "numenia.s48.organ/1",
+    "files_verifies": 3,
+    "tensors_law9": 399,
+    "licence": "apache-2.0",
+    "erreurs": [],
+    "preuve": "manifeste S48 + loi 9 code 20 + hashes des fichiers verifies"
+   },
+   "isolee": {
+    "ok": true,
+    "processus_separe": true,
+    "appel_sonde": true,
+    "coeur_avant": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+    "coeur_apres": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+    "coeur_inchange": true,
+    "ecritures_organe": [],
+    "duree_sonde_s": 13.24,
+    "memoire_sonde_mo": 8054.9,
+    "erreurs": [],
+    "preuve": "appel en sous-processus isole, coeur S40 inchange, aucune ecriture"
+   },
+   "ablatable": {
+    "ok": true,
+    "repli": "chaine S56 (gate) ou service retire proprement",
+    "etait_actif": false,
+    "retrait_simule": false,
+    "capacite_encore_couverte": true,
+    "carte_apres_ablation": [
+     "texte.generer"
+    ],
+    "erreurs": [],
+    "preuve": "retrait de l'organe de la carte active ; repli = chaine S56 (gate) ou service retire proprement"
+   }
+  }
+ },
+ "sonde": {
+  "executee": true,
+  "entree": "texte neutre : Bonjour. Dis en une phrase courte ce que tu sais faire.",
+  "sortie": "<think>\nOkay, the user asked me to say in one short sentence what I can do. Let me think. I need to be concise but cover the main",
+  "tache_observee": "texte -> texte (reponse conversationnelle)",
+  "duree_s": 13.24,
+  "pic_memoire_mo": 8054.9,
+  "erreur": null,
+  "modele_sonde": "data/models/s50/qwen3-8b/Qwen3-8B-Q4_K_M.gguf"
+ },
+ "egalite_s60": {
+  "statut": "mesure",
+  "source": "resultats S60 scelles (lecture seule, jeu inchange)",
+  "tache": "texte",
+  "score": 0.875,
+  "enseignant": 1.0,
+  "sens": "haut",
+  "ratio_pct": 87.5,
+  "seuil": 95.0,
+  "verdict": "🟡",
+  "ok": false,
+  "preuve": "data/lab/s60/preuves/texte__s50-qwen3-8b.json"
+ },
+ "verdict_s61": {
+  "emoji": "🔴",
+  "libelle": "refusé",
+  "statut": "refuse_egalite",
+  "motif": "egalite S60 sous le seuil 95 % : ratio 87.5 %",
+  "ratio_pct": 87.5
+ }
+}

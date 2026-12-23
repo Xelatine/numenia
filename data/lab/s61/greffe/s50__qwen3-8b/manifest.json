@@ -1,0 +1,78 @@
+{
+ "schema": "numenia.s48.organ/1",
+ "session_greffe": "S61",
+ "name": "s50__qwen3-8b",
+ "zone": "langage.texte",
+ "role": "organe",
+ "version": "s50/qwen3-8b",
+ "revision": "s50/qwen3-8b",
+ "source": "s50/qwen3-8b",
+ "license": {
+  "spdx": "apache-2.0",
+  "source": "carte Hugging Face (S50)",
+  "greffe_autorisee": true
+ },
+ "downloaded_at": "2026-12-23T17:51:18+00:00",
+ "files": [
+  {
+   "name": "data/models/s50/qwen3-8b/Qwen3-8B-Q4_K_M.gguf",
+   "bytes": 5027784512,
+   "sha256": "120307ba529eb2439d6c430d94104dabd578497bc7bfe7e322b5d9933b449bd4"
+  },
+  {
+   "name": "data/models/s50/qwen3-8b/config.json",
+   "bytes": 754,
+   "sha256": "044d62050d8fad299daf9f88cc37ed1b4e44c4b0ee7410c14699b71ab5538241"
+  },
+  {
+   "name": "data/models/s50/qwen3-8b/README.md",
+   "bytes": 20119,
+   "sha256": "47086fb5cbb8713da814a2de41b8268366a52e9562a03e514d236b8a974403c4"
+  }
+ ],
+ "weights_bytes": 0,
+ "install_bytes": 5027805385,
+ "parameters": 8190735360,
+ "law9": {
+  "label": "organe-s50__qwen3-8b-10d34309",
+  "code": 20,
+  "coverage": 1.0,
+  "tensors": 399,
+  "source": "external-declared"
+ },
+ "interface": {
+  "input": "texte",
+  "input_types": [
+   "texte/1"
+  ],
+  "output": "texte",
+  "output_types": [
+   "texte/1"
+  ],
+  "never_writes": [
+   "core",
+   "matter",
+   "motors"
+  ]
+ },
+ "limits": [
+  "poids servis figes, aucun entrainement",
+  "lecture locale hors ligne uniquement",
+  "une capacite declaree par organe"
+ ],
+ "capacite": "texte.generer",
+ "gates": {
+  "declaree": {
+   "ok": true,
+   "preuve": "manifeste S48 + loi 9 code 20 + hashes des fichiers verifies"
+  },
+  "isolee": {
+   "ok": true,
+   "preuve": "appel en sous-processus isole, coeur S40 inchange, aucune ecriture"
+  },
+  "ablatable": {
+   "ok": true,
+   "preuve": "retrait de l'organe de la carte active ; repli = chaine S56 (gate) ou service retire proprement"
+  }
+ }
+}
