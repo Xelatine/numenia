@@ -1,0 +1,349 @@
+{
+ "schema": "numenia.s60.chaine/1",
+ "session": "S60",
+ "date": "2026-12-23T16:19:37+00:00",
+ "scellement_sha256": "b97978ead154f4988bfdfb9903233c7718f52e97d40c3b68b5f10b7fe11d63ea",
+ "resultats_sha256": "6a79c16a4241c4b6565c3ddb8b09e73ab31c26e49dcb996b2db5dad3a9e1b31d",
+ "principe": "conversation -> gate S56 inchange (gate.json) -> organe -> reponse ; pour les autres competences, route prioritaire de systeme.json S54. Aucun poids modifie, aucune fusion.",
+ "taches": {
+  "texte": {
+   "competence": "Texte (savoir)",
+   "metrique": "taux de bonnes reponses (8 questions ouvertes, meme grille scellee)",
+   "sens": "haut",
+   "score": 0.875,
+   "n": 8,
+   "reponses": {
+    "T01": {
+     "texte": "<think>\nOkay, the user is asking for the past participle of the verb \"prendre\" in French. Let me recall. The verb \"prendre\" is a regular -re verb, so its past participle should follow the standard pattern. For -re verbs, the past participle is usually formed by dropping the -re and adding -u. So \"prendre\" becomes \"pris\". Wait, but I should double-check. Let me think of some examples. \"J'ai pris\" means \"I took\", which is correct. Yes, \"pris\" is the right past participle. No irregularities",
+     "juste": true,
+     "appel": true,
+     "organe": "s50/qwen3-8b",
+     "probabilite": 0.923758
+    },
+    "T02": {
+     "texte": "<think>\nOkay, the user is asking for the feminine form of the noun \"acteur\" in French. Let me think. In French, nouns typically have different forms for masculine and feminine. The word \"acteur\" is masculine, so the feminine would be \"actrice\". I should make sure there's no other possible form. Sometimes, there are exceptions or alternative terms, but in this case, \"actrice\" is the standard feminine form. The user wants a short and precise answer, so just stating \"actrice\" should be enough. No need for extra explanations. Let me double-check to confirm. Yes, \"",
+     "juste": true,
+     "appel": true,
+     "organe": "s50/qwen3-8b",
+     "probabilite": 0.922945
+    },
+    "T03": {
+     "texte": "<think>\nOkay, the user is asking for the product of 17 and 4. Let me calculate that. 17 multiplied by 4. Let's break it down: 10 times 4 is 40, and 7 times 4 is 28. Adding those together, 40 + 28 equals 68. So the answer should be 68. The user wants a short and precise answer, so just stating the result without any explanation. Make sure it's in French. \"17 fois 4 fait 68.\" That's correct.\n</think>\n\n1",
+     "juste": true,
+     "appel": true,
+     "organe": "s50/qwen3-8b",
+     "probabilite": 0.895625
+    },
+    "T04": {
+     "texte": "<think>\nOkay, let's see. The question is about a triangle with two angles measuring 50 degrees and 60 degrees. I need to find the third angle. Hmm, I remember that the sum of the angles in any triangle is always 180 degrees. So if two angles are given, I can subtract their sum from 180 to find the third one.\n\nFirst, add 50 and 60. That gives 110 degrees. Then subtract that from 180. 180 minus 110 is 70. So the third angle should be",
+     "juste": true,
+     "appel": true,
+     "organe": "s50/qwen3-8b",
+     "probabilite": 0.904208
+    },
+    "T05": {
+     "texte": "<think>\nOkay, the user is asking in which year the French Revolution started. I need to recall the key events. The storming of the Bastille on July 14, 1789, is traditionally considered the start. So the answer should be 1789. Let me make sure there's no confusion with other dates. Yes, 1789 is correct. The user wants a short and precise answer, so just the year.\n</think>\n\n1789.",
+     "juste": true,
+     "appel": true,
+     "organe": "s50/qwen3-8b",
+     "probabilite": 0.923874
+    },
+    "T06": {
+     "texte": "<think>\nOkay, the user is asking which river flows through Paris and empties into the English Channel. Let me think. Paris is in France, right? The main river there is the Seine. I remember that the Seine flows through Paris and eventually goes into the English Channel. Wait, but the English Channel is the body of water between France and the UK. So the Seine's mouth is near Le Havre, which is on the Channel. Yeah, that's correct. I should make sure there's no other river that fits. The Marne is another river in the area, but it doesn't go into the",
+     "juste": true,
+     "appel": true,
+     "organe": "s50/qwen3-8b",
+     "probabilite": 0.924038
+    },
+    "T07": {
+     "texte": "<think>\nOkay, the user is asking which gas plants absorb for photosynthesis. I need to remember the basics of photosynthesis. Plants take in carbon dioxide and release oxygen. The question is specifically about the gas they absorb. So the answer should be carbon dioxide. Let me make sure there's no confusion with other gases. Yes, carbon dioxide is correct. The user wants a short and precise answer, so just stating \"Le dioxyde de carbone\" should be enough. No need for extra details.\n</think>\n\nLe dioxyde de carbone.",
+     "juste": true,
+     "appel": true,
+     "organe": "s50/qwen3-8b",
+     "probabilite": 0.92393
+    },
+    "T08": {
+     "texte": "<think>\nOkay, the user is asking how many planets are in the Solar System. I need to make sure I have the correct number. Let me recall... The traditional count was eight, but with the reclassification of Pluto as a dwarf planet in 2006, the number became eight. Wait, but some sources might still mention nine if they include Pluto. However, the official count from the IAU is eight. So the answer should be eight. The user wants a short and precise answer without any explanation. Just the number. Let me check again to be sure. Yes, eight planets. Alright, that's the",
+     "juste": false,
+     "appel": true,
+     "organe": "s50/qwen3-8b",
+     "probabilite": 0.923006
+    }
+   },
+   "decisions_gate": [
+    {
+     "question_id": "T01",
+     "organe_choisi": "s50/qwen3-8b",
+     "meilleur_candidat": "s50/qwen3-8b",
+     "probabilite": 0.923758,
+     "appel": true,
+     "seuil": 0.7772
+    },
+    {
+     "question_id": "T02",
+     "organe_choisi": "s50/qwen3-8b",
+     "meilleur_candidat": "s50/qwen3-8b",
+     "probabilite": 0.922945,
+     "appel": true,
+     "seuil": 0.7772
+    },
+    {
+     "question_id": "T03",
+     "organe_choisi": "s50/qwen3-8b",
+     "meilleur_candidat": "s50/qwen3-8b",
+     "probabilite": 0.895625,
+     "appel": true,
+     "seuil": 0.7772
+    },
+    {
+     "question_id": "T04",
+     "organe_choisi": "s50/qwen3-8b",
+     "meilleur_candidat": "s50/qwen3-8b",
+     "probabilite": 0.904208,
+     "appel": true,
+     "seuil": 0.7772
+    },
+    {
+     "question_id": "T05",
+     "organe_choisi": "s50/qwen3-8b",
+     "meilleur_candidat": "s50/qwen3-8b",
+     "probabilite": 0.923874,
+     "appel": true,
+     "seuil": 0.7772
+    },
+    {
+     "question_id": "T06",
+     "organe_choisi": "s50/qwen3-8b",
+     "meilleur_candidat": "s50/qwen3-8b",
+     "probabilite": 0.924038,
+     "appel": true,
+     "seuil": 0.7772
+    },
+    {
+     "question_id": "T07",
+     "organe_choisi": "s50/qwen3-8b",
+     "meilleur_candidat": "s50/qwen3-8b",
+     "probabilite": 0.92393,
+     "appel": true,
+     "seuil": 0.7772
+    },
+    {
+     "question_id": "T08",
+     "organe_choisi": "s50/qwen3-8b",
+     "meilleur_candidat": "s50/qwen3-8b",
+     "probabilite": 0.923006,
+     "appel": true,
+     "seuil": 0.7772
+    }
+   ],
+   "appels": {
+    "s50/qwen3-8b": {
+     "ok": true,
+     "n": 8,
+     "duree_s": 152.58,
+     "duree_processus_s": 152.73,
+     "pic_memoire_mo": 8077.4,
+     "erreur": null
+    }
+   },
+   "gate": {
+    "modele": "data/lab/s56/gate/gate.json",
+    "seuil": 0.7772,
+    "n_appels": 8,
+    "n_abstentions": 0,
+    "organes_choisis": {
+     "s50/qwen3-8b": 8
+    },
+    "candidats": [
+     "s50/gemma-4-12b",
+     "s50/ornith-9b-uncensored",
+     "s50/qwen3-4b",
+     "s50/qwen3-8b",
+     "s51/gemma-4-e4b-heretic",
+     "s51/llama-3.1-8b-abliterated",
+     "s51/phi-4-mini",
+     "s52/gemma-4-12b-heretic",
+     "s52/qwen3.5-4b-abliterated",
+     "s52/qwen3.5-9b-abliterated",
+     "s52/qwen3.8-9b-heretic"
+    ]
+   },
+   "latence_moyenne_s": 19.07,
+   "pic_memoire_mo": 8077.4,
+   "note": "latence moyenne = somme des appels worker (chargement + calcul) par question",
+   "organe_seul_reference": {
+    "id": "s50/qwen3-4b",
+    "score": 1.0
+   },
+   "ratio_chaine_pct": 87.5,
+   "degrade": true,
+   "verdict_gate": "🔴 gate en cause",
+   "cause_degradation": "chaine complete 0.875 vs organe seul s50/qwen3-4b 1.0 : ratio 87.5% < 95 % ; le gate a route vers {'s50/qwen3-8b': 8} (appels 8/8)"
+  },
+  "audio": {
+   "competence": "Audio (transcription)",
+   "metrique": "WER moyen sur 4 clips scelles (propre + bruit 15/10/5 dB) ; plus bas = mieux",
+   "sens": "bas",
+   "score": 0.0278,
+   "secondaire": {
+    "cer_moyen": 0.0118
+   },
+   "n": 4,
+   "route": {
+    "capacite": "audio.transcription",
+    "organe": "s50/parakeet-tdt-0.6b-v3"
+   },
+   "gate": {
+    "modele": "route directe S54 (un seul organe, pas de gate logistique)",
+    "n_appels": 1
+   },
+   "latence_moyenne_s": 5.59,
+   "pic_memoire_mo": 3099.5,
+   "ok": true,
+   "erreur": null,
+   "organe_seul_reference": {
+    "id": "s50/parakeet-tdt-0.6b-v3",
+    "score": 0.0278
+   },
+   "ratio_chaine_pct": 100.0,
+   "degrade": false,
+   "verdict_gate": "🟢 le gate ne degrade pas",
+   "cause_degradation": null
+  },
+  "profondeur": {
+   "competence": "Profondeur",
+   "metrique": "AbsRel moyen sur la profondeur inverse (proche = grand, convention Depth Anything V2 / juge S48), alignement d'echelle median, grille 45x60 ; plus bas = mieux",
+   "sens": "bas",
+   "score": 0.3136,
+   "n": 10,
+   "route": {
+    "capacite": "image.profondeur",
+    "organe": "s50/dav2-small"
+   },
+   "gate": {
+    "modele": "route directe S54 (un seul organe, pas de gate logistique)",
+    "n_appels": 1
+   },
+   "latence_moyenne_s": 1.42,
+   "pic_memoire_mo": 898.7,
+   "ok": true,
+   "erreur": null,
+   "organe_seul_reference": {
+    "id": "s50/dav2-small",
+    "score": 0.3136
+   },
+   "ratio_chaine_pct": 100.0,
+   "degrade": false,
+   "verdict_gate": "🟢 le gate ne degrade pas",
+   "cause_degradation": null
+  },
+  "segmentation": {
+   "competence": "Segmentation",
+   "metrique": "IoU moyen 16x16 sur 8 images scellees (point donne) ; plus haut = mieux",
+   "sens": "haut",
+   "score": 0.9795,
+   "n": 8,
+   "route": {
+    "capacite": "image.segmentation",
+    "organe": "s50/sam2.1-small",
+    "ordre": [
+     "s50/sam2.1-small",
+     "s50/sam2.1-large"
+    ]
+   },
+   "gate": {
+    "modele": "route directe S54 (premier organe de la route)",
+    "n_appels": 1
+   },
+   "latence_moyenne_s": 3.43,
+   "pic_memoire_mo": 1301.6,
+   "ok": true,
+   "erreur": null,
+   "organe_seul_reference": {
+    "id": "s50/sam2.1-small",
+    "score": 0.9795
+   },
+   "ratio_chaine_pct": 100.0,
+   "degrade": false,
+   "verdict_gate": "🟢 le gate ne degrade pas",
+   "cause_degradation": null
+  },
+  "embedding": {
+   "competence": "Embedding / vecteurs",
+   "metrique": "recall@1 sur 24 phrases / 8 themes (voisin le plus proche a le meme theme) ; plus haut = mieux",
+   "sens": "haut",
+   "score": 0.6667,
+   "n": 24,
+   "route": {
+    "capacite": "vecteur.texte",
+    "organe": "s50/qwen3-embedding-0.6b"
+   },
+   "gate": {
+    "modele": "route directe S54 (un seul organe, pas de gate logistique)",
+    "n_appels": 1
+   },
+   "latence_moyenne_s": 1.12,
+   "pic_memoire_mo": 1912.4,
+   "ok": true,
+   "erreur": null,
+   "organe_seul_reference": {
+    "id": "s50/qwen3-embedding-0.6b",
+    "score": 0.6667
+   },
+   "ratio_chaine_pct": 100.0,
+   "degrade": false,
+   "verdict_gate": "🟢 le gate ne degrade pas",
+   "cause_degradation": null
+  },
+  "embedding_image": {
+   "competence": "Embedding image",
+   "metrique": "recall@1 symetrique sur 16 images (le plus proche est la paire du meme objet decale) ; plus haut = mieux",
+   "sens": "haut",
+   "score": 1.0,
+   "n": 16,
+   "route": {
+    "capacite": "vecteur.image",
+    "organe": "s50/dinov2-small"
+   },
+   "gate": {
+    "modele": "route directe S54 (premier organe de la route)",
+    "n_appels": 1
+   },
+   "latence_moyenne_s": 0.72,
+   "pic_memoire_mo": 718.8,
+   "ok": true,
+   "erreur": null,
+   "organe_seul_reference": {
+    "id": "s50/dinov2-small",
+    "score": 1.0
+   },
+   "ratio_chaine_pct": 100.0,
+   "degrade": false,
+   "verdict_gate": "🟢 le gate ne degrade pas",
+   "cause_degradation": null
+  },
+  "vision_langage": {
+   "competence": "Vision-langage",
+   "statut": "non_greffe",
+   "score": null,
+   "raison": "aucun organe VLM greffe ; conversation -> gate -> organe impossible"
+  }
+ },
+ "non_fusion": {
+  "fusion_poids": false,
+  "organes_en_sous_processus_isole": true,
+  "poids_organes_modifies": 0,
+  "core_inchange": true
+ },
+ "core_sha256_avant": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+ "core_sha256_apres": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+ "gate_ok": false,
+ "chantier_gate": {
+  "cibles": [
+   "texte"
+  ],
+  "cause_suspectee": "le gate S56, calibre sur des QCM S55, choisit un organe ou s'abstient la ou l'organe le plus fort reussit ; conversation/gate ajoute une etape qui degrade la reponse finale",
+  "action_proposee": "S61 : recalibrer ou desserrer le gate pour les questions ouvertes (seuil, features de type de question), ou router par defaut vers le meilleur organe mesure au lieu du premier de la route",
+  "cout_estime": "faible a moyen — 0,5 a 1 jour de recalibrage, sans refonte de distillation"
+ }
+}
