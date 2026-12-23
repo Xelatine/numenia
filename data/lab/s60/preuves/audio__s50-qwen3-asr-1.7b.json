@@ -1,0 +1,60 @@
+{
+ "schema": "numenia.s60.preuve.audio/1",
+ "session": "S60",
+ "domaine": "audio",
+ "modele_id": "s50/qwen3-asr-1.7b",
+ "role": "enseignant",
+ "ok": true,
+ "erreur": null,
+ "scellement_sha256": "b97978ead154f4988bfdfb9903233c7718f52e97d40c3b68b5f10b7fe11d63ea",
+ "jeu_sha256": "ebfa8b7bf22fc94e314398d673a4070b17ed37e7b634eeb92777360c68d838b3",
+ "transcript_reference": "Coucou, moi c'est Niha, ton avatar. On va bien s'amuser ensemble aujourd'hui, tu vas voir.",
+ "sorties": {
+  "A01_propre": {
+   "texte": "Coucou, moi c'est Nihah, ton avatar. On va bien s'amuser ensemble aujourd'hui. Tu vas voir.",
+   "brut": "system\n\nuser\n\nassistant\nlanguage French<asr_text>Coucou, moi c'est Nihah, ton avatar. On va bien s'amuser ensemble aujourd'hui. Tu vas voir."
+  },
+  "A02_bruit_15db": {
+   "texte": "Coucou, moi c'est Nihah. Ton avatar. On va bien s'amuser ensemble aujourd'hui. Tu vas voir.",
+   "brut": "system\n\nuser\n\nassistant\nlanguage French<asr_text>Coucou, moi c'est Nihah. Ton avatar. On va bien s'amuser ensemble aujourd'hui. Tu vas voir."
+  },
+  "A03_bruit_10db": {
+   "texte": "Coucou, moi c'est Mihha. Ton avatar. On va bien tamiser ensemble aujourd'hui. Qui va voir?",
+   "brut": "system\n\nuser\n\nassistant\nlanguage French<asr_text>Coucou, moi c'est Mihha. Ton avatar. On va bien tamiser ensemble aujourd'hui. Qui va voir?"
+  },
+  "A04_bruit_5db": {
+   "texte": "Bonjour. Moi c'est Misha. Ton avatar. On va bien s'amuser ensemble aujourd'hui. Qui va voir.",
+   "brut": "system\n\nuser\n\nassistant\nlanguage French<asr_text>Bonjour. Moi c'est Misha. Ton avatar. On va bien s'amuser ensemble aujourd'hui. Qui va voir."
+  }
+ },
+ "notations": {
+  "A01_propre": {
+   "wer": 0.0556,
+   "cer": 0.0118
+  },
+  "A02_bruit_15db": {
+   "wer": 0.0556,
+   "cer": 0.0118
+  },
+  "A03_bruit_10db": {
+   "wer": 0.2778,
+   "cer": 0.0941
+  },
+  "A04_bruit_5db": {
+   "wer": 0.2222,
+   "cer": 0.1059
+  }
+ },
+ "score": 0.1528,
+ "secondaire": {
+  "cer_moyen": 0.0559,
+  "wer_moyen": 0.1528
+ },
+ "n": 4,
+ "duree_s": 137.2,
+ "duree_processus_s": 139.07,
+ "chargement_s": 44.6,
+ "calcul_s": 48.29,
+ "pic_memoire_mo": 14094.7,
+ "horodatage": "2026-12-23T15:54:48+00:00"
+}

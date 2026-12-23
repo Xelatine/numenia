@@ -413,7 +413,13 @@ def poids_attendus(model_id: str) -> dict:
 def spec_pour(model_id: str) -> dict:
     s = s54()
     if model_id in s.SPECS_BY_ID:
-        return dict(s.SPECS_BY_ID[model_id])
+        spec = dict(s.SPECS_BY_ID[model_id])
+        if spec.get("kind") == "gguf_chat":
+            # Le jeu scelle texte fixe le mode chat pour tous (meme prompt, meme
+            # max_tokens).  5 organes texte sont en mode completion dans leur
+            # spec S54 : on impose chat pour l'egalite des conditions.
+            spec["mode"] = "chat"
+        return spec
     e = entree_registre(model_id)
     if not e:
         raise SystemExit(f"modele inconnu : {model_id}")
@@ -434,6 +440,12 @@ def spec_pour(model_id: str) -> dict:
 
 def call_worker(spec: dict, inputs: dict, timeout: int = 1800) -> dict:
     kind = spec["kind"]
+    # Le worker S60 expose les entrees completes du jeu scelle (grille 45x60,
+    # segment avec point) sous ses propres noms de handler.
+    if kind == "image_depth":
+        kind = "image_depth_full"
+    elif kind == "image_segment":
+        kind = "image_segment_point"
     request = {"kind": kind, "inputs": inputs}
     if kind == "gguf_chat":
         request["modele"] = spec["modele"]
@@ -1142,7 +1154,7 @@ def _run_texte(domaine: str, model_id: str, role: str, jeu: dict, seal_sha: str,
         "jeu_sha256": sha256_file(LAB / "texte.json"),
         "prompt_template": QUESTION_PROMPT,
         "max_tokens": MAX_TOKENS_TEXTE,
-        "mode": "chat",
+        "mode": spec.get("mode", "chat"),
         "temperature": 0.0,
         "sorties": sorties,
         "notations": notations,
@@ -1245,6 +1257,33 @@ def evaluer_audio(seal_sha: str, force: bool = False) -> dict:
     return {"competence": "Audio (transcription)", "metrique": ens["metrique"], "sens": "bas", "enseignant": ens, "organes": organes, "defaut": ORGANE_AUDIO, "details": {"n_clips": n, "secondaire_enseignant": ens.get("secondaire"), "secondaire_organe": organes[ORGANE_AUDIO].get("secondaire")}}
 
 
+def _absrel_nearness(grille, gt_full) -> tuple:
+    """AbsRel sur la profondeur metrique inverse (proche = grand), convention Depth Anything V2 / juge S48.
+
+    Le .npy scelle contient la profondeur metrique GT ; le modele sort une
+    carte de proximite (predicted_depth).  On transforme le GT (1 / max(gt, 0,2))
+    sur la grille 45x60 puis on aligne l'echelle mediane, comme le juge S48.
+    """
+    import numpy as np
+
+    gt = np.asarray(gt_full, dtype=np.float32)
+    if gt.shape != (45, 60):
+        gt = gt.reshape(45, gt.shape[0] // 45, 60, gt.shape[1] // 60).mean(axis=(1, 3))
+    gt_near = 1.0 / np.clip(gt, 0.2, None)
+    pred = np.asarray(grille, dtype=np.float32) if grille else None
+    if pred is None or pred.shape != (45, 60):
+        return None
+    valide = np.isfinite(gt_near) & np.isfinite(pred) & (gt_near > 0) & (pred > 0)
+    if not valide.any():
+        return None
+    g = gt_near[valide]
+    pr = pred[valide]
+    echelle = float(np.median(g / pr))
+    absrel = float(np.mean(np.abs(echelle * pr - g) / g))
+    corr = float(np.corrcoef(g, pr)[0, 1]) if len(g) > 2 else 0.0
+    return absrel, echelle, corr, int(valide.sum())
+
+
 def evaluer_profondeur(seal_sha: str, force: bool = False) -> dict:
     import numpy as np
 
@@ -1262,25 +1301,13 @@ def evaluer_profondeur(seal_sha: str, force: bool = False) -> dict:
                 sortie = (resp.get("sorties") or {}).get(s["id"], {})
                 grille = sortie.get("grille")
                 gt_full = np.load(ROOT / s["profondeur_gt"]).astype(np.float32)
-                if gt_full.shape != (45, 60):
-                    gt = gt_full.reshape(45, gt_full.shape[0] // 45, 60, gt_full.shape[1] // 60).mean(axis=(1, 3))
-                else:
-                    gt = gt_full
-                pred = np.asarray(grille, dtype=np.float32) if grille else None
-                if pred is None or pred.shape != (45, 60):
-                    scenes[s["id"]] = {"absrel": None, "erreur": "grille absente ou mauvaise forme"}
+                calcul = _absrel_nearness(grille, gt_full)
+                if calcul is None:
+                    scenes[s["id"]] = {"absrel": None, "erreur": "grille absente ou aucun pixel valide"}
                     continue
-                valide = np.isfinite(gt) & np.isfinite(pred) & (gt > 0) & (pred > 0)
-                if not valide.any():
-                    scenes[s["id"]] = {"absrel": None, "erreur": "aucun pixel valide"}
-                    continue
-                g = gt[valide]
-                pr = pred[valide]
-                echelle = float(np.median(g / pr))
-                absrel = float(np.mean(np.abs(echelle * pr - g) / g))
-                corr = float(np.corrcoef(g, pr)[0, 1]) if len(g) > 2 else 0.0
+                absrel, echelle, corr, n_valide = calcul
                 absrels.append(absrel)
-                scenes[s["id"]] = {"absrel": round(absrel, 4), "echelle": round(echelle, 4), "correlation": round(corr, 4), "n_pixels": int(valide.sum())}
+                scenes[s["id"]] = {"absrel": round(absrel, 4), "echelle": round(echelle, 4), "correlation": round(corr, 4), "n_pixels": n_valide}
         score = round(sum(absrels) / len(absrels), 4) if absrels else None
         p = {
             "schema": "numenia.s60.preuve.profondeur/1",
@@ -1293,6 +1320,7 @@ def evaluer_profondeur(seal_sha: str, force: bool = False) -> dict:
             "scellement_sha256": seal_sha,
             "jeu_sha256": sha256_file(LAB / "profondeur.json"),
             "scenes": scenes,
+            "gt_convention": "1 / profondeur_metrique GT (proche = grand, plancher 0,2 m), identique au juge S48 ; le .npy scelle reste la profondeur metrique brute",
             "score": score,
             "n": len(jeu["scenes"]),
             "duree_s": resp.get("duree_s"),
@@ -1335,7 +1363,7 @@ def evaluer_profondeur(seal_sha: str, force: bool = False) -> dict:
         "statut": "non_executable",
         "score": None,
         "n": len(jeu["scenes"]),
-        "metrique": "AbsRel moyen (alignement d'echelle median, grille 45x60) ; plus bas = mieux",
+        "metrique": "AbsRel moyen sur la profondeur inverse (proche = grand, convention Depth Anything V2 / juge S48), alignement d'echelle median, grille 45x60 ; plus bas = mieux",
         "sens": "bas",
         "raison": tp["conclusion"],
         "tentatives": tentatives,
@@ -1746,13 +1774,9 @@ def chaine() -> int:
             if not grille:
                 continue
             gt_full = np.load(ROOT / s["profondeur_gt"]).astype(np.float32)
-            gt = gt_full.reshape(45, gt_full.shape[0] // 45, 60, gt_full.shape[1] // 60).mean(axis=(1, 3)) if gt_full.shape != (45, 60) else gt_full
-            pred = np.asarray(grille, dtype=np.float32)
-            valide = np.isfinite(gt) & np.isfinite(pred) & (gt > 0) & (pred > 0)
-            if valide.any():
-                g, pr = gt[valide], pred[valide]
-                echelle = float(np.median(g / pr))
-                absrels.append(float(np.mean(np.abs(echelle * pr - g) / g)))
+            calcul = _absrel_nearness(grille, gt_full)
+            if calcul is not None:
+                absrels.append(calcul[0])
         score_p = round(sum(absrels) / len(absrels), 4) if absrels else None
     chaine_prof = {
         "competence": "Profondeur",
