@@ -1,0 +1,138 @@
+{
+ "schema": "numenia.s61.organe/1",
+ "session": "S61",
+ "date": "2026-12-23T17:30:35+00:00",
+ "id": "s50__qwen3-4b",
+ "source_id": "s50/qwen3-4b",
+ "entree": "data/models/s50/qwen3-4b",
+ "manifeste": "data/models/s50/qwen3-4b/manifest.json",
+ "manifeste_sha256": "e3de345a52292c02c860a1dcfa4da36ee86816148129704ec762c5338056a876",
+ "dossier": "data/models/s50/qwen3-4b",
+ "empreinte_poids": "40119f5e0f74b639654aa0ebaf311df1364117fb133deef8430a6a4a36c3f12c",
+ "role_catalogue": "ORGANE",
+ "domaine_declare": "langage",
+ "licence": {
+  "declaree": "apache-2.0",
+  "source": "manifeste",
+  "non_commerciale": false,
+  "permissive": true,
+  "extraits": [],
+  "greffe_autorisee": true,
+  "regle": "licence non commerciale ou inconnue = refus de greffe publie"
+ },
+ "anatomie": {
+  "formats": [
+   "gguf"
+  ],
+  "poids_octets": 2497281120,
+  "params": 4022468096,
+  "quants": {
+   "F32": 145,
+   "Q6_K": 37,
+   "Q4_K": 216
+  },
+  "quantifiable": "deja quantifie (Q4_K)",
+  "architecture": "qwen3",
+  "famille": "transformeur causal dense",
+  "configs": [],
+  "tokenizer": {},
+  "meta_extraite": {
+   "general.architecture": "qwen3",
+   "general.type": "model",
+   "general.name": "Qwen3-4B-Instruct-2507",
+   "general.version": "2507",
+   "general.finetune": "Instruct",
+   "general.basename": "Qwen3-4B-Instruct-2507",
+   "general.quantized_by": "Unsloth",
+   "general.size_label": "4B",
+   "general.license": "apache-2.0",
+   "general.license.link": "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/blob/main/LICENSE",
+   "general.repo_url": "https://huggingface.co/unsloth",
+   "general.base_model.count": 1,
+   "general.base_model.0.name": "Qwen3 4B Instruct 2507",
+   "general.base_model.0.version": "2507",
+   "general.base_model.0.organization": "Qwen",
+   "general.base_model.0.repo_url": "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507",
+   "qwen3.block_count": 36,
+   "qwen3.context_length": 262144,
+   "qwen3.embedding_length": 2560,
+   "qwen3.feed_forward_length": 9728,
+   "qwen3.attention.head_count": 32,
+   "qwen3.attention.head_count_kv": 8,
+   "qwen3.rope.freq_base": 5000000.0,
+   "qwen3.attention.layer_norm_rms_epsilon": 9.999999974752427e-07,
+   "qwen3.attention.key_length": 128,
+   "qwen3.attention.value_length": 128,
+   "general.quantization_version": 2,
+   "general.file_type": 15
+  },
+  "tenseurs_lus": 398,
+  "erreurs_lecture": []
+ },
+ "architecture_detectee": {
+  "famille": "transformeur causal dense",
+  "architecture": "qwen3",
+  "formats": [
+   "gguf"
+  ],
+  "parametres": 4022468096,
+  "quantification": "deja quantifie (Q4_K)",
+  "taille_octets": 2497281120,
+  "taille_go": 2.5,
+  "couches": null
+ },
+ "modalites": {
+  "entree": [
+   "texte"
+  ],
+  "sortie": [
+   "texte"
+  ]
+ },
+ "capacite": "texte.generer",
+ "tache_probable": "generation de texte (questions, reponses, calculs)",
+ "tache_estimee_par": "anatomie + sonde",
+ "budget_memoire": {
+  "poids_go": 2.5,
+  "memoire_travail_estimee_mo": 3371.6,
+  "regle": "1,25 x poids + 250 Mo (estimation avant sonde)",
+  "memoire_observee_mo": 4458.0
+ },
+ "dependances": {
+  "dependances": [
+   {
+    "nom": "llama_cpp (runtime python local)",
+    "disponible": true
+   }
+  ],
+  "toutes_disponibles": true
+ },
+ "fichiers": [
+  {
+   "path": "data/models/s50/qwen3-4b/Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+   "bytes": 2497281120,
+   "sha256": "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597"
+  }
+ ],
+ "law9": {
+  "label": "organe-s50__qwen3-4b-40119f5e",
+  "code": 20,
+  "coverage": 1.0,
+  "tensors": 398,
+  "source": "external-declared"
+ },
+ "greffe": {
+  "statut": "en_attente",
+  "raisons": []
+ },
+ "sonde": {
+  "executee": true,
+  "entree": "texte neutre : Bonjour. Dis en une phrase courte ce que tu sais faire.",
+  "sortie": "Je suis un modèle de langage à très grande échelle capable de répondre à des questions, de créer du contenu écrit, de raisonner logiquement",
+  "tache_observee": "texte -> texte (reponse conversationnelle)",
+  "duree_s": 7.85,
+  "pic_memoire_mo": 4458.0,
+  "erreur": null,
+  "modele_sonde": "data/models/s50/qwen3-4b/Qwen3-4B-Instruct-2507-Q4_K_M.gguf"
+ }
+}

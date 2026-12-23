@@ -1,0 +1,153 @@
+{
+ "schema": "numenia.s61.organe/1",
+ "session": "S61",
+ "date": "2026-12-23T17:31:00+00:00",
+ "id": "s50__parakeet-tdt-0.6b-v3",
+ "source_id": "s50/parakeet-tdt-0.6b-v3",
+ "entree": "data/models/s50/parakeet-tdt-0.6b-v3",
+ "manifeste": "data/models/s50/parakeet-tdt-0.6b-v3/manifest.json",
+ "manifeste_sha256": "c35a4d0bf10196bd4604a439718ebacf304c4cf220236484abfd80e29667e343",
+ "dossier": "data/models/s50/parakeet-tdt-0.6b-v3",
+ "empreinte_poids": "54d51a8e1d2235150a32c96cd82ea08d9837f488b7204cdc140ad81557900f39",
+ "role_catalogue": "ORGANE",
+ "domaine_declare": "voix",
+ "licence": {
+  "declaree": "cc-by-4.0",
+  "source": "manifeste",
+  "non_commerciale": false,
+  "permissive": true,
+  "extraits": [],
+  "greffe_autorisee": true,
+  "regle": "licence non commerciale ou inconnue = refus de greffe publie"
+ },
+ "anatomie": {
+  "formats": [
+   "gguf",
+   "nemo",
+   "safetensors"
+  ],
+  "poids_octets": 5731619056,
+  "params": 1264386468,
+  "quants": {
+   "I64": 24,
+   "F32": 1098,
+   "Q8_0": 272,
+   "F16": 30
+  },
+  "quantifiable": "deja quantifie (F32)",
+  "architecture": "asr",
+  "famille": "STT (audio -> texte)",
+  "configs": [
+   {
+    "path": "config.json",
+    "model_type": "parakeet_tdt",
+    "class_name": [
+     "ParakeetForTDT"
+    ],
+    "layers": 24,
+    "hidden": 1024,
+    "heads": 8,
+    "vocab": 8193,
+    "context": 5000
+   }
+  ],
+  "tokenizer": {
+   "model": "BPE",
+   "vocab": 8192,
+   "class": "ParakeetTokenizer"
+  },
+  "meta_extraite": {
+   "general.architecture": "asr",
+   "general.name": "parakeet-tdt-0.6b-v3.oss-align.q8_0",
+   "general.file_type": 7
+  },
+  "tenseurs_lus": 723,
+  "erreurs_lecture": []
+ },
+ "architecture_detectee": {
+  "famille": "STT (audio -> texte)",
+  "architecture": "asr",
+  "formats": [
+   "gguf",
+   "nemo",
+   "safetensors"
+  ],
+  "parametres": 1264386468,
+  "quantification": "deja quantifie (F32)",
+  "taille_octets": 5731619056,
+  "taille_go": 5.73,
+  "couches": 24
+ },
+ "modalites": {
+  "entree": [
+   "audio"
+  ],
+  "sortie": [
+   "texte"
+  ]
+ },
+ "capacite": "audio.transcription",
+ "tache_probable": "transcription audio -> texte",
+ "tache_estimee_par": "anatomie + sonde",
+ "budget_memoire": {
+  "poids_go": 5.73,
+  "memoire_travail_estimee_mo": 7414.5,
+  "regle": "1,25 x poids + 250 Mo (estimation avant sonde)",
+  "memoire_observee_mo": 3095.4
+ },
+ "dependances": {
+  "dependances": [
+   {
+    "nom": "llama_cpp (runtime python local)",
+    "disponible": true
+   },
+   {
+    "nom": "transformers + torch (venv)",
+    "disponible": true
+   }
+  ],
+  "toutes_disponibles": true
+ },
+ "fichiers": [
+  {
+   "path": "data/models/s50/parakeet-tdt-0.6b-v3/model.safetensors",
+   "bytes": 2508311120,
+   "sha256": "3a2026366188c8c68598edbbff92f8d11590a08e0ae2e6775544e7b07d6a5e11"
+  },
+  {
+   "path": "data/models/s50/parakeet-tdt-0.6b-v3/parakeet-tdt-0.6b-v3.nemo",
+   "bytes": 2509332480,
+   "sha256": "3cbdc85877e668ca7b82d0d56770eb1fac76691f55d6b97545e8d61ca588d10d"
+  },
+  {
+   "path": "data/models/s50/parakeet-tdt-0.6b-v3/parakeet-tdt-0.6b-v3.q8_0.gguf",
+   "bytes": 713975456,
+   "sha256": "e3880d0aaaaf2c308ea2c35016b2b895c423eb3fda924c1b463d1c19b7f4d32e"
+  },
+  {
+   "path": "data/models/s50/parakeet-tdt-0.6b-v3/config.json",
+   "bytes": 1153,
+   "sha256": "e747b85e1bdfd300c8b8ac63bac8dd5221f8fe9bc275b48d06c735fcd6971b6e"
+  }
+ ],
+ "law9": {
+  "label": "organe-s50__parakeet-tdt-0.6b-v3-54d51a8e",
+  "code": 20,
+  "coverage": 1.0,
+  "tensors": 723,
+  "source": "external-declared"
+ },
+ "greffe": {
+  "statut": "en_attente",
+  "raisons": []
+ },
+ "sonde": {
+  "executee": true,
+  "entree": "entree neutre (audio_parakeet)",
+  "sortie": "{\"audio\": \"G:\\\\mycelia\\\\data\\\\lab\\\\s60\\\\assets\\\\audio\\\\A01_propre.wav\", \"texte\": \"Coucou, moi c'est Niha, ton avatar. On va bien s'amuser ensemble aujourd'hui, tu vas voir.\"}",
+  "tache_observee": "transcription audio -> texte",
+  "duree_s": 18.02,
+  "pic_memoire_mo": 3095.4,
+  "erreur": null
+ }
+}

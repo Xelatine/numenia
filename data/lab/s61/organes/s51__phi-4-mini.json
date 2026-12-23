@@ -1,0 +1,133 @@
+{
+ "schema": "numenia.s61.organe/1",
+ "session": "S61",
+ "date": "2026-12-23T17:30:27+00:00",
+ "id": "s51__phi-4-mini",
+ "source_id": "s51/phi-4-mini",
+ "entree": "data/models/s51/phi-4-mini",
+ "manifeste": "data/models/s51/phi-4-mini/manifest.json",
+ "manifeste_sha256": "19cf688431b4eaf9e05907e616d21bab62a5e74264dacd338a3d1c33ec4ebd6e",
+ "dossier": "data/models/s51/phi-4-mini",
+ "empreinte_poids": "d05bfd085117a87c6a778ba68a8340fb03611fef38e00ba0e6782cc519feaf60",
+ "role_catalogue": "ORGANE",
+ "domaine_declare": "langage",
+ "licence": {
+  "declaree": "mit",
+  "source": "carte Hugging Face",
+  "non_commerciale": false,
+  "permissive": true,
+  "extraits": [],
+  "greffe_autorisee": true,
+  "regle": "licence non commerciale ou inconnue = refus de greffe publie"
+ },
+ "anatomie": {
+  "formats": [
+   "gguf"
+  ],
+  "poids_octets": 2491874272,
+  "params": 3836021856,
+  "quants": {
+   "F32": 67,
+   "Q6_K": 17,
+   "Q4_K": 80,
+   "Q5_K": 32
+  },
+  "quantifiable": "deja quantifie (Q4_K)",
+  "architecture": "phi3",
+  "famille": "transformeur causal dense",
+  "configs": [
+   {
+    "path": "config.json",
+    "model_type": "phi3",
+    "class_name": [
+     "Phi3ForCausalLM"
+    ],
+    "layers": 32,
+    "hidden": 3072,
+    "heads": 24,
+    "vocab": 200064,
+    "context": 131072
+   }
+  ],
+  "tokenizer": {},
+  "meta_extraite": {
+   "general.architecture": "phi3",
+   "general.type": "model",
+   "general.name": "Phi 4 Mini Instruct",
+   "general.organization": "Microsoft",
+   "general.finetune": "instruct",
+   "general.basename": "Phi-4",
+   "general.quantized_by": "Unsloth",
+   "general.size_label": "mini",
+   "general.repo_url": "https://huggingface.co/unsloth",
+   "general.quantization_version": 2,
+   "general.file_type": 15
+  },
+  "tenseurs_lus": 196,
+  "erreurs_lecture": []
+ },
+ "architecture_detectee": {
+  "famille": "transformeur causal dense",
+  "architecture": "phi3",
+  "formats": [
+   "gguf"
+  ],
+  "parametres": 3836021856,
+  "quantification": "deja quantifie (Q4_K)",
+  "taille_octets": 2491874272,
+  "taille_go": 2.49,
+  "couches": 32
+ },
+ "modalites": {
+  "entree": [
+   "texte"
+  ],
+  "sortie": [
+   "texte"
+  ]
+ },
+ "capacite": "texte.generer",
+ "tache_probable": "generation de texte (questions, reponses, calculs)",
+ "tache_estimee_par": "anatomie + sonde",
+ "budget_memoire": {
+  "poids_go": 2.49,
+  "memoire_travail_estimee_mo": 3364.8,
+  "regle": "1,25 x poids + 250 Mo (estimation avant sonde)"
+ },
+ "dependances": {
+  "dependances": [
+   {
+    "nom": "llama_cpp (runtime python local)",
+    "disponible": true
+   }
+  ],
+  "toutes_disponibles": true
+ },
+ "fichiers": [
+  {
+   "path": "data/models/s51/phi-4-mini/Phi-4-mini-instruct-Q4_K_M.gguf",
+   "bytes": 2491874272,
+   "sha256": "88c00229914083cd112853aab84ed51b87bdf6b9ce42f532d8c85c7c63b1730a"
+  },
+  {
+   "path": "data/models/s51/phi-4-mini/config.json",
+   "bytes": 2539,
+   "sha256": "1a2c449c2f8814ccc2cde93c89705b53a762a43a8eef67923cd68ff24b7cee6b"
+  }
+ ],
+ "law9": {
+  "label": "organe-s51__phi-4-mini-d05bfd08",
+  "code": 20,
+  "coverage": 1.0,
+  "tensors": 196,
+  "source": "external-declared"
+ },
+ "greffe": {
+  "statut": "en_attente",
+  "raisons": []
+ },
+ "sonde": {
+  "executee": false,
+  "raison": "sonde non demandee"
+ }
+}

@@ -1,0 +1,291 @@
+{
+ "schema": "numenia.s61.traduction.tests/1",
+ "session": "S61",
+ "date": "2026-12-23T17:33:40+00:00",
+ "schema_act": {
+  "ok": true,
+  "schema_sha256": "5366c8a6bbdd83a7539e6f169942994d328a6974eb4749a8bad3c6804d8b2731",
+  "rejets": [
+   {
+    "commande": {
+     "schema": "numenia.act",
+     "cmd": "voler",
+     "params": {}
+    },
+    "rejete": true,
+    "raison": "commande inconnue : voler"
+   },
+   {
+    "commande": {
+     "schema": "numenia.act",
+     "cmd": "bouger",
+     "params": {
+      "dx": 1,
+      "dy": 1
+     }
+    },
+    "rejete": true,
+    "raison": "deplacement invalide : un pas orthogonal seulement"
+   },
+   {
+    "commande": {
+     "schema": "numenia.act",
+     "cmd": "arreter",
+     "params": {
+      "x": 1
+     }
+    },
+    "rejete": true,
+    "raison": "params de arreter : attendu [], recu ['x']"
+   },
+   {
+    "commande": {
+     "schema": "autre",
+     "cmd": "arreter",
+     "params": {}
+    },
+    "rejete": true,
+    "raison": "schema doit valoir numenia.act"
+   }
+  ]
+ },
+ "texte_action": {
+  "ok": true,
+  "phrase": "avance de deux cases vers la droite puis saisis le cristal et arrete-toi",
+  "commandes": [
+   {
+    "schema": "numenia.act",
+    "cmd": "bouger",
+    "params": {
+     "dx": 1,
+     "dy": 0
+    }
+   },
+   {
+    "schema": "numenia.act",
+    "cmd": "bouger",
+    "params": {
+     "dx": 1,
+     "dy": 0
+    }
+   },
+   {
+    "schema": "numenia.act",
+    "cmd": "saisir",
+    "params": {
+     "cible": "cristal"
+    }
+   },
+   {
+    "schema": "numenia.act",
+    "cmd": "arreter",
+    "params": {}
+   }
+  ],
+  "retour_texte": "bouger vers droite puis bouger vers droite puis saisir cristal puis s'arreter"
+ },
+ "texte_vision": {
+  "ok": true,
+  "descriptions": {
+   "D01": {
+    "description": {
+     "schema": "numenia.vision.description/1",
+     "source": "data/lab/s61/banque_v3/assets/2d/D01.png",
+     "nb_objets": 2,
+     "objets": [
+      {
+       "couleur": "rouge",
+       "forme": "carre",
+       "position": "milieu gauche",
+       "bbox": [
+        30,
+        70,
+        130,
+        170
+       ],
+       "aire": 10201
+      },
+      {
+       "couleur": "bleu",
+       "forme": "cercle",
+       "position": "milieu droite",
+       "bbox": [
+        195,
+        75,
+        285,
+        165
+       ],
+       "aire": 6493
+      }
+     ],
+     "phrase": "rouge carre milieu gauche ; bleu cercle milieu droite"
+    },
+    "mots_attendus": [
+     "rouge",
+     "carre",
+     "gauche",
+     "bleu",
+     "cercle",
+     "droite"
+    ],
+    "trouves": [
+     "rouge",
+     "carre",
+     "gauche",
+     "bleu",
+     "cercle",
+     "droite"
+    ],
+    "score": 1.0
+   },
+   "D02": {
+    "description": {
+     "schema": "numenia.vision.description/1",
+     "source": "data/lab/s61/banque_v3/assets/2d/D02.png",
+     "nb_objets": 2,
+     "objets": [
+      {
+       "couleur": "vert",
+       "forme": "triangle",
+       "position": "haut centre",
+       "bbox": [
+        105,
+        25,
+        215,
+        105
+       ],
+       "aire": 4531
+      },
+      {
+       "couleur": "jaune",
+       "forme": "carre",
+       "position": "bas droite",
+       "bbox": [
+        215,
+        155,
+        290,
+        225
+       ],
+       "aire": 5396
+      }
+     ],
+     "phrase": "vert triangle haut centre ; jaune carre bas droite"
+    },
+    "mots_attendus": [
+     "vert",
+     "triangle",
+     "haut",
+     "jaune",
+     "carre",
+     "bas"
+    ],
+    "trouves": [
+     "vert",
+     "triangle",
+     "haut",
+     "jaune",
+     "carre",
+     "bas"
+    ],
+    "score": 1.0
+   }
+  },
+  "comptage_fusion": {
+   "F01": {
+    "nb_objets": 3,
+    "attendu": 3,
+    "ok": true,
+    "phrase": "jaune cercle milieu gauche ; jaune cercle milieu centre ; jaune cercle milieu droite"
+   },
+   "F02": {
+    "nb_objets": 5,
+    "attendu": 5,
+    "ok": true,
+    "phrase": "bleu carre haut centre ; bleu carre haut gauche ; bleu carre haut droite ; bleu carre bas centre ; bleu carre bas centre"
+   }
+  },
+  "aller_retour": {
+   "image_rendue": "data/lab/s61/traduction/images/D01_rendu.png",
+   "nb_objets_relus": 2,
+   "attendu": 2,
+   "phrase": "rouge carre milieu gauche ; bleu cercle milieu droite"
+  }
+ },
+ "texte_voix": {
+  "ok": true,
+  "tts": {
+   "ok": true,
+   "fichier": "data/lab/s61/traduction/audio/test_douze.wav",
+   "octets": 64556,
+   "duree_s": 1.264,
+   "voix": "data/lab/s31/voix/fr_FR-siwis-medium.onnx",
+   "moteur": "piper local (voix deja presente, aucun telechargement)"
+  },
+  "stt": {
+   "ok": true,
+   "texte": "La réponse est 12.",
+   "duree_s": 14.37,
+   "pic_memoire_mo": 3053.7,
+   "erreur": null
+  },
+  "transcription_normalisee": "la reponse est 12"
+ },
+ "vecteurs": {
+  "ok": true,
+  "texte_vers_action": {
+   "cible": "action",
+   "valeur": {
+    "schema": "numenia.act",
+    "cmd": "bouger",
+    "params": {
+     "dx": 1,
+     "dy": 0
+    }
+   },
+   "description": "avancer vers la droite",
+   "similarite": 1.0,
+   "source": "texte",
+   "dim": 1024
+  },
+  "texte_vers_image": {
+   "cible": "image",
+   "valeur": "data/lab/s61/banque_v3/assets/2d/D01.png",
+   "description": "un carre rouge a gauche et un cercle bleu a droite",
+   "similarite": 1.0,
+   "source": "texte",
+   "dim": 1024
+  },
+  "image_vers_texte": {
+   "cible": "texte",
+   "valeur": "un carre rouge a gauche et un cercle bleu a droite",
+   "similarite": 0.9381,
+   "source": "image",
+   "dim": 1024
+  },
+  "dimension": 1024
+ },
+ "interface_uniforme": {
+  "ok": true,
+  "appels": {
+   "texte": {
+    "ok": true,
+    "type_sortie": "texte/1",
+    "valeur": "Paris",
+    "writes": [],
+    "erreur": null
+   },
+   "audio": {
+    "ok": true,
+    "type_sortie": "texte/1",
+    "valeur": "Coucou, moi c'est Niha, ton avatar. On va bien s'amuser ensemble aujourd'hui, tu vas voir.",
+    "writes": [],
+    "erreur": null
+   }
+  },
+  "refus_type_invalide": {
+   "ok": false,
+   "erreur": "type d'entree refuse : audio.wav/1 (acceptes : ['texte', 'texte/1'])"
+  }
+ },
+ "ok": true
+}
