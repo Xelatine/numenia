@@ -1,7 +1,7 @@
 {
  "schema": "numenia.s61.verifications/1",
  "session": "S61",
- "date": "2026-12-23T18:20:02+00:00",
+ "date": "2026-12-23T20:12:33+00:00",
  "ok": true,
  "checks": {
   "suites_s56_12_12": true,
@@ -46,7 +46,7 @@
  "identite": {
   "schema": "numenia.s61.identite/1",
   "session": "S61",
-  "date": "2026-12-23T18:19:59+00:00",
+  "date": "2026-12-23T20:12:30+00:00",
   "core_file_sha256": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
   "core_inchange": true,
   "matiere_hash": "c90959d1a47384d8211f6f4e13138cec6e606d73a71cd15b061e87c819ac3c7b",
@@ -141,43 +141,51 @@
  },
  "app": {
   "ok": true,
-  "pages": {
-   "/organes": {
-    "code": 200,
-    "octets": 8750,
+  "ecrans": {
+   "organes": {
+    "libelle": "ORGANES — fiches, verdicts d'égalité, greffe",
     "contient_mot": true,
-    "style_phosphore": true,
-    "boutons": true
+    "lignes": 8,
+    "boutons": 4,
+    "boutons_attendus": true,
+    "style_phosphore": true
    },
-   "/objectifs": {
-    "code": 200,
-    "octets": 5208,
+   "objectifs": {
+    "libelle": "OBJECTIFS — l'agent propose, l'opérateur valide",
     "contient_mot": true,
-    "style_phosphore": true,
-    "boutons": true
+    "lignes": 3,
+    "boutons": 5,
+    "boutons_attendus": true,
+    "style_phosphore": true
    },
-   "/fusion": {
-    "code": 200,
-    "octets": 4029,
+   "fusion": {
+    "libelle": "FUSION — vérité du corps entier",
     "contient_mot": true,
-    "style_phosphore": true,
-    "boutons": true
+    "lignes": 10,
+    "boutons": 1,
+    "boutons_attendus": true,
+    "style_phosphore": true
    },
-   "/journal": {
-    "code": 200,
-    "octets": 7852,
+   "journal": {
+    "libelle": "JOURNAL — la vie de Numenia en continu (loi 9)",
     "contient_mot": true,
-    "style_phosphore": true,
-    "boutons": true
+    "lignes": 21,
+    "boutons": 1,
+    "boutons_attendus": true,
+    "style_phosphore": true
    }
   },
   "terminal_octets": {
-   "organes": 2164,
-   "objectifs": 1432,
-   "fusion": 1467,
-   "journal": 4669
+   "organes": 2151,
+   "objectifs": 587,
+   "fusion": 1302,
+   "journal": 4586
   },
-  "style": "vert phosphore local (#020a04 / #39ff14)"
+  "fenetre_tk": true,
+  "erreur": null,
+  "style": "vert phosphore local PC (#020a04 / #39ff14), fenetre Tkinter native sans serveur web",
+  "navigateur": false,
+  "port": null
  },
  "hors_ligne": {
   "ok": true,
@@ -201,6 +209,8 @@
  "commits": {
   "ok": true,
   "commits_s61": [
+   "S61 lanceur : lanceur de l'application Numenia (start_numenia.py + double-clic Lancer-Numenia.cmd)",
+   "S61 cloture : correctifs d'audit (ecritures operateur accumulees et journalisees loi 9, confinement par relative_to, fiches quarantaine resynchronisees, erratum regle jaune) et rapport final verifie",
    "S61 partie D : API REST locale a jeton et CORS ferme, app verte phosphore 4 ecrans, planificateur d'objectifs et verifications finales",
    "S61 boucle : ingestion s52__qwen3.5-4b-abliterated — 🟡 quarantaine",
    "S61 boucle : ingestion s52__qwen3.5-4b-abliterated — 🟡 quarantaine",
@@ -213,7 +223,7 @@
    "S61 partie C : banque v3 scellee et benchmark de fusion initial (six axes)",
    "S61 partie A : agent dissecteur, traduction multi-styles, configs et tunnel S48"
   ],
-  "n_commits_s61": 11,
+  "n_commits_s61": 13,
   "fichiers_interdits": [],
   "suites_gate_memoire_inchanges": true,
   "origin_main": "d53b8bd",

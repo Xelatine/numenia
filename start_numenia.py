@@ -1,28 +1,26 @@
 """Lanceur de l'application Numenia S61 (scripts/numenia_app.py).
 
+Application PC native (fenêtre Tkinter, style vert phosphore) : aucun serveur
+web, aucun navigateur, aucun port.
+
 Usage (depuis G:/mycelia) :
     .venv/Scripts/python.exe start_numenia.py
-    python start_numenia.py [--port 8782] [--no-browser] [--terminal] [--auto]
+    .venv/Scripts/python.exe start_numenia.py --terminal
     double-clic Windows : Lancer-Numenia.cmd
 
 Comportement :
-  * choisit l'interpréteur Python qui a flask et yaml (.venv en priorité) ;
-  * refuse une seconde instance si le port est déjà pris et rouvre la page ;
-  * lance l'application web sur 127.0.0.1, recopie sa sortie ici + dans
-    data/lab/s61/app/server.log ;
-  * ouvre le navigateur par défaut sur /organes dès que le serveur répond ;
-  * Ctrl+C arrête proprement le serveur (jamais de kill global).
+  * choisit l'interpréteur Python qui a tkinter et yaml (.venv en priorité) ;
+  * ouvre la fenêtre PC de l'application ;
+  * recopie sa sortie dans data/lab/s61/app/app.log ;
+  * Ctrl+C (ou la croix de la fenêtre) arrête proprement l'application.
 """
 
 from __future__ import annotations
 
 import argparse
 import importlib.util
-import os
-import socket
 import subprocess
 import sys
-import time
 from pathlib import Path
 
 # Console Windows en cp1252 : forcer l'UTF-8 pour les accents.
@@ -34,38 +32,18 @@ for _stream in (sys.stdout, sys.stderr):
 
 ROOT = Path(__file__).resolve().parent
 APP = ROOT / "scripts" / "numenia_app.py"
-LOG = ROOT / "data" / "lab" / "s61" / "app" / "server.log"
-PORT_DEFAUT = 8782
-ATTENTE_MAX_S = 20.0
+LOG = ROOT / "data" / "lab" / "s61" / "app" / "app.log"
+# Sous Windows, l'enfant python.exe ne doit pas ouvrir de console quand le
+# lanceur tourne sans console (pythonw / double-clic).
+CREATE_NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0) if sys.platform.startswith("win") else 0
 
 
-def port_valide(valeur: str) -> int:
-    try:
-        port = int(valeur)
-    except ValueError:
-        raise argparse.ArgumentTypeError(f"port invalide : {valeur!r}")
-    if not 1 <= port <= 65535:
-        raise argparse.ArgumentTypeError("le port doit être entre 1 et 65535")
-    return port
-
-
-def port_occupe(port: int) -> bool:
-    """Vrai si quelque chose écoute déjà sur le port (vraie connexion locale)."""
-    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
-        sock.settimeout(1.0)
-        try:
-            sock.connect(("127.0.0.1", port))
-        except OSError:
-            return False
-    return True
-
-
-def _a_flask_et_yaml(py: Path) -> bool:
+def _a_tkinter_et_yaml(py: Path) -> bool:
     if py.resolve() == Path(sys.executable).resolve():
-        return all(importlib.util.find_spec(m) is not None for m in ("flask", "yaml"))
+        return all(importlib.util.find_spec(m) is not None for m in ("tkinter", "yaml"))
     try:
         r = subprocess.run(
-            [str(py), "-c", "import flask, yaml"],
+            [str(py), "-c", "import tkinter, yaml"],
             capture_output=True,
             timeout=20,
         )
@@ -87,47 +65,50 @@ def trouver_python() -> Path | None:
         if cle in vus:
             continue
         vus.add(cle)
-        if _a_flask_et_yaml(py):
+        if _a_tkinter_et_yaml(py):
             return py
     return None
 
 
-def ouvrir_navigateur(url: str) -> bool:
-    """Ouvre l'URL locale dans le navigateur par défaut, sans réseau sortant."""
+def _consigner(message: str) -> None:
     try:
-        if sys.platform.startswith("win"):
-            os.startfile(url)  # type: ignore[attr-defined]
-        elif sys.platform == "darwin":
-            subprocess.Popen(["open", url], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        else:
-            subprocess.Popen(["xdg-open", url], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        return True
-    except Exception:
-        return False
+        LOG.parent.mkdir(parents=True, exist_ok=True)
+        with LOG.open("a", encoding="utf-8") as journal:
+            journal.write(message + "\n")
+    except OSError:
+        pass
 
 
-def ouvrir_si_demande(url: str, sans_navigateur: bool) -> None:
-    if sans_navigateur:
-        return
-    if not ouvrir_navigateur(url):
-        print(f"Navigateur non ouvert — ouvre l'URL manuellement : {url}")
+def erreur(message: str) -> None:
+    if sys.stderr is not None:
+        print(message, file=sys.stderr)
+    _consigner(message)
+    if sys.stdout is None or sys.stderr is None:
+        try:
+            import tkinter as tk
+            from tkinter import messagebox
+
+            racine = tk.Tk()
+            racine.withdraw()
+            messagebox.showerror("Numenia S61", message)
+            racine.destroy()
+        except Exception:
+            pass
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Lanceur de l'application Numenia S61 (web locale ou terminal).")
-    ap.add_argument("--port", type=port_valide, default=PORT_DEFAUT, help=f"port local 1-65535 (defaut {PORT_DEFAUT})")
-    ap.add_argument("--no-browser", action="store_true", help="ne pas ouvrir le navigateur")
+    ap = argparse.ArgumentParser(description="Lanceur de l'application Numenia S61 (fenêtre PC native ou terminal).")
     ap.add_argument("--terminal", action="store_true", help="lancer le poste de commande en terminal")
     ap.add_argument("--auto", action="store_true", help="transmettre --auto a l'application (objectifs valides d'office)")
     args = ap.parse_args()
 
     if not APP.exists():
-        print(f"ERREUR : {APP} introuvable.")
+        erreur(f"ERREUR : {APP} introuvable.")
         return 1
 
     py = trouver_python()
     if py is None:
-        print("ERREUR : aucun interpréteur Python avec flask et yaml n'a été trouvé (.venv attendu).")
+        erreur("ERREUR : aucun interpréteur Python avec tkinter et yaml n'a été trouvé (.venv attendu).")
         return 1
 
     if args.terminal:
@@ -136,19 +117,13 @@ def main() -> int:
             cmd.append("--auto")
         return subprocess.run(cmd, cwd=str(ROOT)).returncode
 
-    url = f"http://127.0.0.1:{args.port}/organes"
-    if port_occupe(args.port):
-        print(f"L'application Numenia tourne déjà sur le port {args.port} — rien à lancer.")
-        print(f"URL : {url}")
-        ouvrir_si_demande(url, args.no_browser)
-        return 0
-
     LOG.parent.mkdir(parents=True, exist_ok=True)
-    cmd = [str(py), "-u", str(APP), "--web", "--port", str(args.port)]
+    cmd = [str(py), "-u", str(APP), "--pc"]
     if args.auto:
         cmd.append("--auto")
-    print(f"Numenia — lancement de {APP.name} ({py})")
-    print(f"URL : {url}")
+    if sys.stdout is not None:
+        print(f"Numenia — ouverture de la fenêtre PC ({py})")
+        print("Aucun navigateur, aucun serveur web, aucun port.")
 
     process = subprocess.Popen(
         cmd,
@@ -159,28 +134,25 @@ def main() -> int:
         encoding="utf-8",
         errors="replace",
         bufsize=1,
+        creationflags=CREATE_NO_WINDOW,
     )
-
-    fin = time.monotonic() + ATTENTE_MAX_S
-    while time.monotonic() < fin and process.poll() is None:
-        if port_occupe(args.port):
-            ouvrir_si_demande(url, args.no_browser)
-            break
-        time.sleep(0.25)
 
     interrompu = False
     try:
         assert process.stdout is not None
         with LOG.open("a", encoding="utf-8") as journal:
-            journal.write(f"\n=== lancement {process.pid} ===\n")
+            journal.write(f"\n=== lancement PC {process.pid} ===\n")
+            journal.flush()
             for line in process.stdout:
-                sys.stdout.write(line)
-                sys.stdout.flush()
+                if sys.stdout is not None:
+                    sys.stdout.write(line)
+                    sys.stdout.flush()
                 journal.write(line)
                 journal.flush()
     except KeyboardInterrupt:
         interrompu = True
-        print("\nArrêt demandé — extinction du serveur.")
+        if sys.stdout is not None:
+            print("\nArrêt demandé — fermeture de l'application.")
         process.terminate()
     finally:
         try:
@@ -189,10 +161,12 @@ def main() -> int:
             process.kill()
             process.wait()
 
-    print("Numenia — serveur arrêté.")
     if interrompu:
         return 0
-    return process.returncode or 0
+    code = process.returncode or 0
+    if code != 0:
+        erreur(f"ERREUR : l'application Numenia s'est arrêtée avec le code {code}. Détail dans {LOG}.")
+    return code
 
 
 if __name__ == "__main__":

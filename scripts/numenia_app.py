@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""S61 — application Numenia : terminal + page web locale (style vert phosphore).
+"""S61 — application Numenia : fenêtre PC native (Tkinter, vert phosphore) + terminal.
 
-Ecrans : ORGANES (fiches, verdicts, boutons disséquer / quarantaine),
+Aucun serveur web, aucun navigateur, aucun port : l'application est une
+fenêtre PC locale. Quatre écrans : ORGANES (fiches, verdicts, actions),
 OBJECTIFS (créer/voir/éditer ; l'agent propose un plan AVANT application),
 FUSION (score cumulé par axe + historique), JOURNAL (loi 9 en continu).
 
 Usage (depuis G:/mycelia) :
-    .venv/Scripts/python.exe scripts/numenia_app.py --web --port 8782
+    .venv/Scripts/python.exe scripts/numenia_app.py --pc
     .venv/Scripts/python.exe scripts/numenia_app.py --terminal
     .venv/Scripts/python.exe scripts/numenia_app.py --commande organes|objectifs|fusion|journal
 """
@@ -14,13 +15,13 @@ Usage (depuis G:/mycelia) :
 from __future__ import annotations
 
 import argparse
-import html
 import json
+import queue
+import shutil
 import subprocess
 import sys
+import threading
 from pathlib import Path
-
-from flask import Flask, redirect, request
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -29,52 +30,47 @@ import s61_config as CFG  # noqa: E402
 import numenia_loop as LOOP  # noqa: E402
 import s61_planificateur as PLAN  # noqa: E402
 
-AUTO = {"actif": False}
+COULEURS = {
+    "fond": "#020a04",
+    "panneau": "#031408",
+    "champ": "#010703",
+    "bord": "#1f7a3a",
+    "texte": "#39ff14",
+    "titre": "#b6ffd0",
+    "accent": "#7dffb0",
+    "doux": "#4f9c66",
+    "bouton": "#062b12",
+    "bouton2": "#0a4a20",
+    "select": "#073318",
+    "ok": "#39ff14",
+    "warn": "#ffd24a",
+    "ko": "#ff5a5a",
+    "detail": "#9cffbe",
+    "entete": "#06230f",
+}
 
-CSS = """
-body{background:#020a04;color:#39ff14;font-family:'Courier New',Courier,monospace;margin:0;padding:0 18px 40px}
-header{border-bottom:1px solid #1f7a3a;padding:14px 0 8px;margin-bottom:12px}
-h1{font-size:20px;letter-spacing:2px;margin:0 0 8px}
-h2{font-size:15px;color:#7dffb0;margin:18px 0 6px;letter-spacing:1px}
-nav a{color:#7dffb0;text-decoration:none;margin-right:16px;border:1px solid #1f7a3a;padding:4px 10px}
-nav a.on{background:#073318;color:#b6ffd0}
-.panel{border:1px solid #1f7a3a;background:#031408;padding:10px 12px;margin:10px 0}
-table{border-collapse:collapse;width:100%;font-size:12px}
-th,td{border:1px solid #145c2b;padding:4px 6px;text-align:left;vertical-align:top}
-th{background:#06230f;color:#7dffb0}
-.muted{color:#4f9c66}
-.ok{color:#39ff14}.warn{color:#ffd24a}.ko{color:#ff5a5a}
-button{background:#062b12;color:#7dffb0;border:1px solid #2fbf5a;padding:5px 10px;cursor:pointer;font-family:inherit;font-size:12px}
-button:hover{background:#0a4a20;color:#d8ffe5}
-input,textarea,select{background:#010703;color:#7dffb0;border:1px solid #1f7a3a;padding:4px 6px;font-family:inherit;font-size:12px;width:100%;box-sizing:border-box}
-label{display:block;color:#4f9c66;font-size:11px;margin-top:6px}
-pre{white-space:pre-wrap;word-break:break-word;font-size:12px;color:#9cffbe}
-.msg{border:1px solid #2fbf5a;background:#05200f;padding:6px 10px;margin:8px 0}
-form.inline{display:inline}
-"""
-
-
-def esc(v) -> str:
-    return html.escape(str(v if v is not None else "—"))
+# Sous Windows, les sous-processus de l'application (dissection, boucle) ne
+# doivent pas ouvrir de console quand la fenêtre tourne sans console.
+CREATE_NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0) if sys.platform.startswith("win") else 0
 
 
-def badge(verdict: dict | None) -> str:
+# ---------------------------------------------------------------------------
+# Donnees (lues sur disque, sans interface)
+# ---------------------------------------------------------------------------
+
+def _vlib(verdict: dict | None) -> str:
     if not verdict:
-        return "<span class='muted'>—</span>"
-    e = verdict.get("emoji") or ""
-    cls = "ok" if e == "🟢" else ("warn" if e == "🟡" else "ko")
-    return f"<span class='{cls}'>{esc(e)} {esc(verdict.get('libelle') or '')}</span><br><span class='muted'>{esc(verdict.get('statut') or '')}</span>"
+        return "—"
+    return f"{verdict.get('emoji') or ''} {verdict.get('libelle') or ''} ({verdict.get('statut') or ''})".strip()
 
 
-def page(titre: str, actif: str, corps: str, msg: str | None = None) -> str:
-    nav = [("/organes", "ORGANES"), ("/objectifs", "OBJECTIFS"), ("/fusion", "FUSION"), ("/journal", "JOURNAL")]
-    liens = "".join(f"<a class='{'on' if p == actif else ''}' href='{p}'>{lab}</a>" for p, lab in nav)
-    bloc_msg = f"<div class='msg'>{esc(msg)}</div>" if msg else ""
-    return f"""<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Numenia S61 — {esc(titre)}</title><style>{CSS}</style></head>
-<body><header><h1>NUMENIA // PONT UNIVERSEL S61</h1><nav>{liens}</nav></header>
-{bloc_msg}<main><h2>{esc(titre)}</h2>{corps}</main>
-<footer class="muted" style="margin-top:24px;font-size:11px">100 % hors ligne · jeton local pour l'API · l'agent propose, l'opérateur dispose{ ' · mode --auto actif' if AUTO['actif'] else '' }</footer>
-</body></html>"""
+def _config_organe(ident: str) -> dict:
+    try:
+        if ident and (CFG.BASE_DIR / f"{ident}.yaml").exists():
+            return CFG.charger_config(ident) or {}
+    except Exception:
+        pass
+    return {}
 
 
 def _fiches() -> list[dict]:
@@ -83,6 +79,7 @@ def _fiches() -> list[dict]:
         f = C.load_json(p, {}) or {}
         if f:
             f["_fiche_path"] = C.rel(p)
+            f["_config"] = _config_organe(str(f.get("id") or ""))
             out.append(f)
     return out
 
@@ -92,42 +89,19 @@ def _inbox_items() -> list[str]:
     return [C.rel(p) for p in sorted(C.INBOX.iterdir()) if not p.name.startswith(".") and p.name.lower() != "readme.md"]
 
 
-# ---------------------------------------------------------------------------
-# Ecrans web
-# ---------------------------------------------------------------------------
-
-def html_organes(msg=None) -> str:
-    lignes = []
-    for f in _fiches():
-        v = f.get("verdict_s61")
-        conf = CFG.charger_config(f["id"]) if (CFG.BASE_DIR / f"{f['id']}.yaml").exists() else {}
-        lic = f.get("licence") or {}
-        lignes.append(
-            "<tr>"
-            f"<td>{esc(f.get('id'))}<br><span class='muted'>{esc(f.get('source_id') or '')}</span></td>"
-            f"<td>{esc(f.get('capacite'))}<br><span class='muted'>{esc((f.get('architecture_detectee') or {}).get('architecture'))}</span></td>"
-            f"<td>{esc(lic.get('declaree'))}<br><span class='{'ko' if not lic.get('greffe_autorisee') else 'ok'}'>{'greffe autorisée' if lic.get('greffe_autorisee') else 'greffe refusée'}</span></td>"
-            f"<td>{badge(v)}</td>"
-            f"<td>{esc(conf.get('statut') or '—')}<br><span class='muted'>{esc(f.get('config_fichier') or '')}</span></td>"
-            "<td>"
-            f"<form class='inline' method='post' action='/organes/dissecter'><input type='hidden' name='fiche' value='{esc(f.get('id'))}'><button type='submit'>disséquer</button></form> "
-            f"<form class='inline' method='post' action='/organes/quarantaine'><input type='hidden' name='slug' value='{esc(f.get('id'))}'><button type='submit'>mettre en quarantaine</button></form>"
-            "</td></tr>"
-        )
-    inbox = "".join(f"<li>`{esc(x)}`</li>" for x in _inbox_items())
-    corps = f"""
-<div class="panel"><b>Inbox opérateur</b> — déposer une IA (dossier, manifeste, poids) : l'agent dissèque, greffe, teste et publie.
-<form method="post" action="/organes/deposer" style="margin-top:6px"><label>chemin local dans le projet (dossier, manifeste JSON ou modèle du catalogue)</label>
-<input name="chemin" placeholder="models/inbox/mon-ia.json ou data/models/s50/qwen3-4b"><button type="submit">déposer et lancer la boucle</button></form>
-<div class="muted" style="margin-top:6px">Éléments présents dans models/inbox : </div><ul>{inbox or '<li class="muted">vide</li>'}</ul></div>
-<table><tr><th>Organe</th><th>Capacité / architecture</th><th>Licence</th><th>Verdict S61</th><th>Config</th><th>Actions</th></tr>
-{''.join(lignes) or "<tr><td colspan='6' class='muted'>aucune fiche d'organe</td></tr>"}</table>
-<div class="muted" style="margin-top:8px">Verdicts publiés : {esc(len((C.load_json(C.LAB / 'verdicts.json', {}) or {}).get('entrees', [])))} ingestion(s). Quarantaine : {esc(len((C.load_json(C.LAB / 'quarantaine.json', {}) or {}).get('entrees', [])))}.</div>
-"""
-    return page("ORGANES — fiches, verdicts d'égalité, greffe", "/organes", corps, msg)
+def donnees_organes() -> dict:
+    fiches = _fiches()
+    verdicts = (C.load_json(C.LAB / "verdicts.json", {}) or {}).get("entrees", []) or []
+    quarantaine = (C.load_json(C.LAB / "quarantaine.json", {}) or {}).get("entrees", []) or []
+    return {
+        "fiches": fiches,
+        "inbox": _inbox_items(),
+        "n_verdicts": len(verdicts),
+        "n_quarantaine": len(quarantaine),
+    }
 
 
-def html_objectifs(msg=None, plan_slug: str | None = None) -> str:
+def donnees_objectifs() -> dict:
     plans = []
     for p in sorted((C.LAB / "objectifs").glob("*.json")):
         if p.name == "exemples.json":
@@ -135,293 +109,1058 @@ def html_objectifs(msg=None, plan_slug: str | None = None) -> str:
         d = C.load_json(p, {}) or {}
         if d.get("nom"):
             plans.append(d)
-    lignes = []
-    for pl in plans:
-        sel = " ▶" if plan_slug and pl.get("slug") == plan_slug else ""
-        statut = pl.get("statut")
-        cls = "ok" if statut == "valide" else "warn"
-        actions = ""
-        if statut != "valide":
-            actions = f"<form class='inline' method='post' action='/objectifs/valider'><input type='hidden' name='slug' value='{esc(pl.get('slug'))}'><button type='submit'>valider et appliquer</button></form>"
-        lignes.append(
-            "<tr>"
-            f"<td>{sel}{esc(pl.get('nom'))}<br><span class='muted'>{esc(pl.get('description'))[:160]}</span></td>"
-            f"<td>{len(pl.get('organes') or [])} organe(s)<br>{len(pl.get('pipeline') or [])} étape(s)</td>"
-            f"<td class='{cls}'>{esc(statut)}{'<br>' + esc(pl.get('config_fichier')) if pl.get('config_fichier') else ''}</td>"
-            f"<td><a href='/objectifs?plan={esc(pl.get('slug'))}'>voir le plan</a> {actions}</td></tr>"
-        )
-    detail = ""
-    cible = None
-    if plan_slug:
-        cible = C.load_json(C.LAB / "objectifs" / f"{plan_slug}.json", {})
-    if cible:
-        orgs = "".join(f"<tr><td>{esc(o.get('capacite'))}</td><td>{esc(o.get('organe'))}</td><td>{esc(o.get('seuil_gate'))}</td><td>{esc(o.get('statut'))}</td></tr>" for o in cible.get("organes") or [])
-        pipe = "".join(f"<tr><td>{esc(e.get('etape'))}</td><td>{esc(e.get('entree'))}</td><td>{esc(e.get('sortie'))}</td><td>{esc(e.get('organe'))}</td></tr>" for e in cible.get("pipeline") or [])
-        detail = f"""
-<div class="panel"><b>Plan proposé — {esc(cible.get('nom'))}</b> <span class="muted">(statut {esc(cible.get('statut'))})</span>
-<p>{esc(cible.get('description'))}</p>
-<table><tr><th>Capacité</th><th>Organe</th><th>Seuil gate</th><th>Statut</th></tr>{orgs}</table>
-<h2>Pipeline</h2><table><tr><th>Étape</th><th>Entrée</th><th>Sortie</th><th>Organe</th></tr>{pipe}</table>
-<h2>Config exécutable proposée</h2><pre>{esc(json.dumps(cible.get('config_executable'), ensure_ascii=False, indent=1))}</pre>
-<div class="muted">Coût estimé : {esc(cible.get('cout_estime'))}</div>
-{'' if cible.get('statut') == 'valide' else f"<form method='post' action='/objectifs/valider'><input type='hidden' name='slug' value='{esc(cible.get('slug'))}'><button type='submit'>valider et appliquer</button></form>"}
-</div>"""
-    entrees = {}
+    entrees, sorties = [], []
     try:
         import yaml
 
-        entrees = yaml.safe_load(PLAN.ENTREES_FILE.read_text(encoding="utf-8")) if PLAN.ENTREES_FILE.exists() else {}
-        sorties = yaml.safe_load(PLAN.SORTIES_FILE.read_text(encoding="utf-8")) if PLAN.SORTIES_FILE.exists() else {}
+        if PLAN.ENTREES_FILE.exists():
+            entrees = (yaml.safe_load(PLAN.ENTREES_FILE.read_text(encoding="utf-8")) or {}).get("entrees", []) or []
+        if PLAN.SORTIES_FILE.exists():
+            sorties = (yaml.safe_load(PLAN.SORTIES_FILE.read_text(encoding="utf-8")) or {}).get("sorties", []) or []
     except Exception:
-        sorties = {}
-    ent_lignes = "".join(f"<li>{esc(e.get('nom'))} — {esc(e.get('source'))} ({esc(e.get('format'))})</li>" for e in (entrees or {}).get("entrees", []))
-    sor_lignes = "".join(f"<li>{esc(s.get('nom'))} — {esc(s.get('cible'))} ({esc(s.get('format'))})</li>" for s in (sorties or {}).get("sorties", []))
-    corps = f"""
-<div class="panel"><b>Créer / éditer un objectif</b> — l'agent traduit l'objectif en config exécutable et montre le plan AVANT de l'appliquer.
-<form method="post" action="/objectifs">
-<label>nom</label><input name="nom" required>
-<label>description</label><textarea name="description" rows="2" required></textarea>
-<label>entrées (une par ligne : nom|source|format ; formats : fichier, dossier surveille, micro, camera, texte)</label><textarea name="entrees" rows="2" placeholder="inbox|models/inbox|dossier surveille"></textarea>
-<label>sorties (une par ligne : nom|cible|format ; formats : texte_ecran, voix, fichier, numenia.act)</label><textarea name="sorties" rows="2" placeholder="voix|haut-parleur local|voix"></textarea>
-<label>contraintes (JSON, ex. {{"hors_ligne": true}})</label><input name="contraintes" value='{{"hors_ligne": true}}'>
-<button type="submit">proposer le plan</button></form></div>
-<table><tr><th>Objectif</th><th>Taille</th><th>Statut / config</th><th>Actions</th></tr>{''.join(lignes) or "<tr><td colspan='4' class='muted'>aucun objectif</td></tr>"}</table>
-{detail}
-<h2>Entrées déclarées</h2><ul>{ent_lignes or '<li class="muted">aucune</li>'}</ul>
-<form method="post" action="/entrees" class="panel"><label>nom</label><input name="nom"><label>source</label><input name="source"><label>format</label><input name="format" placeholder="fichier, dossier surveille, micro, camera, texte"><button type="submit">déclarer une entrée</button></form>
-<h2>Sorties déclarées</h2><ul>{sor_lignes or '<li class="muted">aucune</li>'}</ul>
-<form method="post" action="/sorties" class="panel"><label>nom</label><input name="nom"><label>cible</label><input name="cible"><label>format</label><input name="format" placeholder="texte_ecran, voix, fichier, numenia.act"><button type="submit">déclarer une sortie</button></form>
-"""
-    return page("OBJECTIFS — l'agent propose, l'opérateur valide", "/objectifs", corps, msg)
+        pass
+    return {"plans": plans, "entrees": entrees, "sorties": sorties}
 
 
-def html_fusion(msg=None) -> str:
+def donnees_fusion() -> dict:
     res = C.load_json(C.LAB / "fusion" / "resultat.json", {}) or {}
-    hist = (C.load_json(C.LAB / "fusion" / "historique.json", {}) or {}).get("points", [])
+    hist = (C.load_json(C.LAB / "fusion" / "historique.json", {}) or {}).get("points", []) or []
+    return {"resultat": res, "historique": hist}
+
+
+def detail_axe(a: str, v: dict) -> str:
+    if a == "2d":
+        return ", ".join(f"{k} {sub.get('score')}" for k, sub in (v.get("sous_axes") or {}).items())
+    if a == "3d":
+        return ", ".join(f"{k} {val}" for k, val in (v.get("composantes") or {}).items())
+    if a == "environnement":
+        return f"réussite {v.get('reussis')}/{v.get('n')}, actions moy {v.get('actions_moyennes')}, collisions {v.get('collisions_totales')}"
+    if a == "reflexion":
+        return f"latence médiane {v.get('latence_mediane_ms')} ms, budget {v.get('budget_ms')} ms, qualité {v.get('qualite')}"
+    if a == "fusion":
+        return " ; ".join(f"{d.get('id')}: texte={d.get('correct_texte')} voix={d.get('voix_ok')}" for d in (v.get("details") or []))
+    if a == "texte":
+        return f"{v.get('reussis')}/{v.get('n')} justes, mode {v.get('mode')}"
+    return ""
+
+
+# ---------------------------------------------------------------------------
+# Textes (terminal et zone de detail)
+# ---------------------------------------------------------------------------
+
+def _texte_plan(plan: dict) -> str:
+    lignes = [f"Plan proposé — {plan.get('nom')} ({plan.get('slug')}) — statut {plan.get('statut')}", f"Description : {plan.get('description')}"]
+    lignes.append("Besoins détectés : " + json.dumps(plan.get("besoins_detectes"), ensure_ascii=False))
+    lignes.append("Organes proposés :")
+    for o in plan.get("organes") or []:
+        lignes.append(f"  - {o.get('capacite')} → {o.get('organe')} (seuil {o.get('seuil_gate')}, statut {o.get('statut')})")
+    lignes.append("Pipeline :")
+    for e in plan.get("pipeline") or []:
+        lignes.append(f"  - {e.get('etape')} [{e.get('organe')}] : {e.get('entree')} → {e.get('sortie')}")
+    lignes.append("Config exécutable :")
+    lignes.append(json.dumps(plan.get("config_executable"), ensure_ascii=False, indent=1))
+    lignes.append("Coût estimé : " + json.dumps(plan.get("cout_estime"), ensure_ascii=False))
+    if plan.get("config_fichier"):
+        lignes.append("Config fichier : " + str(plan.get("config_fichier")))
+    return "\n".join(lignes)
+
+
+def texte_organes() -> str:
+    d = donnees_organes()
+    lignes = ["ORGANES — fiches, verdicts d'égalité, greffe", ""]
+    lignes.append("Inbox opérateur (models/inbox) : " + (", ".join(d["inbox"]) if d["inbox"] else "vide"))
+    lignes.append("Déposer une IA : chemin local dans le projet (dossier, manifeste JSON ou modèle du catalogue).")
+    lignes.append("")
+    for f in d["fiches"]:
+        lic = f.get("licence") or {}
+        conf = f.get("_config") or {}
+        arch = f.get("architecture_detectee") or {}
+        lignes.append(f"- {f.get('id')} | source {f.get('source_id') or '—'} | capacité {f.get('capacite') or '—'} | architecture {arch.get('architecture') or '—'}")
+        lignes.append(f"  licence {lic.get('declaree') or '—'} ({'greffe autorisée' if lic.get('greffe_autorisee') else 'greffe refusée'}) | verdict {_vlib(f.get('verdict_s61'))} | config {conf.get('statut') or '—'} ({f.get('config_fichier') or '—'})")
+    lignes.append("")
+    lignes.append(f"Verdicts publiés : {d['n_verdicts']} ingestion(s). Quarantaine : {d['n_quarantaine']}.")
+    lignes.append("Actions : disséquer | mettre en quarantaine | déposer et lancer la boucle.")
+    return "\n".join(lignes)
+
+
+def texte_objectifs(plan_slug: str | None = None) -> str:
+    d = donnees_objectifs()
+    lignes = ["OBJECTIFS — l'agent propose, l'opérateur valide", ""]
+    lignes.append("Créer / éditer un objectif (nom, description, entrées nom|source|format, sorties nom|cible|format, contraintes JSON).")
+    lignes.append("L'agent traduit l'objectif en config exécutable et montre le plan AVANT de l'appliquer.")
+    lignes.append("")
+    lignes.append("Objectifs :")
+    for pl in d["plans"]:
+        lignes.append(f"- {pl.get('nom')} | {len(pl.get('organes') or [])} organe(s), {len(pl.get('pipeline') or [])} étape(s) | statut {pl.get('statut')}" + (f" | config {pl.get('config_fichier')}" if pl.get("config_fichier") else ""))
+    if not d["plans"]:
+        lignes.append("- aucun objectif")
+    lignes.append("")
+    cible = None
+    if plan_slug:
+        for pl in d["plans"]:
+            if pl.get("slug") == plan_slug:
+                cible = pl
+                break
+    if cible:
+        lignes.append(_texte_plan(cible))
+        lignes.append("")
+    lignes.append("Entrées déclarées :")
+    for e in d["entrees"]:
+        lignes.append(f"- {e.get('nom')} — {e.get('source')} ({e.get('format')})")
+    if not d["entrees"]:
+        lignes.append("- aucune")
+    lignes.append("Sorties déclarées :")
+    for s in d["sorties"]:
+        lignes.append(f"- {s.get('nom')} — {s.get('cible')} ({s.get('format')})")
+    if not d["sorties"]:
+        lignes.append("- aucune")
+    return "\n".join(lignes)
+
+
+def texte_fusion() -> str:
+    d = donnees_fusion()
+    res = d["resultat"]
     axes = res.get("axes") or {}
     poids = res.get("poids_axes") or {}
-    lignes = []
+    scel = res.get("scellement") or {}
+    lignes = ["FUSION — vérité du corps entier", ""]
+    lignes.append(f"Score de fusion global : {res.get('score_global')} (moyenne pondérée des six axes ; mode texte {res.get('mode_texte')} ; organe {res.get('organe_texte')})")
+    lignes.append(f"Banque scellée v3 : {scel.get('sha256_fichier_banque')} · scellée le {scel.get('scelle_le')}")
+    lignes.append("")
+    lignes.append("Axe | Poids | Score | Détail")
     for a in ("texte", "2d", "3d", "environnement", "reflexion", "fusion"):
         v = axes.get(a) or {}
-        sc = v.get("score")
-        cls = "ok" if sc is not None and sc >= 0.95 else ("warn" if sc is not None and sc >= 0.85 else "ko")
-        extra = ""
-        if a == "2d":
-            extra = ", ".join(f"{k} {sub.get('score')}" for k, sub in (v.get("sous_axes") or {}).items())
-        elif a == "3d":
-            extra = ", ".join(f"{k} {val}" for k, val in (v.get("composantes") or {}).items())
-        elif a == "environnement":
-            extra = f"réussite {v.get('reussis')}/{v.get('n')}, actions moy {v.get('actions_moyennes')}, collisions {v.get('collisions_totales')}"
-        elif a == "reflexion":
-            extra = f"latence médiane {v.get('latence_mediane_ms')} ms, budget {v.get('budget_ms')} ms, qualité {v.get('qualite')}"
-        elif a == "fusion":
-            extra = " ; ".join(f"{d.get('id')}: texte={d.get('correct_texte')} voix={d.get('voix_ok')}" for d in (v.get("details") or []))
-        elif a == "texte":
-            extra = f"{v.get('reussis')}/{v.get('n')} justes, mode {v.get('mode')}"
-        lignes.append(f"<tr><td>{esc(a)}</td><td>{esc(poids.get(a))}</td><td class='{cls}'>{esc(sc)}</td><td>{esc(extra)}</td></tr>")
-    hlines = "".join(
-        f"<tr><td>{esc(p.get('date'))}</td><td>{esc(p.get('evenement'))}</td><td>{esc(p.get('organe'))}</td><td>{esc(p.get('mode_texte'))}</td><td>{esc(p.get('score_global'))}</td><td>{esc(p.get('delta'))}</td></tr>"
-        for p in hist
-    )
-    corps = f"""
-<div class="panel"><b>Score de fusion global : <span class="{'ok' if (res.get('score_global') or 0) >= 0.95 else 'warn'}" style="font-size:22px">{esc(res.get('score_global'))}</span></b>
-<span class="muted"> moyenne pondérée des six axes · mode texte {esc(res.get('mode_texte'))} · organe {esc(res.get('organe_texte'))}</span>
-<div class="muted">Banque scellée v3 : {esc((res.get('scellement') or {}).get('sha256_fichier_banque'))} · scellée le {esc((res.get('scellement') or {}).get('scelle_le'))}</div></div>
-<table><tr><th>Axe</th><th>Poids</th><th>Score</th><th>Détail</th></tr>{''.join(lignes)}</table>
-<h2>Historique (le score doit monter à chaque ingestion)</h2>
-<table><tr><th>Date</th><th>Événement</th><th>Organe</th><th>Mode texte</th><th>Score global</th><th>Delta</th></tr>{hlines or "<tr><td colspan='6' class='muted'>aucun point</td></tr>"}</table>
-"""
-    return page("FUSION — vérité du corps entier", "/fusion", corps, msg)
+        lignes.append(f"{a} | {poids.get(a)} | {v.get('score')} | {detail_axe(a, v)}")
+    lignes.append("")
+    lignes.append("Historique (le score doit monter à chaque ingestion) :")
+    for p in d["historique"]:
+        lignes.append(f"{p.get('date')} | {p.get('evenement')} | {p.get('organe')} | {p.get('mode_texte')} | {p.get('score_global')} | {p.get('delta')}")
+    if not d["historique"]:
+        lignes.append("- aucun point")
+    return "\n".join(lignes)
 
 
-def html_journal(msg=None) -> str:
+def texte_journal() -> str:
     lignes = C.lire_journal()
-    rows = "".join(
-        f"<tr><td>{esc(l.get('date'))}</td><td>{esc(l.get('etiquette'))}</td><td>{esc(l.get('evenement'))}</td><td>{esc((l.get('loi9') or {}).get('label'))}</td><td class='{'ok' if l.get('etiquete') else 'ko'}'>{'étiqueté' if l.get('etiquete') else 'non étiqueté'}</td></tr>"
-        for l in reversed(lignes[-300:])
-    )
-    corps = f"""<div class="panel"><b>{len(lignes)} événements</b> · tous étiquetés : <span class="{'ok' if lignes and all(l.get('etiquete') for l in lignes) else 'ko'}">{lignes and all(l.get('etiquete') for l in lignes)}</span> · journal `data/lab/s61/journal.jsonl`</div>
-<table><tr><th>Date</th><th>Étiquette</th><th>Événement</th><th>Loi 9</th><th>Statut</th></tr>{rows}</table>"""
-    return page("JOURNAL — la vie de Numenia en continu (loi 9)", "/journal", corps, msg)
+    tous = bool(lignes) and all(l.get("etiquete") for l in lignes)
+    out = ["JOURNAL — la vie de Numenia en continu (loi 9)", ""]
+    out.append(f"{len(lignes)} événements · tous étiquetés : {tous} · journal data/lab/s61/journal.jsonl")
+    out.append("")
+    for l in reversed(lignes[-300:]):
+        out.append(f"{l.get('date')} | {l.get('etiquette')} | {l.get('evenement')} | {(l.get('loi9') or {}).get('label')} | {'étiqueté' if l.get('etiquete') else 'non étiqueté'}")
+    return "\n".join(out)
 
 
 # ---------------------------------------------------------------------------
-# Actions web
+# Actions (meme logique que les anciens boutons web, sans HTTP)
 # ---------------------------------------------------------------------------
 
-def creer_app_web(auto: bool = False) -> Flask:
-    AUTO["actif"] = bool(auto)
-    app = Flask(__name__, static_folder=None)
+def _python_console() -> str:
+    exe = Path(sys.executable)
+    if exe.name.lower() == "pythonw.exe":
+        alt = exe.with_name("python.exe")
+        if alt.exists():
+            return str(alt)
+    return sys.executable
 
-    @app.get("/")
-    def _racine():
-        return redirect("/organes")
 
-    @app.get("/organes")
-    def _organes():
-        return html_organes(request.args.get("msg"))
+def action_dissecter(ident: str) -> tuple[bool, str]:
+    ident = (ident or "").strip()
+    fiche = C.load_json(C.LAB / "organes" / f"{ident}.json", {})
+    if not fiche:
+        return False, "fiche inconnue"
+    chemin = fiche.get("entree")
+    source_id = fiche.get("source_id")
+    cmd = [_python_console(), str(ROOT / "scripts" / "s61_dissect.py"), "--chemin", str(chemin)]
+    if source_id:
+        cmd += ["--id", str(source_id)]
+    p = subprocess.run(cmd, cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=1200, creationflags=CREATE_NO_WINDOW)
+    C.journaliser(f"S61-dissection-ui-{ident}", "dissection relancee depuis l'application PC", [C.LAB / "organes" / f"{ident}.json"], {"code": p.returncode})
+    return (p.returncode == 0), ("dissection terminée" if p.returncode == 0 else f"dissection en échec (code {p.returncode})")
 
-    @app.post("/organes/dissecter")
-    def _dissecter():
-        ident = request.form.get("fiche", "").strip()
-        fiche = C.load_json(C.LAB / "organes" / f"{ident}.json", {})
-        if not fiche:
-            return redirect("/organes?msg=fiche+inconnue")
-        chemin = fiche.get("entree")
-        source_id = fiche.get("source_id")
-        cmd = [sys.executable, str(ROOT / "scripts" / "s61_dissect.py"), "--chemin", str(chemin)]
-        if source_id:
-            cmd += ["--id", str(source_id)]
-        p = subprocess.run(cmd, cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=1200)
-        C.journaliser(f"S61-dissection-ui-{ident}", "dissection relancee depuis l'application", [C.LAB / "organes" / f"{ident}.json"], {"code": p.returncode})
-        return redirect("/organes?msg=dissection+terminee" if p.returncode == 0 else "/organes?msg=dissection+en+echec")
 
-    @app.post("/organes/deposer")
-    def _deposer():
-        chemin = request.form.get("chemin", "").strip()
-        if not chemin:
-            return redirect("/organes?msg=chemin+requis")
-        p = Path(chemin)
-        if not p.is_absolute():
-            p = ROOT / p
-        if not p.exists():
-            return redirect("/organes?msg=chemin+invalide")
-        try:
-            p.resolve().relative_to(ROOT.resolve())
-        except (ValueError, OSError):
-            return redirect("/organes?msg=chemin+invalide")
-        C.INBOX.mkdir(parents=True, exist_ok=True)
-        if p.is_file() and p.suffix.lower() == ".json":
-            import shutil
-
-            dest = C.INBOX / p.name
-            if p.resolve() != dest.resolve():
-                shutil.copy2(p, dest)
+def action_deposer(chemin_txt: str) -> tuple[bool, str]:
+    chemin = (chemin_txt or "").strip()
+    if not chemin:
+        return False, "chemin requis"
+    p = Path(chemin)
+    if not p.is_absolute():
+        p = ROOT / p
+    if not p.exists():
+        return False, "chemin invalide"
+    try:
+        p.resolve().relative_to(ROOT.resolve())
+    except (ValueError, OSError):
+        return False, "chemin invalide"
+    C.INBOX.mkdir(parents=True, exist_ok=True)
+    if p.is_file() and p.suffix.lower() == ".json":
+        dest = C.INBOX / p.name
+        if p.resolve() != dest.resolve():
+            shutil.copy2(p, dest)
+    else:
+        dossier = p.parent if p.is_file() else p
+        dest = C.INBOX / f"{dossier.name}.json"
+        man = C.load_json(dossier / "manifest.json", None)
+        if isinstance(man, dict) and man.get("slug"):
+            C.write_json(dest, man)
         else:
-            dossier = p.parent if p.is_file() else p
-            dest = C.INBOX / f"{dossier.name}.json"
-            man = C.load_json(dossier / "manifest.json", None)
-            if isinstance(man, dict) and man.get("slug"):
-                C.write_json(dest, man)
-            else:
-                C.write_json(dest, {"slug": dossier.name, "dossier": C.rel(dossier), "note": "depot via application S61"})
-        proc = subprocess.run([sys.executable, str(ROOT / "scripts" / "numenia_loop.py"), "--once", "--auto", "--sans-commit"], cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=1500)
-        return redirect("/organes?msg=boucle+executee" if proc.returncode == 0 else "/organes?msg=boucle+en+echec")
+            C.write_json(dest, {"slug": dossier.name, "dossier": C.rel(dossier), "note": "depot via application S61"})
+    proc = subprocess.run(
+        [_python_console(), str(ROOT / "scripts" / "numenia_loop.py"), "--once", "--auto", "--sans-commit"],
+        cwd=str(ROOT),
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        timeout=1500,
+        creationflags=CREATE_NO_WINDOW,
+    )
+    return (proc.returncode == 0), ("boucle exécutée" if proc.returncode == 0 else f"boucle en échec (code {proc.returncode})")
 
-    @app.post("/organes/quarantaine")
-    def _quarantaine():
-        slug = request.form.get("slug", "").strip()
-        fiche = C.load_json(C.LAB / "organes" / f"{slug}.json", {})
-        if fiche:
-            LOOP.mettre_en_quarantaine(fiche, "mise en quarantaine manuelle par l'operateur", (fiche.get("egalite_s60") or {}).get("verdict") or "🟡")
-            LOOP.desactiver(slug)
-        return redirect("/organes?msg=organe+mis+en+quarantaine")
 
-    @app.get("/objectifs")
-    def _objectifs():
-        return html_objectifs(request.args.get("msg"), request.args.get("plan"))
+def action_quarantaine(slug: str) -> tuple[bool, str]:
+    slug = (slug or "").strip()
+    fiche = C.load_json(C.LAB / "organes" / f"{slug}.json", {})
+    if not fiche:
+        return False, "fiche inconnue"
+    LOOP.mettre_en_quarantaine(fiche, "mise en quarantaine manuelle par l'operateur", (fiche.get("egalite_s60") or {}).get("verdict") or "🟡")
+    LOOP.desactiver(slug)
+    return True, "organe mis en quarantaine"
 
-    @app.post("/objectifs")
-    def _creer_objectif():
-        nom = request.form.get("nom", "").strip()
-        description = request.form.get("description", "").strip()
 
-        def parser_lignes(txt: str, cle_source: str, cle_cible: str):
-            out = []
-            for ligne in (txt or "").splitlines():
-                if not ligne.strip():
-                    continue
-                parts = [x.strip() for x in ligne.split("|")]
-                if len(parts) < 3:
-                    continue
-                out.append({"nom": parts[0], cle_source if cle_source else "source": parts[1], cle_cible: parts[2]})
-            return out
+def _parser_lignes(txt: str, cle_source: str, cle_cible: str) -> list[dict]:
+    out = []
+    for ligne in (txt or "").splitlines():
+        if not ligne.strip():
+            continue
+        parts = [x.strip() for x in ligne.split("|")]
+        if len(parts) < 3:
+            continue
+        out.append({"nom": parts[0], cle_source: parts[1], cle_cible: parts[2]})
+    return out
 
-        entrees = parser_lignes(request.form.get("entrees", ""), "source", "format")
-        sorties = parser_lignes(request.form.get("sorties", ""), "cible", "format")
-        try:
-            contraintes = json.loads(request.form.get("contraintes") or "{}")
-        except Exception:
-            contraintes = {"hors_ligne": True}
-        if not nom or not description:
-            return redirect("/objectifs?msg=nom+et+description+obligatoires")
-        try:
-            plan = PLAN.proposer({"nom": nom, "description": description, "entrées": entrees, "sorties": sorties, "contraintes": contraintes}, valider=AUTO["actif"])
-            plan = PLAN.enregistrer(plan)
-            C.journaliser("S61-objectif-" + plan["slug"], f"objectif {'valide (--auto)' if AUTO['actif'] else 'propose depuis l application'} : {nom}", [C.LAB / "objectifs" / f"{plan['slug']}.json"], {"statut": plan["statut"]})
-        except ValueError as exc:
-            return redirect("/objectifs?msg=" + html.escape(str(exc)))
-        return redirect(f"/objectifs?plan={plan['slug']}&msg=plan+propose+:+validation+requise" + ("+puis+applique+par+--auto" if AUTO["actif"] else ""))
 
-    @app.post("/objectifs/valider")
-    def _valider_objectif():
-        slug = request.form.get("slug", "").strip()
-        plan = C.load_json(C.LAB / "objectifs" / f"{slug}.json", {})
-        if not plan:
-            return redirect("/objectifs?msg=objectif+inconnu")
-        plan["valide_par_operateur"] = True
-        plan["statut"] = "valide"
+def action_creer_objectif(nom: str, description: str, entrees_txt: str, sorties_txt: str, contraintes_txt: str, auto: bool = False) -> tuple[bool, str, str | None]:
+    nom = (nom or "").strip()
+    description = (description or "").strip()
+    if not nom or not description:
+        return False, "nom et description obligatoires", None
+    entrees = _parser_lignes(entrees_txt, "source", "format")
+    sorties = _parser_lignes(sorties_txt, "cible", "format")
+    try:
+        contraintes = json.loads(contraintes_txt or "{}")
+    except Exception:
+        contraintes = {"hors_ligne": True}
+    try:
+        plan = PLAN.proposer(
+            {"nom": nom, "description": description, "entrées": entrees, "sorties": sorties, "contraintes": contraintes},
+            valider=auto,
+        )
         plan = PLAN.enregistrer(plan)
-        C.journaliser("S61-objectif-valide-" + slug, "objectif valide et config executable ecrite par l'operateur", [C.LAB / "objectifs" / f"{slug}.json"], {"statut": "valide"})
-        return redirect(f"/objectifs?plan={slug}&msg=objectif+valide+:+config+executable+ecrite")
+    except ValueError as exc:
+        return False, str(exc), None
+    C.journaliser(
+        "S61-objectif-" + plan["slug"],
+        f"objectif {'valide (--auto)' if auto else 'propose depuis l application PC'} : {nom}",
+        [C.LAB / "objectifs" / f"{plan['slug']}.json"],
+        {"statut": plan["statut"]},
+    )
+    return True, "plan proposé : validation requise" + (" puis appliqué (--auto)" if auto else ""), plan["slug"]
 
-    @app.post("/entrees")
-    def _entree():
+
+def action_valider_objectif(slug: str) -> tuple[bool, str]:
+    slug = (slug or "").strip()
+    plan = C.load_json(C.LAB / "objectifs" / f"{slug}.json", {})
+    if not plan:
+        return False, "objectif inconnu"
+    plan["valide_par_operateur"] = True
+    plan["statut"] = "valide"
+    plan = PLAN.enregistrer(plan)
+    C.journaliser(
+        "S61-objectif-valide-" + slug,
+        "objectif valide et config executable ecrite par l'operateur",
+        [C.LAB / "objectifs" / f"{slug}.json"],
+        {"statut": "valide"},
+    )
+    return True, "objectif valide : config executable ecrite"
+
+
+def action_declarer_entree(nom: str, source: str, format_: str) -> tuple[bool, str]:
+    try:
+        PLAN.declarer_entree(nom, source, format_)
+        return True, "entrée déclarée"
+    except ValueError as exc:
+        return False, str(exc)
+
+
+def action_declarer_sortie(nom: str, cible: str, format_: str) -> tuple[bool, str]:
+    try:
+        PLAN.declarer_sortie(nom, cible, format_)
+        return True, "sortie déclarée"
+    except ValueError as exc:
+        return False, str(exc)
+
+
+# ---------------------------------------------------------------------------
+# Fenetre PC native (Tkinter)
+# ---------------------------------------------------------------------------
+
+def _tk():
+    import tkinter as tk
+    from tkinter import messagebox, ttk
+
+    return tk, ttk, messagebox
+
+
+class ApplicationPC:
+    """Fenêtre PC native Numenia (Tkinter), vert phosphore, quatre écrans."""
+
+    ORDRE = ("organes", "objectifs", "fusion", "journal")
+    TITRES = {
+        "organes": "ORGANES — fiches, verdicts d'égalité, greffe",
+        "objectifs": "OBJECTIFS — l'agent propose, l'opérateur valide",
+        "fusion": "FUSION — vérité du corps entier",
+        "journal": "JOURNAL — la vie de Numenia en continu (loi 9)",
+    }
+
+    def __init__(self, root, auto: bool = False):
+        self.tk, self.ttk, self.messagebox = _tk()
+        self.root = root
+        self.auto = bool(auto)
+        self.ecran = "organes"
+        self.ecrans: dict[str, "tk.Frame"] = {}
+        self.onglets: dict[str, "tk.Button"] = {}
+        self._resultats: queue.Queue = queue.Queue()
+        self._occupe = False
+        self._plan_selection: str | None = None
+        self._org_fiches: list[dict] = []
+        self._obj_plans: list[dict] = []
+        root.title("Numenia S61 — Pont universel (application PC)")
+        root.configure(bg=COULEURS["fond"])
+        root.geometry("1180x780")
+        root.minsize(960, 640)
+        self._style()
+        self._cadre()
+        for nom in self.ORDRE:
+            cadre = self.tk.Frame(self.contenu, bg=COULEURS["fond"])
+            cadre.grid(row=0, column=0, sticky="nsew")
+            self.ecrans[nom] = cadre
+            self._construire_ecran(nom, cadre)
+        self.contenu.grid_rowconfigure(0, weight=1)
+        self.contenu.grid_columnconfigure(0, weight=1)
+        self.afficher("organes")
+        self.root.protocol("WM_DELETE_WINDOW", self.fermer)
+        self.root.bind("<F5>", lambda _e: self.rafraichir())
+        self.root.bind("<Control-q>", lambda _e: self.fermer())
+
+    # -- style et cadre ------------------------------------------------------
+
+    def _style(self):
+        st = self.ttk.Style(self.root)
         try:
-            PLAN.declarer_entree(request.form.get("nom"), request.form.get("source"), request.form.get("format"))
-            return redirect("/objectifs?msg=entree+declaree")
-        except ValueError as exc:
-            return redirect("/objectifs?msg=" + html.escape(str(exc)))
+            st.theme_use("clam")
+        except Exception:
+            pass
+        st.configure(
+            "Numenia.Treeview",
+            background=COULEURS["panneau"],
+            fieldbackground=COULEURS["panneau"],
+            foreground=COULEURS["texte"],
+            bordercolor=COULEURS["bord"],
+            lightcolor=COULEURS["bord"],
+            darkcolor=COULEURS["bord"],
+            rowheight=22,
+            font=("Courier New", 9),
+        )
+        st.map("Numenia.Treeview", background=[("selected", COULEURS["select"])], foreground=[("selected", COULEURS["titre"])])
+        st.configure(
+            "Numenia.Treeview.Heading",
+            background=COULEURS["entete"],
+            foreground=COULEURS["accent"],
+            bordercolor=COULEURS["bord"],
+            relief="flat",
+            font=("Courier New", 9, "bold"),
+        )
+        st.map("Numenia.Treeview.Heading", background=[("active", COULEURS["bouton2"])])
+        st.configure(
+            "Numenia.Vertical.TScrollbar",
+            background=COULEURS["bouton"],
+            troughcolor=COULEURS["fond"],
+            bordercolor=COULEURS["bord"],
+            arrowcolor=COULEURS["accent"],
+            darkcolor=COULEURS["bouton"],
+            lightcolor=COULEURS["bouton"],
+        )
+        st.configure("Numenia.Horizontal.TScrollbar", background=COULEURS["bouton"], troughcolor=COULEURS["fond"], bordercolor=COULEURS["bord"], arrowcolor=COULEURS["accent"])
 
-    @app.post("/sorties")
-    def _sortie():
+    def _cadre(self):
+        tk = self.tk
+        entete = tk.Frame(self.root, bg=COULEURS["fond"])
+        entete.pack(side="top", fill="x", padx=16, pady=(12, 0))
+        tk.Label(entete, text="NUMENIA // PONT UNIVERSEL S61", bg=COULEURS["fond"], fg=COULEURS["texte"], font=("Courier New", 18, "bold")).pack(anchor="w")
+        tk.Label(
+            entete,
+            text="Application PC locale — fenêtre native, aucun navigateur, aucun serveur, aucun port",
+            bg=COULEURS["fond"],
+            fg=COULEURS["doux"],
+            font=("Courier New", 9),
+        ).pack(anchor="w", pady=(2, 8))
+        barre = tk.Frame(entete, bg=COULEURS["fond"])
+        barre.pack(anchor="w", pady=(0, 8))
+        for nom in self.ORDRE:
+            b = tk.Button(
+                barre,
+                text=nom.upper(),
+                command=lambda n=nom: self.afficher(n),
+                bg=COULEURS["panneau"],
+                fg=COULEURS["accent"],
+                activebackground=COULEURS["bouton2"],
+                activeforeground=COULEURS["titre"],
+                relief="ridge",
+                bd=1,
+                highlightthickness=0,
+                font=("Courier New", 10, "bold"),
+                padx=14,
+                pady=5,
+                cursor="hand2",
+            )
+            b.pack(side="left", padx=(0, 8))
+            self.onglets[nom] = b
+        tk.Frame(self.root, bg=COULEURS["bord"], height=1).pack(side="top", fill="x", padx=16)
+
+        pied = tk.Frame(self.root, bg=COULEURS["fond"])
+        pied.pack(side="bottom", fill="x", padx=16, pady=(0, 10))
+        self.statut_label = tk.Label(pied, text="Prêt.", bg=COULEURS["fond"], fg=COULEURS["doux"], font=("Courier New", 10), anchor="w", justify="left")
+        self.statut_label.pack(fill="x")
+        texte_pied = "100 % hors ligne · jeton local pour l'API · l'agent propose, l'opérateur dispose" + (" · mode --auto actif" if self.auto else "")
+        tk.Label(pied, text=texte_pied, bg=COULEURS["fond"], fg=COULEURS["doux"], font=("Courier New", 8)).pack(anchor="w", pady=(2, 0))
+
+        self.contenu = tk.Frame(self.root, bg=COULEURS["fond"])
+        self.contenu.pack(side="top", fill="both", expand=True, padx=16, pady=8)
+
+    def _bouton(self, parent, texte, commande, **kw):
+        opts = dict(
+            text=texte,
+            command=commande,
+            bg=COULEURS["bouton"],
+            fg=COULEURS["accent"],
+            activebackground=COULEURS["bouton2"],
+            activeforeground=COULEURS["titre"],
+            disabledforeground="#2f6b44",
+            relief="ridge",
+            bd=1,
+            highlightthickness=0,
+            font=("Courier New", 9),
+            padx=8,
+            pady=3,
+            cursor="hand2",
+        )
+        opts.update(kw)
+        return self.tk.Button(parent, **opts)
+
+    def _champ(self, parent, var=None, largeur=30, **kw):
+        opts = dict(
+            bg=COULEURS["champ"],
+            fg=COULEURS["accent"],
+            insertbackground=COULEURS["texte"],
+            relief="flat",
+            highlightthickness=1,
+            highlightbackground=COULEURS["bord"],
+            highlightcolor=COULEURS["texte"],
+            font=("Courier New", 10),
+            width=largeur,
+        )
+        if var is not None:
+            opts["textvariable"] = var
+        opts.update(kw)
+        return self.tk.Entry(parent, **opts)
+
+    def _zone(self, parent, hauteur=6, largeur=40, lecture=False):
+        t = self.tk.Text(
+            parent,
+            height=hauteur,
+            width=largeur,
+            bg=COULEURS["champ"],
+            fg=COULEURS["detail"],
+            insertbackground=COULEURS["texte"],
+            relief="flat",
+            highlightthickness=1,
+            highlightbackground=COULEURS["bord"],
+            highlightcolor=COULEURS["texte"],
+            font=("Courier New", 10),
+            wrap="word",
+            padx=6,
+            pady=4,
+        )
+        if lecture:
+            t.configure(state="disabled")
+        return t
+
+    def _zone_defilante(self, parent, hauteur=6, largeur=60):
+        cadre = self.tk.Frame(parent, bg=COULEURS["fond"])
+        zone = self._zone(cadre, hauteur=hauteur, largeur=largeur, lecture=True)
+        sb = self.ttk.Scrollbar(cadre, orient="vertical", command=zone.yview, style="Numenia.Vertical.TScrollbar")
+        zone.configure(yscrollcommand=sb.set)
+        zone.pack(side="left", fill="both", expand=True)
+        sb.pack(side="right", fill="y")
+        return cadre, zone
+
+    def _remplir_zone(self, zone, texte):
+        zone.configure(state="normal")
+        zone.delete("1.0", "end")
+        zone.insert("1.0", texte)
+        zone.configure(state="disabled")
+
+    def _lire_zone(self, zone) -> str:
+        return zone.get("1.0", "end").strip()
+
+    def _vider_zone(self, zone):
+        zone.delete("1.0", "end")
+
+    def _libelle(self, parent, texte, couleur=None, gras=False, taille=10, **kw):
+        return self.tk.Label(
+            parent,
+            text=texte,
+            bg=COULEURS["fond"],
+            fg=couleur or COULEURS["doux"],
+            font=("Courier New", taille, "bold" if gras else "normal"),
+            justify="left",
+            anchor="w",
+            **kw,
+        )
+
+    def _arbre(self, parent, colonnes, hauteur=6, largeurs=None):
+        tk, ttk = self.tk, self.ttk
+        cadre = tk.Frame(parent, bg=COULEURS["fond"])
+        arbre = ttk.Treeview(cadre, columns=[c[0] for c in colonnes], show="headings", height=hauteur, style="Numenia.Treeview", selectmode="browse")
+        for cle, titre in colonnes:
+            arbre.heading(cle, text=titre, anchor="w")
+            arbre.column(cle, anchor="w", width=(largeurs or {}).get(cle, 120), stretch=True)
+        sb = ttk.Scrollbar(cadre, orient="vertical", command=arbre.yview, style="Numenia.Vertical.TScrollbar")
+        arbre.configure(yscrollcommand=sb.set)
+        arbre.pack(side="left", fill="both", expand=True)
+        sb.pack(side="right", fill="y")
+        return cadre, arbre
+
+    # -- navigation ----------------------------------------------------------
+
+    def statut(self, message: str, ok: bool | None = None):
+        couleur = COULEURS["doux"] if ok is None else (COULEURS["ok"] if ok else COULEURS["ko"])
+        self.statut_label.configure(text=message, fg=couleur)
+
+    def afficher(self, nom: str):
+        self.ecran = nom
+        for cle, cadre in self.ecrans.items():
+            if cle == nom:
+                cadre.tkraise()
+        for cle, b in self.onglets.items():
+            if cle == nom:
+                b.configure(bg=COULEURS["select"], fg=COULEURS["titre"])
+            else:
+                b.configure(bg=COULEURS["panneau"], fg=COULEURS["accent"])
+        self.rafraichir()
+
+    def rafraichir(self):
+        if self.ecran == "organes":
+            self._rafraichir_organes()
+        elif self.ecran == "objectifs":
+            self._rafraichir_objectifs()
+        elif self.ecran == "fusion":
+            self._rafraichir_fusion()
+        elif self.ecran == "journal":
+            self._rafraichir_journal()
+
+    def fermer(self):
         try:
-            PLAN.declarer_sortie(request.form.get("nom"), request.form.get("cible"), request.form.get("format"))
-            return redirect("/objectifs?msg=sortie+declaree")
-        except ValueError as exc:
-            return redirect("/objectifs?msg=" + html.escape(str(exc)))
+            self.root.destroy()
+        except Exception:
+            pass
 
-    @app.get("/fusion")
-    def _fusion():
-        return html_fusion(request.args.get("msg"))
+    # -- actions longues en arriere-plan ------------------------------------
 
-    @app.get("/journal")
-    def _journal():
-        return html_journal(request.args.get("msg"))
+    def _lancer_en_fond(self, travail, attente: str):
+        if self._occupe:
+            self.statut("une action est déjà en cours — patiente…", None)
+            return
+        self._occupe = True
+        self.statut(attente, None)
 
-    return app
+        def cible():
+            try:
+                ok, msg = travail()
+            except Exception as exc:
+                ok, msg = False, f"erreur : {exc}"
+            self._resultats.put((ok, msg))
+
+        threading.Thread(target=cible, daemon=True).start()
+        self.root.after(150, self._surveiller_fond)
+
+    def _surveiller_fond(self):
+        try:
+            ok, msg = self._resultats.get_nowait()
+        except queue.Empty:
+            self.root.after(150, self._surveiller_fond)
+            return
+        self._occupe = False
+        self.statut(msg, ok)
+        self.rafraichir()
+
+    # -- construction des ecrans --------------------------------------------
+
+    def _construire_ecran(self, nom, cadre):
+        if nom == "organes":
+            self._construire_organes(cadre)
+        elif nom == "objectifs":
+            self._construire_objectifs(cadre)
+        elif nom == "fusion":
+            self._construire_fusion(cadre)
+        elif nom == "journal":
+            self._construire_journal(cadre)
+
+    # ORGANES ---------------------------------------------------------------
+
+    def _construire_organes(self, cadre):
+        tk = self.tk
+        self._libelle(cadre, self.TITRES["organes"], COULEURS["titre"], True, 13).pack(anchor="w", pady=(2, 6))
+
+        panneau = tk.Frame(cadre, bg=COULEURS["panneau"], highlightthickness=1, highlightbackground=COULEURS["bord"])
+        panneau.pack(fill="x", pady=(0, 8))
+        inner = tk.Frame(panneau, bg=COULEURS["panneau"])
+        inner.pack(fill="x", padx=10, pady=8)
+        tk.Label(
+            inner,
+            text="Inbox opérateur — dépose une IA (dossier, manifeste JSON ou modèle du catalogue) : l'agent dissèque, greffe, teste et publie.",
+            bg=COULEURS["panneau"],
+            fg=COULEURS["accent"],
+            font=("Courier New", 10, "bold"),
+            anchor="w",
+        ).pack(anchor="w")
+        ligne = tk.Frame(inner, bg=COULEURS["panneau"])
+        ligne.pack(fill="x", pady=(6, 2))
+        self.org_inbox_var = tk.StringVar()
+        self._champ(ligne, self.org_inbox_var).pack(side="left", fill="x", expand=True)
+        self._bouton(ligne, "déposer et lancer la boucle", self._ui_deposer).pack(side="left", padx=(8, 0))
+        self.org_inbox_label = tk.Label(inner, text="", bg=COULEURS["panneau"], fg=COULEURS["doux"], font=("Courier New", 9), anchor="w", justify="left", wraplength=1040)
+        self.org_inbox_label.pack(anchor="w", pady=(4, 0))
+
+        actions = tk.Frame(cadre, bg=COULEURS["fond"])
+        actions.pack(fill="x", pady=(0, 4))
+        self._bouton(actions, "disséquer", self._ui_dissecter).pack(side="left")
+        self._bouton(actions, "mettre en quarantaine", self._ui_quarantaine).pack(side="left", padx=(8, 0))
+        self._bouton(actions, "rafraîchir", self.rafraichir).pack(side="left", padx=(8, 0))
+        self.org_compte = tk.Label(actions, text="", bg=COULEURS["fond"], fg=COULEURS["doux"], font=("Courier New", 9))
+        self.org_compte.pack(side="right")
+
+        cols = [
+            ("organe", "Organe"),
+            ("capacite", "Capacité"),
+            ("licence", "Licence"),
+            ("verdict", "Verdict S61"),
+            ("config", "Config"),
+        ]
+        cadre_arbre, self.org_tree = self._arbre(
+            cadre,
+            cols,
+            hauteur=8,
+            largeurs={"organe": 220, "capacite": 150, "licence": 225, "verdict": 165, "config": 100},
+        )
+        cadre_arbre.pack(fill="both", expand=True, pady=(0, 6))
+        self.org_tree.bind("<<TreeviewSelect>>", self._selection_organe)
+
+        self._libelle(cadre, "DÉTAIL DE L'ORGANE SÉLECTIONNÉ", COULEURS["accent"], True, 10).pack(anchor="w")
+        cadre_detail, self.org_detail = self._zone_defilante(cadre, hauteur=6, largeur=80)
+        cadre_detail.pack(fill="x", pady=(2, 0))
+        self._remplir_zone(self.org_detail, "Sélectionne un organe pour voir sa fiche, puis « disséquer » ou « mettre en quarantaine ».")
+
+    def _rafraichir_organes(self):
+        d = donnees_organes()
+        self._org_fiches = d["fiches"]
+        self.org_tree.delete(*self.org_tree.get_children())
+        for i, f in enumerate(self._org_fiches):
+            lic = f.get("licence") or {}
+            conf = f.get("_config") or {}
+            verdict = f.get("verdict_s61") or {}
+            libelle_court = str(verdict.get("libelle") or "").split(" (")[0]
+            verdict_court = f"{verdict.get('emoji') or ''} {libelle_court}".strip() or "—"
+            self.org_tree.insert(
+                "",
+                "end",
+                iid=str(i),
+                values=(
+                    f.get("id"),
+                    f.get("capacite") or "—",
+                    lic.get("declaree") or "—",
+                    verdict_court,
+                    conf.get("statut") or "—",
+                ),
+            )
+        self.org_inbox_label.configure(text="Éléments présents dans models/inbox : " + (", ".join(d["inbox"]) if d["inbox"] else "vide"))
+        self.org_compte.configure(text=f"Verdicts publiés : {d['n_verdicts']} ingestion(s) · quarantaine : {d['n_quarantaine']}")
+        if self.org_tree.selection():
+            self._selection_organe()
+
+    def _selection_organe(self, _event=None):
+        sel = self.org_tree.selection()
+        if not sel:
+            return
+        try:
+            f = self._org_fiches[int(sel[0])]
+        except (ValueError, IndexError):
+            return
+        lic = f.get("licence") or {}
+        conf = f.get("_config") or {}
+        arch = f.get("architecture_detectee") or {}
+        v = f.get("verdict_s61") or {}
+        lignes = [
+            f"Organe : {f.get('id')}  ·  source : {f.get('source_id') or '—'}  ·  entrée : {f.get('entree') or '—'}",
+            f"Capacité : {f.get('capacite') or '—'}  ·  architecture : {arch.get('architecture') or '—'} ({arch.get('famille') or '—'})",
+            f"Licence : {lic.get('declaree') or '—'}  ·  {'greffe autorisée' if lic.get('greffe_autorisee') else 'greffe refusée'}",
+            f"Verdict S61 : {_vlib(f.get('verdict_s61'))}" + (f"  ·  motif : {v.get('motif')}" if v.get("motif") else ""),
+            f"Config : {conf.get('statut') or '—'}  ·  {f.get('config_fichier') or '—'}  ·  fiche : {f.get('_fiche_path') or '—'}",
+        ]
+        self._remplir_zone(self.org_detail, "\n".join(lignes))
+
+    def _organe_selectionne(self) -> str | None:
+        sel = self.org_tree.selection()
+        if not sel:
+            return None
+        try:
+            return str(self._org_fiches[int(sel[0])].get("id"))
+        except (ValueError, IndexError):
+            return None
+
+    def _ui_deposer(self):
+        chemin = self.org_inbox_var.get()
+        self._lancer_en_fond(lambda: action_deposer(chemin), "Dépôt et boucle en cours (l'agent dissèque, greffe, teste et publie)…")
+
+    def _ui_dissecter(self):
+        ident = self._organe_selectionne()
+        if not ident:
+            self.statut("sélectionne d'abord un organe dans la liste.", False)
+            return
+        self._lancer_en_fond(lambda: action_dissecter(ident), f"Dissection de {ident} en cours…")
+
+    def _ui_quarantaine(self):
+        ident = self._organe_selectionne()
+        if not ident:
+            self.statut("sélectionne d'abord un organe dans la liste.", False)
+            return
+        if not self.messagebox.askyesno("Numenia — quarantaine", f"Mettre l'organe {ident} en quarantaine ?\nSa config sera désactivée."):
+            return
+        ok, msg = action_quarantaine(ident)
+        self.statut(f"{msg} : {ident}" if ok else msg, ok)
+        self.rafraichir()
+
+    # OBJECTIFS -------------------------------------------------------------
+
+    def _construire_objectifs(self, cadre):
+        tk = self.tk
+        self._libelle(cadre, self.TITRES["objectifs"], COULEURS["titre"], True, 13).pack(anchor="w", pady=(2, 6))
+        corps = tk.Frame(cadre, bg=COULEURS["fond"])
+        corps.pack(fill="both", expand=True)
+
+        gauche = tk.Frame(corps, bg=COULEURS["fond"])
+        gauche.pack(side="left", fill="y", padx=(0, 12))
+        droite = tk.Frame(corps, bg=COULEURS["fond"])
+        droite.pack(side="left", fill="both", expand=True)
+
+        self._libelle(gauche, "CRÉER / ÉDITER UN OBJECTIF", COULEURS["accent"], True, 10).pack(anchor="w")
+        self._libelle(
+            gauche,
+            "L'agent traduit l'objectif en config exécutable et montre le plan AVANT de l'appliquer.",
+            COULEURS["doux"],
+            False,
+            9,
+            wraplength=380,
+        ).pack(anchor="w", pady=(0, 4))
+        self._libelle(gauche, "nom", COULEURS["doux"], False, 9).pack(anchor="w")
+        self.obj_nom = self._champ(gauche, largeur=46)
+        self.obj_nom.pack(fill="x")
+        self._libelle(gauche, "description", COULEURS["doux"], False, 9).pack(anchor="w")
+        self.obj_desc = self._zone(gauche, hauteur=2, largeur=46)
+        self.obj_desc.pack(fill="x")
+        self._libelle(gauche, "entrées (une par ligne : nom|source|format)", COULEURS["doux"], False, 9).pack(anchor="w")
+        self.obj_entrees = self._zone(gauche, hauteur=2, largeur=46)
+        self.obj_entrees.pack(fill="x")
+        self._libelle(gauche, "sorties (une par ligne : nom|cible|format)", COULEURS["doux"], False, 9).pack(anchor="w")
+        self.obj_sorties = self._zone(gauche, hauteur=2, largeur=46)
+        self.obj_sorties.pack(fill="x")
+        self._libelle(gauche, "contraintes (JSON)", COULEURS["doux"], False, 9).pack(anchor="w")
+        self.obj_contraintes = self._champ(gauche, largeur=46)
+        self.obj_contraintes.insert(0, '{"hors_ligne": true}')
+        self.obj_contraintes.pack(fill="x")
+        self._bouton(gauche, "proposer le plan", self._ui_proposer).pack(anchor="w", pady=(6, 8))
+        self._libelle(gauche, "ENTRÉES ET SORTIES DÉCLARÉES", COULEURS["accent"], True, 10).pack(anchor="w")
+        self.obj_declarees = self._zone(gauche, hauteur=5, largeur=46, lecture=True)
+        self.obj_declarees.pack(fill="both", expand=True, pady=(2, 0))
+
+        cols = [("objectif", "Objectif"), ("taille", "Taille"), ("statut", "Statut / config")]
+        cadre_arbre, self.obj_tree = self._arbre(droite, cols, hauteur=4, largeurs={"objectif": 320, "taille": 180, "statut": 220})
+        cadre_arbre.pack(fill="x", pady=(0, 4))
+        self.obj_tree.bind("<<TreeviewSelect>>", self._selection_objectif)
+        barre = tk.Frame(droite, bg=COULEURS["fond"])
+        barre.pack(fill="x", pady=(0, 4))
+        self._bouton(barre, "valider et appliquer", self._ui_valider).pack(side="left")
+        self._bouton(barre, "rafraîchir", self.rafraichir).pack(side="left", padx=(8, 0))
+        self._libelle(droite, "PLAN PROPOSÉ", COULEURS["accent"], True, 10).pack(anchor="w")
+        cadre_detail, self.obj_detail = self._zone_defilante(droite, hauteur=10, largeur=80)
+        cadre_detail.pack(fill="both", expand=True, pady=(2, 6))
+        self._remplir_zone(self.obj_detail, "Sélectionne un objectif pour voir le plan proposé, puis « valider et appliquer ».")
+
+        self._libelle(droite, "DÉCLARER UNE ENTRÉE", COULEURS["accent"], True, 9).pack(anchor="w")
+        self._libelle(droite, "nom · source (dossier du projet) · format (fichier, dossier surveille, micro, camera, texte)", COULEURS["doux"], False, 8).pack(anchor="w")
+        le = tk.Frame(droite, bg=COULEURS["fond"])
+        le.pack(fill="x", pady=(1, 3))
+        self.ent_nom = self._champ(le, largeur=14)
+        self.ent_nom.pack(side="left")
+        self.ent_source = self._champ(le, largeur=26)
+        self.ent_source.pack(side="left", padx=(4, 0))
+        self.ent_format = self._champ(le, largeur=16)
+        self.ent_format.pack(side="left", padx=(4, 0))
+        self._bouton(le, "déclarer l'entrée", self._ui_declarer_entree).pack(side="left", padx=(6, 0))
+
+        self._libelle(droite, "DÉCLARER UNE SORTIE", COULEURS["accent"], True, 9).pack(anchor="w")
+        self._libelle(droite, "nom · cible · format (texte_ecran, voix, fichier, numenia.act)", COULEURS["doux"], False, 8).pack(anchor="w")
+        ls = tk.Frame(droite, bg=COULEURS["fond"])
+        ls.pack(fill="x", pady=(1, 0))
+        self.sor_nom = self._champ(ls, largeur=14)
+        self.sor_nom.pack(side="left")
+        self.sor_cible = self._champ(ls, largeur=26)
+        self.sor_cible.pack(side="left", padx=(4, 0))
+        self.sor_format = self._champ(ls, largeur=16)
+        self.sor_format.pack(side="left", padx=(4, 0))
+        self._bouton(ls, "déclarer la sortie", self._ui_declarer_sortie).pack(side="left", padx=(6, 0))
+
+    def _rafraichir_objectifs(self):
+        d = donnees_objectifs()
+        self._obj_plans = d["plans"]
+        self.obj_tree.delete(*self.obj_tree.get_children())
+        for i, pl in enumerate(self._obj_plans):
+            self.obj_tree.insert(
+                "",
+                "end",
+                iid=str(i),
+                values=(
+                    pl.get("nom") or "—",
+                    f"{len(pl.get('organes') or [])} organe(s) · {len(pl.get('pipeline') or [])} étape(s)",
+                    f"{pl.get('statut') or '—'}" + (f" · {pl.get('config_fichier')}" if pl.get("config_fichier") else ""),
+                ),
+            )
+        lignes = ["Entrées déclarées :"]
+        lignes += [f"- {e.get('nom')} — {e.get('source')} ({e.get('format')})" for e in d["entrees"]] or ["- aucune"]
+        lignes += ["", "Sorties déclarées :"]
+        lignes += [f"- {s.get('nom')} — {s.get('cible')} ({s.get('format')})" for s in d["sorties"]] or ["- aucune"]
+        self._remplir_zone(self.obj_declarees, "\n".join(lignes))
+        if self._plan_selection:
+            for i, pl in enumerate(self._obj_plans):
+                if pl.get("slug") == self._plan_selection:
+                    self.obj_tree.selection_set(str(i))
+                    self.obj_tree.see(str(i))
+                    break
+        self._afficher_plan_selectionne()
+
+    def _selection_objectif(self, _event=None):
+        self._afficher_plan_selectionne()
+
+    def _afficher_plan_selectionne(self):
+        sel = self.obj_tree.selection()
+        if not sel:
+            self._remplir_zone(self.obj_detail, "Sélectionne un objectif pour voir le plan proposé, puis « valider et appliquer ».")
+            return
+        try:
+            pl = self._obj_plans[int(sel[0])]
+        except (ValueError, IndexError):
+            return
+        self._plan_selection = pl.get("slug")
+        self._remplir_zone(self.obj_detail, _texte_plan(pl))
+
+    def _ui_proposer(self):
+        ok, msg, slug = action_creer_objectif(
+            self.obj_nom.get(),
+            self._lire_zone(self.obj_desc),
+            self._lire_zone(self.obj_entrees),
+            self._lire_zone(self.obj_sorties),
+            self.obj_contraintes.get(),
+            auto=self.auto,
+        )
+        if ok:
+            self._plan_selection = slug
+            self.obj_nom.delete(0, "end")
+            self._vider_zone(self.obj_desc)
+            self._vider_zone(self.obj_entrees)
+            self._vider_zone(self.obj_sorties)
+            self.obj_contraintes.delete(0, "end")
+            self.obj_contraintes.insert(0, '{"hors_ligne": true}')
+            self.statut(f"{msg} — {slug}", True)
+        else:
+            self.statut(msg, False)
+        self.rafraichir()
+
+    def _ui_valider(self):
+        sel = self.obj_tree.selection()
+        if not sel:
+            self.statut("sélectionne d'abord un objectif dans la liste.", False)
+            return
+        try:
+            pl = self._obj_plans[int(sel[0])]
+        except (ValueError, IndexError):
+            return
+        slug = pl.get("slug")
+        self._plan_selection = slug
+        if pl.get("statut") == "valide":
+            self.statut(f"objectif déjà valide : {slug}", True)
+            return
+        ok, msg = action_valider_objectif(slug)
+        self.statut(f"{msg} : {slug}" if ok else msg, ok)
+        self.rafraichir()
+
+    def _ui_declarer_entree(self):
+        ok, msg = action_declarer_entree(self.ent_nom.get(), self.ent_source.get(), self.ent_format.get())
+        if ok:
+            for champ in (self.ent_nom, self.ent_source, self.ent_format):
+                champ.delete(0, "end")
+        self.statut(msg, ok)
+        self.rafraichir()
+
+    def _ui_declarer_sortie(self):
+        ok, msg = action_declarer_sortie(self.sor_nom.get(), self.sor_cible.get(), self.sor_format.get())
+        if ok:
+            for champ in (self.sor_nom, self.sor_cible, self.sor_format):
+                champ.delete(0, "end")
+        self.statut(msg, ok)
+        self.rafraichir()
+
+    # FUSION ----------------------------------------------------------------
+
+    def _construire_fusion(self, cadre):
+        tk = self.tk
+        self._libelle(cadre, self.TITRES["fusion"], COULEURS["titre"], True, 13).pack(anchor="w", pady=(2, 6))
+        panneau = tk.Frame(cadre, bg=COULEURS["panneau"], highlightthickness=1, highlightbackground=COULEURS["bord"])
+        panneau.pack(fill="x", pady=(0, 8))
+        inner = tk.Frame(panneau, bg=COULEURS["panneau"])
+        inner.pack(fill="x", padx=10, pady=8)
+        ligne = tk.Frame(inner, bg=COULEURS["panneau"])
+        ligne.pack(anchor="w")
+        tk.Label(ligne, text="Score de fusion global : ", bg=COULEURS["panneau"], fg=COULEURS["accent"], font=("Courier New", 11, "bold")).pack(side="left")
+        self.fus_score = tk.Label(ligne, text="—", bg=COULEURS["panneau"], fg=COULEURS["ok"], font=("Courier New", 20, "bold"))
+        self.fus_score.pack(side="left")
+        self.fus_info = tk.Label(inner, text="", bg=COULEURS["panneau"], fg=COULEURS["doux"], font=("Courier New", 9), anchor="w")
+        self.fus_info.pack(anchor="w", pady=(2, 0))
+        self.fus_scel = tk.Label(inner, text="", bg=COULEURS["panneau"], fg=COULEURS["doux"], font=("Courier New", 8), anchor="w")
+        self.fus_scel.pack(anchor="w")
+
+        barre = tk.Frame(cadre, bg=COULEURS["fond"])
+        barre.pack(fill="x", pady=(0, 4))
+        self._bouton(barre, "rafraîchir", self.rafraichir).pack(side="left")
+        cols = [("axe", "Axe"), ("poids", "Poids"), ("score", "Score"), ("detail", "Détail mesuré")]
+        cadre_arbre, self.fus_tree = self._arbre(cadre, cols, hauteur=6, largeurs={"axe": 120, "poids": 70, "score": 80, "detail": 700})
+        cadre_arbre.pack(fill="x", pady=(0, 8))
+        self._libelle(cadre, "HISTORIQUE (le score doit monter à chaque ingestion)", COULEURS["accent"], True, 10).pack(anchor="w")
+        cols_h = [("date", "Date"), ("evenement", "Événement"), ("organe", "Organe"), ("mode", "Mode texte"), ("score", "Score global"), ("delta", "Delta")]
+        cadre_hist, self.fus_hist = self._arbre(
+            cadre,
+            cols_h,
+            hauteur=6,
+            largeurs={"date": 135, "evenement": 505, "organe": 200, "mode": 80, "score": 100, "delta": 65},
+        )
+        cadre_hist.pack(fill="both", expand=True, pady=(2, 0))
+
+    def _rafraichir_fusion(self):
+        d = donnees_fusion()
+        res = d["resultat"]
+        axes = res.get("axes") or {}
+        poids = res.get("poids_axes") or {}
+        scel = res.get("scellement") or {}
+        sg = res.get("score_global")
+        self.fus_score.configure(text=str(sg if sg is not None else "—"), fg=COULEURS["ok"] if sg is not None and sg >= 0.95 else COULEURS["warn"])
+        self.fus_info.configure(text=f"moyenne pondérée des six axes · mode texte {res.get('mode_texte')} · organe {res.get('organe_texte')}")
+        self.fus_scel.configure(text=f"Banque scellée v3 : {scel.get('sha256_fichier_banque')} · scellée le {scel.get('scelle_le')}")
+        self.fus_tree.delete(*self.fus_tree.get_children())
+        for a in ("texte", "2d", "3d", "environnement", "reflexion", "fusion"):
+            v = axes.get(a) or {}
+            self.fus_tree.insert("", "end", values=(a, poids.get(a), v.get("score"), detail_axe(a, v)))
+        self.fus_hist.delete(*self.fus_hist.get_children())
+        for p in d["historique"]:
+            date = str(p.get("date") or "")
+            self.fus_hist.insert(
+                "",
+                "end",
+                values=(date[:16].replace("T", " "), p.get("evenement"), p.get("organe"), p.get("mode_texte"), p.get("score_global"), p.get("delta")),
+            )
+        if not d["historique"]:
+            self.fus_hist.insert("", "end", values=("—", "aucun point", "", "", "", ""))
+
+    # JOURNAL ---------------------------------------------------------------
+
+    def _construire_journal(self, cadre):
+        tk = self.tk
+        self._libelle(cadre, self.TITRES["journal"], COULEURS["titre"], True, 13).pack(anchor="w", pady=(2, 6))
+        panneau = tk.Frame(cadre, bg=COULEURS["panneau"], highlightthickness=1, highlightbackground=COULEURS["bord"])
+        panneau.pack(fill="x", pady=(0, 8))
+        inner = tk.Frame(panneau, bg=COULEURS["panneau"])
+        inner.pack(fill="x", padx=10, pady=8)
+        self.jou_info = tk.Label(inner, text="", bg=COULEURS["panneau"], fg=COULEURS["accent"], font=("Courier New", 10), anchor="w", justify="left")
+        self.jou_info.pack(anchor="w")
+        barre = tk.Frame(cadre, bg=COULEURS["fond"])
+        barre.pack(fill="x", pady=(0, 4))
+        self._bouton(barre, "rafraîchir", self.rafraichir).pack(side="left")
+        cols = [("date", "Date"), ("etiquette", "Étiquette"), ("evenement", "Événement"), ("loi9", "Loi 9"), ("statut", "Statut")]
+        cadre_arbre, self.jou_tree = self._arbre(
+            cadre,
+            cols,
+            hauteur=20,
+            largeurs={"date": 135, "etiquette": 285, "evenement": 395, "loi9": 175, "statut": 95},
+        )
+        cadre_arbre.pack(fill="both", expand=True)
+
+    def _rafraichir_journal(self):
+        lignes = C.lire_journal()
+        tous = bool(lignes) and all(l.get("etiquete") for l in lignes)
+        self.jou_info.configure(
+            text=f"{len(lignes)} événements · tous étiquetés : {'oui' if tous else 'non'} · journal data/lab/s61/journal.jsonl",
+            fg=COULEURS["ok"] if tous else COULEURS["ko"],
+        )
+        self.jou_tree.delete(*self.jou_tree.get_children())
+        for l in reversed(lignes[-300:]):
+            date = str(l.get("date") or "")
+            self.jou_tree.insert(
+                "",
+                "end",
+                values=(date[:16].replace("T", " "), l.get("etiquette"), l.get("evenement"), str((l.get("loi9") or {}).get("label") or "").split(" : ")[0], "étiqueté" if l.get("etiquete") else "non étiqueté"),
+            )
+
+
+def lancer_fenetre(auto: bool = False) -> int:
+    try:
+        tk = _tk()[0]
+        root = tk.Tk()
+    except Exception as exc:
+        if sys.stdout is not None:
+            print(f"ERREUR : Tkinter indisponible ({exc}). Utilise --terminal.")
+        return 1
+    ApplicationPC(root, auto=auto)
+    root.mainloop()
+    return 0
 
 
 # ---------------------------------------------------------------------------
 # Terminal
 # ---------------------------------------------------------------------------
 
-def _texte_sans_html(page_html: str) -> str:
-    import re
-
-    t = re.sub(r"<style>.*?</style>", "", page_html, flags=re.S)
-    t = re.sub(r"<[^>]+>", " ", t)
-    t = html.unescape(t)
-    t = re.sub(r"[ \t]+", " ", t)
-    t = re.sub(r"\n\s*\n+", "\n", t)
-    return t.strip()
-
-
 def commande_terminal(choix: str, plan_slug: str | None = None) -> str:
     choix = (choix or "").lower()
     if choix in ("organes", "1"):
-        return _texte_sans_html(html_organes())
+        return texte_organes()
     if choix in ("objectifs", "2"):
-        return _texte_sans_html(html_objectifs(plan_slug=plan_slug))
+        return texte_objectifs(plan_slug=plan_slug)
     if choix in ("fusion", "3"):
-        return _texte_sans_html(html_fusion())
+        return texte_fusion()
     if choix in ("journal", "4"):
-        return _texte_sans_html(html_journal())
+        return texte_journal()
     return "choix inconnu : organes | objectifs | fusion | journal"
 
 
 def terminal(auto: bool = False) -> int:
-    AUTO["actif"] = bool(auto)
     print("NUMENIA S61 — poste de commande (terminal). Tape 1 organes, 2 objectifs, 3 fusion, 4 journal, q quitter.")
     while True:
         try:
@@ -436,9 +1175,8 @@ def terminal(auto: bool = False) -> int:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--web", action="store_true")
-    ap.add_argument("--port", type=int, default=8782)
+    ap = argparse.ArgumentParser(description="Application Numenia S61 : fenêtre PC native (Tkinter) ou terminal.")
+    ap.add_argument("--pc", action="store_true", help="ouvrir la fenêtre PC native (aucun serveur, aucun navigateur)")
     ap.add_argument("--terminal", action="store_true")
     ap.add_argument("--commande", default=None)
     ap.add_argument("--plan", default=None)
@@ -449,11 +1187,8 @@ def main() -> int:
         return 0
     if args.terminal:
         return terminal(auto=args.auto)
-    if args.web:
-        app = creer_app_web(auto=args.auto)
-        print(f"Application Numenia S61 sur http://127.0.0.1:{args.port} (vert phosphore, 4 ecrans)")
-        app.run(host="127.0.0.1", port=args.port, debug=False, use_reloader=False, threaded=True)
-        return 0
+    if args.pc:
+        return lancer_fenetre(auto=args.auto)
     ap.print_help()
     return 0
 

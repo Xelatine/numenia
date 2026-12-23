@@ -1,6 +1,6 @@
 # S61 — Le pont universel : agent dissecteur, boucle d'ingestion permanente, benchmark de fusion, app + API
 
-Date : 2026-12-23T18:20:03+00:00 · Session S61 · 100 % hors ligne · aucun téléchargement, aucun cloud, aucune clé API externe.
+Date : 2026-12-23T20:12:34+00:00 · Session S61 · 100 % hors ligne · aucun téléchargement, aucun cloud, aucune clé API externe.
 
 Le pont est installé : un moteur ingère n'importe quelle IA déposée dans `models/inbox/`, la dissèque en fiche d'organe, la greffe par le tunnel S48 (déclarée · isolée · ablatable), la teste pour l'égalité S60 sur la spécialité détectée, la paramètre automatiquement, recalcule le score de fusion sur une banque scellée v3 et met en quarantaine tout organe qui dégrade le corps. L'agent propose ; l'opérateur dispose. Tout est étiqueté loi 9.
 
@@ -159,14 +159,14 @@ Sécurité vérifiée : **ok = True**. Sans jeton, toutes les routes (y compris 
 
 ### 5.2 Application (`scripts/numenia_app.py`)
 
-Page web locale en style vert phosphore (`#020a04` / `#39ff14`), quatre écrans, et mode terminal :
+Application PC native en style vert phosphore (`#020a04` / `#39ff14`) : fenêtre Tkinter locale, quatre écrans, aucun serveur web, aucun port, aucun navigateur ; mode terminal en complément. Le lanceur `start_numenia.py` (double-clic `Lancer-Numenia.cmd`) ouvre la fenêtre.
 
 - **Écran 1 — ORGANES** : fiches, verdicts d'égalité, boutons « disséquer » et « mettre en quarantaine », dépôt inbox.
 - **Écran 2 — OBJECTIFS** : créer/voir/éditer objectifs, déclarer entrées et sorties ; l'agent intégré traduit l'objectif en config exécutable et montre le plan AVANT application ; bouton « valider et appliquer » (ou `--auto` explicitement activé).
 - **Écran 3 — FUSION** : score cumulé par axe, détail mesuré, historique (monte à chaque ingestion, essais en quarantaine visibles).
 - **Écran 4 — JOURNAL** : journal loi 9 complet, tous événements étiquetés.
 
-Vérification des écrans : **ok = True** — `/organes` 200 (8750 octets), `/objectifs` 200 (5208 octets), `/fusion` 200 (4029 octets), `/journal` 200 (7852 octets) ; terminal : {"organes": 2164, "objectifs": 1432, "fusion": 1467, "journal": 4669} caractères.
+Vérification des écrans : **ok = True** — `organes` ORGANES — fiches, verdicts d'égalité, greffe (8 lignes, 4 bouton(s)), `objectifs` OBJECTIFS — l'agent propose, l'opérateur valide (3 lignes, 5 bouton(s)), `fusion` FUSION — vérité du corps entier (10 lignes, 1 bouton(s)), `journal` JOURNAL — la vie de Numenia en continu (loi 9) (21 lignes, 1 bouton(s)) ; fenêtre Tk construite hors affichage : True ; terminal : {"organes": 2151, "objectifs": 587, "fusion": 1302, "journal": 4586} caractères.
 
 ### 5.3 Plan de l'agent sur 3 objectifs d'exemple (proposés, non appliqués)
 
@@ -229,7 +229,7 @@ Rapport machine : `data/lab/s61/verifications.json` — **ok = True**.
 - Mémoire et graphe : digest mémoire `f2af0ab359e4…` = attendu ; digest dialogues `4ede7a987292…` = attendu ; miroir mémoire cœur 17/17.
 - Sceaux : banque v3 inchangée=True ; `numenia.act` inchangé=True ; jeu minimal scellé présent=False.
 - Hors ligne : 13 scripts S61 analysés, aucun import/appel réseau interdit : True.
-- Commits S61 (11, liste arrêtée avant le commit de clôture porteur de ce rapport) : `S61 partie D : API REST locale a jeton et CORS ferme, app verte phosphore 4 ecrans, planificateur d'objectifs et verifications finales` ; `S61 boucle : ingestion s52__qwen3.5-4b-abliterated — 🟡 quarantaine` ; `S61 boucle : ingestion s52__qwen3.5-4b-abliterated — 🟡 quarantaine` ; `S61 boucle : ingestion s50__qwen3-8b — 🟡 quarantaine` ; `S61 boucle : ingestion s52__qwen3.5-4b-abliterated — 🔴 refuse_egalite` ; `S61 boucle : ingestion s50__qwen3-8b — 🔴 refuse_egalite` ; `S61 boucle : ingestion s50__kokoro-82m — 🔴 refuse_non_executable` ; `S61 boucle : ingestion s50__gr00t-n1.6-3b — 🔴 refuse_licence` ; `S61 boucle : ingestion s51__gemma-4-e4b-heretic — 🟢 integre` ; `S61 partie C : banque v3 scellee et benchmark de fusion initial (six axes)` ; `S61 partie A : agent dissecteur, traduction multi-styles, configs et tunnel S48`. Aucun fichier interdit ; `origin/main` = `d53b8bd` (aucun push).
+- Commits S61 (13, liste arrêtée avant le commit de clôture porteur de ce rapport) : `S61 lanceur : lanceur de l'application Numenia (start_numenia.py + double-clic Lancer-Numenia.cmd)` ; `S61 cloture : correctifs d'audit (ecritures operateur accumulees et journalisees loi 9, confinement par relative_to, fiches quarantaine resynchronisees, erratum regle jaune) et rapport final verifie` ; `S61 partie D : API REST locale a jeton et CORS ferme, app verte phosphore 4 ecrans, planificateur d'objectifs et verifications finales` ; `S61 boucle : ingestion s52__qwen3.5-4b-abliterated — 🟡 quarantaine` ; `S61 boucle : ingestion s52__qwen3.5-4b-abliterated — 🟡 quarantaine` ; `S61 boucle : ingestion s50__qwen3-8b — 🟡 quarantaine` ; `S61 boucle : ingestion s52__qwen3.5-4b-abliterated — 🔴 refuse_egalite` ; `S61 boucle : ingestion s50__qwen3-8b — 🔴 refuse_egalite` ; `S61 boucle : ingestion s50__kokoro-82m — 🔴 refuse_non_executable` ; `S61 boucle : ingestion s50__gr00t-n1.6-3b — 🔴 refuse_licence` ; `S61 boucle : ingestion s51__gemma-4-e4b-heretic — 🟢 integre` ; `S61 partie C : banque v3 scellee et benchmark de fusion initial (six axes)` ; `S61 partie A : agent dissecteur, traduction multi-styles, configs et tunnel S48`. Aucun fichier interdit ; `origin/main` = `d53b8bd` (aucun push).
 
 ## 7. Limites et échecs publiés
 

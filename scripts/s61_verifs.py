@@ -177,17 +177,66 @@ def verifier_api() -> dict:
 def verifier_app() -> dict:
     import numenia_app as W
 
-    app = W.creer_app_web()
-    c = app.test_client()
-    pages = {}
-    attendus = {"/organes": "ORGANES", "/objectifs": "OBJECTIFS", "/fusion": "FUSION", "/journal": "JOURNAL"}
-    for route, mot in attendus.items():
-        r = c.get(route)
-        html = r.data.decode("utf-8", "replace")
-        pages[route] = {"code": r.status_code, "octets": len(html), "contient_mot": mot in html, "style_phosphore": "#020a04" in html and "#39ff14" in html, "boutons": ("disséquer" in html and "mettre en quarantaine" in html) if route == "/organes" else True}
     terminal = {k: len(W.commande_terminal(k)) for k in ("organes", "objectifs", "fusion", "journal")}
-    ok = bool(all(v["code"] == 200 and v["contient_mot"] and v["style_phosphore"] and v["boutons"] for v in pages.values()) and all(v > 100 for v in terminal.values()))
-    return {"ok": ok, "pages": pages, "terminal_octets": terminal, "style": "vert phosphore local (#020a04 / #39ff14)"}
+    attendus = {"organes": "ORGANES", "objectifs": "OBJECTIFS", "fusion": "FUSION", "journal": "JOURNAL"}
+    ecrans = {}
+    fenetre_tk = False
+    erreur = None
+    style_ok = False
+    try:
+        tk, ttk, _mb = W._tk()
+        root = tk.Tk()
+        root.withdraw()
+        app = W.ApplicationPC(root, auto=False)
+        root.update_idletasks()
+        for nom, mot in attendus.items():
+            app.afficher(nom)
+            root.update_idletasks()
+            cadre = app.ecrans[nom]
+            widgets = []
+
+            def collecter(w):
+                for c in w.winfo_children():
+                    widgets.append(c)
+                    collecter(c)
+
+            collecter(cadre)
+            libelles = [str(w.cget("text")) for w in widgets if isinstance(w, (tk.Label, tk.Button))]
+            boutons = [str(w.cget("text")) for w in widgets if isinstance(w, tk.Button)]
+            arbres = [w for w in widgets if isinstance(w, ttk.Treeview)]
+            if nom == "organes":
+                boutons_ok = "disséquer" in boutons and "mettre en quarantaine" in boutons
+            else:
+                boutons_ok = len(boutons) >= 1
+            ecrans[nom] = {
+                "libelle": app.TITRES[nom],
+                "contient_mot": mot in " ".join(libelles).upper(),
+                "lignes": sum(len(t.get_children()) for t in arbres),
+                "boutons": len(boutons),
+                "boutons_attendus": boutons_ok,
+                "style_phosphore": str(cadre.cget("bg")).lower() == "#020a04" and str(root.cget("bg")).lower() == "#020a04",
+            }
+        style_ok = W.COULEURS["fond"] == "#020a04" and W.COULEURS["texte"] == "#39ff14"
+        fenetre_tk = True
+        root.destroy()
+    except Exception as exc:
+        erreur = str(exc)
+    ok = bool(
+        fenetre_tk
+        and style_ok
+        and all(v["contient_mot"] and v["style_phosphore"] and v["boutons_attendus"] for v in ecrans.values())
+        and all(v > 100 for v in terminal.values())
+    )
+    return {
+        "ok": ok,
+        "ecrans": ecrans,
+        "terminal_octets": terminal,
+        "fenetre_tk": fenetre_tk,
+        "erreur": erreur,
+        "style": "vert phosphore local PC (#020a04 / #39ff14), fenetre Tkinter native sans serveur web",
+        "navigateur": False,
+        "port": None,
+    }
 
 
 def verifier_hors_ligne() -> dict:
