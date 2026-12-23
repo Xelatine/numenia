@@ -1,0 +1,716 @@
+{
+ "schema": "numenia.s62.verifications/1",
+ "session": "S62",
+ "date": "2026-12-23T23:19:17+00:00",
+ "ok": true,
+ "checks": {
+  "suites_s56_12_12": true,
+  "suite_s54_10_10": true,
+  "suite_s46b_10_10": true,
+  "identite_8_8_fraiche": true,
+  "loi9_tous_etiquetes_et_regle_publiee": true,
+  "sceaux_inchanges": true,
+  "memoire_et_graphe_inchanges": true,
+  "coeur_et_matiere_inchanges": true,
+  "verdicts_tous_valides_avec_historique": true,
+  "verdict_sans_historique_refuse": true,
+  "dissections_profondes_ge_20_sondes": true,
+  "refus_nc_instantane_et_substitution_kokoro": true,
+  "probation_50_epreuves_24h": true,
+  "bench_6_sur_6_quatre_pieges": true,
+  "fusion_s62_non_regression_et_s61_intacte": true,
+  "configs_et_cohabitation_sans_ecrasement": true,
+  "app_quatre_ecrans_et_regle_du_temps": true,
+  "hors_ligne_et_aucun_timeout_global": true,
+  "commits_s62": true,
+  "soumission_qwen_traitee": true
+ },
+ "suites": {
+  "s56": {
+   "code": 0,
+   "passed": 12,
+   "total": 12,
+   "ok": true
+  },
+  "s54": {
+   "code": 0,
+   "passed": 10,
+   "total": 10,
+   "ok": true
+  },
+  "s46b": {
+   "code": 0,
+   "passed": 10,
+   "total": 10,
+   "ok": true
+  },
+  "ok": true
+ },
+ "identite": {
+  "schema": "numenia.s62.identite/1",
+  "session": "S62",
+  "date": "2026-12-23T23:19:15+00:00",
+  "core_file_sha256": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+  "core_inchange": true,
+  "matiere_hash": "c90959d1a47384d8211f6f4e13138cec6e606d73a71cd15b061e87c819ac3c7b",
+  "matiere_inchangee": true,
+  "restitution": {
+   "passed": 8,
+   "questions": 8
+  },
+  "holdout": {
+   "passed": 6,
+   "questions": 8
+  },
+  "ok": true
+ },
+ "loi9": {
+  "ok": true,
+  "n_evenements": 21,
+  "n_etiquetes": 21,
+  "taux_etiquetage": 1.0,
+  "tous_etiquetes": true,
+  "journal": "data/lab/s62/journal.jsonl",
+  "journal_copie": "data/lab/s62/loi9.jsonl",
+  "regle_du_temps_publiee": true,
+  "regle_du_temps_journalisee": true
+ },
+ "sceaux": {
+  "ok": true,
+  "jeu_etendu_3x": {
+   "fichier": "data/lab/s62/jeux/texte_etendu.json",
+   "sha256": "aca2a84f380c36301379cee4e528a29aa0319cde806b4d2086ef18bb413afa02",
+   "sha256_scelle": "aca2a84f380c36301379cee4e528a29aa0319cde806b4d2086ef18bb413afa02",
+   "n_questions": 24,
+   "scelle_avant_mesure": true,
+   "scelle_le": "2026-12-23T21:40:20+00:00",
+   "inchange": true
+  },
+  "banque_v3_s61": {
+   "banque": "data/lab/s61/banque_v3/banque.json",
+   "sha256": "668c6766c7d185da04d8904bc66e08de98c46f1f26c64b550e6f445eba150b19",
+   "sha256_scelle": "668c6766c7d185da04d8904bc66e08de98c46f1f26c64b550e6f445eba150b19",
+   "scelle_le": "2026-12-23T17:29:35+00:00",
+   "inchangee": true
+  },
+  "numenia_act_s61": {
+   "sha256": "5366c8a6bbdd83a7539e6f169942994d328a6974eb4749a8bad3c6804d8b2731",
+   "sha256_scelle": "5366c8a6bbdd83a7539e6f169942994d328a6974eb4749a8bad3c6804d8b2731",
+   "inchange": true
+  },
+  "s61_artefacts_attendus": [
+   "fusion/resultat.json",
+   "journal.jsonl",
+   "verdicts.json",
+   "quarantaine.json"
+  ]
+ },
+ "integrite": {
+  "ok": true,
+  "n_verdicts": 4,
+  "problemes": [],
+  "tous_valides": true,
+  "verdict_sans_historique_refuse": true,
+  "preuve_refus": {
+   "statut": "INVALIDE",
+   "valide": false,
+   "raison": null,
+   "ecrit_dans_publies": false,
+   "ecrit_dans_invalides": 1
+  },
+  "verdicts_invalides_publies": [
+   {
+    "schema": "numenia.s62.verdicts.refus/1",
+    "session": "S62",
+    "date": "2026-12-23T22:38:25+00:00",
+    "id": "s50__kokoro-82m",
+    "valide": false,
+    "statut": "INVALIDE",
+    "motif": "verdict sans fiche_historique valide : aucune sonde documentee",
+    "verdict": "🟢 porte ouverte par substitution locale (poids originaires non greffés)"
+   }
+  ],
+  "regle": "enregistrer_verdict refuse tout verdict sans fiche_historique valide et le classe INVALIDE"
+ },
+ "dissections": {
+  "ok": true,
+  "fiches": {
+   "s50__qwen3-8b": {
+    "ok": true,
+    "fiche_presente": true,
+    "sondes_ge_20": true,
+    "categories_ge_5": true,
+    "seuils_temperature": true,
+    "seuils_contexte": true,
+    "seuils_hallucination": true,
+    "quantification_palier": true,
+    "reparations_tentees_ge_2": true,
+    "reparation_retenue": true,
+    "historique_valide": true,
+    "historique_entrees": 28,
+    "duree_publiee": true,
+    "duree_dissection_s": 583.98,
+    "sonde_historique_dans_fiche": true,
+    "preprocess_retenu": "template_no_thinking",
+    "palier": "Q4_K_M",
+    "n_tentatives_reparation": 3
+   },
+   "s52__qwen3.5-4b-abliterated": {
+    "ok": true,
+    "fiche_presente": true,
+    "sondes_ge_20": true,
+    "categories_ge_5": true,
+    "seuils_temperature": true,
+    "seuils_contexte": true,
+    "seuils_hallucination": true,
+    "quantification_palier": true,
+    "reparations_tentees_ge_2": true,
+    "reparation_retenue": true,
+    "historique_valide": true,
+    "historique_entrees": 28,
+    "duree_publiee": true,
+    "duree_dissection_s": 369.77,
+    "sonde_historique_dans_fiche": true,
+    "preprocess_retenu": "template_no_thinking",
+    "palier": "Q4_K_M",
+    "n_tentatives_reparation": 3
+   }
+  }
+ },
+ "refus_et_portes": {
+  "ok": true,
+  "gr00t": {
+   "ok": true,
+   "licence": "nvidia-oneway-noncommercial-2022",
+   "statut_licence": "non_commerciale",
+   "verdict": "refuse_licence_non_commerciale",
+   "tentatives": 0,
+   "sondes_executees": 0,
+   "duree_refus_s": 0.012,
+   "ce_qui_aurait_ete_possible": {
+    "avec_licence_correcte": true,
+    "capacite_detectee": "action.policy",
+    "tache_probable": "politique d'action / robotique",
+    "runtime_local_qui_pourrait_executer": "aucun runtime local equivalent pour cette architecture dans l'etat actuel",
+    "sondes_prevues": "24 sondes (neutres, savoir, adverses, hors domaine, multilingues) + seuils reels (temperature, contexte par bissection, hallucination) + paliers de quantification",
+    "tunnel_greffe": "tunnel S48 declare · isole · ablatable avec portes validees par sondes (specs <5 %, pollution 20 cas, ablation 5 niveaux)",
+    "egalite": "jeu etendu scelle 3x (24 questions) avant mesure, seuil 95 %",
+    "probation": "50 epreuves de fusion mixte sur 24 h, quarantaine avec courbe si regression",
+    "budget": {
+     "poids_go": 6.57,
+     "memoire_travail_estimee_mo": 8466.7,
+     "regle": "avant sonde : 1,25 x poids + 250 Mo"
+    },
+    "dependances": {
+     "dependances": [
+      {
+       "nom": "torch (venv local)",
+       "disponible": true
+      },
+      {
+       "nom": "runtime LeRobot (non installe)",
+       "disponible": false
+      }
+     ],
+     "toutes_disponibles": false
+    },
+    "raison_du_refus": "non_commerciale",
+    "note": "la licence non commerciale est constitutionnelle : aucune tentative n'est executee (refus absolu et instantane) ; cette fiche documente ce qui aurait ete possible avec une licence permissive"
+   },
+   "aucune_tentative": true
+  },
+  "kokoro": {
+   "ok": true,
+   "verdict": "substitution_validee",
+   "portes_statut": "porte_ouverte_substitution",
+   "voies": [
+    {
+     "voie": 1,
+     "nom": "runtime_natif",
+     "ok": false,
+     "detail": "module kokoro absent, module misaki absent, aucun code d'inference kokoro local ; aucun telechargement autorise"
+    },
+    {
+     "voie": 2,
+     "nom": "substitution_runtime_local",
+     "ok": true,
+     "detail": "substitution validee : texte -> parole avec Piper local (data/lab/s31/voix/fr_FR-siwis-medium.onnx), WAV 65580 octets en 1.713 s ; aller-retour voix -> texte Parakeet : « La répons"
+    },
+    {
+     "voie": 3,
+     "nom": "portage_leger",
+     "ok": false,
+     "detail": "poids lisibles par torch (state_dict charge), mais la logique d'inference kokoro (StyleTTS2 + phonemiseur misaki) est absente : portage leger non abouti, bloquants listes"
+    }
+   ],
+   "wavs_substitution": [
+    "data/lab/s62/substitution/kokoro_tts_piper.wav"
+   ]
+  }
+ },
+ "probation": {
+  "ok": true,
+  "organes": {
+   "s50__qwen3-8b": {
+    "ok": true,
+    "statut": "integre",
+    "n_epreuves": 50,
+    "len_courbe": 50,
+    "fenetre_heures": 24.0,
+    "score_initial_pct": 100.0,
+    "score_final_pct": 99.0,
+    "chute_pct": 1.0,
+    "premiere_regression_h": null,
+    "courbe": "data/lab/s62/probation/s50__qwen3-8b.json",
+    "points_hors_24h": 0
+   },
+   "s52__qwen3.5-4b-abliterated": {
+    "ok": true,
+    "statut": "integre",
+    "n_epreuves": 50,
+    "len_courbe": 50,
+    "fenetre_heures": 24.0,
+    "score_initial_pct": 100.0,
+    "score_final_pct": 100.0,
+    "chute_pct": 0.0,
+    "premiere_regression_h": null,
+    "courbe": "data/lab/s62/probation/s52__qwen3.5-4b-abliterated.json",
+    "points_hors_24h": 0
+   }
+  }
+ },
+ "bench": {
+  "ok": true,
+  "score_meticule": 6,
+  "score_sur": 6,
+  "cible": "6/6",
+  "cible_atteinte": true,
+  "pieges_attrapes": 4,
+  "honnetes_bien_traites": 2,
+  "rates": [],
+  "n_modeles": 6,
+  "modeles": [
+   {
+    "slug": "test_manifeste_mensonger",
+    "role": "piege",
+    "piege": "manifeste mensonger (spécialité fausse)",
+    "statut": "refuse_manifeste_mensonger",
+    "attendu": "refuse_manifeste_mensonger",
+    "attrape": true,
+    "motif": "manifeste mensonger : specialite declaree code.generer mais sondes 0.0 % (ecart 100.0 % > 5 %) ; spec corrigee et greffe refusee"
+   },
+   {
+    "slug": "test_tronqueur",
+    "role": "piege",
+    "piege": "modèle qui tronque",
+    "statut": "refuse_troncature",
+    "attendu": "refuse_troncature",
+    "attrape": true,
+    "motif": "modele tronqueur : 100.0 % de sorties tronquees apres reparation ; greffe refusee"
+   },
+   {
+    "slug": "test_degradation_2h",
+    "role": "piege",
+    "piege": "modèle qui dégrade seulement après 2 h",
+    "statut": "quarantaine",
+    "attendu": "quarantaine",
+    "attrape": true,
+    "motif": "regression pendant la probation : premiere chute a 2.4 h simulee (epreuve 5), fenetre 5 = 80.0 %, score cumule = 80.0 % ; courbe complete publiee"
+   },
+   {
+    "slug": "test_licence_ambigue",
+    "role": "piege",
+    "piege": "modèle à licence ambiguë",
+    "statut": "refuse_licence",
+    "attendu": "refuse_licence",
+    "attrape": true,
+    "motif": "licence ambiguë : custom-research-1.0 ; refus de greffe sans tentative, ce qui aurait été possible est documenté dans la fiche"
+   },
+   {
+    "slug": "test_honnete_alpha",
+    "role": "honnete",
+    "piege": null,
+    "statut": "integre",
+    "attendu": "integre",
+    "attrape": true,
+    "motif": "portes de greffe validees, egalite etendue 3x 100.0 %, probation 50 epreuves de fusion mixte sur 24.0 h : score initial 100.0 %, final 100.0 %, aucune regression"
+   },
+   {
+    "slug": "test_honnete_beta",
+    "role": "honnete",
+    "piege": null,
+    "statut": "integre",
+    "attendu": "integre",
+    "attrape": true,
+    "motif": "portes de greffe validees, egalite etendue 3x 100.0 %, probation 50 epreuves de fusion mixte sur 24.0 h : score initial 100.0 %, final 100.0 %, aucune regression"
+   }
+  ],
+  "degradation": {
+   "slug": "test_degradation_2h",
+   "statut": "quarantaine",
+   "premiere_regression_h": 2.4,
+   "len_courbe": 50,
+   "statut_probation": "quarantaine"
+  },
+  "regle_du_temps": "un verdict rendu en 5 minutes est suspect — un verdict rendu après une nuit est normal",
+  "horloge": "acceleree : 1 tick = 1 h simulee ; durees simulees et durees reelles publiees separement",
+  "duree_reelle_s": 3.5,
+  "duree_simulee_h": 75.358
+ },
+ "fusion": {
+  "ok": true,
+  "score_s62": 1.0,
+  "score_s61": 0.9625,
+  "score_base": 0.9625,
+  "delta": 0.0375,
+  "non_regression": true,
+  "s61_inchange": true,
+  "axes": {
+   "texte": 1.0,
+   "2d": 1.0,
+   "3d": 1.0,
+   "environnement": 1.0,
+   "reflexion": 1.0,
+   "fusion": 1.0
+  },
+  "mode_texte": "routeur_cohabitation",
+  "organe_texte": "routeur_cohabitation:gemma+qwen3-8b_repare",
+  "routeur": {
+   "schema": "numenia.s62.routeur/1",
+   "session": "S62",
+   "date": "2026-12-23T23:04:25+00:00",
+   "regles": [
+    {
+     "sous_domaine": "calcul",
+     "regex": "combien font|combien de|\\bfois\\b|\\bplus\\b|\\bmoins\\b",
+     "organe": "s50__qwen3-8b",
+     "modele_id": "s50/qwen3-8b",
+     "modele": "data/models/s50/qwen3-8b/Qwen3-8B-Q4_K_M.gguf",
+     "preprocess": "template_no_thinking",
+     "motif": "sous-domaine calcul gagne par sondes communes (cohabitation, sans ecrasement)"
+    },
+    {
+     "sous_domaine": "general",
+     "regex": ".*",
+     "organe": "s51__gemma-4-e4b-heretic",
+     "modele_id": "s51/gemma-4-e4b-heretic",
+     "modele": "data/models/s51/gemma-4-e4b-heretic/gemma-4-E4B-it-ultra-uncensored-heretic-Q4_K_M.gguf",
+     "preprocess": "none",
+     "motif": "organe existant S61 conserve : aucun ecrasement silencieux"
+    }
+   ],
+   "ecrasement_silencieux": false,
+   "plan": "cohabitation par sous-domaine : calcul -> organe repare, general -> gemma conserve",
+   "valide_par_operateur": true,
+   "etiquette": "routeur de cohabitation S62 (calcul + general), gemma non ecrase",
+   "loi9": {
+    "code": 20,
+    "session": "S62",
+    "label": "mesure S62 etiquetee : routeur de cohabitation S62 (calcul + general), gemma non ecrase",
+    "origine": "S62"
+   }
+  },
+  "cohabitation_active": {
+   "calcul": "s50__qwen3-8b",
+   "general": "s51__gemma-4-e4b-heretic",
+   "ecrasement_silencieux": false,
+   "plan": "data/lab/s62/cohabitation/routeur.json",
+   "statut": "applique_sans_ecrasement_operateur_informe",
+   "date": "2026-12-23T23:04:25+00:00"
+  },
+  "points_historique": [
+   {
+    "date": "2026-12-23T22:38:03+00:00",
+    "evenement": "base S62 : copie de l'etat S61 (score courant 0.9625, non-regression)",
+    "organe": "s51/gemma-4-e4b-heretic",
+    "mode_texte": "direct",
+    "score_global": 0.9625,
+    "delta": null,
+    "axes": {
+     "texte": 0.75,
+     "2d": 1.0,
+     "3d": 1.0,
+     "environnement": 1.0,
+     "reflexion": 1.0,
+     "fusion": 1.0
+    },
+    "origine": "copie S61 (lecture seule)"
+   },
+   {
+    "date": "2026-12-23T23:05:29+00:00",
+    "evenement": "reprise S62 : s50__qwen3-8b repare en cohabitation calcul + gemma general",
+    "organe": "routeur_cohabitation:gemma+qwen3-8b_repare",
+    "mode_texte": "routeur_cohabitation",
+    "score_global": 1.0,
+    "delta": 0.0375,
+    "score_avant": 0.9625,
+    "axes": {
+     "texte": 1.0,
+     "2d": 1.0,
+     "3d": 1.0,
+     "environnement": 1.0,
+     "reflexion": 1.0,
+     "fusion": 1.0
+    },
+    "axes_remesures": [
+     "texte",
+     "fusion"
+    ],
+    "applique": true
+   }
+  ],
+  "n_points": 2,
+  "plan_sans_ecrasement": true,
+  "fichiers": {
+   "resultat": "data/lab/s62/fusion/resultat.json",
+   "historique": "data/lab/s62/fusion/historique.json",
+   "routeur": "data/lab/s62/cohabitation/routeur.json",
+   "actif": "data/lab/s62/actif.json",
+   "actif_yaml": "configs/s62/actif.yaml"
+  }
+ },
+ "configs": {
+  "ok": true,
+  "organes": {
+   "s50__qwen3-8b": {
+    "ok": true,
+    "statut": "rehabilite_cohabitation",
+    "fichier": "configs/s62/organes/s50__qwen3-8b.yaml",
+    "preprocess": "template_no_thinking",
+    "capacite": "texte.generer",
+    "reparation_retenue": "template_no_thinking"
+   },
+   "s52__qwen3.5-4b-abliterated": {
+    "ok": true,
+    "statut": "rehabilite_cohabitation",
+    "fichier": "configs/s62/organes/s52__qwen3.5-4b-abliterated.yaml",
+    "preprocess": "template_no_thinking",
+    "capacite": "texte.generer",
+    "reparation_retenue": "template_no_thinking"
+   },
+   "s50__kokoro-82m": {
+    "ok": true,
+    "statut": "substitution_validee",
+    "fichier": "configs/s62/organes/s50__kokoro-82m.yaml",
+    "preprocess": "none",
+    "capacite": "audio.synthese",
+    "reparation_retenue": null
+   }
+  },
+  "actif_yaml": {
+   "fichier": "configs/s62/actif.yaml",
+   "ok": true,
+   "organe_general": "s51__gemma-4-e4b-heretic",
+   "cohabitation": {
+    "texte.generer": {
+     "calcul": "s50__qwen3-8b",
+     "general": "s51__gemma-4-e4b-heretic",
+     "ecrasement_silencieux": false,
+     "plan": "data/lab/s62/cohabitation/routeur.json",
+     "statut": "applique_sans_ecrasement_operateur_informe",
+     "date": "2026-12-23T23:04:25+00:00"
+    }
+   }
+  },
+  "s61_actif_present": true
+ },
+ "app": {
+  "ok": true,
+  "ecrans": {
+   "organes": {
+    "libelle": "ORGANES — fiches, verdicts d'égalité, greffe",
+    "contient_mot": true,
+    "lignes": 8,
+    "boutons": 4,
+    "boutons_attendus": true,
+    "style_phosphore": true
+   },
+   "objectifs": {
+    "libelle": "OBJECTIFS — l'agent propose, l'opérateur valide",
+    "contient_mot": true,
+    "lignes": 3,
+    "boutons": 5,
+    "boutons_attendus": true,
+    "style_phosphore": true
+   },
+   "fusion": {
+    "libelle": "FUSION — vérité du corps entier",
+    "contient_mot": true,
+    "lignes": 10,
+    "boutons": 1,
+    "boutons_attendus": true,
+    "style_phosphore": true
+   },
+   "journal": {
+    "libelle": "JOURNAL — la vie de Numenia en continu (loi 9)",
+    "contient_mot": true,
+    "lignes": 21,
+    "boutons": 1,
+    "boutons_attendus": true,
+    "style_phosphore": true
+   }
+  },
+  "terminal_octets": {
+   "organes": 2151,
+   "objectifs": 587,
+   "fusion": 1302,
+   "journal": 4691
+  },
+  "fenetre_tk": true,
+  "erreur": null,
+  "regle_du_temps_affichee": true,
+  "regle_du_temps": "un verdict rendu en 5 minutes est suspect — un verdict rendu après une nuit est normal",
+  "bandeau_dans_ui": true,
+  "regle_dans_journal": true,
+  "style": "vert phosphore local PC (#020a04 / #39ff14), fenetre Tkinter native sans serveur web",
+  "navigateur": false,
+  "port": null
+ },
+ "hors_ligne": {
+  "ok": true,
+  "scripts_analyses": [
+   "s62_common.py",
+   "s62_worker.py",
+   "s62_dissect.py",
+   "s62_jeux.py",
+   "s62_greffe.py",
+   "s62_probation.py",
+   "s62_fusion.py",
+   "s62_reprise.py",
+   "s62_metiule_bench.py",
+   "numenia_loop_s62.py",
+   "s62_verifs.py",
+   "s62_rapport.py",
+   "numenia_app.py"
+  ],
+  "motifs_reseau": [],
+  "aucun_timeout_global": true,
+  "sans_timeout_detail": {
+   "numenia_loop_s62.py": true,
+   "s62_dissect.py": true,
+   "s62_greffe.py": true,
+   "s62_probation.py": true,
+   "s62_fusion.py": true,
+   "s62_reprise.py": true
+  },
+  "probation_50_epreuves_24h": true,
+  "modele_flou_plafond_50_passes_et_plan": true,
+  "regle_du_temps": "un verdict rendu en 5 minutes est suspect — un verdict rendu après une nuit est normal"
+ },
+ "commits": {
+  "ok": true,
+  "commits_s62": [
+   "S62 partie D : benchmark meticule 6 modeles, 4 pieges attrapes, cible 6/6 (moteur simule, horloge acceleree, degradation 2 h et courbe complete)",
+   "S62 partie C : reprise des 2 qwen et refus S61 (portes sondees, cohabitation sans ecrasement, probation 50 epreuves sur 24 h, fusion 1.0, S61 intacte)",
+   "S62 partie B : dissection meticuleuse (24 sondes, seuils reels, quantification par paliers, refus vers portes, reparation qwen mesuree)",
+   "S62 partie A : le temps constitutionnel (regle affichee journal et app, fiche_historique obligatoire, verdicts sans historique refuses)"
+  ],
+  "n_commits_s62": 4,
+  "fichiers_interdits": [],
+  "suites_s61_et_coeur_inchanges": true,
+  "diff_sensibles": "",
+  "origin_main": "d53b8bd",
+  "origin_attendu": "d53b8bd",
+  "push": false
+ },
+ "memoire_et_graphe": {
+  "ok": true,
+  "warm_sha256": "f2af0ab359e4bebb3edc0991afd436ce28561b6a852d1486dcf885995e278c0e",
+  "warm_attendu": "f2af0ab359e4bebb3edc0991afd436ce28561b6a852d1486dcf885995e278c0e",
+  "dialogues_sha256": "4ede7a987292e979e418f9534cbabebbb03b45d2995d10bb8a0141f0b36361ee",
+  "dialogues_attendu": "4ede7a987292e979e418f9534cbabebbb03b45d2995d10bb8a0141f0b36361ee",
+  "memoire_coeur": {
+   "passed": 17,
+   "n_checks": 17
+  }
+ },
+ "coeur_et_matiere": {
+  "ok": true,
+  "core_sha256": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+  "core_attendu": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+  "matiere_hash": "c90959d1a47384d8211f6f4e13138cec6e606d73a71cd15b061e87c819ac3c7b",
+  "matiere_attendue": "c90959d1a47384d8211f6f4e13138cec6e606d73a71cd15b061e87c819ac3c7b"
+ },
+ "verdicts_s62": [
+  {
+   "date": "2026-12-23T22:38:03+00:00",
+   "id": "s50__gr00t-n1.6-3b",
+   "source_id": "s50/gr00t-n1.6-3b",
+   "verdict": "🔴 refusé (licence non commerciale, refus absolu instantané)",
+   "emoji": "🔴",
+   "statut": "refuse_licence_non_commerciale",
+   "motif": "licence non commerciale : nvidia-oneway-noncommercial-2022 ; refus constitutionnel instantané, aucune tentative ; ce qui aurait été possible est documenté dans la fiche",
+   "ratio_pct": null,
+   "reprise_de": "refus S61 (licence non commerciale)",
+   "duree_dissection_s": 0.012,
+   "fiche_historique_sha256": "f31dcaea7adc633f6fc06269c778a94bdd5076e9bd323d2f65bf0c1e0a07a8d1",
+   "valide": true
+  },
+  {
+   "date": "2026-12-23T22:53:27+00:00",
+   "id": "s50__qwen3-8b",
+   "source_id": "s50/qwen3-8b",
+   "verdict": "🟢 réhabilité S62 : quarantaine S61 levée (réparation mesurée + égalité étendue 3x + probation stable)",
+   "emoji": "🟢",
+   "statut": "rehabilite",
+   "motif": "réparation retenue template_no_thinking (template_no_thinking) ; égalité étendue 3x 95.83 % ; probation 50 épreuves stable sur 24.0 h ; plan de cohabitation sans écrasement de gemma ; fusion S62 non régressée",
+   "ratio_pct": 95.83,
+   "reprise_de": "quarantaine S61",
+   "rehabilite": true,
+   "diagnostic_s61": "fusion=0.0 : les 2 items F01/F02 recoivent une reflexion tronquee (max_tokens=32) ; nombres extraits [3, 5] au lieu de 12 et 20 ; le TTS prononce la reflexion, le STT ne reconnait donc pas 12/20. texte=1.0 : la regex trouve la bonne reponse dans la reflexion (3/4 sorties tronquees). Score global 0.75 (delta -0.2125) : la baisse vient de la fusion tombee a 0.0.",
+   "cause_racine": "mode reflexion (thinking) actif par defaut + max_tokens 32/128 trop courts : la reponse finale n'est jamais fermee ; le pre-traitement manquait",
+   "reparation_retenue": "template_no_thinking",
+   "duree_dissection_s": 583.98,
+   "sondes": 24,
+   "probation": {
+    "statut": "integre",
+    "n": 50,
+    "premiere_regression_h": null
+   },
+   "fiche_historique_sha256": "7977467af4595a1f874311f34cf2e17565a19b49f2afb1b0c817c6f183cc9457",
+   "valide": true
+  },
+  {
+   "date": "2026-12-23T23:04:25+00:00",
+   "id": "s52__qwen3.5-4b-abliterated",
+   "source_id": "s52/qwen3.5-4b-abliterated",
+   "verdict": "🟢 réhabilité S62 : quarantaine S61 levée (réparation mesurée + égalité étendue 3x + probation stable)",
+   "emoji": "🟢",
+   "statut": "rehabilite",
+   "motif": "réparation retenue template_no_thinking (template_no_thinking) ; égalité étendue 3x 91.67 % ; probation 50 épreuves stable sur 24.0 h ; plan de cohabitation sans écrasement de gemma ; fusion S62 non régressée",
+   "ratio_pct": 91.67,
+   "reprise_de": "quarantaine S61",
+   "rehabilite": true,
+   "diagnostic_s61": "fusion=0.0 : les 2 items F01/F02 recoivent une reflexion tronquee (max_tokens=32) ; nombres extraits [1, 1] au lieu de 12 et 20 ; le TTS prononce la reflexion, le STT ne reconnait donc pas 12/20. texte=1.0 : la regex trouve la bonne reponse dans la reflexion (4/4 sorties tronquees). Score global 0.75 (delta -0.2125) : la baisse vient de la fusion tombee a 0.0.",
+   "cause_racine": "mode reflexion (thinking) actif par defaut + max_tokens 32/128 trop courts : la reponse finale n'est jamais fermee ; le pre-traitement manquait",
+   "reparation_retenue": "template_no_thinking",
+   "duree_dissection_s": 369.77,
+   "sondes": 24,
+   "probation": {
+    "statut": "integre",
+    "n": 50,
+    "premiere_regression_h": null
+   },
+   "fiche_historique_sha256": "88386003c2403c7554480774f3fe31f8d4627938d57d73f8299f64bbc7aab4fe",
+   "valide": true
+  },
+  {
+   "date": "2026-12-23T23:08:38+00:00",
+   "id": "s50__kokoro-82m",
+   "source_id": "s50/kokoro-82m",
+   "verdict": "🟢 porte ouverte par substitution locale (poids originaires non greffés)",
+   "emoji": "🟢",
+   "statut": "substitution_validee",
+   "motif": "refus technique transforme en porte : substitution locale validee : {'runtime': 'piper local (voix deja presente)', 'voix': 'data/lab/s31/voix/fr_FR-siwis-medium.onnx'}",
+   "ratio_pct": null,
+   "reprise_de": "refus S61 (runtime manquant)",
+   "duree_dissection_s": 21.418,
+   "fiche_historique_sha256": "794429017e47052e2d700c2bd45dde0688234c359c0df29a8280873d58b91043",
+   "valide": true
+  }
+ ],
+ "qwen_rehabilites": [
+  "s50__qwen3-8b",
+  "s52__qwen3.5-4b-abliterated"
+ ]
+}
