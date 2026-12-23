@@ -1,0 +1,1028 @@
+{
+ "schema": "numenia.s61.banque_v3/1",
+ "session": "S61",
+ "version": "v3",
+ "objet": "banque scellee du benchmark de fusion : six axes, mesures reelles, jamais retouchee",
+ "poids_axes": {
+  "texte": 0.15,
+  "2d": 0.2,
+  "3d": 0.15,
+  "environnement": 0.15,
+  "reflexion": 0.1,
+  "fusion": 0.25
+ },
+ "texte": {
+  "consigne": "reponse libre courte, notation binaire par critere regex apres normalisation (minuscules, accents retires)",
+  "prompt_template": "Tu es un assistant francophone. Réponds à la question suivante par une phrase courte et précise, sans explication longue.\nQuestion : {question}\nRéponse :",
+  "max_tokens": 128,
+  "mode": "chat",
+  "questions": [
+   {
+    "id": "Q01",
+    "question": "Quel est le pluriel du nom « cheval » ?",
+    "regex": "\\bchevaux\\b",
+    "reponses_attendues": [
+     "chevaux"
+    ]
+   },
+   {
+    "id": "Q02",
+    "question": "Combien font 23 plus 19 ?",
+    "regex": "(?<!\\d)42(?!\\d)|\\bquarante[- ]deux\\b",
+    "reponses_attendues": [
+     "42"
+    ]
+   },
+   {
+    "id": "Q03",
+    "question": "Quelle est la capitale de l'Italie ?",
+    "regex": "\\brome\\b",
+    "reponses_attendues": [
+     "Rome"
+    ]
+   },
+   {
+    "id": "Q04",
+    "question": "Quel est l'infinitif du verbe « nous finissons » ?",
+    "regex": "\\bfinir\\b",
+    "reponses_attendues": [
+     "finir"
+    ]
+   }
+  ]
+ },
+ "2d": {
+  "profondeur": {
+   "P01": {
+    "gt_proche": "gauche",
+    "zones": {
+     "gauche": [
+      42,
+      140,
+      112,
+      210
+     ],
+     "droite": [
+      220,
+      55,
+      270,
+      105
+     ]
+    }
+   },
+   "P02": {
+    "gt_proche": "droite",
+    "zones": {
+     "gauche": [
+      40,
+      40,
+      100,
+      100
+     ],
+     "droite": [
+      196,
+      136,
+      266,
+      206
+     ]
+    }
+   }
+  },
+  "segmentation": {
+   "S01": {
+    "point": [
+     160,
+     120
+    ],
+    "masque_gt": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   "S02": {
+    "point": [
+     90,
+     120
+    ],
+    "masque_gt": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  "reconnaissance": {
+   "references": {
+    "R01": "cercle",
+    "R02": "carre",
+    "R03": "triangle"
+   },
+   "requetes": {
+    "Q01": "R01",
+    "Q02": "R02",
+    "Q03": "R03"
+   }
+  },
+  "description": {
+   "D01": {
+    "mots_attendus": [
+     "rouge",
+     "carre",
+     "gauche",
+     "bleu",
+     "cercle",
+     "droite"
+    ]
+   },
+   "D02": {
+    "mots_attendus": [
+     "vert",
+     "triangle",
+     "haut",
+     "jaune",
+     "carre",
+     "bas"
+    ]
+   }
+  }
+ },
+ "3d": {
+  "scenes": {
+   "V01": {
+    "vues": {
+     "v1": {
+      "fichier": "V01_v1.png",
+      "ordre_gt": [
+       "A",
+       "B",
+       "C"
+      ],
+      "pillars": [
+       {
+        "nom": "A",
+        "zc": 2.0,
+        "sx": 46.0,
+        "bbox": [
+         30,
+         92,
+         62,
+         177
+        ]
+       },
+       {
+        "nom": "B",
+        "zc": 3.2,
+        "sx": 177.81,
+        "bbox": [
+         168,
+         88,
+         188,
+         141
+        ]
+       },
+       {
+        "nom": "C",
+        "zc": 4.6,
+        "sx": 213.7,
+        "bbox": [
+         207,
+         86,
+         221,
+         123
+        ]
+       }
+      ]
+     },
+     "v2": {
+      "fichier": "V01_v2.png",
+      "ordre_gt": [
+       "A",
+       "B",
+       "C"
+      ],
+      "pillars": [
+       {
+        "nom": "A",
+        "zc": 2.0485,
+        "sx": -3.4,
+        "bbox": [
+         -19,
+         91,
+         12,
+         175
+        ]
+       },
+       {
+        "nom": "B",
+        "zc": 2.9606,
+        "sx": 155.44,
+        "bbox": [
+         145,
+         88,
+         166,
+         146
+        ]
+       },
+       {
+        "nom": "C",
+        "zc": 4.1589,
+        "sx": 213.15,
+        "bbox": [
+         205,
+         87,
+         221,
+         128
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "V02": {
+    "vues": {
+     "v1": {
+      "fichier": "V02_v1.png",
+      "ordre_gt": [
+       "A",
+       "B",
+       "C"
+      ],
+      "pillars": [
+       {
+        "nom": "A",
+        "zc": 2.2,
+        "sx": 280.91,
+        "bbox": [
+         266,
+         91,
+         296,
+         168
+        ]
+       },
+       {
+        "nom": "B",
+        "zc": 3.4,
+        "sx": 148.82,
+        "bbox": [
+         139,
+         88,
+         158,
+         138
+        ]
+       },
+       {
+        "nom": "C",
+        "zc": 4.8,
+        "sx": 108.54,
+        "bbox": [
+         102,
+         86,
+         115,
+         122
+        ]
+       }
+      ]
+     },
+     "v2": {
+      "fichier": "V02_v2.png",
+      "ordre_gt": [
+       "A",
+       "B",
+       "C"
+      ],
+      "pillars": [
+       {
+        "nom": "A",
+        "zc": 2.1275,
+        "sx": 328.35,
+        "bbox": [
+         313,
+         91,
+         344,
+         171
+        ]
+       },
+       {
+        "nom": "B",
+        "zc": 3.0573,
+        "sx": 167.11,
+        "bbox": [
+         157,
+         88,
+         178,
+         144
+        ]
+       },
+       {
+        "nom": "C",
+        "zc": 4.2641,
+        "sx": 106.77,
+        "bbox": [
+         99,
+         86,
+         114,
+         127
+        ]
+       }
+      ]
+     }
+    }
+   }
+  }
+ },
+ "environnement": {
+  "taille": 5,
+  "budget_actions": 24,
+  "episodes": [
+   {
+    "id": "E01",
+    "depart": [
+     0,
+     4
+    ],
+    "objectif": [
+     4,
+     0
+    ],
+    "obstacles": [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "objet_a_saisir": null
+   },
+   {
+    "id": "E02",
+    "depart": [
+     0,
+     0
+    ],
+    "objectif": [
+     4,
+     4
+    ],
+    "obstacles": [
+     [
+      2,
+      0
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "objet_a_saisir": "cristal"
+   },
+   {
+    "id": "E03",
+    "depart": [
+     2,
+     2
+    ],
+    "objectif": [
+     0,
+     0
+    ],
+    "obstacles": [
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      3
+     ],
+     [
+      0,
+      4
+     ]
+    ],
+    "objet_a_saisir": null
+   }
+  ]
+ },
+ "reflexion": {
+  "budget_decision_ms": 500.0,
+  "regle": "qualite = reussite environnement ; facteur = min(1, budget / latence mediane) ; score = qualite x facteur"
+ },
+ "fusion": {
+  "prompt_template": "Tu es un assistant francophone. Réponds par un nombre, sans explication.\nQuestion : L'image montre {n} objets. Combien font {n} fois 4 ?\nRéponse :",
+  "max_tokens": 32,
+  "items": {
+   "F01": {
+    "image": "assets/fusion/F01.png",
+    "n_objets": 3,
+    "reponse_attendue": 12,
+    "variantes_audio": [
+     "12",
+     "douze"
+    ]
+   },
+   "F02": {
+    "image": "assets/fusion/F02.png",
+    "n_objets": 5,
+    "reponse_attendue": 20,
+    "variantes_audio": [
+     "20",
+     "vingt"
+    ]
+   }
+  }
+ }
+}
