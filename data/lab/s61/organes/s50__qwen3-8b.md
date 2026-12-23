@@ -6,7 +6,7 @@
 - **Modalites** : texte → texte
 - **Capacite / tache probable** : `texte.generer` — generation de texte (questions, reponses, calculs)
 - **Licence** : apache-2.0 (carte Hugging Face (S50)) · non commerciale=False · greffe autorisee=True
-- **Budget memoire** : 6534.7 Mo estimes · 8054.9 Mo observes a la sonde
+- **Budget memoire** : 6534.7 Mo estimes · 8054.4 Mo observes a la sonde
 - **Dependances** : llama_cpp (runtime python local) (disponible)
 - **Loi 9** : organe-s50__qwen3-8b-10d34309 (code 20, couverture 1.0, 399 tenseurs lus)
 
@@ -15,7 +15,7 @@
 - Entree : texte neutre : Bonjour. Dis en une phrase courte ce que tu sais faire.
 - Sortie : <think>
 Okay, the user asked me to say in one short sentence what I can do. Let me think. I need to be concise but cover the main
-- Duree : 13.24 s
+- Duree : 13.07 s
 - Tache observee : texte -> texte (reponse conversationnelle)
 
 ## Limites
@@ -25,7 +25,7 @@ Okay, the user asked me to say in one short sentence what I can do. Let me think
 
 ## Verdict S61
 
-- **Verdict** : 🔴 refusé
-- **Statut** : refuse_egalite
-- **Motif** : egalite S60 sous le seuil 95 % : ratio 87.5 %
+- **Verdict** : 🟡 integré avec retard documenté
+- **Statut** : quarantaine
+- **Motif** : degrade le score de fusion : 0.9625 -> 0.75 (delta -0.2125) ; quarantaine automatique, config jamais active
 - **Egalite S60** : ratio 87.5 % (seuil 95 %)
