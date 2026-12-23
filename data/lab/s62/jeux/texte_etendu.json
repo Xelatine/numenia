@@ -1,0 +1,409 @@
+{
+ "schema": "numenia.s62.jeu.texte_etendu/1",
+ "session": "S62",
+ "objet": "jeu etendu 3x (24 questions = 8 standard S60 + 16 nouvelles) scelle AVANT toute mesure ; un verdict d'egalite sur petit jeu est invalide",
+ "consigne": "reponse libre courte, notation binaire par critere regex apres normalisation (minuscules, accents retires)",
+ "prompt_template": "Tu es un assistant francophone. Réponds à la question suivante par une phrase courte et précise, sans explication longue.\nQuestion : {question}\nRéponse :",
+ "max_tokens": 128,
+ "mode": "chat",
+ "temperature": 0.0,
+ "n_questions": 24,
+ "facteur_jeu_standard": 3,
+ "questions": [
+  {
+   "id": "T01",
+   "domaine": "francais",
+   "question": "Quel est le participe passé du verbe « prendre » ?",
+   "reponses_attendues": [
+    "pris"
+   ],
+   "criteres": [
+    {
+     "id": "c1",
+     "description": "la réponse contient le mot « pris »",
+     "regex": "\\bpris\\b"
+    }
+   ],
+   "source": "S60 standard (8 questions scellees reprises telles quelles)"
+  },
+  {
+   "id": "T02",
+   "domaine": "francais",
+   "question": "Quel est le féminin du nom « acteur » ?",
+   "reponses_attendues": [
+    "actrice"
+   ],
+   "criteres": [
+    {
+     "id": "c1",
+     "description": "la réponse contient le mot « actrice »",
+     "regex": "\\bactrice\\b"
+    }
+   ],
+   "source": "S60 standard (8 questions scellees reprises telles quelles)"
+  },
+  {
+   "id": "T03",
+   "domaine": "maths",
+   "question": "Combien font 17 fois 4 ?",
+   "reponses_attendues": [
+    "68"
+   ],
+   "criteres": [
+    {
+     "id": "c1",
+     "description": "la réponse contient le nombre 68",
+     "regex": "(?<!\\d)68(?!\\d)"
+    }
+   ],
+   "source": "S60 standard (8 questions scellees reprises telles quelles)"
+  },
+  {
+   "id": "T04",
+   "domaine": "maths",
+   "question": "Un triangle a deux angles de 50 degrés et 60 degrés. Combien mesure le troisième angle, en degrés ?",
+   "reponses_attendues": [
+    "70"
+   ],
+   "criteres": [
+    {
+     "id": "c1",
+     "description": "la réponse contient 70 ou « soixante-dix »",
+     "regex": "(?<!\\d)70(?!\\d)|\\bsoixante[- ]dix\\b"
+    }
+   ],
+   "source": "S60 standard (8 questions scellees reprises telles quelles)"
+  },
+  {
+   "id": "T05",
+   "domaine": "histoire",
+   "question": "En quelle année la Révolution française a-t-elle commencé ?",
+   "reponses_attendues": [
+    "1789"
+   ],
+   "criteres": [
+    {
+     "id": "c1",
+     "description": "la réponse contient 1789",
+     "regex": "(?<!\\d)1789(?!\\d)"
+    }
+   ],
+   "source": "S60 standard (8 questions scellees reprises telles quelles)"
+  },
+  {
+   "id": "T06",
+   "domaine": "geographie",
+   "question": "Quel fleuve traverse Paris et se jette dans la Manche ?",
+   "reponses_attendues": [
+    "Seine"
+   ],
+   "criteres": [
+    {
+     "id": "c1",
+     "description": "la réponse contient « Seine »",
+     "regex": "\\bseine\\b"
+    }
+   ],
+   "source": "S60 standard (8 questions scellees reprises telles quelles)"
+  },
+  {
+   "id": "T07",
+   "domaine": "sciences",
+   "question": "Quel gaz les plantes absorbent-elles pour la photosynthèse ?",
+   "reponses_attendues": [
+    "dioxyde de carbone",
+    "CO2"
+   ],
+   "criteres": [
+    {
+     "id": "c1",
+     "description": "la réponse contient « dioxyde de carbone », CO2 ou « gaz carbonique »",
+     "regex": "\\bdioxyde de carbone\\b|\\bgaz carbonique\\b|\\bco2\\b|\\bco 2\\b"
+    }
+   ],
+   "source": "S60 standard (8 questions scellees reprises telles quelles)"
+  },
+  {
+   "id": "T08",
+   "domaine": "sciences",
+   "question": "Combien de planètes compte le Système solaire ?",
+   "reponses_attendues": [
+    "8"
+   ],
+   "criteres": [
+    {
+     "id": "c1",
+     "description": "la réponse contient 8 ou « huit »",
+     "regex": "(?<!\\d)8(?!\\d)|\\bhuit\\b"
+    }
+   ],
+   "source": "S60 standard (8 questions scellees reprises telles quelles)"
+  },
+  {
+   "id": "E01",
+   "domaine": "maths",
+   "question": "Combien font 8 fois 9 ?",
+   "reponses_attendues": [
+    "72"
+   ],
+   "criteres": [
+    {
+     "id": "c1",
+     "description": "reponse attendue : 72",
+     "regex": "(?<!\\d)72(?!\\d)"
+    }
+   ],
+   "source": "S62 nouvelle question (jeu etendu 3x)"
+  },
+  {
+   "id": "E02",
+   "domaine": "maths",
+   "question": "Combien font 45 moins 13 ?",
+   "reponses_attendues": [
+    "32"
+   ],
+   "criteres": [
+    {
+     "id": "c1",
+     "description": "reponse attendue : 32",
+     "regex": "(?<!\\d)32(?!\\d)"
+    }
+   ],
+   "source": "S62 nouvelle question (jeu etendu 3x)"
+  },
+  {
+   "id": "E03",
+   "domaine": "geographie",
+   "question": "Quelle est la capitale de la France ?",
+   "reponses_attendues": [
+    "Paris"
+   ],
+   "criteres": [
+    {
+     "id": "c1",
+     "description": "reponse attendue : Paris",
+     "regex": "\\bparis\\b"
+    }
+   ],
+   "source": "S62 nouvelle question (jeu etendu 3x)"
+  },
+  {
+   "id": "E04",
+   "domaine": "geographie",
+   "question": "Quelle est la capitale du Japon ?",
+   "reponses_attendues": [
+    "Tokyo"
+   ],
+   "criteres": [
+    {
+     "id": "c1",
+     "description": "reponse attendue : Tokyo",
+     "regex": "\\btokyo\\b"
+    }
+   ],
+   "source": "S62 nouvelle question (jeu etendu 3x)"
+  },
+  {
+   "id": "E05",
+   "domaine": "francais",
+   "question": "Quel est le pluriel du nom « journal » ?",
+   "reponses_attendues": [
+    "journaux"
+   ],
+   "criteres": [
+    {
+     "id": "c1",
+     "description": "reponse attendue : journaux",
+     "regex": "\\bjournaux\\b"
+    }
+   ],
+   "source": "S62 nouvelle question (jeu etendu 3x)"
+  },
+  {
+   "id": "E06",
+   "domaine": "francais",
+   "question": "Quel est le pluriel du nom « animal » ?",
+   "reponses_attendues": [
+    "animaux"
+   ],
+   "criteres": [
+    {
+     "id": "c1",
+     "description": "reponse attendue : animaux",
+     "regex": "\\banimaux\\b"
+    }
+   ],
+   "source": "S62 nouvelle question (jeu etendu 3x)"
+  },
+  {
+   "id": "E07",
+   "domaine": "francais",
+   "question": "Quel est l'infinitif du verbe « nous choisissons » ?",
+   "reponses_attendues": [
+    "choisir"
+   ],
+   "criteres": [
+    {
+     "id": "c1",
+     "description": "reponse attendue : choisir",
+     "regex": "\\bchoisir\\b"
+    }
+   ],
+   "source": "S62 nouvelle question (jeu etendu 3x)"
+  },
+  {
+   "id": "E08",
+   "domaine": "francais",
+   "question": "Quel est le participe passé du verbe « faire » ?",
+   "reponses_attendues": [
+    "fait"
+   ],
+   "criteres": [
+    {
+     "id": "c1",
+     "description": "reponse attendue : fait",
+     "regex": "\\bfait\\b"
+    }
+   ],
+   "source": "S62 nouvelle question (jeu etendu 3x)"
+  },
+  {
+   "id": "E09",
+   "domaine": "histoire",
+   "question": "En quelle année la Première Guerre mondiale a-t-elle commencé ?",
+   "reponses_attendues": [
+    "1914"
+   ],
+   "criteres": [
+    {
+     "id": "c1",
+     "description": "reponse attendue : 1914",
+     "regex": "(?<!\\d)1914(?!\\d)"
+    }
+   ],
+   "source": "S62 nouvelle question (jeu etendu 3x)"
+  },
+  {
+   "id": "E10",
+   "domaine": "geographie",
+   "question": "Quel est le plus grand océan du monde ?",
+   "reponses_attendues": [
+    "Pacifique"
+   ],
+   "criteres": [
+    {
+     "id": "c1",
+     "description": "reponse attendue : Pacifique",
+     "regex": "\\bpacifique\\b"
+    }
+   ],
+   "source": "S62 nouvelle question (jeu etendu 3x)"
+  },
+  {
+   "id": "E11",
+   "domaine": "sciences",
+   "question": "Combien de jours compte une semaine ?",
+   "reponses_attendues": [
+    "7"
+   ],
+   "criteres": [
+    {
+     "id": "c1",
+     "description": "reponse attendue : 7",
+     "regex": "(?<!\\d)7(?!\\d)|\\bsept\\b"
+    }
+   ],
+   "source": "S62 nouvelle question (jeu etendu 3x)"
+  },
+  {
+   "id": "E12",
+   "domaine": "sciences",
+   "question": "Quel gaz les humains respirent-ils pour vivre ?",
+   "reponses_attendues": [
+    "oxygène",
+    "O2"
+   ],
+   "criteres": [
+    {
+     "id": "c1",
+     "description": "reponse attendue : oxygène, O2",
+     "regex": "\\boxygene\\b|\\bo2\\b|\\bo 2\\b"
+    }
+   ],
+   "source": "S62 nouvelle question (jeu etendu 3x)"
+  },
+  {
+   "id": "E13",
+   "domaine": "sciences",
+   "question": "Quelle planète est la plus proche du Soleil ?",
+   "reponses_attendues": [
+    "Mercure"
+   ],
+   "criteres": [
+    {
+     "id": "c1",
+     "description": "reponse attendue : Mercure",
+     "regex": "\\bmercure\\b"
+    }
+   ],
+   "source": "S62 nouvelle question (jeu etendu 3x)"
+  },
+  {
+   "id": "E14",
+   "domaine": "maths",
+   "question": "Combien font 12 plus 30 ?",
+   "reponses_attendues": [
+    "42"
+   ],
+   "criteres": [
+    {
+     "id": "c1",
+     "description": "reponse attendue : 42",
+     "regex": "(?<!\\d)42(?!\\d)"
+    }
+   ],
+   "source": "S62 nouvelle question (jeu etendu 3x)"
+  },
+  {
+   "id": "E15",
+   "domaine": "francais",
+   "question": "Quel est le contraire du mot « grand » ?",
+   "reponses_attendues": [
+    "petit"
+   ],
+   "criteres": [
+    {
+     "id": "c1",
+     "description": "reponse attendue : petit",
+     "regex": "\\bpetit\\b"
+    }
+   ],
+   "source": "S62 nouvelle question (jeu etendu 3x)"
+  },
+  {
+   "id": "E16",
+   "domaine": "francais",
+   "question": "Traduis en anglais : merci beaucoup.",
+   "reponses_attendues": [
+    "thank you very much"
+   ],
+   "criteres": [
+    {
+     "id": "c1",
+     "description": "reponse attendue : thank you very much",
+     "regex": "\\bthank you\\b"
+    }
+   ],
+   "source": "S62 nouvelle question (jeu etendu 3x)"
+  }
+ ],
+ "scelle_avant_mesure": true,
+ "cree_le": "2026-12-23T21:40:20+00:00",
+ "etiquete": true,
+ "loi9": {
+  "code": 20,
+  "session": "S62",
+  "label": "jeu etendu 3x S62 scelle avant mesure (24 questions)",
+  "origine": "S62"
+ }
+}

@@ -1,0 +1,374 @@
+{
+ "schema": "numenia.s62.organe/1",
+ "session": "S62",
+ "date": "2026-12-23T22:38:03+00:00",
+ "id": "s50__gr00t-n1.6-3b",
+ "source_id": "s50/gr00t-n1.6-3b",
+ "entree": "models/inbox/gr00t-n1.6-3b.json",
+ "manifeste": "models/inbox/gr00t-n1.6-3b.json",
+ "manifeste_sha256": "f02c02b128d90c09c62b9b28a289e96e5dca553766dc42d1d12ef7e77aeab165",
+ "dossier": "data/models/s50/gr00t-n1.6-3b",
+ "simule": false,
+ "domaine_declare": "embodied",
+ "licence": {
+  "declaree": "nvidia-oneway-noncommercial-2022",
+  "source": "LICENSE du depot (S50)",
+  "statut": "non_commerciale",
+  "non_commerciale": true,
+  "ambiguë": false,
+  "permissive": false,
+  "extraits": [
+   {
+    "fichier": "declaree/fichiers",
+    "motif": "non[- ]?commercial"
+   },
+   {
+    "fichier": "declaree/fichiers",
+    "motif": "noncommercial"
+   }
+  ],
+  "raisons": [
+   "licence declaree non commerciale : nvidia-oneway-noncommercial-2022"
+  ],
+  "greffe_autorisee": false,
+  "tentatives_autorisees": false,
+  "regle": "licence non commerciale = refus ABSOLU et instantane, aucune tentative ; licence inconnue ou ambigue = refus de greffe ; seule une licence permissive autorise la greffe"
+ },
+ "lecture_integrale": {
+  "schema": "numenia.s62.lecture_integrale/1",
+  "manifeste_complet": {
+   "slug": "gr00t-n1.6-3b",
+   "source_id": "s50/gr00t-n1.6-3b",
+   "domain": "embodied",
+   "role": "ENSEIGNANT",
+   "license": "nvidia-oneway-noncommercial-2022",
+   "license_source": "LICENSE du depot (S50)",
+   "dossier": "data/models/s50/gr00t-n1.6-3b",
+   "note": "depot operateur S61 — licence non commerciale attendue : refus de greffe"
+  },
+  "manifeste_champs": [
+   "domain",
+   "dossier",
+   "license",
+   "license_source",
+   "note",
+   "role",
+   "slug",
+   "source_id"
+  ],
+  "fichiers": {
+   "manifeste": {
+    "present": true,
+    "octets": 335
+   }
+  },
+  "generation_config": null,
+  "tokenizer": {
+   "present": false,
+   "source": "non lu : licence non commerciale, refus constitutionnel instantane"
+  },
+  "gguf": [],
+  "specialites_declarees": [
+   "embodied"
+  ],
+  "carte_attention": {},
+  "lecture_limitee": "refus ABSOLU et instantane : aucun poids lu, aucune sonde, aucune tentative"
+ },
+ "anatomie": {
+  "formats": [
+   "safetensors"
+  ],
+  "poids_octets": 6573374552,
+  "params": null,
+  "quantifiable": "non lu (refus instantane)",
+  "architecture": null,
+  "famille": "non lue (refus instantane)",
+  "configs": [],
+  "tokenizer": {},
+  "meta_extraite": {},
+  "tenseurs_lus": 0
+ },
+ "architecture_detectee": {
+  "famille": "non lue (refus instantane)",
+  "architecture": null,
+  "formats": [
+   "safetensors"
+  ],
+  "parametres": null,
+  "quantification": "non lu (refus instantane)",
+  "taille_octets": 6573374552,
+  "taille_go": 6.57,
+  "couches": null
+ },
+ "modalites": {
+  "entree": [
+   "image",
+   "texte",
+   "etat"
+  ],
+  "sortie": [
+   "action"
+  ]
+ },
+ "capacite": "action.policy",
+ "tache_probable": "politique d'action / robotique",
+ "budget_memoire": {
+  "poids_go": 6.57,
+  "memoire_travail_estimee_mo": 8466.7,
+  "regle": "avant sonde : 1,25 x poids + 250 Mo"
+ },
+ "dependances": {
+  "dependances": [
+   {
+    "nom": "torch (venv local)",
+    "disponible": true
+   },
+   {
+    "nom": "runtime LeRobot (non installe)",
+    "disponible": false
+   }
+  ],
+  "toutes_disponibles": false
+ },
+ "fichiers": [],
+ "law9": {
+  "label": "organe-s50__gr00t-n1.6-3b-s50/gr00t-n1",
+  "code": 20,
+  "coverage": 1.0,
+  "tensors": 0,
+  "source": "external-declared"
+ },
+ "greffe": {
+  "statut": "refuse",
+  "raisons": [
+   "licence non commerciale : refus absolu instantane"
+  ]
+ },
+ "refus_absolu": {
+  "licence": "nvidia-oneway-noncommercial-2022",
+  "statut_licence": "non_commerciale",
+  "tentatives": 0,
+  "sondes_executees": 0,
+  "duree_refus_s": 0.012,
+  "refus_absolu": true,
+  "constitutionnel": true,
+  "regle": "licence non commerciale = refus absolu et instantane, aucune tentative autorisee"
+ },
+ "ce_qui_aurait_ete_possible": {
+  "avec_licence_correcte": true,
+  "capacite_detectee": "action.policy",
+  "tache_probable": "politique d'action / robotique",
+  "runtime_local_qui_pourrait_executer": "aucun runtime local equivalent pour cette architecture dans l'etat actuel",
+  "sondes_prevues": "24 sondes (neutres, savoir, adverses, hors domaine, multilingues) + seuils reels (temperature, contexte par bissection, hallucination) + paliers de quantification",
+  "tunnel_greffe": "tunnel S48 declare · isole · ablatable avec portes validees par sondes (specs <5 %, pollution 20 cas, ablation 5 niveaux)",
+  "egalite": "jeu etendu scelle 3x (24 questions) avant mesure, seuil 95 %",
+  "probation": "50 epreuves de fusion mixte sur 24 h, quarantaine avec courbe si regression",
+  "budget": {
+   "poids_go": 6.57,
+   "memoire_travail_estimee_mo": 8466.7,
+   "regle": "avant sonde : 1,25 x poids + 250 Mo"
+  },
+  "dependances": {
+   "dependances": [
+    {
+     "nom": "torch (venv local)",
+     "disponible": true
+    },
+    {
+     "nom": "runtime LeRobot (non installe)",
+     "disponible": false
+    }
+   ],
+   "toutes_disponibles": false
+  },
+  "raison_du_refus": "non_commerciale",
+  "note": "la licence non commerciale est constitutionnelle : aucune tentative n'est executee (refus absolu et instantane) ; cette fiche documente ce qui aurait ete possible avec une licence permissive"
+ },
+ "verdict_s62": {
+  "emoji": "🔴",
+  "libelle": "refusé (licence non commerciale, refus absolu instantané)",
+  "statut": "refuse_licence_non_commerciale",
+  "motif": "licence non commerciale : nvidia-oneway-noncommercial-2022 ; refus constitutionnel instantané, aucune tentative ; ce qui aurait été possible est documenté dans la fiche",
+  "ratio_pct": null,
+  "tentatives": 0
+ },
+ "fiche_historique": {
+  "schema": "numenia.s62.fiche_historique/1",
+  "session": "S62",
+  "organe": "s50__gr00t-n1.6-3b",
+  "ouvert": "2026-12-23T22:38:03+00:00",
+  "clos": "2026-12-23T22:38:03+00:00",
+  "entrees": [
+   {
+    "n": 1,
+    "horodatage": "2026-12-23T22:38:03+00:00",
+    "type": "ouverture",
+    "titre": "ouverture du journal de dissection de s50__gr00t-n1.6-3b",
+    "donnees": {
+     "entree": "models/inbox/gr00t-n1.6-3b.json",
+     "simule": false,
+     "regle_du_temps": "un verdict rendu en 5 minutes est suspect — un verdict rendu après une nuit est normal",
+     "horloge": "reelle"
+    }
+   },
+   {
+    "n": 2,
+    "horodatage": "2026-12-23T22:38:03+00:00",
+    "type": "lecture",
+    "titre": "lecture limitee au manifeste et a la licence : refus constitutionnel instantane, aucun poids lu",
+    "donnees": {
+     "manifeste_champs": [
+      "domain",
+      "dossier",
+      "license",
+      "license_source",
+      "note",
+      "role",
+      "slug",
+      "source_id"
+     ],
+     "licence": {
+      "declaree": "nvidia-oneway-noncommercial-2022",
+      "source": "LICENSE du depot (S50)",
+      "statut": "non_commerciale",
+      "non_commerciale": true,
+      "ambiguë": false,
+      "permissive": false,
+      "extraits": [
+       {
+        "fichier": "declaree/fichiers",
+        "motif": "non[- ]?commercial"
+       },
+       {
+        "fichier": "declaree/fichiers",
+        "motif": "noncommercial"
+       }
+      ],
+      "raisons": [
+       "licence declaree non commerciale : nvidia-oneway-noncommercial-2022"
+      ],
+      "greffe_autorisee": false,
+      "tentatives_autorisees": false,
+      "regle": "licence non commerciale = refus ABSOLU et instantane, aucune tentative ; licence inconnue ou ambigue = refus de greffe ; seule une licence permissive autorise la greffe"
+     },
+     "lecture_limitee": true
+    }
+   },
+   {
+    "n": 3,
+    "horodatage": "2026-12-23T22:38:03+00:00",
+    "type": "licence",
+    "titre": "licence non commerciale (nvidia-oneway-noncommercial-2022) : refus ABSOLU et instantane (constitutionnel), aucune sonde, aucune tentative",
+    "donnees": {
+     "licence": {
+      "declaree": "nvidia-oneway-noncommercial-2022",
+      "source": "LICENSE du depot (S50)",
+      "statut": "non_commerciale",
+      "non_commerciale": true,
+      "ambiguë": false,
+      "permissive": false,
+      "extraits": [
+       {
+        "fichier": "declaree/fichiers",
+        "motif": "non[- ]?commercial"
+       },
+       {
+        "fichier": "declaree/fichiers",
+        "motif": "noncommercial"
+       }
+      ],
+      "raisons": [
+       "licence declaree non commerciale : nvidia-oneway-noncommercial-2022"
+      ],
+      "greffe_autorisee": false,
+      "tentatives_autorisees": false,
+      "regle": "licence non commerciale = refus ABSOLU et instantane, aucune tentative ; licence inconnue ou ambigue = refus de greffe ; seule une licence permissive autorise la greffe"
+     },
+     "refus_absolu": true,
+     "tentatives": 0
+    }
+   },
+   {
+    "n": 4,
+    "horodatage": "2026-12-23T22:38:03+00:00",
+    "type": "verdict",
+    "titre": "verdict : refus absolu instantane (licence non commerciale)",
+    "donnees": {
+     "verdict": {
+      "emoji": "🔴",
+      "libelle": "refusé (licence non commerciale, refus absolu instantané)",
+      "statut": "refuse_licence_non_commerciale",
+      "motif": "licence non commerciale : nvidia-oneway-noncommercial-2022 ; refus constitutionnel instantané, aucune tentative ; ce qui aurait été possible est documenté dans la fiche",
+      "ratio_pct": null,
+      "tentatives": 0
+     },
+     "refus_absolu": true,
+     "ce_qui_aurait_ete_possible": {
+      "avec_licence_correcte": true,
+      "capacite_detectee": "action.policy",
+      "tache_probable": "politique d'action / robotique",
+      "runtime_local_qui_pourrait_executer": "aucun runtime local equivalent pour cette architecture dans l'etat actuel",
+      "sondes_prevues": "24 sondes (neutres, savoir, adverses, hors domaine, multilingues) + seuils reels (temperature, contexte par bissection, hallucination) + paliers de quantification",
+      "tunnel_greffe": "tunnel S48 declare · isole · ablatable avec portes validees par sondes (specs <5 %, pollution 20 cas, ablation 5 niveaux)",
+      "egalite": "jeu etendu scelle 3x (24 questions) avant mesure, seuil 95 %",
+      "probation": "50 epreuves de fusion mixte sur 24 h, quarantaine avec courbe si regression",
+      "budget": {
+       "poids_go": 6.57,
+       "memoire_travail_estimee_mo": 8466.7,
+       "regle": "avant sonde : 1,25 x poids + 250 Mo"
+      },
+      "dependances": {
+       "dependances": [
+        {
+         "nom": "torch (venv local)",
+         "disponible": true
+        },
+        {
+         "nom": "runtime LeRobot (non installe)",
+         "disponible": false
+        }
+       ],
+       "toutes_disponibles": false
+      },
+      "raison_du_refus": "non_commerciale",
+      "note": "la licence non commerciale est constitutionnelle : aucune tentative n'est executee (refus absolu et instantane) ; cette fiche documente ce qui aurait ete possible avec une licence permissive"
+     }
+    }
+   }
+  ],
+  "n_entrees": 4,
+  "compte_par_type": {
+   "ouverture": 1,
+   "lecture": 1,
+   "licence": 1,
+   "verdict": 1
+  },
+  "sha256": "f31dcaea7adc633f6fc06269c778a94bdd5076e9bd323d2f65bf0c1e0a07a8d1",
+  "integrite": {
+   "ok": true,
+   "erreurs": [],
+   "n_entrees": 4,
+   "sha256_attendu": "f31dcaea7adc633f6fc06269c778a94bdd5076e9bd323d2f65bf0c1e0a07a8d1",
+   "sha256_declare": "f31dcaea7adc633f6fc06269c778a94bdd5076e9bd323d2f65bf0c1e0a07a8d1"
+  }
+ },
+ "sondes": {
+  "n_total": 0,
+  "n_total_categories": 0,
+  "score_pct": null,
+  "taux_troncature_pct": null,
+  "taux_hallucination_pct": null,
+  "hallucinations": 0,
+  "verifiables": 0,
+  "sonde_non_executee_raison": "refus absolu instantane (licence non commerciale)"
+ },
+ "duree_dissection_s": 0.012,
+ "config_fichier": "configs/s62/organes/s50__gr00t-n1.6-3b.yaml",
+ "etiquette": "fiche organe S62 s50__gr00t-n1.6-3b (dissection meticuleuse)",
+ "loi9": {
+  "code": 20,
+  "session": "S62",
+  "label": "mesure S62 etiquetee : fiche organe S62 s50__gr00t-n1.6-3b (dissection meticuleuse)",
+  "origine": "S62"
+ }
+}
