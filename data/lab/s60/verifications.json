@@ -1,9 +1,9 @@
 {
  "schema": "numenia.s60.verifications/1",
  "session": "S60",
- "date": "2026-12-23T16:27:43+00:00",
+ "date": "2026-12-23T16:47:16+00:00",
  "ok": true,
- "resume": "S56 12/12 · S54 10/10 · S46b 10/10 · identité 8/8 (holdout 6/8) · loi 9 9/9 · poids 86 fichiers ok · cœur 9bf75c7732d5… inchangé · mémoire inchangée · 3 commit(s) S60 sans fichier interdit",
+ "resume": "S56 12/12 · S54 10/10 · S46b 10/10 · identité 8/8 (holdout 6/8) · loi 9 10/10 · poids 86 fichiers de manifeste ok (dont 23 fichiers de poids) · erratum T03 + profondeur publiés · cœur 9bf75c7732d5… inchangé · mémoire inchangée · 5 commit(s) S60 sans fichier interdit",
  "gate_ok": false,
  "checks": {
   "suites_existantes": {
@@ -31,8 +31,8 @@
   },
   "loi9": {
    "ok": true,
-   "n_evenements": 9,
-   "n_etiquetes": 9,
+   "n_evenements": 10,
+   "n_etiquetes": 10,
    "taux_etiquetage": 1.0,
    "journal": "data/lab/s60/loi9.jsonl"
   },
@@ -59,7 +59,16 @@
    "ok": true,
    "n_modeles": 20,
    "n_fichiers": 86,
+   "n_fichiers_poids": 23,
    "tous_ok": true
+  },
+  "erratum": {
+   "ok": true,
+   "corrections_texte": 1,
+   "grille_scellee_inchangee": true,
+   "preuve_brute_gemma": 0.875,
+   "profondeur_litteral": 3.152,
+   "profondeur_convention_s48": 0.3136
   },
   "non_fusion": {
    "fusion_poids_systeme": false,
@@ -101,12 +110,14 @@
   },
   "commits_s60": {
    "commits": [
+    "S60 étape 5 : erratum d'audit publié, jeux scellés inchangés",
+    "S60 étape 4 : tableau de vérité publié, rapport, page /egalite et vérifications",
     "S60 étape 3 : chaîne complète conversation → gate → organe → réponse",
     "S60 étape 2 : mesures scellées organe vs enseignant (texte, audio, profondeur, segmentation, embedding)",
     "S60 étape 1 : jeux d'épreuves pareilles scellés avant toute exécution"
    ],
-   "n_commits": 3,
-   "n_fichiers": 105,
+   "n_commits": 5,
+   "n_fichiers": 119,
    "fichiers_interdits": [],
    "ok": true
   }
@@ -117,7 +128,7 @@
    "passed": 12,
    "total": 12,
    "ok": true,
-   "sortie_tail": " non touché par les commits S56 (identité valable à chaque étape) : 175 fichiers S56 verifies : aucun ne touche mycelia/core, le checkpoint coeur, l'anatomie ou la memoire reelle ; identite 8/8\n{\"ok\": true, \"passed\": 12, \"total\": 12, \"resultat\": \"G:\\\\mycelia\\\\data\\\\lab\\\\s56\\\\tests\\\\resultats.json\"}\n",
+   "sortie_tail": " non touché par les commits S56 (identité valable à chaque étape) : 187 fichiers S56 verifies : aucun ne touche mycelia/core, le checkpoint coeur, l'anatomie ou la memoire reelle ; identite 8/8\n{\"ok\": true, \"passed\": 12, \"total\": 12, \"resultat\": \"G:\\\\mycelia\\\\data\\\\lab\\\\s56\\\\tests\\\\resultats.json\"}\n",
    "erreur_tail": ""
   },
   "s54": {
@@ -139,7 +150,7 @@
  },
  "loi9_execution": {
   "code": 0,
-  "sortie": "loi9 S60 : 9/9 evenements etiquetes, 9/9 artefacts presents, coeur ok=True\nok : True\n",
+  "sortie": "loi9 S60 : 10/10 evenements etiquetes, 10/10 artefacts presents, coeur ok=True\nok : True\n",
   "erreur": ""
  }
 }
