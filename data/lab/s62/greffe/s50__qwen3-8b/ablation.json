@@ -1,0 +1,81 @@
+{
+ "schema": "numenia.s62.porte.ablatable/1",
+ "date": "2026-12-23T22:50:48+00:00",
+ "organe": "s50__qwen3-8b",
+ "ok": true,
+ "n_niveaux": 5,
+ "niveaux": [
+  {
+   "niveau": 0,
+   "description": "N0 organe intact",
+   "justes": 6,
+   "n": 6,
+   "score_pct": 100.0,
+   "ok_execution": true
+  },
+  {
+   "niveau": 1,
+   "description": "N1 max_tokens divise par 6 (sorties coupees)",
+   "justes": 6,
+   "n": 6,
+   "score_pct": 100.0,
+   "ok_execution": true
+  },
+  {
+   "niveau": 2,
+   "description": "N2 temperature elevee 1.0",
+   "justes": 6,
+   "n": 6,
+   "score_pct": 100.0,
+   "ok_execution": true
+  },
+  {
+   "niveau": 3,
+   "description": "N3 pre-traitement retire (preprocess none)",
+   "justes": 0,
+   "n": 6,
+   "score_pct": 0.0,
+   "ok_execution": true
+  },
+  {
+   "niveau": 4,
+   "description": "N4 organe desactive, repli mesure sur s51__gemma-4-e4b-heretic",
+   "justes": 6,
+   "n": 6,
+   "score_pct": 100.0,
+   "ok_execution": true,
+   "repli": "s51__gemma-4-e4b-heretic"
+  }
+ ],
+ "courbe_degradation": [
+  {
+   "niveau": 0,
+   "score_pct": 100.0
+  },
+  {
+   "niveau": 1,
+   "score_pct": 100.0
+  },
+  {
+   "niveau": 2,
+   "score_pct": 100.0
+  },
+  {
+   "niveau": 3,
+   "score_pct": 0.0
+  },
+  {
+   "niveau": 4,
+   "score_pct": 100.0
+  }
+ ],
+ "repli": "s51__gemma-4-e4b-heretic",
+ "preuve": "ablation progressive testee a 5 niveaux (intact -> max_tokens /6 -> temperature 1.0 -> pre-traitement retire -> organe desactive/repli), courbe tracee",
+ "etiquette": "ablation 5 niveaux S62 s50__qwen3-8b",
+ "loi9": {
+  "code": 20,
+  "session": "S62",
+  "label": "mesure S62 etiquetee : ablation 5 niveaux S62 s50__qwen3-8b",
+  "origine": "S62"
+ }
+}

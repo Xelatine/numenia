@@ -1,0 +1,19 @@
+schema: numenia.s62.actif/1
+session: S62
+capacites:
+  texte.generer:
+    organe: s51__gemma-4-e4b-heretic
+    modele_id: s51/gemma-4-e4b-heretic
+    mode: direct
+    valide_par_operateur: true
+    date: '2026-12-23T17:50:40+00:00'
+cohabitation:
+  texte.generer:
+    calcul: s50__qwen3-8b
+    general: s51__gemma-4-e4b-heretic
+    ecrasement_silencieux: false
+    plan: data/lab/s62/cohabitation/routeur.json
+    statut: applique_sans_ecrasement_operateur_informe
+    date: '2026-12-23T23:04:25+00:00'
+note: gemma reste l'organe texte general ; l'organe repare ne sert que le sous-domaine
+  calcul via le routeur ; aucun ecrasement silencieux

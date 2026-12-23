@@ -1,0 +1,117 @@
+schema: numenia.s62.config.organe/1
+session: S62
+id: s50__qwen3-8b
+source_id: s50/qwen3-8b
+propose_par: 'agent S62 (meticule : dissection profonde, portes sondees, probation)'
+statut: rehabilite_cohabitation
+valide_par_operateur: true
+date: '2026-12-23T22:53:28+00:00'
+fiche: data/lab/s62/organes/s50__qwen3-8b.json
+appel:
+  capacite: texte.generer
+  modele_id: s50/qwen3-8b
+  modele: data/models/s50/qwen3-8b/Qwen3-8B-Q4_K_M.gguf
+  mode: chat
+  preprocess: template_no_thinking
+  max_tokens: 128
+  temperature: 0.0
+  seuil_gate: 0.95
+  quand_appeler: selon le routeur de cohabitation (sous-domaine calcul) ou la porte
+    de substitution ; jamais d'ecrasement silencieux
+budget:
+  poids_go: 5.03
+  pire_cas_mo: 14079.3
+  tient: true
+portes:
+  declaree:
+    ok: true
+    preuve: 'sondes reelles : specialite 100.0 %, troncature 0.0 %, contexte declare
+      40960 / teste 1052 ; ecarts compares au seuil 5.0 %'
+    statut: ok_apres_correction
+    ecarts:
+    - spec: contexte
+      declaree: 40960
+      mesuree: 1052
+      ecart_pct: 97.43
+      seuil_pct: 5.0
+      corrigee: true
+  isolee:
+    ok: true
+    preuve: '20 cas de pollution : 0 fuite, 0 ecriture, coeur S40 inchange'
+    n_cas: 20
+    fuites: 0
+  ablatable:
+    ok: true
+    preuve: ablation progressive testee a 5 niveaux (intact -> max_tokens /6 -> temperature
+      1.0 -> pre-traitement retire -> organe desactive/repli), courbe tracee
+    courbe: &id001
+    - niveau: 0
+      score_pct: 100.0
+    - niveau: 1
+      score_pct: 100.0
+    - niveau: 2
+      score_pct: 100.0
+    - niveau: 3
+      score_pct: 0.0
+    - niveau: 4
+      score_pct: 100.0
+    repli: s51__gemma-4-e4b-heretic
+ablation_courbe: *id001
+egalite_etendue:
+  ratio_pct: 95.83
+  verdict: 🟢
+  n_questions: 24
+  justes: 23
+  jeu: data/lab/s62/jeux/texte_etendu.json
+  jeu_sha256: aca2a84f380c36301379cee4e528a29aa0319cde806b4d2086ef18bb413afa02
+cohabitation:
+  existant: s51__gemma-4-e4b-heretic
+  chevauchement: true
+  plan:
+    type: reserve_non_routee
+    regles:
+      langage:
+        organe: s51__gemma-4-e4b-heretic
+        motif: 'existant 100.0 % >= nouveau 100.0 % : l''existant n''est jamais ecrase'
+      calcul:
+        organe: s51__gemma-4-e4b-heretic
+        motif: 'existant 100.0 % >= nouveau 100.0 % : l''existant n''est jamais ecrase'
+    ecrasement_silencieux: false
+    principe: l'agent propose un plan de cohabitation (gate ajuste, specialisation
+      par sous-domaine) ; l'organe existant n'est jamais ecrase silencieusement ;
+      l'operateur dispose
+    nouveau_role: reserve documentee, aucun routage actif
+  mesure_nouveau:
+    langage:
+      justes: 3
+      n: 3
+      score_pct: 100.0
+    calcul:
+      justes: 3
+      n: 3
+      score_pct: 100.0
+  mesure_existant:
+    langage:
+      justes: 3
+      n: 3
+      score_pct: 100.0
+    calcul:
+      justes: 3
+      n: 3
+      score_pct: 100.0
+probation:
+  n_epreuves: 50
+  fenetre_heures: 24.0
+  score_initial_pct: 100.0
+  score_final_pct: 99.0
+  premiere_regression: null
+  courbe: data/lab/s62/probation/s50__qwen3-8b.json
+  statut: integre
+reparation_retenue: template_no_thinking
+duree_dissection_s: 583.98
+fiche_historique_sha256: 7977467af4595a1f874311f34cf2e17565a19b49f2afb1b0c817c6f183cc9457
+loi9:
+  code: 20
+  session: S62
+  label: config organe S62 s50__qwen3-8b
+  origine: S62

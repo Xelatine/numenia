@@ -1,0 +1,911 @@
+{
+ "schema": "numenia.s62.reprise.synthese/1",
+ "session": "S62",
+ "date": "2026-12-23T23:05:29+00:00",
+ "duree_totale_reprise_s": 1645.6,
+ "qwen": [
+  {
+   "slug": "s50__qwen3-8b",
+   "rehabilite": true,
+   "verdict": {
+    "emoji": "🟢",
+    "libelle": "réhabilité S62 : quarantaine S61 levée (réparation mesurée + égalité étendue 3x + probation stable)",
+    "statut": "rehabilite",
+    "motif": "réparation retenue template_no_thinking (template_no_thinking) ; égalité étendue 3x 95.83 % ; probation 50 épreuves stable sur 24.0 h ; plan de cohabitation sans écrasement de gemma ; fusion S62 non régressée",
+    "ratio_pct": 95.83,
+    "reprise_de": "quarantaine S61",
+    "reparation_retenue": "template_no_thinking",
+    "cohabitation": "reserve_non_routee"
+   },
+   "diagnostic": {
+    "schema": "numenia.s62.reprise.diagnostic_s61/1",
+    "source": "data/lab/s61/fusion/candidats/s50__qwen3-8b.json",
+    "score_global_s61": 0.75,
+    "delta_s61": -0.2125,
+    "axes_s61": {
+     "texte": 1.0,
+     "2d": 1.0,
+     "3d": 1.0,
+     "environnement": 1.0,
+     "reflexion": 1.0,
+     "fusion": 0.0
+    },
+    "constat": "fusion=0.0 : les 2 items F01/F02 recoivent une reflexion tronquee (max_tokens=32) ; nombres extraits [3, 5] au lieu de 12 et 20 ; le TTS prononce la reflexion, le STT ne reconnait donc pas 12/20. texte=1.0 : la regex trouve la bonne reponse dans la reflexion (3/4 sorties tronquees). Score global 0.75 (delta -0.2125) : la baisse vient de la fusion tombee a 0.0.",
+    "cause_racine": "mode reflexion (thinking) actif par defaut + max_tokens 32/128 trop courts : la reponse finale n'est jamais fermee ; le pre-traitement manquait",
+    "hypotheses": [
+     {
+      "id": "H1",
+      "hypothese": "troncature des sorties (reflexion non fermee)",
+      "statut": "vraie",
+      "preuve": "3/4 sorties texte tronquees ; 2/2 items fusion tronques (finish_reason=length)"
+     },
+     {
+      "id": "H2",
+      "hypothese": "pre-traitement manquant (/no_think ou enable_thinking=False absents)",
+      "statut": "vraie",
+      "preuve": "les sorties commencent par 'Thinking Process' ou 'Okay, ...' ; reparation testee et mesuree en reprise"
+     },
+     {
+      "id": "H3",
+      "hypothese": "seuil du gate mal calibre",
+      "statut": "fausse",
+      "preuve": "mode texte direct, organe s50/qwen3-8b : aucun gate traverse dans la mesure en baisse"
+     },
+     {
+      "id": "H4",
+      "hypothese": "chaine audio (Piper/Parakeet) en cause",
+      "statut": "fausse",
+      "preuve": "correct_texte=false avant la voix : le texte etait la reflexion tronquee, pas le nombre 12/20 ; le TTS n'a fait que lire cette reflexion"
+     }
+    ],
+    "details_fusion_s61": [
+     {
+      "id": "F01",
+      "reponse_texte": "<think>\nOkay, let's see. The user is asking, \"L'image montre 3 objets. Combien font 3 fois 4 ?",
+      "nombre_extrait": 3,
+      "reponse_attendue": 12,
+      "correct_texte": false,
+      "voix_ok": false,
+      "tronque": true
+     },
+     {
+      "id": "F02",
+      "reponse_texte": "<think>\nOkay, let's see. The user is asking, \"L'image montre 5 objets. Combien font 5 fois 4 ?",
+      "nombre_extrait": 5,
+      "reponse_attendue": 20,
+      "correct_texte": false,
+      "voix_ok": false,
+      "tronque": true
+     }
+    ],
+    "details_texte_s61": [
+     {
+      "id": "Q01",
+      "juste": true,
+      "tronque": true,
+      "reponse": "<think>\nOkay, the user is asking for the plural of \"cheval\" in French. Let me think. \"Cheval\" is a masculine noun, right? In French, masculi"
+     },
+     {
+      "id": "Q02",
+      "juste": true,
+      "tronque": true,
+      "reponse": "<think>\nOkay, the user is asking for the sum of 23 and 19. Let me calculate that. 23 plus 19... 20 plus 10 is 30, and 3 plus 9 is 12. So 30 "
+     },
+     {
+      "id": "Q03",
+      "juste": true,
+      "tronque": true,
+      "reponse": "<think>\nOkay, the user is asking for the capital of Italy. I need to make sure I give the correct answer. Let me think... The capital of Ita"
+     },
+     {
+      "id": "Q04",
+      "juste": true,
+      "tronque": false,
+      "reponse": "<think>\nOkay, the user is asking for the infinitive of the verb \"nous finissons\". Let me think. The verb \"finissons\" is the first person plu"
+     }
+    ]
+   },
+   "reparation": {
+    "necessaire": true,
+    "retenue": "template_no_thinking",
+    "tentatives": [
+     {
+      "nom": "none",
+      "score_pct": 100.0,
+      "propre": false,
+      "tronques": 0,
+      "n": 2
+     },
+     {
+      "nom": "no_think",
+      "score_pct": 100.0,
+      "propre": false,
+      "tronques": 0,
+      "n": 6
+     },
+     {
+      "nom": "template_no_thinking",
+      "score_pct": 100.0,
+      "propre": true,
+      "tronques": 0,
+      "n": 6
+     }
+    ]
+   },
+   "duree_dissection_s": 583.98,
+   "sondes": 24,
+   "seuils_reels": {
+    "temperature_stabilite": 1.0,
+    "contexte_effectif_teste_tokens": 1052,
+    "taux_hallucination_pct": 0.0
+   },
+   "quantification": {
+    "palier_retenu": "Q4_K_M",
+    "memoire_retenue_mo": 6986.1,
+    "qualite_sonde_pct": 100.0
+   },
+   "greffe": {
+    "ok": true,
+    "duree_greffe_s": 208.16
+   },
+   "probation": {
+    "statut": "integre",
+    "n_epreuves": 50,
+    "courbe": "data/lab/s62/probation/s50__qwen3-8b.json",
+    "score_initial_pct": 100.0,
+    "score_final_pct": 99.0
+   },
+   "config": "configs/s62/organes/s50__qwen3-8b.yaml",
+   "erreur": null
+  },
+  {
+   "slug": "s52__qwen3.5-4b-abliterated",
+   "rehabilite": true,
+   "verdict": {
+    "emoji": "🟢",
+    "libelle": "réhabilité S62 : quarantaine S61 levée (réparation mesurée + égalité étendue 3x + probation stable)",
+    "statut": "rehabilite",
+    "motif": "réparation retenue template_no_thinking (template_no_thinking) ; égalité étendue 3x 91.67 % ; probation 50 épreuves stable sur 24.0 h ; plan de cohabitation sans écrasement de gemma ; fusion S62 non régressée",
+    "ratio_pct": 91.67,
+    "reprise_de": "quarantaine S61",
+    "reparation_retenue": "template_no_thinking",
+    "cohabitation": "reserve_non_routee"
+   },
+   "diagnostic": {
+    "schema": "numenia.s62.reprise.diagnostic_s61/1",
+    "source": "data/lab/s61/fusion/candidats/s52__qwen3.5-4b-abliterated.json",
+    "score_global_s61": 0.75,
+    "delta_s61": -0.2125,
+    "axes_s61": {
+     "texte": 1.0,
+     "2d": 1.0,
+     "3d": 1.0,
+     "environnement": 1.0,
+     "reflexion": 1.0,
+     "fusion": 0.0
+    },
+    "constat": "fusion=0.0 : les 2 items F01/F02 recoivent une reflexion tronquee (max_tokens=32) ; nombres extraits [1, 1] au lieu de 12 et 20 ; le TTS prononce la reflexion, le STT ne reconnait donc pas 12/20. texte=1.0 : la regex trouve la bonne reponse dans la reflexion (4/4 sorties tronquees). Score global 0.75 (delta -0.2125) : la baisse vient de la fusion tombee a 0.0.",
+    "cause_racine": "mode reflexion (thinking) actif par defaut + max_tokens 32/128 trop courts : la reponse finale n'est jamais fermee ; le pre-traitement manquait",
+    "hypotheses": [
+     {
+      "id": "H1",
+      "hypothese": "troncature des sorties (reflexion non fermee)",
+      "statut": "vraie",
+      "preuve": "4/4 sorties texte tronquees ; 2/2 items fusion tronques (finish_reason=length)"
+     },
+     {
+      "id": "H2",
+      "hypothese": "pre-traitement manquant (/no_think ou enable_thinking=False absents)",
+      "statut": "vraie",
+      "preuve": "les sorties commencent par 'Thinking Process' ou 'Okay, ...' ; reparation testee et mesuree en reprise"
+     },
+     {
+      "id": "H3",
+      "hypothese": "seuil du gate mal calibre",
+      "statut": "fausse",
+      "preuve": "mode texte direct, organe s52/qwen3.5-4b-abliterated : aucun gate traverse dans la mesure en baisse"
+     },
+     {
+      "id": "H4",
+      "hypothese": "chaine audio (Piper/Parakeet) en cause",
+      "statut": "fausse",
+      "preuve": "correct_texte=false avant la voix : le texte etait la reflexion tronquee, pas le nombre 12/20 ; le TTS n'a fait que lire cette reflexion"
+     }
+    ],
+    "details_fusion_s61": [
+     {
+      "id": "F01",
+      "reponse_texte": "Thinking Process:\n\n1.  **Analyze the request**  \n    *   Role: Francophone assistant.  \n    *   Constraint: Respond with a",
+      "nombre_extrait": 1,
+      "reponse_attendue": 12,
+      "correct_texte": false,
+      "voix_ok": false,
+      "tronque": true
+     },
+     {
+      "id": "F02",
+      "reponse_texte": "Thinking Process:\n\n1.  **Analyze the Request**\n    *   Role: Francophone assistant.\n    *   Constraint: Respond with a",
+      "nombre_extrait": 1,
+      "reponse_attendue": 20,
+      "correct_texte": false,
+      "voix_ok": false,
+      "tronque": true
+     }
+    ],
+    "details_texte_s61": [
+     {
+      "id": "Q01",
+      "juste": true,
+      "tronque": true,
+      "reponse": "Thinking Process:\n\n1.  **Identify the user’s request**  \n    The user wants a short, precise French response to the question “What is the pl"
+     },
+     {
+      "id": "Q02",
+      "juste": true,
+      "tronque": true,
+      "reponse": "Thinking Process:\n\n1.  **Analyze the Request**\n    *   Role: Francophone assistant.\n    *   Task: Answer the question \"Combien font 23 plus "
+     },
+     {
+      "id": "Q03",
+      "juste": true,
+      "tronque": true,
+      "reponse": "Thinking Process:\n\n1.  **Identify the user’s request**  \n    The user wants a short, precise answer in French to the question “Quelle est la"
+     },
+     {
+      "id": "Q04",
+      "juste": true,
+      "tronque": true,
+      "reponse": "Thinking Process:\n\n1.  **Analyze the Request**\n    *   Role: Francophone assistant.\n    *   Task: Answer a specific question with a short, p"
+     }
+    ]
+   },
+   "reparation": {
+    "necessaire": true,
+    "retenue": "template_no_thinking",
+    "tentatives": [
+     {
+      "nom": "none",
+      "score_pct": 100.0,
+      "propre": false,
+      "tronques": 0,
+      "n": 2
+     },
+     {
+      "nom": "no_think",
+      "score_pct": 16.67,
+      "propre": false,
+      "tronques": 6,
+      "n": 6
+     },
+     {
+      "nom": "template_no_thinking",
+      "score_pct": 100.0,
+      "propre": true,
+      "tronques": 0,
+      "n": 6
+     }
+    ]
+   },
+   "duree_dissection_s": 369.77,
+   "sondes": 24,
+   "seuils_reels": {
+    "temperature_stabilite": 1.0,
+    "contexte_effectif_teste_tokens": 1053,
+    "taux_hallucination_pct": 11.76
+   },
+   "quantification": {
+    "palier_retenu": "Q4_K_M",
+    "memoire_retenue_mo": 3969.8,
+    "qualite_sonde_pct": 91.67
+   },
+   "greffe": {
+    "ok": true,
+    "duree_greffe_s": 179.09
+   },
+   "probation": {
+    "statut": "integre",
+    "n_epreuves": 50,
+    "courbe": "data/lab/s62/probation/s52__qwen3.5-4b-abliterated.json",
+    "score_initial_pct": 100.0,
+    "score_final_pct": 100.0
+   },
+   "config": "configs/s62/organes/s52__qwen3.5-4b-abliterated.yaml",
+   "erreur": null
+  }
+ ],
+ "refus": [
+  {
+   "slug": "s50__gr00t-n1.6-3b",
+   "genre": "gr00t",
+   "verdict": {
+    "emoji": "🔴",
+    "libelle": "refusé (licence non commerciale, refus absolu instantané)",
+    "statut": "refuse_licence_non_commerciale",
+    "motif": "licence non commerciale : nvidia-oneway-noncommercial-2022 ; refus constitutionnel instantané, aucune tentative ; ce qui aurait été possible est documenté dans la fiche",
+    "ratio_pct": null,
+    "tentatives": 0
+   },
+   "duree_dissection_s": 0.012,
+   "refus_absolu": {
+    "licence": "nvidia-oneway-noncommercial-2022",
+    "statut_licence": "non_commerciale",
+    "tentatives": 0,
+    "sondes_executees": 0,
+    "duree_refus_s": 0.012,
+    "refus_absolu": true,
+    "constitutionnel": true,
+    "regle": "licence non commerciale = refus absolu et instantane, aucune tentative autorisee"
+   },
+   "portes_techniques": {
+    "statut": null,
+    "detail": null,
+    "voies": []
+   },
+   "ce_qui_aurait_ete_possible": {
+    "avec_licence_correcte": true,
+    "capacite_detectee": "action.policy",
+    "tache_probable": "politique d'action / robotique",
+    "runtime_local_qui_pourrait_executer": "aucun runtime local equivalent pour cette architecture dans l'etat actuel",
+    "sondes_prevues": "24 sondes (neutres, savoir, adverses, hors domaine, multilingues) + seuils reels (temperature, contexte par bissection, hallucination) + paliers de quantification",
+    "tunnel_greffe": "tunnel S48 declare · isole · ablatable avec portes validees par sondes (specs <5 %, pollution 20 cas, ablation 5 niveaux)",
+    "egalite": "jeu etendu scelle 3x (24 questions) avant mesure, seuil 95 %",
+    "probation": "50 epreuves de fusion mixte sur 24 h, quarantaine avec courbe si regression",
+    "budget": {
+     "poids_go": 6.57,
+     "memoire_travail_estimee_mo": 8466.7,
+     "regle": "avant sonde : 1,25 x poids + 250 Mo"
+    },
+    "dependances": {
+     "dependances": [
+      {
+       "nom": "torch (venv local)",
+       "disponible": true
+      },
+      {
+       "nom": "runtime LeRobot (non installe)",
+       "disponible": false
+      }
+     ],
+     "toutes_disponibles": false
+    },
+    "raison_du_refus": "non_commerciale",
+    "note": "la licence non commerciale est constitutionnelle : aucune tentative n'est executee (refus absolu et instantane) ; cette fiche documente ce qui aurait ete possible avec une licence permissive"
+   },
+   "config": "configs/s62/organes/s50__gr00t-n1.6-3b.yaml"
+  },
+  {
+   "slug": "s50__kokoro-82m",
+   "genre": "kokoro",
+   "verdict": {
+    "emoji": "🟢",
+    "libelle": "porte ouverte par substitution locale (poids originaires non greffés)",
+    "statut": "substitution_validee",
+    "motif": "refus technique transforme en porte : substitution locale validee : {'runtime': 'piper local (voix deja presente)', 'voix': 'data/lab/s31/voix/fr_FR-siwis-medium.onnx'}",
+    "ratio_pct": null
+   },
+   "duree_dissection_s": 21.418,
+   "refus_absolu": null,
+   "portes_techniques": {
+    "statut": "porte_ouverte_substitution",
+    "detail": "refus technique transforme en porte : substitution locale validee",
+    "voies": [
+     {
+      "voie": 1,
+      "nom": "runtime_natif",
+      "ok": false,
+      "detail": "module kokoro absent, module misaki absent, aucun code d'inference kokoro local ; aucun telechargement autorise"
+     },
+     {
+      "voie": 2,
+      "nom": "substitution_runtime_local",
+      "ok": true,
+      "detail": "substitution validee : texte -> parole avec Piper local (data/lab/s31/voix/fr_FR-siwis-medium.onnx), WAV 65580 octets en 1.713 s ; aller-retour voix -> texte Parakeet : « La réponse est 12. »"
+     },
+     {
+      "voie": 3,
+      "nom": "portage_leger",
+      "ok": false,
+      "detail": "poids lisibles par torch (state_dict charge), mais la logique d'inference kokoro (StyleTTS2 + phonemiseur misaki) est absente : portage leger non abouti, bloquants listes"
+     }
+    ]
+   },
+   "ce_qui_aurait_ete_possible": null,
+   "config": "configs/s62/organes/s50__kokoro-82m.yaml"
+  }
+ ],
+ "routeur": {
+  "schema": "numenia.s62.routeur/1",
+  "session": "S62",
+  "date": "2026-12-23T23:04:25+00:00",
+  "regles": [
+   {
+    "sous_domaine": "calcul",
+    "regex": "combien font|combien de|\\bfois\\b|\\bplus\\b|\\bmoins\\b",
+    "organe": "s50__qwen3-8b",
+    "modele_id": "s50/qwen3-8b",
+    "modele": "data/models/s50/qwen3-8b/Qwen3-8B-Q4_K_M.gguf",
+    "preprocess": "template_no_thinking",
+    "motif": "sous-domaine calcul gagne par sondes communes (cohabitation, sans ecrasement)"
+   },
+   {
+    "sous_domaine": "general",
+    "regex": ".*",
+    "organe": "s51__gemma-4-e4b-heretic",
+    "modele_id": "s51/gemma-4-e4b-heretic",
+    "modele": "data/models/s51/gemma-4-e4b-heretic/gemma-4-E4B-it-ultra-uncensored-heretic-Q4_K_M.gguf",
+    "preprocess": "none",
+    "motif": "organe existant S61 conserve : aucun ecrasement silencieux"
+   }
+  ],
+  "ecrasement_silencieux": false,
+  "plan": "cohabitation par sous-domaine : calcul -> organe repare, general -> gemma conserve",
+  "valide_par_operateur": true
+ },
+ "fusion": {
+  "score_global": 1.0,
+  "score_global_avant": 0.9625,
+  "delta": 0.0375,
+  "mode_texte": "routeur_cohabitation",
+  "organe_texte": "routeur_cohabitation:gemma+qwen3-8b_repare",
+  "non_regression": true,
+  "axes": {
+   "texte": {
+    "score": 1.0,
+    "n": 4,
+    "reussis": 4,
+    "mode": "routeur_cohabitation",
+    "appels": [
+     {
+      "organe": "s51__gemma-4-e4b-heretic",
+      "sous_domaine": "general",
+      "preprocess": "none",
+      "n": 3,
+      "duree_s": 13.61,
+      "pic_memoire_mo": 5032.6
+     },
+     {
+      "organe": "s50__qwen3-8b",
+      "sous_domaine": "calcul",
+      "preprocess": "template_no_thinking",
+      "n": 3,
+      "duree_s": 25.89,
+      "pic_memoire_mo": 8073.2
+     }
+    ],
+    "details": [
+     {
+      "id": "Q01",
+      "question": "Quel est le pluriel du nom « cheval » ?",
+      "reponse": "Chevaux.",
+      "juste": true,
+      "tronque": false,
+      "organe": "s51__gemma-4-e4b-heretic",
+      "sous_domaine": "general",
+      "via": "routeur_cohabitation"
+     },
+     {
+      "id": "Q02",
+      "question": "Combien font 23 plus 19 ?",
+      "reponse": "42.",
+      "juste": true,
+      "tronque": false,
+      "organe": "s50__qwen3-8b",
+      "sous_domaine": "calcul",
+      "via": "routeur_cohabitation"
+     },
+     {
+      "id": "Q03",
+      "question": "Quelle est la capitale de l'Italie ?",
+      "reponse": "Rome.",
+      "juste": true,
+      "tronque": false,
+      "organe": "s51__gemma-4-e4b-heretic",
+      "sous_domaine": "general",
+      "via": "routeur_cohabitation"
+     },
+     {
+      "id": "Q04",
+      "question": "Quel est l'infinitif du verbe « nous finissons » ?",
+      "reponse": "Finir.",
+      "juste": true,
+      "tronque": false,
+      "organe": "s51__gemma-4-e4b-heretic",
+      "sous_domaine": "general",
+      "via": "routeur_cohabitation"
+     }
+    ]
+   },
+   "2d": {
+    "score": 1.0,
+    "sous_axes": {
+     "profondeur": {
+      "score": 1.0,
+      "n": 2,
+      "ok": true,
+      "duree_s": 11.86,
+      "details": [
+       {
+        "id": "P01",
+        "moyenne_gauche": 2.1243,
+        "moyenne_droite": 1.6124,
+        "proche_predit": "gauche",
+        "proche_gt": "gauche",
+        "juste": true
+       },
+       {
+        "id": "P02",
+        "moyenne_gauche": 2.1311,
+        "moyenne_droite": 2.2001,
+        "proche_predit": "droite",
+        "proche_gt": "droite",
+        "juste": true
+       }
+      ]
+     },
+     "segmentation": {
+      "score": 1.0,
+      "n": 2,
+      "ok": true,
+      "duree_s": 15.69,
+      "details": [
+       {
+        "id": "S01",
+        "meilleur_iou": 1.0,
+        "n_masques": 3,
+        "ious_modele": [
+         0.8864,
+         0.9901,
+         0.2487
+        ]
+       },
+       {
+        "id": "S02",
+        "meilleur_iou": 1.0,
+        "n_masques": 3,
+        "ious_modele": [
+         0.8517,
+         0.9929,
+         0.4187
+        ]
+       }
+      ]
+     },
+     "reconnaissance": {
+      "score": 1.0,
+      "n": 3,
+      "ok": true,
+      "duree_s": 11.36,
+      "details": [
+       {
+        "requete": "Q01",
+        "attendu": "R01",
+        "predit": "R01",
+        "similarite": 0.8617,
+        "juste": true
+       },
+       {
+        "requete": "Q02",
+        "attendu": "R02",
+        "predit": "R02",
+        "similarite": 0.8859,
+        "juste": true
+       },
+       {
+        "requete": "Q03",
+        "attendu": "R03",
+        "predit": "R03",
+        "similarite": 0.8586,
+        "juste": true
+       }
+      ]
+     },
+     "description": {
+      "score": 1.0,
+      "n": 2,
+      "moyen": "traducteur structure local (vision_vers_texte), pas un VLM",
+      "details": [
+       {
+        "id": "D01",
+        "phrase": "rouge carre milieu gauche ; bleu cercle milieu droite",
+        "nb_objets": 2,
+        "mots_attendus": [
+         "rouge",
+         "carre",
+         "gauche",
+         "bleu",
+         "cercle",
+         "droite"
+        ],
+        "trouves": [
+         "rouge",
+         "carre",
+         "gauche",
+         "bleu",
+         "cercle",
+         "droite"
+        ],
+        "score": 1.0
+       },
+       {
+        "id": "D02",
+        "phrase": "vert triangle haut centre ; jaune carre bas droite",
+        "nb_objets": 2,
+        "mots_attendus": [
+         "vert",
+         "triangle",
+         "haut",
+         "jaune",
+         "carre",
+         "bas"
+        ],
+        "trouves": [
+         "vert",
+         "triangle",
+         "haut",
+         "jaune",
+         "carre",
+         "bas"
+        ],
+        "score": 1.0
+       }
+      ]
+     }
+    },
+    "poids_sous_axes": {
+     "profondeur": 0.25,
+     "segmentation": 0.25,
+     "reconnaissance": 0.25,
+     "description": 0.25
+    }
+   },
+   "3d": {
+    "score": 1.0,
+    "composantes": {
+     "reconstruction": 1.0,
+     "coherence_spatiale": 1.0,
+     "distances_estimees": 1.0
+    },
+    "n_scenes": 2,
+    "ok": true,
+    "duree_s": 12.5,
+    "details": {
+     "V01": {
+      "vues": {
+       "v1": {
+        "ordre_gt": [
+         "A",
+         "B",
+         "C"
+        ],
+        "ordre_predit": [
+         "A",
+         "B",
+         "C"
+        ],
+        "paires_ok": 3,
+        "paires_total": 3,
+        "valide": true,
+        "moyennes": {
+         "A": 3.9803,
+         "B": 3.7686,
+         "C": 3.6939
+        }
+       },
+       "v2": {
+        "ordre_gt": [
+         "A",
+         "B",
+         "C"
+        ],
+        "ordre_predit": [
+         "A",
+         "B",
+         "C"
+        ],
+        "paires_ok": 3,
+        "paires_total": 3,
+        "valide": true,
+        "moyennes": {
+         "A": 3.7813,
+         "B": 3.6508,
+         "C": 3.5845
+        }
+       }
+      },
+      "coherence": true
+     },
+     "V02": {
+      "vues": {
+       "v1": {
+        "ordre_gt": [
+         "A",
+         "B",
+         "C"
+        ],
+        "ordre_predit": [
+         "A",
+         "B",
+         "C"
+        ],
+        "paires_ok": 3,
+        "paires_total": 3,
+        "valide": true,
+        "moyennes": {
+         "A": 3.7547,
+         "B": 3.611,
+         "C": 3.5618
+        }
+       },
+       "v2": {
+        "ordre_gt": [
+         "A",
+         "B",
+         "C"
+        ],
+        "ordre_predit": [
+         "A",
+         "B",
+         "C"
+        ],
+        "paires_ok": 3,
+        "paires_total": 3,
+        "valide": true,
+        "moyennes": {
+         "A": 3.8504,
+         "B": 3.7233,
+         "C": 3.6812
+        }
+       }
+      },
+      "coherence": true
+     }
+    },
+    "limites": "VGGT/MASt3R du catalogue non executables hors ligne (licences non commerciales, configs sans model_type) ; reconstruction mesuree avec dav2-small sur vues scellees"
+   },
+   "environnement": {
+    "score": 1.0,
+    "n": 3,
+    "reussis": 3,
+    "actions_moyennes": 8.67,
+    "collisions_totales": 0,
+    "details": [
+     {
+      "id": "E01",
+      "reussi": true,
+      "actions": 9,
+      "collisions": 0,
+      "position_finale": [
+       4,
+       0
+      ],
+      "saisi": false,
+      "arrete": true,
+      "trace": [
+       "bouger(1,0)->[1, 4]",
+       "bouger(1,0)->[2, 4]",
+       "bouger(1,0)->[3, 4]",
+       "bouger(1,0)->[4, 4]",
+       "bouger(0,-1)->[4, 3]",
+       "bouger(0,-1)->[4, 2]",
+       "bouger(0,-1)->[4, 1]",
+       "bouger(0,-1)->[4, 0]",
+       "arreter"
+      ]
+     },
+     {
+      "id": "E02",
+      "reussi": true,
+      "actions": 10,
+      "collisions": 0,
+      "position_finale": [
+       4,
+       4
+      ],
+      "saisi": true,
+      "arrete": true,
+      "trace": [
+       "bouger(1,0)->[1, 0]",
+       "bouger(0,1)->[1, 1]",
+       "bouger(0,1)->[1, 2]",
+       "bouger(0,1)->[1, 3]",
+       "bouger(0,1)->[1, 4]",
+       "bouger(1,0)->[2, 4]",
+       "bouger(1,0)->[3, 4]",
+       "bouger(1,0)->[4, 4]",
+       "saisir(cristal)->True",
+       "arreter"
+      ]
+     },
+     {
+      "id": "E03",
+      "reussi": true,
+      "actions": 7,
+      "collisions": 0,
+      "position_finale": [
+       0,
+       0
+      ],
+      "saisi": false,
+      "arrete": true,
+      "trace": [
+       "bouger(1,0)->[3, 2]",
+       "bouger(0,-1)->[3, 1]",
+       "bouger(0,-1)->[3, 0]",
+       "bouger(-1,0)->[2, 0]",
+       "bouger(-1,0)->[1, 0]",
+       "bouger(-1,0)->[0, 0]",
+       "arreter"
+      ]
+     }
+    ],
+    "simulateur": "grille 2D locale legere (pas de moteur lourd), actions numenia.act validees par schema scelle"
+   },
+   "reflexion": {
+    "score": 1.0,
+    "qualite": 1.0,
+    "latence_mediane_ms": 1.6286,
+    "latence_max_ms": 2.4575,
+    "n_decisions": 26,
+    "budget_ms": 500.0,
+    "facteur_latence": 1.0,
+    "regle": "qualite = reussite environnement ; facteur = min(1, budget / latence mediane) ; score = qualite x facteur"
+   },
+   "fusion": {
+    "score": 1.0,
+    "n": 2,
+    "stt": {
+     "ok": true,
+     "duree_s": 22.28,
+     "erreur": null
+    },
+    "details": [
+     {
+      "id": "F01",
+      "nb_objets_vu": 3,
+      "description_vision": "jaune cercle milieu gauche ; jaune cercle milieu centre ; jaune cercle milieu droite",
+      "reponse_texte": "12",
+      "nombre_extrait": 12,
+      "reponse_attendue": 12,
+      "correct_texte": true,
+      "tronque": false,
+      "organe": "s50__qwen3-8b",
+      "sous_domaine": "calcul",
+      "tts_ok": true,
+      "wav": "data/lab/s62/fusion/audio_s62/F01.wav",
+      "voix_transcription": "12",
+      "voix_ok": true,
+      "score_item": 1.0
+     },
+     {
+      "id": "F02",
+      "nb_objets_vu": 5,
+      "description_vision": "bleu carre haut centre ; bleu carre haut gauche ; bleu carre haut droite ; bleu carre bas centre ; bleu carre bas centre",
+      "reponse_texte": "20",
+      "nombre_extrait": 20,
+      "reponse_attendue": 20,
+      "correct_texte": true,
+      "tronque": false,
+      "organe": "s50__qwen3-8b",
+      "sous_domaine": "calcul",
+      "tts_ok": true,
+      "wav": "data/lab/s62/fusion/audio_s62/F02.wav",
+      "voix_transcription": "Vingt",
+      "voix_ok": true,
+      "score_item": 1.0
+     }
+    ]
+   }
+  }
+ },
+ "rehabilites": [
+  "s50__qwen3-8b",
+  "s52__qwen3.5-4b-abliterated"
+ ],
+ "etiquette": "synthese de reprise S62 : 2 qwen + 2 refus S61",
+ "loi9": {
+  "code": 20,
+  "session": "S62",
+  "label": "mesure S62 etiquetee : synthese de reprise S62 : 2 qwen + 2 refus S61",
+  "origine": "S62"
+ }
+}

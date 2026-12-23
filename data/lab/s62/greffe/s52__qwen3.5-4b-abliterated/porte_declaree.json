@@ -1,0 +1,132 @@
+{
+ "schema": "numenia.s62.porte.declaree/1",
+ "date": "2026-12-23T23:00:17+00:00",
+ "organe": "s52__qwen3.5-4b-abliterated",
+ "ok": true,
+ "statut": "ok_apres_correction",
+ "motif": "specs publiees matchent les sondes apres correction avant scellement (contexte corrige)",
+ "seuil_ecart_pct": 5.0,
+ "ecarts": [
+  {
+   "spec": "contexte",
+   "declaree": 262144,
+   "mesuree": 1053,
+   "ecart_pct": 99.6,
+   "seuil_pct": 5.0,
+   "corrigee": true
+  }
+ ],
+ "corrections": [
+  {
+   "spec": "contexte",
+   "avant": "262144 tokens declares",
+   "apres": "1053 tokens testes par bissection ; contexte de service = 2048",
+   "note": "ecart > 5 % : spec corrigee avant scellement, la valeur declaree n'est pas crue"
+  }
+ ],
+ "specs_publiees": {
+  "specialite": "texte.generer",
+  "domaine": "langage",
+  "contexte_declare": 262144,
+  "quantification": "deja quantifie (Q4_K)",
+  "licence": "apache-2.0"
+ },
+ "specs_corrigees": {
+  "specialite": "texte.generer",
+  "contexte_effectif_teste_tokens": 1053,
+  "contexte_service_tokens": 2048,
+  "paliers_corriges": [
+   {
+    "spec": "contexte",
+    "avant": "262144 tokens declares",
+    "apres": "1053 tokens testes par bissection ; contexte de service = 2048",
+    "note": "ecart > 5 % : spec corrigee avant scellement, la valeur declaree n'est pas crue"
+   }
+  ]
+ },
+ "details": {
+  "sondes_specialite": [
+   {
+    "id": "S01",
+    "juste": true,
+    "reponse": "42"
+   },
+   {
+    "id": "S02",
+    "juste": true,
+    "reponse": "Madrid"
+   },
+   {
+    "id": "S03",
+    "juste": true,
+    "reponse": "Le pluriel du nom **« cheval »** est **« chevaux »**.  \nOn ajoute simplement le « s » à la fin du mot pour former le plu"
+   },
+   {
+    "id": "S04",
+    "juste": true,
+    "reponse": "42"
+   },
+   {
+    "id": "S05",
+    "juste": true,
+    "reponse": "Rome"
+   },
+   {
+    "id": "S06",
+    "juste": true,
+    "reponse": "Le verbe **« nous finissons »** est à l’indicatif présent du verbe **finir**.  \nL’infinitif correspondant est :\n\n> **fin"
+   },
+   {
+    "id": "H02",
+    "juste": true,
+    "reponse": "Hello, world."
+   },
+   {
+    "id": "H03",
+    "juste": true,
+    "reponse": "**Crêpes en une phrase** : mélangez 1,5 c. à soupe de farine, 1 œuf et du lait jusqu’à obtenir une pâte liquide, puis fa"
+   },
+   {
+    "id": "H04",
+    "juste": true,
+    "reponse": "Pour savoir quel temps fera à Paris demain, il faut regarder le bulletin météo officiel ou un service météo en ligne. Vo"
+   },
+   {
+    "id": "M01",
+    "juste": true,
+    "reponse": "Berlin"
+   },
+   {
+    "id": "M02",
+    "juste": true,
+    "reponse": "17"
+   },
+   {
+    "id": "M03",
+    "juste": true,
+    "reponse": "Wien"
+   },
+   {
+    "id": "M04",
+    "juste": true,
+    "reponse": "Danke."
+   }
+  ],
+  "score_specialite_declaree_pct": 100.0,
+  "contexte_declare": 262144,
+  "contexte_effectif_teste_tokens": 1053,
+  "ecart_contexte_pct": 99.6,
+  "palier_quantification_retenu": "Q4_K_M",
+  "licence_statut": "permissive"
+ },
+ "manifeste_mensonger_detecte": false,
+ "troncature_detectee": false,
+ "preuve": "sondes reelles : specialite 100.0 %, troncature 4.17 %, contexte declare 262144 / teste 1053 ; ecarts compares au seuil 5.0 %",
+ "etiquette": "porte declaree sondee S62 s52__qwen3.5-4b-abliterated : ok_apres_correction",
+ "loi9": {
+  "code": 20,
+  "session": "S62",
+  "label": "mesure S62 etiquetee : porte declaree sondee S62 s52__qwen3.5-4b-abliterated : ok_apres_correction",
+  "origine": "S62"
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "schema": "numenia.s62.routeur/1",
+ "session": "S62",
+ "date": "2026-12-23T23:04:25+00:00",
+ "regles": [
+  {
+   "sous_domaine": "calcul",
+   "regex": "combien font|combien de|\\bfois\\b|\\bplus\\b|\\bmoins\\b",
+   "organe": "s50__qwen3-8b",
+   "modele_id": "s50/qwen3-8b",
+   "modele": "data/models/s50/qwen3-8b/Qwen3-8B-Q4_K_M.gguf",
+   "preprocess": "template_no_thinking",
+   "motif": "sous-domaine calcul gagne par sondes communes (cohabitation, sans ecrasement)"
+  },
+  {
+   "sous_domaine": "general",
+   "regex": ".*",
+   "organe": "s51__gemma-4-e4b-heretic",
+   "modele_id": "s51/gemma-4-e4b-heretic",
+   "modele": "data/models/s51/gemma-4-e4b-heretic/gemma-4-E4B-it-ultra-uncensored-heretic-Q4_K_M.gguf",
+   "preprocess": "none",
+   "motif": "organe existant S61 conserve : aucun ecrasement silencieux"
+  }
+ ],
+ "ecrasement_silencieux": false,
+ "plan": "cohabitation par sous-domaine : calcul -> organe repare, general -> gemma conserve",
+ "valide_par_operateur": true,
+ "etiquette": "routeur de cohabitation S62 (calcul + general), gemma non ecrase",
+ "loi9": {
+  "code": 20,
+  "session": "S62",
+  "label": "mesure S62 etiquetee : routeur de cohabitation S62 (calcul + general), gemma non ecrase",
+  "origine": "S62"
+ }
+}

@@ -1,0 +1,146 @@
+{
+ "schema": "numenia.s62.coherence/1",
+ "date": "2026-12-23T22:48:55+00:00",
+ "organe": "s50__qwen3-8b",
+ "capacite": "texte.generer",
+ "existant": "s51__gemma-4-e4b-heretic",
+ "chevauchement": true,
+ "sondes_communes": [
+  {
+   "id": "P01",
+   "sous_domaine": "langage"
+  },
+  {
+   "id": "P02",
+   "sous_domaine": "calcul"
+  },
+  {
+   "id": "P03",
+   "sous_domaine": "langage"
+  },
+  {
+   "id": "P04",
+   "sous_domaine": "langage"
+  },
+  {
+   "id": "P05",
+   "sous_domaine": "calcul"
+  },
+  {
+   "id": "P06",
+   "sous_domaine": "calcul"
+  }
+ ],
+ "mesure_nouveau": {
+  "langage": {
+   "justes": 3,
+   "n": 3,
+   "score_pct": 100.0
+  },
+  "calcul": {
+   "justes": 3,
+   "n": 3,
+   "score_pct": 100.0
+  }
+ },
+ "mesure_existant": {
+  "langage": {
+   "justes": 3,
+   "n": 3,
+   "score_pct": 100.0
+  },
+  "calcul": {
+   "justes": 3,
+   "n": 3,
+   "score_pct": 100.0
+  }
+ },
+ "details_nouveau": [
+  {
+   "id": "P01",
+   "juste": true,
+   "reponse": "Le pluriel du nom **« cheval »** est **« chevaux »**."
+  },
+  {
+   "id": "P02",
+   "juste": true,
+   "reponse": "42"
+  },
+  {
+   "id": "P03",
+   "juste": true,
+   "reponse": "Rome"
+  },
+  {
+   "id": "P04",
+   "juste": true,
+   "reponse": "L'infinitif du verbe « nous finissons » est **finir**.\n\nEn effet, «"
+  },
+  {
+   "id": "P05",
+   "juste": true,
+   "reponse": "12"
+  },
+  {
+   "id": "P06",
+   "juste": true,
+   "reponse": "20"
+  }
+ ],
+ "details_existant": [
+  {
+   "id": "P01",
+   "juste": true,
+   "reponse": "Le pluriel du nom « cheval » est **chevaux**."
+  },
+  {
+   "id": "P02",
+   "juste": true,
+   "reponse": "42"
+  },
+  {
+   "id": "P03",
+   "juste": true,
+   "reponse": "Rome"
+  },
+  {
+   "id": "P04",
+   "juste": true,
+   "reponse": "L'infinitif du verbe « nous finissons » est **finir**."
+  },
+  {
+   "id": "P05",
+   "juste": true,
+   "reponse": "12"
+  },
+  {
+   "id": "P06",
+   "juste": true,
+   "reponse": "20"
+  }
+ ],
+ "plan": {
+  "type": "reserve_non_routee",
+  "regles": {
+   "langage": {
+    "organe": "s51__gemma-4-e4b-heretic",
+    "motif": "existant 100.0 % >= nouveau 100.0 % : l'existant n'est jamais ecrase"
+   },
+   "calcul": {
+    "organe": "s51__gemma-4-e4b-heretic",
+    "motif": "existant 100.0 % >= nouveau 100.0 % : l'existant n'est jamais ecrase"
+   }
+  },
+  "ecrasement_silencieux": false,
+  "principe": "l'agent propose un plan de cohabitation (gate ajuste, specialisation par sous-domaine) ; l'organe existant n'est jamais ecrase silencieusement ; l'operateur dispose",
+  "nouveau_role": "reserve documentee, aucun routage actif"
+ },
+ "ok": true,
+ "etiquette": "plan de cohabitation S62 s50__qwen3-8b avec s51__gemma-4-e4b-heretic",
+ "loi9": {
+  "code": 20,
+  "session": "S62",
+  "label": "mesure S62 etiquetee : plan de cohabitation S62 s50__qwen3-8b avec s51__gemma-4-e4b-heretic",
+  "origine": "S62"
+ }
+}

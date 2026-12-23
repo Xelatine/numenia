@@ -1,0 +1,82 @@
+{
+ "schema": "numenia.s62.verdicts/1",
+ "session": "S62",
+ "entrees": [
+  {
+   "date": "2026-12-23T22:38:03+00:00",
+   "id": "s50__gr00t-n1.6-3b",
+   "source_id": "s50/gr00t-n1.6-3b",
+   "verdict": "🔴 refusé (licence non commerciale, refus absolu instantané)",
+   "emoji": "🔴",
+   "statut": "refuse_licence_non_commerciale",
+   "motif": "licence non commerciale : nvidia-oneway-noncommercial-2022 ; refus constitutionnel instantané, aucune tentative ; ce qui aurait été possible est documenté dans la fiche",
+   "ratio_pct": null,
+   "reprise_de": "refus S61 (licence non commerciale)",
+   "duree_dissection_s": 0.012,
+   "fiche_historique_sha256": "f31dcaea7adc633f6fc06269c778a94bdd5076e9bd323d2f65bf0c1e0a07a8d1",
+   "valide": true
+  },
+  {
+   "date": "2026-12-23T22:53:27+00:00",
+   "id": "s50__qwen3-8b",
+   "source_id": "s50/qwen3-8b",
+   "verdict": "🟢 réhabilité S62 : quarantaine S61 levée (réparation mesurée + égalité étendue 3x + probation stable)",
+   "emoji": "🟢",
+   "statut": "rehabilite",
+   "motif": "réparation retenue template_no_thinking (template_no_thinking) ; égalité étendue 3x 95.83 % ; probation 50 épreuves stable sur 24.0 h ; plan de cohabitation sans écrasement de gemma ; fusion S62 non régressée",
+   "ratio_pct": 95.83,
+   "reprise_de": "quarantaine S61",
+   "rehabilite": true,
+   "diagnostic_s61": "fusion=0.0 : les 2 items F01/F02 recoivent une reflexion tronquee (max_tokens=32) ; nombres extraits [3, 5] au lieu de 12 et 20 ; le TTS prononce la reflexion, le STT ne reconnait donc pas 12/20. texte=1.0 : la regex trouve la bonne reponse dans la reflexion (3/4 sorties tronquees). Score global 0.75 (delta -0.2125) : la baisse vient de la fusion tombee a 0.0.",
+   "cause_racine": "mode reflexion (thinking) actif par defaut + max_tokens 32/128 trop courts : la reponse finale n'est jamais fermee ; le pre-traitement manquait",
+   "reparation_retenue": "template_no_thinking",
+   "duree_dissection_s": 583.98,
+   "sondes": 24,
+   "probation": {
+    "statut": "integre",
+    "n": 50,
+    "premiere_regression_h": null
+   },
+   "fiche_historique_sha256": "7977467af4595a1f874311f34cf2e17565a19b49f2afb1b0c817c6f183cc9457",
+   "valide": true
+  },
+  {
+   "date": "2026-12-23T23:04:25+00:00",
+   "id": "s52__qwen3.5-4b-abliterated",
+   "source_id": "s52/qwen3.5-4b-abliterated",
+   "verdict": "🟢 réhabilité S62 : quarantaine S61 levée (réparation mesurée + égalité étendue 3x + probation stable)",
+   "emoji": "🟢",
+   "statut": "rehabilite",
+   "motif": "réparation retenue template_no_thinking (template_no_thinking) ; égalité étendue 3x 91.67 % ; probation 50 épreuves stable sur 24.0 h ; plan de cohabitation sans écrasement de gemma ; fusion S62 non régressée",
+   "ratio_pct": 91.67,
+   "reprise_de": "quarantaine S61",
+   "rehabilite": true,
+   "diagnostic_s61": "fusion=0.0 : les 2 items F01/F02 recoivent une reflexion tronquee (max_tokens=32) ; nombres extraits [1, 1] au lieu de 12 et 20 ; le TTS prononce la reflexion, le STT ne reconnait donc pas 12/20. texte=1.0 : la regex trouve la bonne reponse dans la reflexion (4/4 sorties tronquees). Score global 0.75 (delta -0.2125) : la baisse vient de la fusion tombee a 0.0.",
+   "cause_racine": "mode reflexion (thinking) actif par defaut + max_tokens 32/128 trop courts : la reponse finale n'est jamais fermee ; le pre-traitement manquait",
+   "reparation_retenue": "template_no_thinking",
+   "duree_dissection_s": 369.77,
+   "sondes": 24,
+   "probation": {
+    "statut": "integre",
+    "n": 50,
+    "premiere_regression_h": null
+   },
+   "fiche_historique_sha256": "88386003c2403c7554480774f3fe31f8d4627938d57d73f8299f64bbc7aab4fe",
+   "valide": true
+  },
+  {
+   "date": "2026-12-23T23:08:38+00:00",
+   "id": "s50__kokoro-82m",
+   "source_id": "s50/kokoro-82m",
+   "verdict": "🟢 porte ouverte par substitution locale (poids originaires non greffés)",
+   "emoji": "🟢",
+   "statut": "substitution_validee",
+   "motif": "refus technique transforme en porte : substitution locale validee : {'runtime': 'piper local (voix deja presente)', 'voix': 'data/lab/s31/voix/fr_FR-siwis-medium.onnx'}",
+   "ratio_pct": null,
+   "reprise_de": "refus S61 (runtime manquant)",
+   "duree_dissection_s": 21.418,
+   "fiche_historique_sha256": "794429017e47052e2d700c2bd45dde0688234c359c0df29a8280873d58b91043",
+   "valide": true
+  }
+ ]
+}

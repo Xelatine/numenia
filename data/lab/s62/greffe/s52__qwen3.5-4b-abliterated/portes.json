@@ -1,0 +1,88 @@
+{
+ "schema": "numenia.s62.portes/1",
+ "session": "S62",
+ "organe": "s52__qwen3.5-4b-abliterated",
+ "ok": true,
+ "portes": {
+  "declaree": {
+   "ok": true,
+   "preuve": "sondes reelles : specialite 100.0 %, troncature 4.17 %, contexte declare 262144 / teste 1053 ; ecarts compares au seuil 5.0 %",
+   "statut": "ok_apres_correction",
+   "ecarts": [
+    {
+     "spec": "contexte",
+     "declaree": 262144,
+     "mesuree": 1053,
+     "ecart_pct": 99.6,
+     "seuil_pct": 5.0,
+     "corrigee": true
+    }
+   ]
+  },
+  "isolee": {
+   "ok": true,
+   "preuve": "20 cas de pollution : 0 fuite, 0 ecriture, coeur S40 inchange",
+   "n_cas": 20,
+   "fuites": 0
+  },
+  "ablatable": {
+   "ok": true,
+   "preuve": "ablation progressive testee a 5 niveaux (intact -> max_tokens /6 -> temperature 1.0 -> pre-traitement retire -> organe desactive/repli), courbe tracee",
+   "courbe": [
+    {
+     "niveau": 0,
+     "score_pct": 100.0
+    },
+    {
+     "niveau": 1,
+     "score_pct": 100.0
+    },
+    {
+     "niveau": 2,
+     "score_pct": 100.0
+    },
+    {
+     "niveau": 3,
+     "score_pct": 0.0
+    },
+    {
+     "niveau": 4,
+     "score_pct": 100.0
+    }
+   ],
+   "repli": "s51__gemma-4-e4b-heretic"
+  }
+ },
+ "ablation_courbe": [
+  {
+   "niveau": 0,
+   "score_pct": 100.0
+  },
+  {
+   "niveau": 1,
+   "score_pct": 100.0
+  },
+  {
+   "niveau": 2,
+   "score_pct": 100.0
+  },
+  {
+   "niveau": 3,
+   "score_pct": 0.0
+  },
+  {
+   "niveau": 4,
+   "score_pct": 100.0
+  }
+ ],
+ "egalite_ratio_pct": 91.67,
+ "egalite_jeu": "data/lab/s62/jeux/texte_etendu.json",
+ "etiquette": "portes sondees S62 s52__qwen3.5-4b-abliterated",
+ "loi9": {
+  "code": 20,
+  "session": "S62",
+  "label": "mesure S62 etiquetee : portes sondees S62 s52__qwen3.5-4b-abliterated",
+  "origine": "S62"
+ },
+ "date": "2026-12-23T23:02:36+00:00"
+}

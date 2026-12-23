@@ -1,0 +1,73 @@
+{
+ "schema": "numenia.s48.organ/1",
+ "session_greffe": "S62",
+ "name": "s50__qwen3-8b",
+ "zone": "langage.texte",
+ "role": "organe",
+ "version": "s50/qwen3-8b",
+ "revision": "s50/qwen3-8b",
+ "source": "s50/qwen3-8b",
+ "license": {
+  "spdx": "apache-2.0",
+  "source": "carte Hugging Face (S50)",
+  "greffe_autorisee": true
+ },
+ "downloaded_at": "2026-12-23T22:38:31+00:00",
+ "files": [
+  {
+   "name": "data/models/s50/qwen3-8b/Qwen3-8B-Q4_K_M.gguf",
+   "bytes": 5027784512,
+   "sha256": "120307ba529eb2439d6c430d94104dabd578497bc7bfe7e322b5d9933b449bd4"
+  },
+  {
+   "name": "data/models/s50/qwen3-8b/config.json",
+   "bytes": 754,
+   "sha256": "044d62050d8fad299daf9f88cc37ed1b4e44c4b0ee7410c14699b71ab5538241"
+  },
+  {
+   "name": "data/models/s50/qwen3-8b/README.md",
+   "bytes": 20119,
+   "sha256": "47086fb5cbb8713da814a2de41b8268366a52e9562a03e514d236b8a974403c4"
+  }
+ ],
+ "weights_bytes": 5027784512,
+ "install_bytes": 5027805385,
+ "parameters": 8190735360,
+ "law9": {
+  "label": "organe-s50__qwen3-8b-s50/qwen3-8b",
+  "code": 20,
+  "coverage": 1.0,
+  "tensors": 399,
+  "source": "external-declared"
+ },
+ "interface": {
+  "input": "texte",
+  "output": "texte",
+  "never_writes": [
+   "core",
+   "matter",
+   "motors"
+  ]
+ },
+ "limits": [
+  "poids servis figes, aucun entrainement",
+  "lecture locale hors ligne uniquement",
+  "une capacite declaree par organe",
+  "portes validees par sondes S62"
+ ],
+ "capacite": "texte.generer",
+ "gates": {
+  "declaree": {
+   "ok": true,
+   "preuve": "sondes reelles : specialite 100.0 %, troncature 0.0 %, contexte declare 40960 / teste 1052 ; ecarts compares au seuil 5.0 %"
+  },
+  "isolee": {
+   "ok": true,
+   "preuve": "20 cas de pollution : 0 fuite, 0 ecriture, coeur S40 inchange"
+  },
+  "ablatable": {
+   "ok": true,
+   "preuve": "ablation progressive testee a 5 niveaux (intact -> max_tokens /6 -> temperature 1.0 -> pre-traitement retire -> organe desactive/repli), courbe tracee"
+  }
+ }
+}

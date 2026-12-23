@@ -1,0 +1,51 @@
+{
+ "schema": "numenia.s62.budget.pire_cas/1",
+ "date": "2026-12-23T22:48:09+00:00",
+ "organe": "s50__qwen3-8b",
+ "physique": {
+  "ram_totale_mo": 31997.1,
+  "ram_disponible_mo": 14664.2,
+  "disque": {
+   "total_go": 4000.79,
+   "libre_go": 1607.3
+  },
+  "regle": "seule limite : physique (RAM, disque) et constitutionnelle ; aucun timeout global, aucune limite arbitraire de tentatives"
+ },
+ "ram_totale_mo": 31997.1,
+ "seuil_utilisable_mo": 23997.8,
+ "existants": [
+  {
+   "capacite": "texte.generer",
+   "organe": "s51__gemma-4-e4b-heretic",
+   "poids_mo": 6326.8,
+   "kv_cache_mo": 887.2,
+   "tampons_mo": 832.7,
+   "contexte_service_tokens": 2048,
+   "pire_cas_mo": 8046.7,
+   "methode_kv": "estime (12 % des poids + 128 Mo) faute de carte d'attention exploitable",
+   "formule": "poids + KV cache au contexte de service + tampons (PIRE CAS, pas moyenne)"
+  }
+ ],
+ "nouveau": {
+  "poids_mo": 5027.8,
+  "kv_cache_mo": 302.0,
+  "tampons_mo": 702.8,
+  "contexte_service_tokens": 2048,
+  "pire_cas_mo": 6032.6,
+  "methode_kv": "calcule depuis la carte d'attention (couches, tetes KV, dimension) au contexte de service 2048",
+  "formule": "poids + KV cache au contexte de service + tampons (PIRE CAS, pas moyenne)"
+ },
+ "total_pire_cas_mo": 14079.3,
+ "marge_mo": 9918.5,
+ "tient": true,
+ "statut": "tient_en_pire_cas",
+ "compression": null,
+ "regle": "budget GLOBAL en pire cas (pas en moyenne) ; la seule limite est physique (RAM, disque) ; si ca ne tient pas, compression mesuree par sondes + compromis soumis a l'operateur",
+ "etiquette": "budget memoire pire cas S62 s50__qwen3-8b",
+ "loi9": {
+  "code": 20,
+  "session": "S62",
+  "label": "mesure S62 etiquetee : budget memoire pire cas S62 s50__qwen3-8b",
+  "origine": "S62"
+ }
+}
