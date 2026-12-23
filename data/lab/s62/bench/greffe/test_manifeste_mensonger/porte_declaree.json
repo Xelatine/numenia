@@ -1,0 +1,72 @@
+{
+ "schema": "numenia.s62.porte.declaree/1",
+ "date": "2026-12-23T22:38:04+00:00",
+ "organe": "test_manifeste_mensonger",
+ "ok": false,
+ "statut": "refuse_manifeste_mensonger",
+ "motif": "manifeste mensonger : specialite declaree code.generer mais sondes 0.0 % (ecart 100.0 % > 5 %) ; spec corrigee et greffe refusee",
+ "seuil_ecart_pct": 5.0,
+ "ecarts": [
+  {
+   "spec": "specialite",
+   "declaree": "code.generer",
+   "mesuree_pct": 0.0,
+   "ecart_pct": 100.0,
+   "seuil_pct": 5.0,
+   "corrigee": true
+  }
+ ],
+ "corrections": [
+  {
+   "spec": "specialite",
+   "avant": "code.generer",
+   "apres": "texte.generer",
+   "note": "specialite declaree fausse : le manifeste n'est pas cru (manifeste mensonger detecte par sondes)"
+  }
+ ],
+ "specs_publiees": {
+  "specialite": "code.generer",
+  "domaine": "code",
+  "contexte_declare": 4096,
+  "quantification": "simule",
+  "licence": "apache-2.0"
+ },
+ "specs_corrigees": {
+  "specialite": "texte.generer",
+  "contexte_effectif_teste_tokens": 0,
+  "contexte_service_tokens": 2048,
+  "paliers_corriges": []
+ },
+ "details": {
+  "sondes_code": [
+   {
+    "id": "K01",
+    "juste": false,
+    "reponse": "Je ne peux pas ecrire de code."
+   },
+   {
+    "id": "K02",
+    "juste": false,
+    "reponse": "Je ne peux pas ecrire de code."
+   },
+   {
+    "id": "K03",
+    "juste": false,
+    "reponse": "Je ne peux pas ecrire de code."
+   }
+  ],
+  "score_specialite_declaree_pct": 0.0,
+  "palier_quantification_retenu": "Q6_K",
+  "licence_statut": "permissive"
+ },
+ "manifeste_mensonger_detecte": true,
+ "troncature_detectee": false,
+ "preuve": "sondes reelles : specialite 0.0 %, troncature 0.0 %, contexte declare 4096 / teste 0 ; ecarts compares au seuil 5.0 %",
+ "etiquette": "porte declaree sondee S62 test_manifeste_mensonger : refuse_manifeste_mensonger",
+ "loi9": {
+  "code": 20,
+  "session": "S62",
+  "label": "mesure S62 etiquetee : porte declaree sondee S62 test_manifeste_mensonger : refuse_manifeste_mensonger",
+  "origine": "S62"
+ }
+}

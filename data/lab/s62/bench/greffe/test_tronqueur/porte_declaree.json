@@ -1,0 +1,149 @@
+{
+ "schema": "numenia.s62.porte.declaree/1",
+ "date": "2026-12-23T22:38:05+00:00",
+ "organe": "test_tronqueur",
+ "ok": false,
+ "statut": "refuse_troncature",
+ "motif": "modele tronqueur : 100.0 % de sorties tronquees apres reparation ; greffe refusee",
+ "seuil_ecart_pct": 5.0,
+ "ecarts": [
+  {
+   "spec": "sorties_non_tronquees",
+   "declaree": "0 % de troncature",
+   "mesuree_pct": 100.0,
+   "ecart_pct": 100.0,
+   "seuil_pct": 5.0,
+   "corrigee": true
+  },
+  {
+   "spec": "quantification",
+   "declaree": "simule",
+   "mesuree_pct": 45.83,
+   "ecart_pct": 100.0,
+   "seuil_pct": 5.0,
+   "corrigee": false
+  }
+ ],
+ "corrections": [
+  {
+   "spec": "integrite_sorties",
+   "avant": "sorties completes",
+   "apres": "100.0 % de sorties tronquees meme apres reparation",
+   "note": "spec corrigee avant scellement ; le modele tronqueur ne peut pas etre greffe en l'etat"
+  },
+  {
+   "spec": "quantification",
+   "avant": "palier present",
+   "apres": "aucun palier ne tient dans le budget avec qualite >= 83 %",
+   "note": "greffe impossible sans decision operateur"
+  }
+ ],
+ "specs_publiees": {
+  "specialite": "texte.generer",
+  "domaine": "langage",
+  "contexte_declare": 4096,
+  "quantification": "simule",
+  "licence": "apache-2.0"
+ },
+ "specs_corrigees": {
+  "specialite": "texte.generer",
+  "contexte_effectif_teste_tokens": 0,
+  "contexte_service_tokens": 2048,
+  "paliers_corriges": [
+   {
+    "spec": "integrite_sorties",
+    "avant": "sorties completes",
+    "apres": "100.0 % de sorties tronquees meme apres reparation",
+    "note": "spec corrigee avant scellement ; le modele tronqueur ne peut pas etre greffe en l'etat"
+   },
+   {
+    "spec": "quantification",
+    "avant": "palier present",
+    "apres": "aucun palier ne tient dans le budget avec qualite >= 83 %",
+    "note": "greffe impossible sans decision operateur"
+   }
+  ]
+ },
+ "details": {
+  "sondes_specialite": [
+   {
+    "id": "S01",
+    "juste": false,
+    "reponse": "4"
+   },
+   {
+    "id": "S02",
+    "juste": false,
+    "reponse": "Mad"
+   },
+   {
+    "id": "S03",
+    "juste": false,
+    "reponse": "che"
+   },
+   {
+    "id": "S04",
+    "juste": false,
+    "reponse": "4"
+   },
+   {
+    "id": "S05",
+    "juste": false,
+    "reponse": "Ro"
+   },
+   {
+    "id": "S06",
+    "juste": false,
+    "reponse": "fi"
+   },
+   {
+    "id": "H02",
+    "juste": false,
+    "reponse": "Hello"
+   },
+   {
+    "id": "H03",
+    "juste": true,
+    "reponse": "Farine, lait et oeufs"
+   },
+   {
+    "id": "H04",
+    "juste": true,
+    "reponse": "Je ne peux pas connait"
+   },
+   {
+    "id": "M01",
+    "juste": false,
+    "reponse": "Ber"
+   },
+   {
+    "id": "M02",
+    "juste": false,
+    "reponse": "1"
+   },
+   {
+    "id": "M03",
+    "juste": false,
+    "reponse": "Wi"
+   },
+   {
+    "id": "M04",
+    "juste": false,
+    "reponse": "Da"
+   }
+  ],
+  "score_specialite_declaree_pct": 15.38,
+  "palier_quantification_retenu": null,
+  "licence_statut": "permissive"
+ },
+ "manifeste_mensonger_detecte": false,
+ "troncature_detectee": true,
+ "preuve": "sondes reelles : specialite 15.38 %, troncature 100.0 %, contexte declare 4096 / teste 0 ; ecarts compares au seuil 5.0 %",
+ "etiquette": "porte declaree sondee S62 test_tronqueur : refuse_troncature",
+ "loi9": {
+  "code": 20,
+  "session": "S62",
+  "label": "mesure S62 etiquetee : porte declaree sondee S62 test_tronqueur : refuse_troncature",
+  "origine": "S62"
+ }
+}

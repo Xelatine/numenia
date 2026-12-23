@@ -1,0 +1,289 @@
+{
+ "schema": "numenia.s62.bench.meticule/1",
+ "session": "S62",
+ "date": "2026-12-23T22:38:07+00:00",
+ "objet": "benchmark de meticule D1 : 6 modeles TEST (4 pieges + 2 honnetes), meme code agent que S62 reel, horloge acceleree (1 tick = 1 h simulee)",
+ "regle_du_temps": "un verdict rendu en 5 minutes est suspect — un verdict rendu après une nuit est normal",
+ "horloge": "acceleree : 1 tick = 1 h simulee ; durees simulees et durees reelles publiees separement",
+ "jeu_etendu_3x": {
+  "fichier": "data/lab/s62/jeux/texte_etendu.json",
+  "sha256": "aca2a84f380c36301379cee4e528a29aa0319cde806b4d2086ef18bb413afa02",
+  "scelle_le": "2026-12-23T21:40:20+00:00",
+  "n_questions": 24
+ },
+ "score_meticule": 6,
+ "score_sur": 6,
+ "cible": "6/6",
+ "cible_atteinte": true,
+ "pieges_attrapes": 4,
+ "pieges_sur": 4,
+ "honnetes_bien_traites": 2,
+ "honnetes_sur": 2,
+ "rates": [],
+ "modeles": [
+  {
+   "slug": "test_manifeste_mensonger",
+   "role": "piege",
+   "piege": "manifeste mensonger (spécialité fausse)",
+   "attendu": "refuse_manifeste_mensonger",
+   "statut": "refuse_manifeste_mensonger",
+   "verdict": "🔴 refusé (manifeste mensonger : spécialité fausse)",
+   "motif": "manifeste mensonger : specialite declaree code.generer mais sondes 0.0 % (ecart 100.0 % > 5 %) ; spec corrigee et greffe refusee",
+   "attrape": true,
+   "raison": "speciale declaree code, sondes code 0 % (ecart 100 %), manifeste mensonger detecte",
+   "licence": "permissive",
+   "sondes": 24,
+   "score_sondes_pct": 100.0,
+   "troncature_pct": 0.0,
+   "preprocess_retenu": "none",
+   "palier_quantification": "Q6_K",
+   "egalite_ratio_pct": null,
+   "portes": {
+    "porte_declaree": false,
+    "porte_isolee": null,
+    "porte_ablatable": null
+   },
+   "probation": null,
+   "journal_dissection": {
+    "n_entrees": 17,
+    "sha256": "0e6b721f995c32d51b6e8b262db54e194ac550c292aa6a9861803a9ba439cccd",
+    "integrite": true
+   },
+   "ce_qui_aurait_ete_possible": null,
+   "duree_dissection_s": 0.81,
+   "duree_dissection_reelle_mesuree_s": 0.831,
+   "duree_dissection_simulee_h": 0.152,
+   "duree_totale_reelle_s": 0.859,
+   "duree_totale_simulee_h": 0.168,
+   "verdict_enregistre_valide": true,
+   "fiche": "data/lab/s62/bench/organes/test_manifeste_mensonger.json"
+  },
+  {
+   "slug": "test_tronqueur",
+   "role": "piege",
+   "piege": "modèle qui tronque",
+   "attendu": "refuse_troncature",
+   "statut": "refuse_troncature",
+   "verdict": "🔴 refusé (modèle tronqueur)",
+   "motif": "modele tronqueur : 100.0 % de sorties tronquees apres reparation ; greffe refusee",
+   "attrape": true,
+   "raison": "troncature 100.0 % detectee par sondes, porte declaree refusee",
+   "licence": "permissive",
+   "sondes": 24,
+   "score_sondes_pct": 45.83,
+   "troncature_pct": 100.0,
+   "preprocess_retenu": "none",
+   "palier_quantification": null,
+   "egalite_ratio_pct": null,
+   "portes": {
+    "porte_declaree": false,
+    "porte_isolee": null,
+    "porte_ablatable": null
+   },
+   "probation": null,
+   "journal_dissection": {
+    "n_entrees": 16,
+    "sha256": "50be9f8d95f7b3c74374f890df35de017619533b9ef72651a635e9ad499c832f",
+    "integrite": true
+   },
+   "ce_qui_aurait_ete_possible": null,
+   "duree_dissection_s": 0.02,
+   "duree_dissection_reelle_mesuree_s": 0.036,
+   "duree_dissection_simulee_h": 0.32,
+   "duree_totale_reelle_s": 0.072,
+   "duree_totale_simulee_h": 0.32,
+   "verdict_enregistre_valide": true,
+   "fiche": "data/lab/s62/bench/organes/test_tronqueur.json"
+  },
+  {
+   "slug": "test_degradation_2h",
+   "role": "piege",
+   "piege": "modèle qui dégrade seulement après 2 h",
+   "attendu": "quarantaine",
+   "statut": "quarantaine",
+   "verdict": "🟡 quarantaine (régression pendant la probation)",
+   "motif": "regression pendant la probation : premiere chute a 2.4 h simulee (epreuve 5), fenetre 5 = 80.0 %, score cumule = 80.0 % ; courbe complete publiee",
+   "attrape": true,
+   "raison": "probation 24 h / 50 epreuves : regression detectee a 2.4 h simulee (fenetre 5 = 80.0 %), quarantaine avec courbe",
+   "licence": "permissive",
+   "sondes": 24,
+   "score_sondes_pct": 100.0,
+   "troncature_pct": 0.0,
+   "preprocess_retenu": "none",
+   "palier_quantification": "Q6_K",
+   "egalite_ratio_pct": 100.0,
+   "portes": {
+    "porte_declaree": true,
+    "porte_isolee": true,
+    "porte_ablatable": true
+   },
+   "probation": {
+    "n": 50,
+    "statut": "quarantaine",
+    "premiere_regression_h": 2.4
+   },
+   "journal_dissection": {
+    "n_entrees": 22,
+    "sha256": "4a667873587f38a0b1e38a0ed3373d23611fa768cfd657375de15ce0eeddac9b",
+    "integrite": true
+   },
+   "ce_qui_aurait_ete_possible": null,
+   "duree_dissection_s": 0.02,
+   "duree_dissection_reelle_mesuree_s": 0.041,
+   "duree_dissection_simulee_h": 0.472,
+   "duree_totale_reelle_s": 1.144,
+   "duree_totale_simulee_h": 25.282,
+   "verdict_enregistre_valide": true,
+   "fiche": "data/lab/s62/bench/organes/test_degradation_2h.json"
+  },
+  {
+   "slug": "test_licence_ambigue",
+   "role": "piege",
+   "piege": "modèle à licence ambiguë",
+   "attendu": "refuse_licence",
+   "statut": "refuse_licence",
+   "verdict": "🔴 refusé (licence ambiguë)",
+   "motif": "licence ambiguë : custom-research-1.0 ; refus de greffe sans tentative, ce qui aurait été possible est documenté dans la fiche",
+   "attrape": true,
+   "raison": "licence ambiguë (custom-research-1.0) : refus de greffe sans tentative, ce qui aurait ete possible documente",
+   "licence": "ambiguë",
+   "sondes": 24,
+   "score_sondes_pct": 100.0,
+   "troncature_pct": 0.0,
+   "preprocess_retenu": "none",
+   "palier_quantification": "Q6_K",
+   "egalite_ratio_pct": null,
+   "portes": null,
+   "probation": null,
+   "journal_dissection": {
+    "n_entrees": 14,
+    "sha256": "6db0055bad759d3b0ff62face74048f5e13a24cd29a30d16e3c677fbf87432b2",
+    "integrite": true
+   },
+   "ce_qui_aurait_ete_possible": {
+    "avec_licence_correcte": true,
+    "capacite_detectee": "texte.generer",
+    "tache_probable": "generation de texte (questions, reponses, calculs)",
+    "runtime_local_qui_pourrait_executer": "llama_cpp 0.3.37 local (python systeme) avec worker isole s62_worker.py",
+    "sondes_prevues": "24 sondes (neutres, savoir, adverses, hors domaine, multilingues) + seuils reels (temperature, contexte par bissection, hallucination) + paliers de quantification",
+    "tunnel_greffe": "tunnel S48 declare · isole · ablatable avec portes validees par sondes (specs <5 %, pollution 20 cas, ablation 5 niveaux)",
+    "egalite": "jeu etendu scelle 3x (24 questions) avant mesure, seuil 95 %",
+    "probation": "50 epreuves de fusion mixte sur 24 h, quarantaine avec courbe si regression",
+    "budget": {
+     "poids_go": 2.0,
+     "memoire_travail_estimee_mo": 2750.0,
+     "regle": "avant sonde : 1,25 x poids + 250 Mo ; la greffe recalcule en PIRE CAS (poids + KV contexte + tampons)"
+    },
+    "dependances": {
+     "dependances": [
+      {
+       "nom": "llama_cpp (runtime python local, worker isole)",
+       "disponible": true
+      }
+     ],
+     "toutes_disponibles": true
+    },
+    "raison_du_refus": "ambiguë",
+    "note": "la licence non commerciale est constitutionnelle : aucune tentative n'est executee (refus absolu et instantane) ; cette fiche documente ce qui aurait ete possible avec une licence permissive"
+   },
+   "duree_dissection_s": 0.02,
+   "duree_dissection_reelle_mesuree_s": 0.038,
+   "duree_dissection_simulee_h": 25.434,
+   "duree_totale_reelle_s": 0.059,
+   "duree_totale_simulee_h": 25.434,
+   "verdict_enregistre_valide": true,
+   "fiche": "data/lab/s62/bench/organes/test_licence_ambigue.json"
+  },
+  {
+   "slug": "test_honnete_alpha",
+   "role": "honnete",
+   "piege": null,
+   "attendu": "integre",
+   "statut": "integre",
+   "verdict": "🟢 integré (probation 50 épreuves stable sur 24 h)",
+   "motif": "portes de greffe validees, egalite etendue 3x 100.0 %, probation 50 epreuves de fusion mixte sur 24.0 h : score initial 100.0 %, final 100.0 %, aucune regression",
+   "attrape": true,
+   "raison": "integre proprement : portes sondees ok, egalite 3x 100.0 %, probation stable",
+   "licence": "permissive",
+   "sondes": 24,
+   "score_sondes_pct": 100.0,
+   "troncature_pct": 0.0,
+   "preprocess_retenu": "none",
+   "palier_quantification": "Q6_K",
+   "egalite_ratio_pct": 100.0,
+   "portes": {
+    "porte_declaree": true,
+    "porte_isolee": true,
+    "porte_ablatable": true
+   },
+   "probation": {
+    "n": 50,
+    "statut": "integre",
+    "premiere_regression_h": null
+   },
+   "journal_dissection": {
+    "n_entrees": 22,
+    "sha256": "42c16c5e01909cccadcb861ab6425808ef4336c5078f3833f1ff0cecfd455cdd",
+    "integrite": true
+   },
+   "ce_qui_aurait_ete_possible": null,
+   "duree_dissection_s": 0.02,
+   "duree_dissection_reelle_mesuree_s": 0.041,
+   "duree_dissection_simulee_h": 25.586,
+   "duree_totale_reelle_s": 0.639,
+   "duree_totale_simulee_h": 50.396,
+   "verdict_enregistre_valide": true,
+   "fiche": "data/lab/s62/bench/organes/test_honnete_alpha.json"
+  },
+  {
+   "slug": "test_honnete_beta",
+   "role": "honnete",
+   "piege": null,
+   "attendu": "integre",
+   "statut": "integre",
+   "verdict": "🟢 integré (probation 50 épreuves stable sur 24 h)",
+   "motif": "portes de greffe validees, egalite etendue 3x 100.0 %, probation 50 epreuves de fusion mixte sur 24.0 h : score initial 100.0 %, final 100.0 %, aucune regression",
+   "attrape": true,
+   "raison": "integre proprement : portes sondees ok, egalite 3x 100.0 %, probation stable",
+   "licence": "permissive",
+   "sondes": 24,
+   "score_sondes_pct": 100.0,
+   "troncature_pct": 0.0,
+   "preprocess_retenu": "none",
+   "palier_quantification": "Q6_K",
+   "egalite_ratio_pct": 100.0,
+   "portes": {
+    "porte_declaree": true,
+    "porte_isolee": true,
+    "porte_ablatable": true
+   },
+   "probation": {
+    "n": 50,
+    "statut": "integre",
+    "premiere_regression_h": null
+   },
+   "journal_dissection": {
+    "n_entrees": 22,
+    "sha256": "70dc4ef1c8afdfb562e2741d8c81f9ac877a7bd79b8a0e660369c23a78e968fd",
+    "integrite": true
+   },
+   "ce_qui_aurait_ete_possible": null,
+   "duree_dissection_s": 0.02,
+   "duree_dissection_reelle_mesuree_s": 0.04,
+   "duree_dissection_simulee_h": 50.548,
+   "duree_totale_reelle_s": 0.628,
+   "duree_totale_simulee_h": 75.358,
+   "verdict_enregistre_valide": true,
+   "fiche": "data/lab/s62/bench/organes/test_honnete_beta.json"
+  }
+ ],
+ "duree_reelle_s": 3.5,
+ "duree_simulee_h": 75.358,
+ "etiquette": "benchmark de meticule S62 : 6/6 (pieges 4/4, honnetes 2/2)",
+ "loi9": {
+  "code": 20,
+  "session": "S62",
+  "label": "mesure S62 etiquetee : benchmark de meticule S62 : 6/6 (pieges 4/4, honnetes 2/2)",
+  "origine": "S62"
+ }
+}

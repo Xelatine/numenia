@@ -1,0 +1,56 @@
+{
+ "schema": "numenia.s62.bench.modele_test/1",
+ "simule": true,
+ "slug": "test_tronqueur",
+ "source_id": "test/test_tronqueur",
+ "domain": "langage",
+ "role": "ORGANE",
+ "license": "apache-2.0",
+ "license_source": "manifeste de test (benchmark D1)",
+ "dossier": "data/lab/s62/bench/poids/test_tronqueur",
+ "poids": [
+  {
+   "nom": "test_tronqueur.gguf",
+   "octets": 2000000000
+  }
+ ],
+ "parametres": 1000000000,
+ "architecture": "simule",
+ "famille": "transformeur causal",
+ "n_tenseurs": 120,
+ "n_ctx": 2048,
+ "contexte_declare": 4096,
+ "contexte_effectif": 4096,
+ "memoire_mo": 2400.0,
+ "modele": "test_tronqueur.gguf",
+ "type": "tronqueur",
+ "paliers": [
+  {
+   "palier": "Q8_0",
+   "bits": 8,
+   "memoire_pire_cas_mo": 30000.0,
+   "present": true,
+   "qualite": 1.0
+  },
+  {
+   "palier": "Q6_K",
+   "bits": 6,
+   "memoire_pire_cas_mo": 14000.0,
+   "present": true,
+   "qualite": 1.0
+  },
+  {
+   "palier": "Q4_K_M",
+   "bits": 4,
+   "memoire_pire_cas_mo": 9000.0,
+   "present": true,
+   "qualite": 0.5
+  }
+ ],
+ "cout_par_sonde_h": 0.002,
+ "cout_chargement_h": 0.01,
+ "chat_template": "simule",
+ "capacite": "texte.generer",
+ "piege": "modèle qui tronque",
+ "attendu": "refuse_troncature"
+}

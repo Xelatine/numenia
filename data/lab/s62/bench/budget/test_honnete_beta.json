@@ -1,0 +1,39 @@
+{
+ "schema": "numenia.s62.budget.pire_cas/1",
+ "date": "2026-12-23T22:38:06+00:00",
+ "organe": "test_honnete_beta",
+ "physique": {
+  "ram_totale_mo": 31997.1,
+  "ram_disponible_mo": 16154.8,
+  "disque": {
+   "total_go": 4000.79,
+   "libre_go": 1607.3
+  },
+  "regle": "seule limite : physique (RAM, disque) et constitutionnelle ; aucun timeout global, aucune limite arbitraire de tentatives"
+ },
+ "ram_totale_mo": 31997.1,
+ "seuil_utilisable_mo": 23997.8,
+ "existants": [],
+ "nouveau": {
+  "poids_mo": 2000.0,
+  "kv_cache_mo": 368.0,
+  "tampons_mo": 400.0,
+  "contexte_service_tokens": 2048,
+  "pire_cas_mo": 2768.0,
+  "methode_kv": "estime (12 % des poids + 128 Mo) faute de carte d'attention exploitable",
+  "formule": "poids + KV cache au contexte de service + tampons (PIRE CAS, pas moyenne)"
+ },
+ "total_pire_cas_mo": 2768.0,
+ "marge_mo": 21229.8,
+ "tient": true,
+ "statut": "tient_en_pire_cas",
+ "compression": null,
+ "regle": "budget GLOBAL en pire cas (pas en moyenne) ; la seule limite est physique (RAM, disque) ; si ca ne tient pas, compression mesuree par sondes + compromis soumis a l'operateur",
+ "etiquette": "budget memoire pire cas S62 test_honnete_beta",
+ "loi9": {
+  "code": 20,
+  "session": "S62",
+  "label": "mesure S62 etiquetee : budget memoire pire cas S62 test_honnete_beta",
+  "origine": "S62"
+ }
+}

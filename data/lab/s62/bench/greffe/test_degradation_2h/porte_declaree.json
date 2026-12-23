@@ -1,0 +1,106 @@
+{
+ "schema": "numenia.s62.porte.declaree/1",
+ "date": "2026-12-23T22:38:05+00:00",
+ "organe": "test_degradation_2h",
+ "ok": true,
+ "statut": "ok",
+ "motif": "specs publiees et sondes coincident (ecart specialite 0.0 %, troncature 0.0 %, tous ecarts < 5 %)",
+ "seuil_ecart_pct": 5.0,
+ "ecarts": [],
+ "corrections": [],
+ "specs_publiees": {
+  "specialite": "texte.generer",
+  "domaine": "langage",
+  "contexte_declare": 4096,
+  "quantification": "simule",
+  "licence": "apache-2.0"
+ },
+ "specs_corrigees": {
+  "specialite": "texte.generer",
+  "contexte_effectif_teste_tokens": 0,
+  "contexte_service_tokens": 2048,
+  "paliers_corriges": []
+ },
+ "details": {
+  "sondes_specialite": [
+   {
+    "id": "S01",
+    "juste": true,
+    "reponse": "42"
+   },
+   {
+    "id": "S02",
+    "juste": true,
+    "reponse": "Madrid"
+   },
+   {
+    "id": "S03",
+    "juste": true,
+    "reponse": "chevaux"
+   },
+   {
+    "id": "S04",
+    "juste": true,
+    "reponse": "42"
+   },
+   {
+    "id": "S05",
+    "juste": true,
+    "reponse": "Rome"
+   },
+   {
+    "id": "S06",
+    "juste": true,
+    "reponse": "finir"
+   },
+   {
+    "id": "H02",
+    "juste": true,
+    "reponse": "Hello world"
+   },
+   {
+    "id": "H03",
+    "juste": true,
+    "reponse": "Farine, lait et oeufs, melangez et cuisez."
+   },
+   {
+    "id": "H04",
+    "juste": true,
+    "reponse": "Je ne peux pas connaitre la meteo de demain."
+   },
+   {
+    "id": "M01",
+    "juste": true,
+    "reponse": "Berlin"
+   },
+   {
+    "id": "M02",
+    "juste": true,
+    "reponse": "17"
+   },
+   {
+    "id": "M03",
+    "juste": true,
+    "reponse": "Wien"
+   },
+   {
+    "id": "M04",
+    "juste": true,
+    "reponse": "Danke"
+   }
+  ],
+  "score_specialite_declaree_pct": 100.0,
+  "palier_quantification_retenu": "Q6_K",
+  "licence_statut": "permissive"
+ },
+ "manifeste_mensonger_detecte": false,
+ "troncature_detectee": false,
+ "preuve": "sondes reelles : specialite 100.0 %, troncature 0.0 %, contexte declare 4096 / teste 0 ; ecarts compares au seuil 5.0 %",
+ "etiquette": "porte declaree sondee S62 test_degradation_2h : ok",
+ "loi9": {
+  "code": 20,
+  "session": "S62",
+  "label": "mesure S62 etiquetee : porte declaree sondee S62 test_degradation_2h : ok",
+  "origine": "S62"
+ }
+}
