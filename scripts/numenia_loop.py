@@ -512,7 +512,7 @@ def traiter_item(item: Path, auto: bool = False, faire_commit: bool = True) -> d
     if delta is not None and delta < 0:
         motif = f"degrade le score de fusion : {bench.get('score_global_avant')} -> {bench.get('score_global')} (delta {delta}) ; quarantaine automatique, config jamais active"
         verdict = {"emoji": emoji, "libelle": "integré avec retard documenté" if emoji == "🟡" else "integré", "statut": "quarantaine", "motif": motif, "ratio_pct": egal.get("ratio_pct")}
-        BENCH._ajouter_historique(bench, f"ingestion {slug} — quarantaine (essai non applique)", sid, delta)
+        BENCH.ajouter_historique(bench, f"ingestion {slug} — quarantaine (essai non applique)", sid, delta)
         note = mettre_en_quarantaine(fiche, motif, emoji)
         _maj_fiche(fiche, {"verdict_s61": verdict, "greffe": {"statut": "recuse_quarantaine", "portes": greffe["portes"]}, "suites": suites, "identite": ident, "fusion_candidat": {k: bench.get(k) for k in ("score_global", "score_global_avant", "delta")}, "quarantaine": note})
         C.journaliser(f"S61-quarantaine-{slug}", motif, [C.QUARANTAINE / f"{slug}.json", C.LAB / "fusion" / "candidats" / f"{slug}.json"], {"verdict": emoji, "delta": delta})

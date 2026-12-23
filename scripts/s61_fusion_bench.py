@@ -637,6 +637,11 @@ def mesurer_complet(organe_direct: str | None = None, sauver: bool = True, evene
     return res
 
 
+def ajouter_historique(res: dict, evenement: str, organe: str | None, delta) -> None:
+    """Point d'entree public pour ajouter un point a l'historique de fusion."""
+    _ajouter_historique(res, evenement, organe, delta)
+
+
 def _ajouter_historique(res: dict, evenement: str, organe: str | None, delta) -> None:
     hist = C.load_json(HISTORIQUE, {"schema": "numenia.s61.fusion.historique/1", "session": C.SESSION, "points": []}) or {"points": []}
     point = {

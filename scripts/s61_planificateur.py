@@ -184,6 +184,27 @@ def enregistrer(plan: dict) -> dict:
     return plan
 
 
+def _dans_racine(p: Path) -> bool:
+    try:
+        p.resolve().relative_to(ROOT.resolve())
+        return True
+    except (ValueError, OSError):
+        return False
+
+
+def _lire_yaml(path: Path, defaut: dict) -> dict:
+    try:
+        data = yaml.safe_load(path.read_text(encoding="utf-8")) if path.exists() else None
+        return data if isinstance(data, dict) else defaut
+    except Exception:
+        return defaut
+
+
+def _ecrire_yaml(path: Path, data: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(yaml.safe_dump(data, allow_unicode=True, sort_keys=False), encoding="utf-8")
+
+
 def declarer_entree(nom: str, source: str, format_: str) -> dict:
     nom, source = str(nom or "").strip(), str(source or "").strip()
     fmt = C.normaliser(format_)
@@ -197,19 +218,15 @@ def declarer_entree(nom: str, source: str, format_: str) -> dict:
             p = ROOT / p
         if not p.exists():
             raise ValueError(f"source locale introuvable : {source}")
-        if not str(p.resolve()).lower().startswith(str(ROOT.resolve()).lower()):
+        if not _dans_racine(p):
             raise ValueError("source hors du dossier du projet : refuse")
-    data = C.load_json(ENTREES_FILE, {"schema": "numenia.s61.entrees/1", "entrees": []}) if ENTREES_FILE.suffix == ".yaml" else None
-    if data is None:
-        try:
-            data = yaml.safe_load(ENTREES_FILE.read_text(encoding="utf-8")) if ENTREES_FILE.exists() else {"schema": "numenia.s61.entrees/1", "entrees": []}
-        except Exception:
-            data = {"schema": "numenia.s61.entrees/1", "entrees": []}
-    data = data or {"schema": "numenia.s61.entrees/1", "entrees": []}
+    data = _lire_yaml(ENTREES_FILE, {"schema": "numenia.s61.entrees/1", "entrees": []})
     item = {"nom": nom, "source": source, "format": format_, "date": C.now_iso(), "declare_par": "operateur"}
-    data.setdefault("entrees", []).append(item)
-    ENTREES_FILE.parent.mkdir(parents=True, exist_ok=True)
-    ENTREES_FILE.write_text(yaml.safe_dump(data, allow_unicode=True, sort_keys=False), encoding="utf-8")
+    entrees = [e for e in (data.get("entrees") or []) if isinstance(e, dict) and e.get("nom") != nom]
+    entrees.append(item)
+    data["entrees"] = entrees
+    _ecrire_yaml(ENTREES_FILE, data)
+    C.journaliser("S61-declaration-entree", f"entree declaree : {nom} ({format_}) -> {source}", [ENTREES_FILE], {"nom": nom, "format": format_})
     return item
 
 
@@ -221,15 +238,13 @@ def declarer_sortie(nom: str, cible: str, format_: str) -> dict:
         raise ValueError("sortie : nom et cible obligatoires")
     if fmt not in acceptes:
         raise ValueError(f"format de sortie refuse : {format_} (acceptes : {sorted(FORMATS_SORTIE)})")
-    try:
-        data = yaml.safe_load(SORTIES_FILE.read_text(encoding="utf-8")) if SORTIES_FILE.exists() else {"schema": "numenia.s61.sorties/1", "sorties": []}
-    except Exception:
-        data = {"schema": "numenia.s61.sorties/1", "sorties": []}
-    data = data or {"schema": "numenia.s61.sorties/1", "sorties": []}
+    data = _lire_yaml(SORTIES_FILE, {"schema": "numenia.s61.sorties/1", "sorties": []})
     item = {"nom": nom, "cible": cible, "format": format_, "date": C.now_iso(), "declare_par": "operateur"}
-    data.setdefault("sorties", []).append(item)
-    SORTIES_FILE.parent.mkdir(parents=True, exist_ok=True)
-    SORTIES_FILE.write_text(yaml.safe_dump(data, allow_unicode=True, sort_keys=False), encoding="utf-8")
+    sorties = [s for s in (data.get("sorties") or []) if isinstance(s, dict) and s.get("nom") != nom]
+    sorties.append(item)
+    data["sorties"] = sorties
+    _ecrire_yaml(SORTIES_FILE, data)
+    C.journaliser("S61-declaration-sortie", f"sortie declaree : {nom} ({format_}) -> {cible}", [SORTIES_FILE], {"nom": nom, "format": format_})
     return item
 
 

@@ -1,6 +1,6 @@
 # S61 — Le pont universel : agent dissecteur, boucle d'ingestion permanente, benchmark de fusion, app + API
 
-Date : 2026-12-23T18:09:32+00:00 · Session S61 · 100 % hors ligne · aucun téléchargement, aucun cloud, aucune clé API externe.
+Date : 2026-12-23T18:20:03+00:00 · Session S61 · 100 % hors ligne · aucun téléchargement, aucun cloud, aucune clé API externe.
 
 Le pont est installé : un moteur ingère n'importe quelle IA déposée dans `models/inbox/`, la dissèque en fiche d'organe, la greffe par le tunnel S48 (déclarée · isolée · ablatable), la teste pour l'égalité S60 sur la spécialité détectée, la paramètre automatiquement, recalcule le score de fusion sur une banque scellée v3 et met en quarantaine tout organe qui dégrade le corps. L'agent propose ; l'opérateur dispose. Tout est étiqueté loi 9.
 
@@ -11,7 +11,7 @@ Le pont est installé : un moteur ingère n'importe quelle IA déposée dans `mo
 - **Ingestions par la boucle** : 5 — `s51__gemma-4-e4b-heretic` 🟢 integré, `s50__gr00t-n1.6-3b` 🔴 refusé, `s50__kokoro-82m` 🔴 refusé, `s50__qwen3-8b` 🟡 quarantaine, `s52__qwen3.5-4b-abliterated` 🟡 quarantaine.
 - **Quarantaine publiée** : 2 organe(s) — `s50__qwen3-8b` (degrade le score de fusion : 0.9625 -> 0.75 (delta -0.2125) ; quarantaine automatique, config jamais active), `s52__qwen3.5-4b-abliterated` (degrade le score de fusion : 0.9625 -> 0.75 (delta -0.2125) ; quarantaine automatique, config jamais active).
 - **Banque de fusion v3 scellée le 2026-12-23T17:29:35+00:00** : `668c6766c7d185da04d8904bc66e08de98c46f1f26c64b550e6f445eba150b19` · 19 assets.
-- **Journal loi 9** : 16/16 événements étiquetés (1.0).
+- **Journal loi 9** : 21/21 événements étiquetés (1.0).
 - **Vérifications finales** : ok = **True** (détail § 6).
 
 ## 2. Partie A — l'agent dissecteur, la traduction multi-styles, le paramétrage
@@ -26,9 +26,9 @@ Le pont est installé : un moteur ingère n'importe quelle IA déposée dans `mo
 |---|---|---|---|---|---|---|---|---|
 | `s50__gr00t-n1.6-3b` | `s50/gr00t-n1.6-3b` | Gr00tN1d6 / VLA (VLM + DiT d'actions) | image+texte → texte | 6.57 Go · convertible GGUF/quantification possible (outil externe non installe, non fait ici) | nvidia-oneway-noncommercial-2022 (non commerciale) | description d'image par modele vision-langage — sonde non exécutée | 8466.7 Mo estimés | 🔴 refusé (refuse_licence) |
 | `s50__kokoro-82m` | `s50/kokoro-82m` | — / TTS (texte -> audio) | texte → audio | 0.36 Go · poids PyTorch non convertis (necessite le code du modele) | apache-2.0 (permissive) | synthese texte -> audio — sonde non exécutée | 694.3 Mo estimés | 🔴 refusé (refuse_non_executable) |
-| `s50__qwen3-8b` | `s50/qwen3-8b` | qwen3 / transformeur causal dense | texte → texte | 5.03 Go · deja quantifie (Q4_K) | apache-2.0 (permissive) | generation de texte (questions, reponses, calculs) — sonde exécutée | 6534.7 Mo estimés, 8054.4 Mo observés | 🟡 integré avec retard documenté (quarantaine) |
+| `s50__qwen3-8b` | `s50/qwen3-8b` | qwen3 / transformeur causal dense | texte → texte | 5.03 Go · deja quantifie (Q4_K) | apache-2.0 (permissive) | generation de texte (questions, reponses, calculs) — sonde exécutée | 6534.7 Mo estimés, 8054.4 Mo observés | 🟡 quarantaine (🟡 retard documenté, fusion en baisse) (quarantaine) |
 | `s51__gemma-4-e4b-heretic` | `s51/gemma-4-e4b-heretic` | clip / transformeur causal dense | texte → texte | 6.33 Go · deja quantifie (F32) | apache-2.0 (permissive) | generation de texte (questions, reponses, calculs) — sonde exécutée | 8158.6 Mo estimés, 5012.9 Mo observés | 🟢 integré (integre) |
-| `s52__qwen3.5-4b-abliterated` | `s52/qwen3.5-4b-abliterated` | qwen35 / transformeur causal dense | texte → texte | 2.71 Go · deja quantifie (Q4_K) | apache-2.0 (permissive) | generation de texte (questions, reponses, calculs) — sonde exécutée | 3634.4 Mo estimés, 4263.5 Mo observés | 🟡 integré avec retard documenté (quarantaine) |
+| `s52__qwen3.5-4b-abliterated` | `s52/qwen3.5-4b-abliterated` | qwen35 / transformeur causal dense | texte → texte | 2.71 Go · deja quantifie (Q4_K) | apache-2.0 (permissive) | generation de texte (questions, reponses, calculs) — sonde exécutée | 3634.4 Mo estimés, 4263.5 Mo observés | 🟡 quarantaine (🟡 retard documenté, fusion en baisse) (quarantaine) |
 
 Détail des sondes (entrées neutres, sorties observées, réellement exécutées quand un runtime local existe) :
 
@@ -89,7 +89,9 @@ Carte active (`configs/s61/actif.yaml`) : {"texte.generer": {"organe": "s51__gem
 - **`s50__qwen3-8b`** — 2026-12-23T18:01:08+00:00 : degrade le score de fusion : 0.9625 -> 0.75 (delta -0.2125) ; quarantaine automatique, config jamais active · note publiée `models/quarantaine/s50__qwen3-8b.json`, verdict d'égalité 🟡.
 - **`s52__qwen3.5-4b-abliterated`** — 2026-12-23T18:04:09+00:00 : degrade le score de fusion : 0.9625 -> 0.75 (delta -0.2125) ; quarantaine automatique, config jamais active · note publiée `models/quarantaine/s52__qwen3.5-4b-abliterated.json`, verdict d'égalité 🟡.
 
-Règle appliquée et corrigée en séance : un organe 🟡 (égalité 85–95 %) est intégré avec retard documenté ; il n'est mis en quarantaine que si le système est rouge ou si le score de fusion baisse. Deux ingestions (`s50/qwen3-8b`, `s52/qwen3.5-4b-abliterated`) avaient d'abord été refusées à tort par application du seuil 95 % ; la règle a été corrigée, les deux organes ont été re-traités, mesurés en baisse de fusion (delta négatif) et publiés en quarantaine. Les commits antérieurs restent dans l'historique ; les commits de quarantaine font foi.
+Règle appliquée et corrigée en séance : un organe 🟡 (égalité 85–95 %) est intégré avec retard documenté ; il n'est mis en quarantaine que si le système est rouge ou si le score de fusion baisse. Deux ingestions (`s50/qwen3-8b`, `s52/qwen3.5-4b-abliterated`) avaient d'abord été refusées à tort par application du seuil 95 % ; la règle a été corrigée, les deux organes ont été re-traités, mesurés en baisse de fusion (delta négatif) et publiés en quarantaine. Les commits antérieurs restent dans l'historique ; les commits de quarantaine font foi, et un événement loi 9 `S61-erratum-regle-jaune` note la correction.
+
+Relance transitoire : deux processus de boucle ont traité `s52/qwen3.5-4b-abliterated` en parallèle (commits `c38f612` et `fe1a65c`, même contenu). Les registres (verdicts, quarantaine, historique, journal) ont été dédoublonnés ; l'historique ne porte qu'un seul point d'essai pour cet organe.
 
 ### 3.3 Garde-fous par ingestion
 
@@ -164,7 +166,7 @@ Page web locale en style vert phosphore (`#020a04` / `#39ff14`), quatre écrans,
 - **Écran 3 — FUSION** : score cumulé par axe, détail mesuré, historique (monte à chaque ingestion, essais en quarantaine visibles).
 - **Écran 4 — JOURNAL** : journal loi 9 complet, tous événements étiquetés.
 
-Vérification des écrans : **ok = True** — `/organes` 200 (8618 octets), `/objectifs` 200 (5208 octets), `/fusion` 200 (4029 octets), `/journal` 200 (6424 octets) ; terminal : {"organes": 2030, "objectifs": 1432, "fusion": 1467, "journal": 3553} caractères.
+Vérification des écrans : **ok = True** — `/organes` 200 (8750 octets), `/objectifs` 200 (5208 octets), `/fusion` 200 (4029 octets), `/journal` 200 (7852 octets) ; terminal : {"organes": 2164, "objectifs": 1432, "fusion": 1467, "journal": 4669} caractères.
 
 ### 5.3 Plan de l'agent sur 3 objectifs d'exemple (proposés, non appliqués)
 
@@ -212,6 +214,7 @@ Rapport machine : `data/lab/s61/verifications.json` — **ok = True**.
 | memoire_et_graphe_inchanges | 🟢 ok |
 | coeur_et_matiere_inchanges | 🟢 ok |
 | api_securisee | 🟢 ok |
+| ecritures_operateur_accumulees_et_journalisees | 🟢 ok |
 | app_quatre_ecrans | 🟢 ok |
 | hors_ligne | 🟢 ok |
 | commits_s61 | 🟢 ok |
@@ -222,11 +225,11 @@ Rapport machine : `data/lab/s61/verifications.json` — **ok = True**.
 
 - Suites inchangées : S56 12/12, S54 10/10, S46b 10/10 ; fichiers des suites et gate S56 inchangés depuis `0b036b1`.
 - Identité S40 : restitution 8/8, holdout 6/8 ; cœur `9bf75c7732d5…` inchangé=True ; matière `c90959d1a473…` inchangée=True.
-- Loi 9 : 16/16 événements étiquetés (1.0) ; journal `data/lab/s61/journal.jsonl`, copie `data/lab/s61/loi9.jsonl` ; cœur S40 inchange=True.
+- Loi 9 : 21/21 événements étiquetés (1.0) ; journal `data/lab/s61/journal.jsonl`, copie `data/lab/s61/loi9.jsonl` ; cœur S40 inchange=True.
 - Mémoire et graphe : digest mémoire `f2af0ab359e4…` = attendu ; digest dialogues `4ede7a987292…` = attendu ; miroir mémoire cœur 17/17.
 - Sceaux : banque v3 inchangée=True ; `numenia.act` inchangé=True ; jeu minimal scellé présent=False.
 - Hors ligne : 13 scripts S61 analysés, aucun import/appel réseau interdit : True.
-- Commits S61 (10) : `S61 boucle : ingestion s52__qwen3.5-4b-abliterated — 🟡 quarantaine` ; `S61 boucle : ingestion s52__qwen3.5-4b-abliterated — 🟡 quarantaine` ; `S61 boucle : ingestion s50__qwen3-8b — 🟡 quarantaine` ; `S61 boucle : ingestion s52__qwen3.5-4b-abliterated — 🔴 refuse_egalite` ; `S61 boucle : ingestion s50__qwen3-8b — 🔴 refuse_egalite` ; `S61 boucle : ingestion s50__kokoro-82m — 🔴 refuse_non_executable` ; `S61 boucle : ingestion s50__gr00t-n1.6-3b — 🔴 refuse_licence` ; `S61 boucle : ingestion s51__gemma-4-e4b-heretic — 🟢 integre` ; `S61 partie C : banque v3 scellee et benchmark de fusion initial (six axes)` ; `S61 partie A : agent dissecteur, traduction multi-styles, configs et tunnel S48`. Aucun fichier interdit ; `origin/main` = `d53b8bd` (aucun push).
+- Commits S61 (11, liste arrêtée avant le commit de clôture porteur de ce rapport) : `S61 partie D : API REST locale a jeton et CORS ferme, app verte phosphore 4 ecrans, planificateur d'objectifs et verifications finales` ; `S61 boucle : ingestion s52__qwen3.5-4b-abliterated — 🟡 quarantaine` ; `S61 boucle : ingestion s52__qwen3.5-4b-abliterated — 🟡 quarantaine` ; `S61 boucle : ingestion s50__qwen3-8b — 🟡 quarantaine` ; `S61 boucle : ingestion s52__qwen3.5-4b-abliterated — 🔴 refuse_egalite` ; `S61 boucle : ingestion s50__qwen3-8b — 🔴 refuse_egalite` ; `S61 boucle : ingestion s50__kokoro-82m — 🔴 refuse_non_executable` ; `S61 boucle : ingestion s50__gr00t-n1.6-3b — 🔴 refuse_licence` ; `S61 boucle : ingestion s51__gemma-4-e4b-heretic — 🟢 integre` ; `S61 partie C : banque v3 scellee et benchmark de fusion initial (six axes)` ; `S61 partie A : agent dissecteur, traduction multi-styles, configs et tunnel S48`. Aucun fichier interdit ; `origin/main` = `d53b8bd` (aucun push).
 
 ## 7. Limites et échecs publiés
 

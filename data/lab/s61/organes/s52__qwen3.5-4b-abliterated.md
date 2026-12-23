@@ -27,7 +27,8 @@
 
 ## Verdict S61
 
-- **Verdict** : 🟡 integré avec retard documenté
+- **Verdict** : 🟡 quarantaine (🟡 retard documenté, fusion en baisse)
 - **Statut** : quarantaine
 - **Motif** : degrade le score de fusion : 0.9625 -> 0.75 (delta -0.2125) ; quarantaine automatique, config jamais active
 - **Egalite S60** : ratio 87.5 % (seuil 95 %)
+- **Config** : `configs/s61/organes/s52__qwen3.5-4b-abliterated.yaml`

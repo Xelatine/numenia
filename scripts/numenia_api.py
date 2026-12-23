@@ -61,8 +61,9 @@ def obtenir_token() -> str:
 
 def _dans_racine(chemin: Path) -> bool:
     try:
-        return str(chemin.resolve()).lower().startswith(str(ROOT.resolve()).lower())
-    except Exception:
+        chemin.resolve().relative_to(ROOT.resolve())
+        return True
+    except (ValueError, OSError):
         return False
 
 

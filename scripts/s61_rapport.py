@@ -158,7 +158,9 @@ def main() -> int:
     else:
         A("- Aucune quarantaine déclenchée.")
     A("")
-    A("Règle appliquée et corrigée en séance : un organe 🟡 (égalité 85–95 %) est intégré avec retard documenté ; il n'est mis en quarantaine que si le système est rouge ou si le score de fusion baisse. Deux ingestions (`s50/qwen3-8b`, `s52/qwen3.5-4b-abliterated`) avaient d'abord été refusées à tort par application du seuil 95 % ; la règle a été corrigée, les deux organes ont été re-traités, mesurés en baisse de fusion (delta négatif) et publiés en quarantaine. Les commits antérieurs restent dans l'historique ; les commits de quarantaine font foi.")
+    A("Règle appliquée et corrigée en séance : un organe 🟡 (égalité 85–95 %) est intégré avec retard documenté ; il n'est mis en quarantaine que si le système est rouge ou si le score de fusion baisse. Deux ingestions (`s50/qwen3-8b`, `s52/qwen3.5-4b-abliterated`) avaient d'abord été refusées à tort par application du seuil 95 % ; la règle a été corrigée, les deux organes ont été re-traités, mesurés en baisse de fusion (delta négatif) et publiés en quarantaine. Les commits antérieurs restent dans l'historique ; les commits de quarantaine font foi, et un événement loi 9 `S61-erratum-regle-jaune` note la correction.")
+    A("")
+    A("Relance transitoire : deux processus de boucle ont traité `s52/qwen3.5-4b-abliterated` en parallèle (commits `c38f612` et `fe1a65c`, même contenu). Les registres (verdicts, quarantaine, historique, journal) ont été dédoublonnés ; l'historique ne porte qu'un seul point d'essai pour cet organe.")
     A("")
     A("### 3.3 Garde-fous par ingestion")
     A("")
@@ -293,7 +295,7 @@ def main() -> int:
     A(f"- Sceaux : banque v3 inchangée={((verifs.get('sceaux') or {}).get('banque_v3') or {}).get('inchangee')} ; `numenia.act` inchangé={((verifs.get('sceaux') or {}).get('numenia_act') or {}).get('inchange')} ; jeu minimal scellé présent={((verifs.get('sceaux') or {}).get('jeu_min_texte') or {}).get('present')}.")
     A(f"- Hors ligne : {len((verifs.get('hors_ligne') or {}).get('scripts_analyses') or [])} scripts S61 analysés, aucun import/appel réseau interdit : {((verifs.get('hors_ligne') or {}).get('ok'))}.")
     cm = verifs.get("commits") or {}
-    A(f"- Commits S61 ({cm.get('n_commits_s61')}) : " + " ; ".join(f"`{c}`" for c in cm.get("commits_s61") or []) + f". Aucun fichier interdit ; `origin/main` = `{cm.get('origin_main')}` (aucun push).")
+    A(f"- Commits S61 ({cm.get('n_commits_s61')}, liste arrêtée avant le commit de clôture porteur de ce rapport) : " + " ; ".join(f"`{c}`" for c in cm.get("commits_s61") or []) + f". Aucun fichier interdit ; `origin/main` = `{cm.get('origin_main')}` (aucun push).")
     A("")
 
     # ---------------- Limites ----------------

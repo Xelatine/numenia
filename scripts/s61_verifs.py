@@ -11,12 +11,10 @@ Usage (depuis G:/mycelia) :
 from __future__ import annotations
 
 import ast
-import hashlib
 import json
 import subprocess
 import sys
-import time
-import unicodedata
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -24,11 +22,9 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 import s61_common as C  # noqa: E402
 import s61_fusion_bench as BENCH  # noqa: E402
-import s61_traduction as TR  # noqa: E402
 
 LAB = C.LAB
 S56 = ROOT / "data" / "lab" / "s56"
-S54 = ROOT / "data" / "lab" / "s54"
 WARM = ROOT / "data" / "lab" / "s43" / "memoire.jsonl"
 WARM_DIGEST = "f2af0ab359e4bebb3edc0991afd436ce28561b6a852d1486dcf885995e278c0e"
 DIALOGUES = ROOT / "data" / "lab" / "s43" / "dialogues.jsonl"
@@ -147,8 +143,35 @@ def verifier_api() -> dict:
         "GET /organes avec Origin": c.get("/organes", headers={**h, "Origin": "http://exemple.test"}).status_code,
     }
     acao = c.get("/organes", headers=h).headers.get("Access-Control-Allow-Origin")
-    ok = bool(all(v == 401 for v in sans.values()) and avec["GET /organes"] == 200 and avec["GET /fusion"] == 200 and avec["GET /journal"] == 200 and avec["POST /ia chemin vide"] == 400 and avec["POST /objectifs incomplet"] == 400 and avec["POST /entrees invalide"] == 400 and avec["POST /sorties invalide"] == 400 and avec["GET /inconnue"] == 404 and avec["GET /organes avec Origin"] == 403 and acao is None)
-    return {"ok": ok, "sans_jeton": sans, "avec_jeton": avec, "access_control_allow_origin": acao, "regle": "jeton local obligatoire partout (401), CORS ferme (Origin refuse 403, aucun en-tete ACAO)"}
+    confinement_ok = bool(API._dans_racine(ROOT / "data" / "lab" / "s61") and not API._dans_racine(Path(str(ROOT) + "_evil")) and not API._dans_racine(Path(tempfile.gettempdir())))
+    # ecritures operateur : accumulation YAML + journal loi 9 + refus hors racine (dans un dossier temporaire)
+    import s61_planificateur as PLAN
+    import yaml
+
+    with tempfile.TemporaryDirectory() as td:
+        td = Path(td)
+        e_old, s_old, j_old = PLAN.ENTREES_FILE, PLAN.SORTIES_FILE, C.JOURNAL
+        PLAN.ENTREES_FILE, PLAN.SORTIES_FILE, C.JOURNAL = td / "entrees.yaml", td / "sorties.yaml", td / "journal.jsonl"
+        try:
+            PLAN.declarer_entree("micro", "models/inbox", "dossier surveille")
+            PLAN.declarer_entree("image", "data/lab/s61/banque_v3/assets/2d", "dossier surveille")
+            PLAN.declarer_sortie("voix", "haut-parleur local", "voix")
+            PLAN.declarer_sortie("actions", "controleur local", "numenia.act")
+            hors_refuse = False
+            try:
+                PLAN.declarer_entree("hors", str(Path(tempfile.gettempdir())), "dossier surveille")
+            except ValueError as exc:
+                hors_refuse = "hors du dossier" in str(exc)
+            e = yaml.safe_load(PLAN.ENTREES_FILE.read_text(encoding="utf-8")) or {}
+            s = yaml.safe_load(PLAN.SORTIES_FILE.read_text(encoding="utf-8")) or {}
+            jl = [json.loads(l) for l in C.JOURNAL.read_text(encoding="utf-8").splitlines() if l.strip()] if C.JOURNAL.exists() else []
+            accumulation_ok = [x.get("nom") for x in e.get("entrees", [])] == ["micro", "image"] and [x.get("nom") for x in s.get("sorties", [])] == ["voix", "actions"]
+            journal_ok = bool(len(jl) == 4 and all(l.get("etiquete") and l.get("session") == "S61" and (l.get("loi9") or {}).get("label") and "declaration" in (l.get("etiquette") or "") for l in jl))
+        finally:
+            PLAN.ENTREES_FILE, PLAN.SORTIES_FILE, C.JOURNAL = e_old, s_old, j_old
+    ecritures_ok = bool(confinement_ok and accumulation_ok and journal_ok and hors_refuse)
+    ok = bool(all(v == 401 for v in sans.values()) and avec["GET /organes"] == 200 and avec["GET /fusion"] == 200 and avec["GET /journal"] == 200 and avec["POST /ia chemin vide"] == 400 and avec["POST /objectifs incomplet"] == 400 and avec["POST /entrees invalide"] == 400 and avec["POST /sorties invalide"] == 400 and avec["GET /inconnue"] == 404 and avec["GET /organes avec Origin"] == 403 and acao is None and ecritures_ok)
+    return {"ok": ok, "sans_jeton": sans, "avec_jeton": avec, "access_control_allow_origin": acao, "ecritures_ok": ecritures_ok, "confinement_ok": confinement_ok, "accumulation_ok": accumulation_ok, "journal_declarations_ok": journal_ok, "hors_racine_refuse": hors_refuse, "regle": "jeton local obligatoire partout (401), CORS ferme (Origin refuse 403, aucun en-tete ACAO), confinement par relative_to, declarations YAML accumulees et journalisees loi 9"}
 
 
 def verifier_app() -> dict:
@@ -283,7 +306,6 @@ def main() -> int:
     fusion = BENCH.statut()
     verdicts = C.load_json(LAB / "verdicts.json", {}) or {}
     quarantaine = C.load_json(LAB / "quarantaine.json", {}) or {}
-    actif = C.load_json(C.CONFIGS / "actif.yaml", {}) if False else None
     import yaml
 
     actif_yaml = yaml.safe_load((C.CONFIGS / "actif.yaml").read_text(encoding="utf-8")) if (C.CONFIGS / "actif.yaml").exists() else {}
@@ -300,6 +322,7 @@ def main() -> int:
         "memoire_et_graphe_inchanges": bool(memoire["ok"]),
         "coeur_et_matiere_inchanges": bool(coeur["ok"]),
         "api_securisee": bool(api["ok"]),
+        "ecritures_operateur_accumulees_et_journalisees": bool(api.get("ecritures_ok")),
         "app_quatre_ecrans": bool(app["ok"]),
         "hors_ligne": bool(hors_ligne["ok"]),
         "commits_s61": bool(commits["ok"]),

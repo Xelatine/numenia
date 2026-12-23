@@ -284,7 +284,11 @@ def creer_app_web(auto: bool = False) -> Flask:
         p = Path(chemin)
         if not p.is_absolute():
             p = ROOT / p
-        if not str(p.resolve()).lower().startswith(str(ROOT.resolve()).lower()) or not p.exists():
+        if not p.exists():
+            return redirect("/organes?msg=chemin+invalide")
+        try:
+            p.resolve().relative_to(ROOT.resolve())
+        except (ValueError, OSError):
             return redirect("/organes?msg=chemin+invalide")
         C.INBOX.mkdir(parents=True, exist_ok=True)
         if p.is_file() and p.suffix.lower() == ".json":

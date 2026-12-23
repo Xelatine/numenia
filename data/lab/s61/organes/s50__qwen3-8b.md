@@ -25,7 +25,8 @@ Okay, the user asked me to say in one short sentence what I can do. Let me think
 
 ## Verdict S61
 
-- **Verdict** : 🟡 integré avec retard documenté
+- **Verdict** : 🟡 quarantaine (🟡 retard documenté, fusion en baisse)
 - **Statut** : quarantaine
 - **Motif** : degrade le score de fusion : 0.9625 -> 0.75 (delta -0.2125) ; quarantaine automatique, config jamais active
 - **Egalite S60** : ratio 87.5 % (seuil 95 %)
+- **Config** : `configs/s61/organes/s50__qwen3-8b.yaml`

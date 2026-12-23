@@ -1,7 +1,7 @@
 {
  "schema": "numenia.s61.verifications/1",
  "session": "S61",
- "date": "2026-12-23T18:09:31+00:00",
+ "date": "2026-12-23T18:20:02+00:00",
  "ok": true,
  "checks": {
   "suites_s56_12_12": true,
@@ -13,6 +13,7 @@
   "memoire_et_graphe_inchanges": true,
   "coeur_et_matiere_inchanges": true,
   "api_securisee": true,
+  "ecritures_operateur_accumulees_et_journalisees": true,
   "app_quatre_ecrans": true,
   "hors_ligne": true,
   "commits_s61": true,
@@ -45,7 +46,7 @@
  "identite": {
   "schema": "numenia.s61.identite/1",
   "session": "S61",
-  "date": "2026-12-23T18:09:29+00:00",
+  "date": "2026-12-23T18:19:59+00:00",
   "core_file_sha256": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
   "core_inchange": true,
   "matiere_hash": "c90959d1a47384d8211f6f4e13138cec6e606d73a71cd15b061e87c819ac3c7b",
@@ -62,8 +63,8 @@
  },
  "loi9": {
   "ok": true,
-  "n_evenements": 16,
-  "n_etiquetes": 16,
+  "n_evenements": 21,
+  "n_etiquetes": 21,
   "taux_etiquetage": 1.0,
   "tous_etiquetes": true,
   "journal": "data/lab/s61/journal.jsonl",
@@ -131,14 +132,19 @@
    "GET /organes avec Origin": 403
   },
   "access_control_allow_origin": null,
-  "regle": "jeton local obligatoire partout (401), CORS ferme (Origin refuse 403, aucun en-tete ACAO)"
+  "ecritures_ok": true,
+  "confinement_ok": true,
+  "accumulation_ok": true,
+  "journal_declarations_ok": true,
+  "hors_racine_refuse": true,
+  "regle": "jeton local obligatoire partout (401), CORS ferme (Origin refuse 403, aucun en-tete ACAO), confinement par relative_to, declarations YAML accumulees et journalisees loi 9"
  },
  "app": {
   "ok": true,
   "pages": {
    "/organes": {
     "code": 200,
-    "octets": 8618,
+    "octets": 8750,
     "contient_mot": true,
     "style_phosphore": true,
     "boutons": true
@@ -159,17 +165,17 @@
    },
    "/journal": {
     "code": 200,
-    "octets": 6424,
+    "octets": 7852,
     "contient_mot": true,
     "style_phosphore": true,
     "boutons": true
    }
   },
   "terminal_octets": {
-   "organes": 2030,
+   "organes": 2164,
    "objectifs": 1432,
    "fusion": 1467,
-   "journal": 3553
+   "journal": 4669
   },
   "style": "vert phosphore local (#020a04 / #39ff14)"
  },
@@ -195,6 +201,7 @@
  "commits": {
   "ok": true,
   "commits_s61": [
+   "S61 partie D : API REST locale a jeton et CORS ferme, app verte phosphore 4 ecrans, planificateur d'objectifs et verifications finales",
    "S61 boucle : ingestion s52__qwen3.5-4b-abliterated — 🟡 quarantaine",
    "S61 boucle : ingestion s52__qwen3.5-4b-abliterated — 🟡 quarantaine",
    "S61 boucle : ingestion s50__qwen3-8b — 🟡 quarantaine",
@@ -206,7 +213,7 @@
    "S61 partie C : banque v3 scellee et benchmark de fusion initial (six axes)",
    "S61 partie A : agent dissecteur, traduction multi-styles, configs et tunnel S48"
   ],
-  "n_commits_s61": 10,
+  "n_commits_s61": 11,
   "fichiers_interdits": [],
   "suites_gate_memoire_inchanges": true,
   "origin_main": "d53b8bd",
