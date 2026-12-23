@@ -1,7 +1,7 @@
 {
  "schema": "numenia.s61.fusion.resultat/1",
  "session": "S61",
- "date": "2026-12-23T17:42:55+00:00",
+ "date": "2026-12-23T17:50:40+00:00",
  "banque": "data/lab/s61/banque_v3/banque.json",
  "scellement": {
   "schema": "numenia.s61.scellement.banque/1",
@@ -61,70 +61,65 @@
   "reflexion": 0.1,
   "fusion": 0.25
  },
- "score_global": 0.75,
+ "score_global": 0.9625,
  "axes": {
   "texte": {
-   "score": 1.0,
+   "score": 0.75,
    "n": 4,
-   "reussis": 4,
-   "organe_direct": null,
-   "mode": "chaine_s56",
+   "reussis": 3,
+   "organe_direct": "s51/gemma-4-e4b-heretic",
+   "mode": "direct",
    "details": [
     {
      "id": "Q01",
      "question": "Quel est le pluriel du nom « cheval » ?",
-     "reponse": "<think>\nOkay, the user is asking for the plural of \"cheval\" in French. Let me think. \"Cheval\" is a masculine noun, right? In French, masculine nouns usually add an -s to form the plural. So \"cheval\" becomes \"chevaux\". Wait, but I should make sure there's no exception here. I don't recall any excepti",
+     "reponse": "Chevaux.",
      "juste": true,
-     "tronque": true,
-     "organe": "s50/qwen3-8b",
-     "via": "chaine_s56"
+     "tronque": false,
+     "organe": "s51/gemma-4-e4b-heretic",
+     "via": "direct"
     },
     {
      "id": "Q02",
      "question": "Combien font 23 plus 19 ?",
-     "reponse": "<think>\nOkay, the user is asking for the sum of 23 and 19. Let me calculate that. 23 plus 19... 20 plus 10 is 30, and 3 plus 9 is 12. So 30 plus 12 is 42. Wait, is that right? Let me check again. 23 + 19. Breaking it down: 20 + 10 = 30, 3 + 9 = 12. 30 + 12 = 42. Yeah,",
-     "juste": true,
-     "tronque": true,
-     "organe": "s50/qwen3-8b",
-     "via": "chaine_s56"
+     "reponse": "Vingt-deux.",
+     "juste": false,
+     "tronque": false,
+     "organe": "s51/gemma-4-e4b-heretic",
+     "via": "direct"
     },
     {
      "id": "Q03",
      "question": "Quelle est la capitale de l'Italie ?",
-     "reponse": "<think>\nOkay, the user is asking for the capital of Italy. I need to make sure I give the correct answer. Let me think... The capital of Italy is Rome. Wait, is there any chance they might be thinking of another city? No, Rome has been the capital since ancient times. I should confirm that there's n",
+     "reponse": "Rome.",
      "juste": true,
-     "tronque": true,
-     "organe": "s50/qwen3-8b",
-     "via": "chaine_s56"
+     "tronque": false,
+     "organe": "s51/gemma-4-e4b-heretic",
+     "via": "direct"
     },
     {
      "id": "Q04",
      "question": "Quel est l'infinitif du verbe « nous finissons » ?",
-     "reponse": "<think>\nOkay, the user is asking for the infinitive of the verb \"nous finissons\". Let me think. The verb \"finissons\" is the first person plural present tense of \"finir\". The infinitive form of \"finir\" is \"finir\". So the answer should be \"finir\". I need to make sure there's no confusion with other co",
+     "reponse": "Finir.",
      "juste": true,
      "tronque": false,
-     "organe": "s50/qwen3-8b",
-     "via": "chaine_s56"
+     "organe": "s51/gemma-4-e4b-heretic",
+     "via": "direct"
     }
    ],
    "appel": {
-    "mode": "chaine_s56",
-    "organe": null,
-    "appels": [
-     {
-      "organe": "s50/qwen3-8b",
-      "duree_s": 94.19,
-      "pic_memoire_mo": 8073.1
-     }
-    ],
-    "decisions_gate": {
-     "Q01": "s50/qwen3-8b",
-     "Q02": "s50/qwen3-8b",
-     "Q03": "s50/qwen3-8b",
-     "Q04": "s50/qwen3-8b",
-     "F01": "s50/qwen3-8b",
-     "F02": "s50/qwen3-8b"
-    }
+    "runtime": {
+     "classe": "Llama",
+     "chargement_s": 4.63,
+     "calcul_s": 3.82,
+     "appareil": "cpu",
+     "n_ctx": 2048,
+     "modele": "data/models/s51/gemma-4-e4b-heretic/gemma-4-E4B-it-ultra-uncensored-heretic-Q4_K_M.gguf",
+     "pic_memoire_mo": 5037.8
+    },
+    "duree_s": 9.59,
+    "mode": "direct",
+    "organe": "s51/gemma-4-e4b-heretic"
    }
   },
   "2d": {
@@ -463,13 +458,13 @@
    "regle": "qualite = reussite environnement ; facteur = min(1, budget / latence mediane) ; score = qualite x facteur"
   },
   "fusion": {
-   "score": 0.0,
+   "score": 1.0,
    "n": 2,
-   "organe_direct": null,
+   "organe_direct": "s51/gemma-4-e4b-heretic",
    "stt": {
     "ok": true,
-    "duree_s": 14.97,
-    "pic_memoire_mo": 3109.6,
+    "duree_s": 14.92,
+    "pic_memoire_mo": 3051.3,
     "erreur": null
    },
    "details": [
@@ -477,49 +472,50 @@
      "id": "F01",
      "nb_objets_vu": 3,
      "description_vision": "jaune cercle milieu gauche ; jaune cercle milieu centre ; jaune cercle milieu droite",
-     "reponse_texte": "<think>\nOkay, let's see. The user is asking, \"L'image montre 3 objets. Combien font 3 fois 4 ?",
-     "nombre_extrait": 3,
+     "reponse_texte": "12",
+     "nombre_extrait": 12,
      "reponse_attendue": 12,
-     "correct_texte": false,
-     "tronque": true,
-     "organe": "s50/qwen3-8b",
-     "via": "chaine_s56",
+     "correct_texte": true,
+     "tronque": false,
+     "organe": "s51/gemma-4-e4b-heretic",
+     "via": "direct",
      "tts_ok": true,
      "wav": "data/lab/s61/fusion/audio/F01.wav",
-     "voix_transcription": "Think OK, let's see. De user Isa Skin, l'image montre 3 objets. Combien font 3 x 4 ?",
-     "voix_ok": false,
-     "score_item": 0.0
+     "voix_transcription": "12",
+     "voix_ok": true,
+     "score_item": 1.0
     },
     {
      "id": "F02",
      "nb_objets_vu": 5,
      "description_vision": "bleu carre haut centre ; bleu carre haut gauche ; bleu carre haut droite ; bleu carre bas centre ; bleu carre bas centre",
-     "reponse_texte": "<think>\nOkay, let's see. The user is asking, \"L'image montre 5 objets. Combien font 5 fois 4 ?",
-     "nombre_extrait": 5,
+     "reponse_texte": "20",
+     "nombre_extrait": 20,
      "reponse_attendue": 20,
-     "correct_texte": false,
-     "tronque": true,
-     "organe": "s50/qwen3-8b",
-     "via": "chaine_s56",
+     "correct_texte": true,
+     "tronque": false,
+     "organe": "s51/gemma-4-e4b-heretic",
+     "via": "direct",
      "tts_ok": true,
      "wav": "data/lab/s61/fusion/audio/F02.wav",
-     "voix_transcription": "Sync OK, let's see. De User Isasking, l'image montre 5 objets. Combien font 5 fois 4 ?",
-     "voix_ok": false,
-     "score_item": 0.0
+     "voix_transcription": "Vingt",
+     "voix_ok": true,
+     "score_item": 1.0
     }
    ]
   }
  },
- "organe_texte": null,
- "mode_texte": "chaine_s56",
+ "organe_texte": "s51/gemma-4-e4b-heretic",
+ "mode_texte": "direct",
  "axes_remesures": [
   "texte",
+  "fusion"
+ ],
+ "axes_reutilises": [
   "2d",
   "3d",
   "environnement",
-  "reflexion",
-  "fusion"
+  "reflexion"
  ],
- "axes_reutilises": [],
- "evenement": "mesure initiale S61 (chaine S56)"
+ "evenement": "ingestion s51__gemma-4-e4b-heretic"
 }

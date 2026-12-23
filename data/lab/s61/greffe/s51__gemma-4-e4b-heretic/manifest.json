@@ -1,0 +1,78 @@
+{
+ "schema": "numenia.s48.organ/1",
+ "session_greffe": "S61",
+ "name": "s51__gemma-4-e4b-heretic",
+ "zone": "langage.texte",
+ "role": "organe",
+ "version": "s51/gemma-4-e4b-heretic",
+ "revision": "s51/gemma-4-e4b-heretic",
+ "source": "s51/gemma-4-e4b-heretic",
+ "license": {
+  "spdx": "apache-2.0",
+  "source": "carte Hugging Face (S51)",
+  "greffe_autorisee": true
+ },
+ "downloaded_at": "2026-12-23T17:49:16+00:00",
+ "files": [
+  {
+   "name": "data/models/s51/gemma-4-e4b-heretic/gemma-4-E4B-it-mmproj-BF16.gguf",
+   "bytes": 991552000,
+   "sha256": "ffa64aebf7144bbadd5a1e143b77794d88e76a81cc0168d91de0770eb49e88e0"
+  },
+  {
+   "name": "data/models/s51/gemma-4-e4b-heretic/gemma-4-E4B-it-ultra-uncensored-heretic-Q4_K_M.gguf",
+   "bytes": 5335289696,
+   "sha256": "f9dbbe3bdf396f65aec4e801516a1b868a510d96225417a8aa06763e3c5b97dc"
+  },
+  {
+   "name": "data/models/s51/gemma-4-e4b-heretic/README.md",
+   "bytes": 32749,
+   "sha256": "2a64a2cbb0f2472d5e8597d8af51c9fbecdbb5009b9b0163d218c13ca93aa6e0"
+  }
+ ],
+ "weights_bytes": 0,
+ "install_bytes": 6326874445,
+ "parameters": 7996157674,
+ "law9": {
+  "label": "organe-s51__gemma-4-e4b-heretic-aa250c79",
+  "code": 20,
+  "coverage": 1.0,
+  "tensors": 1411,
+  "source": "external-declared"
+ },
+ "interface": {
+  "input": "texte",
+  "input_types": [
+   "texte/1"
+  ],
+  "output": "texte",
+  "output_types": [
+   "texte/1"
+  ],
+  "never_writes": [
+   "core",
+   "matter",
+   "motors"
+  ]
+ },
+ "limits": [
+  "poids servis figes, aucun entrainement",
+  "lecture locale hors ligne uniquement",
+  "une capacite declaree par organe"
+ ],
+ "capacite": "texte.generer",
+ "gates": {
+  "declaree": {
+   "ok": true,
+   "preuve": "manifeste S48 + loi 9 code 20 + hashes des fichiers verifies"
+  },
+  "isolee": {
+   "ok": true,
+   "preuve": "appel en sous-processus isole, coeur S40 inchange, aucune ecriture"
+  },
+  "ablatable": {
+   "ok": true,
+   "preuve": "retrait de l'organe de la carte active ; repli = chaine S56 (gate) ou service retire proprement"
+  }
+ }
+}
