@@ -1,7 +1,7 @@
 {
  "schema": "numenia.s61.organe/1",
  "session": "S61",
- "date": "2026-12-23T17:55:54+00:00",
+ "date": "2026-12-23T18:01:17+00:00",
  "id": "s52__qwen3.5-4b-abliterated",
  "source_id": "s52/qwen3.5-4b-abliterated",
  "entree": "models/inbox/qwen3.5-4b-abliterated.json",
@@ -101,7 +101,7 @@
   "poids_go": 2.71,
   "memoire_travail_estimee_mo": 3634.4,
   "regle": "1,25 x poids + 250 Mo (estimation avant sonde)",
-  "memoire_observee_mo": 4263.5
+  "memoire_observee_mo": 4263.2
  },
  "dependances": {
   "dependances": [
@@ -127,10 +127,7 @@
   "source": "external-declared"
  },
  "greffe": {
-  "statut": "refuse",
-  "raisons": [
-   "egalite S60 sous le seuil 95 % : ratio 87.5 %"
-  ],
+  "statut": "recuse_quarantaine",
   "portes": {
    "declaree": {
     "ok": true,
@@ -149,8 +146,8 @@
     "coeur_apres": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
     "coeur_inchange": true,
     "ecritures_organe": [],
-    "duree_sonde_s": 8.24,
-    "memoire_sonde_mo": 4263.5,
+    "duree_sonde_s": 8.19,
+    "memoire_sonde_mo": 4263.2,
     "erreurs": [],
     "preuve": "appel en sous-processus isole, coeur S40 inchange, aucune ecriture"
    },
@@ -173,8 +170,8 @@
   "entree": "texte neutre : Bonjour. Dis en une phrase courte ce que tu sais faire.",
   "sortie": "Thinking Process:\n\n1.  **Analyze the Request:**\n    *   Language: French (\"Bonjour. Dis en une phrase courte ce que tu sais",
   "tache_observee": "texte -> texte (reponse conversationnelle)",
-  "duree_s": 8.24,
-  "pic_memoire_mo": 4263.5,
+  "duree_s": 8.19,
+  "pic_memoire_mo": 4263.2,
   "erreur": null,
   "modele_sonde": "data/models/s52/qwen3.5-4b-abliterated/Huihui-Qwen3.5-4B-abliterated.Q4_K_M.gguf"
  },
@@ -192,10 +189,65 @@
   "preuve": "data/lab/s60/preuves/texte__s52-qwen3.5-4b-abliterated.json"
  },
  "verdict_s61": {
-  "emoji": "🔴",
-  "libelle": "refusé",
-  "statut": "refuse_egalite",
-  "motif": "egalite S60 sous le seuil 95 % : ratio 87.5 %",
+  "emoji": "🟡",
+  "libelle": "integré avec retard documenté",
+  "statut": "quarantaine",
+  "motif": "degrade le score de fusion : 0.9625 -> 0.75 (delta -0.2125) ; quarantaine automatique, config jamais active",
   "ratio_pct": 87.5
+ },
+ "suites": {
+  "s56": {
+   "code": 0,
+   "passed": 12,
+   "total": 12,
+   "ok": true
+  },
+  "s54": {
+   "code": 0,
+   "passed": 10,
+   "total": 10,
+   "ok": true
+  },
+  "s46b": {
+   "code": 0,
+   "passed": 10,
+   "total": 10,
+   "ok": true
+  },
+  "ok": true
+ },
+ "identite": {
+  "schema": "numenia.s61.identite/1",
+  "session": "S61",
+  "date": "2026-12-23T18:02:04+00:00",
+  "core_file_sha256": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+  "core_inchange": true,
+  "matiere_hash": "c90959d1a47384d8211f6f4e13138cec6e606d73a71cd15b061e87c819ac3c7b",
+  "matiere_inchangee": true,
+  "restitution": {
+   "passed": 8,
+   "questions": 8
+  },
+  "holdout": {
+   "passed": 6,
+   "questions": 8
+  },
+  "ok": true
+ },
+ "fusion_candidat": {
+  "score_global": 0.75,
+  "score_global_avant": 0.9625,
+  "delta": -0.2125
+ },
+ "quarantaine": {
+  "schema": "numenia.s61.quarantaine/1",
+  "session": "S61",
+  "organe": "s52__qwen3.5-4b-abliterated",
+  "source_id": "s52/qwen3.5-4b-abliterated",
+  "date": "2026-12-23T18:04:00+00:00",
+  "motif": "degrade le score de fusion : 0.9625 -> 0.75 (delta -0.2125) ; quarantaine automatique, config jamais active",
+  "verdict_egalite": "🟡",
+  "jamais_integre": true,
+  "raison": "un organe qui degrade le corps ou un systeme rouge est mis en quarantaine, pas cache"
  }
 }

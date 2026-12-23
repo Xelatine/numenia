@@ -6,7 +6,7 @@
 - **Modalites** : texte → texte
 - **Capacite / tache probable** : `texte.generer` — generation de texte (questions, reponses, calculs)
 - **Licence** : apache-2.0 (carte Hugging Face (S52)) · non commerciale=False · greffe autorisee=True
-- **Budget memoire** : 3634.4 Mo estimes · 4263.5 Mo observes a la sonde
+- **Budget memoire** : 3634.4 Mo estimes · 4263.2 Mo observes a la sonde
 - **Dependances** : llama_cpp (runtime python local) (disponible)
 - **Loi 9** : organe-s52__qwen3.5-4b-abliterated-5035021b (code 20, couverture 1.0, 426 tenseurs lus)
 
@@ -17,7 +17,7 @@
 
 1.  **Analyze the Request:**
     *   Language: French ("Bonjour. Dis en une phrase courte ce que tu sais
-- Duree : 8.24 s
+- Duree : 8.19 s
 - Tache observee : texte -> texte (reponse conversationnelle)
 
 ## Limites
@@ -27,7 +27,7 @@
 
 ## Verdict S61
 
-- **Verdict** : 🔴 refusé
-- **Statut** : refuse_egalite
-- **Motif** : egalite S60 sous le seuil 95 % : ratio 87.5 %
+- **Verdict** : 🟡 integré avec retard documenté
+- **Statut** : quarantaine
+- **Motif** : degrade le score de fusion : 0.9625 -> 0.75 (delta -0.2125) ; quarantaine automatique, config jamais active
 - **Egalite S60** : ratio 87.5 % (seuil 95 %)
