@@ -1,0 +1,155 @@
+{
+ "schema": "numenia.s61.organe/1",
+ "session": "S61",
+ "date": "2026-12-23T17:51:00+00:00",
+ "id": "s50__gr00t-n1.6-3b",
+ "source_id": "s50/gr00t-n1.6-3b",
+ "entree": "models/inbox/gr00t-n1.6-3b.json",
+ "manifeste": "models/inbox/gr00t-n1.6-3b.json",
+ "manifeste_sha256": "f02c02b128d90c09c62b9b28a289e96e5dca553766dc42d1d12ef7e77aeab165",
+ "dossier": "data/models/s50/gr00t-n1.6-3b",
+ "empreinte_poids": "2db5cafb28a5ac93e623951d096692e2d9b5a2c6a45666d766c9b0848ecfde6f",
+ "role_catalogue": "ENSEIGNANT",
+ "domaine_declare": "embodied",
+ "licence": {
+  "declaree": "nvidia-oneway-noncommercial-2022",
+  "source": "LICENSE du depot (S50)",
+  "non_commerciale": true,
+  "permissive": false,
+  "extraits": [
+   {
+    "fichier": "LICENSE",
+    "motif": "non[- ]?commercial"
+   },
+   {
+    "fichier": "README.md",
+    "motif": "non[- ]?commercial"
+   },
+   {
+    "fichier": "README.md",
+    "motif": "noncommercial"
+   }
+  ],
+  "greffe_autorisee": false,
+  "regle": "licence non commerciale ou inconnue = refus de greffe publie"
+ },
+ "anatomie": {
+  "formats": [
+   "safetensors"
+  ],
+  "poids_octets": 6573374552,
+  "params": 3286608832,
+  "quants": {
+   "BF16": 1106
+  },
+  "quantifiable": "convertible GGUF/quantification possible (outil externe non installe, non fait ici)",
+  "architecture": "Gr00tN1d6",
+  "famille": "VLA (VLM + DiT d'actions)",
+  "configs": [
+   {
+    "path": "config.json",
+    "model_type": "Gr00tN1d6",
+    "class_name": [
+     "Gr00tN1d6"
+    ],
+    "layers": 32,
+    "hidden": 1024,
+    "heads": 32,
+    "vocab": null,
+    "context": 1024
+   }
+  ],
+  "tokenizer": {},
+  "meta_extraite": {},
+  "tenseurs_lus": 899,
+  "erreurs_lecture": []
+ },
+ "architecture_detectee": {
+  "famille": "VLA (VLM + DiT d'actions)",
+  "architecture": "Gr00tN1d6",
+  "formats": [
+   "safetensors"
+  ],
+  "parametres": 3286608832,
+  "quantification": "convertible GGUF/quantification possible (outil externe non installe, non fait ici)",
+  "taille_octets": 6573374552,
+  "taille_go": 6.57,
+  "couches": 32
+ },
+ "modalites": {
+  "entree": [
+   "image",
+   "texte"
+  ],
+  "sortie": [
+   "texte"
+  ]
+ },
+ "capacite": "vlm.decrire",
+ "tache_probable": "description d'image par modele vision-langage",
+ "tache_estimee_par": "anatomie + sonde",
+ "budget_memoire": {
+  "poids_go": 6.57,
+  "memoire_travail_estimee_mo": 8466.7,
+  "regle": "1,25 x poids + 250 Mo (estimation avant sonde)"
+ },
+ "dependances": {
+  "dependances": [
+   {
+    "nom": "transformers + torch (venv)",
+    "disponible": true
+   },
+   {
+    "nom": "projecteur multimodal llama_cpp (non supporte par le runtime local)",
+    "disponible": false
+   },
+   {
+    "nom": "runtime LeRobot (non installe)",
+    "disponible": false
+   }
+  ],
+  "toutes_disponibles": false
+ },
+ "fichiers": [
+  {
+   "path": "data/models/s50/gr00t-n1.6-3b/model-00001-of-00002.safetensors",
+   "bytes": 4991091456,
+   "sha256": "9710d31d331b79cfa229fd23605ba9ad47e207cb0f4c7722fe0bacdc666c8326"
+  },
+  {
+   "path": "data/models/s50/gr00t-n1.6-3b/model-00002-of-00002.safetensors",
+   "bytes": 1582283096,
+   "sha256": "eb79bbd7893068897cda18c86ed91064e92e20e356dea97bc398bf9c8bf2fa35"
+  },
+  {
+   "path": "data/models/s50/gr00t-n1.6-3b/config.json",
+   "bytes": 1818,
+   "sha256": "f2702d11bbde7ebf250b81f28bbef606bf1aa2acdb5ce4f5304a2a29054c3c7b"
+  }
+ ],
+ "law9": {
+  "label": "organe-s50__gr00t-n1.6-3b-2db5cafb",
+  "code": 20,
+  "coverage": 1.0,
+  "tensors": 899,
+  "source": "external-declared"
+ },
+ "greffe": {
+  "statut": "refuse",
+  "raisons": [
+   "licence non commerciale detectee : nvidia-oneway-noncommercial-2022"
+  ],
+  "portes": null
+ },
+ "sonde": {
+  "executee": false,
+  "raison": "aucun runtime local executable pour la capacite vlm.decrire (formats safetensors)"
+ },
+ "verdict_s61": {
+  "emoji": "🔴",
+  "libelle": "refusé",
+  "statut": "refuse_licence",
+  "motif": "licence non commerciale detectee : nvidia-oneway-noncommercial-2022",
+  "ratio_pct": null
+ }
+}
