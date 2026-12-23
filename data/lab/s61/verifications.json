@@ -1,0 +1,315 @@
+{
+ "schema": "numenia.s61.verifications/1",
+ "session": "S61",
+ "date": "2026-12-23T18:09:31+00:00",
+ "ok": true,
+ "checks": {
+  "suites_s56_12_12": true,
+  "suite_s54_10_10": true,
+  "suite_s46b_10_10": true,
+  "identite_8_8": true,
+  "loi9_tous_etiquetes": true,
+  "sceaux_inchanges": true,
+  "memoire_et_graphe_inchanges": true,
+  "coeur_et_matiere_inchanges": true,
+  "api_securisee": true,
+  "app_quatre_ecrans": true,
+  "hors_ligne": true,
+  "commits_s61": true,
+  "fusion_six_axes_et_progression": true,
+  "quarantaine_publiee": true,
+  "configs_et_tunnel": true,
+  "parametrage_complet": true
+ },
+ "suites": {
+  "s56": {
+   "code": 0,
+   "passed": 12,
+   "total": 12,
+   "ok": true
+  },
+  "s54": {
+   "code": 0,
+   "passed": 10,
+   "total": 10,
+   "ok": true
+  },
+  "s46b": {
+   "code": 0,
+   "passed": 10,
+   "total": 10,
+   "ok": true
+  },
+  "ok": true
+ },
+ "identite": {
+  "schema": "numenia.s61.identite/1",
+  "session": "S61",
+  "date": "2026-12-23T18:09:29+00:00",
+  "core_file_sha256": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+  "core_inchange": true,
+  "matiere_hash": "c90959d1a47384d8211f6f4e13138cec6e606d73a71cd15b061e87c819ac3c7b",
+  "matiere_inchangee": true,
+  "restitution": {
+   "passed": 8,
+   "questions": 8
+  },
+  "holdout": {
+   "passed": 6,
+   "questions": 8
+  },
+  "ok": true
+ },
+ "loi9": {
+  "ok": true,
+  "n_evenements": 16,
+  "n_etiquetes": 16,
+  "taux_etiquetage": 1.0,
+  "tous_etiquetes": true,
+  "journal": "data/lab/s61/journal.jsonl",
+  "journal_copie": "data/lab/s61/loi9.jsonl"
+ },
+ "sceaux": {
+  "ok": true,
+  "banque_v3": {
+   "sha256_fichier": "668c6766c7d185da04d8904bc66e08de98c46f1f26c64b550e6f445eba150b19",
+   "sha256_scelle": "668c6766c7d185da04d8904bc66e08de98c46f1f26c64b550e6f445eba150b19",
+   "scelle_le": "2026-12-23T17:29:35+00:00",
+   "n_assets": 19,
+   "inchangee": true
+  },
+  "numenia_act": {
+   "sha256": "5366c8a6bbdd83a7539e6f169942994d328a6974eb4749a8bad3c6804d8b2731",
+   "sha256_scelle": "5366c8a6bbdd83a7539e6f169942994d328a6974eb4749a8bad3c6804d8b2731",
+   "scelle_le": "2026-12-23T17:32:08+00:00",
+   "inchange": true
+  },
+  "jeu_min_texte": {
+   "present": false,
+   "sha256": null
+  }
+ },
+ "memoire_et_graphe": {
+  "ok": true,
+  "warm_sha256": "f2af0ab359e4bebb3edc0991afd436ce28561b6a852d1486dcf885995e278c0e",
+  "warm_attendu": "f2af0ab359e4bebb3edc0991afd436ce28561b6a852d1486dcf885995e278c0e",
+  "dialogues_sha256": "4ede7a987292e979e418f9534cbabebbb03b45d2995d10bb8a0141f0b36361ee",
+  "dialogues_attendu": "4ede7a987292e979e418f9534cbabebbb03b45d2995d10bb8a0141f0b36361ee",
+  "memoire_coeur": {
+   "passed": 17,
+   "n_checks": 17
+  }
+ },
+ "coeur_et_matiere": {
+  "ok": true,
+  "core_sha256": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+  "core_attendu": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+  "matiere_hash": "c90959d1a47384d8211f6f4e13138cec6e606d73a71cd15b061e87c819ac3c7b",
+  "matiere_attendue": "c90959d1a47384d8211f6f4e13138cec6e606d73a71cd15b061e87c819ac3c7b"
+ },
+ "api": {
+  "ok": true,
+  "sans_jeton": {
+   "GET /organes": 401,
+   "GET /fusion": 401,
+   "GET /journal": 401,
+   "POST /ia": 401,
+   "POST /objectifs": 401,
+   "POST /entrees": 401,
+   "POST /sorties": 401,
+   "GET /inconnue": 401
+  },
+  "avec_jeton": {
+   "GET /organes": 200,
+   "GET /fusion": 200,
+   "GET /journal": 200,
+   "POST /ia chemin vide": 400,
+   "POST /objectifs incomplet": 400,
+   "POST /entrees invalide": 400,
+   "POST /sorties invalide": 400,
+   "GET /inconnue": 404,
+   "GET /organes avec Origin": 403
+  },
+  "access_control_allow_origin": null,
+  "regle": "jeton local obligatoire partout (401), CORS ferme (Origin refuse 403, aucun en-tete ACAO)"
+ },
+ "app": {
+  "ok": true,
+  "pages": {
+   "/organes": {
+    "code": 200,
+    "octets": 8618,
+    "contient_mot": true,
+    "style_phosphore": true,
+    "boutons": true
+   },
+   "/objectifs": {
+    "code": 200,
+    "octets": 5208,
+    "contient_mot": true,
+    "style_phosphore": true,
+    "boutons": true
+   },
+   "/fusion": {
+    "code": 200,
+    "octets": 4029,
+    "contient_mot": true,
+    "style_phosphore": true,
+    "boutons": true
+   },
+   "/journal": {
+    "code": 200,
+    "octets": 6424,
+    "contient_mot": true,
+    "style_phosphore": true,
+    "boutons": true
+   }
+  },
+  "terminal_octets": {
+   "organes": 2030,
+   "objectifs": 1432,
+   "fusion": 1467,
+   "journal": 3553
+  },
+  "style": "vert phosphore local (#020a04 / #39ff14)"
+ },
+ "hors_ligne": {
+  "ok": true,
+  "scripts_analyses": [
+   "s61_common.py",
+   "s61_sceller.py",
+   "s61_dissect.py",
+   "s61_traduction.py",
+   "s61_config.py",
+   "s61_greffe.py",
+   "s61_fusion_bench.py",
+   "s61_planificateur.py",
+   "numenia_loop.py",
+   "numenia_api.py",
+   "numenia_app.py",
+   "s61_verifs.py",
+   "s61_rapport.py"
+  ],
+  "motifs_reseau": []
+ },
+ "commits": {
+  "ok": true,
+  "commits_s61": [
+   "S61 boucle : ingestion s52__qwen3.5-4b-abliterated — 🟡 quarantaine",
+   "S61 boucle : ingestion s52__qwen3.5-4b-abliterated — 🟡 quarantaine",
+   "S61 boucle : ingestion s50__qwen3-8b — 🟡 quarantaine",
+   "S61 boucle : ingestion s52__qwen3.5-4b-abliterated — 🔴 refuse_egalite",
+   "S61 boucle : ingestion s50__qwen3-8b — 🔴 refuse_egalite",
+   "S61 boucle : ingestion s50__kokoro-82m — 🔴 refuse_non_executable",
+   "S61 boucle : ingestion s50__gr00t-n1.6-3b — 🔴 refuse_licence",
+   "S61 boucle : ingestion s51__gemma-4-e4b-heretic — 🟢 integre",
+   "S61 partie C : banque v3 scellee et benchmark de fusion initial (six axes)",
+   "S61 partie A : agent dissecteur, traduction multi-styles, configs et tunnel S48"
+  ],
+  "n_commits_s61": 10,
+  "fichiers_interdits": [],
+  "suites_gate_memoire_inchanges": true,
+  "origin_main": "d53b8bd",
+  "origin_attendu": "d53b8bd",
+  "push": false
+ },
+ "fusion": {
+  "score_global": 0.9625,
+  "axes": {
+   "texte": 0.75,
+   "2d": 1.0,
+   "3d": 1.0,
+   "environnement": 1.0,
+   "reflexion": 1.0,
+   "fusion": 1.0
+  },
+  "mode_texte": "direct",
+  "organe_texte": "s51/gemma-4-e4b-heretic",
+  "points_historique": 4,
+  "organe_actif": "s51__gemma-4-e4b-heretic"
+ },
+ "verdicts": [
+  {
+   "date": "2026-12-23T17:49:07+00:00",
+   "empreinte": "ec84f6d9da47d5f2e7b47ee811d146c8d697aae2f113b04cdd63765d97edbe55",
+   "entree": "models/inbox/gemma-4-e4b-heretic.json",
+   "id": "s51__gemma-4-e4b-heretic",
+   "source_id": "s51/gemma-4-e4b-heretic",
+   "verdict": "🟢 integré",
+   "emoji": "🟢",
+   "statut": "integre",
+   "ratio_pct": 100.0,
+   "delta_fusion": 0.2125,
+   "score_fusion": 0.9625,
+   "commit": "dd5ddd2"
+  },
+  {
+   "date": "2026-12-23T17:50:41+00:00",
+   "empreinte": "e99b7af57cb0ba75fb27feda34c27fab570a9aac3aa9de66934d9954fddc45ab",
+   "entree": "models/inbox/gr00t-n1.6-3b.json",
+   "id": "s50__gr00t-n1.6-3b",
+   "source_id": "s50/gr00t-n1.6-3b",
+   "verdict": "🔴 refusé",
+   "emoji": "🔴",
+   "statut": "refuse_licence",
+   "motif": "licence non commerciale detectee : nvidia-oneway-noncommercial-2022",
+   "commit": "84c1294"
+  },
+  {
+   "date": "2026-12-23T17:51:01+00:00",
+   "empreinte": "918676c8c4ccbb0db7f85b7a272c3d428306b039d69cddbfd95e0b57cf4d6ac7",
+   "entree": "models/inbox/kokoro-82m.json",
+   "id": "s50__kokoro-82m",
+   "source_id": "s50/kokoro-82m",
+   "verdict": "🔴 refusé",
+   "emoji": "🔴",
+   "statut": "refuse_non_executable",
+   "motif": "aucune greffe sans tunnel complet : appel isole impossible (aucun runtime local executable pour la capacite audio.synthese (formats pt, pth))",
+   "commit": "03d5049"
+  },
+  {
+   "date": "2026-12-23T17:58:07+00:00",
+   "empreinte": "85bdf16472783801ff96635e5bae184b474c477179573851627caa148ecb71d0",
+   "entree": "models/inbox/qwen3-8b.json",
+   "id": "s50__qwen3-8b",
+   "source_id": "s50/qwen3-8b",
+   "verdict": "🟡 quarantaine",
+   "emoji": "🟡",
+   "statut": "quarantaine",
+   "motif": "degrade le score de fusion : 0.9625 -> 0.75 (delta -0.2125) ; quarantaine automatique, config jamais active",
+   "ratio_pct": 87.5,
+   "delta_fusion": -0.2125,
+   "commit": "06830a6"
+  },
+  {
+   "date": "2026-12-23T18:01:18+00:00",
+   "empreinte": "351f896a5b40e2910a78248e7a43b00eddc258a1d8b9230b5ea4b830d521df51",
+   "entree": "models/inbox/qwen3.5-4b-abliterated.json",
+   "id": "s52__qwen3.5-4b-abliterated",
+   "source_id": "s52/qwen3.5-4b-abliterated",
+   "verdict": "🟡 quarantaine",
+   "emoji": "🟡",
+   "statut": "quarantaine",
+   "motif": "degrade le score de fusion : 0.9625 -> 0.75 (delta -0.2125) ; quarantaine automatique, config jamais active",
+   "ratio_pct": 87.5,
+   "delta_fusion": -0.2125,
+   "commit": "fe1a65c"
+  }
+ ],
+ "quarantaine": [
+  {
+   "organe": "s50__qwen3-8b",
+   "date": "2026-12-23T18:01:08+00:00",
+   "motif": "degrade le score de fusion : 0.9625 -> 0.75 (delta -0.2125) ; quarantaine automatique, config jamais active",
+   "verdict_egalite": "🟡",
+   "note": "models/quarantaine/s50__qwen3-8b.json"
+  },
+  {
+   "organe": "s52__qwen3.5-4b-abliterated",
+   "date": "2026-12-23T18:04:09+00:00",
+   "motif": "degrade le score de fusion : 0.9625 -> 0.75 (delta -0.2125) ; quarantaine automatique, config jamais active",
+   "verdict_egalite": "🟡",
+   "note": "models/quarantaine/s52__qwen3.5-4b-abliterated.json"
+  }
+ ]
+}
