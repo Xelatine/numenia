@@ -149,6 +149,7 @@ def main() -> int:
     chaine = load_json(LAB / "chaine.json", {}) or {}
     res = load_json(LAB / "resultats.json", {}) or {}
     seal = load_json(LAB / "scellement.json", {}) or {}
+    erratum = load_json(LAB / "erratum.json", {}) or {}
     mem_c = load_json(ROOT / "data/lab/s56/memoire_coeur/resultats.json", {}) or {}
     warm_sha = sha256_file(WARM) if WARM.exists() else None
     dial_sha = sha256_file(DIALOGUES) if DIALOGUES.exists() else None
@@ -235,6 +236,30 @@ def main() -> int:
             elif isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr in ("train", "backward"):
                 motifs_interdits.append({"script": p.name, "motif": node.func.attr + "()"})
 
+    # erratum : jeux scelles inchanges, preuve brute inchangee, deux constats publies
+    err_texte = erratum.get("texte") or {}
+    err_prof = erratum.get("profondeur") or {}
+    seal_texte = ((seal.get("fichiers_scelles") or {}).get("texte.json") or {}).get("sha256")
+    gem = (((res.get("taches") or {}).get("texte") or {}).get("organes") or {}).get("s51/gemma-4-e4b-heretic") or {}
+    err_ok = bool(
+        erratum.get("schema") == "numenia.s60.erratum/1"
+        and err_texte.get("grille_scellee_inchangee") is True
+        and err_texte.get("texte_sha256") == seal_texte
+        and len(err_texte.get("corrections") or []) == 1
+        and ((err_texte.get("corrections") or [{}])[0].get("organe") == "s51/gemma-4-e4b-heretic")
+        and len(err_texte.get("organes") or {}) == 12
+        and gem.get("score") == 0.875
+        and err_prof.get("absrel_litteral_gt_brut") is not None
+        and err_prof.get("absrel_convention_s48") is not None
+    )
+    ext_poids = (".gguf", ".safetensors", ".bin", ".onnx", ".pt", ".pth", ".ckpt")
+    n_fichiers_poids = sum(
+        1
+        for m in ver_poids.get("modeles", [])
+        for nom in (m.get("sha256") or {})
+        if str(nom).lower().endswith(ext_poids)
+    )
+
     checks = {
         "suites_existantes": {
             "s56": {"ok": suites["s56"]["ok"], "resume": f"{suites['s56']['passed']}/{suites['s56']['total']}"},
@@ -276,7 +301,16 @@ def main() -> int:
             "ok": bool(ver_poids.get("tous_ok")),
             "n_modeles": len(ver_poids.get("modeles", [])),
             "n_fichiers": sum(m.get("n_fichiers", 0) for m in ver_poids.get("modeles", [])),
+            "n_fichiers_poids": n_fichiers_poids,
             "tous_ok": ver_poids.get("tous_ok"),
+        },
+        "erratum": {
+            "ok": err_ok,
+            "corrections_texte": len(err_texte.get("corrections") or []),
+            "grille_scellee_inchangee": err_texte.get("grille_scellee_inchangee"),
+            "preuve_brute_gemma": gem.get("score"),
+            "profondeur_litteral": err_prof.get("absrel_litteral_gt_brut"),
+            "profondeur_convention_s48": err_prof.get("absrel_convention_s48"),
         },
         "non_fusion": {
             "fusion_poids_systeme": systeme.get("fusion_poids"),
@@ -320,7 +354,7 @@ def main() -> int:
     resume = (
         f"S56 {suites['s56']['passed']}/{suites['s56']['total']} · S54 {suites['s54']['passed']}/{suites['s54']['total']} · "
         f"S46b {suites['s46b']['passed']}/{suites['s46b']['total']} · identité {ident.get('restitution', {}).get('passed')}/8 (holdout {ident.get('holdout', {}).get('passed')}/8) · "
-        f"loi 9 {loi.get('n_etiquetes')}/{loi.get('n_evenements')} · poids {sum(m.get('n_fichiers', 0) for m in ver_poids.get('modeles', []))} fichiers ok · "
+        f"loi 9 {loi.get('n_etiquetes')}/{loi.get('n_evenements')} · poids {sum(m.get('n_fichiers', 0) for m in ver_poids.get('modeles', []))} fichiers de manifeste ok (dont {n_fichiers_poids} fichiers de poids) · erratum T03 + profondeur publiés · "
         f"cœur {core_sha[:12]}… inchangé · mémoire inchangée · {len(commits_s60)} commit(s) S60 sans fichier interdit"
     )
     payload = {

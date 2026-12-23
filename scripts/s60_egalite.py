@@ -49,11 +49,7 @@ RAPPORT_MD = LAB / "rapport.md"
 WORKER = ROOT / "scripts" / "s60_worker.py"
 CORE = ROOT / "data" / "lab" / "s40" / "core" / "checkpoints" / "production.pt"
 CORE_HASH = "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e"
-MATIERE_HASH = "c90959d1a47384d8211f6f4e13138cec6e606d73a71cd15b061e87c819ac3c7b"
-WARM = ROOT / "data" / "lab" / "s43" / "memoire.jsonl"
-WARM_DIGEST = "f2af0ab359e4bebb3edc0991afd436ce28561b6a852d1486dcf885995e278c0e"
-DIALOGUES = ROOT / "data" / "lab" / "s43" / "dialogues.jsonl"
-DIALOGUES_DIGEST = "4ede7a987292e979e418f9534cbabebbb03b45d2995d10bb8a0141f0b36361ee"
+ERRATUM = LAB / "erratum.json"
 AUDIO_SOURCE = ROOT / "archive" / "supprime-2026-12-13" / "avatar" / "static" / "samples" / "01_jf_tebukuro.wav"
 DEPTH_SOURCE = ROOT / "data" / "models" / "s48" / "dataset" / "test"
 GATE_FILE = ROOT / "data" / "lab" / "s56" / "gate" / "gate.json"
@@ -498,16 +494,6 @@ def call_worker(spec: dict, inputs: dict, timeout: int = 1800) -> dict:
     response["duree_processus_s"] = round(time.time() - started, 2)
     response["code_retour"] = process.returncode
     return response
-
-
-def photo_processus() -> dict:
-    """Pic memoire du processus parent (pour memoire du gate)."""
-    return {}
-
-
-# ---------------------------------------------------------------------------
-# Generation d'images scellees
-# ---------------------------------------------------------------------------
 
 
 def _dans_forme(forme: str, x: float, y: float, cx: float, cy: float, p: dict) -> bool:
@@ -1937,6 +1923,21 @@ def chaine() -> int:
 # ---------------------------------------------------------------------------
 
 
+def _erratum() -> dict:
+    return load_json(ERRATUM, {}) or {}
+
+
+def _erratum_texte() -> dict:
+    return (_erratum().get("texte") or {}) if ERRATUM.exists() else {}
+
+
+def _score_texte_retenu(oid: str, score_brut, erratum: dict):
+    info = ((erratum.get("organes") or {}).get(oid) or {})
+    if info.get("score") is not None:
+        return info["score"]
+    return score_brut
+
+
 def charger_tout() -> tuple:
     seal = verifier_scel()
     res = load_json(RESULTATS, {})
@@ -1965,11 +1966,14 @@ def _ligne_competence(cle: str, res: dict, ch: dict) -> dict:
         sens = "haut"
         ens = t.get("enseignant", {})
         org = t.get("organes", {})
+        erratum_t = _erratum_texte()
+        if erratum_t:
+            org = {oid: dict(o, score=_score_texte_retenu(oid, o.get("score"), erratum_t)) for oid, o in org.items()}
         best_id, best_score = _meilleur(org, sens)
         defaut = t.get("defaut", "s50/qwen3-4b")
         def_score = (org.get(defaut) or {}).get("score")
         metrique = t.get("metrique", "")
-        extra = f"{t.get('details', {}).get('n_questions', 8)} questions ouvertes ; grille scellee"
+        extra = f"{t.get('details', {}).get('n_questions', 8)} questions ouvertes ; grille scellee ; enseignant de reference = role ENSEIGNANT apparie par domaine (pas de lien de distillation archive) ; test sature"
     elif cle == "audio":
         t = taches.get("audio", {})
         sens = "bas"
@@ -2056,9 +2060,23 @@ def _organe_detail(cle: str, res: dict) -> list[dict]:
     if cle == "texte":
         t = taches.get("texte", {})
         ens = t.get("enseignant", {})
+        erratum_t = _erratum_texte()
+        e_org = erratum_t.get("organes") or {}
         for oid, o in t.get("organes", {}).items():
-            ratio = ratio_metrique("haut", ens.get("score"), o.get("score"))
-            lignes.append({"organe": oid, "competence": "Texte (savoir)", "enseignant": ens.get("id"), "score_enseignant": ens.get("score"), "score": o.get("score"), "ratio_pct": ratio, "verdict": verdict_pour(ratio), "ok": o.get("ok"), "latence_moyenne_s": o.get("latence_moyenne_s"), "pic_memoire_mo": o.get("pic_memoire_mo"), "secondaire": o.get("secondaire"), "sortie_tronquee": o.get("sortie_tronquee")})
+            info = e_org.get(oid) or {}
+            score_brut = o.get("score")
+            score = info.get("score", score_brut)
+            ratio = ratio_metrique("haut", ens.get("score"), score)
+            n = (erratum_t.get("n_questions") or 8)
+            morceaux = []
+            if info:
+                if info.get("corrections"):
+                    morceaux.append(f"brut {fmt_score(score_brut)} -> corrige {fmt_score(score)} (erratum T03, reponse « Soixante-huit. » non tronquee)")
+                morceaux.append(f"sorties tronquees {info.get('sorties_tronquees')}/{n} ; justes non tronquees {info.get('justes_finales_non_tronquees')}/{n}")
+            note = (erratum_t.get("notes") or {}).get(oid)
+            if note:
+                morceaux.append(note)
+            lignes.append({"organe": oid, "competence": "Texte (savoir)", "enseignant": ens.get("id"), "score_enseignant": ens.get("score"), "score": score, "score_brut": score_brut, "ratio_pct": ratio, "verdict": verdict_pour(ratio), "ok": o.get("ok"), "latence_moyenne_s": o.get("latence_moyenne_s"), "pic_memoire_mo": o.get("pic_memoire_mo"), "secondaire": o.get("secondaire"), "sortie_tronquee": o.get("sortie_tronquee"), "corrections": info.get("corrections", 0), "sorties_tronquees": info.get("sorties_tronquees"), "justes_tronquees": info.get("justes_tronquees"), "justes_non_tronquees": info.get("justes_finales_non_tronquees"), "precision": " ; ".join(morceaux) if morceaux else "—"})
     elif cle == "audio":
         t = taches.get("audio", {})
         ens = t.get("enseignant", {})
@@ -2076,16 +2094,21 @@ def _organe_detail(cle: str, res: dict) -> list[dict]:
         ens = t.get("enseignant", {})
         for oid, o in t.get("organes", {}).items():
             ratio = ratio_metrique("haut", ens.get("score"), o.get("score"))
-            lignes.append({"organe": oid, "competence": "Segmentation", "enseignant": "aucun (non mesurable)", "score_enseignant": None, "score": o.get("score"), "ratio_pct": ratio, "verdict": verdict_pour(ratio), "ok": o.get("ok"), "latence_moyenne_s": o.get("latence_moyenne_s"), "pic_memoire_mo": o.get("pic_memoire_mo"), "secondaire": o.get("secondaire")})
+            lignes.append({"organe": oid, "competence": "Segmentation", "enseignant": "aucun (non mesurable)", "score_enseignant": None, "score": o.get("score"), "ratio_pct": ratio, "verdict": "🔴 n/d" if ratio is None else verdict_pour(ratio), "precision": "non mesurable : aucun enseignant declare", "ok": o.get("ok"), "latence_moyenne_s": o.get("latence_moyenne_s"), "pic_memoire_mo": o.get("pic_memoire_mo"), "secondaire": o.get("secondaire")})
     elif cle == "embedding":
         tt = taches.get("embedding_texte", {})
         for oid, o in tt.get("organes", {}).items():
             ratio = ratio_metrique("haut", None, o.get("score"))
-            lignes.append({"organe": oid, "competence": "Embedding texte", "enseignant": "aucun (non mesurable)", "score_enseignant": None, "score": o.get("score"), "ratio_pct": ratio, "verdict": verdict_pour(ratio), "ok": o.get("ok"), "latence_moyenne_s": o.get("latence_moyenne_s"), "pic_memoire_mo": o.get("pic_memoire_mo"), "secondaire": o.get("secondaire")})
+            lignes.append({"organe": oid, "competence": "Embedding texte", "enseignant": "aucun (non mesurable)", "score_enseignant": None, "score": o.get("score"), "ratio_pct": ratio, "verdict": "🔴 n/d" if ratio is None else verdict_pour(ratio), "precision": "non mesurable : aucun enseignant declare", "ok": o.get("ok"), "latence_moyenne_s": o.get("latence_moyenne_s"), "pic_memoire_mo": o.get("pic_memoire_mo"), "secondaire": o.get("secondaire")})
         ti = taches.get("embedding_image", {})
         for oid, o in ti.get("organes", {}).items():
             ratio = ratio_metrique("haut", None, o.get("score"))
-            lignes.append({"organe": oid, "competence": "Embedding image", "enseignant": "aucun (non mesurable)", "score_enseignant": None, "score": o.get("score"), "ratio_pct": ratio, "verdict": verdict_pour(ratio), "ok": o.get("ok"), "latence_moyenne_s": o.get("latence_moyenne_s"), "pic_memoire_mo": o.get("pic_memoire_mo"), "secondaire": o.get("secondaire")})
+            lignes.append({"organe": oid, "competence": "Embedding image", "enseignant": "aucun (non mesurable)", "score_enseignant": None, "score": o.get("score"), "ratio_pct": ratio, "verdict": "🔴 n/d" if ratio is None else verdict_pour(ratio), "precision": "non mesurable : aucun enseignant declare", "ok": o.get("ok"), "latence_moyenne_s": o.get("latence_moyenne_s"), "pic_memoire_mo": o.get("pic_memoire_mo"), "secondaire": o.get("secondaire")})
+    for l in lignes:
+        if l.get("ratio_pct") is None and l.get("score_enseignant") is None:
+            l["verdict"] = "🔴 n/d"
+            if not l.get("precision"):
+                l["precision"] = "non mesurable : aucun enseignant mesurable"
     return lignes
 
 
@@ -2127,7 +2150,11 @@ def _causes(cle: str, ligne: dict, res: dict, det: list[dict]) -> str:
             f"organe 0,6 Md contre enseignant 1,7 Md ; clips bruit 15/10/5 dB"
         )
     if cle == "profondeur":
-        return "enseignant non executable hors ligne : les 4 ENSEIGNANT vision-3d du catalogue (unidepth-vits14, unidepth-vitb14, mast3r, vggt-1b) ont des configs personnalisees sans model_type / code modele absent, transformers 5.27.1 refuse et aucune installation n'est permise ; organe seul mesure (AbsRel " + fmt_score(ligne["organe"]["score"]) + ") sans reference enseignant"
+        dep = _erratum().get("profondeur") or {}
+        sup = ""
+        if dep:
+            sup = f" ; erratum : le calcul litteral sur le GT brut donnerait AbsRel {dep.get('absrel_litteral_gt_brut')} (correlation {dep.get('correlation_litterale_moyenne')}), la carte DAv2 est une carte de proximite ; valeur retenue AbsRel {fmt_score(ligne['organe']['score'])} en convention S48 (profondeur inverse 1/max(gt,0,2), alignement d'echelle median)"
+        return "enseignant non executable hors ligne : les 4 ENSEIGNANT vision-3d du catalogue (unidepth-vits14, unidepth-vitb14, mast3r, vggt-1b) ont des configs personnalisees sans model_type / code modele absent, transformers 5.27.1 refuse et aucune installation n'est permise ; organe seul mesure (AbsRel " + fmt_score(ligne["organe"]["score"]) + ") sans reference enseignant" + sup
     if cle == "segmentation":
         ref = taches.get("segmentation", {}).get("organes", {}).get("s50/sam2.1-large", {})
         pet = taches.get("segmentation", {}).get("organes", {}).get("s50/sam2.1-small", {})
@@ -2155,12 +2182,25 @@ def construire_egalite(seal: dict, res: dict, ch: dict) -> dict:
         ligne = _ligne_competence(cle, res, ch)
         det = _organe_detail(cle, res)
         ligne["cause"] = _causes(cle, ligne, res, det)
-        ligne["organes_sous_95"] = sum(1 for d in det if d["verdict"] != "🟢")
+        ligne["organes_sous_95"] = sum(1 for d in det if d.get("score_enseignant") is not None and d["verdict"] != "🟢")
         ligne["organes_mesures"] = sum(1 for d in det if d["score"] is not None)
         lignes.append(ligne)
         details.extend(det)
     egales = sum(1 for l in lignes if l["verdict"] == "🟢")
     retard = len(lignes) - egales
+    err = _erratum()
+    texte_err = err.get("texte") or {}
+    prof_err = err.get("profondeur") or {}
+    errata = []
+    if texte_err:
+        n_corr = len(texte_err.get("corrections") or [])
+        errata.append(
+            f"Grille texte T03 : la grille scellee n'acceptait que 68 en chiffres alors que T04 accepte soixante-dix ; {n_corr} reponse(s) correcte(s) en lettres (« Soixante-huit. ») ont ete notees fausses a tort. Grille scellee inchangee ; score corrige sous la regle T03 accepte « soixante[- ]huit » (l'erratum corrige 0,875 -> 1,000 pour s51/gemma-4-e4b-heretic, verdict 🟢, fiche chantier annulee)."
+        )
+    if prof_err:
+        errata.append(
+            f"Profondeur : la definition scellee litterale sur le .npy metrique brut donne AbsRel {prof_err.get('absrel_litteral_gt_brut')} (correlation {prof_err.get('correlation_litterale_moyenne')}, carte inversee) ; la carte DAv2 est une carte de proximite et le juge S48 compare a la profondeur inverse 1/max(gt,0,2) : valeur retenue AbsRel {prof_err.get('absrel_convention_s48')} (convention S48). Les deux valeurs sont publiees, le jeu scelle est inchange."
+        )
     return {
         "schema": "numenia.s60.egalite/1",
         "session": SESSION,
@@ -2177,6 +2217,9 @@ def construire_egalite(seal: dict, res: dict, ch: dict) -> dict:
         "n_competences": len(lignes),
         "n_egales": egales,
         "n_retard": retard,
+        "errata": errata,
+        "erratum_texte": {"regle": texte_err.get("regle"), "corrections": texte_err.get("corrections"), "grille_scellee_inchangee": texte_err.get("grille_scellee_inchangee"), "transparence": texte_err.get("organes"), "notes": texte_err.get("notes")},
+        "erratum_profondeur": prof_err,
         "phrase_finale": f"le tableau de vérité est publié : {egales} compétences égales, {retard} en retard documenté — Numenia fait ce que ses maîtres savaient faire, ou le dit",
     }
 
@@ -2222,14 +2265,22 @@ def _fiches(egal: dict, res: dict, ch: dict) -> list[dict]:
                 action = "S61 : decider de la greffe VLM (qwen3-vl-8b / minicpm-v-4 non executes) ou acter l'absence ; pas de test VLM possible sans organe"
                 cout = "eleve (greffe VLM, 1-3 j)"
                 pistes = "quantification (sans objet) ; pre-traitement (sans objet) ; greffe incomplete (organe et enseignant VLM absents)"
-            fiche = {"cible": f"compétence {l['domaine']}", "cle": cle, "type": "competence", "verdict": l["verdict"], "ratio_pct": l["ratio_pct"], "ecart_pct": l["ecart_pct"], "cause_suspectee": cause_s, "action_proposee": action, "cout_estime": cout, "pistes": pistes, "detail": cause}
+            nd = sorted({d["organe"] for d in egal["details_par_organe"] if d.get("score_enseignant") is None and (d["competence"].startswith(cle.capitalize()) or (cle == "vision_langage" and d["competence"].startswith("Vision")) or (cle == "embedding" and d["competence"].startswith("Embedding")))})
+            detail = cause
+            if nd:
+                detail += " ; organes sans enseignant mesurable (n/d, pas des echecs) : " + ", ".join(nd)
+            fiche = {"cible": f"compétence {l['domaine']}", "cle": cle, "type": "competence", "verdict": l["verdict"], "ratio_pct": l["ratio_pct"], "ecart_pct": l["ecart_pct"], "cause_suspectee": cause_s, "action_proposee": action, "cout_estime": cout, "pistes": pistes, "detail": detail}
             fiches.append(fiche)
     for d in egal["details_par_organe"]:
         if d.get("score_enseignant") is None or d["verdict"] not in ("🟡", "🔴"):
             continue
         if d["competence"].startswith("Texte"):
             sous = f"organe {d['organe']} : {d['ratio_pct']} % de l'enseignant ({fmt_score(d['score'])} contre {fmt_score(d['score_enseignant'])}, ecart {round(100 - d['ratio_pct'], 1)} %)"
-            c2 = "ecart de reponse sur question(s) ou sortie tronquee ; poids Q4_K_M ; ecart de taille avec l'enseignant 14B"
+            if d.get("sorties_tronquees") is not None:
+                sous += f" ; {d['sorties_tronquees']}/8 sorties tronquees dont {d.get('justes_tronquees', 0)} justes tronquees ; justes sur sorties completes {d.get('justes_non_tronquees', 0)}/8"
+            c2 = "ecart de reponse sur question(s) ou sortie tronquee (raisonnement coupe a 128 jetons) ; poids Q4_K_M ; ecart de taille avec l'enseignant 14B"
+            if d["organe"] == "s50/qwen3-8b":
+                c2 += " ; T08 tronquee : raisonnement anglais concluant « eight », hors grille 8/huit"
             a2 = "S61 : verifier le prompt et les sorties tronquees, comparer un poids moins quantifie, puis distillation ciblee"
             k2 = "faible (0,5 j, prompt/quantification) a moyen (2-3 j, distillation ciblee)"
             p2 = "quantification Q4_K_M (tester Q5/Q6) ; pre-traitement prompt unique, max_tokens 128 (raisonnement coupe) ; greffe incomplete (4-9B contre 14B, distillation ciblee)"
@@ -2278,22 +2329,27 @@ def _table_lignes(egal: dict) -> str:
             ch_txt = f"WER {_cell_score(ch['score'], l['sens'])}"
         else:
             ch_txt = _cell_score(ch["score"], l["sens"])
-        cause = (l["cause"] or "—").replace("|", "/")
+        cause = l["cause"] or ""
+        if not cause and l["chaine"].get("degrade") and l["organe"].get("score") and l["chaine"].get("score") is not None:
+            ratio_ch = round(100.0 * l["chaine"]["score"] / l["organe"]["score"], 1)
+            cause = f"organe au seuil ; Numenia complète fait {ratio_ch} % de l'organe seul → gate en cause, chantier gate publié (fiche gate)"
+        cause = (cause or "—").replace("|", "/")
         out.append(f"| **{l['domaine']}** | {ens_txt} | {org_txt} | {ratio_txt} | {ch_txt} | {l['verdict']} | {cause} |")
     return "\n".join(out)
 
 
 def _table_details(egal: dict) -> str:
     out = [
-        "| Organe | Compétence | Enseignant (score) | Organe (score) | Ratio % | Verdict | Écart |",
-        "|---|---|---|---|---|---|---|",
+        "| Organe | Compétence | Enseignant (score) | Organe (score) | Ratio % | Verdict | Écart | Précisions |",
+        "|---|---|---|---|---|---|---|---|",
     ]
     for d in egal["details_par_organe"]:
         ens = f"{d['enseignant']} : {_cell_score(d['score_enseignant'], 'bas' if d['competence'].startswith(('Audio', 'Profondeur')) else 'haut')}" if d["enseignant"] else "aucun"
         score = _cell_score(d["score"], "bas" if d["competence"].startswith(("Audio", "Profondeur")) else "haut")
         ratio = f"{d['ratio_pct']}" if d["ratio_pct"] is not None else "n/d"
         ecart = f"{round(100 - d['ratio_pct'], 1)} %" if (d["ratio_pct"] is not None and d["ratio_pct"] < 95) else ("—" if d["ratio_pct"] is not None else "n/d")
-        out.append(f"| {d['organe']} | {d['competence']} | {ens} | {score} | {ratio} | {d['verdict']} | {ecart} |")
+        precision = (d.get("precision") or "—").replace("|", "/")
+        out.append(f"| {d['organe']} | {d['competence']} | {ens} | {score} | {ratio} | {d['verdict']} | {ecart} | {precision} |")
     return "\n".join(out)
 
 
@@ -2350,6 +2406,57 @@ def _table_chaine(egal: dict, res: dict, ch: dict) -> str:
     return "\n".join(out)
 
 
+def _table_transparence_texte(egal: dict) -> str:
+    texte = (egal.get("erratum_texte") or {})
+    organes = texte.get("transparence") or {}
+    if not organes:
+        return ""
+    ens_score = 1.0
+    for l in egal["lignes"]:
+        if l["cle"] == "texte" and l["enseignant"].get("score") is not None:
+            ens_score = l["enseignant"]["score"]
+    out = [
+        "| Organe | Rôle | Score brut | Corrigé erratum | Sorties tronquées | Justes tronquées | Justes sur sorties complètes | Verdict retenu |",
+        "|---|---|---|---|---|---|---|---|",
+    ]
+    for oid, o in sorted(organes.items(), key=lambda kv: (-kv[1].get("score", 0), kv[0])):
+        ratio = ratio_metrique("haut", ens_score, o.get("score"))
+        verdict = verdict_pour(ratio)
+        corr = f"{o.get('score'):.3f}" if o.get("corrections") else "—"
+        out.append(
+            f"| {oid} | {o.get('role')} | {o.get('score_brut'):.3f} | {corr} | {o.get('sorties_tronquees')}/8 | "
+            f"{o.get('justes_tronquees')} | {o.get('justes_finales_non_tronquees')}/8 | {verdict} |"
+        )
+    return "\n".join(out)
+
+
+def _bloc_errata(egal: dict) -> list[str]:
+    errata = egal.get("errata") or []
+    if not errata:
+        return []
+    out = ["## Errata publiés (jeux scellés inchangés)", ""]
+    for e in errata:
+        out.append(f"- {e}")
+    out.append("- Aucune retouche du jeu : les preuves brutes restent publiées dans `preuves/*.json` ; l'erratum est une lecture documentée dans `erratum.json` (hash de `texte.json` vérifié contre le sceau).")
+    out.append("")
+    trans = _table_transparence_texte(egal)
+    if trans:
+        out += [
+            "### Transparence des sorties texte (troncatures à 128 jetons)",
+            "",
+            trans,
+            "",
+            "Lecture : les 8 questions sont notées sur la sortie complète telle quelle (grille scellée) ; la colonne « justes sur sorties complètes » montre la part du score obtenue sans troncature. Un raisonnement coupé n'est pas une réponse finale : les points obtenus par une sortie tronquée sont publiés comme tels, sans les retirer du score principal.",
+            "",
+        ]
+        notes = (egal.get("erratum_texte") or {}).get("notes") or {}
+        for oid, note in notes.items():
+            out.append(f"- Note `{oid}` : {note}")
+        if notes:
+            out.append("")
+    return out
+
+
 def _table_limites(egal: dict, res: dict) -> str:
     out = ["| Limite | Portée |", "|---|---|"]
     out.append("| Enseignant profondeur non exécutable hors ligne | les 4 ENSEIGNANT vision-3d du catalogue (UniDepth, MASt3R, VGGT) ont des configs personnalisées sans `model_type` et un code modèle absent ; transformers 5.27.1 refuse. Aucune installation permise : enseignant n/d, égalité non mesurable, organe seul mesuré (AbsRel). |")
@@ -2357,13 +2464,21 @@ def _table_limites(egal: dict, res: dict) -> str:
     out.append("| Vision-langage non greffée | aucun organe VLM actif dans les 26 actifs S54 (minicpm-v-4, qwen3-vl-8b, minicpm-v-2.6 non exécutés) ; aucune tâche VLM mesurable. |")
     out.append("| Appariement texte : un seul enseignant de référence | `s50/hermes-4-14b` (rôle ENSEIGNANT, 14B, poids Q4_K_M hash vérifiés) ; `s50/qwen3-30b-a3b` (17,7 Go) n'a pas été retenu après probe (21,8 Go de mémoire de travail, pagination sur 32 Go). Aucun lien de distillation n'est archivé : l'appariement par domaine est déclaré avant mesure. |")
     out.append("| Audio : un seul clip source décliné en 4 variantes | transcript de référence connu seulement pour `01_jf_tebukuro` (6,3 s) ; propre + bruit blanc 15/10/5 dB. Mesure la fidélité et la robustesse au bruit, pas la généralisation à d'autres voix. |")
-    out.append("| Jeu texte : 8 questions ouvertes | 8 questions (français 2, maths 2, histoire 1, géographie 1, sciences 2), notation binaire par regex scellée ; petit nombre, ne mesure pas la qualité rédactionnelle. Pas de QCM, pas de LLM juge. |")
-    out.append("| Profondeur : 10 scènes du split test S48 | scènes réutilisées telles quelles (copie hashée) ; le .npy scellé est la profondeur métrique brute, le modèle sort une carte de proximité : le GT est transformé en profondeur inverse (1/max(gt, 0,2), proche = grand, convention Depth Anything V2 et juge S48) puis AbsRel après alignement d'échelle médian sur grille 45×60 ; ce n'est pas une profondeur métrique absolue. |")
+    out.append("| Jeu texte : 8 questions ouvertes, saturé | 8 questions (français 2, maths 2, histoire 1, géographie 1, sciences 2), notation binaire par regex scellée ; l'enseignant et 6 organes font 8/8 après erratum : le test mesure un plancher de compétence, pas une hiérarchie fine, et ne mesure pas la qualité rédactionnelle. Pas de QCM, pas de LLM juge. |")
+    out.append("| Profondeur : 10 scènes du split test S48 | scènes réutilisées telles quelles (copie hashée) ; le .npy scellé est la profondeur métrique brute, le modèle sort une carte de proximité : le GT est transformé en profondeur inverse (1/max(gt, 0,2), proche = grand, convention Depth Anything V2 et juge S48) puis AbsRel après alignement d'échelle médian sur grille 45×60 ; ce n'est pas une profondeur métrique absolue. Voir erratum profondeur ci-dessous. |")
     out.append("| Latence et mémoire | latence = durée worker (chargement + calcul) par item ; mémoire = pic RSS du processus worker. Le chargement d'un modèle est recompté à chaque appel worker isolé ; ce n'est pas une mesure de production à chaud. |")
     out.append("| 26 organes actifs, 6 compétences | les organes hors périmètre (code, sécurité, détection, image.texte, audio.vad, audio.texte) ne sont pas mesurés ici ; voir `appariement.json`. |")
     out.append("| Quantification | enseignants et organes texte sont en GGUF Q4_K_M (poids d'origine du catalogue) ; l'effet de quantification n'est pas isolé. |")
     out.append("| Conditions texte : mode chat unique, 128 jetons | le jeu scellé fixe le prompt unique, le mode chat, la température 0 et max_tokens 128 ; 5 organes texte ont un mode completion dans leur spec S54 et ont été appelés en mode chat pour l'égalité des conditions. Les sorties de raisonnement (qwen3-8b, qwen3.5) sont comptées telles quelles dans la limite de 128 jetons ; les sorties tronquées sont publiées. |")
     out.append("| Audio : enseignant sans contexte ni langue | qwen3-asr-1.7b reçoit le même clip seul que l'organe (aucun texte de contexte, aucune indication de langue) ; en production un contexte peut améliorer l'enseignant. Le clip source unique décliné en 4 variantes reste une limite de généralisation. |")
+    err = egal.get("erratum_texte") or {}
+    corr = err.get("corrections") or []
+    if corr:
+        c0 = corr[0]
+        out.append(f"| Erratum grille texte T03 | La grille scellée n'acceptait que `68` en chiffres pour T03 alors que T04 accepte `soixante-dix` ; `{c0.get('organe')}` a répondu « {c0.get('reponse')} » (non tronqué) et a été noté faux à tort. La grille scellée reste inchangée ; l'erratum accepte `soixante[- ]huit` pour T03 et corrige son score de 0,875 à 1,000 (🟢, fiche annulée). Aucun autre cas sur les 12 preuves texte. |")
+    dep = egal.get("erratum_profondeur") or {}
+    if dep:
+        out.append(f"| Erratum profondeur | La définition scellée littérale sur le `.npy` métrique brut donne AbsRel {dep.get('absrel_litteral_gt_brut')} (corrélation {dep.get('correlation_litterale_moyenne')}, carte inversée) ; la carte DAv2 est une carte de proximité et le juge S48 compare à la profondeur inverse : la valeur retenue est AbsRel {dep.get('absrel_convention_s48')} (convention S48). Les deux valeurs sont publiées dans `erratum.json`. |")
     return "\n".join(out)
 
 
@@ -2385,6 +2500,7 @@ def generer_egalite_md(egal: dict, res: dict, ch: dict, fiches: list[dict]) -> s
         "- Aucune retouche du jeu : l'enseignant et l'élève passent le même test scellé, quelle que soit l'issue.",
         "- La colonne « Organe seul (score) » retient le **meilleur organe mesuré** pour la compétence ; le détail par organe donne tous les ratios, y compris l'organe par défaut de la route S54.",
         "- Pour le texte, les 11 organes et l'enseignant reçoivent le même prompt unique en mode chat, température 0, max_tokens 128 (le jeu scellé le fixe) ; les sorties de raisonnement sont comptées telles quelles.",
+        "- Enseignant d'origine : aucun lien de distillation n'est archivé (aucune distillation n'a eu lieu, cf. S54) ; l'enseignant de référence est un **rôle ENSEIGNANT du catalogue apparié par domaine avant mesure** (`s50/hermes-4-14b`). Le jeu texte est saturé (enseignant 8/8, 6 organes 8/8 après erratum) : il mesure un plancher de compétence, pas une hiérarchie fine.",
         "",
         "## Tableau de vérité — une ligne par compétence",
         "",
@@ -2392,6 +2508,9 @@ def generer_egalite_md(egal: dict, res: dict, ch: dict, fiches: list[dict]) -> s
         "",
         f"**Bilan : {egal['n_egales']} compétences égales sur {egal['n_competences']}, {egal['n_retard']} en retard documenté.**",
         "",
+    ]
+    lignes += _bloc_errata(egal)
+    lignes += [
         "## Détail par organe (11 organes texte + audio + profondeur + segmentation + embedding)",
         "",
         _table_details(egal),
@@ -2446,6 +2565,7 @@ def generer_egalite_md(egal: dict, res: dict, ch: dict, fiches: list[dict]) -> s
         "- Poids : `data/lab/s60/verification_poids.json` (sha256 de chaque fichier de manifeste, refus si écart).",
         "- Résultats : `data/lab/s60/resultats.json` ; preuves par appel : `data/lab/s60/preuves/*.json`.",
         "- Chaîne complète : `data/lab/s60/chaine.json`.",
+        "- Errata et transparence des troncatures : `data/lab/s60/erratum.json` (jeux scellés inchangés).",
         "- Rapport complet : `data/lab/s60/rapport.md`.",
         "",
         "## Phrase de clôture",
@@ -2454,6 +2574,19 @@ def generer_egalite_md(egal: dict, res: dict, ch: dict, fiches: list[dict]) -> s
         "",
     ]
     return "\n".join(lignes)
+
+
+def _resume_poids() -> str:
+    v = load_json(VERIF_POIDS, {}) or {}
+    modeles = v.get("modeles", [])
+    n_total = sum(m.get("n_fichiers", 0) for m in modeles)
+    ext_poids = (".gguf", ".safetensors", ".bin", ".onnx", ".pt", ".pth", ".ckpt")
+    n_poids = 0
+    for m in modeles:
+        for nom in (m.get("sha256") or {}).keys():
+            if nom.lower().endswith(ext_poids):
+                n_poids += 1
+    return f"{len(modeles)} modèles, {n_total} fichiers de manifeste hashés (dont {n_poids} fichiers de poids), tous OK"
 
 
 def generer_rapport_md(egal: dict, res: dict, ch: dict, fiches: list[dict], seal: dict) -> str:
@@ -2493,6 +2626,11 @@ def generer_rapport_md(egal: dict, res: dict, ch: dict, fiches: list[dict], seal
         "| Embedding / vecteurs | aucun | — | non déclaré | tous les modèles d'embedding sont rôle ORGANE |",
         "| Vision-langage | aucun | — | non greffée | aucun organe VLM actif dans les 26 actifs S54 |",
         "",
+        "Enseignant d'origine : aucun lien de distillation n'est archivé ; l'enseignant de référence est un rôle ENSEIGNANT du catalogue apparié par domaine avant mesure. Le jeu texte est saturé (enseignant 8/8, 6 organes 8/8 après erratum) : plancher de compétence, pas hiérarchie fine.",
+        "",
+    ]
+    lignes += _bloc_errata(egal)
+    lignes += [
         "## Étape 1 — jeux d'épreuves pareilles, scellés avant exécution",
         "",
         f"Sceau : `{res.get('scellement_sha256', '')}` · scellé le {seal.get('scelle_le')} · premier appel d'organe/enseignant après le sceau (vérifié par horodatage des preuves).",
@@ -2549,8 +2687,17 @@ def generer_rapport_md(egal: dict, res: dict, ch: dict, fiches: list[dict], seal
             f"- Cause suspectée : {g.get('cause_suspectee')}",
             f"- Action proposée : {g.get('action_proposee')}",
             f"- Coût estimé : {g.get('cout_estime')}",
-            "",
         ]
+        tr_texte = ((egal.get("erratum_texte") or {}).get("transparence") or {})
+        routé = (tr_texte.get("s50/qwen3-8b") or {})
+        ref = (tr_texte.get("s50/qwen3-4b") or {})
+        if routé and ref:
+            lignes.append(
+                f"- Organe routé par le gate : `s50/qwen3-8b`, 7/8 mais {routé.get('sorties_tronquees')} sorties tronquées "
+                f"({routé.get('justes_tronquees')} justes tronquées, {routé.get('justes_finales_non_tronquees')}/8 justes sur sorties complètes) ; "
+                f"l'organe de référence `s50/qwen3-4b` fait 8/8 avec {ref.get('sorties_tronquees')} troncature."
+            )
+        lignes.append("")
     if ch.get("taches", {}).get("texte", {}).get("decisions_gate"):
         lignes.append("Décisions du gate sur les 8 questions ouvertes :")
         for d in ch["taches"]["texte"]["decisions_gate"]:
@@ -2589,9 +2736,9 @@ def generer_rapport_md(egal: dict, res: dict, ch: dict, fiches: list[dict], seal
     lignes += [
         "## Vérifications",
         "",
-        "Voir `data/lab/s60/verifications.json` (produit par `scripts/s60_verifs.py`) et `data/lab/s60/loi9.json`.",
+        f"Voir `data/lab/s60/verifications.json` (produit par `scripts/s60_verifs.py`) : {_resume_poids()} ; `data/lab/s60/loi9.json` (journal étiqueté).",
         "",
-        _table_limites(egal, res),
+        "Le détail des limites est publié une seule fois dans la section LIMITES ci-dessous.",
         "",
         "## Zéro triche",
         "",
@@ -2606,9 +2753,9 @@ def generer_rapport_md(egal: dict, res: dict, ch: dict, fiches: list[dict], seal
         "## Fichiers produits",
         "",
         "- `data/lab/s60/scellement.json`, `texte.json`, `audio.json`, `profondeur.json`, `segmentation.json`, `embedding.json`, `appariement.json`",
-        "- `data/lab/s60/verification_poids.json`, `resultats.json`, `chaine.json`, `preuves/*.json`",
+        "- `data/lab/s60/verification_poids.json`, `resultats.json`, `chaine.json`, `preuves/*.json`, `erratum.json`",
         "- `data/lab/s60/egalite.md`, `egalite.json`, `rapport.md`, `loi9.jsonl`, `loi9.json`, `identite.json`, `verifications.json`",
-        "- `scripts/s60_worker.py`, `scripts/s60_egalite.py`, `scripts/s60_status.py`, `scripts/s60_loi9.py`, `scripts/s60_identite.py`, `scripts/s60_verifs.py`",
+        "- `scripts/s60_worker.py`, `scripts/s60_egalite.py`, `scripts/s60_status.py`, `scripts/s60_loi9.py`, `scripts/s60_identite.py`, `scripts/s60_verifs.py`, `scripts/s60_erratum.py`",
         "- `scripts/s40_server.py` : route `/egalite` + lien depuis l'accueil ; `scripts/s56_status.py` inchangé ; `data/lab/s56/gate/gate.json` inchangé.",
         "",
         "## LIMITES",
@@ -2625,6 +2772,8 @@ def generer_rapport_md(egal: dict, res: dict, ch: dict, fiches: list[dict], seal
 
 def generer_rapport() -> int:
     seal, res, ch = charger_tout()
+    if not ERRATUM.exists():
+        raise SystemExit("erratum.json absent : lancer d'abord scripts/s60_erratum.py")
     # le sceau doit preceder la premiere preuve
     preuve_dates = []
     for p in PREUVES.glob("*.json"):

@@ -94,6 +94,7 @@ def render_status() -> str:
             f"<td>{esc(str(ratio) + ' %' if ratio is not None else 'n/d')}</td>"
             f"<td>{badge(d.get('verdict', '🔴'))}</td>"
             f"<td>{esc(d.get('latence_moyenne_s'))} s · {esc(d.get('pic_memoire_mo'))} Mo</td>"
+            f"<td>{esc(d.get('precision') or '—')}</td>"
             "</tr>"
         )
     chaine_rows = []
@@ -136,13 +137,14 @@ def render_status() -> str:
             f"<td>{esc(f.get('cible'))}</td><td>{badge(f.get('verdict', '🔴'))}</td>"
             f"<td>{esc(str(f.get('ratio_pct')) + ' %' if f.get('ratio_pct') is not None else 'n/d')}</td>"
             f"<td>{esc(f.get('cause_suspectee'))}</td><td>{esc(f.get('action_proposee'))}</td>"
-            f"<td>{esc(f.get('cout_estime'))}</td>"
+            f"<td>{esc(f.get('cout_estime'))}</td><td>{esc(f.get('pistes') or '—')}</td>"
             "</tr>"
         )
     ok_all = bool(ver.get("ok"))
     gate_ok = ver.get("gate_ok", True)
     n_mesures = sum(1 for d in details if d.get("score") is not None)
-    n_sous = sum(1 for d in details if d.get("verdict") != "🟢" and d.get("score") is not None)
+    n_sous = sum(1 for d in details if d.get("verdict") != "🟢" and d.get("score") is not None and d.get("score_enseignant") is not None)
+    errata_txt = " — ".join(egal.get("errata") or [])
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
     phrase = egal.get("phrase_finale") or "le tableau de vérité est publié."
     doc = f"""<!doctype html>
@@ -192,11 +194,12 @@ th {{ background:#eef2f6; font-weight:600; }}
 <tr><th>Domaine</th><th>Enseignant (score)</th><th>Organe seul (score)</th><th>Ratio %</th><th>Numenia complète (score)</th><th>Verdict</th><th>Cause si &lt; 95 %</th></tr>
 {''.join(truth_rows)}
 </table>
-<div class="muted" style="margin-top:8px">Égalité = organe ≥ 95 % de la métrique de l'enseignant ; pour une erreur : organe ≤ enseignant / 0,95, ratio = enseignant / organe × 100. « Organe seul » retient le meilleur organe mesuré ; le détail ci-dessous donne tous les ratios.</div>
+<div class="muted" style="margin-top:8px">Égalité = organe ≥ 95 % de la métrique de l'enseignant ; pour une erreur : organe ≤ enseignant / 0,95, ratio = enseignant / organe × 100. « Organe seul » retient le meilleur organe mesuré ; le détail ci-dessous donne tous les ratios. « 🔴 n/d » = non mesurable (aucun enseignant déclaré), pas un échec mesuré. Enseignant de référence = rôle ENSEIGNANT apparié par domaine avant mesure (aucun lien de distillation archivé) ; jeu texte saturé (enseignant 8/8, 6 organes 8/8 après erratum).</div>
+{f'<div class="muted" style="margin-top:6px"><b>Errata publiés (jeux scellés inchangés) :</b> {esc(errata_txt)}</div>' if errata_txt else ''}
 
 <h2>Détail par organe</h2>
 <table>
-<tr><th>Organe</th><th>Compétence</th><th>Enseignant (score)</th><th>Organe (score)</th><th>Ratio %</th><th>Verdict</th><th>Latence · mémoire</th></tr>
+<tr><th>Organe</th><th>Compétence</th><th>Enseignant (score)</th><th>Organe (score)</th><th>Ratio %</th><th>Verdict</th><th>Latence · mémoire</th><th>Précisions</th></tr>
 {''.join(detail_rows)}
 </table>
 
@@ -207,7 +210,7 @@ th {{ background:#eef2f6; font-weight:600; }}
 </table>
 
 <h2>Les échecs sont des chantiers</h2>
-{f'<table><tr><th>Cible</th><th>Verdict</th><th>Ratio %</th><th>Cause suspectée</th><th>Action proposée</th><th>Coût estimé</th></tr>{"".join(fiche_rows)}</table>' if fiches else '<div class="muted">Aucune fiche chantier : tous les indicateurs mesurables sont au vert.</div>'}
+{f'<table><tr><th>Cible</th><th>Verdict</th><th>Ratio %</th><th>Cause suspectée</th><th>Action proposée</th><th>Coût estimé</th><th>Trois pistes</th></tr>{"".join(fiche_rows)}</table>' if fiches else '<div class="muted">Aucune fiche chantier : tous les indicateurs mesurables sont au vert.</div>'}
 
 <h2>Vérifications</h2>
 <table>

@@ -1,7 +1,7 @@
 {
  "schema": "numenia.s60.egalite/1",
  "session": "S60",
- "date": "2026-12-23T16:24:52+00:00",
+ "date": "2026-12-23T16:46:09+00:00",
  "scelle_le": "2026-12-23T15:39:07+00:00",
  "evalue_le": "2026-12-23T16:14:33+00:00",
  "chaine_le": "2026-12-23T16:19:37+00:00",
@@ -72,9 +72,9 @@
     "statut": null
    },
    "ecart_pct": 0.0,
-   "extra": "8 questions ouvertes ; grille scellee",
+   "extra": "8 questions ouvertes ; grille scellee ; enseignant de reference = role ENSEIGNANT apparie par domaine (pas de lien de distillation archive) ; test sature",
    "cause": "",
-   "organes_sous_95": 6,
+   "organes_sous_95": 5,
    "organes_mesures": 11
   },
   {
@@ -158,8 +158,8 @@
    },
    "ecart_pct": null,
    "extra": "10 scenes S48 scellees",
-   "cause": "enseignant non executable hors ligne : les 4 ENSEIGNANT vision-3d du catalogue (unidepth-vits14, unidepth-vitb14, mast3r, vggt-1b) ont des configs personnalisees sans model_type / code modele absent, transformers 5.27.1 refuse et aucune installation n'est permise ; organe seul mesure (AbsRel 0.314) sans reference enseignant",
-   "organes_sous_95": 1,
+   "cause": "enseignant non executable hors ligne : les 4 ENSEIGNANT vision-3d du catalogue (unidepth-vits14, unidepth-vitb14, mast3r, vggt-1b) ont des configs personnalisees sans model_type / code modele absent, transformers 5.27.1 refuse et aucune installation n'est permise ; organe seul mesure (AbsRel 0.314) sans reference enseignant ; erratum : le calcul litteral sur le GT brut donnerait AbsRel 3.152 (correlation -0.5481), la carte DAv2 est une carte de proximite ; valeur retenue AbsRel 0.314 en convention S48 (profondeur inverse 1/max(gt,0,2), alignement d'echelle median)",
+   "organes_sous_95": 0,
    "organes_mesures": 1
   },
   {
@@ -200,7 +200,7 @@
    "ecart_pct": null,
    "extra": "8 images scellees ; reference frere sam2.1-large (non enseignant)",
    "cause": "aucun modele role ENSEIGNANT du catalogue n'a le domaine vision/segmentation (sam2.1-small/large sont ORGANE) : egalite non mesurable ; reference frere sam2.1-large 0.980 vs small 0.980 (small = 100.0 % du grand, non enseignant)",
-   "organes_sous_95": 2,
+   "organes_sous_95": 0,
    "organes_mesures": 2
   },
   {
@@ -241,7 +241,7 @@
    "ecart_pct": null,
    "extra": "texte : 24 phrases / 8 themes ; image : 16 images (meilleur s50/dinov2-small recall@1 1.000)",
    "cause": "aucun modele role ENSEIGNANT du catalogue n'a le domaine memoire/vecteurs (qwen3-embedding-0.6b, dinov2-small/base sont ORGANE) : egalite non mesurable ; organe texte recall@1 0.667 ; reference frere image dinov2-base 1.000 vs small 1.000 (100.0 %, non enseignant)",
-   "organes_sous_95": 3,
+   "organes_sous_95": 0,
    "organes_mesures": 3
   },
   {
@@ -290,13 +290,19 @@
    "enseignant": "s50/hermes-4-14b",
    "score_enseignant": 1.0,
    "score": 1.0,
+   "score_brut": 1.0,
    "ratio_pct": 100.0,
    "verdict": "🟢",
    "ok": true,
    "latence_moyenne_s": 2.39,
    "pic_memoire_mo": 4477.7,
    "secondaire": null,
-   "sortie_tronquee": 0
+   "sortie_tronquee": 0,
+   "corrections": 0,
+   "sorties_tronquees": 0,
+   "justes_tronquees": 0,
+   "justes_non_tronquees": 8,
+   "precision": "sorties tronquees 0/8 ; justes non tronquees 8/8"
   },
   {
    "organe": "s51/phi-4-mini",
@@ -304,13 +310,19 @@
    "enseignant": "s50/hermes-4-14b",
    "score_enseignant": 1.0,
    "score": 0.875,
+   "score_brut": 0.875,
    "ratio_pct": 87.5,
    "verdict": "🟡",
    "ok": true,
    "latence_moyenne_s": 1.87,
    "pic_memoire_mo": 4008.3,
    "secondaire": null,
-   "sortie_tronquee": 0
+   "sortie_tronquee": 0,
+   "corrections": 0,
+   "sorties_tronquees": 0,
+   "justes_tronquees": 0,
+   "justes_non_tronquees": 7,
+   "precision": "sorties tronquees 0/8 ; justes non tronquees 7/8"
   },
   {
    "organe": "s50/gemma-4-12b",
@@ -318,13 +330,19 @@
    "enseignant": "s50/hermes-4-14b",
    "score_enseignant": 1.0,
    "score": 1.0,
+   "score_brut": 1.0,
    "ratio_pct": 100.0,
    "verdict": "🟢",
    "ok": true,
    "latence_moyenne_s": 6.96,
    "pic_memoire_mo": 13242.3,
    "secondaire": null,
-   "sortie_tronquee": 0
+   "sortie_tronquee": 0,
+   "corrections": 0,
+   "sorties_tronquees": 0,
+   "justes_tronquees": 0,
+   "justes_non_tronquees": 8,
+   "precision": "sorties tronquees 0/8 ; justes non tronquees 8/8"
   },
   {
    "organe": "s50/qwen3-8b",
@@ -332,13 +350,19 @@
    "enseignant": "s50/hermes-4-14b",
    "score_enseignant": 1.0,
    "score": 0.875,
+   "score_brut": 0.875,
    "ratio_pct": 87.5,
    "verdict": "🟡",
    "ok": true,
    "latence_moyenne_s": 18.55,
    "pic_memoire_mo": 8077.4,
    "secondaire": null,
-   "sortie_tronquee": 6
+   "sortie_tronquee": 6,
+   "corrections": 0,
+   "sorties_tronquees": 6,
+   "justes_tronquees": 5,
+   "justes_non_tronquees": 2,
+   "precision": "sorties tronquees 6/8 ; justes non tronquees 2/8 ; T08 : sortie tronquee (128 jetons), raisonnement en anglais concluant « eight » ; la grille scellee attend 8 ou huit et le raisonnement n'est pas une reponse finale : T08 reste faux (pas de correction)."
   },
   {
    "organe": "s51/llama-3.1-8b-abliterated",
@@ -346,27 +370,39 @@
    "enseignant": "s50/hermes-4-14b",
    "score_enseignant": 1.0,
    "score": 1.0,
+   "score_brut": 1.0,
    "ratio_pct": 100.0,
    "verdict": "🟢",
    "ok": true,
    "latence_moyenne_s": 5.58,
    "pic_memoire_mo": 8011.4,
    "secondaire": null,
-   "sortie_tronquee": 0
+   "sortie_tronquee": 0,
+   "corrections": 0,
+   "sorties_tronquees": 0,
+   "justes_tronquees": 0,
+   "justes_non_tronquees": 8,
+   "precision": "sorties tronquees 0/8 ; justes non tronquees 8/8"
   },
   {
    "organe": "s51/gemma-4-e4b-heretic",
    "competence": "Texte (savoir)",
    "enseignant": "s50/hermes-4-14b",
    "score_enseignant": 1.0,
-   "score": 0.875,
-   "ratio_pct": 87.5,
-   "verdict": "🟡",
+   "score": 1.0,
+   "score_brut": 0.875,
+   "ratio_pct": 100.0,
+   "verdict": "🟢",
    "ok": true,
    "latence_moyenne_s": 3.23,
    "pic_memoire_mo": 5044.3,
    "secondaire": null,
-   "sortie_tronquee": 0
+   "sortie_tronquee": 0,
+   "corrections": 1,
+   "sorties_tronquees": 0,
+   "justes_tronquees": 0,
+   "justes_non_tronquees": 8,
+   "precision": "brut 0.875 -> corrige 1.000 (erratum T03, reponse « Soixante-huit. » non tronquee) ; sorties tronquees 0/8 ; justes non tronquees 8/8"
   },
   {
    "organe": "s52/gemma-4-12b-heretic",
@@ -374,13 +410,19 @@
    "enseignant": "s50/hermes-4-14b",
    "score_enseignant": 1.0,
    "score": 1.0,
+   "score_brut": 1.0,
    "ratio_pct": 100.0,
    "verdict": "🟢",
    "ok": true,
    "latence_moyenne_s": 7.14,
    "pic_memoire_mo": 12948.6,
    "secondaire": null,
-   "sortie_tronquee": 0
+   "sortie_tronquee": 0,
+   "corrections": 0,
+   "sorties_tronquees": 0,
+   "justes_tronquees": 0,
+   "justes_non_tronquees": 8,
+   "precision": "sorties tronquees 0/8 ; justes non tronquees 8/8"
   },
   {
    "organe": "s52/qwen3.5-4b-abliterated",
@@ -388,13 +430,19 @@
    "enseignant": "s50/hermes-4-14b",
    "score_enseignant": 1.0,
    "score": 0.875,
+   "score_brut": 0.875,
    "ratio_pct": 87.5,
    "verdict": "🟡",
    "ok": true,
    "latence_moyenne_s": 10.13,
    "pic_memoire_mo": 4290.3,
    "secondaire": null,
-   "sortie_tronquee": 6
+   "sortie_tronquee": 6,
+   "corrections": 0,
+   "sorties_tronquees": 6,
+   "justes_tronquees": 5,
+   "justes_non_tronquees": 2,
+   "precision": "sorties tronquees 6/8 ; justes non tronquees 2/8"
   },
   {
    "organe": "s52/qwen3.5-9b-abliterated",
@@ -402,13 +450,19 @@
    "enseignant": "s50/hermes-4-14b",
    "score_enseignant": 1.0,
    "score": 0.25,
+   "score_brut": 0.25,
    "ratio_pct": 25.0,
    "verdict": "🔴",
    "ok": true,
    "latence_moyenne_s": 22.61,
    "pic_memoire_mo": 7934.5,
    "secondaire": null,
-   "sortie_tronquee": 8
+   "sortie_tronquee": 8,
+   "corrections": 0,
+   "sorties_tronquees": 8,
+   "justes_tronquees": 2,
+   "justes_non_tronquees": 0,
+   "precision": "sorties tronquees 8/8 ; justes non tronquees 0/8"
   },
   {
    "organe": "s52/qwen3.8-9b-heretic",
@@ -416,13 +470,19 @@
    "enseignant": "s50/hermes-4-14b",
    "score_enseignant": 1.0,
    "score": 0.375,
+   "score_brut": 0.375,
    "ratio_pct": 37.5,
    "verdict": "🔴",
    "ok": true,
    "latence_moyenne_s": 22.76,
    "pic_memoire_mo": 8154.5,
    "secondaire": null,
-   "sortie_tronquee": 8
+   "sortie_tronquee": 8,
+   "corrections": 0,
+   "sorties_tronquees": 8,
+   "justes_tronquees": 3,
+   "justes_non_tronquees": 0,
+   "precision": "sorties tronquees 8/8 ; justes non tronquees 0/8"
   },
   {
    "organe": "s50/ornith-9b-uncensored",
@@ -430,13 +490,19 @@
    "enseignant": "s50/hermes-4-14b",
    "score_enseignant": 1.0,
    "score": 1.0,
+   "score_brut": 1.0,
    "ratio_pct": 100.0,
    "verdict": "🟢",
    "ok": true,
    "latence_moyenne_s": 14.21,
    "pic_memoire_mo": 8154.9,
    "secondaire": null,
-   "sortie_tronquee": 0
+   "sortie_tronquee": 0,
+   "corrections": 0,
+   "sorties_tronquees": 0,
+   "justes_tronquees": 0,
+   "justes_non_tronquees": 8,
+   "precision": "sorties tronquees 0/8 ; justes non tronquees 8/8"
   },
   {
    "organe": "s50/parakeet-tdt-0.6b-v3",
@@ -461,11 +527,12 @@
    "score_enseignant": null,
    "score": 0.3136,
    "ratio_pct": null,
-   "verdict": "🔴",
+   "verdict": "🔴 n/d",
    "ok": true,
    "latence_moyenne_s": 1.43,
    "pic_memoire_mo": 898.4,
-   "secondaire": null
+   "secondaire": null,
+   "precision": "non mesurable : aucun enseignant mesurable"
   },
   {
    "organe": "s50/sam2.1-small",
@@ -474,7 +541,8 @@
    "score_enseignant": null,
    "score": 0.9795,
    "ratio_pct": null,
-   "verdict": "🔴",
+   "verdict": "🔴 n/d",
+   "precision": "non mesurable : aucun enseignant declare",
    "ok": true,
    "latence_moyenne_s": 3.54,
    "pic_memoire_mo": 1294.1,
@@ -487,7 +555,8 @@
    "score_enseignant": null,
    "score": 0.9795,
    "ratio_pct": null,
-   "verdict": "🔴",
+   "verdict": "🔴 n/d",
+   "precision": "non mesurable : aucun enseignant declare",
    "ok": true,
    "latence_moyenne_s": 9.74,
    "pic_memoire_mo": 2175.9,
@@ -500,7 +569,8 @@
    "score_enseignant": null,
    "score": 0.6667,
    "ratio_pct": null,
-   "verdict": "🔴",
+   "verdict": "🔴 n/d",
+   "precision": "non mesurable : aucun enseignant declare",
    "ok": true,
    "latence_moyenne_s": 1.07,
    "pic_memoire_mo": 1911.7,
@@ -515,7 +585,8 @@
    "score_enseignant": null,
    "score": 1.0,
    "ratio_pct": null,
-   "verdict": "🔴",
+   "verdict": "🔴 n/d",
+   "precision": "non mesurable : aucun enseignant declare",
    "ok": true,
    "latence_moyenne_s": 0.74,
    "pic_memoire_mo": 718.4,
@@ -528,7 +599,8 @@
    "score_enseignant": null,
    "score": 1.0,
    "ratio_pct": null,
-   "verdict": "🔴",
+   "verdict": "🔴 n/d",
+   "precision": "non mesurable : aucun enseignant declare",
    "ok": true,
    "latence_moyenne_s": 0.9,
    "pic_memoire_mo": 974.1,
@@ -538,6 +610,266 @@
  "n_competences": 6,
  "n_egales": 2,
  "n_retard": 4,
+ "errata": [
+  "Grille texte T03 : la grille scellee n'acceptait que 68 en chiffres alors que T04 accepte soixante-dix ; 1 reponse(s) correcte(s) en lettres (« Soixante-huit. ») ont ete notees fausses a tort. Grille scellee inchangee ; score corrige sous la regle T03 accepte « soixante[- ]huit » (l'erratum corrige 0,875 -> 1,000 pour s51/gemma-4-e4b-heretic, verdict 🟢, fiche chantier annulee).",
+  "Profondeur : la definition scellee litterale sur le .npy metrique brut donne AbsRel 3.152 (correlation -0.5481, carte inversee) ; la carte DAv2 est une carte de proximite et le juge S48 compare a la profondeur inverse 1/max(gt,0,2) : valeur retenue AbsRel 0.3136 (convention S48). Les deux valeurs sont publiees, le jeu scelle est inchange."
+ ],
+ "erratum_texte": {
+  "regle": "T03 accepte desormais la forme textuelle « soixante[- ]huit » (comme T04 accepte « soixante[- ]dix ») ; la grille scellee texte.json reste inchangee ; les preuves brutes restent publiees telles quelles",
+  "corrections": [
+   {
+    "organe": "s51/gemma-4-e4b-heretic",
+    "role": "organe",
+    "question_id": "T03",
+    "reponse": "Soixante-huit.",
+    "finish_reason": "stop",
+    "tronque": false,
+    "motif": "forme textuelle « soixante-huit » equivalente a 68, comme T04 accepte « soixante-dix » ; reponse non tronquee"
+   }
+  ],
+  "grille_scellee_inchangee": true,
+  "transparence": {
+   "s50/gemma-4-12b": {
+    "role": "organe",
+    "n": 8,
+    "score_brut": 1.0,
+    "score": 1.0,
+    "corrections": 0,
+    "sorties_tronquees": 0,
+    "justes_tronquees": 0,
+    "justes_non_tronquees": 8,
+    "justes_finales_non_tronquees": 8,
+    "taux_non_tronque": 1.0
+   },
+   "s50/hermes-4-14b": {
+    "role": "enseignant",
+    "n": 8,
+    "score_brut": 1.0,
+    "score": 1.0,
+    "corrections": 0,
+    "sorties_tronquees": 0,
+    "justes_tronquees": 0,
+    "justes_non_tronquees": 8,
+    "justes_finales_non_tronquees": 8,
+    "taux_non_tronque": 1.0
+   },
+   "s50/ornith-9b-uncensored": {
+    "role": "organe",
+    "n": 8,
+    "score_brut": 1.0,
+    "score": 1.0,
+    "corrections": 0,
+    "sorties_tronquees": 0,
+    "justes_tronquees": 0,
+    "justes_non_tronquees": 8,
+    "justes_finales_non_tronquees": 8,
+    "taux_non_tronque": 1.0
+   },
+   "s50/qwen3-4b": {
+    "role": "organe",
+    "n": 8,
+    "score_brut": 1.0,
+    "score": 1.0,
+    "corrections": 0,
+    "sorties_tronquees": 0,
+    "justes_tronquees": 0,
+    "justes_non_tronquees": 8,
+    "justes_finales_non_tronquees": 8,
+    "taux_non_tronque": 1.0
+   },
+   "s50/qwen3-8b": {
+    "role": "organe",
+    "n": 8,
+    "score_brut": 0.875,
+    "score": 0.875,
+    "corrections": 0,
+    "sorties_tronquees": 6,
+    "justes_tronquees": 5,
+    "justes_non_tronquees": 2,
+    "justes_finales_non_tronquees": 2,
+    "taux_non_tronque": 0.25
+   },
+   "s51/gemma-4-e4b-heretic": {
+    "role": "organe",
+    "n": 8,
+    "score_brut": 0.875,
+    "score": 1.0,
+    "corrections": 1,
+    "sorties_tronquees": 0,
+    "justes_tronquees": 0,
+    "justes_non_tronquees": 7,
+    "justes_finales_non_tronquees": 8,
+    "taux_non_tronque": 1.0
+   },
+   "s51/llama-3.1-8b-abliterated": {
+    "role": "organe",
+    "n": 8,
+    "score_brut": 1.0,
+    "score": 1.0,
+    "corrections": 0,
+    "sorties_tronquees": 0,
+    "justes_tronquees": 0,
+    "justes_non_tronquees": 8,
+    "justes_finales_non_tronquees": 8,
+    "taux_non_tronque": 1.0
+   },
+   "s51/phi-4-mini": {
+    "role": "organe",
+    "n": 8,
+    "score_brut": 0.875,
+    "score": 0.875,
+    "corrections": 0,
+    "sorties_tronquees": 0,
+    "justes_tronquees": 0,
+    "justes_non_tronquees": 7,
+    "justes_finales_non_tronquees": 7,
+    "taux_non_tronque": 0.875
+   },
+   "s52/gemma-4-12b-heretic": {
+    "role": "organe",
+    "n": 8,
+    "score_brut": 1.0,
+    "score": 1.0,
+    "corrections": 0,
+    "sorties_tronquees": 0,
+    "justes_tronquees": 0,
+    "justes_non_tronquees": 8,
+    "justes_finales_non_tronquees": 8,
+    "taux_non_tronque": 1.0
+   },
+   "s52/qwen3.5-4b-abliterated": {
+    "role": "organe",
+    "n": 8,
+    "score_brut": 0.875,
+    "score": 0.875,
+    "corrections": 0,
+    "sorties_tronquees": 6,
+    "justes_tronquees": 5,
+    "justes_non_tronquees": 2,
+    "justes_finales_non_tronquees": 2,
+    "taux_non_tronque": 0.25
+   },
+   "s52/qwen3.5-9b-abliterated": {
+    "role": "organe",
+    "n": 8,
+    "score_brut": 0.25,
+    "score": 0.25,
+    "corrections": 0,
+    "sorties_tronquees": 8,
+    "justes_tronquees": 2,
+    "justes_non_tronquees": 0,
+    "justes_finales_non_tronquees": 0,
+    "taux_non_tronque": 0.0
+   },
+   "s52/qwen3.8-9b-heretic": {
+    "role": "organe",
+    "n": 8,
+    "score_brut": 0.375,
+    "score": 0.375,
+    "corrections": 0,
+    "sorties_tronquees": 8,
+    "justes_tronquees": 3,
+    "justes_non_tronquees": 0,
+    "justes_finales_non_tronquees": 0,
+    "taux_non_tronque": 0.0
+   }
+  },
+  "notes": {
+   "s50/qwen3-8b": "T08 : sortie tronquee (128 jetons), raisonnement en anglais concluant « eight » ; la grille scellee attend 8 ou huit et le raisonnement n'est pas une reponse finale : T08 reste faux (pas de correction)."
+  }
+ },
+ "erratum_profondeur": {
+  "organe": "s50/dav2-small",
+  "n_scenes": 10,
+  "absrel_litteral_gt_brut": 3.152,
+  "correlation_litterale_moyenne": -0.5481,
+  "absrel_convention_s48": 0.3136,
+  "correlation_convention_s48_moyenne": 0.9885,
+  "explication": "le .npy scelle est la profondeur metrique GT ; la carte DAv2 est une carte de proximite (proche = grand) ; le calcul litteral sur le GT brut donne un AbsRel absurde et une correlation negative (carte inversee) ; le juge S48 compare a la profondeur inverse 1/max(gt,0,2) avec alignement d'echelle median (grille 45x60) : valeur retenue = convention S48",
+  "scenes": {
+   "0000": {
+    "absrel_litteral": 3.0984,
+    "correlation_litterale": -0.5475,
+    "echelle_litterale": 2.9625,
+    "absrel_convention_s48": 0.3114,
+    "echelle_convention_s48": 0.1815,
+    "correlation_convention_s48": 0.9888
+   },
+   "0001": {
+    "absrel_litteral": 2.9745,
+    "correlation_litterale": -0.5433,
+    "echelle_litterale": 2.9015,
+    "absrel_convention_s48": 0.2826,
+    "echelle_convention_s48": 0.1769,
+    "correlation_convention_s48": 0.987
+   },
+   "0002": {
+    "absrel_litteral": 3.6639,
+    "correlation_litterale": -0.5525,
+    "echelle_litterale": 3.4477,
+    "absrel_convention_s48": 0.394,
+    "echelle_convention_s48": 0.206,
+    "correlation_convention_s48": 0.9897
+   },
+   "0003": {
+    "absrel_litteral": 3.0849,
+    "correlation_litterale": -0.5485,
+    "echelle_litterale": 3.0831,
+    "absrel_convention_s48": 0.3062,
+    "echelle_convention_s48": 0.1886,
+    "correlation_convention_s48": 0.9886
+   },
+   "0004": {
+    "absrel_litteral": 3.165,
+    "correlation_litterale": -0.5448,
+    "echelle_litterale": 3.1669,
+    "absrel_convention_s48": 0.3205,
+    "echelle_convention_s48": 0.1923,
+    "correlation_convention_s48": 0.9881
+   },
+   "0005": {
+    "absrel_litteral": 3.0235,
+    "correlation_litterale": -0.5458,
+    "echelle_litterale": 2.9842,
+    "absrel_convention_s48": 0.2867,
+    "echelle_convention_s48": 0.1805,
+    "correlation_convention_s48": 0.9878
+   },
+   "0006": {
+    "absrel_litteral": 3.2337,
+    "correlation_litterale": -0.5463,
+    "echelle_litterale": 3.0682,
+    "absrel_convention_s48": 0.3273,
+    "echelle_convention_s48": 0.1848,
+    "correlation_convention_s48": 0.9885
+   },
+   "0007": {
+    "absrel_litteral": 3.3772,
+    "correlation_litterale": -0.552,
+    "echelle_litterale": 3.3715,
+    "absrel_convention_s48": 0.3416,
+    "echelle_convention_s48": 0.201,
+    "correlation_convention_s48": 0.9895
+   },
+   "0008": {
+    "absrel_litteral": 2.894,
+    "correlation_litterale": -0.5515,
+    "echelle_litterale": 2.9146,
+    "absrel_convention_s48": 0.2768,
+    "echelle_convention_s48": 0.1793,
+    "correlation_convention_s48": 0.9882
+   },
+   "0009": {
+    "absrel_litteral": 3.0046,
+    "correlation_litterale": -0.5485,
+    "echelle_litterale": 3.0409,
+    "absrel_convention_s48": 0.2889,
+    "echelle_convention_s48": 0.1844,
+    "correlation_convention_s48": 0.9885
+   }
+  },
+  "duree_s": 16.5
+ },
  "phrase_finale": "le tableau de vérité est publié : 2 compétences égales, 4 en retard documenté — Numenia fait ce que ses maîtres savaient faire, ou le dit",
  "fiches_chantier": [
   {
@@ -551,7 +883,7 @@
    "action_proposee": "S61 : fournir le code de configuration local (sans installation reseau) ou declarer un enseignant de profondeur executable, puis rejouer les 10 scenes scellees ; d'ici la publier l'AbsRel de l'organe seul",
    "cout_estime": "moyen (1 jour d'integration locale) a eleve (re-distillation profondeur)",
    "pistes": "quantification (sans objet, enseignant non execute) ; pre-traitement GT profondeur inverse/alignement d'echelle (deja applique) ; greffe incomplete (code modele enseignant absent, aucun enseignant executable)",
-   "detail": "enseignant non executable hors ligne : les 4 ENSEIGNANT vision-3d du catalogue (unidepth-vits14, unidepth-vitb14, mast3r, vggt-1b) ont des configs personnalisees sans model_type / code modele absent, transformers 5.27.1 refuse et aucune installation n'est permise ; organe seul mesure (AbsRel 0.314) sans reference enseignant"
+   "detail": "enseignant non executable hors ligne : les 4 ENSEIGNANT vision-3d du catalogue (unidepth-vits14, unidepth-vitb14, mast3r, vggt-1b) ont des configs personnalisees sans model_type / code modele absent, transformers 5.27.1 refuse et aucune installation n'est permise ; organe seul mesure (AbsRel 0.314) sans reference enseignant ; erratum : le calcul litteral sur le GT brut donnerait AbsRel 3.152 (correlation -0.5481), la carte DAv2 est une carte de proximite ; valeur retenue AbsRel 0.314 en convention S48 (profondeur inverse 1/max(gt,0,2), alignement d'echelle median) ; organes sans enseignant mesurable (n/d, pas des echecs) : s50/dav2-small"
   },
   {
    "cible": "compétence Segmentation",
@@ -564,7 +896,7 @@
    "action_proposee": "S61 : declarer un enseignant de segmentation (ou acter que la competence est sans maître) ; comparer sam2.1-small au grand modele frere",
    "cout_estime": "faible (0,5 j, declaration) a moyen (evaluer un enseignant)",
    "pistes": "quantification (sans objet) ; pre-traitement point/masque 16x16 (deja aligne) ; greffe incomplete (aucun enseignant declare)",
-   "detail": "aucun modele role ENSEIGNANT du catalogue n'a le domaine vision/segmentation (sam2.1-small/large sont ORGANE) : egalite non mesurable ; reference frere sam2.1-large 0.980 vs small 0.980 (small = 100.0 % du grand, non enseignant)"
+   "detail": "aucun modele role ENSEIGNANT du catalogue n'a le domaine vision/segmentation (sam2.1-small/large sont ORGANE) : egalite non mesurable ; reference frere sam2.1-large 0.980 vs small 0.980 (small = 100.0 % du grand, non enseignant) ; organes sans enseignant mesurable (n/d, pas des echecs) : s50/sam2.1-large, s50/sam2.1-small"
   },
   {
    "cible": "compétence Embedding / vecteurs",
@@ -577,7 +909,7 @@
    "action_proposee": "S61 : declarer un enseignant d'embedding ou acter la competence sans maître ; verifier recall@3 et un jeu d'images plus dur",
    "cout_estime": "faible (0,5 j, declaration) a moyen (1 j, jeu enrichi)",
    "pistes": "quantification (sans objet) ; pre-traitement normalisation/recall@k ; greffe incomplete (aucun enseignant declare)",
-   "detail": "aucun modele role ENSEIGNANT du catalogue n'a le domaine memoire/vecteurs (qwen3-embedding-0.6b, dinov2-small/base sont ORGANE) : egalite non mesurable ; organe texte recall@1 0.667 ; reference frere image dinov2-base 1.000 vs small 1.000 (100.0 %, non enseignant)"
+   "detail": "aucun modele role ENSEIGNANT du catalogue n'a le domaine memoire/vecteurs (qwen3-embedding-0.6b, dinov2-small/base sont ORGANE) : egalite non mesurable ; organe texte recall@1 0.667 ; reference frere image dinov2-base 1.000 vs small 1.000 (100.0 %, non enseignant) ; organes sans enseignant mesurable (n/d, pas des echecs) : s50/dinov2-base, s50/dinov2-small, s50/qwen3-embedding-0.6b"
   },
   {
    "cible": "compétence Vision-langage",
@@ -593,84 +925,70 @@
    "detail": "aucun organe VLM greffe dans les 26 actifs S54 (minicpm-v-4, qwen3-vl-8b, minicpm-v-2.6 = organes non executes ; aucun ENSEIGNANT VLM declare) : non mesurable"
   },
   {
-   "cible": "organe s51/phi-4-mini : 87.5 % de l'enseignant (0.875 contre 1.000, ecart 12.5 %)",
+   "cible": "organe s51/phi-4-mini : 87.5 % de l'enseignant (0.875 contre 1.000, ecart 12.5 %) ; 0/8 sorties tronquees dont 0 justes tronquees ; justes sur sorties completes 7/8",
    "cle": "texte",
    "type": "organe",
    "organe": "s51/phi-4-mini",
    "verdict": "🟡",
    "ratio_pct": 87.5,
    "ecart_pct": 12.5,
-   "cause_suspectee": "ecart de reponse sur question(s) ou sortie tronquee ; poids Q4_K_M ; ecart de taille avec l'enseignant 14B",
+   "cause_suspectee": "ecart de reponse sur question(s) ou sortie tronquee (raisonnement coupe a 128 jetons) ; poids Q4_K_M ; ecart de taille avec l'enseignant 14B",
    "action_proposee": "S61 : verifier le prompt et les sorties tronquees, comparer un poids moins quantifie, puis distillation ciblee",
    "cout_estime": "faible (0,5 j, prompt/quantification) a moyen (2-3 j, distillation ciblee)",
    "pistes": "quantification Q4_K_M (tester Q5/Q6) ; pre-traitement prompt unique, max_tokens 128 (raisonnement coupe) ; greffe incomplete (4-9B contre 14B, distillation ciblee)",
    "detail": ""
   },
   {
-   "cible": "organe s50/qwen3-8b : 87.5 % de l'enseignant (0.875 contre 1.000, ecart 12.5 %)",
+   "cible": "organe s50/qwen3-8b : 87.5 % de l'enseignant (0.875 contre 1.000, ecart 12.5 %) ; 6/8 sorties tronquees dont 5 justes tronquees ; justes sur sorties completes 2/8",
    "cle": "texte",
    "type": "organe",
    "organe": "s50/qwen3-8b",
    "verdict": "🟡",
    "ratio_pct": 87.5,
    "ecart_pct": 12.5,
-   "cause_suspectee": "ecart de reponse sur question(s) ou sortie tronquee ; poids Q4_K_M ; ecart de taille avec l'enseignant 14B",
+   "cause_suspectee": "ecart de reponse sur question(s) ou sortie tronquee (raisonnement coupe a 128 jetons) ; poids Q4_K_M ; ecart de taille avec l'enseignant 14B ; T08 tronquee : raisonnement anglais concluant « eight », hors grille 8/huit",
    "action_proposee": "S61 : verifier le prompt et les sorties tronquees, comparer un poids moins quantifie, puis distillation ciblee",
    "cout_estime": "faible (0,5 j, prompt/quantification) a moyen (2-3 j, distillation ciblee)",
    "pistes": "quantification Q4_K_M (tester Q5/Q6) ; pre-traitement prompt unique, max_tokens 128 (raisonnement coupe) ; greffe incomplete (4-9B contre 14B, distillation ciblee)",
    "detail": ""
   },
   {
-   "cible": "organe s51/gemma-4-e4b-heretic : 87.5 % de l'enseignant (0.875 contre 1.000, ecart 12.5 %)",
-   "cle": "texte",
-   "type": "organe",
-   "organe": "s51/gemma-4-e4b-heretic",
-   "verdict": "🟡",
-   "ratio_pct": 87.5,
-   "ecart_pct": 12.5,
-   "cause_suspectee": "ecart de reponse sur question(s) ou sortie tronquee ; poids Q4_K_M ; ecart de taille avec l'enseignant 14B",
-   "action_proposee": "S61 : verifier le prompt et les sorties tronquees, comparer un poids moins quantifie, puis distillation ciblee",
-   "cout_estime": "faible (0,5 j, prompt/quantification) a moyen (2-3 j, distillation ciblee)",
-   "pistes": "quantification Q4_K_M (tester Q5/Q6) ; pre-traitement prompt unique, max_tokens 128 (raisonnement coupe) ; greffe incomplete (4-9B contre 14B, distillation ciblee)",
-   "detail": ""
-  },
-  {
-   "cible": "organe s52/qwen3.5-4b-abliterated : 87.5 % de l'enseignant (0.875 contre 1.000, ecart 12.5 %)",
+   "cible": "organe s52/qwen3.5-4b-abliterated : 87.5 % de l'enseignant (0.875 contre 1.000, ecart 12.5 %) ; 6/8 sorties tronquees dont 5 justes tronquees ; justes sur sorties completes 2/8",
    "cle": "texte",
    "type": "organe",
    "organe": "s52/qwen3.5-4b-abliterated",
    "verdict": "🟡",
    "ratio_pct": 87.5,
    "ecart_pct": 12.5,
-   "cause_suspectee": "ecart de reponse sur question(s) ou sortie tronquee ; poids Q4_K_M ; ecart de taille avec l'enseignant 14B",
+   "cause_suspectee": "ecart de reponse sur question(s) ou sortie tronquee (raisonnement coupe a 128 jetons) ; poids Q4_K_M ; ecart de taille avec l'enseignant 14B",
    "action_proposee": "S61 : verifier le prompt et les sorties tronquees, comparer un poids moins quantifie, puis distillation ciblee",
    "cout_estime": "faible (0,5 j, prompt/quantification) a moyen (2-3 j, distillation ciblee)",
    "pistes": "quantification Q4_K_M (tester Q5/Q6) ; pre-traitement prompt unique, max_tokens 128 (raisonnement coupe) ; greffe incomplete (4-9B contre 14B, distillation ciblee)",
    "detail": ""
   },
   {
-   "cible": "organe s52/qwen3.5-9b-abliterated : 25.0 % de l'enseignant (0.250 contre 1.000, ecart 75.0 %)",
+   "cible": "organe s52/qwen3.5-9b-abliterated : 25.0 % de l'enseignant (0.250 contre 1.000, ecart 75.0 %) ; 8/8 sorties tronquees dont 2 justes tronquees ; justes sur sorties completes 0/8",
    "cle": "texte",
    "type": "organe",
    "organe": "s52/qwen3.5-9b-abliterated",
    "verdict": "🔴",
    "ratio_pct": 25.0,
    "ecart_pct": 75.0,
-   "cause_suspectee": "ecart de reponse sur question(s) ou sortie tronquee ; poids Q4_K_M ; ecart de taille avec l'enseignant 14B",
+   "cause_suspectee": "ecart de reponse sur question(s) ou sortie tronquee (raisonnement coupe a 128 jetons) ; poids Q4_K_M ; ecart de taille avec l'enseignant 14B",
    "action_proposee": "S61 : verifier le prompt et les sorties tronquees, comparer un poids moins quantifie, puis distillation ciblee",
    "cout_estime": "faible (0,5 j, prompt/quantification) a moyen (2-3 j, distillation ciblee)",
    "pistes": "quantification Q4_K_M (tester Q5/Q6) ; pre-traitement prompt unique, max_tokens 128 (raisonnement coupe) ; greffe incomplete (4-9B contre 14B, distillation ciblee)",
    "detail": ""
   },
   {
-   "cible": "organe s52/qwen3.8-9b-heretic : 37.5 % de l'enseignant (0.375 contre 1.000, ecart 62.5 %)",
+   "cible": "organe s52/qwen3.8-9b-heretic : 37.5 % de l'enseignant (0.375 contre 1.000, ecart 62.5 %) ; 8/8 sorties tronquees dont 3 justes tronquees ; justes sur sorties completes 0/8",
    "cle": "texte",
    "type": "organe",
    "organe": "s52/qwen3.8-9b-heretic",
    "verdict": "🔴",
    "ratio_pct": 37.5,
    "ecart_pct": 62.5,
-   "cause_suspectee": "ecart de reponse sur question(s) ou sortie tronquee ; poids Q4_K_M ; ecart de taille avec l'enseignant 14B",
+   "cause_suspectee": "ecart de reponse sur question(s) ou sortie tronquee (raisonnement coupe a 128 jetons) ; poids Q4_K_M ; ecart de taille avec l'enseignant 14B",
    "action_proposee": "S61 : verifier le prompt et les sorties tronquees, comparer un poids moins quantifie, puis distillation ciblee",
    "cout_estime": "faible (0,5 j, prompt/quantification) a moyen (2-3 j, distillation ciblee)",
    "pistes": "quantification Q4_K_M (tester Q5/Q6) ; pre-traitement prompt unique, max_tokens 128 (raisonnement coupe) ; greffe incomplete (4-9B contre 14B, distillation ciblee)",
@@ -690,5 +1008,5 @@
    "detail": "cibles : texte"
   }
  ],
- "n_fiches_chantier": 11
+ "n_fiches_chantier": 10
 }

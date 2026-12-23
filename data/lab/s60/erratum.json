@@ -1,0 +1,264 @@
+{
+ "schema": "numenia.s60.erratum/1",
+ "session": "S60",
+ "date": "2026-12-23T16:45:01+00:00",
+ "principe": "aucun jeu scelle modifie, aucune preuve brute modifiee ; corrections et transparence publiees et justifiees",
+ "texte": {
+  "regle": "T03 accepte desormais la forme textuelle « soixante[- ]huit » (comme T04 accepte « soixante[- ]dix ») ; la grille scellee texte.json reste inchangee ; les preuves brutes restent publiees telles quelles",
+  "grille_scellee_inchangee": true,
+  "texte_sha256": "bea2cf111af55fe9c354dedb19f45bad0982caceb0ec70919d7f3bc286038ac6",
+  "n_questions": 8,
+  "corrections": [
+   {
+    "organe": "s51/gemma-4-e4b-heretic",
+    "role": "organe",
+    "question_id": "T03",
+    "reponse": "Soixante-huit.",
+    "finish_reason": "stop",
+    "tronque": false,
+    "motif": "forme textuelle « soixante-huit » equivalente a 68, comme T04 accepte « soixante-dix » ; reponse non tronquee"
+   }
+  ],
+  "organes": {
+   "s50/gemma-4-12b": {
+    "role": "organe",
+    "n": 8,
+    "score_brut": 1.0,
+    "score": 1.0,
+    "corrections": 0,
+    "sorties_tronquees": 0,
+    "justes_tronquees": 0,
+    "justes_non_tronquees": 8,
+    "justes_finales_non_tronquees": 8,
+    "taux_non_tronque": 1.0
+   },
+   "s50/hermes-4-14b": {
+    "role": "enseignant",
+    "n": 8,
+    "score_brut": 1.0,
+    "score": 1.0,
+    "corrections": 0,
+    "sorties_tronquees": 0,
+    "justes_tronquees": 0,
+    "justes_non_tronquees": 8,
+    "justes_finales_non_tronquees": 8,
+    "taux_non_tronque": 1.0
+   },
+   "s50/ornith-9b-uncensored": {
+    "role": "organe",
+    "n": 8,
+    "score_brut": 1.0,
+    "score": 1.0,
+    "corrections": 0,
+    "sorties_tronquees": 0,
+    "justes_tronquees": 0,
+    "justes_non_tronquees": 8,
+    "justes_finales_non_tronquees": 8,
+    "taux_non_tronque": 1.0
+   },
+   "s50/qwen3-4b": {
+    "role": "organe",
+    "n": 8,
+    "score_brut": 1.0,
+    "score": 1.0,
+    "corrections": 0,
+    "sorties_tronquees": 0,
+    "justes_tronquees": 0,
+    "justes_non_tronquees": 8,
+    "justes_finales_non_tronquees": 8,
+    "taux_non_tronque": 1.0
+   },
+   "s50/qwen3-8b": {
+    "role": "organe",
+    "n": 8,
+    "score_brut": 0.875,
+    "score": 0.875,
+    "corrections": 0,
+    "sorties_tronquees": 6,
+    "justes_tronquees": 5,
+    "justes_non_tronquees": 2,
+    "justes_finales_non_tronquees": 2,
+    "taux_non_tronque": 0.25
+   },
+   "s51/gemma-4-e4b-heretic": {
+    "role": "organe",
+    "n": 8,
+    "score_brut": 0.875,
+    "score": 1.0,
+    "corrections": 1,
+    "sorties_tronquees": 0,
+    "justes_tronquees": 0,
+    "justes_non_tronquees": 7,
+    "justes_finales_non_tronquees": 8,
+    "taux_non_tronque": 1.0
+   },
+   "s51/llama-3.1-8b-abliterated": {
+    "role": "organe",
+    "n": 8,
+    "score_brut": 1.0,
+    "score": 1.0,
+    "corrections": 0,
+    "sorties_tronquees": 0,
+    "justes_tronquees": 0,
+    "justes_non_tronquees": 8,
+    "justes_finales_non_tronquees": 8,
+    "taux_non_tronque": 1.0
+   },
+   "s51/phi-4-mini": {
+    "role": "organe",
+    "n": 8,
+    "score_brut": 0.875,
+    "score": 0.875,
+    "corrections": 0,
+    "sorties_tronquees": 0,
+    "justes_tronquees": 0,
+    "justes_non_tronquees": 7,
+    "justes_finales_non_tronquees": 7,
+    "taux_non_tronque": 0.875
+   },
+   "s52/gemma-4-12b-heretic": {
+    "role": "organe",
+    "n": 8,
+    "score_brut": 1.0,
+    "score": 1.0,
+    "corrections": 0,
+    "sorties_tronquees": 0,
+    "justes_tronquees": 0,
+    "justes_non_tronquees": 8,
+    "justes_finales_non_tronquees": 8,
+    "taux_non_tronque": 1.0
+   },
+   "s52/qwen3.5-4b-abliterated": {
+    "role": "organe",
+    "n": 8,
+    "score_brut": 0.875,
+    "score": 0.875,
+    "corrections": 0,
+    "sorties_tronquees": 6,
+    "justes_tronquees": 5,
+    "justes_non_tronquees": 2,
+    "justes_finales_non_tronquees": 2,
+    "taux_non_tronque": 0.25
+   },
+   "s52/qwen3.5-9b-abliterated": {
+    "role": "organe",
+    "n": 8,
+    "score_brut": 0.25,
+    "score": 0.25,
+    "corrections": 0,
+    "sorties_tronquees": 8,
+    "justes_tronquees": 2,
+    "justes_non_tronquees": 0,
+    "justes_finales_non_tronquees": 0,
+    "taux_non_tronque": 0.0
+   },
+   "s52/qwen3.8-9b-heretic": {
+    "role": "organe",
+    "n": 8,
+    "score_brut": 0.375,
+    "score": 0.375,
+    "corrections": 0,
+    "sorties_tronquees": 8,
+    "justes_tronquees": 3,
+    "justes_non_tronquees": 0,
+    "justes_finales_non_tronquees": 0,
+    "taux_non_tronque": 0.0
+   }
+  },
+  "notes": {
+   "s50/qwen3-8b": "T08 : sortie tronquee (128 jetons), raisonnement en anglais concluant « eight » ; la grille scellee attend 8 ou huit et le raisonnement n'est pas une reponse finale : T08 reste faux (pas de correction)."
+  }
+ },
+ "profondeur": {
+  "organe": "s50/dav2-small",
+  "n_scenes": 10,
+  "absrel_litteral_gt_brut": 3.152,
+  "correlation_litterale_moyenne": -0.5481,
+  "absrel_convention_s48": 0.3136,
+  "correlation_convention_s48_moyenne": 0.9885,
+  "explication": "le .npy scelle est la profondeur metrique GT ; la carte DAv2 est une carte de proximite (proche = grand) ; le calcul litteral sur le GT brut donne un AbsRel absurde et une correlation negative (carte inversee) ; le juge S48 compare a la profondeur inverse 1/max(gt,0,2) avec alignement d'echelle median (grille 45x60) : valeur retenue = convention S48",
+  "scenes": {
+   "0000": {
+    "absrel_litteral": 3.0984,
+    "correlation_litterale": -0.5475,
+    "echelle_litterale": 2.9625,
+    "absrel_convention_s48": 0.3114,
+    "echelle_convention_s48": 0.1815,
+    "correlation_convention_s48": 0.9888
+   },
+   "0001": {
+    "absrel_litteral": 2.9745,
+    "correlation_litterale": -0.5433,
+    "echelle_litterale": 2.9015,
+    "absrel_convention_s48": 0.2826,
+    "echelle_convention_s48": 0.1769,
+    "correlation_convention_s48": 0.987
+   },
+   "0002": {
+    "absrel_litteral": 3.6639,
+    "correlation_litterale": -0.5525,
+    "echelle_litterale": 3.4477,
+    "absrel_convention_s48": 0.394,
+    "echelle_convention_s48": 0.206,
+    "correlation_convention_s48": 0.9897
+   },
+   "0003": {
+    "absrel_litteral": 3.0849,
+    "correlation_litterale": -0.5485,
+    "echelle_litterale": 3.0831,
+    "absrel_convention_s48": 0.3062,
+    "echelle_convention_s48": 0.1886,
+    "correlation_convention_s48": 0.9886
+   },
+   "0004": {
+    "absrel_litteral": 3.165,
+    "correlation_litterale": -0.5448,
+    "echelle_litterale": 3.1669,
+    "absrel_convention_s48": 0.3205,
+    "echelle_convention_s48": 0.1923,
+    "correlation_convention_s48": 0.9881
+   },
+   "0005": {
+    "absrel_litteral": 3.0235,
+    "correlation_litterale": -0.5458,
+    "echelle_litterale": 2.9842,
+    "absrel_convention_s48": 0.2867,
+    "echelle_convention_s48": 0.1805,
+    "correlation_convention_s48": 0.9878
+   },
+   "0006": {
+    "absrel_litteral": 3.2337,
+    "correlation_litterale": -0.5463,
+    "echelle_litterale": 3.0682,
+    "absrel_convention_s48": 0.3273,
+    "echelle_convention_s48": 0.1848,
+    "correlation_convention_s48": 0.9885
+   },
+   "0007": {
+    "absrel_litteral": 3.3772,
+    "correlation_litterale": -0.552,
+    "echelle_litterale": 3.3715,
+    "absrel_convention_s48": 0.3416,
+    "echelle_convention_s48": 0.201,
+    "correlation_convention_s48": 0.9895
+   },
+   "0008": {
+    "absrel_litteral": 2.894,
+    "correlation_litterale": -0.5515,
+    "echelle_litterale": 2.9146,
+    "absrel_convention_s48": 0.2768,
+    "echelle_convention_s48": 0.1793,
+    "correlation_convention_s48": 0.9882
+   },
+   "0009": {
+    "absrel_litteral": 3.0046,
+    "correlation_litterale": -0.5485,
+    "echelle_litterale": 3.0409,
+    "absrel_convention_s48": 0.2889,
+    "echelle_convention_s48": 0.1844,
+    "correlation_convention_s48": 0.9885
+   }
+  },
+  "duree_s": 16.5
+ }
+}

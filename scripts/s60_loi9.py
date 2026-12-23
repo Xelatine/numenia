@@ -38,6 +38,7 @@ EVENEMENTS = [
     ("S60-rapport", "rapport de session S60", "data/lab/s60/rapport.md"),
     ("S60-identite", "identite S40 8/8 et holdout scelle", "data/lab/s60/identite.json"),
     ("S60-tentatives-profondeur", "tentatives de chargement des enseignants profondeur", "data/lab/s60/tentatives_profondeur.json"),
+    ("S60-erratum", "erratum publie : grille T03 et convention profondeur, jeux scelles inchanges", "data/lab/s60/erratum.json"),
 ]
 
 
