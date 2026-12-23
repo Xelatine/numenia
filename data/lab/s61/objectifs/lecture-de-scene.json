@@ -1,0 +1,153 @@
+{
+ "schema": "numenia.s61.plan/1",
+ "session": "S61",
+ "date": "2026-12-23T17:55:26+00:00",
+ "nom": "lecture de scène",
+ "slug": "lecture-de-scene",
+ "description": "regarde une image locale, décris les objets visibles et réponds à une question à l'écrit",
+ "entrees": [
+  {
+   "nom": "image",
+   "source": "data/lab/s61/banque_v3/assets/2d/D01.png",
+   "format": "fichier"
+  }
+ ],
+ "sorties": [
+  {
+   "nom": "texte",
+   "cible": "écran local",
+   "format": "texte_ecran"
+  }
+ ],
+ "contraintes": {
+  "hors_ligne": true,
+  "description_structuree_obligatoire": true
+ },
+ "besoins_detectes": {
+  "dossier": false,
+  "vision": true,
+  "voix_sortie": false,
+  "voix_entree": false,
+  "action": false,
+  "texte": true
+ },
+ "organes": [
+  {
+   "capacite": "texte.generer",
+   "organe": "s51/gemma-4-e4b-heretic",
+   "source": "configs/s61/actif.yaml",
+   "seuil_gate": 0.95,
+   "statut": "valide"
+  },
+  {
+   "capacite": "image.profondeur",
+   "organe": "s50/dav2-small",
+   "source": "socle S54",
+   "seuil_gate": 0.0,
+   "statut": "socle"
+  },
+  {
+   "capacite": "image.segmentation",
+   "organe": "s50/sam2.1-small",
+   "source": "socle S54",
+   "seuil_gate": 0.0,
+   "statut": "socle"
+  },
+  {
+   "capacite": "image.description",
+   "organe": "traducteur structure local vision_vers_texte (VLM: 🔴 n/d, aucun VLM executable hors ligne)",
+   "source": "scripts/s61_traduction.py",
+   "seuil_gate": 0.0,
+   "statut": "socle"
+  }
+ ],
+ "pipeline": [
+  {
+   "etape": "voir",
+   "entree": "image.rgb/1",
+   "sortie": "description structuree + profondeur + masque",
+   "organe": "dav2-small + sam2.1-small + traducteur structure"
+  },
+  {
+   "etape": "raisonner",
+   "entree": "texte/1",
+   "sortie": "texte/1",
+   "organe": "s51/gemma-4-e4b-heretic",
+   "seuil_gate": 0.95
+  },
+  {
+   "etape": "afficher",
+   "entree": "texte/1",
+   "sortie": "texte ecran",
+   "organe": "interface locale"
+  },
+  {
+   "etape": "tracer",
+   "entree": "evenement",
+   "sortie": "journal loi 9",
+   "organe": "journal S61 etiquete"
+  }
+ ],
+ "config_executable": {
+  "organes": [
+   {
+    "capacite": "texte.generer",
+    "organe": "s51/gemma-4-e4b-heretic",
+    "seuil_gate": 0.95
+   },
+   {
+    "capacite": "image.profondeur",
+    "organe": "s50/dav2-small",
+    "seuil_gate": 0.0
+   },
+   {
+    "capacite": "image.segmentation",
+    "organe": "s50/sam2.1-small",
+    "seuil_gate": 0.0
+   },
+   {
+    "capacite": "image.description",
+    "organe": "traducteur structure local vision_vers_texte (VLM: 🔴 n/d, aucun VLM executable hors ligne)",
+    "seuil_gate": 0.0
+   }
+  ],
+  "seuil_gate_texte": 0.95,
+  "entrees": [
+   {
+    "nom": "image",
+    "source": "data/lab/s61/banque_v3/assets/2d/D01.png",
+    "format": "fichier"
+   }
+  ],
+  "sorties": [
+   {
+    "nom": "texte",
+    "cible": "écran local",
+    "format": "texte_ecran"
+   }
+  ],
+  "contraintes": {
+   "hors_ligne": true,
+   "description_structuree_obligatoire": true
+  },
+  "journal": "loi9",
+  "tunnel": "S48 (declaree . isolee . ablatable)",
+  "egalite": "S60 avant toute greffe",
+  "hors_ligne": true
+ },
+ "cout_estime": {
+  "memoire_estimee_mo": 0.0,
+  "latence_estimee_s": 4.5,
+  "regle": "estimation avant execution, publiee"
+ },
+ "controles": [
+  "aucune greffe sans tunnel S48",
+  "egalite S60 avant integration",
+  "score de fusion recalcule",
+  "loi 9 sur chaque evenement"
+ ],
+ "statut": "propose",
+ "valide_par_operateur": false,
+ "propose_par": "agent integrateur S61",
+ "config_fichier": null
+}

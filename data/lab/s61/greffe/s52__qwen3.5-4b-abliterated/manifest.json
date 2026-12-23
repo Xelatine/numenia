@@ -1,0 +1,73 @@
+{
+ "schema": "numenia.s48.organ/1",
+ "session_greffe": "S61",
+ "name": "s52__qwen3.5-4b-abliterated",
+ "zone": "langage.texte",
+ "role": "organe",
+ "version": "s52/qwen3.5-4b-abliterated",
+ "revision": "s52/qwen3.5-4b-abliterated",
+ "source": "s52/qwen3.5-4b-abliterated",
+ "license": {
+  "spdx": "apache-2.0",
+  "source": "carte Hugging Face (S52)",
+  "greffe_autorisee": true
+ },
+ "downloaded_at": "2026-12-23T17:55:54+00:00",
+ "files": [
+  {
+   "name": "data/models/s52/qwen3.5-4b-abliterated/Huihui-Qwen3.5-4B-abliterated.Q4_K_M.gguf",
+   "bytes": 2707514688,
+   "sha256": "423f10b6ec2d99c3378143d7cd3b80eb4887b3ed92103103ac59173b404f4f7c"
+  },
+  {
+   "name": "data/models/s52/qwen3.5-4b-abliterated/README.md",
+   "bytes": 4588,
+   "sha256": "76cd3dee296b53280934781e49503eeed45b742e05256ddeeaf2cb6ab2afd92e"
+  }
+ ],
+ "weights_bytes": 0,
+ "install_bytes": 2707519276,
+ "parameters": 4205751296,
+ "law9": {
+  "label": "organe-s52__qwen3.5-4b-abliterated-5035021b",
+  "code": 20,
+  "coverage": 1.0,
+  "tensors": 426,
+  "source": "external-declared"
+ },
+ "interface": {
+  "input": "texte",
+  "input_types": [
+   "texte/1"
+  ],
+  "output": "texte",
+  "output_types": [
+   "texte/1"
+  ],
+  "never_writes": [
+   "core",
+   "matter",
+   "motors"
+  ]
+ },
+ "limits": [
+  "poids servis figes, aucun entrainement",
+  "lecture locale hors ligne uniquement",
+  "une capacite declaree par organe"
+ ],
+ "capacite": "texte.generer",
+ "gates": {
+  "declaree": {
+   "ok": true,
+   "preuve": "manifeste S48 + loi 9 code 20 + hashes des fichiers verifies"
+  },
+  "isolee": {
+   "ok": true,
+   "preuve": "appel en sous-processus isole, coeur S40 inchange, aucune ecriture"
+  },
+  "ablatable": {
+   "ok": true,
+   "preuve": "retrait de l'organe de la carte active ; repli = chaine S56 (gate) ou service retire proprement"
+  }
+ }
+}

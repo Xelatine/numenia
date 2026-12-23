@@ -1,0 +1,142 @@
+{
+ "schema": "numenia.s61.plan/1",
+ "session": "S61",
+ "date": "2026-12-23T17:55:26+00:00",
+ "nom": "veille de l'inbox",
+ "slug": "veille-de-l-inbox",
+ "description": "surveille le dossier models/inbox et décris les nouveautés à voix haute",
+ "entrees": [
+  {
+   "nom": "inbox",
+   "source": "models/inbox",
+   "format": "dossier surveille"
+  }
+ ],
+ "sorties": [
+  {
+   "nom": "voix",
+   "cible": "haut-parleur local",
+   "format": "voix"
+  }
+ ],
+ "contraintes": {
+  "hors_ligne": true,
+  "sans_validation": false
+ },
+ "besoins_detectes": {
+  "dossier": true,
+  "vision": false,
+  "voix_sortie": true,
+  "voix_entree": false,
+  "action": false,
+  "texte": true
+ },
+ "organes": [
+  {
+   "capacite": "texte.generer",
+   "organe": "s51/gemma-4-e4b-heretic",
+   "source": "configs/s61/actif.yaml",
+   "seuil_gate": 0.95,
+   "statut": "valide"
+  },
+  {
+   "capacite": "audio.synthese",
+   "organe": "voix locale Piper fr_FR-siwis-medium",
+   "source": "data/lab/s31/voix/fr_FR-siwis-medium.onnx (deja presente)",
+   "seuil_gate": 0.0,
+   "statut": "socle"
+  },
+  {
+   "capacite": "surveillance.dossier",
+   "organe": "boucle numenia_loop sur models/inbox",
+   "source": "scripts/numenia_loop.py",
+   "seuil_gate": 0.0,
+   "statut": "socle"
+  }
+ ],
+ "pipeline": [
+  {
+   "etape": "surveiller",
+   "entree": "dossier models/inbox",
+   "sortie": "nouveaux manifestes/IA",
+   "organe": "numenia_loop",
+   "action": "detecter -> disséquer -> greffer -> égalité -> fusion"
+  },
+  {
+   "etape": "raisonner",
+   "entree": "texte/1",
+   "sortie": "texte/1",
+   "organe": "s51/gemma-4-e4b-heretic",
+   "seuil_gate": 0.95
+  },
+  {
+   "etape": "parler",
+   "entree": "texte/1",
+   "sortie": "audio.wav/1",
+   "organe": "Piper local (voix deja presente)"
+  },
+  {
+   "etape": "tracer",
+   "entree": "evenement",
+   "sortie": "journal loi 9",
+   "organe": "journal S61 etiquete"
+  }
+ ],
+ "config_executable": {
+  "organes": [
+   {
+    "capacite": "texte.generer",
+    "organe": "s51/gemma-4-e4b-heretic",
+    "seuil_gate": 0.95
+   },
+   {
+    "capacite": "audio.synthese",
+    "organe": "voix locale Piper fr_FR-siwis-medium",
+    "seuil_gate": 0.0
+   },
+   {
+    "capacite": "surveillance.dossier",
+    "organe": "boucle numenia_loop sur models/inbox",
+    "seuil_gate": 0.0
+   }
+  ],
+  "seuil_gate_texte": 0.95,
+  "entrees": [
+   {
+    "nom": "inbox",
+    "source": "models/inbox",
+    "format": "dossier surveille"
+   }
+  ],
+  "sorties": [
+   {
+    "nom": "voix",
+    "cible": "haut-parleur local",
+    "format": "voix"
+   }
+  ],
+  "contraintes": {
+   "hors_ligne": true,
+   "sans_validation": false
+  },
+  "journal": "loi9",
+  "tunnel": "S48 (declaree . isolee . ablatable)",
+  "egalite": "S60 avant toute greffe",
+  "hors_ligne": true
+ },
+ "cout_estime": {
+  "memoire_estimee_mo": 0.0,
+  "latence_estimee_s": 4.0,
+  "regle": "estimation avant execution, publiee"
+ },
+ "controles": [
+  "aucune greffe sans tunnel S48",
+  "egalite S60 avant integration",
+  "score de fusion recalcule",
+  "loi 9 sur chaque evenement"
+ ],
+ "statut": "propose",
+ "valide_par_operateur": false,
+ "propose_par": "agent integrateur S61",
+ "config_fichier": null
+}
