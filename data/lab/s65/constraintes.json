@@ -2,7 +2,7 @@
  "schema": "numenia.s65.constraintes/1",
  "session": "S65",
  "titre": "Contraintes dures : suites revalidees, digests, S64 intacte, hors ligne, pas de push",
- "date": "2026-12-24T18:56:29+00:00",
+ "date": "2026-12-24T19:11:47+00:00",
  "methode_independante": "Snapshots et executions en sous-processus, comparaisons SHA-256, git show/diff/status, AST.",
  "ok": true,
  "n_controles": 6,
@@ -13,7 +13,7 @@
  "dettes": [],
  "controles": [
   {
-   "id": "C1-01",
+   "id": "K1-01",
    "libelle": "Les suites S56 (12/12), S54 (10/10) et S46b (10/10) sont revalidees integralement et les dossiers restaures a l'identique",
    "statut": "PASS",
    "gravite": null,
@@ -24,7 +24,7 @@
       "script": "data/lab/s56/tests/suite_s56.py",
       "resultat": "data/lab/s56/tests/resultats.json",
       "code_retour": 0,
-      "duree_s": 0.68,
+      "duree_s": 0.69,
       "resume": {
        "passed": 12,
        "total": 12,
@@ -113,7 +113,7 @@
       "script": "data/lab/s54/tests/suite_s54.py",
       "resultat": "data/lab/s54/tests/resultats.json",
       "code_retour": 0,
-      "duree_s": 8.27,
+      "duree_s": 8.28,
       "resume": {
        "passed": 10,
        "total": 10,
@@ -192,11 +192,11 @@
       "script": "sandbox/test_s46b.py",
       "resultat": "data/lab/s46b/tests/suite.json",
       "code_retour": 0,
-      "duree_s": 6.27,
+      "duree_s": 6.24,
       "resume": {
        "green": 10,
        "total": 10,
-       "wall_seconds": 2.871,
+       "wall_seconds": 2.858,
        "attendu": 10,
        "details": [
         {
@@ -273,7 +273,7 @@
    "proposition": null
   },
   {
-   "id": "C1-02",
+   "id": "K1-02",
    "libelle": "Les digests memoire S43, dialogues S43 et coeur S40 sont inchanges",
    "statut": "PASS",
    "gravite": null,
@@ -294,7 +294,7 @@
    "proposition": null
   },
   {
-   "id": "C1-03",
+   "id": "K1-03",
    "libelle": "S64 est intacte : aucun fichier touche par S64 n'a ete modifie (ni par les commits S65, ni dans le worktree)",
    "statut": "PASS",
    "gravite": null,
@@ -587,7 +587,7 @@
    "proposition": null
   },
   {
-   "id": "C1-04",
+   "id": "K1-04",
    "libelle": "Les scripts S65 sont 100 % hors ligne : aucune bibliotheque cliente reseau, aucune URL externe, aucun appel curl/wget",
    "statut": "PASS",
    "gravite": null,
@@ -815,15 +815,18 @@
    "proposition": null
   },
   {
-   "id": "C1-05",
+   "id": "K1-05",
    "libelle": "Les commits S65 ne touchent que les scripts s65_* et les artefacts data/lab/s65/** (aucune reparation S64)",
    "statut": "PASS",
    "gravite": null,
    "methode_independante": "Liste git de tous les fichiers modifies ou ajoutes entre ddb47ff et HEAD ; filtre par prefixe autorise scripts/s65_ et data/lab/s65/.",
    "preuve": {
-    "n_fichiers_modifies": 23,
+    "n_fichiers_modifies": 29,
     "fichiers": [
+     "data/lab/s65/constraintes.json",
      "data/lab/s65/e_visuel.json",
+     "data/lab/s65/harnais/README.md",
+     "data/lab/s65/harnais/scene_visuelle.py",
      "data/lab/s65/partie_a.json",
      "data/lab/s65/partie_b.json",
      "data/lab/s65/partie_c.json",
@@ -839,20 +842,23 @@
      "data/lab/s65/preuves_visuelles/07_mouvements.png",
      "data/lab/s65/preuves_visuelles/08_constructeur.png",
      "data/lab/s65/preuves_visuelles/09_constructeur_apres_correction.png",
+     "data/lab/s65/rapport.md",
      "scripts/s65_a_chimie.py",
      "scripts/s65_b_liberte.py",
      "scripts/s65_c_identite.py",
      "scripts/s65_common.py",
+     "scripts/s65_constraintes.py",
      "scripts/s65_d_constructeur.py",
      "scripts/s65_e_app.py",
-     "scripts/s65_f_ancrages.py"
+     "scripts/s65_f_ancrages.py",
+     "scripts/s65_rapport.py"
     ],
     "hors_perimetre_s65": []
    },
    "proposition": null
   },
   {
-   "id": "C1-06",
+   "id": "K1-06",
    "libelle": "Aucun push n'a ete effectue : origin/main reste a d53b8bd",
    "statut": "PASS",
    "gravite": null,
@@ -860,9 +866,10 @@
    "preuve": {
     "origin_main": "d53b8bda7a518478308990f09c2109779ebaaa6e",
     "origin_attendu": "d53b8bd",
-    "head": "c02f4bd01a2ed948969fb2fc3c450e105b7bf21f",
+    "head_au_moment_du_controle": "13221aadb98e4c1759eee2b3f5ae29846c8b170c",
     "branche": "main",
-    "commits_avance_locale": "38"
+    "commits_avance_locale": "41",
+    "note": "Le commit de publication du rapport et de constraintes.json peut suivre ce controle ; il n'ajoute que des fichiers data/lab/s65/** et scripts/s65_* dans le perimetre autorise. La contrainte verifiee ici est origin/main == d53b8bd."
    },
    "proposition": null
   }

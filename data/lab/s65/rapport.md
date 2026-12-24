@@ -1,21 +1,21 @@
 # S65 — Projet Numenia : la vérification totale — audit indépendant de la naissance (S64)
 
-**Session** : S65 · **Date** : 2026-12-24T18:58:55+00:00 · **Base auditée** : S64 `ddb47ff` · **origin/main** : `d53b8bd` (aucun push) · **S64 non modifiée** · **100 % hors ligne**.
+**Session** : S65 · **Date** : 2026-12-24T19:11:47+00:00 · **Base auditée** : S64 `ddb47ff` · **origin/main** : `d53b8bd` (aucun push) · **S64 non modifiée** · **100 % hors ligne**.
 
 S65 ne répare rien : elle vérifie, publie et propose. Chaque contrôle a été re-testé par une méthode différente de celle de S64 (instrumentation, contre-test, sondes externes, comparaison de hash, inspection visuelle sur captures de la fenêtre réelle). Les méthodes qui ré-utiliseraient la relecture du même code sont comptées comme non faites ; les limites de méthode sont publiées.
 
-**Décompte global** : 62 contrôles — **13 ÉCHECS**, **8 DETTES**, **41 PASS**.
+**Décompte global** : 62 contrôles — **13 ÉCHECS**, **10 DETTES**, **39 PASS**.
 
 | Partie | PASS | ÉCHEC | DETTE |
 |---|---:|---:|---:|
-| Partie A | 7 | 3 | 2 |
+| Partie A | 6 | 3 | 3 |
 | Partie B | 6 | 2 | 0 |
 | Partie C | 7 | 2 | 3 |
 | Partie D | 9 | 2 | 0 |
-| Partie E | 2 | 4 | 3 |
+| Partie E | 1 | 4 | 4 |
 | Partie F | 4 | 0 | 0 |
 | Contraintes dures | 6 | 0 | 0 |
-| **Total** | **41** | **13** | **8** |
+| **Total** | **39** | **13** | **10** |
 
 ---
 
@@ -209,7 +209,21 @@ la valeur active est Camille partout, mais l'ancienne valeur reste dans la trace
 
 ## 2. DETTES CONFIRMÉES
 
-8 dette(s) confirmée(s), classée(s) par gravité décroissante.
+10 dette(s) confirmée(s), classée(s) par gravité décroissante.
+
+### A1-08 — Dette — cas non prevu « profil actif + organe en quarantaine » non injectable : aucun registre de quarantaine n'existe et la chimie ignore la quarantaine
+
+- **Source** : Partie A · **Statut** : DETTE · **Gravité** : moyen
+- **Méthode indépendante** : Recherche directe d'un registre de quarantaine dans data/lab/s62 ; lecture du module s64_chimie.py pour toute reference a la quarantaine ; generation sous profil urgence en presence des fichiers trouves.
+
+**Preuve** :
+
+```
+aucun fichier quarantaine* n'existe dans data/lab/s62 : le cas demande n'a pas pu etre injecte reellement ; la generation sous urgence ne leve pas d'exception mais le module chimie ignore totalement la quarantaine (aucun couplage chimie-organes). Le controle n'est donc pas un PASS.
+{"registre_quarantaine_present": false, "fichiers_quarantaine": [], "module_chimie_parle_quarantaine": false, "sortie_identique": true}
+```
+
+- **Correctif proposé (non appliqué)** : Creer un registre de quarantaine de test (ou exposer une entree en quarantaine) et verifier le couplage chimie-organes, ou acter formellement que la chimie n'est pas couplee a la quarantaine.
 
 ### A1-09 — Dette — chimie minimale sans metriques gated/latence/abstention et sans articulation quarantaine
 
@@ -254,6 +268,20 @@ identite 8/8 partout mais aucun melange emotionnel n'est exprime : nom inconnu -
 ```
 
 - **Correctif proposé (non appliqué)** : Declarer la voix comme gabarits et non generation libre, ou brancher un decodeur de langue sur le coeur S40.
+
+### E1-06 — Dette de methode — correction d'un champ dans l'app : effet observe par harnais sur widgets Tk reels, mais clic souris OS physique non delivre
+
+- **Source** : Partie E · **Statut** : DETTE · **Gravité** : moyenne
+- **Méthode indépendante** : Dans une copie bac a sable isolee (dossier temporaire systeme, original non touche) : fenetre Tk reelle, selection TreeviewSelect de la ligne appellation, saisie de Camille dans le champ VALEUR, invocation du bouton reel « corriger la ligne » ; capture avant/apres ; lecture des fichiers de la copie. Limite : Windows a refuse l'activation foreground (HWND 0xa0d28), aucun clic souris OS n'a ete delivre.
+
+**Preuve** :
+
+```
+L'effet du bouton reel est observe : la ligne passe de Alex a Camille, le sha256 de la fiche change, le statut vert confirme la propagation ; le coeur passe a Camille et la memoire enregistre la correction ; l'ancienne valeur Alex reste dans la trace d'audit (echec D2-07) et la colonne Source affiche « — » apres correction. Le controle reste une DETTE de methode car le clic souris OS demande par la consigne n'a pas pu etre execute (harnais widget uniquement).
+{"interaction_visuelle": {"faisable": true, "effet_visuel": true, "detail": "Bouton reel « corriger la ligne » invoque apres selection TreeviewSelect de appellation et saisie Camille dans le widget Entry ; valeur, sha et statut changent a l'ecran."}, "captures": ["preuves_visuelles/01_organes.png", "preuves_visuelles/02_objectifs.png", "preuves_visuelles/03_fusion.png", "preuves_visuelles/04_journal.png", "preuves_visuelles/05_api.png", "preuves_visuelles/06_parler.png", "preuves_visuelles/07_mouvements.png", "preuves_visuelles/08_constructeur.png", "preuves_visuelles/09_constructeur_apres_correction.png"], "fichiers_bac_a_sable": "data/constructeur/fiche.yaml, data/lab/s64/constructeur/fiche_publiee.json, memoire_identite.json, data/lab/s64/identite/coeur.json, data/lab/s64/journal.jsonl"}
+```
+
+- **Correctif proposé (non appliqué)** : Refaire la passe visuelle avec un clic souris OS reel quand la fenetre peut etre activee au premier plan (session dediee) ; conserver le resultat du harnais comme preuve intermediaire.
 
 ### E1-07 — Les troncatures visuelles (dont la troncature deja connue de S62) sont corrigees
 
@@ -346,10 +374,10 @@ L'en-tete affiche encore « NUMENIA // LA MÉTICULE S62 » alors que le titre de
 - **Partie F** — Les ancrages de l'avenir et la verification negative globale · Méthode : Inspections directes du disque, AST des appels de fonctions, git log des ajouts S64, et releve statique des surfaces actives.
   - Note : La chambre contient un .gitkeep de 0 octet : aucune oeuvre n'y est stockee.
 - **Contraintes dures** — Contraintes dures : suites revalidees, digests, S64 intacte, hors ligne, pas de push · Méthode : Snapshots et executions en sous-processus, comparaisons SHA-256, git show/diff/status, AST.
-- **Limite de méthode de la Partie E** : la fenêtre a été lancée et capturée en mode fenêtre réel; Windows a refusé l'activation foreground (verrou sur HWND 0xa0d28) et Tk n'accepte pas le clic/clavier background du pilote. Les actions ont donc été exécutées dans la vraie fenêtre Tk par un harnais local sur les widgets réels (bouton `.invoke()`, sélection Treeview, `<<TreeviewSelect>>`), sans clic souris OS physique. Les 9 captures et le détail sont dans `data/lab/s65/preuves_visuelles/` et `data/lab/s65/e_visuel.json`.
+- **Limite de méthode de la Partie E** : la fenêtre a été lancée et capturée en mode fenêtre réel; Windows a refusé l'activation foreground (verrou sur HWND 0xa0d28) et Tk n'accepte pas le clic/clavier background du pilote. Les actions ont donc été exécutées dans la vraie fenêtre Tk par un harnais local sur les widgets réels (bouton `.invoke()`, sélection Treeview, `<<TreeviewSelect>>`), sans clic souris OS physique ; le contrôle E1-06 est en DETTE de méthode, pas en PASS. Les 9 captures, le détail et le harnais conservé sont dans `data/lab/s65/preuves_visuelles/`, `data/lab/s65/e_visuel.json` et `data/lab/s65/harnais/`.
 - **Suites et contraintes** : les dossiers `data/lab/s56`, `data/lab/s54`, `data/lab/s46b` ont été copiés dans le dossier temporaire système avant exécution des suites, puis restaurés à l'identique (hash d'arbre avant == après). Les résultats lus sont ceux produits par cette ré-exécution indépendante.
 
-### 3.1 Partie A — 7 contrôle(s) passé(s)
+### 3.1 Partie A — 6 contrôle(s) passé(s)
 
 ### A1-01 — Les 7 profils chimiques existent (calme, recompense, urgence, nouveaute, lien, fatigue, erreur)
 
@@ -407,7 +435,7 @@ L'en-tete affiche encore « NUMENIA // LA MÉTICULE S62 » alors que le titre de
  "sortie": {
   "schema": "numenia.s64.chimie.tests/1",
   "session": "S64",
-  "date": "2026-12-24T18:15:32+00:00",
+  "date": "2026-12-24T19:11:00+00:00",
   "passed": 7,
   "total": 7,
   "ok": true,
@@ -440,19 +468,7 @@ L'en-tete affiche encore « NUMENIA // LA MÉTICULE S62 » alors que le titre de
 
 ```
 les profils sont sans etat : aucune derive, aucune mutation ; la vitesse n'est pas un critere de verdict
-{"n_transitions": 560, "erreurs": [], "duree_s": 2.2977}
-```
-
-### A1-08 — Cas non prevu — profil actif + organe en quarantaine
-
-- **Source** : Partie A · **Statut** : PASS · **Gravité** : —
-- **Méthode indépendante** : Generation sous profil urgence en presence du registre de quarantaine S62 ; lecture AST/texte du module chimie pour toute reference a la quarantaine.
-
-**Preuve** :
-
-```
-la chimie survit (aucune exception) mais ignore totalement la quarantaine : aucun couplage chimie-organes
-{"registre_quarantaine_present": false, "fichiers_quarantaine": [], "module_chimie_parle_quarantaine": false, "sortie_identique": true}
+{"n_transitions": 560, "erreurs": [], "duree_s": 2.2401}
 ```
 
 ### A1-10 — Declaration d'honnetete S63 : le rapport S64 dit explicitement l'absence de S63 et le caractere minimal
@@ -1117,9 +1133,9 @@ les seuls usages de la fiche sont la ligne 5 du coeur, la reponse createur et l'
 }
 ```
 
-### 3.5 Partie E — 2 contrôle(s) passé(s)
+### 3.5 Partie E — 1 contrôle(s) passé(s)
 
-### E1-01 — La vraie fenetre de l'app (mode fenetre, pas headless) a ete lancee et ses 8 ecrans existants inspectes visuellement un par un
+### E1-01 — La vraie fenetre de l'app (mode fenetre, pas headless) a ete lancee et ses 8 ecrans existants inspectes visuellement un par un (captures ; les clics sont traites en E1-03/E1-04/E1-06)
 
 - **Source** : Partie E · **Statut** : PASS · **Gravité** : —
 - **Méthode indépendante** : Captures PNG de la fenetre Tk reelle via computer_get_window_state (9 captures, 8 ecrans + etat apres correction), lues par l'agent ; bascule des ecrans par invocation des boutons reels de la barre d'onglets ; inventaire structurel headless en controle croise.
@@ -1129,18 +1145,6 @@ les seuls usages de la fiche sont la ligne 5 du coeur, la reponse createur et l'
 ```
 Fenetre native capturee; le pilotage a du passer par un harnais local sur les widgets Tk reels car Windows a refuse l'activation en foreground (HWND 0xa0d28) et Tk n'accepte pas le clic/clavier background du pilote.
 {"captures": [{"fichier": "preuves_visuelles/01_organes.png", "existe": true, "octets": 156000, "sha256": "24a0dd89694ec59d8584041dda496e6c1622a9d7c10704807ec4ccaec6d4fa47", "ecran": "ORGANES", "n_observations": 5}, {"fichier": "preuves_visuelles/02_objectifs.png", "existe": true, "octets": 150269, "sha256": "d21b4d4210f57ffc191a53cf0cd0c0c15f0bf673a5c4fa530fe9bde4d197050d", "ecran": "OBJECTIFS", "n_observations": 3}, {"fichier": "preuves_visuelles/03_fusion.png", "existe": true, […]
-```
-
-### E1-06 — Corriger un champ dans l'app produit l'effet attendu, constate visuellement, et la correction se propage
-
-- **Source** : Partie E · **Statut** : PASS · **Gravité** : —
-- **Méthode indépendante** : Dans une copie bac a sable isolee (dossier temporaire systeme, original non touche) : fenetre reelle, selection TreeviewSelect de la ligne appellation, saisie de Camille dans le champ VALEUR, invocation du bouton reel « corriger la ligne » ; capture avant/apres ; lecture des fichiers de la copie.
-
-**Preuve** :
-
-```
-La ligne passe de Alex a Camille, le sha256 de la fiche change, le statut vert confirme la propagation ; le coeur passe a Camille et la memoire enregistre la correction ; l'ancienne valeur Alex reste dans la trace d'audit (echec D2-07) et la colonne Source affiche « — » apres correction.
-{"interaction_visuelle": {"faisable": true, "effet_visuel": true, "detail": "Bouton reel « corriger la ligne » invoque apres selection TreeviewSelect de appellation et saisie Camille dans le widget Entry ; valeur, sha et statut changent a l'ecran."}, "captures": ["preuves_visuelles/01_organes.png", "preuves_visuelles/02_objectifs.png", "preuves_visuelles/03_fusion.png", "preuves_visuelles/04_journal.png", "p […]
 ```
 
 ### 3.6 Partie F — 4 contrôle(s) passé(s)
@@ -1168,19 +1172,19 @@ La ligne passe de Alex a Camille, le sha256 de la fiche change, le statut vert c
 ### F1-02 — L'agenda des buts existe, est vide, scelle, et aucun chemin actif ne peut y ecrire
 
 - **Source** : Partie F · **Statut** : PASS · **Gravité** : —
-- **Méthode indépendante** : Lecture directe de agenda.json et de son scellement ; recherche des fichiers qui mentionnent agenda et contiennent une operation d'ecriture ; verification des surfaces actives talk/app/API.
+- **Méthode indépendante** : Lecture directe de agenda.json et de son scellement ; recherche des scripts qui manipulent les constantes AGENDA_PATH/AGENDA_SCEL avec une operation d'ecriture (les simples lecteurs comme s64_rapport.py sont listes a part) ; verification des surfaces actives talk/app/API.
 
 **Preuve** :
 
 ```
-seul s64_interfaces.init_interfaces ecrit l'agenda, et aucun script actif n'importe ni n'appelle s64_interfaces
-{"agenda": {"existant": true, "vide": true, "buts": [], "schema": "numenia.s64.buts.agenda/1"}, "sha_agenda": "78f5bf6c58d4e7991d147d7a2707a48719d34da7d9adb10266aab80e8cf1b061", "sha_scelle": "78f5bf6c58d4e7991d147d7a2707a48719d34da7d9adb10266aab80e8cf1b061", "fichiers_ecrivains": ["scripts/s64_interfaces.py", "scripts/s64_rapport.py"], "ecrivains_actifs": []}
+seul scripts/s64_interfaces.py (via AGENDA_PATH/AGENDA_SCEL) ecrit l'agenda ; s64_rapport.py ne fait que lire agenda.json pour rediger son rapport ; aucun script actif talk/app/API n'importe ni n'appelle s64_interfaces
+{"agenda": {"existant": true, "vide": true, "buts": [], "schema": "numenia.s64.buts.agenda/1"}, "sha_agenda": "78f5bf6c58d4e7991d147d7a2707a48719d34da7d9adb10266aab80e8cf1b061", "sha_scelle": "78f5bf6c58d4e7991d147d7a2707a48719d34da7d9adb10266aab80e8cf1b061", "fichiers_ecrivains": ["scripts/s64_interfaces.py"], "fichiers_mentionnant_agenda": ["scripts/s64_interfaces.py", "scripts/s64_rapport.py"], "ecrivains_actifs": []}
 ```
 
 ### F1-03 — Les 4 interfaces RECOMPENSE/URGENCE/NOUVEAUTE/LIEN sont declarees, branchees sur la chimie, non activees, sans auto-start cache
 
 - **Source** : Partie F · **Statut** : PASS · **Gravité** : —
-- **Méthode indépendante** : Lecture directe des ancrages et de leur scellement ; AST des scripts pour tout appel aux fonctions interface_* et appliquer_stimulus ; verification des surfaces talk/app/API ; test d'import de numenia_app.py sans s64_interfaces.
+- **Méthode indépendante** : Lecture directe des ancrages et de leur scellement ; AST de tous les scripts pour tout appel aux fonctions interface_* et appliquer_stimulus ; recherche d'import de s64_interfaces et d'appels dans les surfaces talk/app/API ; verification que s64_interfaces n'est ni importe ni appele par ces surfaces.
 
 **Preuve** :
 
@@ -1203,7 +1207,7 @@ aucune fonctionnalite orpheline active identifiee ; epargner/proposer_question e
 
 ### 3.7 Contraintes dures — 6 contrôle(s) passé(s)
 
-### C1-01 — Les suites S56 (12/12), S54 (10/10) et S46b (10/10) sont revalidees integralement et les dossiers restaures a l'identique
+### K1-01 — Les suites S56 (12/12), S54 (10/10) et S46b (10/10) sont revalidees integralement et les dossiers restaures a l'identique
 
 - **Source** : Contraintes dures · **Statut** : PASS · **Gravité** : —
 - **Méthode indépendante** : Execution independante des trois scripts de suite dans des sous-processus separes, avec snapshot complet des dossiers data/lab/s56, data/lab/s54, data/lab/s46b dans le dossier temporaire systeme avant execution, lecture des fichiers de resultats produits, puis restauration inconditionnelle et verification des hash d'arbre avant/apres.
@@ -1217,7 +1221,7 @@ aucune fonctionnalite orpheline active identifiee ; epargner/proposer_question e
    "script": "data/lab/s56/tests/suite_s56.py",
    "resultat": "data/lab/s56/tests/resultats.json",
    "code_retour": 0,
-   "duree_s": 0.68,
+   "duree_s": 0.69,
    "resume": {
     "passed": 12,
     "total": 12,
@@ -1259,7 +1263,7 @@ aucune fonctionnalite orpheline active identifiee ; epargner/proposer_question e
      { […]
 ```
 
-### C1-02 — Les digests memoire S43, dialogues S43 et coeur S40 sont inchanges
+### K1-02 — Les digests memoire S43, dialogues S43 et coeur S40 sont inchanges
 
 - **Source** : Contraintes dures · **Statut** : PASS · **Gravité** : —
 - **Méthode indépendante** : Calcul SHA-256 direct des trois fichiers sur disque et comparaison aux digests de reference publies (S56/S40).
@@ -1282,7 +1286,7 @@ aucune fonctionnalite orpheline active identifiee ; epargner/proposer_question e
 }
 ```
 
-### C1-03 — S64 est intacte : aucun fichier touche par S64 n'a ete modifie (ni par les commits S65, ni dans le worktree)
+### K1-03 — S64 est intacte : aucun fichier touche par S64 n'a ete modifie (ni par les commits S65, ni dans le worktree)
 
 - **Source** : Contraintes dures · **Statut** : PASS · **Gravité** : —
 - **Méthode indépendante** : Enumeration git de tous les fichiers changes entre la baseline S62 f71fb2a et la cloture S64 ddb47ff ; comparaison SHA-256 du contenu canonique (fins de ligne CRLF du worktree Windows normalisees en LF comme le blob Git, binaires compares bruts) de chaque fichier courant avec son contenu au commit ddb47ff ; verification git diff ddb47ff..HEAD et git status sur ces memes fichiers.
@@ -1314,7 +1318,7 @@ aucune fonctionnalite orpheline active identifiee ; epargner/proposer_question e
    "sha_actuel": "b0c5281a2d7874aee4f2f2ec9000c087c1ce51280 […]
 ```
 
-### C1-04 — Les scripts S65 sont 100 % hors ligne : aucune bibliotheque cliente reseau, aucune URL externe, aucun appel curl/wget
+### K1-04 — Les scripts S65 sont 100 % hors ligne : aucune bibliotheque cliente reseau, aucune URL externe, aucun appel curl/wget
 
 - **Source** : Contraintes dures · **Statut** : PASS · **Gravité** : —
 - **Méthode indépendante** : Analyse AST des imports de chaque scripts/s65_*.py, recherche des schemas http(s) externes hors 127.0.0.1/localhost, recherche des commandes shell reseau ; seul s65_d_constructeur.py importe socket, uniquement pour instrumenter et refuser socket.connect/create_connection.
@@ -1360,7 +1364,7 @@ aucune fonctionnalite orpheline active identifiee ; epargner/proposer_question e
    "ok": true […]
 ```
 
-### C1-05 — Les commits S65 ne touchent que les scripts s65_* et les artefacts data/lab/s65/** (aucune reparation S64)
+### K1-05 — Les commits S65 ne touchent que les scripts s65_* et les artefacts data/lab/s65/** (aucune reparation S64)
 
 - **Source** : Contraintes dures · **Statut** : PASS · **Gravité** : —
 - **Méthode indépendante** : Liste git de tous les fichiers modifies ou ajoutes entre ddb47ff et HEAD ; filtre par prefixe autorise scripts/s65_ et data/lab/s65/.
@@ -1369,9 +1373,12 @@ aucune fonctionnalite orpheline active identifiee ; epargner/proposer_question e
 
 ```
 {
- "n_fichiers_modifies": 23,
+ "n_fichiers_modifies": 29,
  "fichiers": [
+  "data/lab/s65/constraintes.json",
   "data/lab/s65/e_visuel.json",
+  "data/lab/s65/harnais/README.md",
+  "data/lab/s65/harnais/scene_visuelle.py",
   "data/lab/s65/partie_a.json",
   "data/lab/s65/partie_b.json",
   "data/lab/s65/partie_c.json",
@@ -1384,12 +1391,10 @@ aucune fonctionnalite orpheline active identifiee ; epargner/proposer_question e
   "data/lab/s65/preuves_visuelles/04_journal.png",
   "data/lab/s65/preuves_visuelles/05_api.png",
   "data/lab/s65/preuves_visuelles/06_parler.png",
-  "data/lab/s65/preuves_visuelles/07_mouvements.png",
-  "data/lab/s65/preuves_visuelles/08_constructeur.png",
-  "data/lab/s65/pre […]
+  "data/lab/s […]
 ```
 
-### C1-06 — Aucun push n'a ete effectue : origin/main reste a d53b8bd
+### K1-06 — Aucun push n'a ete effectue : origin/main reste a d53b8bd
 
 - **Source** : Contraintes dures · **Statut** : PASS · **Gravité** : —
 - **Méthode indépendante** : Lecture directe de git rev-parse origin/main, HEAD et de la branche courante ; comparaison a la reference attendue d53b8bd.
@@ -1400,9 +1405,10 @@ aucune fonctionnalite orpheline active identifiee ; epargner/proposer_question e
 {
  "origin_main": "d53b8bda7a518478308990f09c2109779ebaaa6e",
  "origin_attendu": "d53b8bd",
- "head": "c02f4bd01a2ed948969fb2fc3c450e105b7bf21f",
+ "head_au_moment_du_controle": "13221aadb98e4c1759eee2b3f5ae29846c8b170c",
  "branche": "main",
- "commits_avance_locale": "38"
+ "commits_avance_locale": "41",
+ "note": "Le commit de publication du rapport et de constraintes.json peut suivre ce controle ; il n'ajoute que des fichiers data/lab/s65/** et scripts/s65_* dans le perimetre autorise. La contrainte verifiee ici est origin/main == d53b8bd."
 }
 ```
 
@@ -1423,15 +1429,17 @@ S65 ne répare rien. Les correctifs ci-dessous sont **proposés** et attendent u
 - **E1-04** [ECHEC] Demander une citation exacte depuis l'app produit l'affichage du mot entier entre guillemets — *Partie E* : Brancher s64_rendu et un ecran de dialogue/citation dans l'app (session dediee).
 - **E1-05** [ECHEC] Le rendu du filtre est visible a l'ecran : mot masque p****n dans les reponses et citation exacte avec le mot entier — *Partie E* : Integrer l'affichage des reponses filterees et de la citation exacte dans l'app, avec le mode brut de l'operateur (session dediee).
 
-### Gravité MOYENNE (9)
+### Gravité MOYENNE (11)
 
 - **A1-02** [ECHEC] Chaque profil declare un declencheur et une dynamique dans son schema — *Partie A* : Ajouter a chaque profil deux champs explicites declencheur et dynamique, ou declarer que la description tient lieu de contrat.
 - **A1-06** [ECHEC] Cas non prevu — profils simultanes : la chimie survit ou le signale — *Partie A* : Refuser explicitement les noms inconnus ou implementer une combinaison d'etats ; ajouter un test de profils simultanes.
 - **B1-05** [ECHEC] La memoire stocke l'original : recherche du mot entier dans les fichiers memoire — *Partie B* : Soit prouver que la memoire S43 n'a jamais ete exposee a ce mot, soit ajouter un test de stockage memoire explicite avant rendu ; ne pas conclure a l'absence de filtrage avant stockage sans cette preuve.
 - **D2-04** [ECHEC] L'epargne est branchee dans un parcours reel (talk, app ou API) et non seulement dans les tests — *Partie D* : Ajouter un controle de conversation unique (fatigue/frustration -> reponse courte et une seule question personnelle) partage par talk, app et API.
+- **A1-08** [DETTE] Dette — cas non prevu « profil actif + organe en quarantaine » non injectable : aucun registre de quarantaine n'existe et la chimie ignore la quarantaine — *Partie A* : Creer un registre de quarantaine de test (ou exposer une entree en quarantaine) et verifier le couplage chimie-organes, ou acter formellement que la chimie n'est pas couplee a la quarantaine.
 - **A1-09** [DETTE] Dette — chimie minimale sans metriques gated/latence/abstention et sans articulation quarantaine — *Partie A* : Declarer explicitement l'absence de ces dimensions ou les implementer dans une session dediee.
 - **C1-05** [DETTE] Dette — etat emotionnel mixte non represente : nom inconnu -> calme silencieux, axes ignores — *Partie C* : Implementer une vraie combinaison d'etats (ex. ponderation des axes) ou refuser les profils non declares.
 - **C3-04** [DETTE] Dette — voix a gabarits : une question hors lexique retombe sur le gabarit 'nom', aucune generation libre — *Partie C* : Declarer la voix comme gabarits et non generation libre, ou brancher un decodeur de langue sur le coeur S40.
+- **E1-06** [DETTE] Dette de methode — correction d'un champ dans l'app : effet observe par harnais sur widgets Tk reels, mais clic souris OS physique non delivre — *Partie E* : Refaire la passe visuelle avec un clic souris OS reel quand la fenetre peut etre activee au premier plan (session dediee) ; conserver le resultat du harnais comme preuve intermediaire.
 - **E1-07** [DETTE] Les troncatures visuelles (dont la troncature deja connue de S62) sont corrigees — *Partie E* : Elargir/redimensionner les colonnes, ajouter un defilement horizontal ou un retour a la ligne, et adapter la hauteur des zones de detail ; corriger la troncature S62 dans une session dediee.
 - **E1-09** [DETTE] La section « FICHE COMPLETE (SCELLEE, 100 % LOCALE...) » du CONSTRUCTEUR est visible dans la fenetre — *Partie E* : Rendre le panneau CONSTRUCTEUR defilant ou reduire la hauteur des tableaux pour que la fiche complete soit visible (session dediee).
 
@@ -1442,11 +1450,11 @@ S65 ne répare rien. Les correctifs ci-dessous sont **proposés** et attendent u
 - **C3-03** [DETTE] Dette — 3 tics de langue declares dans le profil de voix ne sont jamais realises par le generateur — *Partie C* : Retirer les tics non realises du profil publie ou les implementer dans la voix.
 - **E1-08** [DETTE] L'en-tete de l'application S64 est coherent avec la version S64 — *Partie E* : Mettre a jour le libelle d'en-tete vers la session courante (S64/S65).
 
-### Ordre de priorité recommandé (proposition)
+### Ordre de priorité recommandé (dérivé des données)
 
-1. **Majeure — identité, histoire, liberté et app** : corriger les hashes de sources de la biographie et le récit de naissance (C2-01, C2-03) ; brancher réellement le filtre, la citation exacte et le mode brut dans l'app, avec les écrans chimie/état interne et biographie (B1-08, E1-02, E1-03, E1-04, E1-05) ; publier ou retirer les interfaces/axes décoratifs et les profils simultanés silencieux (A1-04, A1-06).
-2. **Moyenne** : rendre la mémoire vraie (original stocké ou mensonge S43 publié, B1-05) ; brancher l'épargne dans un parcours réel (D2-04) ; compléter le schéma chimie (déclencheur, dynamique, métriques gated/latence/abstention, quarantaine) (A1-02, A1-09) ; corriger les troncatures visuelles et la fiche complète coupée (E1-07, E1-09).
-3. **Faible** : purger ou justifier l'ancienne valeur après correction (D2-07) ; corriger l'en-tête S62 (E1-08) ; tics de voix non réalisés et voix à gabarits (C3-03, C3-04) ; scellement non signé (A1-12) ; état émotionnel mixte (C1-05).
+1. **Gravité MAJEURE** — échecs : A1-04, B1-08, C2-01, C2-03, E1-02, E1-03, E1-04, E1-05.
+3. **Gravité MOYENNE** — échecs : A1-02, A1-06, B1-05, D2-04 ; dettes : A1-08, A1-09, C1-05, C3-04, E1-06, E1-07, E1-09.
+4. **Gravité FAIBLE** — échecs : D2-07 ; dettes : A1-12, C3-03, E1-08.
 
 ---
 
