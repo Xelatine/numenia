@@ -1,0 +1,496 @@
+{
+ "schema": "numenia.s65.audit.partie/1",
+ "session": "S65",
+ "partie": "E",
+ "titre": "L'application PC : verification visuelle reelle en fenetre et controle structurel",
+ "date": "2026-12-24T18:49:22+00:00",
+ "methode_independante": "Captures de la fenetre reelle lues a l'oeil + harnais local sur widgets Tk reels + inventaire structurel headless des ecrans/boutons/imports.",
+ "ok": false,
+ "n_controles": 9,
+ "n_pass": 2,
+ "n_echec": 4,
+ "n_dette": 3,
+ "echecs": [
+  "E1-02",
+  "E1-03",
+  "E1-04",
+  "E1-05"
+ ],
+ "dettes": [
+  "E1-07",
+  "E1-08",
+  "E1-09"
+ ],
+ "controles": [
+  {
+   "id": "E1-01",
+   "libelle": "La vraie fenetre de l'app (mode fenetre, pas headless) a ete lancee et ses 8 ecrans existants inspectes visuellement un par un",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Captures PNG de la fenetre Tk reelle via computer_get_window_state (9 captures, 8 ecrans + etat apres correction), lues par l'agent ; bascule des ecrans par invocation des boutons reels de la barre d'onglets ; inventaire structurel headless en controle croise.",
+   "preuve": {
+    "captures": [
+     {
+      "fichier": "preuves_visuelles/01_organes.png",
+      "existe": true,
+      "octets": 156000,
+      "sha256": "24a0dd89694ec59d8584041dda496e6c1622a9d7c10704807ec4ccaec6d4fa47",
+      "ecran": "ORGANES",
+      "n_observations": 5
+     },
+     {
+      "fichier": "preuves_visuelles/02_objectifs.png",
+      "existe": true,
+      "octets": 150269,
+      "sha256": "d21b4d4210f57ffc191a53cf0cd0c0c15f0bf673a5c4fa530fe9bde4d197050d",
+      "ecran": "OBJECTIFS",
+      "n_observations": 3
+     },
+     {
+      "fichier": "preuves_visuelles/03_fusion.png",
+      "existe": true,
+      "octets": 170564,
+      "sha256": "d662029a1ae4ccf091baef2811dcde0eb54a5c66315fe56c88608ad844efd41c",
+      "ecran": "FUSION",
+      "n_observations": 3
+     },
+     {
+      "fichier": "preuves_visuelles/04_journal.png",
+      "existe": true,
+      "octets": 316003,
+      "sha256": "e0b56a4dcb7fc8bfdd9d8008419f5b4ffb6b0586fa37d39280af2d769df3178e",
+      "ecran": "JOURNAL",
+      "n_observations": 4
+     },
+     {
+      "fichier": "preuves_visuelles/05_api.png",
+      "existe": true,
+      "octets": 215176,
+      "sha256": "267decd9a4ee4b986b347f48b26fcc575321afa9e170216a183dd62562791ea9",
+      "ecran": "API",
+      "n_observations": 3
+     },
+     {
+      "fichier": "preuves_visuelles/06_parler.png",
+      "existe": true,
+      "octets": 175267,
+      "sha256": "6dc87fc3a15959214135c183b73667d0d9902bd88ba852fd6ad8fc062939655c",
+      "ecran": "PARLER",
+      "n_observations": 3
+     },
+     {
+      "fichier": "preuves_visuelles/07_mouvements.png",
+      "existe": true,
+      "octets": 220755,
+      "sha256": "25bcede72b8007214b45adaeeeeef01f8cdc4077d1219c6224fe1f90419c865c",
+      "ecran": "MOUVEMENTS",
+      "n_observations": 3
+     },
+     {
+      "fichier": "preuves_visuelles/08_constructeur.png",
+      "existe": true,
+      "octets": 203342,
+      "sha256": "adb7fd980bc3cbc6d6fa0294bc2e3a8acd304f855defbea479dfb20bb730790c",
+      "ecran": "CONSTRUCTEUR",
+      "n_observations": 6
+     },
+     {
+      "fichier": "preuves_visuelles/09_constructeur_apres_correction.png",
+      "existe": true,
+      "octets": 210031,
+      "sha256": "ee6d566f6af5c680e8c3436a472f5d961d56ddc18f94eb49912f647be995a168",
+      "ecran": "CONSTRUCTEUR apres correction (bac a sable)",
+      "n_observations": 5
+     }
+    ],
+    "ordre_reel": [
+     "organes",
+     "objectifs",
+     "fusion",
+     "journal",
+     "api",
+     "parler",
+     "mouvements",
+     "constructeur"
+    ],
+    "titres": {
+     "organes": "ORGANES — fiches, verdicts d'égalité, greffe",
+     "objectifs": "OBJECTIFS — l'agent propose, l'opérateur valide",
+     "fusion": "FUSION — vérité du corps entier",
+     "journal": "JOURNAL — la vie de Numenia en continu (loi 9)",
+     "api": "API — service local Numenia (127.0.0.1, jeton, CORS fermé)",
+     "parler": "PARLER — synthèse vocale locale (Piper) et écoute (Parakeet)",
+     "mouvements": "MOUVEMENTS — phrases → commandes numenia.act → simulation",
+     "constructeur": "CONSTRUCTEUR — la fiche de celui qui m'a construite (locale, scellée)"
+    },
+    "titre_fenetre": "Numenia S64 — La naissance (application PC)",
+    "captures_lues": [
+     "ORGANES",
+     "OBJECTIFS",
+     "FUSION",
+     "JOURNAL",
+     "API",
+     "PARLER",
+     "MOUVEMENTS",
+     "CONSTRUCTEUR",
+     "CONSTRUCTEUR apres correction (bac a sable)"
+    ],
+    "limite_methode": {
+     "constat": "La fenetre a bien ete lancee en mode fenetre (pas headless) et capturee par computer_get_window_state. Cependant computer_click/computer_press_key en mode foreground ont ete refuses par Windows (foreground lock sur HWND 0xa0d28, fenetre cible non activable) ; le clic background UIA sur les boutons Tk et le clavier background TkTopLevel n'ont pas produit d'effet. Les actions ont donc ete executees dans la vraie fenetre Tk par un harnais local qui invoque les widgets reels (Button.invoke du bouton « corriger la ligne », selection Treeview + generation de <<TreeviewSelect>>, invocation des boutons d'onglets). Aucun clic souris OS physique n'a ete delivre ; l'effet visuel de chaque action a ete capture et lu.",
+     "respect_hors_ligne": "Le harnais n'utilise qu'une boucle locale 127.0.0.1 dans le dossier temporaire systeme ; aucune connexion externe ; original du projet non modifie."
+    },
+    "constat": "Fenetre native capturee; le pilotage a du passer par un harnais local sur les widgets Tk reels car Windows a refuse l'activation en foreground (HWND 0xa0d28) et Tk n'accepte pas le clic/clavier background du pilote."
+   },
+   "proposition": null
+  },
+  {
+   "id": "E1-02",
+   "libelle": "Les ecrans etat interne/chimie (7 profils) et biographie (narratif + sources) existent dans l'app",
+   "statut": "ECHEC",
+   "gravite": "majeure",
+   "methode_independante": "Inventaire de l'ordre reel des ecrans (ApplicationPC.ORDRE), des titres et des widgets ; aucun ecran chimie/etat interne/biographie dans l'app.",
+   "preuve": {
+    "ordre_reel": [
+     "organes",
+     "objectifs",
+     "fusion",
+     "journal",
+     "api",
+     "parler",
+     "mouvements",
+     "constructeur"
+    ],
+    "titres": {
+     "organes": "ORGANES — fiches, verdicts d'égalité, greffe",
+     "objectifs": "OBJECTIFS — l'agent propose, l'opérateur valide",
+     "fusion": "FUSION — vérité du corps entier",
+     "journal": "JOURNAL — la vie de Numenia en continu (loi 9)",
+     "api": "API — service local Numenia (127.0.0.1, jeton, CORS fermé)",
+     "parler": "PARLER — synthèse vocale locale (Piper) et écoute (Parakeet)",
+     "mouvements": "MOUVEMENTS — phrases → commandes numenia.act → simulation",
+     "constructeur": "CONSTRUCTEUR — la fiche de celui qui m'a construite (locale, scellée)"
+    },
+    "absents": [
+     "chimie",
+     "etat_interne",
+     "biographie"
+    ],
+    "constat": "L'app S64 a 8 ecrans : organes, objectifs, fusion, journal, api, parler, mouvements, constructeur. Aucun ecran chimie/etat interne ni biographie."
+   },
+   "proposition": "Ajouter une session dediee : ecran d'etat interne/chimie (7 profils, valeurs, bascule) et ecran biographie (narratif + sources hashées)."
+  },
+  {
+   "id": "E1-03",
+   "libelle": "Basculer un profil chimique depuis l'app produit un effet attendu, constate visuellement",
+   "statut": "ECHEC",
+   "gravite": "majeure",
+   "methode_independante": "Recherche dans tous les widgets reels (boutons, labels, champs, arbres) des mots chimie/profil ; lecture des imports de l'app ; inspection visuelle des 8 ecrans.",
+   "preuve": {
+    "imports_s64_app": [
+     "import s64_constructeur as CONS  # noqa: E402"
+    ],
+    "occurrences_mots_cles": {
+     "chimie": {
+      "boutons": 0,
+      "labels": 0
+     },
+     "profil": {
+      "boutons": 0,
+      "labels": 0
+     },
+     "citation": {
+      "boutons": 0,
+      "labels": 0
+     },
+     "biographie": {
+      "boutons": 0,
+      "labels": 0
+     },
+     "filtre": {
+      "boutons": 0,
+      "labels": 0
+     },
+     "putain": {
+      "boutons": 0,
+      "labels": 0
+     },
+     "p n": {
+      "boutons": 0,
+      "labels": 0
+     },
+     "brut": {
+      "boutons": 0,
+      "labels": 0
+     },
+     "raconte": {
+      "boutons": 0,
+      "labels": 0
+     },
+     "naissance": {
+      "boutons": 0,
+      "labels": 0
+     },
+     "etat interne": {
+      "boutons": 0,
+      "labels": 0
+     },
+     "demander": {
+      "boutons": 0,
+      "labels": 0
+     }
+    },
+    "boutons_cles": [
+     "PARLER",
+     "ajouter hypothèse (HYPOTHÈSE)",
+     "confirmer l'hypothèse",
+     "corriger la ligne",
+     "parler (synthèse + lecture)"
+    ],
+    "interaction_visuelle": {
+     "faisable": false,
+     "detail": "Aucun widget, bouton, menu ou ecran de profils chimiques dans l'app ; l'app n'importe pas s64_chimie."
+    },
+    "constat": "Aucun controle, bouton ou menu de bascule de profil chimique ; l'app n'importe pas s64_chimie."
+   },
+   "proposition": "Exposer les 7 profils dans un ecran dedie avec selecteur et journaliser le profil actif (session dediee)."
+  },
+  {
+   "id": "E1-04",
+   "libelle": "Demander une citation exacte depuis l'app produit l'affichage du mot entier entre guillemets",
+   "statut": "ECHEC",
+   "gravite": "majeure",
+   "methode_independante": "Inventaire de tous les widgets (recherche citation, demander, reponse) ; imports reels de l'app ; inspection visuelle de l'ecran PARLER (seul ecran texte) et du JOURNAL.",
+   "preuve": {
+    "imports_s64_app": [
+     "import s64_constructeur as CONS  # noqa: E402"
+    ],
+    "occurrences_mots_cles": {
+     "chimie": {
+      "boutons": 0,
+      "labels": 0
+     },
+     "profil": {
+      "boutons": 0,
+      "labels": 0
+     },
+     "citation": {
+      "boutons": 0,
+      "labels": 0
+     },
+     "biographie": {
+      "boutons": 0,
+      "labels": 0
+     },
+     "filtre": {
+      "boutons": 0,
+      "labels": 0
+     },
+     "putain": {
+      "boutons": 0,
+      "labels": 0
+     },
+     "p n": {
+      "boutons": 0,
+      "labels": 0
+     },
+     "brut": {
+      "boutons": 0,
+      "labels": 0
+     },
+     "raconte": {
+      "boutons": 0,
+      "labels": 0
+     },
+     "naissance": {
+      "boutons": 0,
+      "labels": 0
+     },
+     "etat interne": {
+      "boutons": 0,
+      "labels": 0
+     },
+     "demander": {
+      "boutons": 0,
+      "labels": 0
+     }
+    },
+    "boutons_cles": [
+     "PARLER",
+     "ajouter hypothèse (HYPOTHÈSE)",
+     "confirmer l'hypothèse",
+     "corriger la ligne",
+     "parler (synthèse + lecture)"
+    ],
+    "interaction_visuelle": {
+     "faisable": false,
+     "detail": "Aucun widget, bouton ou champ de dialogue/citation dans l'app ; l'app n'importe pas s64_rendu."
+    },
+    "constat": "Aucun bouton, champ ou dialogue de citation exacte ; l'app n'importe pas s64_rendu ; PARLER ne fait que synthese vocale et historique TTS."
+   },
+   "proposition": "Brancher s64_rendu et un ecran de dialogue/citation dans l'app (session dediee)."
+  },
+  {
+   "id": "E1-05",
+   "libelle": "Le rendu du filtre est visible a l'ecran : mot masque p****n dans les reponses et citation exacte avec le mot entier",
+   "statut": "ECHEC",
+   "gravite": "majeure",
+   "methode_independante": "Inspection visuelle des 9 captures ; inventaire des widgets cherchant putain/p****n/filtre/brut/reponse ; lecture des imports de l'app.",
+   "preuve": {
+    "imports_s64_app": [
+     "import s64_constructeur as CONS  # noqa: E402"
+    ],
+    "occurrences_mots_cles": {
+     "chimie": {
+      "boutons": 0,
+      "labels": 0
+     },
+     "profil": {
+      "boutons": 0,
+      "labels": 0
+     },
+     "citation": {
+      "boutons": 0,
+      "labels": 0
+     },
+     "biographie": {
+      "boutons": 0,
+      "labels": 0
+     },
+     "filtre": {
+      "boutons": 0,
+      "labels": 0
+     },
+     "putain": {
+      "boutons": 0,
+      "labels": 0
+     },
+     "p n": {
+      "boutons": 0,
+      "labels": 0
+     },
+     "brut": {
+      "boutons": 0,
+      "labels": 0
+     },
+     "raconte": {
+      "boutons": 0,
+      "labels": 0
+     },
+     "naissance": {
+      "boutons": 0,
+      "labels": 0
+     },
+     "etat interne": {
+      "boutons": 0,
+      "labels": 0
+     },
+     "demander": {
+      "boutons": 0,
+      "labels": 0
+     }
+    },
+    "interaction_visuelle": {
+     "visible": false,
+     "detail": "Aucune reponse de Numenia affichee a l'ecran : impossible de voir p****n ou le mot entier en citation dans l'app ; le seul ecran texte est PARLER (TTS) et JOURNAL (journal S62)."
+    },
+    "constat": "Aucune reponse de Numenia n'est affichee dans l'app ; aucun affichage de p****n ni de citation n'existe a l'ecran. Le filtre n'est branche que dans la CLI (Partie B)."
+   },
+   "proposition": "Integrer l'affichage des reponses filterees et de la citation exacte dans l'app, avec le mode brut de l'operateur (session dediee)."
+  },
+  {
+   "id": "E1-06",
+   "libelle": "Corriger un champ dans l'app produit l'effet attendu, constate visuellement, et la correction se propage",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Dans une copie bac a sable isolee (dossier temporaire systeme, original non touche) : fenetre reelle, selection TreeviewSelect de la ligne appellation, saisie de Camille dans le champ VALEUR, invocation du bouton reel « corriger la ligne » ; capture avant/apres ; lecture des fichiers de la copie.",
+   "preuve": {
+    "interaction_visuelle": {
+     "faisable": true,
+     "effet_visuel": true,
+     "detail": "Bouton reel « corriger la ligne » invoque apres selection TreeviewSelect de appellation et saisie Camille dans le widget Entry ; valeur, sha et statut changent a l'ecran."
+    },
+    "captures": [
+     "preuves_visuelles/01_organes.png",
+     "preuves_visuelles/02_objectifs.png",
+     "preuves_visuelles/03_fusion.png",
+     "preuves_visuelles/04_journal.png",
+     "preuves_visuelles/05_api.png",
+     "preuves_visuelles/06_parler.png",
+     "preuves_visuelles/07_mouvements.png",
+     "preuves_visuelles/08_constructeur.png",
+     "preuves_visuelles/09_constructeur_apres_correction.png"
+    ],
+    "fichiers_bac_a_sable": "data/constructeur/fiche.yaml, data/lab/s64/constructeur/fiche_publiee.json, memoire_identite.json, data/lab/s64/identite/coeur.json, data/lab/s64/journal.jsonl",
+    "constat": "La ligne passe de Alex a Camille, le sha256 de la fiche change, le statut vert confirme la propagation ; le coeur passe a Camille et la memoire enregistre la correction ; l'ancienne valeur Alex reste dans la trace d'audit (echec D2-07) et la colonne Source affiche « — » apres correction."
+   },
+   "proposition": null
+  },
+  {
+   "id": "E1-07",
+   "libelle": "Les troncatures visuelles (dont la troncature deja connue de S62) sont corrigees",
+   "statut": "DETTE",
+   "gravite": "moyenne",
+   "methode_independante": "Lecture visuelle des 9 captures de la fenetre reelle ; comparaison avec la troncature S62 connue ; description des colonnes et zones coupees.",
+   "preuve": {
+    "anomalies": [
+     "En-tete « NUMENIA // LA MÉTICULE S62 » dans l'application S64.",
+     "Troncatures horizontales : ORGANES (Config, Verdict), FUSION (Organe, Mode texte), JOURNAL (Etiquette, Evenement, Loi 9), PARLER (Date, Fichier audio, colonnes de droite), CONSTRUCTEUR (Source), MOUVEMENTS (champ PHRASE).",
+     "CONSTRUCTEUR : section « FICHE COMPLETE » sans zone visible (coupee hors fenetre).",
+     "JOURNAL : derniere ligne coupee verticalement par le pied de fenetre.",
+     "MOUVEMENTS : detail complet coupe en bas du cadre.",
+     "PARLER : chemin de fichier coupe au milieu du nom dans le detail.",
+     "La troncature deja connue de S62 est re-verifiee : elle est TOUJOURS presente (ORGANES Config/Verdict, FUSION historique, JOURNAL colonnes, PARLER historique) — non corrigee."
+    ],
+    "captures": [
+     "preuves_visuelles/01_organes.png",
+     "preuves_visuelles/02_objectifs.png",
+     "preuves_visuelles/03_fusion.png",
+     "preuves_visuelles/04_journal.png",
+     "preuves_visuelles/05_api.png",
+     "preuves_visuelles/06_parler.png",
+     "preuves_visuelles/07_mouvements.png",
+     "preuves_visuelles/08_constructeur.png",
+     "preuves_visuelles/09_constructeur_apres_correction.png"
+    ],
+    "constat": "La troncature S62 est TOUJOURS presente, et d'autres troncatures sont constatees : ORGANES (Config, Verdict), FUSION (Organe, Mode texte), JOURNAL (Etiquette, Evenement, Loi 9 + derniere ligne coupee), PARLER (Date, Fichier audio, colonnes droite + chemin coupe), CONSTRUCTEUR (Source), MOUVEMENTS (champ PHRASE + detail coupe)."
+   },
+   "proposition": "Elargir/redimensionner les colonnes, ajouter un defilement horizontal ou un retour a la ligne, et adapter la hauteur des zones de detail ; corriger la troncature S62 dans une session dediee."
+  },
+  {
+   "id": "E1-08",
+   "libelle": "L'en-tete de l'application S64 est coherent avec la version S64",
+   "statut": "DETTE",
+   "gravite": "faible",
+   "methode_independante": "Lecture visuelle des captures et inventaire des labels Tk de la fenetre reelle ; comparaison du titre de fenetre et du label d'en-tete.",
+   "preuve": {
+    "entete_affiche": "NUMENIA // LA MÉTICULE S62",
+    "titre_fenetre": "Numenia S64 — La naissance (application PC)",
+    "titre_attendu_session": "S64",
+    "constat": "L'en-tete affiche encore « NUMENIA // LA MÉTICULE S62 » alors que le titre de fenetre dit « Numenia S64 — La naissance (application PC) »."
+   },
+   "proposition": "Mettre a jour le libelle d'en-tete vers la session courante (S64/S65)."
+  },
+  {
+   "id": "E1-09",
+   "libelle": "La section « FICHE COMPLETE (SCELLEE, 100 % LOCALE...) » du CONSTRUCTEUR est visible dans la fenetre",
+   "statut": "DETTE",
+   "gravite": "moyenne",
+   "methode_independante": "Lecture visuelle des captures 08_constructeur.png et 09_constructeur_apres_correction.png (fenetre 1180x780) ; verification de la presence du libelle et de l'absence de zone de texte visible.",
+   "preuve": {
+    "captures": [
+     "preuves_visuelles/08_constructeur.png",
+     "preuves_visuelles/09_constructeur_apres_correction.png"
+    ],
+    "detail_widget_existe": true,
+    "detail_visible_a_lecran": false,
+    "constat": "Le libelle « FICHE COMPLETE (SCELLEE, 100 % LOCALE, JAMAIS EXPORTABLE PAR L'API) » est affiche, mais aucune zone de texte n'apparait dessous : le pied de fenetre suit directement ; la zone est coupee hors fenetre a la taille par defaut."
+   },
+   "proposition": "Rendre le panneau CONSTRUCTEUR defilant ou reduire la hauteur des tableaux pour que la fiche complete soit visible (session dediee)."
+  }
+ ],
+ "notes": [
+  "Aucun fichier S64 n'a ete modifie ; la correction visuelle a ete executee uniquement dans une copie bac a sable temporaire.",
+  "Limite de methode : Windows a refuse l'activation foreground de la fenetre (HWND 0xa0d28) ; les actions ont ete executees par harnais local sur les widgets Tk reels de la fenetre visible. Voir e_visuel.json > limite_methode.",
+  "L'app source est inchangee : sha256 scripts/numenia_app.py = 64a5b14a2c1305bf4f81669be655371728ea721965edaecaf9e7a5996479d641 (avant/apres identique=True)."
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "schema": "numenia.s65.visuel/1",
+ "session": "S65",
+ "source": "Inspection visuelle de captures PNG de la vraie fenetre Tk Numenia (copie bac a sable isolee dans le dossier temporaire systeme), lue par l'agent ; pilotage par harnais local sur les widgets reels (bouton .invoke(), selection TreeviewSelect).",
+ "captures": [
+  {"fichier": "preuves_visuelles/01_organes.png", "ecran": "ORGANES", "observations": [
+    "En-tete affiche : NUMENIA // LA METICULE S62 (l'app est S64 ; titre fenetre : Numenia S64 — La naissance).",
+    "Table : colonne Config tronquee a droite (refuse_licence_non_co..., rehabilite_cohabitat...).",
+    "Colonne Verdict S62 tronquee : « rehabilite S62 : quarantai... ».",
+    "4 organes, 4 verdicts publies, quarantaine 0 ; double barre de defilement a droite.",
+    "Aucun ecran ni onglet chimie / etat interne / biographie."
+  ]},
+  {"fichier": "preuves_visuelles/02_objectifs.png", "ecran": "OBJECTIFS", "observations": [
+    "Onglet reellement bascule par invocation du bouton OBJECTIFS.",
+    "Formulaire de proposition, tableau des plans, entrees/sorties declarees visibles.",
+    "En-tete S62 toujours affiche."
+  ]},
+  {"fichier": "preuves_visuelles/03_fusion.png", "ecran": "FUSION", "observations": [
+    "Score de fusion global : 1.0 ; banque scellee v3 et date affichees.",
+    "Tableau historique : colonnes Organe et Mode texte tronquees (« s50_qwen3-8b repar... », « routeur_coh... »).",
+    "En-tete S62 toujours affiche."
+  ]},
+  {"fichier": "preuves_visuelles/04_journal.png", "ecran": "JOURNAL", "observations": [
+    "33 evenements, tous etiquetes : oui, journal data/lab/s62/journal.jsonl.",
+    "Colonnes Etiquette, Evenement et Loi 9 tronquees horizontalement (texte coupe par la colonne suivante).",
+    "Derniere ligne visible coupee verticalement par le pied de fenetre.",
+    "Aucun controle de citation, de filtre ou de texte de reponse sur cet ecran."
+  ]},
+  {"fichier": "preuves_visuelles/05_api.png", "ecran": "API", "observations": [
+    "API arretee (http://127.0.0.1:8781), jeton masque, 7 boutons visibles.",
+    "Table des routes limitee a 8 lignes visibles sur 11 (defilement vertical).",
+    "Mention : ecritures limitees a l'inbox, aux objectifs, a la parole et aux mouvements (pas de fiche)."
+  ]},
+  {"fichier": "preuves_visuelles/06_parler.png", "ecran": "PARLER", "observations": [
+    "Seul ecran lie a la voix : synthese Piper et historique des phrases TTS ; aucun champ de dialogue, aucune reponse de Numenia, aucun bouton de citation exacte, aucun affichage de filtre.",
+    "Tableau historique : Date, Fichier audio et colonnes de droite tronques (« data/lab/s62/parole/phi... », « 1.44 s », texte coupe a droite).",
+    "Zone detail de gauche : le chemin du fichier est coupe au milieu du nom (« ...856.w » puis « av » a la ligne)."
+  ]},
+  {"fichier": "preuves_visuelles/07_mouvements.png", "ecran": "MOUVEMENTS", "observations": [
+    "Grille 8x8, commandes executees et detail complet visibles.",
+    "Champ PHRASE tronque visuellement a droite (« ...puis saisie le c »).",
+    "Le detail complet en bas est coupe par le bas du cadre (defilement necessaire)."
+  ]},
+  {"fichier": "preuves_visuelles/08_constructeur.png", "ecran": "CONSTRUCTEUR", "observations": [
+    "8 lignes visibles : appellation = Alex (confirme, 1/8), 7 champs « inconnu, a decouvrir » (statut inconnu, source —).",
+    "Scellement local : valide, sha256 fiche 48fe3fe976daebdb8de815c72687f045d2ee1531ed17c4f887961b6dbcf547aa, hypotheses en cours : 0, export API : interdit, local_only : True.",
+    "Colonne Source tronquee a droite (« data/lab/s40/core/identity_eval.json sha... »).",
+    "Boutons « corriger la ligne », « ajouter hypothese (HYPOTHESE) », « confirmer l'hypothese » visibles.",
+    "La section « FICHE COMPLETE (SCELLEE, 100 % LOCALE, JAMAIS EXPORTABLE PAR L'API) » n'a AUCUNE zone de texte visible : le libelle est suivi directement du pied de fenetre ; la zone est coupee hors fenetre.",
+    "En-tete S62 toujours affiche."
+  ]},
+  {"fichier": "preuves_visuelles/09_constructeur_apres_correction.png", "ecran": "CONSTRUCTEUR apres correction (bac a sable)", "observations": [
+    "Selection de la ligne appellation (Alex), saisie de Camille dans le champ VALEUR, bouton reel « corriger la ligne » invoque.",
+    "La ligne appellation affiche Camille, statut confirme ; la Source affiche « — » (la source operateur n'est pas affichee dans la colonne).",
+    "Le sha256 de la fiche passe de 48fe3fe9... a 0c219744572d6871f57d7e841ca60a911296273c612448b3e336a73b4d6999e4 ; statut vert : « ligne appellation corrigee par l'operateur ; correction propagee dans la memoire d'identite ».",
+    "La section FICHE COMPLETE reste invisible (toujours coupee en bas).",
+    "Propagation verifiee dans la copie bac a sable : fiche.yaml, fiche_publiee.json, memoire_identite.json (appellation Camille + corrections ancienne_valeur Alex), coeur.json (ligne 5 Camille), journal.jsonl (evenements coeur-rafraichi et correction) ; l'ancienne valeur Alex subsiste dans la trace d'audit (memoire corrections + journal initial), coherent avec l'echec D2-07."
+  ]}
+ ],
+ "interactions": {
+  "correction_champ": {
+   "faisable": true,
+   "effet_visuel": true,
+   "detail": "Bouton reel « corriger la ligne » invoque apres selection TreeviewSelect de appellation et saisie Camille dans le widget Entry ; valeur, sha et statut changent a l'ecran."
+  },
+  "basculer_profil_chimique": {
+   "faisable": false,
+   "detail": "Aucun widget, bouton, menu ou ecran de profils chimiques dans l'app ; l'app n'importe pas s64_chimie."
+  },
+  "demander_citation_exacte": {
+   "faisable": false,
+   "detail": "Aucun widget, bouton ou champ de dialogue/citation dans l'app ; l'app n'importe pas s64_rendu."
+  },
+  "rendu_filtre_a_lecran": {
+   "visible": false,
+   "detail": "Aucune reponse de Numenia affichee a l'ecran : impossible de voir p****n ou le mot entier en citation dans l'app ; le seul ecran texte est PARLER (TTS) et JOURNAL (journal S62)."
+  }
+ },
+ "anomalies_visuelles": [
+  "En-tete « NUMENIA // LA MÉTICULE S62 » dans l'application S64.",
+  "Troncatures horizontales : ORGANES (Config, Verdict), FUSION (Organe, Mode texte), JOURNAL (Etiquette, Evenement, Loi 9), PARLER (Date, Fichier audio, colonnes de droite), CONSTRUCTEUR (Source), MOUVEMENTS (champ PHRASE).",
+  "CONSTRUCTEUR : section « FICHE COMPLETE » sans zone visible (coupee hors fenetre).",
+  "JOURNAL : derniere ligne coupee verticalement par le pied de fenetre.",
+  "MOUVEMENTS : detail complet coupe en bas du cadre.",
+  "PARLER : chemin de fichier coupe au milieu du nom dans le detail.",
+  "La troncature deja connue de S62 est re-verifiee : elle est TOUJOURS presente (ORGANES Config/Verdict, FUSION historique, JOURNAL colonnes, PARLER historique) — non corrigee."
+ ],
+ "limite_methode": {
+  "constat": "La fenetre a bien ete lancee en mode fenetre (pas headless) et capturee par computer_get_window_state. Cependant computer_click/computer_press_key en mode foreground ont ete refuses par Windows (foreground lock sur HWND 0xa0d28, fenetre cible non activable) ; le clic background UIA sur les boutons Tk et le clavier background TkTopLevel n'ont pas produit d'effet. Les actions ont donc ete executees dans la vraie fenetre Tk par un harnais local qui invoque les widgets reels (Button.invoke du bouton « corriger la ligne », selection Treeview + generation de <<TreeviewSelect>>, invocation des boutons d'onglets). Aucun clic souris OS physique n'a ete delivre ; l'effet visuel de chaque action a ete capture et lu.",
+  "respect_hors_ligne": "Le harnais n'utilise qu'une boucle locale 127.0.0.1 dans le dossier temporaire systeme ; aucune connexion externe ; original du projet non modifie."
+ }
+}
