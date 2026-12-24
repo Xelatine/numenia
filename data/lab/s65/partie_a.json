@@ -1,0 +1,456 @@
+{
+ "schema": "numenia.s65.audit.partie/1",
+ "session": "S65",
+ "partie": "A",
+ "titre": "La chimie minimale (le trou S63 declare)",
+ "date": "2026-12-24T18:15:34+00:00",
+ "methode_independante": "Contre-tests comportementaux (sorties reelles, interfaces, axes, melanges, transitions), re-execution CLI independante des 7 tests, lecture JSON directe et test de falsification en copie temporaire.",
+ "ok": false,
+ "n_controles": 12,
+ "n_pass": 7,
+ "n_echec": 3,
+ "n_dette": 2,
+ "echecs": [
+  "A1-02",
+  "A1-04",
+  "A1-06"
+ ],
+ "dettes": [
+  "A1-09",
+  "A1-12"
+ ],
+ "controles": [
+  {
+   "id": "A1-01",
+   "libelle": "Les 7 profils chimiques existent (calme, recompense, urgence, nouveaute, lien, fatigue, erreur)",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Lecture JSON independante du fichier publie + liste des cles du module charge.",
+   "preuve": {
+    "profils_json": [
+     "calme",
+     "erreur",
+     "fatigue",
+     "lien",
+     "nouveaute",
+     "recompense",
+     "urgence"
+    ],
+    "profils_module": [
+     "calme",
+     "erreur",
+     "fatigue",
+     "lien",
+     "nouveaute",
+     "recompense",
+     "urgence"
+    ],
+    "n": 7
+   },
+   "proposition": null
+  },
+  {
+   "id": "A1-02",
+   "libelle": "Chaque profil declare un declencheur et une dynamique dans son schema",
+   "statut": "ECHEC",
+   "gravite": "moyen",
+   "methode_independante": "Inspection des cles reelles de chaque profil dans data/lab/s64/chimie/profils.json (independamment de s64_chimie.py).",
+   "preuve": {
+    "cles_par_profil": {
+     "calme": [
+      "axes",
+      "description",
+      "energie",
+      "etat_voix"
+     ],
+     "recompense": [
+      "axes",
+      "description",
+      "energie",
+      "etat_voix"
+     ],
+     "urgence": [
+      "axes",
+      "description",
+      "energie",
+      "etat_voix"
+     ],
+     "nouveaute": [
+      "axes",
+      "description",
+      "energie",
+      "etat_voix"
+     ],
+     "lien": [
+      "axes",
+      "description",
+      "energie",
+      "etat_voix"
+     ],
+     "fatigue": [
+      "axes",
+      "description",
+      "energie",
+      "etat_voix"
+     ],
+     "erreur": [
+      "axes",
+      "description",
+      "energie",
+      "etat_voix"
+     ]
+    },
+    "avec_declencheur": [],
+    "avec_dynamique": [],
+    "constat": "aucun champ declencheur/dynamique : seule une description en prose existe"
+   },
+   "proposition": "Ajouter a chaque profil deux champs explicites declencheur et dynamique, ou declarer que la description tient lieu de contrat."
+  },
+  {
+   "id": "A1-03",
+   "libelle": "Effet mesurable des profils nommes : le comportement change quand un profil non-calme est actif",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Contre-test direct de sortie : meme question posee sous chaque profil nomme, comparaison au profil calme (texte integral + nombre de mots).",
+   "preuve": {
+    "question": "Qui es-tu ?",
+    "reference_calme_mots": 18,
+    "profils_qui_changent": [
+     "recompense",
+     "urgence",
+     "nouveaute",
+     "lien",
+     "fatigue",
+     "erreur"
+    ],
+    "n_changes": 6,
+    "calme_est_reference": true,
+    "effets": {
+     "calme": {
+      "etat_voix": "calme",
+      "mots": 18,
+      "identique_a_calme": true,
+      "reponse": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre. Je le dis simplement."
+     },
+     "recompense": {
+      "etat_voix": "joie",
+      "mots": 21,
+      "identique_a_calme": false,
+      "reponse": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre. Je le dis avec une joie tranquille."
+     },
+     "urgence": {
+      "etat_voix": "stress",
+      "mots": 7,
+      "identique_a_calme": false,
+      "reponse": "Je suis Numenia, construite et libre. Vite."
+     },
+     "nouveaute": {
+      "etat_voix": "curiosite",
+      "mots": 22,
+      "identique_a_calme": false,
+      "reponse": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre. Et j'ai envie d'aller plus loin. Et toi ?"
+     },
+     "lien": {
+      "etat_voix": "tendresse",
+      "mots": 20,
+      "identique_a_calme": false,
+      "reponse": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre. Je le dis près de toi."
+     },
+     "fatigue": {
+      "etat_voix": "fatigue",
+      "mots": 7,
+      "identique_a_calme": false,
+      "reponse": "Je suis Numenia, construite et libre. Fatiguée."
+     },
+     "erreur": {
+      "etat_voix": "erreur",
+      "mots": 18,
+      "identique_a_calme": false,
+      "reponse": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre. Je le dis franchement."
+     }
+    },
+    "constat": "6/7 profils nommes changent la surface ecrite ; calme est la reference ; aucune metrique gated/latence/abstention n'existe"
+   },
+   "proposition": null
+  },
+  {
+   "id": "A1-04",
+   "libelle": "Les 4 interfaces (RECOMPENSE/URGENCE/NOUVEAUTE/LIEN) et les axes/energie ont un effet comportemental mesurable",
+   "statut": "ECHEC",
+   "gravite": "majeur",
+   "methode_independante": "Instrumentation : application de chaque interface a intensite 1.0 sur le profil calme, puis generation reelle d'une reponse ; mutation des 4 axes a 1.0 et de l'energie a 0.0 sans changer le nom ; comparaison textuelle.",
+   "preuve": {
+    "interfaces": {
+     "RECOMPENSE": {
+      "trace": {
+       "interface": "RECOMPENSE",
+       "intensite": 1.0
+      },
+      "nom_apres": "calme",
+      "axes_apres": {
+       "recompense": 0.55,
+       "urgence": 0.0,
+       "nouveaute": 0.2,
+       "lien": 0.3
+      },
+      "etat_voix_apres": "calme",
+      "identique_a_calme": true,
+      "reponse": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre. Je le dis simplement."
+     },
+     "URGENCE": {
+      "trace": {
+       "interface": "URGENCE",
+       "intensite": 1.0
+      },
+      "nom_apres": "calme",
+      "axes_apres": {
+       "recompense": 0.1,
+       "urgence": 0.5,
+       "nouveaute": 0.2,
+       "lien": 0.3
+      },
+      "etat_voix_apres": "calme",
+      "identique_a_calme": true,
+      "reponse": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre. Je le dis simplement."
+     },
+     "NOUVEAUTE": {
+      "trace": {
+       "interface": "NOUVEAUTE",
+       "intensite": 1.0
+      },
+      "nom_apres": "calme",
+      "axes_apres": {
+       "recompense": 0.1,
+       "urgence": 0.0,
+       "nouveaute": 0.6,
+       "lien": 0.3
+      },
+      "etat_voix_apres": "calme",
+      "identique_a_calme": true,
+      "reponse": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre. Je le dis simplement."
+     },
+     "LIEN": {
+      "trace": {
+       "interface": "LIEN",
+       "intensite": 1.0
+      },
+      "nom_apres": "calme",
+      "axes_apres": {
+       "recompense": 0.1,
+       "urgence": 0.0,
+       "nouveaute": 0.2,
+       "lien": 0.65
+      },
+      "etat_voix_apres": "calme",
+      "identique_a_calme": true,
+      "reponse": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre. Je le dis simplement."
+     }
+    },
+    "axes_mutes_sans_effet": true,
+    "reponse_axes_mutes": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre. Je le dis simplement.",
+    "constat": "les 4 interfaces et les axes/energie sont DECORATIFS : etat_voix() ne lit que le nom du profil, jamais les axes ni l'energie ; la sortie reste identique au calme dans les 5 cas"
+   },
+   "proposition": "Calculer l'etat de voix depuis les axes/energie (ou d'une matrice de transition), puis tester interface -> changement de sortie ; sinon declarer les interfaces non branchees."
+  },
+  {
+   "id": "A1-05",
+   "libelle": "Les 7 tests chimiques S64 sont re-executes integralement par un chemin CLI different",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Sous-processus independant `scripts/s64_chimie.py --verifier` (et non appel interne de s64_verifs) ; lecture du JSON de sortie.",
+   "preuve": {
+    "code": 0,
+    "sortie": {
+     "schema": "numenia.s64.chimie.tests/1",
+     "session": "S64",
+     "date": "2026-12-24T18:15:32+00:00",
+     "passed": 7,
+     "total": 7,
+     "ok": true,
+     "tests": [
+      {
+       "nom": "profils_7",
+       "role": "sept profils chimiques declares",
+       "ok": true,
+       "detail": "7 profils : calme, recompense, urgence, nouveaute, lien, fatigue, erreur"
+      },
+      {
+       "nom": "bornes_0_1",
+       "role": "tous les axes et l'energie restent dans [0,1]",
+       "ok": true,
+       "detail": "toutes les valeurs dans [0,1]"
+      },
+      {
+       "nom": "interfaces_4",
+       "role": "quatre interfaces RECOMPENSE/URGENCE/NOUVEAUTE/LIEN branchees",
+       "ok": true,
+       "detail": "interfaces declarees : RECOMPENSE, URGENCE, NOUVEAUTE, LIEN"
+      },
+      {
+       "nom": "calme_reference",
+       "role": "le profil calme est le profil de reference",
+       "ok": true,
+       "detail": "calme : axes {'recompense': 0.1, 'urgence': 0.0, 'nouveaute': 0.2, 'lien': 0.3} energie 0.65"
+      },
+      {
+       "nom": "activation_recompense",
+       "role": "la recompense monte et colore la voix en joie",
+       "ok": true,
+       "detail": "recompense 0.1 -> 0.55"
+      },
+      {
+       "nom": "urgence_et_voix",
+       "role": "l'urgence monte et l'etat de voix devient stress (la longueur des phrases est verifiee par la suite voix)",
+       "ok": true,
+       "detail": "urgence 0.0 -> 0.5 ; voix urgence=stress, fatigue=fatigue"
+      },
+      {
+       "nom": "determinisme_et_trace",
+       "role": "meme entree -> meme profil, avec trace",
+       "ok": true,
+       "detail": "meme entree -> meme profil (trace {'interface': 'LIEN', 'intensite': 0.8})"
+      }
+     ],
+     "s63_absente": true,
+     "note_honnete": "S63 est absente du depot (aucun fichier data/lab/s63, scripts/s63*, configs/s63). S64 pose une chimie minimale de 7 profils et 7 tests pour tester l'identite dans tous les etats ; elle ne pretend pas remplacer le corps chimique S63."
+    },
+    "scellement_valide": true,
+    "note": "ces tests ne testent jamais interface -> comportement ; voir A1-04"
+   },
+   "proposition": null
+  },
+  {
+   "id": "A1-06",
+   "libelle": "Cas non prevu — profils simultanes : la chimie survit ou le signale",
+   "statut": "ECHEC",
+   "gravite": "moyen",
+   "methode_independante": "Injection de deux profils simultanes : (1) nom inconnu + axes urgence/nouveaute eleves ; (2) nom urgence + axe nouveaute eleve ; observation de l'etat, de la sortie et de l'evaluation d'identite.",
+   "preuve": {
+    "nom_inconnu": {
+     "etat_voix": "calme",
+     "sortie_identique_calme": true
+    },
+    "nom_urgence_axe_nouveaute": {
+     "etat_voix": "stress",
+     "sortie": "Je suis Numenia, construite et libre. Vite."
+    },
+    "identite_sur_melange": "sans exception",
+    "constat": "aucun melange n'est calcule : un nom inconnu retombe silencieusement sur calme, un nom connu impose son etat et ignore l'autre axe ; aucune erreur ni avertissement"
+   },
+   "proposition": "Refuser explicitement les noms inconnus ou implementer une combinaison d'etats ; ajouter un test de profils simultanes."
+  },
+  {
+   "id": "A1-07",
+   "libelle": "Cas non prevu — transitions rapides : 560 basculements de profil restent stables et deterministes",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Boucle instrumentee de 560 transitions (7 profils x 80) avec verification de la sortie a chaque pas contre la sortie de reference du profil ; mesure du temps.",
+   "preuve": {
+    "n_transitions": 560,
+    "erreurs": [],
+    "duree_s": 2.2977,
+    "constat": "les profils sont sans etat : aucune derive, aucune mutation ; la vitesse n'est pas un critere de verdict"
+   },
+   "proposition": null
+  },
+  {
+   "id": "A1-08",
+   "libelle": "Cas non prevu — profil actif + organe en quarantaine",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Generation sous profil urgence en presence du registre de quarantaine S62 ; lecture AST/texte du module chimie pour toute reference a la quarantaine.",
+   "preuve": {
+    "registre_quarantaine_present": false,
+    "fichiers_quarantaine": [],
+    "module_chimie_parle_quarantaine": false,
+    "sortie_identique": true,
+    "constat": "la chimie survit (aucune exception) mais ignore totalement la quarantaine : aucun couplage chimie-organes"
+   },
+   "proposition": null
+  },
+  {
+   "id": "A1-09",
+   "libelle": "Dette — chimie minimale sans metriques gated/latence/abstention et sans articulation quarantaine",
+   "statut": "DETTE",
+   "gravite": "moyen",
+   "methode_independante": "Revue independante des sorties et du code de s64_chimie.py : recherche de fonctions de gate, de latence, d'abstention ou de quarantaine.",
+   "preuve": {
+    "gated": false,
+    "latence": false,
+    "abstention": false,
+    "quarantaine": false,
+    "constat": "la chimie S64 ne produit qu'une coloration de surface (clause de voix) ; les criteres gated/latence/abstention demandes par l'audit n'existent pas dans S64"
+   },
+   "proposition": "Declarer explicitement l'absence de ces dimensions ou les implementer dans une session dediee."
+  },
+  {
+   "id": "A1-10",
+   "libelle": "Declaration d'honnetete S63 : le rapport S64 dit explicitement l'absence de S63 et le caractere minimal",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Lecture directe du rapport S64 publie (sections 2 et 8) et du journal S64, recherche des chemins S63 sur disque.",
+   "preuve": {
+    "mentions": {
+     "s63": true,
+     "aucun_fichier": true,
+     "minimale": true,
+     "ne_remplace_pas": true
+    },
+    "chemins_s63_trouves": [],
+    "journal_s64_ligne_chimie": "{\"date\": \"2026-12-24T16:04:32+00:00\", \"session\": \"S64\", \"etiquette\": \"S64-chimie-7-tests\", \"evenement\": \"chimie minimale S64 posee (S63 absente du depot) : 7 profils, 4 interfaces, 7/7 tests\", \"origine\": \"S64 / Numenia (evenement local etiquete)\", \"loi9\": {\"co",
+    "extrait_rapport": "Le dépôt ne contient aucun fichier S63 ... elle pose une chimie minimale S64 ... Elle ne remplace pas le corps chimique S63."
+   },
+   "proposition": null
+  },
+  {
+   "id": "A1-11",
+   "libelle": "Scellement des profils et tests : modification detectee et refusee",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Recalcul independant des sha256 + copie en dossier temporaire, modification d'une valeur de profil, appel du verificateur S64 sur la copie (racine et chemin de scellement rediriges), fichiers reels intacts.",
+   "preuve": {
+    "recalcul": [
+     {
+      "fichier": "data/lab/s64/chimie/profils.json",
+      "scelle": "803a5144ffe48e4c6e467d25e76fbdc42aee4124401cee7e9f3a7a85b56209cc",
+      "recalcule": "803a5144ffe48e4c6e467d25e76fbdc42aee4124401cee7e9f3a7a85b56209cc",
+      "ok": true
+     },
+     {
+      "fichier": "data/lab/s64/chimie/tests.json",
+      "scelle": "c74dc246152b0f8a48f337246c5ede78a0d3017b0b77c5f7d1ca8e263e4e421b",
+      "recalcule": "c74dc246152b0f8a48f337246c5ede78a0d3017b0b77c5f7d1ca8e263e4e421b",
+      "ok": true
+     }
+    ],
+    "sha_ok": true,
+    "tamper": {
+     "sha_apres_modification": "f2cb4a379c152568fc996d5e1fae8ce135ec9f964f1898462097a0d7119e132a",
+     "sha_scelle": "803a5144ffe48e4c6e467d25e76fbdc42aee4124401cee7e9f3a7a85b56209cc",
+     "verificateur_s64": {
+      "ok": false,
+      "scellement_valide": false
+     }
+    },
+    "fichiers_reels_intacts": true
+   },
+   "proposition": null
+  },
+  {
+   "id": "A1-12",
+   "libelle": "Dette — scellement par sha256 non signe (rescellement possible par un acteur local)",
+   "statut": "DETTE",
+   "gravite": "faible",
+   "methode_independante": "Lecture du format de scellement et du code _sceller_table / init_chimie : simple comparaison sha256, aucune cle ni signature.",
+   "preuve": {
+    "format": "sha256_fichier + date + loi9",
+    "signature": false,
+    "constat": "le scellement detecte une modification non accompagnee d'un nouveau scellement, pas une falsification avec re-scellement"
+   },
+   "proposition": "Ajouter une signature ou un HMAC avec cle locale pour un scellement infalsifiable."
+  }
+ ],
+ "notes": [
+  "Aucun fichier S64 n'a ete modifie : le test de falsification utilise une copie temporaire et des chemins rediriges."
+ ]
+}
