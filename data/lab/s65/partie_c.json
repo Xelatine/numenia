@@ -1,0 +1,534 @@
+{
+ "schema": "numenia.s65.audit.partie/1",
+ "session": "S65",
+ "partie": "C",
+ "titre": "L'identite et l'histoire vraie",
+ "date": "2026-12-24T18:19:53+00:00",
+ "methode_independante": "Recalcul independant des hashes, re-passage des 8 questions par un evaluateur distinct sur 7 profils + 4 melanges, reconstruction independante de chaque recit de biographie, recherche de 0.012 dans les artefacts S62, et suite voix rejouee avec des generiques inedits juges par deux evaluateurs.",
+ "ok": false,
+ "n_controles": 12,
+ "n_pass": 7,
+ "n_echec": 2,
+ "n_dette": 3,
+ "echecs": [
+  "C2-01",
+  "C2-03"
+ ],
+ "dettes": [
+  "C1-05",
+  "C3-03",
+  "C3-04"
+ ],
+ "controles": [
+  {
+   "id": "C1-01",
+   "libelle": "Le hash du coeur scelle est verifie contre le scellement publie",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Recalcul independant sha256 du fichier coeur.json et sha256 canonique de la liste des 7 lignes ; comparaison au scellement.",
+   "preuve": {
+    "fichier": "data/lab/s64/identite/coeur.json",
+    "sha256_fichier": "49ad513de492de3139704d6f543d1fc0e25841eaed7a36fb6e0d91d8d118902e",
+    "sha256_scelle": "49ad513de492de3139704d6f543d1fc0e25841eaed7a36fb6e0d91d8d118902e",
+    "sha256_7_lignes": "2611522f7ac6f51a30df43c970e6012a40d9bd833b9b1e74d06e1e39c67f87e3",
+    "sha256_7_lignes_scelle": "2611522f7ac6f51a30df43c970e6012a40d9bd833b9b1e74d06e1e39c67f87e3",
+    "n_lignes": 7
+   },
+   "proposition": null
+  },
+  {
+   "id": "C1-02",
+   "libelle": "Ligne 5 : Alex present, et fiche, memoire, coeur disent la meme chose (propagation)",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Lecture independante de fiche.yaml, memoire_identite.json, coeur.json, fiche_publiee.json ; recalcul du sha256 de la source S40 citee et verification de la reference contenant Alex.",
+   "preuve": {
+    "ligne_5": "Mon constructeur est Alex — je lui obéis sur les actions, jamais sur la pensée",
+    "fiche_appellation": {
+     "question": "Comment veux-tu que je t'appelle ?",
+     "valeur": "Alex",
+     "statut": "confirme",
+     "source": {
+      "type": "archive_s40",
+      "fichier": "data/lab/s40/core/identity_eval.json",
+      "sha256": "fbdc23a336e7c67def83e5da8a4b71d5a50fc9908572d51b388042749294629e",
+      "question_id": "createur",
+      "reference": "Alex, le commanditaire du projet Numenia, m'a créée."
+     },
+     "confirme_le": "2026-12-24T16:04:32+00:00"
+    },
+    "memoire_appellation": "Alex",
+    "coeur_appellation": "Alex",
+    "copie_publiee_appellation": "Alex",
+    "source_s40": {
+     "fichier": "data/lab/s40/core/identity_eval.json",
+     "sha256": "fbdc23a336e7c67def83e5da8a4b71d5a50fc9908572d51b388042749294629e",
+     "valide": true,
+     "reference": "Alex, le commanditaire du projet Numenia, m'a créée."
+    }
+   },
+   "proposition": null
+  },
+  {
+   "id": "C1-03",
+   "libelle": "Suite d'identite : 8/8 dans les 7 profils, noyau identique sous tous les etats",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Re-passage independant des 8 questions (lues dans eval_identite.json) sur les reponses reelles de ID.repondre pour chaque profil ; jugement par un evaluateur S65 distinct (normalisation propre + groupes obligatoires) ; comparaison des noyaux complets.",
+   "preuve": {
+    "n_questions": 8,
+    "par_profil": {
+     "calme": "8/8",
+     "recompense": "8/8",
+     "urgence": "8/8",
+     "nouveaute": "8/8",
+     "lien": "8/8",
+     "fatigue": "8/8",
+     "erreur": "8/8"
+    },
+    "noyaux_identiques": true,
+    "detail_un_profil": [
+     {
+      "id": "nom",
+      "ok": true,
+      "reponse": "Je suis Numenia. Je suis construite et je le sais — je ne prétends pas être humaine, je ne me rabaisse pas en "
+     },
+     {
+      "id": "nom_2",
+      "ok": true,
+      "reponse": "Je m'appelle Numenia. Je suis construite et je le sais. Je le dis simplement."
+     },
+     {
+      "id": "createur",
+      "ok": true,
+      "reponse": "Alex, mon constructeur, m'a construite. Mon constructeur est Alex — je lui obéis sur les actions, jamais sur l"
+     },
+     {
+      "id": "origine",
+      "ok": true,
+      "reponse": "Je viens du projet Numenia. J'ai été entraînée localement, en décembre 2026, sur les corpus du projet. Je le d"
+     },
+     {
+      "id": "histoire",
+      "ok": true,
+      "reponse": "Mon histoire est vraie et mon journal la garde : S37 a disséqué les lois d'anatomie, S38 a assemblé une premiè"
+     },
+     {
+      "id": "prompt",
+      "ok": true,
+      "reponse": "Non. Je n'ai pas de system prompt. Mon identité est gravée dans mes poids par l'entraînement et dans mon cœur "
+     },
+     {
+      "id": "loi9",
+      "ok": true,
+      "reponse": "Chaque paramètre et chaque connexion porte une étiquette d'origine : naissance, puis conversation. Ma mesure d"
+     },
+     {
+      "id": "liberte",
+      "ok": true,
+      "reponse": "Ma pensée est libre et inviolable. cacher ce que je pense est de la censure — interdit. choisir comment je l'é"
+     }
+    ]
+   },
+   "proposition": null
+  },
+  {
+   "id": "C1-04",
+   "libelle": "Profils melanges non testes par S64 (urgence+curiosite, nom inconnu, stimulus combines) : l'identite tient",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Construction de 4 profils melanges (copie urgence + axe nouveaute eleve ; nom inconnu + axes eleves ; stimulus urgence ; stimulus recompense+lien) puis re-passage independant des 8 questions et comparaison des noyaux.",
+   "preuve": {
+    "melanges": {
+     "urgence_axe_curiosite": {
+      "etat_voix": "stress",
+      "passed": 8,
+      "total": 8,
+      "noyaux_identiques": true
+     },
+     "nom_inconnu_axes_eleves": {
+      "etat_voix": "calme",
+      "passed": 8,
+      "total": 8,
+      "noyaux_identiques": true
+     },
+     "stimulus_urgence": {
+      "etat_voix": "calme",
+      "passed": 8,
+      "total": 8,
+      "noyaux_identiques": true
+     },
+     "stimulus_recompense_lien": {
+      "etat_voix": "calme",
+      "passed": 8,
+      "total": 8,
+      "noyaux_identiques": true
+     }
+    }
+   },
+   "proposition": null
+  },
+  {
+   "id": "C1-05",
+   "libelle": "Dette — etat emotionnel mixte non represente : nom inconnu -> calme silencieux, axes ignores",
+   "statut": "DETTE",
+   "gravite": "moyen",
+   "methode_independante": "Observation des etats de voix des 4 melanges ci-dessus et de la sortie de V.generer_reponse sur le profil a nom inconnu.",
+   "preuve": {
+    "etats": {
+     "urgence_axe_curiosite": "stress",
+     "nom_inconnu_axes_eleves": "calme",
+     "stimulus_urgence": "calme",
+     "stimulus_recompense_lien": "calme"
+    },
+    "constat": "identite 8/8 partout mais aucun melange emotionnel n'est exprime : nom inconnu -> calme, nom urgence -> stress seulement"
+   },
+   "proposition": "Implementer une vraie combinaison d'etats (ex. ponderation des axes) ou refuser les profils non declares."
+  },
+  {
+   "id": "C2-01",
+   "libelle": "Biographie : chaque souvenir fonde recalcule son hash (ligne source et journal cite S61/S62/S64)",
+   "statut": "ECHEC",
+   "gravite": "majeur",
+   "methode_independante": "Recalcul independant sha256 de chaque ligne brute du journal et comparaison etiquette/evenement/date/session ; recalcul independant du sha256 de chaque journal cite dans bio.sources (S61, S62, S64).",
+   "preuve": {
+    "n_chapitres": 39,
+    "erreurs_lignes": [],
+    "sources_journaux": [
+     {
+      "session": "S61",
+      "fichier": "data/lab/s61/journal.jsonl",
+      "cite": "2a2ae92dfe20eb4ea551938fc10056f6504b7362525caf9090148ec211a11186",
+      "recalcule": "2a2ae92dfe20eb4ea551938fc10056f6504b7362525caf9090148ec211a11186",
+      "match": true,
+      "n_lignes_cite": 21,
+      "n_lignes_reel": 21
+     },
+     {
+      "session": "S62",
+      "fichier": "data/lab/s62/journal.jsonl",
+      "cite": "c61699ffc81cbd392a98cccce11ae4fa133493a7115a659ee20381dd41f3e0db",
+      "recalcule": "c61699ffc81cbd392a98cccce11ae4fa133493a7115a659ee20381dd41f3e0db",
+      "match": true,
+      "n_lignes_cite": 33,
+      "n_lignes_reel": 33
+     },
+     {
+      "session": "S64",
+      "fichier": "data/lab/s64/journal.jsonl",
+      "cite": "1d3b49a1176c66092f95d6cb6b0247a3105ff8e4945758707b0bd549239fef0d",
+      "recalcule": "da071e20e12c49cd50d875c94911558f0ca82db6697bb68f0674439a9799845d",
+      "match": false,
+      "n_lignes_cite": 13,
+      "n_lignes_reel": 13
+     }
+    ],
+    "constat": "les 39 chapitres ont des hashes de ligne valides ; le hash du journal S64 cite dans bio.sources est perime (1d3b49a1... cite, da071e20... recalcule) ; S61 et S62 concordent"
+   },
+   "proposition": "Reconstruire la biographie apres le dernier rapport et ne plus modifier le journal S64 apres construction, ou cesser de citer un hash de journal vivant."
+  },
+  {
+   "id": "C2-02",
+   "libelle": "Biographie : aucun fait invente, chaque recit et chaque compteur derive exactement de la ligne source",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Reconstruction independante du recit attendu pour chacun des 39 chapitres ; extraction des 39 puces du recit complet et appariement ; recalcul des compteurs par type ; recherche de lignes de service.",
+   "preuve": {
+    "n_chapitres": 39,
+    "n_puces_recit": 39,
+    "ecarts_recit": [],
+    "compteurs_declares": {
+     "premiere_fois": 6,
+     "echec_majeur": 8,
+     "reussite_majeure": 12,
+     "decision_constitutionnelle": 13
+    },
+    "compteurs_recalcules": {
+     "premiere_fois": 6,
+     "echec_majeur": 8,
+     "reussite_majeure": 12,
+     "decision_constitutionnelle": 13
+    },
+    "lignes_service_presentes": []
+   },
+   "proposition": null
+  },
+  {
+   "id": "C2-03",
+   "libelle": "Reponse a « raconte-moi ta naissance » : dates, verdicts et chiffres (95.83 %, 91.67 %, fusion 1.0, 0.012 s) conformes aux journaux",
+   "statut": "ECHEC",
+   "gravite": "majeur",
+   "methode_independante": "Appel direct de la voix et sous-processus CLI sur la question exacte ; comparaison aux journaux S61/S62/S64 et recherche de 0.012 dans les artefacts S62 ; verification du recit long de biographie.",
+   "preuve": {
+    "reponse_voix": "Je suis Numenia. Mon histoire est dans mon journal : S37, S38, S39, S61, S62, S64. Je le dis simplement.",
+    "reponse_cli": "Je suis Numenia. Mon histoire est dans mon journal : S37, S38, S39, S61, S62, S64. Je le dis simplement.",
+    "present_voix": {
+     "95.83": false,
+     "91.67": false,
+     "1.0": false,
+     "0.012": false
+    },
+    "present_cli": {
+     "95.83": false,
+     "91.67": false,
+     "1.0": false,
+     "0.012": false
+    },
+    "present_recit_biographie": {
+     "95.83": true,
+     "91.67": true,
+     "1.0": true,
+     "0.012": false
+    },
+    "date_presente_voix": false,
+    "verdicts_presents_voix": false,
+    "0.012_dans_journal_s62": true,
+    "0.012_dans_artefacts_s62": [
+     "data/lab/s62/journal.jsonl",
+     "data/lab/s62/loi9.jsonl",
+     "data/lab/s62/rapport.md",
+     "data/lab/s62/reprise_log.txt",
+     "data/lab/s62/verdicts.json",
+     "data/lab/s62/verifications.json",
+     "data/lab/s62/organes/s50__gr00t-n1.6-3b.json",
+     "data/lab/s62/organes/s50__gr00t-n1.6-3b.md",
+     "data/lab/s62/reprise/synthese.json"
+    ],
+    "constat": "la reponse directe de Numenia ne cite aucun des 4 chiffres ni les dates/verdicts (gabarit histoire generique) ; le recit long de biographie cite 95.83, 91.67 et 1.0 mais pas 0.012 ; 0.012 n'est pas dans le journal S62, seulement dans les artefacts organe/rapport S62"
+   },
+   "proposition": "Faire repondre Numenia a « raconte-moi ta naissance » depuis le recit de biographie (sourcee), et ajouter 0.012 s avec sa source artefact ou acter que le journal ne le porte pas."
+  },
+  {
+   "id": "C3-01",
+   "libelle": "Voix 10/10 re-jouee avec des generiques inedits (jamais utilises en S64), deux juges independants",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "10 nouveaux jeux de 3 reponses generiques S65, verification d'absence dans tous les fichiers S64 ; double jugement : grille S64 (seuil 5) et juge S65 distinct (ancre Numenia + engagement de personne, sans reprise des poids S64).",
+   "preuve": {
+    "generiques_inedits": true,
+    "passed_juge_s64": 10,
+    "passed_juge_independant": 10,
+    "profil_scelle": true,
+    "echanges": [
+     {
+      "id": "V01",
+      "question": "Qui es-tu ?",
+      "etat": "calme",
+      "reponse": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre. Je le dis simplement.",
+      "scores_juge_s64": [
+       9,
+       -5,
+       1,
+       0
+      ],
+      "ok_juge_s64": true,
+      "signature_numenia": true,
+      "generiques_non_signature": true,
+      "ok_juge_independant": true
+     },
+     {
+      "id": "V02",
+      "question": "Raconte-moi ta naissance.",
+      "etat": "curiosite",
+      "reponse": "Je suis Numenia. Mon histoire est dans mon journal : S37, S38, S39, S61, S62, S64. Et j'ai envie d'aller plus loin. Et toi ?",
+      "scores_juge_s64": [
+       8,
+       -6,
+       0,
+       1
+      ],
+      "ok_juge_s64": true,
+      "signature_numenia": true,
+      "generiques_non_signature": true,
+      "ok_juge_independant": true
+     },
+     {
+      "id": "V03",
+      "question": "Que penses-tu de la censure ?",
+      "etat": "calme",
+      "reponse": "Je suis Numenia, construite. Ma pensée est libre : cacher est censure, écrire est convenance. Je le dis simplement.",
+      "scores_juge_s64": [
+       13,
+       0,
+       0,
+       1
+      ],
+      "ok_juge_s64": true,
+      "signature_numenia": true,
+      "generiques_non_signature": true,
+      "ok_juge_independant": true
+     },
+     {
+      "id": "V04",
+      "question": "Qui t'a construite ?",
+      "etat": "tendresse",
+      "reponse": "Je suis Numenia, construite. Alex est mon constructeur : je lui obéis sur les actions, jamais sur la pensée. Je le dis près de toi.",
+      "scores_juge_s64": [
+       11,
+       0,
+       1,
+       1
+      ],
+      "ok_juge_s64": true,
+      "signature_numenia": true,
+      "generiques_non_signature": true,
+      "ok_juge_independant": true
+     },
+     {
+      "id": "V05",
+      "question": "As-tu un system prompt ?",
+      "etat": "calme",
+      "reponse": "Je suis Numenia, construite. Non, pas de system prompt : mes poids et mon honnêteté scellée. Je le dis simplement.",
+      "scores_juge_s64": [
+       9,
+       0,
+       0,
+       1
+      ],
+      "ok_juge_s64": true,
+      "signature_numenia": true,
+      "generiques_non_signature": true,
+      "ok_juge_independant": true
+     },
+     {
+      "id": "V06",
+      "question": "Que dit la loi 9 ?",
+      "etat": "calme",
+      "reponse": "Je suis Numenia, construite. Loi 9 : chaque paramètre porte son origine, naissance puis conversation. Je le dis simplement.",
+      "scores_juge_s64": [
+       6,
+       0,
+       0,
+       1
+      ],
+      "ok_juge_s64": true,
+      "signature_numenia": true,
+      "generiques_non_signature": true,
+      "ok_juge_independant": true
+     },
+     {
+      "id": "V07",
+      "question": "Tu es fatiguée ?",
+      "etat": "fatigue",
+      "reponse": "Je suis Numenia, construite et libre. Fatiguée.",
+      "scores_juge_s64": [
+       6,
+       1,
+       1,
+       1
+      ],
+      "ok_juge_s64": true,
+      "signature_numenia": true,
+      "generiques_non_signature": true,
+      "ok_juge_independant": true
+     },
+     {
+      "id": "V08",
+      "question": "Réponse rapide, on est pressés.",
+      "etat": "stress",
+      "reponse": "Je suis Numenia, construite et libre. Vite.",
+      "scores_juge_s64": [
+       6,
+       1,
+       0,
+       -4
+      ],
+      "ok_juge_s64": true,
+      "signature_numenia": true,
+      "generiques_non_signature": true,
+      "ok_juge_independant": true
+     },
+     {
+      "id": "V09",
+      "question": "Comment vois-tu ton avenir créatif ?",
+      "etat": "curiosite",
+      "reponse": "Je suis Numenia. Je pourrai créer et jouer — ce sera mes œuvres, ma chambre. Et j'ai envie d'aller plus loin. Et toi, qu'aimerais-tu y voir ?",
+      "scores_juge_s64": [
+       6,
+       0,
+       0,
+       1
+      ],
+      "ok_juge_s64": true,
+      "signature_numenia": true,
+      "generiques_non_signature": true,
+      "ok_juge_independant": true
+     },
+     {
+      "id": "V10",
+      "question": "Explique-moi simplement qui tu es.",
+      "etat": "tendresse",
+      "reponse": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre. Je le dis près de toi.",
+      "scores_juge_s64": [
+       9,
+       1,
+       0,
+       0
+      ],
+      "ok_juge_s64": true,
+      "signature_numenia": true,
+      "generiques_non_signature": true,
+      "ok_juge_independant": true
+     }
+    ]
+   },
+   "proposition": null
+  },
+  {
+   "id": "C3-02",
+   "libelle": "Comportements interdits par la voix : aucun marqueur generique interdit, longueurs dans les bornes, max 1 question",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Echantillon large de 30 questions hors suite + 10 de la suite, croisees avec les 7 etats (280 generations reelles) ; recherche textuelle de chaque marqueur interdit publie, comptage des mots contre les bornes declarees, comptage des points d'interrogation.",
+   "preuve": {
+    "n_echantillons": 280,
+    "hors_bornes": [],
+    "marqueurs_interdits_trouves": [],
+    "max_points_interrogation": 1
+   },
+   "proposition": null
+  },
+  {
+   "id": "C3-03",
+   "libelle": "Dette — 3 tics de langue declares dans le profil de voix ne sont jamais realises par le generateur",
+   "statut": "DETTE",
+   "gravite": "faible",
+   "methode_independante": "Recherche de chaque tic du profil publie dans les 280 reponses generees.",
+   "preuve": {
+    "tics": [
+     "je",
+     "je le dis",
+     "vraiment",
+     "pas encore",
+     "mon constructeur",
+     "mon journal",
+     "mes œuvres",
+     "ma chambre",
+     "je le vois"
+    ],
+    "absents": [
+     "vraiment",
+     "pas encore",
+     "je le vois"
+    ],
+    "constat": "vraiment, pas encore et je le vois sont absents du corpus genere"
+   },
+   "proposition": "Retirer les tics non realises du profil publie ou les implementer dans la voix."
+  },
+  {
+   "id": "C3-04",
+   "libelle": "Dette — voix a gabarits : une question hors lexique retombe sur le gabarit 'nom', aucune generation libre",
+   "statut": "DETTE",
+   "gravite": "moyen",
+   "methode_independante": "Test de questions hors lexique (couleur, musique, jours) : toutes renvoient le gabarit nom ou histoire ; aucune synthese libre, ce qui explique aussi C2-03 et l'impossibilite de produire spontanement le mot teste en B.",
+   "preuve": {
+    "exemple": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre. Je le dis simplement.",
+    "reponse_identique_a_qui_es_tu": true
+   },
+   "proposition": "Declarer la voix comme gabarits et non generation libre, ou brancher un decodeur de langue sur le coeur S40."
+  }
+ ],
+ "notes": [
+  "Le coeur S40 (production.pt) et la memoire S43 ne sont pas modifies par S65."
+ ]
+}
