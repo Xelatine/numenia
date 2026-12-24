@@ -2,17 +2,17 @@
 """S62 — application Numenia : fenêtre PC native (Tkinter, vert phosphore) + terminal.
 
 S62 : lit et ecrit l'etat S62 (data/lab/s62, configs/s62) — journal, organes,
-fusion et objectifs S62 ; autonome de la session precedente.
+fusion, objectifs, API locale, parole et mouvements S62.
 
-Aucun serveur web, aucun navigateur, aucun port : l'application est une
-fenêtre PC locale. Quatre écrans : ORGANES (fiches, verdicts, actions),
-OBJECTIFS (créer/voir/éditer ; l'agent propose un plan AVANT application),
-FUSION (score cumulé par axe + historique), JOURNAL (loi 9 en continu).
+Application PC locale, vert phosphore, sept écrans : ORGANES, OBJECTIFS,
+FUSION, JOURNAL, API (service local 127.0.0.1 à jeton, CORS fermé), PARLER
+(synthèse Piper locale + écoute Parakeet locale) et MOUVEMENTS (phrase
+française → commandes numenia.act scellées → simulation sur grille, agent BFS).
 
 Usage (depuis G:/mycelia) :
     .venv/Scripts/python.exe scripts/numenia_app.py --pc
     .venv/Scripts/python.exe scripts/numenia_app.py --terminal
-    .venv/Scripts/python.exe scripts/numenia_app.py --commande organes|objectifs|fusion|journal
+    .venv/Scripts/python.exe scripts/numenia_app.py --commande organes|objectifs|fusion|journal|api|parler|mouvements
 """
 
 from __future__ import annotations
@@ -24,12 +24,15 @@ import shutil
 import subprocess
 import sys
 import threading
+import time
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import s62_common as C  # noqa: E402
 import s62_planificateur as PLAN  # noqa: E402
+import s62_mouvements as MVT  # noqa: E402
 
 COULEURS = {
     "fond": "#020a04",
@@ -416,6 +419,356 @@ def action_declarer_sortie(nom: str, cible: str, format_: str) -> tuple[bool, st
 
 
 # ---------------------------------------------------------------------------
+# API locale, parole et mouvements : etat, actions et textes (terminal + UI)
+# ---------------------------------------------------------------------------
+
+API_PORT = 8781
+ROUTES_API = [
+    {"methode": "GET", "route": "/etat", "role": "état du service local et liste des routes"},
+    {"methode": "GET", "route": "/organes", "role": "organes, fiches, verdicts S62 et quarantaine"},
+    {"methode": "POST", "route": "/ia", "role": "déposer une IA dans l'inbox et lancer la boucle S62"},
+    {"methode": "POST", "route": "/objectifs", "role": "proposer (ou valider) un objectif S62"},
+    {"methode": "POST", "route": "/entrees", "role": "déclarer une entrée S62"},
+    {"methode": "POST", "route": "/sorties", "role": "déclarer une sortie S62"},
+    {"methode": "GET", "route": "/fusion", "role": "score de fusion S62, axes et historique"},
+    {"methode": "GET", "route": "/journal", "role": "journal loi 9 S62 complet"},
+    {"methode": "POST", "route": "/parler", "role": "synthèse vocale Piper locale d'une phrase"},
+    {"methode": "POST", "route": "/mouvements", "role": "phrase française → commandes numenia.act → simulation"},
+    {"methode": "POST", "route": "/mouvements/bfs", "role": "chemin BFS local vers le cristal → simulation"},
+]
+API_PROC = None
+API_DERNIER_TEST = {"ok": None, "sortie": ""}
+PAROLE_DIR = C.LAB / "parole"
+PH_PHRASES = [
+    "La réponse est douze.",
+    "Bonjour, je suis Numenia, l'agent méticuleux.",
+    "Avance de trois cases vers la droite, monte de deux cases puis saisis le cristal et arrête-toi.",
+]
+DERNIERE_PAROLE = None
+
+
+def api_token() -> str | None:
+    env = os.environ.get("NUMENIA_TOKEN")
+    if env and env.strip():
+        return env.strip()
+    p = C.LAB / "api" / "token.txt"
+    if p.exists():
+        try:
+            tok = p.read_text(encoding="utf-8").strip()
+            return tok or None
+        except Exception:
+            return None
+    return None
+
+
+def api_etat() -> dict:
+    proc = API_PROC
+    actif = bool(proc is not None and proc.poll() is None)
+    tok = api_token()
+    return {
+        "url": f"http://127.0.0.1:{API_PORT}",
+        "actif": actif,
+        "pid": proc.pid if actif else None,
+        "token": tok,
+        "token_present": bool(tok),
+        "token_fichier": C.rel(C.LAB / "api" / "token.txt"),
+        "routes": ROUTES_API,
+    }
+
+
+def api_demarrer(port: int = API_PORT) -> tuple[bool, str]:
+    global API_PROC
+    if API_PROC is not None and API_PROC.poll() is None:
+        return True, f"API déjà en cours (PID {API_PROC.pid})"
+    dossier = C.LAB / "api"
+    dossier.mkdir(parents=True, exist_ok=True)
+    log_path = dossier / "serveur.log"
+    with open(log_path, "a", encoding="utf-8") as log:
+        API_PROC = subprocess.Popen(
+            [_python_console(), str(ROOT / "scripts" / "numenia_api.py"), "--port", str(port)],
+            cwd=str(ROOT),
+            stdout=log,
+            stderr=subprocess.STDOUT,
+            creationflags=CREATE_NO_WINDOW,
+        )
+    time.sleep(0.8)
+    if API_PROC.poll() is not None:
+        API_PROC = None
+        detail = ""
+        try:
+            extrait = log_path.read_text(encoding="utf-8", errors="replace")[-600:]
+            if "address already in use" in extrait.lower():
+                detail = " — le port 8781 est déjà utilisé (une API écoute peut-être déjà ailleurs)"
+            elif extrait.strip():
+                detail = " — " + extrait.strip().splitlines()[-1][:160]
+        except Exception:
+            pass
+        return False, "API arrêtée au démarrage" + detail + " (voir data/lab/s62/api/serveur.log)"
+    C.journaliser(
+        "S62-api-ui-demarree",
+        f"API locale S62 démarrée depuis l'application PC sur http://127.0.0.1:{port} (jeton local obligatoire, CORS fermé)",
+        [log_path],
+        {"port": port, "pid": API_PROC.pid},
+    )
+    return True, f"API locale démarrée sur http://127.0.0.1:{port} (PID {API_PROC.pid})"
+
+
+def api_arreter() -> tuple[bool, str]:
+    global API_PROC
+    if API_PROC is None or API_PROC.poll() is not None:
+        API_PROC = None
+        return True, "API déjà arrêtée"
+    pid = API_PROC.pid
+    API_PROC.terminate()
+    for _ in range(20):
+        if API_PROC.poll() is not None:
+            break
+        time.sleep(0.1)
+    if API_PROC.poll() is None:
+        API_PROC.kill()
+    API_PROC = None
+    C.journaliser(
+        "S62-api-ui-arretee",
+        f"API locale S62 arrêtée depuis l'application PC (PID {pid})",
+        [C.LAB / "api" / "serveur.log"],
+        {"pid": pid},
+    )
+    return True, f"API arrêtée (PID {pid})"
+
+
+def api_tester() -> tuple[bool, str]:
+    global API_DERNIER_TEST
+    p = subprocess.run(
+        [_python_console(), str(ROOT / "scripts" / "numenia_api.py"), "--verifier"],
+        cwd=str(ROOT),
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        creationflags=CREATE_NO_WINDOW,
+    )
+    sortie = (p.stdout or "").strip()
+    if not sortie:
+        sortie = (p.stderr or "").strip()[-1200:]
+    API_DERNIER_TEST = {"ok": p.returncode == 0, "sortie": sortie[-3000:]}
+    if p.returncode == 0:
+        return True, "test API local réussi (jeton obligatoire, CORS fermé, S62 vérifié, aucun port ouvert)"
+    return False, "test API local en échec"
+
+
+def texte_api() -> str:
+    d = api_etat()
+    lignes = ["API — service local Numenia S62 (127.0.0.1, jeton obligatoire, CORS fermé)", ""]
+    etat = f"en cours (PID {d['pid']})" if d["actif"] else "arrêtée (bouton démarrer dans l'application)"
+    lignes.append(f"URL locale : {d['url']} · état : {etat}")
+    lignes.append(f"Jeton local : {d['token_fichier']} ({'présent' if d['token_present'] else 'non généré — démarre l’API ou lance un test'}) · env NUMENIA_TOKEN prioritaire")
+    lignes.append("Écoute 127.0.0.1 uniquement · CORS fermé · aucune requête sortante · aucune écriture hors inbox/configs/objectifs.")
+    lignes.append("")
+    lignes.append("Routes (toutes protégées par le jeton) :")
+    for r in ROUTES_API:
+        lignes.append(f"  {r['methode']:4s} {r['route']:18s} — {r['role']}")
+    lignes.append("")
+    lignes.append('Exemple : curl -H "Authorization: Bearer <jeton>" http://127.0.0.1:8781/etat')
+    if API_DERNIER_TEST.get("sortie"):
+        lignes.append("")
+        lignes.append("Dernier test : " + ("OK" if API_DERNIER_TEST.get("ok") else "ÉCHEC"))
+        lignes.append(API_DERNIER_TEST["sortie"][-1500:])
+    return "\n".join(lignes)
+
+
+def _duree_wav(path: Path) -> float | None:
+    try:
+        import wave
+
+        with wave.open(str(path), "rb") as handle:
+            return round(handle.getnframes() / float(handle.getframerate() or 1), 3)
+    except Exception:
+        return None
+
+
+def _lire_hist_parole() -> list[dict]:
+    data = C.load_json(PAROLE_DIR / "historique.json", {}) or {}
+    return list(data.get("entrees") or [])
+
+
+def _ecrire_hist_parole(entrees: list[dict]) -> None:
+    PAROLE_DIR.mkdir(parents=True, exist_ok=True)
+    entrees = entrees[-20:]
+    C.write_json(PAROLE_DIR / "historique.json", {"schema": "numenia.s62.parole.historique/1", "session": C.SESSION, "entrees": entrees})
+    gardes = {str(e.get("fichier") or "") for e in entrees}
+    try:
+        for wav in PAROLE_DIR.glob("phrase_*.wav"):
+            if C.rel(wav) not in gardes:
+                wav.unlink()
+    except Exception:
+        pass
+
+
+def _jouer_wav(path: Path) -> bool:
+    try:
+        import winsound
+
+        winsound.PlaySound(str(path), winsound.SND_FILENAME | winsound.SND_ASYNC)
+        return True
+    except Exception:
+        return False
+
+
+def action_arreter_son() -> tuple[bool, str]:
+    try:
+        import winsound
+
+        winsound.PlaySound(None, winsound.SND_PURGE)
+        return True, "son arrêté"
+    except Exception:
+        return True, "aucun son en cours"
+
+
+def action_parler(texte: str, jouer: bool = True) -> tuple[bool, str]:
+    global DERNIERE_PAROLE
+    texte = " ".join(str(texte or "").split())
+    if not texte:
+        return False, "phrase vide"
+    if len(texte) > 500:
+        return False, "phrase trop longue (500 caractères max)"
+    PAROLE_DIR.mkdir(parents=True, exist_ok=True)
+    stamp = time.strftime("%Y%m%dT%H%M%S") + f"_{int(time.time() * 1000) % 1000:03d}"
+    wav = PAROLE_DIR / f"phrase_{stamp}.wav"
+    t0 = time.time()
+    res = C.tts_piper(texte, wav)
+    duree = round(time.time() - t0, 3)
+    entree = {
+        "date": C.now_iso(),
+        "texte": texte,
+        "fichier": C.rel(wav),
+        "octets": res.get("octets"),
+        "duree_s": duree,
+        "duree_wav_s": _duree_wav(wav),
+        "voix": res.get("voix"),
+        "moteur": res.get("moteur"),
+        "transcription": None,
+        "jouee": False,
+    }
+    if jouer:
+        entree["jouee"] = _jouer_wav(wav)
+    hist = _lire_hist_parole()
+    hist.append(entree)
+    _ecrire_hist_parole(hist)
+    DERNIERE_PAROLE = entree
+    C.journaliser(
+        "S62-parole-ui-" + stamp,
+        f"phrase synthétisée depuis l'application PC : {texte[:80]} → {entree['fichier']}",
+        [wav],
+        {"octets": entree["octets"], "duree_wav_s": entree["duree_wav_s"]},
+    )
+    return True, f"phrase parlée ({entree['duree_wav_s']} s de son) — {entree['fichier']}"
+
+
+def action_ecouter() -> tuple[bool, str]:
+    global DERNIERE_PAROLE
+    entree = DERNIERE_PAROLE
+    if not entree:
+        hist = _lire_hist_parole()
+        entree = hist[-1] if hist else None
+    if not entree or not entree.get("fichier"):
+        return False, "aucune phrase synthétisée à écouter"
+    wav = ROOT / entree["fichier"]
+    if not wav.exists():
+        return False, "fichier audio introuvable"
+    res = C.stt_parakeet_batch({"phrase": str(wav)})
+    if not res.get("ok"):
+        return False, "écoute locale impossible : " + str(res.get("erreur"))
+    trans = str((res.get("sorties") or {}).get("phrase") or C.normaliser((res.get("sorties") or {}).get("phrase") or ""))
+    entree["transcription"] = trans
+    DERNIERE_PAROLE = entree
+    hist = _lire_hist_parole()
+    for e in reversed(hist):
+        if e.get("fichier") == entree["fichier"]:
+            e["transcription"] = trans
+            break
+    _ecrire_hist_parole(hist)
+    C.journaliser(
+        "S62-ecoute-ui-" + time.strftime("%Y%m%dT%H%M%S"),
+        f"écoute locale (Parakeet) de {entree['fichier']} : {trans or '(vide)'}",
+        [wav],
+        {"transcription": trans},
+    )
+    return True, f"transcription locale : {trans or '(vide)'}"
+
+
+def texte_parler() -> str:
+    lignes = ["PARLER — synthèse vocale locale (Piper) et écoute (Parakeet)", ""]
+    lignes.append("Texte → voix : Piper local, voix fr_FR-siwis-medium (aucun téléchargement, aucun réseau).")
+    lignes.append("Voix → texte : Parakeet local (modèle déjà présent). La lecture audio utilise la sortie locale du PC.")
+    lignes.append("")
+    lignes.append("Exemples de phrases :")
+    for i, ph in enumerate(PH_PHRASES, 1):
+        lignes.append(f"  {i}. {ph}")
+    lignes.append("")
+    hist = _lire_hist_parole()
+    lignes.append(f"Dernières phrases ({len(hist)} au total, 20 conservées) :")
+    for e in reversed(hist[-10:]):
+        tr = e.get("transcription")
+        lignes.append(f"  {e.get('date')} | {e.get('texte')} | {e.get('fichier')} | {e.get('duree_wav_s')} s | écoute : {tr if tr is not None else '—'}")
+    if not hist:
+        lignes.append("  - aucune")
+    return "\n".join(lignes)
+
+
+def _horodatage_court() -> str:
+    return time.strftime("%Y%m%dT%H%M%S") + f"_{int(time.time() * 1000) % 1000:03d}"
+
+
+def action_mouvement(phrase: str) -> dict:
+    res = MVT.executer_phrase(phrase)
+    MVT.sauvegarder_dernier(res)
+    stamp = _horodatage_court()
+    env = res["simulation"]["etat_final"]
+    C.journaliser(
+        "S62-mouvement-ui-" + stamp,
+        f"phrase testée depuis l'application PC : {len(res['actions'])} commande(s), position finale {env['position']}, saisis {env['saisis']}",
+        [C.LAB / "mouvements" / "dernier.json"],
+        {"mode": res.get("mode"), "position": env.get("position"), "saisis": env.get("saisis")},
+    )
+    return res
+
+
+def action_mouvement_bfs() -> dict:
+    res = MVT.executer_bfs()
+    MVT.sauvegarder_dernier(res)
+    stamp = _horodatage_court()
+    env = res["simulation"]["etat_final"]
+    C.journaliser(
+        "S62-mouvement-ui-bfs-" + stamp,
+        f"chemin BFS testé depuis l'application PC : {len(res['actions'])} commande(s), position finale {env['position']}, saisis {env['saisis']}",
+        [C.LAB / "mouvements" / "dernier.json"],
+        {"mode": "bfs", "position": env.get("position"), "saisis": env.get("saisis")},
+    )
+    return res
+
+
+def _charger_dernier_mouvement() -> dict | None:
+    d = C.load_json(C.LAB / "mouvements" / "dernier.json", None)
+    return d if isinstance(d, dict) else None
+
+
+def texte_mouvements() -> str:
+    lignes = ["MOUVEMENTS — phrases → commandes numenia.act → simulation sur grille 8×8", ""]
+    lignes.append(f"Contrat scellé numenia.act : bouger (dx, dy), saisir (cible), arreter · grille {MVT.TAILLE}×{MVT.TAILLE} · départ {list(MVT.DEPART)} · cristal {list(MVT.CIBLE)} · obstacle {list(MVT.OBSTACLE)}")
+    lignes.append("Exemples de phrases :")
+    for i, ph in enumerate(MVT.PHRASES, 1):
+        lignes.append(f"  {i}. {ph}")
+    dernier = _charger_dernier_mouvement()
+    if dernier:
+        lignes.append("")
+        lignes.append(MVT.resume_texte(dernier))
+    else:
+        lignes.append("")
+        lignes.append(MVT.grille_texte(None))
+    return "\n".join(lignes)
+
+
+# ---------------------------------------------------------------------------
 # Fenetre PC native (Tkinter)
 # ---------------------------------------------------------------------------
 
@@ -429,12 +782,15 @@ def _tk():
 class ApplicationPC:
     """Fenêtre PC native Numenia (Tkinter), vert phosphore, quatre écrans."""
 
-    ORDRE = ("organes", "objectifs", "fusion", "journal")
+    ORDRE = ("organes", "objectifs", "fusion", "journal", "api", "parler", "mouvements")
     TITRES = {
         "organes": "ORGANES — fiches, verdicts d'égalité, greffe",
         "objectifs": "OBJECTIFS — l'agent propose, l'opérateur valide",
         "fusion": "FUSION — vérité du corps entier",
         "journal": "JOURNAL — la vie de Numenia en continu (loi 9)",
+        "api": "API — service local Numenia (127.0.0.1, jeton, CORS fermé)",
+        "parler": "PARLER — synthèse vocale locale (Piper) et écoute (Parakeet)",
+        "mouvements": "MOUVEMENTS — phrases → commandes numenia.act → simulation",
     }
 
     def __init__(self, root, auto: bool = False):
@@ -449,6 +805,8 @@ class ApplicationPC:
         self._plan_selection: str | None = None
         self._org_fiches: list[dict] = []
         self._obj_plans: list[dict] = []
+        self._api_voir_jeton = False
+        self._mvt_resultat = _charger_dernier_mouvement()
         root.title("Numenia S62 — La méticule (application PC)")
         root.configure(bg=COULEURS["fond"])
         root.geometry("1180x780")
@@ -514,7 +872,7 @@ class ApplicationPC:
         tk.Label(entete, text="NUMENIA // LA MÉTICULE S62", bg=COULEURS["fond"], fg=COULEURS["texte"], font=("Courier New", 18, "bold")).pack(anchor="w")
         tk.Label(
             entete,
-            text="Application PC locale — fenêtre native, aucun navigateur, aucun serveur, aucun port",
+            text="Application PC locale — fenêtre native, API locale optionnelle (127.0.0.1, jeton), aucun navigateur, aucun cloud",
             bg=COULEURS["fond"],
             fg=COULEURS["doux"],
             font=("Courier New", 9),
@@ -553,7 +911,7 @@ class ApplicationPC:
         pied.pack(side="bottom", fill="x", padx=16, pady=(0, 10))
         self.statut_label = tk.Label(pied, text="Prêt.", bg=COULEURS["fond"], fg=COULEURS["doux"], font=("Courier New", 10), anchor="w", justify="left")
         self.statut_label.pack(fill="x")
-        texte_pied = "100 % hors ligne · jeton local pour l'API · l'agent propose, l'opérateur dispose" + (" · mode --auto actif" if self.auto else "")
+        texte_pied = "100 % hors ligne · API locale optionnelle sur 127.0.0.1 avec jeton · l'agent propose, l'opérateur dispose" + (" · mode --auto actif" if self.auto else "")
         tk.Label(pied, text=texte_pied, bg=COULEURS["fond"], fg=COULEURS["doux"], font=("Courier New", 8)).pack(anchor="w", pady=(2, 0))
 
         self.contenu = tk.Frame(self.root, bg=COULEURS["fond"])
@@ -584,6 +942,8 @@ class ApplicationPC:
             bg=COULEURS["champ"],
             fg=COULEURS["accent"],
             insertbackground=COULEURS["texte"],
+            readonlybackground=COULEURS["champ"],
+            disabledbackground=COULEURS["champ"],
             relief="flat",
             highlightthickness=1,
             highlightbackground=COULEURS["bord"],
@@ -690,8 +1050,19 @@ class ApplicationPC:
             self._rafraichir_fusion()
         elif self.ecran == "journal":
             self._rafraichir_journal()
+        elif self.ecran == "api":
+            self._rafraichir_api()
+        elif self.ecran == "parler":
+            self._rafraichir_parler()
+        elif self.ecran == "mouvements":
+            self._rafraichir_mouvements()
 
     def fermer(self):
+        if API_PROC is not None and API_PROC.poll() is None:
+            try:
+                api_arreter()
+            except Exception:
+                pass
         try:
             self.root.destroy()
         except Exception:
@@ -737,6 +1108,12 @@ class ApplicationPC:
             self._construire_fusion(cadre)
         elif nom == "journal":
             self._construire_journal(cadre)
+        elif nom == "api":
+            self._construire_api(cadre)
+        elif nom == "parler":
+            self._construire_parler(cadre)
+        elif nom == "mouvements":
+            self._construire_mouvements(cadre)
 
     # ORGANES ---------------------------------------------------------------
 
@@ -1151,6 +1528,438 @@ class ApplicationPC:
             )
 
 
+    # API -------------------------------------------------------------------
+
+    def _construire_api(self, cadre):
+        tk = self.tk
+        self._libelle(cadre, self.TITRES["api"], COULEURS["titre"], True, 13).pack(anchor="w", pady=(2, 6))
+        panneau = tk.Frame(cadre, bg=COULEURS["panneau"], highlightthickness=1, highlightbackground=COULEURS["bord"])
+        panneau.pack(fill="x", pady=(0, 8))
+        inner = tk.Frame(panneau, bg=COULEURS["panneau"])
+        inner.pack(fill="x", padx=10, pady=8)
+        self.api_statut_label = tk.Label(inner, text="", bg=COULEURS["panneau"], fg=COULEURS["accent"], font=("Courier New", 10, "bold"), anchor="w")
+        self.api_statut_label.pack(anchor="w")
+        self.api_info_label = tk.Label(inner, text="", bg=COULEURS["panneau"], fg=COULEURS["doux"], font=("Courier New", 8), anchor="w", justify="left", wraplength=1040)
+        self.api_info_label.pack(anchor="w", pady=(2, 4))
+        ligne = tk.Frame(inner, bg=COULEURS["panneau"])
+        ligne.pack(fill="x", pady=(2, 0))
+        tk.Label(ligne, text="JETON LOCAL ", bg=COULEURS["panneau"], fg=COULEURS["accent"], font=("Courier New", 9, "bold")).pack(side="left")
+        self.api_token_var = tk.StringVar()
+        self.api_token_champ = self._champ(ligne, self.api_token_var, largeur=52, state="readonly")
+        self.api_token_champ.pack(side="left", fill="x", expand=True)
+        self._bouton(ligne, "afficher / masquer", self._ui_api_voir_jeton).pack(side="left", padx=(6, 0))
+        self._bouton(ligne, "copier le jeton", self._ui_api_copier).pack(side="left", padx=(6, 0))
+        barre = tk.Frame(cadre, bg=COULEURS["fond"])
+        barre.pack(fill="x", pady=(0, 4))
+        self._bouton(barre, "démarrer l'API", self._ui_api_demarrer).pack(side="left")
+        self._bouton(barre, "arrêter l'API", self._ui_api_arreter).pack(side="left", padx=(6, 0))
+        self._bouton(barre, "tester l'API (sans port)", self._ui_api_tester).pack(side="left", padx=(6, 0))
+        self._bouton(barre, "rafraîchir", self.rafraichir).pack(side="left", padx=(6, 0))
+        cols = [("methode", "Méthode"), ("route", "Route"), ("role", "Rôle")]
+        cadre_arbre, self.api_tree = self._arbre(cadre, cols, hauteur=8, largeurs={"methode": 80, "route": 220, "role": 700})
+        cadre_arbre.pack(fill="x", pady=(0, 6))
+        self._libelle(cadre, "DERNIER TEST ET MODE D'EMPLOI", COULEURS["accent"], True, 10).pack(anchor="w")
+        cadre_detail, self.api_detail = self._zone_defilante(cadre, hauteur=9, largeur=80)
+        cadre_detail.pack(fill="both", expand=True, pady=(2, 0))
+
+    def _rafraichir_api(self):
+        d = api_etat()
+        if d["actif"]:
+            self.api_statut_label.configure(text=f"● API EN COURS — PID {d['pid']} — {d['url']}", fg=COULEURS["ok"])
+        else:
+            self.api_statut_label.configure(text=f"○ API ARRÊTÉE — {d['url']} (démarre-la pour l'utiliser)", fg=COULEURS["warn"])
+        self.api_info_label.configure(
+            text="Écoute 127.0.0.1 uniquement · jeton obligatoire (data/lab/s62/api/token.txt, env NUMENIA_TOKEN prioritaire) · CORS fermé · aucune requête sortante · écritures limitées à l'inbox, aux objectifs, à la parole et aux mouvements."
+        )
+        tok = d.get("token")
+        if tok and self._api_voir_jeton:
+            self.api_token_var.set(tok)
+        elif tok:
+            self.api_token_var.set("•" * min(32, max(12, len(tok))))
+        else:
+            self.api_token_var.set("(non généré — démarre l'API pour le créer)")
+        self.api_tree.delete(*self.api_tree.get_children())
+        for r in ROUTES_API:
+            self.api_tree.insert("", "end", values=(r["methode"], r["route"], r["role"]))
+        lignes = []
+        if API_DERNIER_TEST.get("sortie"):
+            lignes.append("DERNIER TEST : " + ("OK" if API_DERNIER_TEST.get("ok") else "ÉCHEC"))
+            lignes.append(API_DERNIER_TEST["sortie"])
+            lignes.append("")
+        else:
+            lignes.append("Aucun test lancé depuis l'application. Le bouton « tester l'API (sans port) » vérifie tout sans ouvrir de port.")
+            lignes.append("")
+        lignes.extend([
+            "Service local optionnel : Flask sur 127.0.0.1, jeton local en en-tête Authorization: Bearer <jeton> ou X-Numenia-Token.",
+            "« tester l'API (sans port) » exécute une vérification en mémoire (Flask test_client) : jeton obligatoire, CORS fermé, routes S62, mouvements.",
+            "",
+            "Exemple de requête locale :",
+            '  curl -H "Authorization: Bearer <jeton>" http://127.0.0.1:8781/etat',
+            '  curl -X POST -H "Authorization: Bearer <jeton>" -H "Content-Type: application/json" -d "{\"phrase\":\"avance de deux cases vers la droite\"}" http://127.0.0.1:8781/mouvements',
+            "",
+        ])
+        self._remplir_zone(self.api_detail, "\n".join(lignes))
+
+    def _ui_api_voir_jeton(self):
+        self._api_voir_jeton = not self._api_voir_jeton
+        self._rafraichir_api()
+
+    def _ui_api_copier(self):
+        tok = api_token()
+        if not tok:
+            self.statut("aucun jeton local : démarre l'API ou lance un test pour le générer", False)
+            return
+        try:
+            self.root.clipboard_clear()
+            self.root.clipboard_append(tok)
+            self.root.update()
+            self.statut("jeton local copié dans le presse-papiers", True)
+        except Exception as exc:
+            self.statut(f"copie impossible : {exc}", False)
+
+    def _ui_api_demarrer(self):
+        ok, msg = api_demarrer()
+        self.statut(msg, ok)
+        self.rafraichir()
+
+    def _ui_api_arreter(self):
+        ok, msg = api_arreter()
+        self.statut(msg, ok)
+        self.rafraichir()
+
+    def _ui_api_tester(self):
+        self._lancer_en_fond(api_tester, "Test de l'API local (mémoire, sans port)…")
+
+    # PARLER ----------------------------------------------------------------
+
+    def _construire_parler(self, cadre):
+        tk = self.tk
+        self._libelle(cadre, self.TITRES["parler"], COULEURS["titre"], True, 13).pack(anchor="w", pady=(2, 6))
+        panneau = tk.Frame(cadre, bg=COULEURS["panneau"], highlightthickness=1, highlightbackground=COULEURS["bord"])
+        panneau.pack(fill="x", pady=(0, 6))
+        inner = tk.Frame(panneau, bg=COULEURS["panneau"])
+        inner.pack(fill="x", padx=10, pady=6)
+        tk.Label(inner, text="Texte → voix : Piper local fr_FR-siwis-medium · voix → texte : Parakeet local · lecture sur la sortie audio du PC", bg=COULEURS["panneau"], fg=COULEURS["accent"], font=("Courier New", 9, "bold"), anchor="w").pack(anchor="w")
+        ligne = tk.Frame(inner, bg=COULEURS["panneau"])
+        ligne.pack(fill="x", pady=(4, 0))
+        tk.Label(ligne, text="PHRASE ", bg=COULEURS["panneau"], fg=COULEURS["doux"], font=("Courier New", 9, "bold")).pack(side="left")
+        self.par_texte = self._champ(ligne, largeur=58)
+        self.par_texte.insert(0, PH_PHRASES[0])
+        self.par_texte.pack(side="left", fill="x", expand=True)
+        self._bouton(ligne, "parler (synthèse + lecture)", self._ui_par_parler).pack(side="left", padx=(6, 0))
+        presets = tk.Frame(cadre, bg=COULEURS["fond"])
+        presets.pack(fill="x", pady=(0, 4))
+        self._libelle(presets, "exemples :", COULEURS["doux"], False, 9).pack(side="left")
+        for i in range(len(PH_PHRASES)):
+            self._bouton(presets, f"dire l'exemple {i + 1}", lambda i=i: self._ui_par_preset(i)).pack(side="left", padx=(4, 0))
+        self._bouton(presets, "réécouter", self._ui_par_rejouer).pack(side="left", padx=(8, 0))
+        self._bouton(presets, "arrêter le son", self._ui_par_arreter_son).pack(side="left", padx=(4, 0))
+        self._bouton(presets, "écouter / transcrire (Parakeet)", self._ui_par_ecouter).pack(side="left", padx=(4, 0))
+        self._bouton(presets, "rafraîchir", self.rafraichir).pack(side="left", padx=(4, 0))
+        corps = tk.Frame(cadre, bg=COULEURS["fond"])
+        corps.pack(fill="both", expand=True)
+        gauche = tk.Frame(corps, bg=COULEURS["fond"])
+        gauche.pack(side="left", fill="y", padx=(0, 10))
+        self._libelle(gauche, "ONDE DU DERNIER SON", COULEURS["accent"], True, 9).pack(anchor="w")
+        self.par_canvas = tk.Canvas(gauche, width=390, height=96, bg=COULEURS["champ"], highlightthickness=1, highlightbackground=COULEURS["bord"])
+        self.par_canvas.pack(anchor="w", pady=(2, 4))
+        self._libelle(gauche, "DÉTAIL DE LA DERNIÈRE PHRASE", COULEURS["accent"], True, 9).pack(anchor="w")
+        cadre_det, self.par_detail = self._zone_defilante(gauche, hauteur=5, largeur=48)
+        cadre_det.pack(fill="both", expand=True)
+        droite = tk.Frame(corps, bg=COULEURS["fond"])
+        droite.pack(side="left", fill="both", expand=True)
+        self._libelle(droite, "HISTORIQUE DES PHRASES TESTÉES", COULEURS["accent"], True, 9).pack(anchor="w")
+        cols = [("date", "Date"), ("texte", "Phrase"), ("fichier", "Fichier audio"), ("duree", "Durée"), ("ecoute", "Écoute / transcription")]
+        cadre_arbre, self.par_tree = self._arbre(droite, cols, hauteur=11, largeurs={"date": 100, "texte": 190, "fichier": 170, "duree": 55, "ecoute": 180})
+        cadre_arbre.pack(fill="both", expand=True, pady=(2, 0))
+        self.par_tree.bind("<<TreeviewSelect>>", self._selection_parole)
+
+    def _dessiner_onde(self, wav_path: Path | None):
+        c = self.par_canvas
+        c.delete("all")
+        w, h = 390, 96
+        c.create_line(0, h // 2, w, h // 2, fill=COULEURS["bord"])
+        if not wav_path or not Path(wav_path).exists():
+            c.create_text(w // 2, h // 2 - 12, text="aucun son — écris une phrase puis « parler »", fill=COULEURS["doux"], font=("Courier New", 9))
+            return
+        try:
+            import struct
+            import wave
+
+            with wave.open(str(wav_path), "rb") as handle:
+                frames = handle.readframes(handle.getnframes())
+                width = handle.getsampwidth()
+                channels = handle.getnchannels()
+            if width != 2 or not frames:
+                raise ValueError("format audio non PCM16")
+            samples = struct.unpack("<" + "h" * (len(frames) // 2), frames)
+            if channels > 1:
+                samples = samples[::channels]
+            n = len(samples)
+            pas = max(1, n // w)
+            for x in range(w):
+                bloc = samples[x * pas:(x + 1) * pas]
+                if not bloc:
+                    continue
+                amp = max(abs(v) for v in bloc) / 32768.0
+                demi = max(1, int(amp * (h // 2 - 4)))
+                couleur = COULEURS["texte"] if amp > 0.15 else COULEURS["doux"]
+                c.create_line(x, h // 2 - demi, x, h // 2 + demi, fill=couleur)
+        except Exception as exc:
+            c.create_text(8, 10, anchor="nw", text=f"onde indisponible : {exc}", fill=COULEURS["ko"], font=("Courier New", 8))
+
+    def _rafraichir_parler(self):
+        hist = _lire_hist_parole()
+        self.par_tree.delete(*self.par_tree.get_children())
+        for i, e in enumerate(reversed(hist)):
+            date = str(e.get("date") or "")
+            self.par_tree.insert(
+                "",
+                "end",
+                iid=str(i),
+                values=(date[5:16].replace("T", " "), e.get("texte"), e.get("fichier"), f"{e.get('duree_wav_s')} s", e.get("transcription") or "—"),
+            )
+        e = DERNIERE_PAROLE
+        if not e and hist:
+            e = hist[-1]
+        if e:
+            wav = ROOT / str(e.get("fichier") or "")
+            lignes = [
+                f"Phrase : {e.get('texte')}",
+                f"Fichier : {e.get('fichier')} ({e.get('octets')} octets, {e.get('duree_wav_s')} s de son)",
+                f"Synthèse : {e.get('duree_s')} s · voix {e.get('voix')} · {e.get('moteur')}",
+                f"Lecture locale demandée : {'oui' if e.get('jouee') else 'non ou indisponible'}",
+                f"Écoute / transcription Parakeet : {e.get('transcription') if e.get('transcription') is not None else '— (bouton « écouter / transcrire »)'}",
+            ]
+            self._remplir_zone(self.par_detail, "\n".join(lignes))
+            self._dessiner_onde(wav)
+        else:
+            self._remplir_zone(self.par_detail, "Aucune phrase testée. Écris une phrase ou choisis un exemple, puis clique « parler (synthèse + lecture) ». Puis « écouter / transcrire » pour vérifier le retour voix → texte.")
+            self._dessiner_onde(None)
+
+    def _selection_parole(self, _event=None):
+        sel = self.par_tree.selection()
+        if not sel:
+            return
+        hist = list(reversed(_lire_hist_parole()))
+        try:
+            e = hist[int(sel[0])]
+        except (ValueError, IndexError):
+            return
+        wav = ROOT / str(e.get("fichier") or "")
+        lignes = [
+            f"Phrase : {e.get('texte')}",
+            f"Fichier : {e.get('fichier')} ({e.get('octets')} octets, {e.get('duree_wav_s')} s de son)",
+            f"Synthèse : {e.get('duree_s')} s · voix {e.get('voix')} · {e.get('moteur')}",
+            f"Écoute / transcription Parakeet : {e.get('transcription') if e.get('transcription') is not None else '— (bouton « écouter / transcrire »)'}",
+        ]
+        self._remplir_zone(self.par_detail, "\n".join(lignes))
+        self._dessiner_onde(wav)
+
+    def _ui_par_preset(self, i: int):
+        if 0 <= i < len(PH_PHRASES):
+            self.par_texte.delete(0, "end")
+            self.par_texte.insert(0, PH_PHRASES[i])
+            self._ui_par_parler()
+
+    def _ui_par_parler(self):
+        texte = self.par_texte.get()
+        if not texte.strip():
+            self.statut("écris une phrase ou choisis un exemple", False)
+            return
+        self._lancer_en_fond(lambda: action_parler(texte, jouer=True), "Synthèse vocale locale (Piper) et lecture…")
+
+    def _ui_par_rejouer(self):
+        entree = DERNIERE_PAROLE
+        if not entree:
+            hist = _lire_hist_parole()
+            entree = hist[-1] if hist else None
+        if not entree:
+            self.statut("aucune phrase à réécouter", False)
+            return
+        wav = ROOT / str(entree.get("fichier") or "")
+        if _jouer_wav(wav):
+            self.statut(f"lecture locale : {entree.get('fichier')}", True)
+        else:
+            self.statut("lecture audio indisponible sur ce poste", False)
+
+    def _ui_par_arreter_son(self):
+        ok, msg = action_arreter_son()
+        self.statut(msg, ok)
+
+    def _ui_par_ecouter(self):
+        entree = DERNIERE_PAROLE
+        if not entree:
+            hist = _lire_hist_parole()
+            if not hist:
+                self.statut("synthétise d'abord une phrase à écouter", False)
+                return
+            DERNIERE_PAROLE = hist[-1]
+        self._lancer_en_fond(action_ecouter, "Écoute locale (Parakeet) en cours…")
+
+    # MOUVEMENTS ------------------------------------------------------------
+
+    def _construire_mouvements(self, cadre):
+        tk = self.tk
+        self._libelle(cadre, self.TITRES["mouvements"], COULEURS["titre"], True, 13).pack(anchor="w", pady=(2, 6))
+        panneau = tk.Frame(cadre, bg=COULEURS["panneau"], highlightthickness=1, highlightbackground=COULEURS["bord"])
+        panneau.pack(fill="x", pady=(0, 6))
+        inner = tk.Frame(panneau, bg=COULEURS["panneau"])
+        inner.pack(fill="x", padx=10, pady=6)
+        tk.Label(
+            inner,
+            text=f"Contrat scellé numenia.act : bouger (dx, dy), saisir (cible), arreter · grille {MVT.TAILLE}×{MVT.TAILLE} · départ {list(MVT.DEPART)} · cristal {list(MVT.CIBLE)} · obstacle {list(MVT.OBSTACLE)}",
+            bg=COULEURS["panneau"],
+            fg=COULEURS["accent"],
+            font=("Courier New", 9, "bold"),
+            anchor="w",
+        ).pack(anchor="w")
+        ligne = tk.Frame(inner, bg=COULEURS["panneau"])
+        ligne.pack(fill="x", pady=(4, 0))
+        tk.Label(ligne, text="PHRASE ", bg=COULEURS["panneau"], fg=COULEURS["doux"], font=("Courier New", 9, "bold")).pack(side="left")
+        self.mvt_phrase = self._champ(ligne, largeur=70)
+        self.mvt_phrase.insert(0, MVT.PHRASES[0])
+        self.mvt_phrase.pack(side="left", fill="x", expand=True)
+        self._bouton(ligne, "traduire et jouer", self._ui_mvt_jouer).pack(side="left", padx=(6, 0))
+        self._bouton(ligne, "chemin BFS vers le cristal", self._ui_mvt_bfs).pack(side="left", padx=(6, 0))
+        self._bouton(ligne, "réinitialiser", self._ui_mvt_reset).pack(side="left", padx=(6, 0))
+        exemples = tk.Frame(cadre, bg=COULEURS["fond"])
+        exemples.pack(fill="x", pady=(0, 4))
+        self._libelle(exemples, "exemples :", COULEURS["doux"], False, 9).pack(side="left")
+        for i, lib in enumerate(("cristal (droite+monte+saisir)", "droite ×2", "descendre ×3 + gauche", "reculer ×2", "monter ×2")):
+            self._bouton(exemples, lib, lambda i=i: self._ui_mvt_preset(i)).pack(side="left", padx=(4, 0))
+        corps = tk.Frame(cadre, bg=COULEURS["fond"])
+        corps.pack(fill="both", expand=True)
+        gauche = tk.Frame(corps, bg=COULEURS["fond"])
+        gauche.pack(side="left", fill="y", padx=(0, 10))
+        self.mvt_canvas = tk.Canvas(gauche, width=366, height=366, bg=COULEURS["champ"], highlightthickness=1, highlightbackground=COULEURS["bord"])
+        self.mvt_canvas.pack(anchor="w")
+        self._libelle(gauche, "D = départ · A = agent · C = cristal · X = obstacle · ligne = trace", COULEURS["doux"], False, 8).pack(anchor="w", pady=(3, 0))
+        droite = tk.Frame(corps, bg=COULEURS["fond"])
+        droite.pack(side="left", fill="both", expand=True)
+        self._libelle(droite, "COMMANDES EXÉCUTÉES", COULEURS["accent"], True, 9).pack(anchor="w")
+        cols = [("n", "#"), ("cmd", "Commande"), ("params", "Paramètres"), ("resultat", "Résultat")]
+        cadre_arbre, self.mvt_tree = self._arbre(droite, cols, hauteur=8, largeurs={"n": 40, "cmd": 90, "params": 170, "resultat": 390})
+        cadre_arbre.pack(fill="x", pady=(2, 4))
+        self._libelle(droite, "DÉTAIL COMPLET (COMMANDES JSON, ÉTAT FINAL, GRILLE)", COULEURS["accent"], True, 9).pack(anchor="w")
+        cadre_det, self.mvt_detail = self._zone_defilante(droite, hauteur=10, largeur=80)
+        cadre_det.pack(fill="both", expand=True, pady=(2, 0))
+
+    def _dessiner_grille(self, resultat: dict | None):
+        c = self.mvt_canvas
+        c.delete("all")
+        sim = (resultat or {}).get("simulation") or {}
+        env = sim.get("etat_final") or MVT.etat_initial()
+        taille = int(env.get("taille") or MVT.TAILLE)
+        marge, cell = 38, 36
+        x0 = y0 = marge
+        cote = cell * taille
+        c.create_text(x0 + cote // 2, 14, text="GRILLE 8×8 — AGENT LOCAL", fill=COULEURS["doux"], font=("Courier New", 8))
+        for i in range(taille + 1):
+            c.create_line(x0 + i * cell, y0, x0 + i * cell, y0 + cote, fill=COULEURS["bord"])
+            c.create_line(x0, y0 + i * cell, x0 + cote, y0 + i * cell, fill=COULEURS["bord"])
+        for i in range(taille):
+            c.create_text(x0 + i * cell + cell // 2, y0 + cote + 12, text=str(i), fill=COULEURS["doux"], font=("Courier New", 8))
+            c.create_text(x0 - 14, y0 + i * cell + cell // 2, text=str(i), fill=COULEURS["doux"], font=("Courier New", 8))
+
+        def centre(pos):
+            return (x0 + int(pos[0]) * cell + cell // 2, y0 + int(pos[1]) * cell + cell // 2)
+
+        depart = env.get("depart")
+        cible = env.get("cible")
+        obstacle = env.get("obstacle")
+        trace = env.get("trace") or []
+        if len(trace) > 1:
+            pts = []
+            for p in trace:
+                pts.extend(centre(p))
+            c.create_line(*pts, fill=COULEURS["texte"], width=2, smooth=False)
+        if depart:
+            cx, cy = centre(depart)
+            c.create_text(cx, cy, text="D", fill=COULEURS["doux"], font=("Courier New", 10, "bold"))
+        if obstacle:
+            cx, cy = centre(obstacle)
+            c.create_rectangle(cx - cell // 2 + 4, cy - cell // 2 + 4, cx + cell // 2 - 4, cy + cell // 2 - 4, outline=COULEURS["ko"], fill="#2a0808")
+            c.create_text(cx, cy, text="X", fill=COULEURS["ko"], font=("Courier New", 10, "bold"))
+        if cible:
+            cx, cy = centre(cible)
+            r = 11
+            c.create_polygon(cx, cy - r - 2, cx + r, cy, cx, cy + r + 2, cx - r, cy, outline=COULEURS["warn"], fill="#3a2e08", width=2)
+            c.create_text(cx, cy, text="C", fill=COULEURS["warn"], font=("Courier New", 9, "bold"))
+        pos = env.get("position")
+        if pos:
+            cx, cy = centre(pos)
+            r = 13
+            c.create_oval(cx - r, cy - r, cx + r, cy + r, outline=COULEURS["texte"], fill="#0b5a24", width=2)
+            c.create_text(cx, cy, text="A", fill=COULEURS["titre"], font=("Courier New", 10, "bold"))
+        if trace:
+            for p in trace[1:-1]:
+                cx, cy = centre(p)
+                c.create_oval(cx - 2, cy - 2, cx + 2, cy + 2, fill=COULEURS["texte"], outline="")
+
+    def _afficher_mouvement(self, resultat: dict | None):
+        self.mvt_tree.delete(*self.mvt_tree.get_children())
+        if resultat:
+            sim = resultat.get("simulation") or {}
+            for e in sim.get("etapes") or []:
+                self.mvt_tree.insert("", "end", values=(e.get("n"), e.get("cmd"), json.dumps(e.get("params"), ensure_ascii=False), e.get("resultat")))
+            self._remplir_zone(self.mvt_detail, MVT.resume_texte(resultat))
+        else:
+            self._remplir_zone(
+                self.mvt_detail,
+                "Grille initiale — aucune commande jouée.\n\n"
+                + MVT.grille_texte(None)
+                + "\n\nExemples :\n"
+                + "\n".join(f"  {i}. {p}" for i, p in enumerate(MVT.PHRASES, 1))
+                + "\n\n« traduire et jouer » : phrase française → commandes numenia.act validées → simulation. « chemin BFS vers le cristal » : itinéraire le plus court calculé localement.",
+            )
+        self._dessiner_grille(resultat)
+
+    def _rafraichir_mouvements(self):
+        self._afficher_mouvement(getattr(self, "_mvt_resultat", None))
+
+    def _ui_mvt_preset(self, i: int):
+        if 0 <= i < len(MVT.PHRASES):
+            self.mvt_phrase.delete(0, "end")
+            self.mvt_phrase.insert(0, MVT.PHRASES[i])
+            self._ui_mvt_jouer()
+
+    def _ui_mvt_jouer(self):
+        phrase = self.mvt_phrase.get().strip()
+        if not phrase:
+            self.statut("écris une phrase de mouvement ou choisis un exemple", False)
+            return
+        try:
+            res = action_mouvement(phrase)
+        except ValueError as exc:
+            self.statut(str(exc), False)
+            self._remplir_zone(self.mvt_detail, f"Phrase refusée : {exc}\n\nLa grille et le dernier résultat restent inchangés.")
+            return
+        self._mvt_resultat = res
+        env = res["simulation"]["etat_final"]
+        msg = f"{len(res['actions'])} commande(s) · position {env['position']} · cristal saisi : {'oui' if env['saisis'] else 'non'} · collisions : {len(env['collisions'])}"
+        self.statut(msg, bool(env.get("sur_cible") and env.get("saisis")))
+        self._rafraichir_mouvements()
+
+    def _ui_mvt_bfs(self):
+        try:
+            res = action_mouvement_bfs()
+        except ValueError as exc:
+            self.statut(str(exc), False)
+            return
+        self._mvt_resultat = res
+        env = res["simulation"]["etat_final"]
+        self.mvt_phrase.delete(0, "end")
+        self.mvt_phrase.insert(0, res["phrase"])
+        self.statut(f"chemin BFS : {len(res['chemin_bfs'])} cases, {len(res['actions'])} commande(s) · position {env['position']} · cristal saisi : {'oui' if env['saisis'] else 'non'}", bool(env.get("saisis")))
+        self._rafraichir_mouvements()
+
+    def _ui_mvt_reset(self):
+        self._mvt_resultat = None
+        self._rafraichir_mouvements()
+        self.statut("grille réinitialisée", None)
+
+
 def lancer_fenetre(auto: bool = False) -> int:
     try:
         tk = _tk()[0]
@@ -1178,11 +1987,17 @@ def commande_terminal(choix: str, plan_slug: str | None = None) -> str:
         return texte_fusion()
     if choix in ("journal", "4"):
         return texte_journal()
-    return "choix inconnu : organes | objectifs | fusion | journal"
+    if choix in ("api", "5"):
+        return texte_api()
+    if choix in ("parler", "6"):
+        return texte_parler()
+    if choix in ("mouvements", "mouvement", "7"):
+        return texte_mouvements()
+    return "choix inconnu : organes | objectifs | fusion | journal | api | parler | mouvements"
 
 
 def terminal(auto: bool = False) -> int:
-    print("NUMENIA S62 — poste de commande (terminal). Tape 1 organes, 2 objectifs, 3 fusion, 4 journal, q quitter.")
+    print("NUMENIA S62 — poste de commande (terminal). Tape 1 organes, 2 objectifs, 3 fusion, 4 journal, 5 api, 6 parler, 7 mouvements, q quitter.")
     while True:
         try:
             choix = input("numenia> ").strip()
@@ -1197,7 +2012,7 @@ def terminal(auto: bool = False) -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Application Numenia S62 : fenêtre PC native (Tkinter) ou terminal.")
-    ap.add_argument("--pc", action="store_true", help="ouvrir la fenêtre PC native (aucun serveur, aucun navigateur)")
+    ap.add_argument("--pc", action="store_true", help="ouvrir la fenêtre PC native (aucun navigateur ; API locale optionnelle avec jeton)")
     ap.add_argument("--terminal", action="store_true")
     ap.add_argument("--commande", default=None)
     ap.add_argument("--plan", default=None)

@@ -1,7 +1,7 @@
 {
  "schema": "numenia.s62.verifications/1",
  "session": "S62",
- "date": "2026-12-23T23:33:45+00:00",
+ "date": "2026-12-24T00:10:11+00:00",
  "ok": true,
  "checks": {
   "suites_s56_12_12": true,
@@ -20,7 +20,8 @@
   "bench_6_sur_6_quatre_pieges": true,
   "fusion_s62_non_regression_et_s61_intacte": true,
   "configs_par_capacite_et_propositions_operateur": true,
-  "app_quatre_ecrans_branchee_s62_et_regle_du_temps": true,
+  "app_sept_ecrans_api_parler_mouvements_et_regle_du_temps": true,
+  "api_parler_mouvements_s62": true,
   "hors_ligne_aucun_timeout_global_et_flou_50_passes": true,
   "commits_s62": true,
   "soumission_qwen_traitee": true
@@ -49,7 +50,7 @@
  "identite": {
   "schema": "numenia.s62.identite/1",
   "session": "S62",
-  "date": "2026-12-23T23:33:43+00:00",
+  "date": "2026-12-24T00:10:06+00:00",
   "core_file_sha256": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
   "core_inchange": true,
   "matiere_hash": "c90959d1a47384d8211f6f4e13138cec6e606d73a71cd15b061e87c819ac3c7b",
@@ -66,8 +67,8 @@
  },
  "loi9": {
   "ok": true,
-  "n_evenements": 23,
-  "n_etiquetes": 23,
+  "n_evenements": 33,
+  "n_etiquetes": 33,
   "taux_etiquetage": 1.0,
   "tous_etiquetes": true,
   "journal": "data/lab/s62/journal.jsonl",
@@ -521,6 +522,133 @@
    }
   }
  },
+ "api_parler_mouvements": {
+  "ok": true,
+  "schema_scelle": true,
+  "copie_act_sans_s61": true,
+  "rejets": {
+   "deplacement_diagonal": true,
+   "phrase_inconnue": true,
+   "verbe_inconnu": true,
+   "clause_inconnue": true
+  },
+  "phrases": [
+   {
+    "phrase": "avance de trois cases vers la droite, monte de deux cases puis saisis le cristal et arrete-toi",
+    "n": 7,
+    "final": [
+     4,
+     1
+    ],
+    "collisions": 0,
+    "ok": true
+   },
+   {
+    "phrase": "avance de deux cases vers la droite",
+    "n": 2,
+    "final": [
+     3,
+     3
+    ],
+    "collisions": 0,
+    "ok": true
+   },
+   {
+    "phrase": "descends de trois cases puis va a gauche d'une case",
+    "n": 4,
+    "final": [
+     0,
+     6
+    ],
+    "collisions": 0,
+    "ok": true
+   },
+   {
+    "phrase": "recule de deux cases puis arrete-toi",
+    "n": 3,
+    "final": [
+     1,
+     5
+    ],
+    "collisions": 0,
+    "ok": true
+   },
+   {
+    "phrase": "monte de deux cases",
+    "n": 2,
+    "final": [
+     1,
+     1
+    ],
+    "collisions": 0,
+    "ok": true
+   }
+  ],
+  "mouvement_cristal": true,
+  "bfs": {
+   "ok": true,
+   "chemin": [
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     1
+    ]
+   ],
+   "final": [
+    4,
+    1
+   ],
+   "saisis": [
+    "cristal"
+   ]
+  },
+  "api": {
+   "jeton_obligatoire": true,
+   "cors_ferme": true,
+   "etat": true,
+   "organes_s62": true,
+   "fusion": true,
+   "journal": true,
+   "mouvements": true,
+   "mouvements_bfs": true,
+   "mouvement_inconnu_refuse": true,
+   "parler_valide": true,
+   "parler_validation": true,
+   "objectifs": true,
+   "entrees": true,
+   "sorties": true,
+   "ia_validation": true,
+   "sans_ecriture": true,
+   "routes": 11,
+   "note": "Flask test_client en memoire, aucun port ouvert, aucun reseau ; journalisation, sauvegarde dernier.json et WAV isoles pendant le test puis nettoyes : aucune ecriture persistante."
+  },
+  "voix_piper": true,
+  "parakeet": true,
+  "resume": {
+   "api": "11 routes, test en memoire sans ecriture",
+   "parler": "Piper + Parakeet locaux, /parler valide teste",
+   "mouvements": "numenia.act S62 scelle, parseur strict -> grille 8x8 + BFS"
+  }
+ },
  "app": {
   "ok": true,
   "ecrans": {
@@ -529,6 +657,7 @@
     "contient_mot": true,
     "lignes": 4,
     "boutons": 4,
+    "canevas": 0,
     "boutons_attendus": true,
     "style_phosphore": true
    },
@@ -537,6 +666,7 @@
     "contient_mot": true,
     "lignes": 0,
     "boutons": 5,
+    "canevas": 0,
     "boutons_attendus": true,
     "style_phosphore": true
    },
@@ -545,14 +675,43 @@
     "contient_mot": true,
     "lignes": 8,
     "boutons": 1,
+    "canevas": 0,
     "boutons_attendus": true,
     "style_phosphore": true
    },
    "journal": {
     "libelle": "JOURNAL — la vie de Numenia en continu (loi 9)",
     "contient_mot": true,
-    "lignes": 23,
+    "lignes": 33,
     "boutons": 1,
+    "canevas": 0,
+    "boutons_attendus": true,
+    "style_phosphore": true
+   },
+   "api": {
+    "libelle": "API — service local Numenia (127.0.0.1, jeton, CORS fermé)",
+    "contient_mot": true,
+    "lignes": 11,
+    "boutons": 6,
+    "canevas": 0,
+    "boutons_attendus": true,
+    "style_phosphore": true
+   },
+   "parler": {
+    "libelle": "PARLER — synthèse vocale locale (Piper) et écoute (Parakeet)",
+    "contient_mot": true,
+    "lignes": 2,
+    "boutons": 8,
+    "canevas": 1,
+    "boutons_attendus": true,
+    "style_phosphore": true
+   },
+   "mouvements": {
+    "libelle": "MOUVEMENTS — phrases → commandes numenia.act → simulation",
+    "contient_mot": true,
+    "lignes": 7,
+    "boutons": 8,
+    "canevas": 1,
     "boutons_attendus": true,
     "style_phosphore": true
    }
@@ -561,7 +720,10 @@
    "organes": 1804,
    "objectifs": 343,
    "fusion": 1184,
-   "journal": 6652
+   "journal": 8993,
+   "api": 1223,
+   "parler": 776,
+   "mouvements": 2099
   },
   "fenetre_tk": true,
   "erreur": null,
@@ -572,9 +734,10 @@
   "app_branchee_s62": true,
   "app_sources_s62": true,
   "app_donnees_s62": true,
-  "style": "vert phosphore local PC (#020a04 / #39ff14), fenetre Tkinter native sans serveur web",
+  "style": "vert phosphore local PC (#020a04 / #39ff14), fenetre Tkinter native + API locale optionnelle 127.0.0.1 a jeton (CORS ferme)",
   "navigateur": false,
-  "port": null
+  "api_locale_optionnelle": true,
+  "port_api": 8781
  },
  "hors_ligne": {
   "ok": true,
@@ -589,6 +752,8 @@
    "s62_reprise.py",
    "s62_metiule_bench.py",
    "s62_planificateur.py",
+   "s62_mouvements.py",
+   "numenia_api.py",
    "numenia_loop_s62.py",
    "s62_verifs.py",
    "s62_rapport.py",
@@ -602,7 +767,9 @@
    "s62_greffe.py": true,
    "s62_probation.py": true,
    "s62_fusion.py": true,
-   "s62_reprise.py": true
+   "s62_reprise.py": true,
+   "s62_mouvements.py": true,
+   "numenia_api.py": true
   },
   "probation_50_epreuves_24h": true,
   "modele_flou_50_passes_plan_test": true,
@@ -617,13 +784,14 @@
  "commits": {
   "ok": true,
   "commits_s62": [
+   "S62 correctifs d audit : app branchee S62, configs par capacite, flou 50 passes, probation transparente, verifs durcies",
    "S62 cloture : boucle sans pression de duree, verifications 20/20, rapport final verifie (phrase finale exacte), journal loi 9 21/21",
    "S62 partie D : benchmark meticule 6 modeles, 4 pieges attrapes, cible 6/6 (moteur simule, horloge acceleree, degradation 2 h et courbe complete)",
    "S62 partie C : reprise des 2 qwen et refus S61 (portes sondees, cohabitation sans ecrasement, probation 50 epreuves sur 24 h, fusion 1.0, S61 intacte)",
    "S62 partie B : dissection meticuleuse (24 sondes, seuils reels, quantification par paliers, refus vers portes, reparation qwen mesuree)",
    "S62 partie A : le temps constitutionnel (regle affichee journal et app, fiche_historique obligatoire, verdicts sans historique refuses)"
   ],
-  "n_commits_s62": 5,
+  "n_commits_s62": 6,
   "fichiers_interdits": [],
   "suites_s61_et_coeur_inchanges": true,
   "diff_sensibles": "",

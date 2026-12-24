@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import ast
 import json
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -472,8 +473,8 @@ def verifier_configs() -> dict:
 def verifier_app() -> dict:
     import numenia_app as W
 
-    terminal = {k: len(W.commande_terminal(k)) for k in ("organes", "objectifs", "fusion", "journal")}
-    attendus = {"organes": "ORGANES", "objectifs": "OBJECTIFS", "fusion": "FUSION", "journal": "JOURNAL"}
+    terminal = {k: len(W.commande_terminal(k)) for k in ("organes", "objectifs", "fusion", "journal", "api", "parler", "mouvements")}
+    attendus = {"organes": "ORGANES", "objectifs": "OBJECTIFS", "fusion": "FUSION", "journal": "JOURNAL", "api": "API", "parler": "PARLER", "mouvements": "MOUVEMENTS"}
     ecrans = {}
     fenetre_tk = False
     erreur = None
@@ -513,13 +514,26 @@ def verifier_app() -> dict:
                     collecter(c)
 
             collecter(cadre)
-            libelles = [str(w.cget("text")) for w in widgets if isinstance(w, (tk.Label, tk.Button, tk.Canvas))]
+            libelles = []
+            for w in widgets:
+                if isinstance(w, (tk.Label, tk.Button)):
+                    try:
+                        libelles.append(str(w.cget("text")))
+                    except Exception:
+                        pass
             boutons = [str(w.cget("text")) for w in widgets if isinstance(w, tk.Button)]
             arbres = [w for w in widgets if isinstance(w, ttk.Treeview)]
+            canevas = [w for w in widgets if isinstance(w, tk.Canvas)]
             if any(C.REGLE_TEMPS in t for t in libelles):
                 regle_dans_ui = True
             if nom == "organes":
                 boutons_ok = "disséquer" in boutons and "mettre en quarantaine" in boutons
+            elif nom == "api":
+                boutons_ok = "démarrer l'API" in boutons and "tester l'API (sans port)" in boutons and "arrêter l'API" in boutons
+            elif nom == "parler":
+                boutons_ok = any("parler" in b for b in boutons) and any("écouter" in b for b in boutons) and any("arrêter le son" in b for b in boutons) and len(canevas) >= 1
+            elif nom == "mouvements":
+                boutons_ok = "traduire et jouer" in boutons and "chemin BFS vers le cristal" in boutons and "réinitialiser" in boutons and len(canevas) >= 1
             else:
                 boutons_ok = len(boutons) >= 1
             ecrans[nom] = {
@@ -527,6 +541,7 @@ def verifier_app() -> dict:
                 "contient_mot": mot in " ".join(libelles).upper(),
                 "lignes": sum(len(t.get_children()) for t in arbres),
                 "boutons": len(boutons),
+                "canevas": len(canevas),
                 "boutons_attendus": boutons_ok,
                 "style_phosphore": str(cadre.cget("bg")).lower() == "#020a04" and str(root.cget("bg")).lower() == "#020a04",
             }
@@ -536,7 +551,7 @@ def verifier_app() -> dict:
     except Exception as exc:
         erreur = str(exc)
     src_app = (ROOT / "scripts" / "numenia_app.py").read_text(encoding="utf-8", errors="replace")
-    app_sources_s62 = bool("import s62_common" in src_app and "import s62_planificateur" in src_app and "s61" not in src_app.lower())
+    app_sources_s62 = bool("import s62_common" in src_app and "import s62_planificateur" in src_app and "import s62_mouvements" in src_app and "s61" not in src_app.lower())
     jtxt = W.texte_journal()
     ftxt = W.texte_fusion()
     otxt = W.texte_organes()
@@ -550,6 +565,12 @@ def verifier_app() -> dict:
         and "s52__qwen3.5-4b-abliterated" in otxt
         and "(rehabilite)" in otxt
         and "(substitution_validee)" in otxt
+        and "127.0.0.1" in W.texte_api()
+        and "/mouvements" in W.texte_api()
+        and "Piper" in W.texte_parler()
+        and "Parakeet" in W.texte_parler()
+        and "numenia.act" in W.texte_mouvements()
+        and "GRILLE" in W.texte_mouvements()
     )
     ok = bool(
         fenetre_tk
@@ -575,9 +596,170 @@ def verifier_app() -> dict:
         "app_branchee_s62": app_sources_s62 and app_donnees_s62,
         "app_sources_s62": app_sources_s62,
         "app_donnees_s62": app_donnees_s62,
-        "style": "vert phosphore local PC (#020a04 / #39ff14), fenetre Tkinter native sans serveur web",
+        "style": "vert phosphore local PC (#020a04 / #39ff14), fenetre Tkinter native + API locale optionnelle 127.0.0.1 a jeton (CORS ferme)",
         "navigateur": False,
-        "port": None,
+        "api_locale_optionnelle": True,
+        "port_api": 8781,
+    }
+
+
+def verifier_api_parler_mouvements() -> dict:
+    import time
+    import numenia_api as API
+    import s62_mouvements as MVT
+
+    schema = MVT.charger_schema_act()
+    schema_ok = bool(str(schema.get("schema") or "").startswith("numenia.act") and schema.get("session") == "S62" and set((schema.get("commandes") or {}).keys()) == {"bouger", "saisir", "arreter"})
+    act_sans_s61 = bool(all(p.exists() and "s61" not in p.read_text(encoding="utf-8", errors="replace").lower() for p in (MVT.SCHEMA_ACT, MVT.SCEL_ACT)))
+    mauvais_rejete = False
+    try:
+        MVT.valider_commande({"schema": "numenia.act", "cmd": "bouger", "params": {"dx": 1, "dy": 1}})
+    except ValueError:
+        mauvais_rejete = True
+    rejet_phrase = False
+    try:
+        MVT.executer_phrase("phrase sans aucune commande connue")
+    except ValueError:
+        rejet_phrase = True
+    rejets_stricts = {}
+    for phrase_bad in ("tourne a gauche", "avance de deux cases puis fais un salto"):
+        try:
+            MVT.executer_phrase(phrase_bad)
+            rejets_stricts[phrase_bad] = False
+        except ValueError:
+            rejets_stricts[phrase_bad] = True
+    rejet_verbe = bool(rejets_stricts.get("tourne a gauche"))
+    rejet_clause = bool(rejets_stricts.get("avance de deux cases puis fais un salto"))
+    presets = []
+    for ph in MVT.PHRASES:
+        try:
+            res = MVT.executer_phrase(ph)
+            ok_p = bool(res.get("actions") and all(MVT.valider_commande(c) for c in res["actions"]))
+            presets.append({"phrase": ph, "n": len(res.get("actions") or []), "final": res["simulation"]["etat_final"]["position"], "collisions": len(res["simulation"]["etat_final"].get("collisions") or []), "ok": ok_p})
+        except Exception as exc:  # noqa: BLE001
+            presets.append({"phrase": ph, "ok": False, "erreur": str(exc)})
+    r1 = MVT.executer_phrase(MVT.PHRASES[0])
+    e1 = r1["simulation"]["etat_final"]
+    mouvement_cristal = bool(e1.get("sur_cible") is True and "cristal" in (e1.get("saisis") or []) and not e1.get("collisions"))
+    bfs = MVT.executer_bfs()
+    eb = bfs["simulation"]["etat_final"]
+    bfs_ok = bool(eb.get("sur_cible") is True and "cristal" in (eb.get("saisis") or []) and len(bfs.get("chemin_bfs") or []) >= 2 and list(MVT.OBSTACLE) not in (bfs.get("chemin_bfs") or []))
+
+    token = "jeton-verif-s62"
+    app = API.creer_app(token)
+    client = app.test_client()
+    orig_j = API.C.journaliser
+    orig_s = API.MVT.sauvegarder_dernier
+    orig_dir = API.PAROLE_DIR
+    orig_plan = (API.PLAN.proposer, API.PLAN.enregistrer, API.PLAN.declarer_entree, API.PLAN.declarer_sortie)
+    real_parole = API.C.LAB / "parole"
+    avant_wav = sorted(p.name for p in real_parole.glob("*.wav")) if real_parole.exists() else []
+    dernier_path = API.C.LAB / "mouvements" / "dernier.json"
+    avant_dernier = dernier_path.read_bytes() if dernier_path.exists() else None
+    avant_journal = len(API.C.lire_journal())
+    tmp_dir = real_parole / ("_verif_" + str(int(time.time() * 1000)))
+    tmp_dir.mkdir(parents=True, exist_ok=True)
+    API.C.journaliser = lambda *a, **k: None
+    API.MVT.sauvegarder_dernier = lambda r: None
+    API.PLAN.proposer = lambda data, valider=False: {
+        "slug": "verif-objectif",
+        "nom": data.get("nom"),
+        "description": data.get("description"),
+        "statut": "valide" if valider else "propose",
+        "organes": [],
+        "pipeline": [],
+    }
+    API.PLAN.enregistrer = lambda plan: dict(plan, config_fichier=None)
+    API.PLAN.declarer_entree = lambda nom, source, fmt: {"nom": nom, "source": source, "format": fmt}
+    API.PLAN.declarer_sortie = lambda nom, cible, fmt: {"nom": nom, "cible": cible, "format": fmt}
+    API.PAROLE_DIR = tmp_dir
+    try:
+        h = {"Authorization": f"Bearer {token}"}
+        r_sans = client.get("/etat")
+        auth_ok = r_sans.status_code == 401
+        r_origin = client.get("/etat", headers={**h, "Origin": "http://exemple.invalide"})
+        cors_ok = r_origin.status_code == 403
+        r_etat = client.get("/etat", headers=h)
+        je = r_etat.get_json() or {}
+        etat_ok = bool(r_etat.status_code == 200 and je.get("session") == "S62" and je.get("local_only") is True and any(x.get("route") == "/parler" for x in (je.get("routes") or [])) and len(je.get("routes") or []) >= 11)
+        r_org = client.get("/organes", headers=h)
+        jo = r_org.get_json() or {}
+        org_ok = bool(r_org.status_code == 200 and any(o.get("verdict_s62") for o in (jo.get("organes") or [])) and all("verdict_s61" not in o for o in (jo.get("organes") or [])))
+        r_fus = client.get("/fusion", headers=h)
+        jf = r_fus.get_json() or {}
+        fus_ok = bool(r_fus.status_code == 200 and jf.get("ok") is True and jf.get("score_global") is not None)
+        r_jou = client.get("/journal", headers=h)
+        jj = r_jou.get_json() or {}
+        jou_ok = bool(r_jou.status_code == 200 and jj.get("ok") is True and all(l.get("etiquete") for l in (jj.get("journal") or [])))
+        r_mvt = client.post("/mouvements", headers=h, json={"phrase": MVT.PHRASES[0]})
+        jm = r_mvt.get_json() or {}
+        ef = ((jm.get("resultat") or {}).get("simulation") or {}).get("etat_final") or {}
+        mvt_ok = bool(r_mvt.status_code == 200 and jm.get("ok") is True and ef.get("sur_cible") is True and "cristal" in (ef.get("saisis") or []))
+        r_bfs = client.post("/mouvements/bfs", headers=h, json={})
+        jb = r_bfs.get_json() or {}
+        efb = ((jb.get("resultat") or {}).get("simulation") or {}).get("etat_final") or {}
+        bfs_api_ok = bool(r_bfs.status_code == 200 and jb.get("ok") is True and efb.get("sur_cible") is True)
+        r_mvt_bad = client.post("/mouvements", headers=h, json={"phrase": "tourne a gauche"})
+        mvt_refus_ok = r_mvt_bad.status_code == 400
+        r_par_vide = client.post("/parler", headers=h, json={"texte": ""})
+        par_ok = bool(r_par_vide.status_code == 400 and any(x.get("route") == "/parler" for x in API.ROUTES))
+        r_par_valide = client.post("/parler", headers=h, json={"texte": "La réponse est douze."})
+        jpv = r_par_valide.get_json() or {}
+        par_valide_ok = bool(r_par_valide.status_code == 200 and jpv.get("ok") is True and (jpv.get("octets") or 0) > 1000 and (jpv.get("duree_wav_s") or 0) > 0.2 and jpv.get("fichier"))
+        r_obj = client.post("/objectifs", headers=h, json={"nom": "Objectif verif", "description": "sans ecriture"})
+        jobj = r_obj.get_json() or {}
+        obj_ok = bool(r_obj.status_code == 200 and jobj.get("ok") is True and (jobj.get("plan") or {}).get("slug") == "verif-objectif")
+        r_ent = client.post("/entrees", headers=h, json={"nom": "verif", "source": "models/inbox", "format": "dossier surveille"})
+        jent = r_ent.get_json() or {}
+        ent_ok = bool(r_ent.status_code == 200 and jent.get("ok") is True)
+        r_sor = client.post("/sorties", headers=h, json={"nom": "verif", "cible": "ecran local", "format": "texte_ecran"})
+        jsor = r_sor.get_json() or {}
+        sor_ok = bool(r_sor.status_code == 200 and jsor.get("ok") is True)
+        r_ia_vide = client.post("/ia", headers=h, json={})
+        ia_ok = bool(r_ia_vide.status_code == 400)
+    finally:
+        API.C.journaliser = orig_j
+        API.MVT.sauvegarder_dernier = orig_s
+        API.PAROLE_DIR = orig_dir
+        API.PLAN.proposer, API.PLAN.enregistrer, API.PLAN.declarer_entree, API.PLAN.declarer_sortie = orig_plan
+        shutil.rmtree(tmp_dir, ignore_errors=True)
+    apres_wav = sorted(p.name for p in real_parole.glob("*.wav")) if real_parole.exists() else []
+    apres_dernier = dernier_path.read_bytes() if dernier_path.exists() else None
+    sans_ecriture_ok = bool(len(API.C.lire_journal()) == avant_journal and apres_dernier == avant_dernier and apres_wav == avant_wav)
+    voix_ok = bool(C.VOIX_PIPER.exists() and Path(str(C.VOIX_PIPER) + ".json").exists())
+    parakeet_ok = bool((ROOT / "data" / "models" / "s50" / "parakeet-tdt-0.6b-v3" / "model.safetensors").exists())
+    ok = bool(schema_ok and act_sans_s61 and mauvais_rejete and rejet_phrase and rejet_verbe and rejet_clause and all(x.get("ok") for x in presets) and mouvement_cristal and bfs_ok and auth_ok and cors_ok and etat_ok and org_ok and fus_ok and jou_ok and mvt_ok and bfs_api_ok and mvt_refus_ok and par_ok and par_valide_ok and obj_ok and ent_ok and sor_ok and ia_ok and sans_ecriture_ok and voix_ok and parakeet_ok)
+    return {
+        "ok": ok,
+        "schema_scelle": schema_ok,
+        "copie_act_sans_s61": act_sans_s61,
+        "rejets": {"deplacement_diagonal": mauvais_rejete, "phrase_inconnue": rejet_phrase, "verbe_inconnu": rejet_verbe, "clause_inconnue": rejet_clause},
+        "phrases": presets,
+        "mouvement_cristal": mouvement_cristal,
+        "bfs": {"ok": bfs_ok, "chemin": bfs.get("chemin_bfs"), "final": eb.get("position"), "saisis": eb.get("saisis")},
+        "api": {
+            "jeton_obligatoire": auth_ok,
+            "cors_ferme": cors_ok,
+            "etat": etat_ok,
+            "organes_s62": org_ok,
+            "fusion": fus_ok,
+            "journal": jou_ok,
+            "mouvements": mvt_ok,
+            "mouvements_bfs": bfs_api_ok,
+            "mouvement_inconnu_refuse": mvt_refus_ok,
+            "parler_valide": par_valide_ok,
+            "parler_validation": par_ok,
+            "objectifs": obj_ok,
+            "entrees": ent_ok,
+            "sorties": sor_ok,
+            "ia_validation": ia_ok,
+            "sans_ecriture": sans_ecriture_ok,
+            "routes": len(API.ROUTES),
+            "note": "Flask test_client en memoire, aucun port ouvert, aucun reseau ; journalisation, sauvegarde dernier.json et WAV isoles pendant le test puis nettoyes : aucune ecriture persistante.",
+        },
+        "voix_piper": voix_ok,
+        "parakeet": parakeet_ok,
+        "resume": {"api": "11 routes, test en memoire sans ecriture", "parler": "Piper + Parakeet locaux, /parler valide teste", "mouvements": "numenia.act S62 scelle, parseur strict -> grille 8x8 + BFS"},
     }
 
 
@@ -585,7 +767,7 @@ def verifier_hors_ligne_et_temps() -> dict:
     import s62_dissect as D
     import s62_probation as P
 
-    noms = ["s62_common.py", "s62_worker.py", "s62_dissect.py", "s62_jeux.py", "s62_greffe.py", "s62_probation.py", "s62_fusion.py", "s62_reprise.py", "s62_metiule_bench.py", "s62_planificateur.py", "numenia_loop_s62.py", "s62_verifs.py", "s62_rapport.py", "numenia_app.py"]
+    noms = ["s62_common.py", "s62_worker.py", "s62_dissect.py", "s62_jeux.py", "s62_greffe.py", "s62_probation.py", "s62_fusion.py", "s62_reprise.py", "s62_metiule_bench.py", "s62_planificateur.py", "s62_mouvements.py", "numenia_api.py", "numenia_loop_s62.py", "s62_verifs.py", "s62_rapport.py", "numenia_app.py"]
     modules = {"requests", "urllib", "httpx", "http", "socket", "aiohttp", "huggingface_hub", "ftplib", "websocket", "webbrowser"}
     motifs = []
     appels = {"urlopen", "hf_hub_download", "snapshot_download", "from_pretrained_online", "requests"}
@@ -610,7 +792,7 @@ def verifier_hors_ligne_et_temps() -> dict:
             elif isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in appels:
                 motifs.append({"script": nom, "motif": "appel " + node.func.id})
     sans_timeout = {}
-    for nom in ("numenia_loop_s62.py", "s62_dissect.py", "s62_greffe.py", "s62_probation.py", "s62_fusion.py", "s62_reprise.py"):
+    for nom in ("numenia_loop_s62.py", "s62_dissect.py", "s62_greffe.py", "s62_probation.py", "s62_fusion.py", "s62_reprise.py", "s62_mouvements.py", "numenia_api.py"):
         txt = sources.get(nom, "")
         sans_timeout[nom] = "timeout=" not in txt
     pas_de_max_epreuves_arbitraire = bool(P.N_EPREUVES == 50 and float(P.FENETRE_HEURES) == 24.0)
@@ -697,6 +879,7 @@ def main() -> int:
     bench = verifier_bench()
     fusion = verifier_fusion()
     configs = verifier_configs()
+    api_parler_mouvements = verifier_api_parler_mouvements()
     app = verifier_app()
     hors_ligne = verifier_hors_ligne_et_temps()
     commits = verifier_commits()
@@ -737,7 +920,8 @@ def main() -> int:
         "bench_6_sur_6_quatre_pieges": bool(bench["ok"]),
         "fusion_s62_non_regression_et_s61_intacte": bool(fusion["ok"]),
         "configs_par_capacite_et_propositions_operateur": bool(configs["ok"]),
-        "app_quatre_ecrans_branchee_s62_et_regle_du_temps": bool(app["ok"]),
+        "app_sept_ecrans_api_parler_mouvements_et_regle_du_temps": bool(app["ok"]),
+        "api_parler_mouvements_s62": bool(api_parler_mouvements["ok"]),
         "hors_ligne_aucun_timeout_global_et_flou_50_passes": bool(hors_ligne["ok"]),
         "commits_s62": bool(commits["ok"]),
         "soumission_qwen_traitee": bool(all(s in statuts for s in ("refuse_licence_non_commerciale", "substitution_validee")) and ("rehabilite" in statuts or any((C.load_json(LAB / "organes" / f"{s}.json", {}) or {}).get("diagnostic_final") for s in QWEN))),
@@ -759,6 +943,7 @@ def main() -> int:
         "bench": bench,
         "fusion": fusion,
         "configs": configs,
+        "api_parler_mouvements": api_parler_mouvements,
         "app": app,
         "hors_ligne": hors_ligne,
         "commits": commits,

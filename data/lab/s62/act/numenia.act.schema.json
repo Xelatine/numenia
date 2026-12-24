@@ -1,0 +1,59 @@
+{
+ "schema": "numenia.act/1",
+ "session": "S62",
+ "objet": "commandes discretes texte <-> action, schema ferme et scelle avant usage",
+ "enveloppe": {
+  "schema": "numenia.act",
+  "cmd": "bouger | saisir | arreter",
+  "params": "objet conforme a la commande"
+ },
+ "commandes": {
+  "bouger": {
+   "params": {
+    "dx": {
+     "type": "int",
+     "enum": [
+      -1,
+      0,
+      1
+     ]
+    },
+    "dy": {
+     "type": "int",
+     "enum": [
+      -1,
+      0,
+      1
+     ]
+    }
+   },
+   "regle": "|dx| + |dy| == 1 ; x vers la droite, y vers le bas"
+  },
+  "saisir": {
+   "params": {
+    "cible": {
+     "type": "str",
+     "minLength": 1,
+     "maxLength": 64
+    }
+   }
+  },
+  "arreter": {
+   "params": {}
+  }
+ },
+ "interdits": [
+  "champ supplementaire",
+  "commande inconnue",
+  "dx/dy hors enum",
+  "deplacement diagonal"
+ ],
+ "exemple": {
+  "schema": "numenia.act",
+  "cmd": "bouger",
+  "params": {
+   "dx": 1,
+   "dy": 0
+  }
+ }
+}
