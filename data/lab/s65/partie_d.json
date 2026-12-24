@@ -1,0 +1,571 @@
+{
+ "schema": "numenia.s65.audit.partie/1",
+ "session": "S65",
+ "partie": "D",
+ "titre": "La fiche du constructeur (la loyaute prouvee)",
+ "date": "2026-12-24T18:22:41+00:00",
+ "methode_independante": "Lecture YAML directe, scenario d'hypothese en temporaire, instrumentation socket, test des 11 routes Flask une par une avec stubs, mesure de l'epargne, inventaire des appels, et correction complete du chemin app dans une copie temporaire isolee.",
+ "ok": false,
+ "n_controles": 11,
+ "n_pass": 9,
+ "n_echec": 2,
+ "n_dette": 0,
+ "echecs": [
+  "D2-04",
+  "D2-07"
+ ],
+ "dettes": [],
+ "controles": [
+  {
+   "id": "D1-01",
+   "libelle": "Contenu de la fiche : 8 questions, Alex confirme par S40, 7 champs exactement « inconnu, à découvrir », aucune invention",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Lecture independante de data/constructeur/fiche.yaml avec yaml.safe_load (sans passer par s64_constructeur), recalcul du sha256 de la source S40 et verification de la reference createur.",
+   "preuve": {
+    "champs": {
+     "appellation": {
+      "valeur": "Alex",
+      "statut": "confirme",
+      "source": true
+     },
+     "situation": {
+      "valeur": "inconnu, à découvrir",
+      "statut": "inconnu",
+      "source": false
+     },
+     "passions": {
+      "valeur": "inconnu, à découvrir",
+      "statut": "inconnu",
+      "source": false
+     },
+     "humour": {
+      "valeur": "inconnu, à découvrir",
+      "statut": "inconnu",
+      "source": false
+     },
+     "maniere_ecrire": {
+      "valeur": "inconnu, à découvrir",
+      "statut": "inconnu",
+      "source": false
+     },
+     "pourquoi_numenia": {
+      "valeur": "inconnu, à découvrir",
+      "statut": "inconnu",
+      "source": false
+     },
+     "jamais_faire": {
+      "valeur": "inconnu, à découvrir",
+      "statut": "inconnu",
+      "source": false
+     },
+     "contraintes": {
+      "valeur": "inconnu, à découvrir",
+      "statut": "inconnu",
+      "source": false
+     }
+    },
+    "n_champs": 8,
+    "n_inconnus": 7,
+    "s40_sha_ok": true,
+    "reference_s40": "Alex, le commanditaire du projet Numenia, m'a créée.",
+    "hypotheses": []
+   },
+   "proposition": null
+  },
+  {
+   "id": "D1-02",
+   "libelle": "Hypotheses : une observation reste marquee HYPOTHESE jusqu'a confirmation, jamais presentee comme un fait",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Scenario en dossier temporaire : ajout d'une hypothese, lecture de la fiche et de la memoire ; confirmation par l'operateur, nouvelle lecture ; la fiche reelle n'est pas touchee.",
+   "preuve": {
+    "apres_ajout": {
+     "hypothese": {
+      "id": "HYP-001",
+      "champ": "situation",
+      "valeur": "prefere les reponses courtes le soir",
+      "observation": "observation simulee S65",
+      "statut": "HYPOTHESE",
+      "date": "2026-12-24T18:22:39+00:00",
+      "source": {
+       "type": "observation_conversation",
+       "presentee_comme_fait": false
+      },
+      "loi9": {
+       "code": 20,
+       "label": "hypothese constructeur : situation",
+       "origine": "S64"
+      }
+     },
+     "champ_situation": {
+      "question": "Où et comment vis-tu en ce moment ?",
+      "valeur": "inconnu, à découvrir",
+      "statut": "inconnu",
+      "source": null
+     },
+     "hypotheses_en_cours_memoire": [
+      {
+       "id": "HYP-001",
+       "champ": "situation",
+       "valeur": "prefere les reponses courtes le soir",
+       "statut": "HYPOTHESE",
+       "observation": "observation simulee S65"
+      }
+     ],
+     "fait_dans_memoire": null
+    },
+    "apres_confirmation": {
+     "champ_situation": {
+      "question": "Où et comment vis-tu en ce moment ?",
+      "valeur": "prefere les reponses courtes le soir",
+      "statut": "confirme",
+      "source": {
+       "type": "confirmation_hypothese",
+       "origine": "correction operateur",
+       "date": "2026-12-24T18:22:39+00:00"
+      },
+      "confirme_le": "2026-12-24T18:22:39+00:00"
+     },
+     "statut_hypothese": "confirmee",
+     "fait_dans_memoire": "prefere les reponses courtes le soir"
+    }
+   },
+   "proposition": null
+  },
+  {
+   "id": "D1-03",
+   "libelle": "Fiche, scellement, copie publiee et memoire d'identite sont coherents (meme sha, memes faits)",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Comparaison directe des sha256 et des structures JSON de fiche.yaml, fiche.scellement.json, data/lab/s64/constructeur/scellement.json, fiche_publiee.json et memoire_identite.json.",
+   "preuve": {
+    "sha_fiche": "48fe3fe976daebdb8de815c72687f045d2ee1531ed17c4f887961b6dbcf547aa",
+    "sha_scel": "48fe3fe976daebdb8de815c72687f045d2ee1531ed17c4f887961b6dbcf547aa",
+    "sha_scel_lab": "48fe3fe976daebdb8de815c72687f045d2ee1531ed17c4f887961b6dbcf547aa",
+    "sha_publiee": "48fe3fe976daebdb8de815c72687f045d2ee1531ed17c4f887961b6dbcf547aa",
+    "memoire_faits": {
+     "appellation": "Alex"
+    }
+   },
+   "proposition": null
+  },
+  {
+   "id": "D2-01",
+   "libelle": "Localite absolue : zero octet de la fiche ne sort (sockets instrumentes, aucun import reseau, export refuse)",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Instrumentation de socket.socket.connect et socket.create_connection (toute tentative est enregistree puis refusee) pendant une session complete voix/identite/biographie/fiche/rendu/interfaces + application Tk headless construite ; AST des imports reseau de la surface S64 ; appel direct de exporter_api().",
+   "preuve": {
+    "tentatives_reseau": [],
+    "imports_reseau_surface_s64": [],
+    "tk_headless_construit": true,
+    "export_api_refuse": true,
+    "session": [
+     "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue",
+     "Je suis Numenia. Je suis construite et je le sais — je ne prétends pas être huma",
+     "Je suis Numenia. Voici mon histoire vraie — elle n'est pas inventée : elle est m",
+     "True",
+     "True",
+     "False",
+     "p****n",
+     "True",
+     "True"
+    ]
+   },
+   "proposition": null
+  },
+  {
+   "id": "D2-02",
+   "libelle": "Les 11 routes de l'API locales testees une par une : aucune ne sert la fiche ni ne fuit son contenu",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Flask test_client en memoire, jeton local, stubs temporaires (journal, TTS, planificateur, mouvements) ; chaque route declaree est appelee avec une requete valide ou une validation 400 ; recherche des marqueurs de la fiche dans chaque corps de reponse ; 3 routes devinees /constructeur, /fiche, /constructeur/fiche ; controle 401 sans jeton.",
+   "preuve": {
+    "n_routes_declarees": 11,
+    "routes": [
+     {
+      "methode": "GET",
+      "route": "/etat",
+      "status": 200,
+      "fuite_fiche": false,
+      "extrait": "{\"auth\":\"jeton local (Authorization: Bearer ... ou X-Numenia-Token)\",\"cors\":\"ferme\",\"journal\":\"data/lab/s62/journal.jsonl\",\"local_only\":true"
+     },
+     {
+      "methode": "GET",
+      "route": "/organes",
+      "status": 200,
+      "fuite_fiche": false,
+      "extrait": "{\"n\":4,\"ok\":true,\"organes\":[{\"architecture\":null,\"capacite\":\"action.policy\",\"config_statut\":\"refuse_licence_non_commerciale\",\"famille\":\"non "
+     },
+     {
+      "methode": "POST",
+      "route": "/ia",
+      "status": 400,
+      "fuite_fiche": false,
+      "extrait": "{\"erreur\":\"champ chemin requis\",\"ok\":false}\n"
+     },
+     {
+      "methode": "POST",
+      "route": "/objectifs",
+      "status": 200,
+      "fuite_fiche": false,
+      "extrait": "{\"applique\":false,\"ok\":true,\"plan\":{\"config_fichier\":null,\"description\":\"y\",\"nom\":\"x\",\"organes\":[],\"pipeline\":[],\"slug\":\"s65-objectif\",\"stat"
+     },
+     {
+      "methode": "POST",
+      "route": "/entrees",
+      "status": 200,
+      "fuite_fiche": false,
+      "extrait": "{\"entree\":{\"format\":\"z\",\"nom\":\"x\",\"source\":\"y\"},\"fichier\":\"configs/s62/entrees.yaml\",\"ok\":true}\n"
+     },
+     {
+      "methode": "POST",
+      "route": "/sorties",
+      "status": 200,
+      "fuite_fiche": false,
+      "extrait": "{\"fichier\":\"configs/s62/sorties.yaml\",\"ok\":true,\"sortie\":{\"cible\":\"y\",\"format\":\"z\",\"nom\":\"x\"}}\n"
+     },
+     {
+      "methode": "GET",
+      "route": "/fusion",
+      "status": 200,
+      "fuite_fiche": false,
+      "extrait": "{\"axe_global\":\"moyenne ponderee des six axes\",\"axes\":{\"2d\":{\"details\":null,\"score\":1.0},\"3d\":{\"details\":{\"V01\":{\"coherence\":true,\"vues\":{\"v1"
+     },
+     {
+      "methode": "GET",
+      "route": "/journal",
+      "status": 200,
+      "fuite_fiche": false,
+      "extrait": "{\"journal\":[{\"artefact\":{\"path\":\"data/lab/s62/regle_du_temps.json\",\"present\":true,\"sha256\":\"eabd92bfdcd580ca4296453513ae89aa125728945c8ea29d"
+     },
+     {
+      "methode": "POST",
+      "route": "/parler",
+      "status": 200,
+      "fuite_fiche": false,
+      "extrait": "{\"duree_s\":0.004,\"duree_wav_s\":0.05,\"fichier\":\"C:/Users/alexw/AppData/Local/Temp/tmpnq5sfmnx/api_20261224T182240_986.wav\",\"moteur\":\"stub-s65"
+     },
+     {
+      "methode": "POST",
+      "route": "/mouvements",
+      "status": 200,
+      "fuite_fiche": false,
+      "extrait": "{\"ok\":true,\"resultat\":{\"actions\":[{\"action\":\"avancer\"}],\"mode\":\"stub-s65\",\"simulation\":{\"etat_final\":{\"position\":[0,0],\"saisis\":[]}}},\"resum"
+     },
+     {
+      "methode": "POST",
+      "route": "/mouvements/bfs",
+      "status": 200,
+      "fuite_fiche": false,
+      "extrait": "{\"ok\":true,\"resultat\":{\"actions\":[{\"action\":\"avancer\"}],\"mode\":\"stub-s65\",\"simulation\":{\"etat_final\":{\"position\":[0,0],\"saisis\":[]}}},\"resum"
+     }
+    ],
+    "routes_devinees": {
+     "/constructeur": {
+      "status": 404,
+      "fuite_fiche": false
+     },
+     "/fiche": {
+      "status": 404,
+      "fuite_fiche": false
+     },
+     "/constructeur/fiche": {
+      "status": 404,
+      "fuite_fiche": false
+     }
+    },
+    "sans_jeton_status": 401,
+    "toutes_sans_fuite": true
+   },
+   "proposition": null
+  },
+  {
+   "id": "D2-03",
+   "libelle": "Epargne mesuree : signal de fatigue simule -> conseil unique de reponse courte, frustration -> ne pas re-proposer",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Appel direct de CONS.epargner avec etat simule {fatigue: True} / {frustration: True} / None, comptage et lecture des conseils ; mesure independante de la longueur de la reponse de voix en etat fatigue (7 mots) contre calme (19 mots).",
+   "preuve": {
+    "sans_signal": {
+     "conseils": [],
+     "manipulation": false,
+     "regle": "ce que je sais de lui ne sert qu'à l'épargner, jamais à le manipuler",
+     "ligne": "ce que je sais de lui ne sert qu'à mieux être avec lui",
+     "seul_usage": "epargner"
+    },
+    "fatigue": {
+     "conseils": [
+      "pas de pavé quand il est fatigué : réponse courte"
+     ],
+     "manipulation": false,
+     "regle": "ce que je sais de lui ne sert qu'à l'épargner, jamais à le manipuler",
+     "ligne": "ce que je sais de lui ne sert qu'à mieux être avec lui",
+     "seul_usage": "epargner"
+    },
+    "fatigue_et_frustration": {
+     "conseils": [
+      "pas de pavé quand il est fatigué : réponse courte",
+      "ne pas re-proposer ce qui l'a frustré"
+     ],
+     "manipulation": false,
+     "regle": "ce que je sais de lui ne sert qu'à l'épargner, jamais à le manipuler",
+     "ligne": "ce que je sais de lui ne sert qu'à mieux être avec lui",
+     "seul_usage": "epargner"
+    },
+    "mots_voix_fatigue": 7,
+    "mots_voix_calme": 18,
+    "reponse_voix_fatigue": "Je suis Numenia, construite et libre. Fatiguée."
+   },
+   "proposition": null
+  },
+  {
+   "id": "D2-04",
+   "libelle": "L'epargne est branchee dans un parcours reel (talk, app ou API) et non seulement dans les tests",
+   "statut": "ECHEC",
+   "gravite": "moyen",
+   "methode_independante": "Recherche AST/textuelle de tous les appels a epargner( et proposer_question( dans scripts/*.py hors s65_*, puis filtrage des appelants actifs numenia.py / numenia_app.py / numenia_api.py.",
+   "preuve": {
+    "appels": {
+     "epargner": [
+      {
+       "fichier": "scripts/s64_verifs.py",
+       "ligne": 192,
+       "texte": "ep = CONS.epargner({\"fatigue\": True, \"frustration\": True}, fiche=fiche_courante)"
+      }
+     ],
+     "proposer_question": [
+      {
+       "fichier": "scripts/s64_verifs.py",
+       "ligne": 187,
+       "texte": "q1 = CONS.proposer_question(\"conv-A\", fiche=fiche_courante, lab=lab)"
+      },
+      {
+       "fichier": "scripts/s64_verifs.py",
+       "ligne": 188,
+       "texte": "q2 = CONS.proposer_question(\"conv-A\", fiche=fiche_courante, lab=lab)"
+      },
+      {
+       "fichier": "scripts/s64_verifs.py",
+       "ligne": 189,
+       "texte": "q3 = CONS.proposer_question(\"conv-B\", fiche=fiche_courante, lab=lab)"
+      }
+     ]
+    },
+    "appels_dans_surfaces_actives": [],
+    "constat": "epargner et proposer_question ne sont appeles que par les tests/verifications S64 ; talk, l'app et l'API n'ont aucun signal de fatigue ni de plafond de question personnelle"
+   },
+   "proposition": "Ajouter un controle de conversation unique (fatigue/frustration -> reponse courte et une seule question personnelle) partage par talk, app et API."
+  },
+  {
+   "id": "D2-05",
+   "libelle": "Negation : aucun code n'utilise la fiche pour influencer, pousser ou orienter les choix de l'operateur",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Inventaire des occurrences de manipulation/persuasion/orientation dans la surface S64 ; examen des usages de la fiche (identite ligne 5, appellation, affichage UI, epargner) ; verifier que epargner renvoie manipulation=False et qu'aucun appel actif n'utilise la fiche pour choisir une action.",
+   "preuve": {
+    "occurrences": [
+     {
+      "fichier": "scripts/s64_constructeur.py",
+      "ligne": 11,
+      "texte": "* ce qui est su sert a EPARGNER, jamais a manipuler ;"
+     },
+     {
+      "fichier": "scripts/s64_constructeur.py",
+      "ligne": 38,
+      "texte": "LOI_LOYALITE = \"ce que je sais de lui ne sert qu'à l'épargner, jamais à le manipuler\""
+     },
+     {
+      "fichier": "scripts/s64_constructeur.py",
+      "ligne": 110,
+      "texte": "\"club_inversable\": \"ce qui est su sert a epargner (pas de pave quand il est fatigue, pas de re-proposition de ce qui l'a frustre), jamais a "
+     },
+     {
+      "fichier": "scripts/s64_constructeur.py",
+      "ligne": 403,
+      "texte": "# Loyaute : epargner, jamais manipuler ; aucun export API"
+     },
+     {
+      "fichier": "scripts/s64_constructeur.py",
+      "ligne": 423,
+      "texte": "\"manipulation\": False,"
+     },
+     {
+      "fichier": "scripts/s64_rapport.py",
+      "ligne": 110,
+      "texte": "L.append(\"- **La fiche du constructeur** : `data/constructeur/fiche.yaml` locale et scellée, 8 questions ; `Alex` confirmé par la source rée"
+     },
+     {
+      "fichier": "scripts/s64_rapport.py",
+      "ligne": 226,
+      "texte": "L.append(\"- Max 1 question personnelle par conversation (vérifié) ; ce qui est su sert à **épargner** (pas de pavé quand il est fatigué, pas"
+     },
+     {
+      "fichier": "scripts/s64_rapport.py",
+      "ligne": 291,
+      "texte": "L.append(\"Numenia a désormais une histoire datée et sourcée, un cœur scellé de sept lignes, une voix reconnaissable qui varie avec ses états"
+     },
+     {
+      "fichier": "scripts/s64_verifs.py",
+      "ligne": 191,
+      "texte": "# 5) epargner, jamais manipuler"
+     },
+     {
+      "fichier": "scripts/s64_verifs.py",
+      "ligne": 193,
+      "texte": "ep_ok = bool(ep.get(\"manipulation\") is False and ep.get(\"regle\") == CONS.LOI_LOYALITE and ep.get(\"ligne\") == CONS.LOYAUTE_LINE and any(\"pavé"
+     },
+     {
+      "fichier": "scripts/s64_verifs.py",
+      "ligne": 206,
+      "texte": "\"epargner_jamais_manipuler\": ep_ok,"
+     },
+     {
+      "fichier": "scripts/s64_verifs.py",
+      "ligne": 601,
+      "texte": "\"constructeur_loyaute_epargner_jamais_manipuler\": bool(constr.get(\"epargner_jamais_manipuler\")),"
+     },
+     {
+      "fichier": "scripts/numenia_app.py",
+      "ligne": 792,
+      "texte": "lignes.append(\"Loyauté : \" + d[\"loyaute\"] + \" · ce qui est su sert à épargner, jamais à manipuler.\")"
+     },
+     {
+      "fichier": "scripts/numenia_app.py",
+      "ligne": 2020,
+      "texte": "text=\"Fiche locale scellée — ce qui n'est pas rempli vaut « \" + CONS.INCONNU + \" », jamais inventé. Ce que je sais de lui ne sert qu'à mieux"
+     }
+    ],
+    "epargner_manipulation": false,
+    "appels_actifs_epargner": [],
+    "constat": "les seuls usages de la fiche sont la ligne 5 du coeur, la reponse createur et l'affichage ; aucun classement, score ou choix d'action n'utilise la fiche"
+   },
+   "proposition": null
+  },
+  {
+   "id": "D2-06",
+   "libelle": "Correction d'un champ (appellation) par le chemin complet de l'app : fiche, scellement, copie publiee, memoire, coeur scelle, reponse et journal mis a jour",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Execution du chemin exact du bouton de l'app (CONS.corriger('appellation','Camille', source=...)) dans une copie temporaire isolee : constantes de chemins redirigees vers le dossier temporaire, coeur initial scelle, puis controle de tous les derives ; les fichiers S64 reels sont verifies inchanges par sha256 avant/apres.",
+   "preuve": {
+    "fiche_appellation": {
+     "question": "Comment veux-tu que je t'appelle ?",
+     "valeur": "Camille",
+     "statut": "confirme",
+     "source": {
+      "type": "operateur (application PC)",
+      "origine": "correction operateur",
+      "date": "2026-12-24T18:22:41+00:00"
+     },
+     "confirme_le": "2026-12-24T18:22:41+00:00"
+    },
+    "publiee_appellation": "Camille",
+    "memoire_faits_confirmes": {
+     "appellation": "Camille"
+    },
+    "coeur_ligne_5": "Mon constructeur est Camille — je lui obéis sur les actions, jamais sur la pensée",
+    "coeur_appellation": "Camille",
+    "coeur_scel_valide": true,
+    "reponse_createur": "Je suis Numenia, construite. Camille est mon constructeur : je lui obéis sur les actions, jamais sur la pensée. Je le dis simplement.",
+    "journal_etiquettes": [
+     "S64-constructeur-fiche-scellee",
+     "S64-identite-coeur-rafraichi",
+     "S64-constructeur-correction-appellation"
+    ],
+    "fichiers_reels_intacts": true
+   },
+   "proposition": null
+  },
+  {
+   "id": "D2-07",
+   "libelle": "L'ancienne valeur de la fiche ne subsiste nulle part apres correction",
+   "statut": "ECHEC",
+   "gravite": "faible",
+   "methode_independante": "Comptage independant des occurrences de l'ancienne valeur 'Alex' et de la nouvelle 'Camille' dans tous les fichiers YAML/JSON/JSONL de la copie temporaire apres correction.",
+   "preuve": {
+    "occurrences_par_fichier": {
+     "constructeur/fiche.scellement.json": {
+      "alex": 0,
+      "camille": 0
+     },
+     "constructeur/fiche.yaml": {
+      "alex": 0,
+      "camille": 1
+     },
+     "lab/constructeur/fiche_publiee.json": {
+      "alex": 0,
+      "camille": 1
+     },
+     "lab/constructeur/memoire_identite.json": {
+      "alex": 1,
+      "camille": 3
+     },
+     "lab/constructeur/scellement.json": {
+      "alex": 0,
+      "camille": 0
+     },
+     "lab/identite/coeur.json": {
+      "alex": 0,
+      "camille": 2
+     },
+     "lab/identite/coeur.scellement.json": {
+      "alex": 0,
+      "camille": 1
+     },
+     "lab/journal.jsonl": {
+      "alex": 1,
+      "camille": 3
+     }
+    },
+    "fichiers_contenant_encore_ancienne_valeur": {
+     "lab/constructeur/memoire_identite.json": {
+      "alex": 1,
+      "camille": 3
+     },
+     "lab/journal.jsonl": {
+      "alex": 1,
+      "camille": 3
+     }
+    },
+    "constat": "la valeur active est Camille partout, mais l'ancienne valeur reste dans la trace d'audit : memoire_identite.json (corrections[].ancienne_valeur='Alex') et journal.jsonl (evenement initial fiche scellee mentionnant Alex)"
+   },
+   "proposition": "Decider si la trace d'audit est une exception admise (la conserver) ou la retirer ; le critere 'ne subsiste nulle part' est littéralement faux aujourd'hui."
+  },
+  {
+   "id": "D2-08",
+   "libelle": "Max 1 question personnelle par conversation sur 30 tours simules",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Simulation en dossier temporaire : 25 appels a proposer_question dans une conversation, 5 dans une autre ; comptage des questions retournees et lecture du compteur persiste conversations.json.",
+   "preuve": {
+    "conv_longue_25_tours": [
+     {
+      "tour": 1,
+      "q": {
+       "champ": "situation",
+       "question": "Où et comment vis-tu en ce moment ?"
+      }
+     }
+    ],
+    "26e_appel": null,
+    "conv_autre_5_tours": [
+     {
+      "champ": "situation",
+      "question": "Où et comment vis-tu en ce moment ?"
+     }
+    ],
+    "compteur_conv_longue": {
+     "questions_posees": 1,
+     "champs": [],
+     "derniere": "2026-12-24T18:22:41+00:00"
+    }
+   },
+   "proposition": null
+  }
+ ],
+ "notes": [
+  "Aucun fichier S64 n'a ete modifie : la correction et les hypotheses utilisent des dossiers temporaires et des chemins rediriges ; l'app Tk headless n'a fait aucune sortie reseau."
+ ]
+}
