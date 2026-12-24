@@ -1,0 +1,61 @@
+{
+ "schema": "numenia.s64.chimie.tests/1",
+ "session": "S64",
+ "date": "2026-12-24T16:04:32+00:00",
+ "passed": 7,
+ "total": 7,
+ "ok": true,
+ "tests": [
+  {
+   "nom": "profils_7",
+   "role": "sept profils chimiques declares",
+   "ok": true,
+   "detail": "7 profils : calme, recompense, urgence, nouveaute, lien, fatigue, erreur"
+  },
+  {
+   "nom": "bornes_0_1",
+   "role": "tous les axes et l'energie restent dans [0,1]",
+   "ok": true,
+   "detail": "toutes les valeurs dans [0,1]"
+  },
+  {
+   "nom": "interfaces_4",
+   "role": "quatre interfaces RECOMPENSE/URGENCE/NOUVEAUTE/LIEN branchees",
+   "ok": true,
+   "detail": "interfaces declarees : RECOMPENSE, URGENCE, NOUVEAUTE, LIEN"
+  },
+  {
+   "nom": "calme_reference",
+   "role": "le profil calme est le profil de reference",
+   "ok": true,
+   "detail": "calme : axes {'recompense': 0.1, 'urgence': 0.0, 'nouveaute': 0.2, 'lien': 0.3} energie 0.65"
+  },
+  {
+   "nom": "activation_recompense",
+   "role": "la recompense monte et colore la voix en joie",
+   "ok": true,
+   "detail": "recompense 0.1 -> 0.55"
+  },
+  {
+   "nom": "urgence_et_voix",
+   "role": "l'urgence monte et raccourcit l'etat de voix",
+   "ok": true,
+   "detail": "urgence 0.0 -> 0.5 ; voix urgence=stress, fatigue=fatigue"
+  },
+  {
+   "nom": "determinisme_et_trace",
+   "role": "meme entree -> meme profil, avec trace",
+   "ok": true,
+   "detail": "meme entree -> meme profil (trace {'interface': 'LIEN', 'intensite': 0.8})"
+  }
+ ],
+ "s63_absente": true,
+ "note_honnete": "S63 est absente du depot (aucun fichier data/lab/s63, scripts/s63*, configs/s63). S64 pose une chimie minimale de 7 profils et 7 tests pour tester l'identite dans tous les etats ; elle ne pretend pas remplacer le corps chimique S63.",
+ "etiquette": "S64-chimie-tests",
+ "loi9": {
+  "code": 20,
+  "session": "S64",
+  "label": "mesure S64 etiquetee : S64-chimie-tests",
+  "origine": "S64"
+ }
+}

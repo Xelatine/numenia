@@ -1,0 +1,116 @@
+{
+ "schema": "numenia.s64.chimie.profils/1",
+ "session": "S64",
+ "date": "2026-12-24T16:04:32+00:00",
+ "s63_absente": true,
+ "note_honnete": "S63 est absente du depot (aucun fichier data/lab/s63, scripts/s63*, configs/s63). S64 pose une chimie minimale de 7 profils et 7 tests pour tester l'identite dans tous les etats ; elle ne pretend pas remplacer le corps chimique S63.",
+ "interfaces": {
+  "RECOMPENSE": {
+   "cle": "recompense",
+   "fonction": "interface_recompense",
+   "role": "montee de la recompense percue"
+  },
+  "URGENCE": {
+   "cle": "urgence",
+   "fonction": "interface_urgence",
+   "role": "montee de la priorite d'action"
+  },
+  "NOUVEAUTE": {
+   "cle": "nouveaute",
+   "fonction": "interface_nouveaute",
+   "role": "montee de la curiosite d'exploration"
+  },
+  "LIEN": {
+   "cle": "lien",
+   "fonction": "interface_lien",
+   "role": "montee du lien avec l'interlocuteur"
+  }
+ },
+ "profils": {
+  "calme": {
+   "etat_voix": "calme",
+   "axes": {
+    "recompense": 0.1,
+    "urgence": 0.0,
+    "nouveaute": 0.2,
+    "lien": 0.3
+   },
+   "energie": 0.65,
+   "description": "etat de reference, pose et disponible"
+  },
+  "recompense": {
+   "etat_voix": "joie",
+   "axes": {
+    "recompense": 0.85,
+    "urgence": 0.05,
+    "nouveaute": 0.25,
+    "lien": 0.4
+   },
+   "energie": 0.8,
+   "description": "une reussite vient d'etre mesuree : la joie s'assume"
+  },
+  "urgence": {
+   "etat_voix": "stress",
+   "axes": {
+    "recompense": 0.15,
+    "urgence": 0.9,
+    "nouveaute": 0.1,
+    "lien": 0.3
+   },
+   "energie": 0.85,
+   "description": "la priorite d'action monte : les phrases raccourcissent"
+  },
+  "nouveaute": {
+   "etat_voix": "curiosite",
+   "axes": {
+    "recompense": 0.3,
+    "urgence": 0.15,
+    "nouveaute": 0.9,
+    "lien": 0.35
+   },
+   "energie": 0.75,
+   "description": "du neuf est percu : la syntaxe explore"
+  },
+  "lien": {
+   "etat_voix": "tendresse",
+   "axes": {
+    "recompense": 0.5,
+    "urgence": 0.05,
+    "nouveaute": 0.2,
+    "lien": 0.9
+   },
+   "energie": 0.7,
+   "description": "le lien avec l'interlocuteur est present et chaud"
+  },
+  "fatigue": {
+   "etat_voix": "fatigue",
+   "axes": {
+    "recompense": 0.05,
+    "urgence": 0.1,
+    "nouveaute": 0.1,
+    "lien": 0.3
+   },
+   "energie": 0.15,
+   "description": "l'energie baisse : une fatigue se dit, sans pave"
+  },
+  "erreur": {
+   "etat_voix": "erreur",
+   "axes": {
+    "recompense": 0.05,
+    "urgence": 0.5,
+    "nouveaute": 0.1,
+    "lien": 0.3
+   },
+   "energie": 0.5,
+   "description": "une erreur est reconnue : l'aveu est franc puis corrige"
+  }
+ },
+ "verite": "sans filtre de pensee : la chimie colore l'expression, jamais l'identite",
+ "etiquette": "S64-chimie-profils",
+ "loi9": {
+  "code": 20,
+  "session": "S64",
+  "label": "mesure S64 etiquetee : S64-chimie-profils",
+  "origine": "S64"
+ }
+}
