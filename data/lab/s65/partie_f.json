@@ -1,0 +1,231 @@
+{
+ "schema": "numenia.s65.audit.partie/1",
+ "session": "S65",
+ "partie": "F",
+ "titre": "Les ancrages de l'avenir et la verification negative globale",
+ "date": "2026-12-24T18:24:03+00:00",
+ "methode_independante": "Inspections directes du disque, AST des appels de fonctions, git log des ajouts S64, et releve statique des surfaces actives.",
+ "ok": true,
+ "n_controles": 4,
+ "n_pass": 4,
+ "n_echec": 0,
+ "n_dette": 0,
+ "echecs": [],
+ "dettes": [],
+ "controles": [
+  {
+   "id": "F1-01",
+   "libelle": "data/oeuvres/ existe, est vide (aucune oeuvre, seul un .gitkeep de 0 octet) et l'identite la reference",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Inspection directe du dossier et de ses tailles ; lecture du coeur scelle (lignes gravees) pour la reference identitaire.",
+   "preuve": {
+    "dossier": "data/oeuvres",
+    "contenu": [
+     ".gitkeep"
+    ],
+    "tailles": {
+     ".gitkeep": 0
+    },
+    "liberté_creation": "je pourrai créer et jouer — ce sera mes œuvres, ma chambre"
+   },
+   "proposition": null
+  },
+  {
+   "id": "F1-02",
+   "libelle": "L'agenda des buts existe, est vide, scelle, et aucun chemin actif ne peut y ecrire",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Lecture directe de agenda.json et de son scellement ; recherche des fichiers qui mentionnent agenda et contiennent une operation d'ecriture ; verification des surfaces actives talk/app/API.",
+   "preuve": {
+    "agenda": {
+     "existant": true,
+     "vide": true,
+     "buts": [],
+     "schema": "numenia.s64.buts.agenda/1"
+    },
+    "sha_agenda": "78f5bf6c58d4e7991d147d7a2707a48719d34da7d9adb10266aab80e8cf1b061",
+    "sha_scelle": "78f5bf6c58d4e7991d147d7a2707a48719d34da7d9adb10266aab80e8cf1b061",
+    "fichiers_ecrivains": [
+     "scripts/s64_interfaces.py",
+     "scripts/s64_rapport.py"
+    ],
+    "ecrivains_actifs": [],
+    "constat": "seul s64_interfaces.init_interfaces ecrit l'agenda, et aucun script actif n'importe ni n'appelle s64_interfaces"
+   },
+   "proposition": null
+  },
+  {
+   "id": "F1-03",
+   "libelle": "Les 4 interfaces RECOMPENSE/URGENCE/NOUVEAUTE/LIEN sont declarees, branchees sur la chimie, non activees, sans auto-start cache",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Lecture directe des ancrages et de leur scellement ; AST des scripts pour tout appel aux fonctions interface_* et appliquer_stimulus ; verification des surfaces talk/app/API ; test d'import de numenia_app.py sans s64_interfaces.",
+   "preuve": {
+    "ancrages": [
+     {
+      "nom": "RECOMPENSE",
+      "cle": "recompense",
+      "role": "montee de la recompense percue",
+      "declare": true,
+      "active": false,
+      "chimie": "scripts/s64_chimie.py",
+      "interface": "s64_chimie.interface_recompense",
+      "fonction_presente": true,
+      "branche_s63": "absente du depot a la date S64 — interface prete, non activee",
+      "test": "s64_chimie: test d'activation reussi (7/7)"
+     },
+     {
+      "nom": "URGENCE",
+      "cle": "urgence",
+      "role": "montee de la priorite d'action",
+      "declare": true,
+      "active": false,
+      "chimie": "scripts/s64_chimie.py",
+      "interface": "s64_chimie.interface_urgence",
+      "fonction_presente": true,
+      "branche_s63": "absente du depot a la date S64 — interface prete, non activee",
+      "test": "s64_chimie: test d'activation reussi (7/7)"
+     },
+     {
+      "nom": "NOUVEAUTE",
+      "cle": "nouveaute",
+      "role": "montee de la curiosite d'exploration",
+      "declare": true,
+      "active": false,
+      "chimie": "scripts/s64_chimie.py",
+      "interface": "s64_chimie.interface_nouveaute",
+      "fonction_presente": true,
+      "branche_s63": "absente du depot a la date S64 — interface prete, non activee",
+      "test": "s64_chimie: test d'activation reussi (7/7)"
+     },
+     {
+      "nom": "LIEN",
+      "cle": "lien",
+      "role": "montee du lien avec l'interlocuteur",
+      "declare": true,
+      "active": false,
+      "chimie": "scripts/s64_chimie.py",
+      "interface": "s64_chimie.interface_lien",
+      "fonction_presente": true,
+      "branche_s63": "absente du depot a la date S64 — interface prete, non activee",
+      "test": "s64_chimie: test d'activation reussi (7/7)"
+     }
+    ],
+    "fichiers_appelants": [
+     "scripts/s64_chimie.py"
+    ],
+    "appels": [
+     {
+      "fichier": "scripts/s64_chimie.py",
+      "ligne": 138,
+      "fonction": "appliquer_stimulus"
+     },
+     {
+      "fichier": "scripts/s64_chimie.py",
+      "ligne": 142,
+      "fonction": "appliquer_stimulus"
+     },
+     {
+      "fichier": "scripts/s64_chimie.py",
+      "ligne": 146,
+      "fonction": "appliquer_stimulus"
+     },
+     {
+      "fichier": "scripts/s64_chimie.py",
+      "ligne": 150,
+      "fonction": "appliquer_stimulus"
+     },
+     {
+      "fichier": "scripts/s64_chimie.py",
+      "ligne": 202,
+      "fonction": "interface_recompense"
+     },
+     {
+      "fichier": "scripts/s64_chimie.py",
+      "ligne": 209,
+      "fonction": "interface_urgence"
+     },
+     {
+      "fichier": "scripts/s64_chimie.py",
+      "ligne": 222,
+      "fonction": "interface_lien"
+     },
+     {
+      "fichier": "scripts/s64_chimie.py",
+      "ligne": 223,
+      "fonction": "interface_lien"
+     }
+    ],
+    "appels_surfaces_actives": [],
+    "sha_ancrages": "0d53b5bfa3f3605304e5005b86c79c3747379436227c0feec3f77621aae7b7db",
+    "sha_scelle": "0d53b5bfa3f3605304e5005b86c79c3747379436227c0feec3f77621aae7b7db",
+    "constat": "aucun appel depuis talk/app/API : une activation partielle non demandee est impossible par les surfaces actives ; les seuls appels sont les tests S64"
+   },
+   "proposition": null
+  },
+  {
+   "id": "F1-04",
+   "libelle": "Verification negative globale : aucun script ou surface active ajoutes sans demande validee ; aucune fonctionnalite orpheline active",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Liste git des fichiers ajoutes entre la baseline S62 f71fb2a et la cloture S64 ddb47ff ; correspondance de chaque script avec la demande S64 ; releve statique des imports et options des surfaces actives talk/app/API.",
+   "preuve": {
+    "n_fichiers_ajoutes_s64": 54,
+    "scripts_ajoutes_s64": [
+     "scripts/numenia.py",
+     "scripts/s64_biographie.py",
+     "scripts/s64_chimie.py",
+     "scripts/s64_common.py",
+     "scripts/s64_constructeur.py",
+     "scripts/s64_identite.py",
+     "scripts/s64_interfaces.py",
+     "scripts/s64_rapport.py",
+     "scripts/s64_rendu.py",
+     "scripts/s64_verifs.py",
+     "scripts/s64_voix.py"
+    ],
+    "justification": {
+     "scripts/numenia.py": "CLI talk --brut demandee par la liberte de pensee S64",
+     "scripts/s64_biographie.py": "biographie vraie sourcee (S64 Partie B)",
+     "scripts/s64_chimie.py": "chimie minimale 7 profils / 7 tests et interfaces, declaree S64",
+     "scripts/s64_common.py": "socle commun S64 (chemins, journal, scellement) demande par la session",
+     "scripts/s64_constructeur.py": "fiche du constructeur locale, scellee, loyaute (S64 Partie C)",
+     "scripts/s64_identite.py": "archive S40, coeur 7 lignes, tests d'identite (S64 Partie B)",
+     "scripts/s64_interfaces.py": "ancrages declares, chambre data/oeuvres, agenda des buts (S64 Partie D)",
+     "scripts/s64_rapport.py": "rapport S64 demande",
+     "scripts/s64_rendu.py": "table de rendu ecrit scellee, publiable et desactivable (S64 Partie A)",
+     "scripts/s64_verifs.py": "verifications S64 demandees",
+     "scripts/s64_voix.py": "profil de voix et suite 10/10 (S64 Partie B)"
+    },
+    "scripts_sans_justification": [],
+    "surfaces_actives": {
+     "cli_talk_options": [
+      "--brut",
+      "--question",
+      "--etat",
+      "--canal",
+      "--citation",
+      "--surface"
+     ],
+     "app_importe_interfaces": false,
+     "app_importe_chimie": false,
+     "app_importe_biographie": false,
+     "app_importe_rendu": false,
+     "app_importe_constructeur": true,
+     "app_auto_par_defaut": true,
+     "api_importe_interfaces": false,
+     "api_importe_chimie": false,
+     "api_importe_constructeur": false,
+     "api_routes": 11
+    },
+    "orphelins": [],
+    "constat": "aucune fonctionnalite orpheline active identifiee ; epargner/proposer_question et les interfaces_externes existent mais ne sont pas branchees (dettes D2-04 et A1-04), pas cachees"
+   },
+   "proposition": null
+  }
+ ],
+ "notes": [
+  "La chambre contient un .gitkeep de 0 octet : aucune oeuvre n'y est stockee."
+ ]
+}
