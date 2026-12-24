@@ -1,18 +1,22 @@
 #!/usr/bin/env python3
-"""S62 — application Numenia : fenêtre PC native (Tkinter, vert phosphore) + terminal.
+"""S64 — application Numenia : fenêtre PC native (Tkinter, vert phosphore) + terminal.
 
 S62 : lit et ecrit l'etat S62 (data/lab/s62, configs/s62) — journal, organes,
 fusion, objectifs, API locale, parole et mouvements S62.
+S64 : ajoute le huitieme ecran CONSTRUCTEUR — la fiche du constructeur, locale
+et scellee (faits confirmes / hypotheses en cours), chaque ligne corrigeable
+par l'operateur (la correction se propage dans la memoire d'identite).
 
-Application PC locale, vert phosphore, sept écrans : ORGANES, OBJECTIFS,
+Application PC locale, vert phosphore, huit écrans : ORGANES, OBJECTIFS,
 FUSION, JOURNAL, API (service local 127.0.0.1 à jeton, CORS fermé), PARLER
-(synthèse Piper locale + écoute Parakeet locale) et MOUVEMENTS (phrase
-française → commandes numenia.act scellées → simulation sur grille, agent BFS).
+(synthèse Piper locale + écoute Parakeet locale), MOUVEMENTS (phrase
+française → commandes numenia.act scellées → simulation sur grille, agent BFS)
+et CONSTRUCTEUR (fiche locale scellée, jamais exportable par l'API).
 
 Usage (depuis G:/mycelia) :
     .venv/Scripts/python.exe scripts/numenia_app.py --pc
     .venv/Scripts/python.exe scripts/numenia_app.py --terminal
-    .venv/Scripts/python.exe scripts/numenia_app.py --commande organes|objectifs|fusion|journal|api|parler|mouvements
+    .venv/Scripts/python.exe scripts/numenia_app.py --commande organes|objectifs|fusion|journal|api|parler|mouvements|constructeur
 """
 
 from __future__ import annotations
@@ -33,6 +37,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import s62_common as C  # noqa: E402
 import s62_planificateur as PLAN  # noqa: E402
 import s62_mouvements as MVT  # noqa: E402
+import s64_constructeur as CONS  # noqa: E402
 
 COULEURS = {
     "fond": "#020a04",
@@ -768,6 +773,43 @@ def texte_mouvements() -> str:
     return "\n".join(lignes)
 
 
+def donnees_constructeur() -> dict:
+    fiche = CONS.charger_fiche() or {}
+    return {
+        "fiche": fiche,
+        "lignes": CONS.lignes_fiche(fiche),
+        "hypotheses": CONS.hypotheses_en_cours(fiche),
+        "verification": CONS.verifier_fiche(),
+        "loyaute": CONS.LOYAUTE_LINE,
+    }
+
+
+def texte_constructeur() -> str:
+    d = donnees_constructeur()
+    v = d["verification"]
+    lignes = ["CONSTRUCTEUR — la fiche de celui qui m'a construite (100 % locale, scellée, jamais exportable par l'API)", ""]
+    lignes.append("RÈGLE DU TEMPS — " + REGLE_TEMPS)
+    lignes.append("Loyauté : " + d["loyaute"] + " · ce qui est su sert à épargner, jamais à manipuler.")
+    lignes.append("Max 1 question personnelle par conversation, et seulement si naturelle.")
+    lignes.append("Ce qui n'est pas rempli vaut exactement : « " + CONS.INCONNU + " » — jamais inventé.")
+    lignes.append("")
+    lignes.append("FAITS CONFIRMÉS / CHAMPS (" + str(len(d["lignes"])) + ") :")
+    for row in d["lignes"]:
+        src = row.get("source") or {}
+        marque = "FAIT CONFIRMÉ" if row["statut"] == "confirme" else ("INCONNU" if row["statut"] == "inconnu" else str(row["statut"]).upper())
+        lignes.append(f"- {row['cle']} [{marque}] : {row['valeur']}" + (f" (source : {src.get('fichier')} sha256 {str(src.get('sha256') or '')[:16]}…)" if src.get("fichier") else ""))
+    lignes.append("")
+    lignes.append("HYPOTHÈSES EN COURS (HYPOTHÈSE jusqu'à confirmation) :")
+    for h in d["hypotheses"]:
+        lignes.append(f"- {h.get('id')} [HYPOTHÈSE] {h.get('champ')} : {h.get('valeur')} — observation : {h.get('observation')}")
+    if not d["hypotheses"]:
+        lignes.append("- aucune")
+    lignes.append("")
+    lignes.append(f"Scellement local : {'valide' if v.get('seal_ok') else 'invalide'} · sha256 fiche {v.get('sha256_fiche')} · export API : interdit · local_only : {d['fiche'].get('local_only')}")
+    lignes.append("Chaque ligne est corrigeable par l'opérateur ; la correction se propage dans la mémoire d'identité et le journal loi 9.")
+    return "\n".join(lignes)
+
+
 # ---------------------------------------------------------------------------
 # Fenetre PC native (Tkinter)
 # ---------------------------------------------------------------------------
@@ -782,7 +824,7 @@ def _tk():
 class ApplicationPC:
     """Fenêtre PC native Numenia (Tkinter), vert phosphore, quatre écrans."""
 
-    ORDRE = ("organes", "objectifs", "fusion", "journal", "api", "parler", "mouvements")
+    ORDRE = ("organes", "objectifs", "fusion", "journal", "api", "parler", "mouvements", "constructeur")
     TITRES = {
         "organes": "ORGANES — fiches, verdicts d'égalité, greffe",
         "objectifs": "OBJECTIFS — l'agent propose, l'opérateur valide",
@@ -791,6 +833,7 @@ class ApplicationPC:
         "api": "API — service local Numenia (127.0.0.1, jeton, CORS fermé)",
         "parler": "PARLER — synthèse vocale locale (Piper) et écoute (Parakeet)",
         "mouvements": "MOUVEMENTS — phrases → commandes numenia.act → simulation",
+        "constructeur": "CONSTRUCTEUR — la fiche de celui qui m'a construite (locale, scellée)",
     }
 
     def __init__(self, root, auto: bool = False):
@@ -807,7 +850,7 @@ class ApplicationPC:
         self._obj_plans: list[dict] = []
         self._api_voir_jeton = False
         self._mvt_resultat = _charger_dernier_mouvement()
-        root.title("Numenia S62 — La méticule (application PC)")
+        root.title("Numenia S64 — La naissance (application PC)")
         root.configure(bg=COULEURS["fond"])
         root.geometry("1180x780")
         root.minsize(960, 640)
@@ -1056,6 +1099,8 @@ class ApplicationPC:
             self._rafraichir_parler()
         elif self.ecran == "mouvements":
             self._rafraichir_mouvements()
+        elif self.ecran == "constructeur":
+            self._rafraichir_constructeur()
 
     def fermer(self):
         if API_PROC is not None and API_PROC.poll() is None:
@@ -1114,6 +1159,8 @@ class ApplicationPC:
             self._construire_parler(cadre)
         elif nom == "mouvements":
             self._construire_mouvements(cadre)
+        elif nom == "constructeur":
+            self._construire_constructeur(cadre)
 
     # ORGANES ---------------------------------------------------------------
 
@@ -1959,6 +2006,139 @@ class ApplicationPC:
         self._rafraichir_mouvements()
         self.statut("grille réinitialisée", None)
 
+    # CONSTRUCTEUR ----------------------------------------------------------
+
+    def _construire_constructeur(self, cadre):
+        tk = self.tk
+        self._libelle(cadre, self.TITRES["constructeur"], COULEURS["titre"], True, 13).pack(anchor="w", pady=(2, 4))
+        panneau = tk.Frame(cadre, bg=COULEURS["panneau"], highlightthickness=1, highlightbackground=COULEURS["bord"])
+        panneau.pack(fill="x", pady=(0, 6))
+        inner = tk.Frame(panneau, bg=COULEURS["panneau"])
+        inner.pack(fill="x", padx=10, pady=6)
+        tk.Label(
+            inner,
+            text="Fiche locale scellée — ce qui n'est pas rempli vaut « " + CONS.INCONNU + " », jamais inventé. Ce que je sais de lui ne sert qu'à mieux être avec lui (épargner, jamais manipuler).",
+            bg=COULEURS["panneau"],
+            fg=COULEURS["accent"],
+            font=("Courier New", 9, "bold"),
+            anchor="w",
+            justify="left",
+            wraplength=1040,
+        ).pack(anchor="w")
+        self.con_info = tk.Label(inner, text="", bg=COULEURS["panneau"], fg=COULEURS["doux"], font=("Courier New", 9), anchor="w", justify="left", wraplength=1040)
+        self.con_info.pack(anchor="w", pady=(3, 0))
+
+        self._libelle(cadre, "FAITS CONFIRMÉS / CHAMPS DE LA FICHE", COULEURS["accent"], True, 10).pack(anchor="w")
+        cols = [("cle", "Champ"), ("question", "Question"), ("valeur", "Valeur"), ("statut", "Statut"), ("source", "Source")]
+        cadre_arbre, self.con_tree = self._arbre(cadre, cols, hauteur=8, largeurs={"cle": 130, "question": 250, "valeur": 210, "statut": 110, "source": 250})
+        cadre_arbre.pack(fill="x", pady=(2, 4))
+        self.con_tree.bind("<<TreeviewSelect>>", self._selection_constructeur)
+
+        edition = tk.Frame(cadre, bg=COULEURS["fond"])
+        edition.pack(fill="x", pady=(0, 4))
+        tk.Label(edition, text="CHAMP ", bg=COULEURS["fond"], fg=COULEURS["doux"], font=("Courier New", 9, "bold")).pack(side="left")
+        self.con_cle_var = tk.StringVar(value="")
+        self.con_cle_label = tk.Label(edition, textvariable=self.con_cle_var, bg=COULEURS["champ"], fg=COULEURS["accent"], font=("Courier New", 10), width=16, anchor="w", padx=4)
+        self.con_cle_label.pack(side="left")
+        tk.Label(edition, text=" VALEUR ", bg=COULEURS["fond"], fg=COULEURS["doux"], font=("Courier New", 9, "bold")).pack(side="left")
+        self.con_valeur = self._champ(edition, largeur=48)
+        self.con_valeur.pack(side="left", fill="x", expand=True)
+        self._bouton(edition, "corriger la ligne", self._ui_con_corriger).pack(side="left", padx=(6, 0))
+        self._bouton(edition, "rafraîchir", self.rafraichir).pack(side="left", padx=(6, 0))
+
+        hypothese = tk.Frame(cadre, bg=COULEURS["fond"])
+        hypothese.pack(fill="x", pady=(0, 4))
+        tk.Label(hypothese, text="OBSERVATION ", bg=COULEURS["fond"], fg=COULEURS["doux"], font=("Courier New", 9, "bold")).pack(side="left")
+        self.con_obs = self._champ(hypothese, largeur=58)
+        self.con_obs.pack(side="left", fill="x", expand=True)
+        self._bouton(hypothese, "ajouter hypothèse (HYPOTHÈSE)", self._ui_con_hypothese).pack(side="left", padx=(6, 0))
+        self._bouton(hypothese, "confirmer l'hypothèse", self._ui_con_confirmer).pack(side="left", padx=(6, 0))
+
+        self._libelle(cadre, "HYPOTHÈSES EN COURS — marquées HYPOTHÈSE jusqu'à confirmation de l'opérateur", COULEURS["accent"], True, 10).pack(anchor="w")
+        cols_h = [("id", "Id"), ("champ", "Champ"), ("valeur", "Valeur"), ("observation", "Observation"), ("statut", "Statut")]
+        cadre_h, self.con_hyp_tree = self._arbre(cadre, cols_h, hauteur=3, largeurs={"id": 80, "champ": 130, "valeur": 250, "observation": 360, "statut": 100})
+        cadre_h.pack(fill="x", pady=(2, 4))
+
+        self._libelle(cadre, "FICHE COMPLÈTE (SCELLÉE, 100 % LOCALE, JAMAIS EXPORTABLE PAR L'API)", COULEURS["accent"], True, 10).pack(anchor="w")
+        cadre_detail, self.con_detail = self._zone_defilante(cadre, hauteur=7, largeur=90)
+        cadre_detail.pack(fill="both", expand=True, pady=(2, 0))
+
+    def _rafraichir_constructeur(self):
+        d = donnees_constructeur()
+        self.con_tree.delete(*self.con_tree.get_children())
+        for row in d["lignes"]:
+            src = row.get("source") or {}
+            source = (str(src.get("fichier") or "") + " sha256 " + str(src.get("sha256") or "")[:12] + "…") if src.get("fichier") else "—"
+            self.con_tree.insert("", "end", iid=row["cle"], values=(row["cle"], row["question"], row["valeur"], row["statut"], source))
+        self.con_hyp_tree.delete(*self.con_hyp_tree.get_children())
+        for h in d["hypotheses"]:
+            self.con_hyp_tree.insert("", "end", iid=str(h.get("id")), values=(h.get("id"), h.get("champ"), h.get("valeur"), h.get("observation"), h.get("statut")))
+        v = d["verification"]
+        self.con_info.configure(text=f"Scellement local : {'valide' if v.get('seal_ok') else 'invalide'} · sha256 fiche {v.get('sha256_fiche')} · faits confirmés : {sum(1 for r in d['lignes'] if r['statut'] == 'confirme')}/8 · inconnus : {v.get('n_inconnus')} · hypothèses en cours : {len(d['hypotheses'])} · export API : interdit · local_only : {d['fiche'].get('local_only')}")
+        self._remplir_zone(self.con_detail, texte_constructeur())
+        if self.con_tree.selection():
+            self._selection_constructeur()
+
+    def _selection_constructeur(self, _event=None):
+        sel = self.con_tree.selection()
+        if not sel:
+            return
+        cle = str(sel[0])
+        d = donnees_constructeur()
+        for row in d["lignes"]:
+            if row["cle"] == cle:
+                self.con_cle_var.set(row["cle"])
+                self.con_valeur.delete(0, "end")
+                self.con_valeur.insert(0, row["valeur"])
+                return
+
+    def _ui_con_corriger(self):
+        cle = self.con_cle_var.get().strip()
+        if not cle:
+            sel = self.con_tree.selection()
+            cle = str(sel[0]) if sel else ""
+        if not cle:
+            self.statut("sélectionne d'abord une ligne de la fiche", False)
+            return
+        valeur = self.con_valeur.get().strip()
+        try:
+            CONS.corriger(cle, valeur, source="operateur (application PC)")
+        except ValueError as exc:
+            self.statut(str(exc), False)
+            return
+        self.statut(f"ligne « {cle} » corrigée par l'opérateur ; correction propagée dans la mémoire d'identité", True)
+        self.rafraichir()
+
+    def _ui_con_hypothese(self):
+        sel = self.con_tree.selection()
+        cle = self.con_cle_var.get().strip() or (str(sel[0]) if sel else "")
+        valeur = self.con_valeur.get().strip()
+        observation = self.con_obs.get().strip()
+        if not cle or not valeur or not observation:
+            self.statut("sélectionne un champ, écris la valeur observée et l'observation", False)
+            return
+        try:
+            res = CONS.ajouter_hypothese(cle, valeur, observation)
+        except ValueError as exc:
+            self.statut(str(exc), False)
+            return
+        self.statut(f"hypothèse {res['hypothese']['id']} ajoutée — marquée HYPOTHÈSE, jamais un fait avant confirmation", True)
+        self.rafraichir()
+
+    def _ui_con_confirmer(self):
+        sel = self.con_hyp_tree.selection()
+        if not sel:
+            self.statut("sélectionne d'abord une hypothèse en cours", False)
+            return
+        hyp_id = str(sel[0])
+        try:
+            CONS.confirmer_hypothese(hyp_id)
+        except ValueError as exc:
+            self.statut(str(exc), False)
+            return
+        self.statut(f"hypothèse {hyp_id} confirmée par l'opérateur : fait confirmé, mémoire mise à jour", True)
+        self.rafraichir()
+
 
 def lancer_fenetre(auto: bool = False) -> int:
     try:
@@ -1993,11 +2173,13 @@ def commande_terminal(choix: str, plan_slug: str | None = None) -> str:
         return texte_parler()
     if choix in ("mouvements", "mouvement", "7"):
         return texte_mouvements()
-    return "choix inconnu : organes | objectifs | fusion | journal | api | parler | mouvements"
+    if choix in ("constructeur", "8"):
+        return texte_constructeur()
+    return "choix inconnu : organes | objectifs | fusion | journal | api | parler | mouvements | constructeur"
 
 
 def terminal(auto: bool = False) -> int:
-    print("NUMENIA S62 — poste de commande (terminal). Tape 1 organes, 2 objectifs, 3 fusion, 4 journal, 5 api, 6 parler, 7 mouvements, q quitter.")
+    print("NUMENIA S64 — poste de commande (terminal). Tape 1 organes, 2 objectifs, 3 fusion, 4 journal, 5 api, 6 parler, 7 mouvements, 8 constructeur, q quitter.")
     while True:
         try:
             choix = input("numenia> ").strip()
@@ -2011,7 +2193,7 @@ def terminal(auto: bool = False) -> int:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Application Numenia S62 : fenêtre PC native (Tkinter) ou terminal.")
+    ap = argparse.ArgumentParser(description="Application Numenia S64 : fenêtre PC native (Tkinter) ou terminal, huit écrans dont CONSTRUCTEUR.")
     ap.add_argument("--pc", action="store_true", help="ouvrir la fenêtre PC native (aucun navigateur ; API locale optionnelle avec jeton)")
     ap.add_argument("--terminal", action="store_true")
     ap.add_argument("--commande", default=None)

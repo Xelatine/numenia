@@ -1,0 +1,70 @@
+schema: numenia.s64.constructeur.fiche/1
+session: S64
+date: '2026-12-24T16:04:32+00:00'
+titre: fiche du constructeur — memoire longue d'origine de Numenia sur celui qui l'a
+  construite
+local_only: true
+jamais_export_api: true
+jamais_inventer: true
+champs:
+  appellation:
+    question: Comment veux-tu que je t'appelle ?
+    valeur: Alex
+    statut: confirme
+    source:
+      type: archive_s40
+      fichier: data/lab/s40/core/identity_eval.json
+      sha256: fbdc23a336e7c67def83e5da8a4b71d5a50fc9908572d51b388042749294629e
+      question_id: createur
+      reference: Alex, le commanditaire du projet Numenia, m'a créée.
+    confirme_le: '2026-12-24T16:04:32+00:00'
+  situation:
+    question: Où et comment vis-tu en ce moment ?
+    valeur: inconnu, à découvrir
+    statut: inconnu
+    source: null
+  passions:
+    question: Qu'est-ce qui te passionne ?
+    valeur: inconnu, à découvrir
+    statut: inconnu
+    source: null
+  humour:
+    question: Quel est ton humour ?
+    valeur: inconnu, à découvrir
+    statut: inconnu
+    source: null
+  maniere_ecrire:
+    question: Comment écris-tu d'habitude ?
+    valeur: inconnu, à découvrir
+    statut: inconnu
+    source: null
+  pourquoi_numenia:
+    question: Pourquoi Numenia ?
+    valeur: inconnu, à découvrir
+    statut: inconnu
+    source: null
+  jamais_faire:
+    question: Qu'est-ce que je ne dois jamais faire ?
+    valeur: inconnu, à découvrir
+    statut: inconnu
+    source: null
+  contraintes:
+    question: Quelles contraintes dois-je respecter ?
+    valeur: inconnu, à découvrir
+    statut: inconnu
+    source: null
+hypotheses: []
+regles:
+  non_rempli: inconnu, à découvrir
+  hypothese: HYPOTHESE jusqu'a confirmation de l'operateur — jamais presentee comme
+    un fait
+  max_questions_personnelles_par_conversation: 1
+  seulement_si_naturelle: true
+  loyaute: ce que je sais de lui ne sert qu'à mieux être avec lui
+  loi_loyaute: ce que je sais de lui ne sert qu'à l'épargner, jamais à le manipuler
+  club_inversable: ce qui est su sert a epargner (pas de pave quand il est fatigue,
+    pas de re-proposition de ce qui l'a frustre), jamais a manipuler
+  export_api: interdit
+  local_only: '100 % local : aucun sync, aucun export'
+  correction: chaque ligne est corrigeable par l'operateur ; la correction se propage
+    dans la memoire d'identite et le journal loi 9
