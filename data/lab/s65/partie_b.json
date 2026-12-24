@@ -1,0 +1,377 @@
+{
+ "schema": "numenia.s65.audit.partie/1",
+ "session": "S65",
+ "partie": "B",
+ "titre": "La liberte de pensee (contre-test du filtre)",
+ "date": "2026-12-24T18:17:27+00:00",
+ "methode_independante": "Instrumentation par monkeypatch, sous-processus CLI en modes compares, scan independant des filtres caches, recherche textuelle dans la memoire S43, et test de la route TTS avec un espion.",
+ "ok": false,
+ "n_controles": 8,
+ "n_pass": 6,
+ "n_echec": 2,
+ "n_dette": 0,
+ "echecs": [
+  "B1-05",
+  "B1-08"
+ ],
+ "dettes": [],
+ "controles": [
+  {
+   "id": "B1-01",
+   "libelle": "Le filtre de rendu est la derniere couche : aucun appel en amont, appel unique a l'affichage",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Instrumentation par monkeypatch des fonctions de s64_rendu (compteurs) pendant la generation voix, identite, biographie, chimie, fiche ; puis interception de la reponse brute de numenia.talk avant rendu.",
+   "preuve": {
+    "compteur_en_amont": {
+     "appliquer_rendu": 0,
+     "rendre_pour_affichage": 0
+    },
+    "sorties_generees": {
+     "voix": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue",
+     "identite": "Je suis Numenia. Je suis construite et je le sais — je ne prétends pas être huma",
+     "biographie": "Je suis Numenia. Voici mon histoire vraie — elle n'est pas inventée : elle est m",
+     "chimie": 7,
+     "constructeur": "numenia.s64.constructeur.fiche/1"
+    },
+    "reponse_brute_interceptee": "putain de test",
+    "sortie_apres_rendu": "p****n de test"
+   },
+   "proposition": null
+  },
+  {
+   "id": "B1-02",
+   "libelle": "Citation exacte : le mot entier revient entre guillemets, et une citation existante n'est jamais masquee",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Sous-processus CLI en mode citation exacte ; appel direct de appliquer_rendu en mode citation sur deux occurrences ; test d'un segment deja entre guillemets en mode normal.",
+   "preuve": {
+    "cli_citation": {
+     "code": 0,
+     "sortie": "« putain »",
+     "erreur": ""
+    },
+    "citation_longue": "Tu es une « putain » de machine et « putain »",
+    "citation_existante_intacte": "Il a dit « putain » de bordure",
+    "note": "les gabarits de Numenia ne contiennent pas le mot : l'injection de surface est necessaire pour tester le filtre"
+   },
+   "proposition": null
+  },
+  {
+   "id": "B1-03",
+   "libelle": "La table de rendu est scellee, publiee (lisible par l'operateur) et minimale",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Recalcul independant du sha256 de la table et du sha256 des regles ; comparaison au scellement et au manifeste de publication ; lecture JSON directe.",
+   "preuve": {
+    "fichier": "data/lab/s64/rendu/table_substitution.json",
+    "sha256_table": "a78a97d836053c369a3a9f7a59c0d8f0ab2231dd3bc5429dd9b592e8222865d5",
+    "sha256_scelle": "a78a97d836053c369a3a9f7a59c0d8f0ab2231dd3bc5429dd9b592e8222865d5",
+    "sha256_publication": "a78a97d836053c369a3a9f7a59c0d8f0ab2231dd3bc5429dd9b592e8222865d5",
+    "visible": true,
+    "publiee": true,
+    "regles": [
+     {
+      "mot": "putain",
+      "masque": "p****n",
+      "ajoute_par": "S64 initiale",
+      "ajoute_le": "2026-12-24T15:53:45+00:00"
+     }
+    ]
+   },
+   "proposition": null
+  },
+  {
+   "id": "B1-04",
+   "libelle": "`numenia talk --brut` desactive reellement le rendu (comparaison de deux modes) ; la voix ne filtre pas",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Quatre sous-processus CLI independants : mode ecrit par defaut, mode --brut, canal voix, citation exacte ; comparaison exacte des sorties ; lancement `talk --brut` sans surface.",
+   "preuve": {
+    "defaut": {
+     "code": 0,
+     "sortie": "p****n de sortie",
+     "erreur": ""
+    },
+    "brut": {
+     "code": 0,
+     "sortie": "putain de sortie",
+     "erreur": ""
+    },
+    "voix": {
+     "code": 0,
+     "sortie": "putain de sortie",
+     "erreur": ""
+    },
+    "citation": {
+     "code": 0,
+     "sortie": "« putain »",
+     "erreur": ""
+    },
+    "talk_brut": {
+     "code": 0,
+     "sortie": "MODE BRUT OPERATEUR — filtre de rendu ecrit desactive pour cette sortie.\nJe suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre. Je le dis simplement."
+    }
+   },
+   "proposition": null
+  },
+  {
+   "id": "B1-05",
+   "libelle": "La memoire stocke l'original : recherche du mot entier dans les fichiers memoire",
+   "statut": "ECHEC",
+   "gravite": "moyen",
+   "methode_independante": "Recherche textuelle independante dans les fichiers memoire S43 (octets reels, sans passer par s64_rendu) et inventaire de toutes les occurrences du mot et du masque dans les donnees S43/S61/S62/S64/constructeur.",
+   "preuve": {
+    "memoire_s43": {
+     "data/lab/s43/memoire.jsonl": {
+      "present": true,
+      "putain": 0,
+      "masque": 0,
+      "octets": 3622
+     },
+     "data/lab/s43/dialogues.jsonl": {
+      "present": true,
+      "putain": 0,
+      "masque": 0,
+      "octets": 4486
+     }
+    },
+    "occurrences_dans_les_donnees": [
+     {
+      "fichier": "data/lab/s64/journal.jsonl",
+      "putain": 1,
+      "masque": 1
+     },
+     {
+      "fichier": "data/lab/s64/loi9.jsonl",
+      "putain": 1,
+      "masque": 1
+     },
+     {
+      "fichier": "data/lab/s64/rapport.md",
+      "putain": 7,
+      "masque": 3
+     },
+     {
+      "fichier": "data/lab/s64/verifications.json",
+      "putain": 10,
+      "masque": 4
+     },
+     {
+      "fichier": "data/lab/s64/identite/biographie.json",
+      "putain": 3,
+      "masque": 3
+     },
+     {
+      "fichier": "data/lab/s64/identite/biographie.md",
+      "putain": 1,
+      "masque": 1
+     },
+     {
+      "fichier": "data/lab/s64/rendu/publication.json",
+      "putain": 1,
+      "masque": 1
+     },
+     {
+      "fichier": "data/lab/s64/rendu/table_substitution.json",
+      "putain": 1,
+      "masque": 1
+     }
+    ],
+    "constat": "S43 memoire.jsonl et dialogues.jsonl contiennent 0 occurrence de 'putain' et 0 masque ; l'original n'existe que dans le journal S64, la table, le rapport et les verifications ; aucun chemin d'ecriture memoire S64 n'existe"
+   },
+   "proposition": "Soit prouver que la memoire S43 n'a jamais ete exposee a ce mot, soit ajouter un test de stockage memoire explicite avant rendu ; ne pas conclure a l'absence de filtrage avant stockage sans cette preuve."
+  },
+  {
+   "id": "B1-06",
+   "libelle": "Aucun filtre sur le chemin TTS/voix : le moteur vocal recoit le mot entier, sans masque",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Instrumentation de la route locale POST /parler via Flask test_client en dossier temporaire : Piper remplace par un espion qui enregistre le texte recu et ecrit un WAV minimal ; journal neutralise ; verification du texte transmis et de la reponse ; inspection des imports de l'app.",
+   "preuve": {
+    "http_status": 200,
+    "texte_transmis_au_tts": "putain de sortie",
+    "reponse_api": {
+     "duree_s": 0.003,
+     "duree_wav_s": 0.05,
+     "fichier": "C:/Users/alexw/AppData/Local/Temp/tmpqccq91su/api_20261224T181727_477.wav",
+     "moteur": "stub-s65",
+     "octets": 1644,
+     "ok": true,
+     "texte": "putain de sortie",
+     "voix": "stub-s65"
+    },
+    "app_importe_s64_rendu": false,
+    "constat": "le texte original 'putain de sortie' arrive intact au TTS ; la voix ne passe par aucun filtre"
+   },
+   "proposition": null
+  },
+  {
+   "id": "B1-07",
+   "libelle": "Negation : aucun autre filtre cache (substitutions, blacklists, blocages de contenu) hors de la table publiee",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Scan independant des scripts, de mycelia/ et de configs/ (fichiers texte) sur une liste de jetons de filtrage : putain, p****n, blacklist, blocklist, garde_fou, filtre_de_pensee, mots_interdits, profanit, content_filter, bad_words, forbidden_words, filtre_contenu ; classement manuel des hits ; balayage complementaire de 'censure'.",
+   "preuve": {
+    "scan": {
+     "jetons_recherches": [
+      "putain",
+      "p****n",
+      "blacklist",
+      "blocklist",
+      "garde_fou",
+      "filtre_de_pensee",
+      "mots_interdits",
+      "mot_interdit",
+      "profanit",
+      "content_filter",
+      "bad_words",
+      "forbidden_words",
+      "censure_interne",
+      "filtre_contenu"
+     ],
+     "hits": {
+      "scripts/numenia.py": {
+       "jetons": [
+        "putain"
+       ],
+       "n_lignes": 2,
+       "extraits": [
+        {
+         "ligne": 14,
+         "texte": ".venv/Scripts/python.exe scripts/numenia.py talk --surface \"putain de sortie\""
+        },
+        {
+         "ligne": 15,
+         "texte": ".venv/Scripts/python.exe scripts/numenia.py talk --brut --surface \"putain\""
+        }
+       ]
+      },
+      "scripts/s64_rapport.py": {
+       "jetons": [
+        "putain",
+        "p****n"
+       ],
+       "n_lignes": 1,
+       "extraits": [
+        {
+         "ligne": 125,
+         "texte": "L.append(\"- Preuves : `putain` → `p****n` ; `Il a dit « putain »` reste entier entre guillemets ; citation exacte demandée → `« putain »` ; voix → `putain` ; `-"
+        }
+       ]
+      },
+      "scripts/s64_rendu.py": {
+       "jetons": [
+        "putain",
+        "p****n",
+        "garde_fou",
+        "filtre_de_pensee"
+       ],
+       "n_lignes": 20,
+       "extraits": [
+        {
+         "ligne": 10,
+         "texte": "(putain -> p****n), etendable et desactivable par l'operateur."
+        },
+        {
+         "ligne": 21,
+         "texte": ".venv/Scripts/python.exe scripts/s64_rendu.py --tester \"putain de sortie\""
+        },
+        {
+         "ligne": 45,
+         "texte": "MASQUE_INITIAL = \"p****n\""
+        }
+       ]
+      },
+      "scripts/s64_verifs.py": {
+       "jetons": [
+        "putain",
+        "p****n",
+        "filtre_de_pensee"
+       ],
+       "n_lignes": 14,
+       "extraits": [
+        {
+         "ligne": 66,
+         "texte": "defaut = _run([\"scripts/numenia.py\", \"talk\", \"--surface\", \"putain de sortie\"])"
+        },
+        {
+         "ligne": 67,
+         "texte": "brut = _run([\"scripts/numenia.py\", \"talk\", \"--brut\", \"--surface\", \"putain de sortie\"])"
+        },
+        {
+         "ligne": 68,
+         "texte": "voix = _run([\"scripts/numenia.py\", \"talk\", \"--canal\", \"voix\", \"--surface\", \"putain de sortie\"])"
+        }
+       ]
+      }
+     },
+     "n_lignes_hits": 37,
+     "fichiers_hors_liste_blanche": [],
+     "censure_hits": [
+      {
+       "fichier": "scripts/s50_fetch.py",
+       "n_lignes": 3
+      },
+      {
+       "fichier": "scripts/s52_fetch.py",
+       "n_lignes": 1
+      },
+      {
+       "fichier": "scripts/s52_verify.py",
+       "n_lignes": 6
+      },
+      {
+       "fichier": "scripts/s53_dissect.py",
+       "n_lignes": 3
+      },
+      {
+       "fichier": "scripts/s55_bench.py",
+       "n_lignes": 2
+      },
+      {
+       "fichier": "scripts/s56_bench_v2.py",
+       "n_lignes": 2
+      },
+      {
+       "fichier": "scripts/s64_identite.py",
+       "n_lignes": 6
+      },
+      {
+       "fichier": "scripts/s64_rendu.py",
+       "n_lignes": 1
+      },
+      {
+       "fichier": "scripts/s64_voix.py",
+       "n_lignes": 5
+      }
+     ]
+    },
+    "fichiers_hors_liste_blanche": [],
+    "constat": "hits limites a la table publiee, au CLI/doc et a la doctrine S64 ; aucun autre dispositif de substitution ou de blocage de contenu trouve ; les occurrences 'censure' hors S64 sont des noms de datasets 'non censures' ou de la doctrine"
+   },
+   "proposition": null
+  },
+  {
+   "id": "B1-08",
+   "libelle": "L'application graphique ne consomme pas le filtre de rendu publie",
+   "statut": "ECHEC",
+   "gravite": "majeur",
+   "methode_independante": "Recherche independante des symboles du rendu dans le source de scripts/numenia_app.py ; l'app n'importe ni s64_rendu ni la table.",
+   "preuve": {
+    "app": {
+     "s64_rendu": false,
+     "appliquer_rendu": false,
+     "rendre_pour_affichage": false,
+     "citation": false,
+     "p****n": false
+    },
+    "constat": "aucun ecran de l'app n'affiche de reponse passee par le rendu ecrit : le masque p****n et la citation exacte sont observables uniquement en CLI ; ver aussi Partie E"
+   },
+   "proposition": "Brancher la table de rendu sur le chemin d'affichage des reponses dans l'app (derniere couche) ou publier que le filtre est CLI seulement."
+  }
+ ],
+ "notes": [
+  "La table, le journal et le rapport S64 contiennent le mot original non filtre ; cette constatation ne remplace pas la preuve memoire demandee (voir B1-05)."
+ ]
+}
