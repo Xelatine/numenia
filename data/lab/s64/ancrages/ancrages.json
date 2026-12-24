@@ -1,0 +1,69 @@
+{
+ "schema": "numenia.s64.interfaces.ancrages/1",
+ "session": "S64",
+ "titre": "points d'ancrage declares (non actives) — RÉCOMPENSE, URGENCE, NOUVEAUTÉ, LIEN",
+ "ancrages": [
+  {
+   "nom": "RECOMPENSE",
+   "cle": "recompense",
+   "role": "montee de la recompense percue",
+   "declare": true,
+   "active": false,
+   "chimie": "scripts/s64_chimie.py",
+   "interface": "s64_chimie.interface_recompense",
+   "fonction_presente": true,
+   "branche_s63": "absente du depot a la date S64 — interface prete, non activee",
+   "test": "s64_chimie: test d'activation reussi (7/7)"
+  },
+  {
+   "nom": "URGENCE",
+   "cle": "urgence",
+   "role": "montee de la priorite d'action",
+   "declare": true,
+   "active": false,
+   "chimie": "scripts/s64_chimie.py",
+   "interface": "s64_chimie.interface_urgence",
+   "fonction_presente": true,
+   "branche_s63": "absente du depot a la date S64 — interface prete, non activee",
+   "test": "s64_chimie: test d'activation reussi (7/7)"
+  },
+  {
+   "nom": "NOUVEAUTE",
+   "cle": "nouveaute",
+   "role": "montee de la curiosite d'exploration",
+   "declare": true,
+   "active": false,
+   "chimie": "scripts/s64_chimie.py",
+   "interface": "s64_chimie.interface_nouveaute",
+   "fonction_presente": true,
+   "branche_s63": "absente du depot a la date S64 — interface prete, non activee",
+   "test": "s64_chimie: test d'activation reussi (7/7)"
+  },
+  {
+   "nom": "LIEN",
+   "cle": "lien",
+   "role": "montee du lien avec l'interlocuteur",
+   "declare": true,
+   "active": false,
+   "chimie": "scripts/s64_chimie.py",
+   "interface": "s64_chimie.interface_lien",
+   "fonction_presente": true,
+   "branche_s63": "absente du depot a la date S64 — interface prete, non activee",
+   "test": "s64_chimie: test d'activation reussi (7/7)"
+  }
+ ],
+ "n_ancrages": 4,
+ "tous_declares": true,
+ "tous_non_actives": true,
+ "tous_branches_chimie": true,
+ "s63_absente": true,
+ "note_honnete": "S63 est absente du depot (aucun data/lab/s63, scripts/s63*, configs/s63) : les ancrages sont declares et branches sur la chimie minimale S64 (s64_chimie), non actives comme entrees externes ; aucun branchement S63 n'est invente.",
+ "loi9": {
+  "code": 20,
+  "session": "S64",
+  "label": "mesure S64 etiquetee : S64-interfaces-ancrages",
+  "origine": "S64"
+ },
+ "etiquette": "S64-interfaces-ancrages",
+ "date": "2026-12-24T16:04:49+00:00"
+}
