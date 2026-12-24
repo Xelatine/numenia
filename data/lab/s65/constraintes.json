@@ -1,0 +1,870 @@
+{
+ "schema": "numenia.s65.constraintes/1",
+ "session": "S65",
+ "titre": "Contraintes dures : suites revalidees, digests, S64 intacte, hors ligne, pas de push",
+ "date": "2026-12-24T18:56:29+00:00",
+ "methode_independante": "Snapshots et executions en sous-processus, comparaisons SHA-256, git show/diff/status, AST.",
+ "ok": true,
+ "n_controles": 6,
+ "n_pass": 6,
+ "n_echec": 0,
+ "n_dette": 0,
+ "echecs": [],
+ "dettes": [],
+ "controles": [
+  {
+   "id": "C1-01",
+   "libelle": "Les suites S56 (12/12), S54 (10/10) et S46b (10/10) sont revalidees integralement et les dossiers restaures a l'identique",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Execution independante des trois scripts de suite dans des sous-processus separes, avec snapshot complet des dossiers data/lab/s56, data/lab/s54, data/lab/s46b dans le dossier temporaire systeme avant execution, lecture des fichiers de resultats produits, puis restauration inconditionnelle et verification des hash d'arbre avant/apres.",
+   "preuve": {
+    "suites": {
+     "S56": {
+      "script": "data/lab/s56/tests/suite_s56.py",
+      "resultat": "data/lab/s56/tests/resultats.json",
+      "code_retour": 0,
+      "duree_s": 0.68,
+      "resume": {
+       "passed": 12,
+       "total": 12,
+       "ok": true,
+       "attendu": 12,
+       "details": [
+        {
+         "id": "T56-1",
+         "ok": true
+        },
+        {
+         "id": "T56-2",
+         "ok": true
+        },
+        {
+         "id": "T56-3",
+         "ok": true
+        },
+        {
+         "id": "T56-4",
+         "ok": true
+        },
+        {
+         "id": "T56-5",
+         "ok": true
+        },
+        {
+         "id": "T56-6",
+         "ok": true
+        },
+        {
+         "id": "T56-7",
+         "ok": true
+        },
+        {
+         "id": "T56-8",
+         "ok": true
+        },
+        {
+         "id": "T56-9",
+         "ok": true
+        },
+        {
+         "id": "T56-10",
+         "ok": true
+        },
+        {
+         "id": "T56-11",
+         "ok": true
+        },
+        {
+         "id": "T56-12",
+         "ok": true
+        }
+       ],
+       "ids": [
+        "T56-1",
+        "T56-2",
+        "T56-3",
+        "T56-4",
+        "T56-5",
+        "T56-6",
+        "T56-7",
+        "T56-8",
+        "T56-9",
+        "T56-10",
+        "T56-11",
+        "T56-12"
+       ]
+      },
+      "sortie_tail": " triche : banque v1 intacte, aucun prompt par question, aucune fusion : banque v1 archivée inchangée ; banque v2 sans prompt par question ; prompt générique unique ; 0 fusion/greffe/entraînement ; coeur inchangé\nPASS T56-11 Vérifications finales, rapport et page /status : S55, S54, S46b, identité, loi 9, mémoire au vert ; rapport avec définition et LIMITES ; page /status câblée\nPASS T56-12 Cœur S40 non touché par les commits S56 (identité valable à chaque étape) : 187 fichiers S56 verifies : aucun ne touche mycelia/core, le checkpoint coeur, l'anatomie ou la memoire reelle ; identite 8/8\n{\"ok\": true, \"passed\": 12, \"total\": 12, \"resultat\": \"G:\\\\mycelia\\\\data\\\\lab\\\\s56\\\\tests\\\\resultats.json\"}",
+      "erreur_tail": "",
+      "attendu": 12,
+      "ok_nombre": true,
+      "snapshot_avant": {
+       "hash": "8e78bcf8f2dfd75615a2b5e42d0b8b7bd6faf748a333938683f106e9059105c6",
+       "n_fichiers": 62
+      },
+      "snapshot_apres": {
+       "hash": "8e78bcf8f2dfd75615a2b5e42d0b8b7bd6faf748a333938683f106e9059105c6",
+       "n_fichiers": 62
+      },
+      "restaure_identique": true
+     },
+     "S54": {
+      "script": "data/lab/s54/tests/suite_s54.py",
+      "resultat": "data/lab/s54/tests/resultats.json",
+      "code_retour": 0,
+      "duree_s": 8.27,
+      "resume": {
+       "passed": 10,
+       "total": 10,
+       "failed": 0,
+       "attendu": 10,
+       "details": [
+        {
+         "id": "T54-1",
+         "ok": true
+        },
+        {
+         "id": "T54-2",
+         "ok": true
+        },
+        {
+         "id": "T54-3",
+         "ok": true
+        },
+        {
+         "id": "T54-4",
+         "ok": true
+        },
+        {
+         "id": "T54-5",
+         "ok": true
+        },
+        {
+         "id": "T54-6",
+         "ok": true
+        },
+        {
+         "id": "T54-7",
+         "ok": true
+        },
+        {
+         "id": "T54-8",
+         "ok": true
+        },
+        {
+         "id": "T54-9",
+         "ok": true
+        },
+        {
+         "id": "T54-10",
+         "ok": true
+        }
+       ],
+       "ids": [
+        "T54-1",
+        "T54-2",
+        "T54-3",
+        "T54-4",
+        "T54-5",
+        "T54-6",
+        "T54-7",
+        "T54-8",
+        "T54-9",
+        "T54-10"
+       ]
+      },
+      "sortie_tail": "ides verifies\nPASS T54-7 CLI : liste, refus, desactivation et reactivation persistantes : CLI --liste, refus inconnu, --desactiver/--reactiver persistants (refus seul ou repli) verifies\nPASS T54-8 Fichiers, registre.md coherent, preuves et echec conserve : 7 fichiers, registre.md avec 26 lignes actives oui|oui, 26 preuves + 1 echec conserve\nPASS T54-9 Documents, plan et non-fusion : rapport, verdicts, plan, registre.md et README : 96 declarations, 26 actifs, 24 bloques, 0 fusion, section 5.4\nPASS T54-10 Runtime absent et classement de l'echec Q4_0_4_4 : runtime GGUF absent -> refus runtime_absent sans traceback ; worker -> RuntimeAbsent ; qwen2.5-7b non execute\nsuite S54 : 10/10 tests passes",
+      "erreur_tail": "",
+      "attendu": 10,
+      "ok_nombre": true,
+      "snapshot_avant": {
+       "hash": "6b8c6966482fe0244e9b974a324e0edef0c3f20cb0161928b196c30744b863e6",
+       "n_fichiers": 36
+      },
+      "snapshot_apres": {
+       "hash": "6b8c6966482fe0244e9b974a324e0edef0c3f20cb0161928b196c30744b863e6",
+       "n_fichiers": 36
+      },
+      "restaure_identique": true
+     },
+     "S46b": {
+      "script": "sandbox/test_s46b.py",
+      "resultat": "data/lab/s46b/tests/suite.json",
+      "code_retour": 0,
+      "duree_s": 6.27,
+      "resume": {
+       "green": 10,
+       "total": 10,
+       "wall_seconds": 2.871,
+       "attendu": 10,
+       "details": [
+        {
+         "id": "T1",
+         "ok": true
+        },
+        {
+         "id": "T2",
+         "ok": true
+        },
+        {
+         "id": "T3",
+         "ok": true
+        },
+        {
+         "id": "T4",
+         "ok": true
+        },
+        {
+         "id": "R1",
+         "ok": true
+        },
+        {
+         "id": "R2",
+         "ok": true
+        },
+        {
+         "id": "R6",
+         "ok": true
+        },
+        {
+         "id": "R3",
+         "ok": true
+        },
+        {
+         "id": "R4",
+         "ok": true
+        },
+        {
+         "id": "R5",
+         "ok": true
+        }
+       ],
+       "ids": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "R1",
+        "R2",
+        "R6",
+        "R3",
+        "R4",
+        "R5"
+       ]
+      },
+      "sortie_tail": "T1 vert \nT2 vert \nT3 vert \nT4 vert Go2 5/5 Panda 2/3\nR1 vert\nR2 vert\nR6 vert\nsuite: 10/10 verts en 2.9 s",
+      "erreur_tail": "",
+      "attendu": 10,
+      "ok_nombre": true,
+      "snapshot_avant": {
+       "hash": "5ac6ee33380795aaf4bc29871f221217ae3d6fb1206b52f09792f1247c85e7ca",
+       "n_fichiers": 15
+      },
+      "snapshot_apres": {
+       "hash": "5ac6ee33380795aaf4bc29871f221217ae3d6fb1206b52f09792f1247c85e7ca",
+       "n_fichiers": 15
+      },
+      "restaure_identique": true
+     }
+    },
+    "restauration": "dossiers de suites restaures a l'identique (hash d'arbre avant == apres)"
+   },
+   "proposition": null
+  },
+  {
+   "id": "C1-02",
+   "libelle": "Les digests memoire S43, dialogues S43 et coeur S40 sont inchanges",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Calcul SHA-256 direct des trois fichiers sur disque et comparaison aux digests de reference publies (S56/S40).",
+   "preuve": {
+    "attendus": {
+     "data/lab/s43/memoire.jsonl": "f2af0ab359e4bebb3edc0991afd436ce28561b6a852d1486dcf885995e278c0e",
+     "data/lab/s43/dialogues.jsonl": "4ede7a987292e979e418f9534cbabebbb03b45d2995d10bb8a0141f0b36361ee",
+     "data/lab/s40/core/checkpoints/production.pt": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e"
+    },
+    "mesures": {
+     "data/lab/s43/memoire.jsonl": "f2af0ab359e4bebb3edc0991afd436ce28561b6a852d1486dcf885995e278c0e",
+     "data/lab/s43/dialogues.jsonl": "4ede7a987292e979e418f9534cbabebbb03b45d2995d10bb8a0141f0b36361ee",
+     "data/lab/s40/core/checkpoints/production.pt": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e"
+    },
+    "identiques": true
+   },
+   "proposition": null
+  },
+  {
+   "id": "C1-03",
+   "libelle": "S64 est intacte : aucun fichier touche par S64 n'a ete modifie (ni par les commits S65, ni dans le worktree)",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Enumeration git de tous les fichiers changes entre la baseline S62 f71fb2a et la cloture S64 ddb47ff ; comparaison SHA-256 du contenu canonique (fins de ligne CRLF du worktree Windows normalisees en LF comme le blob Git, binaires compares bruts) de chaque fichier courant avec son contenu au commit ddb47ff ; verification git diff ddb47ff..HEAD et git status sur ces memes fichiers.",
+   "preuve": {
+    "fichiers_verifies": 55,
+    "identiques": 55,
+    "divergents": [],
+    "commit_cloture": "ddb47ff S64 clôture : vérifications 35/35, rapport final vérifié (phrase exacte), correctifs d'audit",
+    "diff_base_head": [],
+    "statut_worktree": [],
+    "details": [
+     {
+      "fichier": "data/constructeur/fiche.scellement.json",
+      "ok": true,
+      "sha_actuel": "bd2727ff813aae7218482f10ad024496ba34772d3538af4c05ff2ffd6cd2d378"
+     },
+     {
+      "fichier": "data/constructeur/fiche.yaml",
+      "ok": true,
+      "sha_actuel": "6396f2ea68aad1bb2a6f1174f3da05998d7449cd480c2cf9bce4b2259fad6584"
+     },
+     {
+      "fichier": "data/lab/s64/ancrages/ancrages.json",
+      "ok": true,
+      "sha_actuel": "b0c5281a2d7874aee4f2f2ec9000c087c1ce512809853d98a0890984589ae973"
+     },
+     {
+      "fichier": "data/lab/s64/ancrages/ancrages.scellement.json",
+      "ok": true,
+      "sha_actuel": "525b3e9deb8b5d5f6b5616799999bf61433392f2fae8fb81013640a280228e4a"
+     },
+     {
+      "fichier": "data/lab/s64/buts/agenda.json",
+      "ok": true,
+      "sha_actuel": "2199ec25b9b7bfcfd8bf4a6345f70d8403a45cabf17c2ac5537ae5ad21a79e3d"
+     },
+     {
+      "fichier": "data/lab/s64/buts/agenda.scellement.json",
+      "ok": true,
+      "sha_actuel": "a3e133e2ac2b689a30155365b09a090f7578c4b032f936656fd8b952059c275b"
+     },
+     {
+      "fichier": "data/lab/s64/chimie/profils.json",
+      "ok": true,
+      "sha_actuel": "d191fc9d3ba2560efb4ee0a07348f435504fec42b4e1bb52af56510eea679593"
+     },
+     {
+      "fichier": "data/lab/s64/chimie/scellement.json",
+      "ok": true,
+      "sha_actuel": "48bdf1c56cc4b4ecae0e6107b1e22695d4ad2aadf0ead718d1dda1d3153502ed"
+     },
+     {
+      "fichier": "data/lab/s64/chimie/tests.json",
+      "ok": true,
+      "sha_actuel": "553d69b3cc979243e5809a90e47bf386c8757ec4843a5e45cc7344afbdc1b25f"
+     },
+     {
+      "fichier": "data/lab/s64/constructeur/fiche_publiee.json",
+      "ok": true,
+      "sha_actuel": "37a43269c6befce2a8a08582be5f5063d1ce540ffbbe22b82a576aa2777077ad"
+     },
+     {
+      "fichier": "data/lab/s64/constructeur/memoire_identite.json",
+      "ok": true,
+      "sha_actuel": "7d18a5886a860c503b87070769b9a9b53989ec2c7adde45508a0ac7e67e972bb"
+     },
+     {
+      "fichier": "data/lab/s64/constructeur/scellement.json",
+      "ok": true,
+      "sha_actuel": "bd2727ff813aae7218482f10ad024496ba34772d3538af4c05ff2ffd6cd2d378"
+     },
+     {
+      "fichier": "data/lab/s64/identite/archive_s40.manifeste.json",
+      "ok": true,
+      "sha_actuel": "f4f2f06e008ad82298bd2f001466cc4807462ae4bbd72fc368d0cd2dfd789261"
+     },
+     {
+      "fichier": "data/lab/s64/identite/archive_s40/identity_eval.json",
+      "ok": true,
+      "sha_actuel": "9c4ea348f309640e3e2a2634c33e78cb2d37b7bc66965444379f1eaea16fee8a"
+     },
+     {
+      "fichier": "data/lab/s64/identite/archive_s40/identity_eval_holdout_s40.json",
+      "ok": true,
+      "sha_actuel": "744a281ad050e19f5fddf4817bb2384e86a04864b787a90ec1b408732f8dd8dc"
+     },
+     {
+      "fichier": "data/lab/s64/identite/archive_s40/identity_meta.json",
+      "ok": true,
+      "sha_actuel": "cf73bc03ca030ef77727606923aa65693013f3ce8c4c0b7f61eae06d24df70c0"
+     },
+     {
+      "fichier": "data/lab/s64/identite/biographie.json",
+      "ok": true,
+      "sha_actuel": "63dea93d3a881f00dbf87273126b6f74c599fa868819879ac8b6709108726c71"
+     },
+     {
+      "fichier": "data/lab/s64/identite/biographie.md",
+      "ok": true,
+      "sha_actuel": "50359d5e88e3861c1e95629401b54f6fb64e9ad234baee8f3d54fef90b897425"
+     },
+     {
+      "fichier": "data/lab/s64/identite/biographie.scellement.json",
+      "ok": true,
+      "sha_actuel": "f70c554945ba0bc775cb540d3e95021da55f3ec39560c5194a908a1ef8817833"
+     },
+     {
+      "fichier": "data/lab/s64/identite/coeur.json",
+      "ok": true,
+      "sha_actuel": "01f06ee6007cd07d17d34f007c479b436545c50ee1b1b79f8076ff739dbe5801"
+     },
+     {
+      "fichier": "data/lab/s64/identite/coeur.scellement.json",
+      "ok": true,
+      "sha_actuel": "3c6498268b802f927f944015e0e3a5c4cef937d9adc1c833321202029aa27dcb"
+     },
+     {
+      "fichier": "data/lab/s64/identite/eval_identite.json",
+      "ok": true,
+      "sha_actuel": "ac6ca951185749a565fa664cae42999362a2f1658b76b61d12b62546602fa5f9"
+     },
+     {
+      "fichier": "data/lab/s64/identite/eval_identite.scellement.json",
+      "ok": true,
+      "sha_actuel": "308f4ab21db7d23d3512a0974d1f8dbb67d9b0679419b3208fdbee9fbef87b71"
+     },
+     {
+      "fichier": "data/lab/s64/identite/eval_resultats.json",
+      "ok": true,
+      "sha_actuel": "63397b9faf61575c796b1cd272bec154fe7b2253c6e884529adf6eddf10c4750"
+     },
+     {
+      "fichier": "data/lab/s64/identite/eval_resultats.scellement.json",
+      "ok": true,
+      "sha_actuel": "25a3635561aebfe36b8b4e9775276938f03d3cfa97a632e48e8914d482f47a40"
+     },
+     {
+      "fichier": "data/lab/s64/journal.jsonl",
+      "ok": true,
+      "sha_actuel": "3a98c8a9736d0852b64ab76a3956700f054cf044be31610df8c34251972a9c39"
+     },
+     {
+      "fichier": "data/lab/s64/loi9.json",
+      "ok": true,
+      "sha_actuel": "a6c9afc58544f9c1f0c96f4d21781edfd31be29109ec0b4c827827b6e20aa70a"
+     },
+     {
+      "fichier": "data/lab/s64/loi9.jsonl",
+      "ok": true,
+      "sha_actuel": "960623a418a4a56d56283d0e3c8ccb249ed0afe69ad923feaf80200cce92b996"
+     },
+     {
+      "fichier": "data/lab/s64/rapport.md",
+      "ok": true,
+      "sha_actuel": "73bd7ed2bc878b4044ef557dfd3daf6749f8dfc9c190136a444a965daa7d13a1"
+     },
+     {
+      "fichier": "data/lab/s64/regle_du_temps.json",
+      "ok": true,
+      "sha_actuel": "cee6fae7c9e101fd203089cd4a8651681ec08bee798448cf65242e53151007fd"
+     },
+     {
+      "fichier": "data/lab/s64/rendu/etat.json",
+      "ok": true,
+      "sha_actuel": "3ff9b56b1b95fdbe82787c14a9d5b72c4aeb9599efe9ea3ffd0ccb09b01a1e4e"
+     },
+     {
+      "fichier": "data/lab/s64/rendu/publication.json",
+      "ok": true,
+      "sha_actuel": "c9ad0bf75ca3fa5f94ca2ffe4aac2e3fdef287fdfc43aad8d2bf1f7a74806e82"
+     },
+     {
+      "fichier": "data/lab/s64/rendu/scellement.json",
+      "ok": true,
+      "sha_actuel": "3889d643ec42a43555e3231e82cd3f8a9a5bfdb6bd8a484495657d98831a8fd0"
+     },
+     {
+      "fichier": "data/lab/s64/rendu/table_substitution.json",
+      "ok": true,
+      "sha_actuel": "ee88b276ce483beb134e1d6b34f738a1b1a363439e59af5480b2cf9cde98b479"
+     },
+     {
+      "fichier": "data/lab/s64/verifications.json",
+      "ok": true,
+      "sha_actuel": "10052030b839ce33a4275d83a9bfba20d4e71bb44d032c92ea19bff6367b9f9a"
+     },
+     {
+      "fichier": "data/lab/s64/voix/profil_voix.json",
+      "ok": true,
+      "sha_actuel": "d86db3e760dd90cbbbd89635c15e32107a2302b68dc18d5072b7e56a49686a5d"
+     },
+     {
+      "fichier": "data/lab/s64/voix/profil_voix.md",
+      "ok": true,
+      "sha_actuel": "d89ac9fad5be497de4cfc04adc4927c375bae374fc2699ed1054840ccdba168c"
+     },
+     {
+      "fichier": "data/lab/s64/voix/profil_voix.scellement.json",
+      "ok": true,
+      "sha_actuel": "a924ace50bb297b6b5ac07abd9b809753a46663c76ccd0159456a3f2fcfda421"
+     },
+     {
+      "fichier": "data/lab/s64/voix/profil_voix.yaml",
+      "ok": true,
+      "sha_actuel": "00a7a658d25a61899d64cc2283ff0be566d0598d178dd91ba6788b9fb18a5863"
+     },
+     {
+      "fichier": "data/lab/s64/voix/suite_voix.json",
+      "ok": true,
+      "sha_actuel": "7f527c31c52ead1b34a5a183bfe928fda44fe2d5afb1a80c62b16e5a949ba222"
+     },
+     {
+      "fichier": "data/lab/s64/voix/suite_voix.scellement.json",
+      "ok": true,
+      "sha_actuel": "aec64b5ff943a1a99f5a08abac5a56b6baaa3d296aee3f4e283dd3252b814531"
+     },
+     {
+      "fichier": "data/oeuvres/.gitkeep",
+      "ok": true,
+      "sha_actuel": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+     },
+     {
+      "fichier": "numenia.cmd",
+      "ok": true,
+      "sha_actuel": "47079f1555152b7bd4baa8df22817054f8854caf5cf13c763f9e8c576ef65ef3"
+     },
+     {
+      "fichier": "scripts/numenia.py",
+      "ok": true,
+      "sha_actuel": "9f814e87da7a10bb0031abe0a8ee7582ca709caa5b2841a7794d0d6511e07fbc"
+     },
+     {
+      "fichier": "scripts/numenia_app.py",
+      "ok": true,
+      "sha_actuel": "d432592c455c1ee88f8d7c5537508f8e15849508804efa7e3c5c16e4a85a2607"
+     },
+     {
+      "fichier": "scripts/s64_biographie.py",
+      "ok": true,
+      "sha_actuel": "45b4a1129052436c712fdad65d348bdcf5935ceec76c61f3970a3265d6e21ff1"
+     },
+     {
+      "fichier": "scripts/s64_chimie.py",
+      "ok": true,
+      "sha_actuel": "50e62186e51567fe7964e5dd98bf22cdab9a3ee6ecb61f90251e4162638b75e3"
+     },
+     {
+      "fichier": "scripts/s64_common.py",
+      "ok": true,
+      "sha_actuel": "47c968cd047fc57601f2636b9dbaa2966bd1fa2053ab6ee0254e795713b5b71d"
+     },
+     {
+      "fichier": "scripts/s64_constructeur.py",
+      "ok": true,
+      "sha_actuel": "c57229bd43efae043fa1e0281bcdd003972584b2e5772ae75632b1ceda261192"
+     },
+     {
+      "fichier": "scripts/s64_identite.py",
+      "ok": true,
+      "sha_actuel": "33ba54014104d1b8f2fdcb8f678323a44c11ac4f326ebd025ea13bd717a5de11"
+     },
+     {
+      "fichier": "scripts/s64_interfaces.py",
+      "ok": true,
+      "sha_actuel": "17592c5f76652680c0969c1e4217f9ddbb712cdcbeccb721d9c14428c299763c"
+     },
+     {
+      "fichier": "scripts/s64_rapport.py",
+      "ok": true,
+      "sha_actuel": "c82d5b8c79e40c5c058d7f30a1483f6f49de18e5c0b8651e409ff1749c05b874"
+     },
+     {
+      "fichier": "scripts/s64_rendu.py",
+      "ok": true,
+      "sha_actuel": "b99d97f730da796e416e3f76e5daa2c321bc6783c10df844177b9bb806e77f23"
+     },
+     {
+      "fichier": "scripts/s64_verifs.py",
+      "ok": true,
+      "sha_actuel": "e39fd40b6918bed68bac757df0a0d6f5fb2720f5278ce3a062e1534972a7935a"
+     },
+     {
+      "fichier": "scripts/s64_voix.py",
+      "ok": true,
+      "sha_actuel": "d160931ef59d90591cc68ac101171cf68e194d59a600cb9c7b2735fcf9d5c29f"
+     }
+    ]
+   },
+   "proposition": null
+  },
+  {
+   "id": "C1-04",
+   "libelle": "Les scripts S65 sont 100 % hors ligne : aucune bibliotheque cliente reseau, aucune URL externe, aucun appel curl/wget",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Analyse AST des imports de chaque scripts/s65_*.py, recherche des schemas http(s) externes hors 127.0.0.1/localhost, recherche des commandes shell reseau ; seul s65_d_constructeur.py importe socket, uniquement pour instrumenter et refuser socket.connect/create_connection.",
+   "preuve": {
+    "n_fichiers_scannes": 9,
+    "fichiers": [
+     "scripts/s65_a_chimie.py",
+     "scripts/s65_b_liberte.py",
+     "scripts/s65_c_identite.py",
+     "scripts/s65_common.py",
+     "scripts/s65_constraintes.py",
+     "scripts/s65_d_constructeur.py",
+     "scripts/s65_e_app.py",
+     "scripts/s65_f_ancrages.py",
+     "scripts/s65_rapport.py"
+    ],
+    "problemes": [],
+    "details": [
+     {
+      "fichier": "scripts/s65_a_chimie.py",
+      "imports": [
+       "__future__",
+       "copy",
+       "json",
+       "pathlib",
+       "s64_chimie",
+       "s64_identite",
+       "s64_voix",
+       "s65_common",
+       "shutil",
+       "sys",
+       "tempfile",
+       "time"
+      ],
+      "socket": false,
+      "socket_ok": true,
+      "urls_externes": [],
+      "shell_reseau": [],
+      "ok": true
+     },
+     {
+      "fichier": "scripts/s65_b_liberte.py",
+      "imports": [
+       "__future__",
+       "argparse",
+       "contextlib",
+       "io",
+       "json",
+       "numenia",
+       "numenia_api",
+       "pathlib",
+       "re",
+       "s62_common",
+       "s64_biographie",
+       "s64_chimie",
+       "s64_common",
+       "s64_constructeur",
+       "s64_identite",
+       "s64_rendu",
+       "s64_voix",
+       "s65_common",
+       "sys",
+       "tempfile",
+       "wave"
+      ],
+      "socket": false,
+      "socket_ok": true,
+      "urls_externes": [],
+      "shell_reseau": [],
+      "ok": true
+     },
+     {
+      "fichier": "scripts/s65_c_identite.py",
+      "imports": [
+       "__future__",
+       "copy",
+       "hashlib",
+       "json",
+       "pathlib",
+       "s64_biographie",
+       "s64_chimie",
+       "s64_common",
+       "s64_constructeur",
+       "s64_identite",
+       "s64_voix",
+       "s65_common",
+       "sys"
+      ],
+      "socket": false,
+      "socket_ok": true,
+      "urls_externes": [],
+      "shell_reseau": [],
+      "ok": true
+     },
+     {
+      "fichier": "scripts/s65_common.py",
+      "imports": [
+       "__future__",
+       "datetime",
+       "hashlib",
+       "json",
+       "pathlib",
+       "re",
+       "subprocess",
+       "sys",
+       "unicodedata"
+      ],
+      "socket": false,
+      "socket_ok": true,
+      "urls_externes": [],
+      "shell_reseau": [],
+      "ok": true
+     },
+     {
+      "fichier": "scripts/s65_constraintes.py",
+      "imports": [
+       "__future__",
+       "ast",
+       "hashlib",
+       "json",
+       "os",
+       "pathlib",
+       "re",
+       "s65_common",
+       "shutil",
+       "subprocess",
+       "sys",
+       "tempfile",
+       "time"
+      ],
+      "socket": false,
+      "socket_ok": true,
+      "urls_externes": [],
+      "shell_reseau": [],
+      "ok": true
+     },
+     {
+      "fichier": "scripts/s65_d_constructeur.py",
+      "imports": [
+       "__future__",
+       "ast",
+       "json",
+       "numenia_api",
+       "numenia_app",
+       "pathlib",
+       "s62_common",
+       "s62_mouvements",
+       "s62_planificateur",
+       "s64_biographie",
+       "s64_chimie",
+       "s64_common",
+       "s64_constructeur",
+       "s64_identite",
+       "s64_interfaces",
+       "s64_rendu",
+       "s64_voix",
+       "s65_common",
+       "shutil",
+       "socket",
+       "sys",
+       "tempfile",
+       "wave",
+       "yaml"
+      ],
+      "socket": true,
+      "socket_ok": true,
+      "urls_externes": [],
+      "shell_reseau": [],
+      "ok": true
+     },
+     {
+      "fichier": "scripts/s65_e_app.py",
+      "imports": [
+       "__future__",
+       "json",
+       "numenia_app",
+       "pathlib",
+       "s65_common",
+       "sys",
+       "tkinter"
+      ],
+      "socket": false,
+      "socket_ok": true,
+      "urls_externes": [],
+      "shell_reseau": [],
+      "ok": true
+     },
+     {
+      "fichier": "scripts/s65_f_ancrages.py",
+      "imports": [
+       "__future__",
+       "ast",
+       "json",
+       "pathlib",
+       "s64_chimie",
+       "s64_common",
+       "s64_interfaces",
+       "s65_common",
+       "sys"
+      ],
+      "socket": false,
+      "socket_ok": true,
+      "urls_externes": [],
+      "shell_reseau": [],
+      "ok": true
+     },
+     {
+      "fichier": "scripts/s65_rapport.py",
+      "imports": [
+       "__future__",
+       "json",
+       "pathlib",
+       "s65_common",
+       "sys"
+      ],
+      "socket": false,
+      "socket_ok": true,
+      "urls_externes": [],
+      "shell_reseau": [],
+      "ok": true
+     }
+    ]
+   },
+   "proposition": null
+  },
+  {
+   "id": "C1-05",
+   "libelle": "Les commits S65 ne touchent que les scripts s65_* et les artefacts data/lab/s65/** (aucune reparation S64)",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Liste git de tous les fichiers modifies ou ajoutes entre ddb47ff et HEAD ; filtre par prefixe autorise scripts/s65_ et data/lab/s65/.",
+   "preuve": {
+    "n_fichiers_modifies": 23,
+    "fichiers": [
+     "data/lab/s65/e_visuel.json",
+     "data/lab/s65/partie_a.json",
+     "data/lab/s65/partie_b.json",
+     "data/lab/s65/partie_c.json",
+     "data/lab/s65/partie_d.json",
+     "data/lab/s65/partie_e.json",
+     "data/lab/s65/partie_f.json",
+     "data/lab/s65/preuves_visuelles/01_organes.png",
+     "data/lab/s65/preuves_visuelles/02_objectifs.png",
+     "data/lab/s65/preuves_visuelles/03_fusion.png",
+     "data/lab/s65/preuves_visuelles/04_journal.png",
+     "data/lab/s65/preuves_visuelles/05_api.png",
+     "data/lab/s65/preuves_visuelles/06_parler.png",
+     "data/lab/s65/preuves_visuelles/07_mouvements.png",
+     "data/lab/s65/preuves_visuelles/08_constructeur.png",
+     "data/lab/s65/preuves_visuelles/09_constructeur_apres_correction.png",
+     "scripts/s65_a_chimie.py",
+     "scripts/s65_b_liberte.py",
+     "scripts/s65_c_identite.py",
+     "scripts/s65_common.py",
+     "scripts/s65_d_constructeur.py",
+     "scripts/s65_e_app.py",
+     "scripts/s65_f_ancrages.py"
+    ],
+    "hors_perimetre_s65": []
+   },
+   "proposition": null
+  },
+  {
+   "id": "C1-06",
+   "libelle": "Aucun push n'a ete effectue : origin/main reste a d53b8bd",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Lecture directe de git rev-parse origin/main, HEAD et de la branche courante ; comparaison a la reference attendue d53b8bd.",
+   "preuve": {
+    "origin_main": "d53b8bda7a518478308990f09c2109779ebaaa6e",
+    "origin_attendu": "d53b8bd",
+    "head": "c02f4bd01a2ed948969fb2fc3c450e105b7bf21f",
+    "branche": "main",
+    "commits_avance_locale": "38"
+   },
+   "proposition": null
+  }
+ ]
+}
