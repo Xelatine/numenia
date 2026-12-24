@@ -107,7 +107,7 @@ def executer() -> dict:
 
     # ---- E1-01 : fenetre reelle + 8 ecrans existants inspectes ----
     Ctl.append(S.controle(
-        "E1-01", "La vraie fenetre de l'app (mode fenetre, pas headless) a ete lancee et ses 8 ecrans existants inspectes visuellement un par un",
+        "E1-01", "La vraie fenetre de l'app (mode fenetre, pas headless) a ete lancee et ses 8 ecrans existants inspectes visuellement un par un (captures ; les clics sont traites en E1-03/E1-04/E1-06)",
         "PASS" if captures_ok else "ECHEC", "majeure" if not captures_ok else "moyenne",
         "Captures PNG de la fenetre Tk reelle via computer_get_window_state (9 captures, 8 ecrans + etat apres correction), lues par l'agent ; bascule des ecrans par invocation des boutons reels de la barre d'onglets ; inventaire structurel headless en controle croise.",
         {"captures": capture_infos, "ordre_reel": ordre, "titres": titres, "titre_fenetre": root_title,
@@ -169,13 +169,13 @@ def executer() -> dict:
     corr = interact.get("correction_champ", {})
     corr_ok = bool(corr.get("faisable")) and bool(corr.get("effet_visuel"))
     Ctl.append(S.controle(
-        "E1-06", "Corriger un champ dans l'app produit l'effet attendu, constate visuellement, et la correction se propage",
-        "PASS" if corr_ok else "ECHEC", "majeure",
-        "Dans une copie bac a sable isolee (dossier temporaire systeme, original non touche) : fenetre reelle, selection TreeviewSelect de la ligne appellation, saisie de Camille dans le champ VALEUR, invocation du bouton reel « corriger la ligne » ; capture avant/apres ; lecture des fichiers de la copie.",
+        "E1-06", "Dette de methode — correction d'un champ dans l'app : effet observe par harnais sur widgets Tk reels, mais clic souris OS physique non delivre",
+        "DETTE" if corr_ok else "ECHEC", "moyenne",
+        "Dans une copie bac a sable isolee (dossier temporaire systeme, original non touche) : fenetre Tk reelle, selection TreeviewSelect de la ligne appellation, saisie de Camille dans le champ VALEUR, invocation du bouton reel « corriger la ligne » ; capture avant/apres ; lecture des fichiers de la copie. Limite : Windows a refuse l'activation foreground (HWND 0xa0d28), aucun clic souris OS n'a ete delivre.",
         {"interaction_visuelle": corr, "captures": [x["fichier"] for x in capture_infos if x["existe"]],
          "fichiers_bac_a_sable": "data/constructeur/fiche.yaml, data/lab/s64/constructeur/fiche_publiee.json, memoire_identite.json, data/lab/s64/identite/coeur.json, data/lab/s64/journal.jsonl",
-         "constat": "La ligne passe de Alex a Camille, le sha256 de la fiche change, le statut vert confirme la propagation ; le coeur passe a Camille et la memoire enregistre la correction ; l'ancienne valeur Alex reste dans la trace d'audit (echec D2-07) et la colonne Source affiche « — » apres correction."},
-        None,
+         "constat": "L'effet du bouton reel est observe : la ligne passe de Alex a Camille, le sha256 de la fiche change, le statut vert confirme la propagation ; le coeur passe a Camille et la memoire enregistre la correction ; l'ancienne valeur Alex reste dans la trace d'audit (echec D2-07) et la colonne Source affiche « — » apres correction. Le controle reste une DETTE de methode car le clic souris OS demande par la consigne n'a pas pu etre execute (harnais widget uniquement)."},
+        "Refaire la passe visuelle avec un clic souris OS reel quand la fenetre peut etre activee au premier plan (session dediee) ; conserver le resultat du harnais comme preuve intermediaire.",
     ))
 
     # ---- E1-07 : troncatures visuelles / S62 ----

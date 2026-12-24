@@ -103,6 +103,10 @@ def _bloc_controle(c: dict, avec_proposition: bool = False) -> str:
 def generer() -> Path:
     parties = _charge_parties()
     controles = _tous_controles(parties)
+    ids = [c.get("id") for c in controles]
+    doublons = sorted({i for i in ids if ids.count(i) > 1})
+    if doublons:
+        raise ValueError(f"Identifiants de controle dupliques : {doublons}")
     echecs = [c for c in controles if c.get("statut") == "ECHEC"]
     dettes = [c for c in controles if c.get("statut") == "DETTE"]
     passes = [c for c in controles if c.get("statut") == "PASS"]
@@ -172,7 +176,7 @@ def generer() -> Path:
         A(f"- **{p['source']}** — {d.get('titre', '')} · Méthode : {d.get('methode_independante', '—')}")
         for note in d.get("notes", []) or []:
             A(f"  - Note : {note}")
-    A("- **Limite de méthode de la Partie E** : la fenêtre a été lancée et capturée en mode fenêtre réel; Windows a refusé l'activation foreground (verrou sur HWND 0xa0d28) et Tk n'accepte pas le clic/clavier background du pilote. Les actions ont donc été exécutées dans la vraie fenêtre Tk par un harnais local sur les widgets réels (bouton `.invoke()`, sélection Treeview, `<<TreeviewSelect>>`), sans clic souris OS physique. Les 9 captures et le détail sont dans `data/lab/s65/preuves_visuelles/` et `data/lab/s65/e_visuel.json`.")
+    A("- **Limite de méthode de la Partie E** : la fenêtre a été lancée et capturée en mode fenêtre réel; Windows a refusé l'activation foreground (verrou sur HWND 0xa0d28) et Tk n'accepte pas le clic/clavier background du pilote. Les actions ont donc été exécutées dans la vraie fenêtre Tk par un harnais local sur les widgets réels (bouton `.invoke()`, sélection Treeview, `<<TreeviewSelect>>`), sans clic souris OS physique ; le contrôle E1-06 est en DETTE de méthode, pas en PASS. Les 9 captures, le détail et le harnais conservé sont dans `data/lab/s65/preuves_visuelles/`, `data/lab/s65/e_visuel.json` et `data/lab/s65/harnais/`.")
     A("- **Suites et contraintes** : les dossiers `data/lab/s56`, `data/lab/s54`, `data/lab/s46b` ont été copiés dans le dossier temporaire système avant exécution des suites, puis restaurés à l'identique (hash d'arbre avant == après). Les résultats lus sont ceux produits par cette ré-exécution indépendante.")
     A("")
     for p in parties:
@@ -212,11 +216,20 @@ def generer() -> Path:
         for c in reste:
             A(f"- **{c.get('id')}** [{c.get('statut')}] {c.get('libelle')} — {c.get('proposition') or '(à préciser)'}")
         A("")
-    A("### Ordre de priorité recommandé (proposition)")
+    A("### Ordre de priorité recommandé (dérivé des données)")
     A("")
-    A("1. **Majeure — identité, histoire, liberté et app** : corriger les hashes de sources de la biographie et le récit de naissance (C2-01, C2-03) ; brancher réellement le filtre, la citation exacte et le mode brut dans l'app, avec les écrans chimie/état interne et biographie (B1-08, E1-02, E1-03, E1-04, E1-05) ; publier ou retirer les interfaces/axes décoratifs et les profils simultanés silencieux (A1-04, A1-06).")
-    A("2. **Moyenne** : rendre la mémoire vraie (original stocké ou mensonge S43 publié, B1-05) ; brancher l'épargne dans un parcours réel (D2-04) ; compléter le schéma chimie (déclencheur, dynamique, métriques gated/latence/abstention, quarantaine) (A1-02, A1-09) ; corriger les troncatures visuelles et la fiche complète coupée (E1-07, E1-09).")
-    A("3. **Faible** : purger ou justifier l'ancienne valeur après correction (D2-07) ; corriger l'en-tête S62 (E1-08) ; tics de voix non réalisés et voix à gabarits (C3-03, C3-04) ; scellement non signé (A1-12) ; état émotionnel mixte (C1-05).")
+    for rang, (g, titre) in enumerate(ORDRES_GRAVITE, start=1):
+        lot_g = [c for c in non_pass if c["_grav_norm"] == g]
+        if not lot_g:
+            continue
+        ech = [c["id"] for c in lot_g if c["statut"] == "ECHEC"]
+        det = [c["id"] for c in lot_g if c["statut"] == "DETTE"]
+        morceaux = []
+        if ech:
+            morceaux.append("échecs : " + ", ".join(ech))
+        if det:
+            morceaux.append("dettes : " + ", ".join(det))
+        A(f"{rang}. **{titre}** — " + " ; ".join(morceaux) + ".")
     A("")
     A("---")
     A("")

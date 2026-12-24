@@ -3,13 +3,13 @@
  "session": "S65",
  "partie": "E",
  "titre": "L'application PC : verification visuelle reelle en fenetre et controle structurel",
- "date": "2026-12-24T18:49:22+00:00",
+ "date": "2026-12-24T19:11:03+00:00",
  "methode_independante": "Captures de la fenetre reelle lues a l'oeil + harnais local sur widgets Tk reels + inventaire structurel headless des ecrans/boutons/imports.",
  "ok": false,
  "n_controles": 9,
- "n_pass": 2,
+ "n_pass": 1,
  "n_echec": 4,
- "n_dette": 3,
+ "n_dette": 4,
  "echecs": [
   "E1-02",
   "E1-03",
@@ -17,6 +17,7 @@
   "E1-05"
  ],
  "dettes": [
+  "E1-06",
   "E1-07",
   "E1-08",
   "E1-09"
@@ -24,7 +25,7 @@
  "controles": [
   {
    "id": "E1-01",
-   "libelle": "La vraie fenetre de l'app (mode fenetre, pas headless) a ete lancee et ses 8 ecrans existants inspectes visuellement un par un",
+   "libelle": "La vraie fenetre de l'app (mode fenetre, pas headless) a ete lancee et ses 8 ecrans existants inspectes visuellement un par un (captures ; les clics sont traites en E1-03/E1-04/E1-06)",
    "statut": "PASS",
    "gravite": null,
    "methode_independante": "Captures PNG de la fenetre Tk reelle via computer_get_window_state (9 captures, 8 ecrans + etat apres correction), lues par l'agent ; bascule des ecrans par invocation des boutons reels de la barre d'onglets ; inventaire structurel headless en controle croise.",
@@ -399,10 +400,10 @@
   },
   {
    "id": "E1-06",
-   "libelle": "Corriger un champ dans l'app produit l'effet attendu, constate visuellement, et la correction se propage",
-   "statut": "PASS",
-   "gravite": null,
-   "methode_independante": "Dans une copie bac a sable isolee (dossier temporaire systeme, original non touche) : fenetre reelle, selection TreeviewSelect de la ligne appellation, saisie de Camille dans le champ VALEUR, invocation du bouton reel « corriger la ligne » ; capture avant/apres ; lecture des fichiers de la copie.",
+   "libelle": "Dette de methode — correction d'un champ dans l'app : effet observe par harnais sur widgets Tk reels, mais clic souris OS physique non delivre",
+   "statut": "DETTE",
+   "gravite": "moyenne",
+   "methode_independante": "Dans une copie bac a sable isolee (dossier temporaire systeme, original non touche) : fenetre Tk reelle, selection TreeviewSelect de la ligne appellation, saisie de Camille dans le champ VALEUR, invocation du bouton reel « corriger la ligne » ; capture avant/apres ; lecture des fichiers de la copie. Limite : Windows a refuse l'activation foreground (HWND 0xa0d28), aucun clic souris OS n'a ete delivre.",
    "preuve": {
     "interaction_visuelle": {
      "faisable": true,
@@ -421,9 +422,9 @@
      "preuves_visuelles/09_constructeur_apres_correction.png"
     ],
     "fichiers_bac_a_sable": "data/constructeur/fiche.yaml, data/lab/s64/constructeur/fiche_publiee.json, memoire_identite.json, data/lab/s64/identite/coeur.json, data/lab/s64/journal.jsonl",
-    "constat": "La ligne passe de Alex a Camille, le sha256 de la fiche change, le statut vert confirme la propagation ; le coeur passe a Camille et la memoire enregistre la correction ; l'ancienne valeur Alex reste dans la trace d'audit (echec D2-07) et la colonne Source affiche « — » apres correction."
+    "constat": "L'effet du bouton reel est observe : la ligne passe de Alex a Camille, le sha256 de la fiche change, le statut vert confirme la propagation ; le coeur passe a Camille et la memoire enregistre la correction ; l'ancienne valeur Alex reste dans la trace d'audit (echec D2-07) et la colonne Source affiche « — » apres correction. Le controle reste une DETTE de methode car le clic souris OS demande par la consigne n'a pas pu etre execute (harnais widget uniquement)."
    },
-   "proposition": null
+   "proposition": "Refaire la passe visuelle avec un clic souris OS reel quand la fenetre peut etre activee au premier plan (session dediee) ; conserver le resultat du harnais comme preuve intermediaire."
   },
   {
    "id": "E1-07",

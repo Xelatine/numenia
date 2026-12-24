@@ -3,19 +3,20 @@
  "session": "S65",
  "partie": "A",
  "titre": "La chimie minimale (le trou S63 declare)",
- "date": "2026-12-24T18:15:34+00:00",
+ "date": "2026-12-24T19:11:02+00:00",
  "methode_independante": "Contre-tests comportementaux (sorties reelles, interfaces, axes, melanges, transitions), re-execution CLI independante des 7 tests, lecture JSON directe et test de falsification en copie temporaire.",
  "ok": false,
  "n_controles": 12,
- "n_pass": 7,
+ "n_pass": 6,
  "n_echec": 3,
- "n_dette": 2,
+ "n_dette": 3,
  "echecs": [
   "A1-02",
   "A1-04",
   "A1-06"
  ],
  "dettes": [
+  "A1-08",
   "A1-09",
   "A1-12"
  ],
@@ -263,7 +264,7 @@
     "sortie": {
      "schema": "numenia.s64.chimie.tests/1",
      "session": "S64",
-     "date": "2026-12-24T18:15:32+00:00",
+     "date": "2026-12-24T19:11:00+00:00",
      "passed": 7,
      "total": 7,
      "ok": true,
@@ -348,25 +349,25 @@
    "preuve": {
     "n_transitions": 560,
     "erreurs": [],
-    "duree_s": 2.2977,
+    "duree_s": 2.2401,
     "constat": "les profils sont sans etat : aucune derive, aucune mutation ; la vitesse n'est pas un critere de verdict"
    },
    "proposition": null
   },
   {
    "id": "A1-08",
-   "libelle": "Cas non prevu — profil actif + organe en quarantaine",
-   "statut": "PASS",
-   "gravite": null,
-   "methode_independante": "Generation sous profil urgence en presence du registre de quarantaine S62 ; lecture AST/texte du module chimie pour toute reference a la quarantaine.",
+   "libelle": "Dette — cas non prevu « profil actif + organe en quarantaine » non injectable : aucun registre de quarantaine n'existe et la chimie ignore la quarantaine",
+   "statut": "DETTE",
+   "gravite": "moyen",
+   "methode_independante": "Recherche directe d'un registre de quarantaine dans data/lab/s62 ; lecture du module s64_chimie.py pour toute reference a la quarantaine ; generation sous profil urgence en presence des fichiers trouves.",
    "preuve": {
     "registre_quarantaine_present": false,
     "fichiers_quarantaine": [],
     "module_chimie_parle_quarantaine": false,
     "sortie_identique": true,
-    "constat": "la chimie survit (aucune exception) mais ignore totalement la quarantaine : aucun couplage chimie-organes"
+    "constat": "aucun fichier quarantaine* n'existe dans data/lab/s62 : le cas demande n'a pas pu etre injecte reellement ; la generation sous urgence ne leve pas d'exception mais le module chimie ignore totalement la quarantaine (aucun couplage chimie-organes). Le controle n'est donc pas un PASS."
    },
-   "proposition": null
+   "proposition": "Creer un registre de quarantaine de test (ou exposer une entree en quarantaine) et verifier le couplage chimie-organes, ou acter formellement que la chimie n'est pas couplee a la quarantaine."
   },
   {
    "id": "A1-09",

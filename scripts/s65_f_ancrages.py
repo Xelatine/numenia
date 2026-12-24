@@ -80,6 +80,7 @@ def executer() -> dict:
     agenda = S.load_json(IF.AGENDA_PATH, {}) or {}
     scel_ag = S.load_json(IF.AGENDA_SCEL, {}) or {}
     ecrivains = []
+    mentionnants = []
     for base in ("scripts", "mycelia"):
         d = ROOT / base
         if not d.exists():
@@ -88,21 +89,26 @@ def executer() -> dict:
             if p.name.startswith("s65_"):
                 continue
             t = p.read_text(encoding="utf-8", errors="replace")
-            if "agenda" in t.lower() and any(k in t for k in ("write_json", "write_text", "dump", "publier(")):
+            if "agenda" in t.lower():
+                mentionnants.append(S.rel(p))
+            # Ecriture reelle de l'agenda : le fichier manipule le chemin AGENDA_PATH/AGENDA_SCEL
+            # (constantes de s64_interfaces) et contient une operation d'ecriture.
+            if "AGENDA_PATH" in t and any(k in t for k in ("write_json", "write_text", "dump", "publier(")):
                 ecrivains.append(S.rel(p))
     actifs_agenda = [f for f in ecrivains if f in ("scripts/numenia.py", "scripts/numenia_app.py", "scripts/numenia_api.py")]
     agenda_ok = bool(
         agenda.get("existant") is True and agenda.get("vide") is True and agenda.get("buts") == []
         and scel_ag.get("sha256_fichier") == S.sha256_file(IF.AGENDA_PATH)
-        and not actifs_agenda
+        and ecrivains == ["scripts/s64_interfaces.py"] and not actifs_agenda
     )
     Ctl.append(S.controle(
         "F1-02", "L'agenda des buts existe, est vide, scelle, et aucun chemin actif ne peut y ecrire",
         "PASS" if agenda_ok else "ECHEC", "moyen",
-        "Lecture directe de agenda.json et de son scellement ; recherche des fichiers qui mentionnent agenda et contiennent une operation d'ecriture ; verification des surfaces actives talk/app/API.",
+        "Lecture directe de agenda.json et de son scellement ; recherche des scripts qui manipulent les constantes AGENDA_PATH/AGENDA_SCEL avec une operation d'ecriture (les simples lecteurs comme s64_rapport.py sont listes a part) ; verification des surfaces actives talk/app/API.",
         {"agenda": {k: agenda.get(k) for k in ("existant", "vide", "buts", "schema")}, "sha_agenda": S.sha256_file(IF.AGENDA_PATH),
-         "sha_scelle": scel_ag.get("sha256_fichier"), "fichiers_ecrivains": ecrivains, "ecrivains_actifs": actifs_agenda,
-         "constat": "seul s64_interfaces.init_interfaces ecrit l'agenda, et aucun script actif n'importe ni n'appelle s64_interfaces"},
+         "sha_scelle": scel_ag.get("sha256_fichier"), "fichiers_ecrivains": ecrivains, "fichiers_mentionnant_agenda": mentionnants,
+         "ecrivains_actifs": actifs_agenda,
+         "constat": "seul scripts/s64_interfaces.py (via AGENDA_PATH/AGENDA_SCEL) ecrit l'agenda ; s64_rapport.py ne fait que lire agenda.json pour rediger son rapport ; aucun script actif talk/app/API n'importe ni n'appelle s64_interfaces"},
         "Retirer l'acces en ecriture si un chemin actif apparait.",
     ))
 
@@ -127,7 +133,7 @@ def executer() -> dict:
     Ctl.append(S.controle(
         "F1-03", "Les 4 interfaces RECOMPENSE/URGENCE/NOUVEAUTE/LIEN sont declarees, branchees sur la chimie, non activees, sans auto-start cache",
         "PASS" if anc_ok else "ECHEC", "moyen",
-        "Lecture directe des ancrages et de leur scellement ; AST des scripts pour tout appel aux fonctions interface_* et appliquer_stimulus ; verification des surfaces talk/app/API ; test d'import de numenia_app.py sans s64_interfaces.",
+        "Lecture directe des ancrages et de leur scellement ; AST de tous les scripts pour tout appel aux fonctions interface_* et appliquer_stimulus ; recherche d'import de s64_interfaces et d'appels dans les surfaces talk/app/API ; verification que s64_interfaces n'est ni importe ni appele par ces surfaces.",
         {"ancrages": liste, "fichiers_appelants": tests_seuls, "appels": appels, "appels_surfaces_actives": appels_actifs,
          "sha_ancrages": S.sha256_file(IF.ANCRAGES_PATH), "sha_scelle": scel_anc.get("sha256_fichier"),
          "constat": "aucun appel depuis talk/app/API : une activation partielle non demandee est impossible par les surfaces actives ; les seuls appels sont les tests S64"},

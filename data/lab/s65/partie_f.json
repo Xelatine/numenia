@@ -3,7 +3,7 @@
  "session": "S65",
  "partie": "F",
  "titre": "Les ancrages de l'avenir et la verification negative globale",
- "date": "2026-12-24T18:24:03+00:00",
+ "date": "2026-12-24T19:11:05+00:00",
  "methode_independante": "Inspections directes du disque, AST des appels de fonctions, git log des ajouts S64, et releve statique des surfaces actives.",
  "ok": true,
  "n_controles": 4,
@@ -36,7 +36,7 @@
    "libelle": "L'agenda des buts existe, est vide, scelle, et aucun chemin actif ne peut y ecrire",
    "statut": "PASS",
    "gravite": null,
-   "methode_independante": "Lecture directe de agenda.json et de son scellement ; recherche des fichiers qui mentionnent agenda et contiennent une operation d'ecriture ; verification des surfaces actives talk/app/API.",
+   "methode_independante": "Lecture directe de agenda.json et de son scellement ; recherche des scripts qui manipulent les constantes AGENDA_PATH/AGENDA_SCEL avec une operation d'ecriture (les simples lecteurs comme s64_rapport.py sont listes a part) ; verification des surfaces actives talk/app/API.",
    "preuve": {
     "agenda": {
      "existant": true,
@@ -47,11 +47,14 @@
     "sha_agenda": "78f5bf6c58d4e7991d147d7a2707a48719d34da7d9adb10266aab80e8cf1b061",
     "sha_scelle": "78f5bf6c58d4e7991d147d7a2707a48719d34da7d9adb10266aab80e8cf1b061",
     "fichiers_ecrivains": [
+     "scripts/s64_interfaces.py"
+    ],
+    "fichiers_mentionnant_agenda": [
      "scripts/s64_interfaces.py",
      "scripts/s64_rapport.py"
     ],
     "ecrivains_actifs": [],
-    "constat": "seul s64_interfaces.init_interfaces ecrit l'agenda, et aucun script actif n'importe ni n'appelle s64_interfaces"
+    "constat": "seul scripts/s64_interfaces.py (via AGENDA_PATH/AGENDA_SCEL) ecrit l'agenda ; s64_rapport.py ne fait que lire agenda.json pour rediger son rapport ; aucun script actif talk/app/API n'importe ni n'appelle s64_interfaces"
    },
    "proposition": null
   },
@@ -60,7 +63,7 @@
    "libelle": "Les 4 interfaces RECOMPENSE/URGENCE/NOUVEAUTE/LIEN sont declarees, branchees sur la chimie, non activees, sans auto-start cache",
    "statut": "PASS",
    "gravite": null,
-   "methode_independante": "Lecture directe des ancrages et de leur scellement ; AST des scripts pour tout appel aux fonctions interface_* et appliquer_stimulus ; verification des surfaces talk/app/API ; test d'import de numenia_app.py sans s64_interfaces.",
+   "methode_independante": "Lecture directe des ancrages et de leur scellement ; AST de tous les scripts pour tout appel aux fonctions interface_* et appliquer_stimulus ; recherche d'import de s64_interfaces et d'appels dans les surfaces talk/app/API ; verification que s64_interfaces n'est ni importe ni appele par ces surfaces.",
    "preuve": {
     "ancrages": [
      {

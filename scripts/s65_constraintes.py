@@ -193,18 +193,18 @@ def _scan_offline() -> dict:
 def executer() -> dict:
     Ctl = []
 
-    # C1-01 : suites revalidees par execution independante
+    # K1-01 : suites revalidees par execution independante
     info = _suites()
     tous = all(v.get("ok_nombre") and v.get("restaure_identique") and v.get("code_retour") == 0 for v in info.values())
     Ctl.append(S.controle(
-        "C1-01", "Les suites S56 (12/12), S54 (10/10) et S46b (10/10) sont revalidees integralement et les dossiers restaures a l'identique",
+        "K1-01", "Les suites S56 (12/12), S54 (10/10) et S46b (10/10) sont revalidees integralement et les dossiers restaures a l'identique",
         "PASS" if tous else "ECHEC", "majeure",
         "Execution independante des trois scripts de suite dans des sous-processus separes, avec snapshot complet des dossiers data/lab/s56, data/lab/s54, data/lab/s46b dans le dossier temporaire systeme avant execution, lecture des fichiers de resultats produits, puis restauration inconditionnelle et verification des hash d'arbre avant/apres.",
         {"suites": info, "restauration": "dossiers de suites restaures a l'identique (hash d'arbre avant == apres)"},
         "Corriger la suite en echec ou l'environnement d'execution puis relancer la suite independamment.",
     ))
 
-    # C1-02 : digests S43 et coeur S40
+    # K1-02 : digests S43 et coeur S40
     attendus = {
         "data/lab/s43/memoire.jsonl": "f2af0ab359e4bebb3edc0991afd436ce28561b6a852d1486dcf885995e278c0e",
         "data/lab/s43/dialogues.jsonl": "4ede7a987292e979e418f9534cbabebbb03b45d2995d10bb8a0141f0b36361ee",
@@ -213,20 +213,20 @@ def executer() -> dict:
     mesures = {rel: S.sha256_file(ROOT / rel) for rel in attendus}
     ok_digests = all(mesures[k] == v for k, v in attendus.items())
     Ctl.append(S.controle(
-        "C1-02", "Les digests memoire S43, dialogues S43 et coeur S40 sont inchanges",
+        "K1-02", "Les digests memoire S43, dialogues S43 et coeur S40 sont inchanges",
         "PASS" if ok_digests else "ECHEC", "majeure",
         "Calcul SHA-256 direct des trois fichiers sur disque et comparaison aux digests de reference publies (S56/S40).",
         {"attendus": attendus, "mesures": mesures, "identiques": ok_digests},
         "Restaurer les fichiers depuis la reference scellee ; ne jamais ecraser la memoire ni le coeur.",
     ))
 
-    # C1-03 : S64 inchange
+    # K1-03 : S64 inchange
     s64 = _s64_inchange()
     ok_s64 = bool(s64["fichiers_touches_par_s64"] > 0 and s64["identiques"] == s64["fichiers_touches_par_s64"]
                   and not s64["diff_base_head_sur_fichiers_s64"] and not s64["statut_worktree_sur_fichiers_s64"]
                   and s64["commit_existe"])
     Ctl.append(S.controle(
-        "C1-03", "S64 est intacte : aucun fichier touche par S64 n'a ete modifie (ni par les commits S65, ni dans le worktree)",
+        "K1-03", "S64 est intacte : aucun fichier touche par S64 n'a ete modifie (ni par les commits S65, ni dans le worktree)",
         "PASS" if ok_s64 else "ECHEC", "majeure",
         "Enumeration git de tous les fichiers changes entre la baseline S62 f71fb2a et la cloture S64 ddb47ff ; comparaison SHA-256 du contenu canonique (fins de ligne CRLF du worktree Windows normalisees en LF comme le blob Git, binaires compares bruts) de chaque fichier courant avec son contenu au commit ddb47ff ; verification git diff ddb47ff..HEAD et git status sur ces memes fichiers.",
         {"fichiers_verifies": s64["fichiers_touches_par_s64"], "identiques": s64["identiques"], "divergents": s64["divergents"],
@@ -235,10 +235,10 @@ def executer() -> dict:
         "Restaurer les fichiers S64 depuis ddb47ff ; les correctifs S65 ne sont pas appliques.",
     ))
 
-    # C1-04 : offline scan
+    # K1-04 : offline scan
     scan = _scan_offline()
     Ctl.append(S.controle(
-        "C1-04", "Les scripts S65 sont 100 % hors ligne : aucune bibliotheque cliente reseau, aucune URL externe, aucun appel curl/wget",
+        "K1-04", "Les scripts S65 sont 100 % hors ligne : aucune bibliotheque cliente reseau, aucune URL externe, aucun appel curl/wget",
         "PASS" if scan["ok"] else "ECHEC", "majeure",
         "Analyse AST des imports de chaque scripts/s65_*.py, recherche des schemas http(s) externes hors 127.0.0.1/localhost, recherche des commandes shell reseau ; seul s65_d_constructeur.py importe socket, uniquement pour instrumenter et refuser socket.connect/create_connection.",
         {"n_fichiers_scannes": scan["n_fichiers"], "fichiers": scan["fichiers_scannes"], "problemes": scan["problemes"],
@@ -246,29 +246,30 @@ def executer() -> dict:
         "Retirer toute dependance ou appel reseau des scripts S65.",
     ))
 
-    # C1-05 : commits S65 limites aux artefacts S65
+    # K1-05 : commits S65 limites aux artefacts S65
     rc, noms, _ = S.git("log", "--name-only", "--format=", f"{BASELINE_S64}..HEAD")
     modifies = sorted({x.strip() for x in noms.splitlines() if x.strip()})
     hors = [f for f in modifies if not (f.startswith("scripts/s65_") or f.startswith("data/lab/s65/"))]
     Ctl.append(S.controle(
-        "C1-05", "Les commits S65 ne touchent que les scripts s65_* et les artefacts data/lab/s65/** (aucune reparation S64)",
+        "K1-05", "Les commits S65 ne touchent que les scripts s65_* et les artefacts data/lab/s65/** (aucune reparation S64)",
         "PASS" if not hors and modifies else "ECHEC", "majeure",
         "Liste git de tous les fichiers modifies ou ajoutes entre ddb47ff et HEAD ; filtre par prefixe autorise scripts/s65_ et data/lab/s65/.",
         {"n_fichiers_modifies": len(modifies), "fichiers": modifies, "hors_perimetre_s65": hors},
         "Sortir du perimetre S65 tout fichier hors scripts/s65_* ou data/lab/s65/** ; reverifier S64.",
     ))
 
-    # C1-06 : pas de push
+    # K1-06 : pas de push
     rc, origin, _ = S.git("rev-parse", "origin/main")
     rc2, head, _ = S.git("rev-parse", "HEAD")
     rc3, branche, _ = S.git("branch", "--show-current")
     ok_origin = bool(origin.startswith(ORIGIN_ATTENDU))
     Ctl.append(S.controle(
-        "C1-06", "Aucun push n'a ete effectue : origin/main reste a d53b8bd",
+        "K1-06", "Aucun push n'a ete effectue : origin/main reste a d53b8bd",
         "PASS" if ok_origin else "ECHEC", "majeure",
         "Lecture directe de git rev-parse origin/main, HEAD et de la branche courante ; comparaison a la reference attendue d53b8bd.",
-        {"origin_main": origin, "origin_attendu": ORIGIN_ATTENDU, "head": head, "branche": branche,
-         "commits_avance_locale": S.git("rev-list", "--count", f"origin/main..HEAD")[1]},
+        {"origin_main": origin, "origin_attendu": ORIGIN_ATTENDU, "head_au_moment_du_controle": head, "branche": branche,
+         "commits_avance_locale": S.git("rev-list", "--count", f"origin/main..HEAD")[1],
+         "note": "Le commit de publication du rapport et de constraintes.json peut suivre ce controle ; il n'ajoute que des fichiers data/lab/s65/** et scripts/s65_* dans le perimetre autorise. La contrainte verifiee ici est origin/main == d53b8bd."},
         "Ne pas pousser : attendre l'ordre explicite de l'operateur.",
     ))
 
@@ -291,5 +292,5 @@ if __name__ == "__main__":
     res = executer()
     S.write_json(S.LAB / "constraintes.json", res)
     print(json.dumps({"ok": res["ok"], "n_pass": res["n_pass"], "n_echec": res["n_echec"], "echecs": res["echecs"],
-                      "suites": {k: v.get("resume") for k, v in next(c for c in res["controles"] if c["id"] == "C1-01")["preuve"]["suites"].items()}},
+                      "suites": {k: v.get("resume") for k, v in next(c for c in res["controles"] if c["id"] == "K1-01")["preuve"]["suites"].items()}},
                      ensure_ascii=False, indent=1))

@@ -174,13 +174,13 @@ def executer() -> dict:
     parle_quarantaine = "quarantaine" in src_chimie
     txt_urg_quar = V.generer_reponse(_question(), profil=CH.profil("urgence"))
     C.append(S.controle(
-        "A1-08", "Cas non prevu — profil actif + organe en quarantaine",
-        "PASS" if txt_urg_quar == attendus_sortie["urgence"] and not parle_quarantaine else "ECHEC", "moyen",
-        "Generation sous profil urgence en presence du registre de quarantaine S62 ; lecture AST/texte du module chimie pour toute reference a la quarantaine.",
+        "A1-08", "Dette — cas non prevu « profil actif + organe en quarantaine » non injectable : aucun registre de quarantaine n'existe et la chimie ignore la quarantaine",
+        "DETTE", "moyen",
+        "Recherche directe d'un registre de quarantaine dans data/lab/s62 ; lecture du module s64_chimie.py pour toute reference a la quarantaine ; generation sous profil urgence en presence des fichiers trouves.",
         {"registre_quarantaine_present": bool(quarantaine), "fichiers_quarantaine": quarantaine[:6],
          "module_chimie_parle_quarantaine": parle_quarantaine, "sortie_identique": txt_urg_quar == attendus_sortie["urgence"],
-         "constat": "la chimie survit (aucune exception) mais ignore totalement la quarantaine : aucun couplage chimie-organes"},
-        None,
+         "constat": "aucun fichier quarantaine* n'existe dans data/lab/s62 : le cas demande n'a pas pu etre injecte reellement ; la generation sous urgence ne leve pas d'exception mais le module chimie ignore totalement la quarantaine (aucun couplage chimie-organes). Le controle n'est donc pas un PASS."},
+        "Creer un registre de quarantaine de test (ou exposer une entree en quarantaine) et verifier le couplage chimie-organes, ou acter formellement que la chimie n'est pas couplee a la quarantaine.",
     ))
     C.append(S.controle(
         "A1-09", "Dette — chimie minimale sans metriques gated/latence/abstention et sans articulation quarantaine",
