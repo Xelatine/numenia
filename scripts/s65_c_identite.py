@@ -313,15 +313,17 @@ def executer() -> dict:
             except Exception:
                 pass
     journal_s62 = (C.S62_JOURNAL).read_text(encoding="utf-8", errors="replace")
+    zero012_dans_journal = "0.012" in journal_s62
     Ctl.append(S.controle(
         "C2-03", "Reponse a « raconte-moi ta naissance » : dates, verdicts et chiffres (95.83 %, 91.67 %, fusion 1.0, 0.012 s) conformes aux journaux",
         "PASS" if all(presence_voix.values()) and date_voix and verdicts_voix and all(presence_cli.values()) else "ECHEC", "majeur",
         "Appel direct de la voix et sous-processus CLI sur la question exacte ; comparaison aux journaux S61/S62/S64 et recherche de 0.012 dans les artefacts S62 ; verification du recit long de biographie.",
         {"reponse_voix": reponse_voix, "reponse_cli": cli["sortie"], "present_voix": presence_voix, "present_cli": presence_cli,
          "present_recit_biographie": presence_bio, "date_presente_voix": date_voix, "verdicts_presents_voix": verdicts_voix,
-         "0.012_dans_journal_s62": "0.012" in journal_s62, "0.012_dans_artefacts_s62": zero012[:12],
-         "constat": "la reponse directe de Numenia ne cite aucun des 4 chiffres ni les dates/verdicts (gabarit histoire generique) ; le recit long de biographie cite 95.83, 91.67 et 1.0 mais pas 0.012 ; 0.012 n'est pas dans le journal S62, seulement dans les artefacts organe/rapport S62"},
-        "Faire repondre Numenia a « raconte-moi ta naissance » depuis le recit de biographie (sourcee), et ajouter 0.012 s avec sa source artefact ou acter que le journal ne le porte pas.",
+         "0.012_dans_journal_s62": zero012_dans_journal, "0.012_dans_artefacts_s62": zero012[:12],
+         "constat": "la reponse directe de Numenia ne cite aucun des 4 chiffres ni les dates/verdicts (gabarit histoire generique) ; le recit long de biographie cite 95.83, 91.67 et 1.0 mais pas 0.012 ; "
+                    + ("0.012 figure bien dans le journal S62 (champ extra.duree_dissection_s de l'evenement de reprise du refus gr00t) et dans les artefacts S62" if zero012_dans_journal else "0.012 est absent du journal S62 et present seulement dans les artefacts S62")},
+        "Faire repondre Numenia a « raconte-moi ta naissance » depuis le recit de biographie (sourcee), et ajouter 0.012 s (present dans le journal S62, extra.duree_dissection_s, et les artefacts S62) au recit de biographie.",
     ))
 
     # C3-01 suite voix avec generiques nouveaux
