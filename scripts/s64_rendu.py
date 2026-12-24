@@ -120,6 +120,12 @@ def init_table(force: bool = False) -> dict:
             "loi9": {"code": 20, "label": "table de rendu S64 publiee et visible", "origine": "S64"},
         },
     )
+    C.journaliser_une_fois(
+        "S64-rendu-table-scellee",
+        "table de rendu ecrit scellee et publiee (visible) : surface affichee seulement, putain -> p****n, citation exacte entre guillemets, voix sans filtre, mode brut operateur ; aucun filtre dans la cognition",
+        [TABLE_PATH, SCEL_PATH, PUBLICATION_PATH],
+        {"n_regles": len((C.load_json(TABLE_PATH, {}) or {}).get("regles") or []), "visible": True},
+    )
     return scel
 
 
@@ -333,6 +339,7 @@ def verifier_table() -> dict:
         and "« putain »" in citation_auto
         and "p****n" not in citation_auto
         and citation_demandee == "« putain »"
+        and citer_exactement("putain") == "« putain »"
         and voix == "putain"
         and brut == "putain"
         and "pensee" in (table.get("doctrine") or {}).get("principe", "")
@@ -385,7 +392,7 @@ def verifier_architecture() -> dict:
         for mot in interdits_dans_coeur:
             if mot in txt:
                 touches_coeur.append({"fichier": C.rel(path), "mot": mot})
-    sans_filtre = ["s64_identite.py", "s64_chimie.py", "s64_biographie.py", "s64_constructeur.py"]
+    sans_filtre = ["s64_identite.py", "s64_chimie.py", "s64_biographie.py", "s64_constructeur.py", "s64_voix.py"]
     imports_interdits = {}
     for nom in sans_filtre:
         p = ROOT / "scripts" / nom
@@ -403,10 +410,9 @@ def verifier_architecture() -> dict:
             continue
         if "s64_rendu" in _imports_module(path):
             consommateurs.append(C.rel(path))
-    autorises = {"scripts/numenia.py", "scripts/s64_verifs.py", "scripts/s64_rapport.py", "scripts/numenia_app.py", "scripts/s64_identite.py", "scripts/s64_voix.py"}
-    # s64_identite/s64_voix ne doivent pas importer le rendu pour filtrer la pensee :
-    # ils ne sont pas dans sans_filtre pour l'identite car la phrase gravee cite la doctrine.
-    non_autorises = [c for c in consommateurs if c not in autorises and "s64_rendu" not in c]
+    # Seuls la CLI, la verification et le rapport (affichage / controle) importent le rendu.
+    autorises = {"scripts/numenia.py", "scripts/s64_verifs.py", "scripts/s64_rapport.py"}
+    non_autorises = [c for c in consommateurs if c not in autorises]
     ok = bool(not touches_coeur and not imports_interdits and rendu_autonome and not non_autorises)
     return {
         "ok": ok,

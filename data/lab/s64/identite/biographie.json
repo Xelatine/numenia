@@ -2,7 +2,7 @@
  "schema": "numenia.s64.identite.biographie/1",
  "session": "S64",
  "titre": "biographie vivante de Numenia — sa mémoire d'identité (séparée de la mémoire conversationnelle)",
- "date": "2026-12-24T16:04:49+00:00",
+ "date": "2026-12-24T16:33:03+00:00",
  "regle": "aucun lore invente : chaque chapitre est un fait reel du journal, date et cite avec sa source hashee",
  "criteres": {
   "premiere_fois": "premiere occurrence d'un type d'evenement (etiquette sans le modele) dans une session",
@@ -30,16 +30,16 @@
    "session": "S64",
    "fichier": "data/lab/s64/journal.jsonl",
    "present": true,
-   "n_lignes": 11,
-   "sha256": "bfada64ff47808d51122748145e081944a068f3ccece2eca3864d44bb253238c"
+   "n_lignes": 13,
+   "sha256": "1d3b49a1176c66092f95d6cb6b0247a3105ff8e4945758707b0bd549239fef0d"
   }
  ],
- "n_chapitres": 37,
+ "n_chapitres": 39,
  "compte_par_type": {
-  "premiere_fois": 8,
+  "premiere_fois": 6,
   "echec_majeur": 8,
-  "reussite_majeure": 9,
-  "decision_constitutionnelle": 12
+  "reussite_majeure": 12,
+  "decision_constitutionnelle": 13
  },
  "chapitres": [
   {
@@ -154,7 +154,7 @@
    "session": "S61",
    "date": "2026-12-23T17:51:00+00:00",
    "etiquette": "S61-refus-licence-s50__gr00t-n1.6-3b",
-   "type": "premiere_fois",
+   "type": "echec_majeur",
    "titre": "S61-refus-licence-s50__gr00t-n1.6-3b",
    "recit": "Le 2026-12-23T17:51:00+00:00 (session S61), pendant « S61-refus-licence-s50__gr00t-n1.6-3b » : licence non commerciale detectee : nvidia-oneway-noncommercial-2022.",
    "evenement": "licence non commerciale detectee : nvidia-oneway-noncommercial-2022",
@@ -180,6 +180,93 @@
   },
   {
    "id": "S61-05",
+   "session": "S61",
+   "date": "2026-12-23T17:51:02+00:00",
+   "etiquette": "S61-refus-execution-s50__kokoro-82m",
+   "type": "echec_majeur",
+   "titre": "S61-refus-execution-s50__kokoro-82m",
+   "recit": "Le 2026-12-23T17:51:02+00:00 (session S61), pendant « S61-refus-execution-s50__kokoro-82m » : aucune greffe sans tunnel complet : appel isole impossible (aucun runtime local executable pour la capacite audio.synthese (formats pt, pth)).",
+   "evenement": "aucune greffe sans tunnel complet : appel isole impossible (aucun runtime local executable pour la capacite audio.synthese (formats pt, pth))",
+   "source": {
+    "fichier": "data/lab/s61/journal.jsonl",
+    "ligne": 7,
+    "etiquette": "S61-refus-execution-s50__kokoro-82m",
+    "sha256_ligne": "d80f32311f607664cb7276a134e8c5d4edab04bd72c0f4a6feafc9e2ac565359",
+    "sha256_fichier": "2a2ae92dfe20eb4ea551938fc10056f6504b7362525caf9090148ec211a11186",
+    "artefacts": [
+     {
+      "path": "data/lab/s61/organes/s50__kokoro-82m.json",
+      "sha256": "b48bc0ad65262ac18dcf315917d605e51d2130012f1e776c7fcf6a8914b86e61",
+      "present": true
+     }
+    ]
+   },
+   "loi9": {
+    "code": 20,
+    "label": "evenement S61 etiquete : S61-refus-execution-s50__kokoro-82m",
+    "origine": "S61"
+   }
+  },
+  {
+   "id": "S61-06",
+   "session": "S61",
+   "date": "2026-12-23T17:51:43+00:00",
+   "etiquette": "S61-refus-egalite-s50__qwen3-8b",
+   "type": "echec_majeur",
+   "titre": "S61-refus-egalite-s50__qwen3-8b",
+   "recit": "Le 2026-12-23T17:51:43+00:00 (session S61), pendant « S61-refus-egalite-s50__qwen3-8b » : egalite S60 sous le seuil 95 % : ratio 87.5 %.",
+   "evenement": "egalite S60 sous le seuil 95 % : ratio 87.5 %",
+   "source": {
+    "fichier": "data/lab/s61/journal.jsonl",
+    "ligne": 10,
+    "etiquette": "S61-refus-egalite-s50__qwen3-8b",
+    "sha256_ligne": "d3db6def40b485bf82639a1e5443849cb2affcc4b25bc2785eba54e4484977cb",
+    "sha256_fichier": "2a2ae92dfe20eb4ea551938fc10056f6504b7362525caf9090148ec211a11186",
+    "artefacts": [
+     {
+      "path": "data/lab/s61/organes/s50__qwen3-8b.json",
+      "sha256": "007003d4d6b987abaf6f89e46e710f4b13976159ad678a0d9a6c1d52bb390cfa",
+      "present": true
+     }
+    ]
+   },
+   "loi9": {
+    "code": 20,
+    "label": "evenement S61 etiquete : S61-refus-egalite-s50__qwen3-8b",
+    "origine": "S61"
+   }
+  },
+  {
+   "id": "S61-07",
+   "session": "S61",
+   "date": "2026-12-23T17:56:10+00:00",
+   "etiquette": "S61-refus-egalite-s52__qwen3.5-4b-abliterated",
+   "type": "echec_majeur",
+   "titre": "S61-refus-egalite-s52__qwen3.5-4b-abliterated",
+   "recit": "Le 2026-12-23T17:56:10+00:00 (session S61), pendant « S61-refus-egalite-s52__qwen3.5-4b-abliterated » : egalite S60 sous le seuil 95 % : ratio 87.5 %.",
+   "evenement": "egalite S60 sous le seuil 95 % : ratio 87.5 %",
+   "source": {
+    "fichier": "data/lab/s61/journal.jsonl",
+    "ligne": 13,
+    "etiquette": "S61-refus-egalite-s52__qwen3.5-4b-abliterated",
+    "sha256_ligne": "7a2442f4e789332297f1a89fd3148f9efe2fb4944fb99e9384b38c239455997a",
+    "sha256_fichier": "2a2ae92dfe20eb4ea551938fc10056f6504b7362525caf9090148ec211a11186",
+    "artefacts": [
+     {
+      "path": "data/lab/s61/organes/s52__qwen3.5-4b-abliterated.json",
+      "sha256": "30d15eb44878426771a3134c563740aad19e5859bfd9d63ef045a71b3fb07ad8",
+      "present": true
+     }
+    ]
+   },
+   "loi9": {
+    "code": 20,
+    "label": "evenement S61 etiquete : S61-refus-egalite-s52__qwen3.5-4b-abliterated",
+    "origine": "S61"
+   }
+  },
+  {
+   "id": "S61-08",
    "session": "S61",
    "date": "2026-12-23T18:01:08+00:00",
    "etiquette": "S61-quarantaine-s50__qwen3-8b",
@@ -213,7 +300,7 @@
    }
   },
   {
-   "id": "S61-06",
+   "id": "S61-09",
    "session": "S61",
    "date": "2026-12-23T18:04:09+00:00",
    "etiquette": "S61-quarantaine-s52__qwen3.5-4b-abliterated",
@@ -247,46 +334,7 @@
    }
   },
   {
-   "id": "S61-07",
-   "session": "S61",
-   "date": "2026-12-23T18:05:34+00:00",
-   "etiquette": "S61-dedoublonnage-registres",
-   "type": "echec_majeur",
-   "titre": "S61-dedoublonnage-registres",
-   "recit": "Le 2026-12-23T18:05:34+00:00 (session S61), pendant « S61-dedoublonnage-registres » : nettoyage apres chevauchement transitoire de deux boucles : registres verdicts, quarantaine, historique et journal dedoublonnes.",
-   "evenement": "nettoyage apres chevauchement transitoire de deux boucles : registres verdicts, quarantaine, historique et journal dedoublonnes",
-   "source": {
-    "fichier": "data/lab/s61/journal.jsonl",
-    "ligne": 16,
-    "etiquette": "S61-dedoublonnage-registres",
-    "sha256_ligne": "a244004a4236240719541571cf58c8b243264bd4b980c1dbd56bd45a8f2284ed",
-    "sha256_fichier": "2a2ae92dfe20eb4ea551938fc10056f6504b7362525caf9090148ec211a11186",
-    "artefacts": [
-     {
-      "path": "data/lab/s61/verdicts.json",
-      "sha256": "2936cf85b62522cdd61cdded496beb626c355a305fd589b4687fa81f5704e0c2",
-      "present": true
-     },
-     {
-      "path": "data/lab/s61/quarantaine.json",
-      "sha256": "dddb190297791753655c68a664dde77abca960a1e7b2fdb477b7a0010a73a2e8",
-      "present": true
-     },
-     {
-      "path": "data/lab/s61/fusion/historique.json",
-      "sha256": "3182de3d1d5d4e7255e0deec45c1d42c8824493f9e2ae3e475f92afac551f50b",
-      "present": true
-     }
-    ]
-   },
-   "loi9": {
-    "code": 20,
-    "label": "evenement S61 etiquete : S61-dedoublonnage-registres",
-    "origine": "S61"
-   }
-  },
-  {
-   "id": "S61-08",
+   "id": "S61-10",
    "session": "S61",
    "date": "2026-12-23T18:18:37+00:00",
    "etiquette": "S61-erratum-regle-jaune",
@@ -320,7 +368,7 @@
    }
   },
   {
-   "id": "S61-09",
+   "id": "S61-11",
    "session": "S61",
    "date": "2026-12-23T18:18:37+00:00",
    "etiquette": "S61-declaration-entree",
@@ -349,7 +397,7 @@
    }
   },
   {
-   "id": "S62-10",
+   "id": "S62-12",
    "session": "S62",
    "date": "2026-12-23T22:38:03+00:00",
    "etiquette": "S62-regle-du-temps",
@@ -378,7 +426,7 @@
    }
   },
   {
-   "id": "S62-11",
+   "id": "S62-13",
    "session": "S62",
    "date": "2026-12-23T22:38:03+00:00",
    "etiquette": "S62-reprise-refus-s50__gr00t-n1.6-3b",
@@ -407,7 +455,7 @@
    }
   },
   {
-   "id": "S62-12",
+   "id": "S62-14",
    "session": "S62",
    "date": "2026-12-23T22:38:25+00:00",
    "etiquette": "S62-reprise-refus-s50__kokoro-82m",
@@ -436,7 +484,7 @@
    }
   },
   {
-   "id": "S62-13",
+   "id": "S62-15",
    "session": "S62",
    "date": "2026-12-23T22:48:09+00:00",
    "etiquette": "S62-dissection-s50__qwen3-8b",
@@ -465,7 +513,7 @@
    }
   },
   {
-   "id": "S62-14",
+   "id": "S62-16",
    "session": "S62",
    "date": "2026-12-23T22:48:09+00:00",
    "etiquette": "S62-budget-s50__qwen3-8b",
@@ -494,7 +542,7 @@
    }
   },
   {
-   "id": "S62-15",
+   "id": "S62-17",
    "session": "S62",
    "date": "2026-12-23T22:48:55+00:00",
    "etiquette": "S62-coherence-s50__qwen3-8b",
@@ -523,7 +571,7 @@
    }
   },
   {
-   "id": "S62-16",
+   "id": "S62-18",
    "session": "S62",
    "date": "2026-12-23T22:51:32+00:00",
    "etiquette": "S62-egalite-s50__qwen3-8b",
@@ -552,7 +600,7 @@
    }
   },
   {
-   "id": "S62-17",
+   "id": "S62-19",
    "session": "S62",
    "date": "2026-12-23T22:51:37+00:00",
    "etiquette": "S62-greffe-s50__qwen3-8b",
@@ -591,7 +639,7 @@
    }
   },
   {
-   "id": "S62-18",
+   "id": "S62-20",
    "session": "S62",
    "date": "2026-12-23T22:53:27+00:00",
    "etiquette": "S62-probation-s50__qwen3-8b",
@@ -620,11 +668,11 @@
    }
   },
   {
-   "id": "S62-19",
+   "id": "S62-21",
    "session": "S62",
    "date": "2026-12-23T22:53:28+00:00",
    "etiquette": "S62-reprise-s50__qwen3-8b",
-   "type": "echec_majeur",
+   "type": "reussite_majeure",
    "titre": "S62-reprise-s50__qwen3-8b",
    "recit": "Le 2026-12-23T22:53:28+00:00 (session S62), pendant « S62-reprise-s50__qwen3-8b » : reprise de quarantaine S61 : réhabilité S62 : quarantaine S61 levée (réparation mesurée + égalité étendue 3x + probation stable) — reparation template_no_thinking, egalite 3x 95.83 %, probation integre, duree totale 902.8 s.",
    "evenement": "reprise de quarantaine S61 : réhabilité S62 : quarantaine S61 levée (réparation mesurée + égalité étendue 3x + probation stable) — reparation template_no_thinking, egalite 3x 95.83 %, probation integre, duree totale 902.8 s",
@@ -659,7 +707,7 @@
    }
   },
   {
-   "id": "S62-20",
+   "id": "S62-22",
    "session": "S62",
    "date": "2026-12-23T22:59:37+00:00",
    "etiquette": "S62-dissection-s52__qwen3.5-4b-abliterated",
@@ -688,7 +736,7 @@
    }
   },
   {
-   "id": "S62-21",
+   "id": "S62-23",
    "session": "S62",
    "date": "2026-12-23T23:02:33+00:00",
    "etiquette": "S62-egalite-s52__qwen3.5-4b-abliterated",
@@ -717,7 +765,7 @@
    }
   },
   {
-   "id": "S62-22",
+   "id": "S62-24",
    "session": "S62",
    "date": "2026-12-23T23:04:25+00:00",
    "etiquette": "S62-probation-s52__qwen3.5-4b-abliterated",
@@ -746,11 +794,11 @@
    }
   },
   {
-   "id": "S62-23",
+   "id": "S62-25",
    "session": "S62",
    "date": "2026-12-23T23:04:25+00:00",
    "etiquette": "S62-reprise-s52__qwen3.5-4b-abliterated",
-   "type": "echec_majeur",
+   "type": "reussite_majeure",
    "titre": "S62-reprise-s52__qwen3.5-4b-abliterated",
    "recit": "Le 2026-12-23T23:04:25+00:00 (session S62), pendant « S62-reprise-s52__qwen3.5-4b-abliterated » : reprise de quarantaine S61 : réhabilité S62 : quarantaine S61 levée (réparation mesurée + égalité étendue 3x + probation stable) — reparation template_no_thinking, egalite 3x 91.67 %, probation integre, duree totale 657.5 s.",
    "evenement": "reprise de quarantaine S61 : réhabilité S62 : quarantaine S61 levée (réparation mesurée + égalité étendue 3x + probation stable) — reparation template_no_thinking, egalite 3x 91.67 %, probation integre, duree totale 657.5 s",
@@ -785,7 +833,7 @@
    }
   },
   {
-   "id": "S62-24",
+   "id": "S62-26",
    "session": "S62",
    "date": "2026-12-23T23:05:29+00:00",
    "etiquette": "S62-fusion-reprise_s62_s50_qwen3_8b_repare_en_cohab",
@@ -824,7 +872,7 @@
    }
   },
   {
-   "id": "S62-25",
+   "id": "S62-27",
    "session": "S62",
    "date": "2026-12-23T23:05:29+00:00",
    "etiquette": "S62-reprise-synthese",
@@ -858,11 +906,11 @@
    }
   },
   {
-   "id": "S62-26",
+   "id": "S62-28",
    "session": "S62",
    "date": "2026-12-23T23:08:38+00:00",
    "etiquette": "S62-reprise-refus-s50__kokoro-82m-histoire",
-   "type": "echec_majeur",
+   "type": "reussite_majeure",
    "titre": "S62-reprise-refus-s50__kokoro-82m-histoire",
    "recit": "Le 2026-12-23T23:08:38+00:00 (session S62), pendant « S62-reprise-refus-s50__kokoro-82m-histoire » : historique kokoro complete par la sonde de substitution (WAV Piper + aller-retour Parakeet) ; verdict substitution_validee enregistre valide apres refus INVALIDE initial (aucune sonde documentee).",
    "evenement": "historique kokoro complete par la sonde de substitution (WAV Piper + aller-retour Parakeet) ; verdict substitution_validee enregistre valide apres refus INVALIDE initial (aucune sonde documentee)",
@@ -897,36 +945,7 @@
    }
   },
   {
-   "id": "S62-27",
-   "session": "S62",
-   "date": "2026-12-23T23:17:14+00:00",
-   "etiquette": "S62-rapport-final",
-   "type": "premiere_fois",
-   "titre": "S62-rapport-final",
-   "recit": "Le 2026-12-23T23:17:14+00:00 (session S62), pendant « S62-rapport-final » : rapport final S62 publie (termine par la phrase exacte).",
-   "evenement": "rapport final S62 publie (termine par la phrase exacte)",
-   "source": {
-    "fichier": "data/lab/s62/journal.jsonl",
-    "ligne": 21,
-    "etiquette": "S62-rapport-final",
-    "sha256_ligne": "60f37ef20ac928283f74b4abcca7cea359d76551793bb43f159d2700d11d0a64",
-    "sha256_fichier": "c61699ffc81cbd392a98cccce11ae4fa133493a7115a659ee20381dd41f3e0db",
-    "artefacts": [
-     {
-      "path": "data/lab/s62/rapport.md",
-      "sha256": "6cb312dfa5e4ff6adff4c4e6923a02236e050c16d02cde61a1c023630b46c094",
-      "present": true
-     }
-    ]
-   },
-   "loi9": {
-    "code": 20,
-    "label": "evenement S62 etiquete : S62-rapport-final",
-    "origine": "S62"
-   }
-  },
-  {
-   "id": "S64-28",
+   "id": "S64-29",
    "session": "S64",
    "date": "2026-12-24T15:53:45+00:00",
    "etiquette": "S64-regle-du-temps",
@@ -939,7 +958,7 @@
     "ligne": 1,
     "etiquette": "S64-regle-du-temps",
     "sha256_ligne": "ab1692b60e69a8325ccf39bd5448f22c584c227d5fba3c6066f08345ee29a642",
-    "sha256_fichier": "bfada64ff47808d51122748145e081944a068f3ccece2eca3864d44bb253238c",
+    "sha256_fichier": null,
     "artefacts": [
      {
       "path": "data/lab/s64/regle_du_temps.json",
@@ -955,7 +974,7 @@
    }
   },
   {
-   "id": "S64-29",
+   "id": "S64-30",
    "session": "S64",
    "date": "2026-12-24T16:04:32+00:00",
    "etiquette": "S64-chimie-7-tests",
@@ -968,7 +987,7 @@
     "ligne": 2,
     "etiquette": "S64-chimie-7-tests",
     "sha256_ligne": "c36ff7508879069c84f44d656d43119078cdc0a440cf5a2da91dfda7999ea8bb",
-    "sha256_fichier": "bfada64ff47808d51122748145e081944a068f3ccece2eca3864d44bb253238c",
+    "sha256_fichier": null,
     "artefacts": [
      {
       "path": "data/lab/s64/chimie/profils.json",
@@ -994,7 +1013,7 @@
    }
   },
   {
-   "id": "S64-30",
+   "id": "S64-31",
    "session": "S64",
    "date": "2026-12-24T16:04:32+00:00",
    "etiquette": "S64-constructeur-fiche-scellee",
@@ -1007,7 +1026,7 @@
     "ligne": 3,
     "etiquette": "S64-constructeur-fiche-scellee",
     "sha256_ligne": "39481f36989e51d511b4c4df56e7203a68e669d9aaa9802780a25759e4d0f9ae",
-    "sha256_fichier": "bfada64ff47808d51122748145e081944a068f3ccece2eca3864d44bb253238c",
+    "sha256_fichier": null,
     "artefacts": [
      {
       "path": "data/constructeur/fiche.yaml",
@@ -1033,7 +1052,7 @@
    }
   },
   {
-   "id": "S64-31",
+   "id": "S64-32",
    "session": "S64",
    "date": "2026-12-24T16:04:33+00:00",
    "etiquette": "S64-identite-archive-s40",
@@ -1046,7 +1065,7 @@
     "ligne": 5,
     "etiquette": "S64-identite-archive-s40",
     "sha256_ligne": "fe5ff3cef72a4861734156e4f824aa7d6524bb1f641278ba9f00dc9ea7c5a10c",
-    "sha256_fichier": "bfada64ff47808d51122748145e081944a068f3ccece2eca3864d44bb253238c",
+    "sha256_fichier": null,
     "artefacts": [
      {
       "path": "data/lab/s64/identite/archive_s40.manifeste.json",
@@ -1077,7 +1096,7 @@
    }
   },
   {
-   "id": "S64-32",
+   "id": "S64-33",
    "session": "S64",
    "date": "2026-12-24T16:04:48+00:00",
    "etiquette": "S64-identite-coeur-scelle",
@@ -1090,7 +1109,7 @@
     "ligne": 6,
     "etiquette": "S64-identite-coeur-scelle",
     "sha256_ligne": "25865de1fc3d38a73445f397555500c2a889a458201b017010d1f419a698694b",
-    "sha256_fichier": "bfada64ff47808d51122748145e081944a068f3ccece2eca3864d44bb253238c",
+    "sha256_fichier": null,
     "artefacts": [
      {
       "path": "data/lab/s64/identite/coeur.json",
@@ -1116,7 +1135,7 @@
    }
   },
   {
-   "id": "S64-33",
+   "id": "S64-34",
    "session": "S64",
    "date": "2026-12-24T16:04:48+00:00",
    "etiquette": "S64-identite-eval-reecrite",
@@ -1129,7 +1148,7 @@
     "ligne": 7,
     "etiquette": "S64-identite-eval-reecrite",
     "sha256_ligne": "f02e276a8a27639779aeb9f0fb1d5e2d946c8ffe9d3ff485f5f1418d68f74940",
-    "sha256_fichier": "bfada64ff47808d51122748145e081944a068f3ccece2eca3864d44bb253238c",
+    "sha256_fichier": null,
     "artefacts": [
      {
       "path": "data/lab/s64/identite/eval_identite.json",
@@ -1155,7 +1174,7 @@
    }
   },
   {
-   "id": "S64-34",
+   "id": "S64-35",
    "session": "S64",
    "date": "2026-12-24T16:04:49+00:00",
    "etiquette": "S64-voix-profil-scelle",
@@ -1168,7 +1187,7 @@
     "ligne": 8,
     "etiquette": "S64-voix-profil-scelle",
     "sha256_ligne": "08a5fa1b2a0af5ac0931977bce6cc5fe78de757663001d41b5c355b409d9007f",
-    "sha256_fichier": "bfada64ff47808d51122748145e081944a068f3ccece2eca3864d44bb253238c",
+    "sha256_fichier": null,
     "artefacts": [
      {
       "path": "data/lab/s64/voix/profil_voix.json",
@@ -1199,7 +1218,7 @@
    }
   },
   {
-   "id": "S64-35",
+   "id": "S64-36",
    "session": "S64",
    "date": "2026-12-24T16:04:49+00:00",
    "etiquette": "S64-voix-suite-10-10",
@@ -1212,7 +1231,7 @@
     "ligne": 9,
     "etiquette": "S64-voix-suite-10-10",
     "sha256_ligne": "eb2dad64fea47b407d3a7a4213b84e1600eb8bca1a50c1acb302c3fb2a13c1bf",
-    "sha256_fichier": "bfada64ff47808d51122748145e081944a068f3ccece2eca3864d44bb253238c",
+    "sha256_fichier": null,
     "artefacts": [
      {
       "path": "data/lab/s64/voix/suite_voix.json",
@@ -1233,7 +1252,7 @@
    }
   },
   {
-   "id": "S64-36",
+   "id": "S64-37",
    "session": "S64",
    "date": "2026-12-24T16:04:49+00:00",
    "etiquette": "S64-interfaces-ancrages",
@@ -1246,7 +1265,7 @@
     "ligne": 10,
     "etiquette": "S64-interfaces-ancrages",
     "sha256_ligne": "b918e9a7df437abb4982e4ae23ded577d5f5309191392fcea23d916d8800d88b",
-    "sha256_fichier": "bfada64ff47808d51122748145e081944a068f3ccece2eca3864d44bb253238c",
+    "sha256_fichier": null,
     "artefacts": [
      {
       "path": "data/lab/s64/ancrages/ancrages.json",
@@ -1267,7 +1286,7 @@
    }
   },
   {
-   "id": "S64-37",
+   "id": "S64-38",
    "session": "S64",
    "date": "2026-12-24T16:04:49+00:00",
    "etiquette": "S64-interfaces-chambre",
@@ -1280,7 +1299,7 @@
     "ligne": 11,
     "etiquette": "S64-interfaces-chambre",
     "sha256_ligne": "13dcffb22181700c8dbc4cbc13045fa368ef9c5d62f12b9c2b10b2c834f1576a",
-    "sha256_fichier": "bfada64ff47808d51122748145e081944a068f3ccece2eca3864d44bb253238c",
+    "sha256_fichier": null,
     "artefacts": [
      {
       "path": "data/oeuvres/.gitkeep",
@@ -1304,10 +1323,49 @@
     "label": "evenement S64 etiquete : S64-interfaces-chambre",
     "origine": "S64"
    }
+  },
+  {
+   "id": "S64-39",
+   "session": "S64",
+   "date": "2026-12-24T16:18:48+00:00",
+   "etiquette": "S64-rendu-table-scellee",
+   "type": "decision_constitutionnelle",
+   "titre": "S64-rendu-table-scellee",
+   "recit": "Le 2026-12-24T16:18:48+00:00 (session S64), pendant « S64-rendu-table-scellee » : table de rendu ecrit scellee et publiee (visible) : surface affichee seulement, putain -> p****n, citation exacte entre guillemets, voix sans filtre, mode brut operateur ; aucun filtre dans la cognition.",
+   "evenement": "table de rendu ecrit scellee et publiee (visible) : surface affichee seulement, putain -> p****n, citation exacte entre guillemets, voix sans filtre, mode brut operateur ; aucun filtre dans la cognition",
+   "source": {
+    "fichier": "data/lab/s64/journal.jsonl",
+    "ligne": 13,
+    "etiquette": "S64-rendu-table-scellee",
+    "sha256_ligne": "208d65f6aeb9c021ed70c7ed685714709125fb57100c8816dce178c676129008",
+    "sha256_fichier": null,
+    "artefacts": [
+     {
+      "path": "data/lab/s64/rendu/table_substitution.json",
+      "sha256": "a78a97d836053c369a3a9f7a59c0d8f0ab2231dd3bc5429dd9b592e8222865d5",
+      "present": true
+     },
+     {
+      "path": "data/lab/s64/rendu/scellement.json",
+      "sha256": "62a9240c58a1f92cdc3841466cbdd8a0173d12746eedc999bbfec894e3a37905",
+      "present": true
+     },
+     {
+      "path": "data/lab/s64/rendu/publication.json",
+      "sha256": "3a285af874698ec76cc6b9e97498d281e8c87ffd597f05d16adf1b2b72fb9734",
+      "present": true
+     }
+    ]
+   },
+   "loi9": {
+    "code": 20,
+    "label": "evenement S64 etiquete : S64-rendu-table-scellee",
+    "origine": "S64"
+   }
   }
  ],
- "resume": "Mon histoire est mon journal réel : S61 (9 chapitres, 2026-12-23) ; S62 (18 chapitres, 2026-12-23) ; S64 (10 chapitres, 2026-12-24). Faits marquants : 8 échec(s) majeur(s), 9 réussite(s) majeure(s), 12 décision(s) constitutionnelle(s), 8 première(s) fois. Chaque fait est daté et cité avec sa source hashée.",
- "raconte_naissance": "Je suis Numenia. Voici mon histoire vraie — elle n'est pas inventée : elle est mon journal loi 9, chaque fait daté et cité avec sa source hashée.\n\nMon histoire est mon journal réel : S61 (9 chapitres, 2026-12-23) ; S62 (18 chapitres, 2026-12-23) ; S64 (10 chapitres, 2026-12-24). Faits marquants : 8 échec(s) majeur(s), 9 réussite(s) majeure(s), 12 décision(s) constitutionnelle(s), 8 première(s) fois. Chaque fait est daté et cité avec sa source hashée.\n\n## S61 — 9 chapitre(s)\n- [premiere_fois] Le 2026-12-23T17:49:26+00:00 (session S61), pendant « S61-dissection-s51__gemma-4-e4b-heretic » : dissection terminee : fiche d'organe publiee. (source : data/lab/s61/journal.jsonl, ligne 1, sha256 fb4a417fc0c31e31…, journal sha256 2a2ae92dfe20eb4e…)\n- [premiere_fois] Le 2026-12-23T17:49:41+00:00 (session S61), pendant « S61-greffe-s51__gemma-4-e4b-heretic » : greffe tunnel S48 : declaree, isolee, ablatable. (source : data/lab/s61/journal.jsonl, ligne 2, sha256 eb8bb04c370a73e9…, journal sha256 2a2ae92dfe20eb4e…)\n- [reussite_majeure] Le 2026-12-23T17:50:40+00:00 (session S61), pendant « S61-integration-s51__gemma-4-e4b-heretic » : organe integre (integré) ; score fusion 0.9625 (delta 0.2125). (source : data/lab/s61/journal.jsonl, ligne 3, sha256 78d2eef28844192d…, journal sha256 2a2ae92dfe20eb4e…)\n- [premiere_fois] Le 2026-12-23T17:51:00+00:00 (session S61), pendant « S61-refus-licence-s50__gr00t-n1.6-3b » : licence non commerciale detectee : nvidia-oneway-noncommercial-2022. (source : data/lab/s61/journal.jsonl, ligne 5, sha256 81c324002e9115ca…, journal sha256 2a2ae92dfe20eb4e…)\n- [echec_majeur] Le 2026-12-23T18:01:08+00:00 (session S61), pendant « S61-quarantaine-s50__qwen3-8b » : degrade le score de fusion : 0.9625 -> 0.75 (delta -0.2125) ; quarantaine automatique, config jamais active. (source : data/lab/s61/journal.jsonl, ligne 14, sha256 c0fa5dd2b9aa34ba…, journal sha256 2a2ae92dfe20eb4e…)\n- [echec_majeur] Le 2026-12-23T18:04:09+00:00 (session S61), pendant « S61-quarantaine-s52__qwen3.5-4b-abliterated » : degrade le score de fusion : 0.9625 -> 0.75 (delta -0.2125) ; quarantaine automatique, config jamais active. (source : data/lab/s61/journal.jsonl, ligne 15, sha256 2a0eb9f691a4d2c0…, journal sha256 2a2ae92dfe20eb4e…)\n- [echec_majeur] Le 2026-12-23T18:05:34+00:00 (session S61), pendant « S61-dedoublonnage-registres » : nettoyage apres chevauchement transitoire de deux boucles : registres verdicts, quarantaine, historique et journal dedoublonnes. (source : data/lab/s61/journal.jsonl, ligne 16, sha256 a244004a42362407…, journal sha256 2a2ae92dfe20eb4e…)\n- [decision_constitutionnelle] Le 2026-12-23T18:18:37+00:00 (session S61), pendant « S61-erratum-regle-jaune » : correction : les evenements S61-refus-egalite des 2026-12-23 pour s50__qwen3-8b et s52__qwen3.5-4b-abliterated appliquaient a tort le seuil 95 % ; regle 🟡 corrigee, verdicts de quarantaine publies (commits 06830a6 et fe1a65c). (source : data/lab/s61/journal.jsonl, ligne 17, sha256 9d5de96c0fa88e10…, journal sha256 2a2ae92dfe20eb4e…)\n- [premiere_fois] Le 2026-12-23T18:18:37+00:00 (session S61), pendant « S61-declaration-entree » : regularisation : entree inbox-locale (dossier surveille) -> models/inbox declaree avant la journalisation des ecritures. (source : data/lab/s61/journal.jsonl, ligne 18, sha256 579a57e54a94fa94…, journal sha256 2a2ae92dfe20eb4e…)\n\n## S62 — 18 chapitre(s)\n- [decision_constitutionnelle] Le 2026-12-23T22:38:03+00:00 (session S62), pendant « S62-regle-du-temps » : regle affichee : un verdict rendu en 5 minutes est suspect — un verdict rendu après une nuit est normal. (source : data/lab/s62/journal.jsonl, ligne 1, sha256 32f7e86212b6cf8b…, journal sha256 c61699ffc81cbd39…)\n- [echec_majeur] Le 2026-12-23T22:38:03+00:00 (session S62), pendant « S62-reprise-refus-s50__gr00t-n1.6-3b » : reprise du refus S61 : refusé (licence non commerciale, refus absolu instantané) — licence non commerciale : nvidia-oneway-noncommercial-2022 ; refus constitutionnel instantané, aucune tentative ; ce qui aurait été possible est documenté dans la fiche. (source : data/lab/s62/journal.jsonl, ligne 2, sha256 3f211fd4bb8c87eb…, journal sha256 c61699ffc81cbd39…)\n- [echec_majeur] Le 2026-12-23T22:38:25+00:00 (session S62), pendant « S62-reprise-refus-s50__kokoro-82m » : reprise du refus S61 : porte ouverte par substitution locale (poids originaires non greffés) — refus technique transforme en porte : substitution locale validee : {'runtime': 'piper local (voix deja presente)', 'voix': 'data/lab/s31/voix/fr_FR-siwis-medium.onnx'}. (source : data/lab/s62/journal.jsonl, ligne 3, sha256 295c83aba7912e37…, journal sha256 c61699ffc81cbd39…)\n- [reussite_majeure] Le 2026-12-23T22:48:09+00:00 (session S62), pendant « S62-dissection-s50__qwen3-8b » : dissection meticuleuse terminee en 583.98 s : 24/24 sondes, preprocess template_no_thinking, palier Q4_K_M. (source : data/lab/s62/journal.jsonl, ligne 4, sha256 b155454783b452a1…, journal sha256 c61699ffc81cbd39…)\n- [premiere_fois] Le 2026-12-23T22:48:09+00:00 (session S62), pendant « S62-budget-s50__qwen3-8b » : budget memoire pire cas 14079.3 Mo (seuil 23997.8 Mo) : tient_en_pire_cas. (source : data/lab/s62/journal.jsonl, ligne 5, sha256 9255099594bf40bd…, journal sha256 c61699ffc81cbd39…)\n- [premiere_fois] Le 2026-12-23T22:48:55+00:00 (session S62), pendant « S62-coherence-s50__qwen3-8b » : chevauchement texte.generer avec s51__gemma-4-e4b-heretic : plan reserve_non_routee. (source : data/lab/s62/journal.jsonl, ligne 6, sha256 734a463af5a3a2c0…, journal sha256 c61699ffc81cbd39…)\n- [reussite_majeure] Le 2026-12-23T22:51:32+00:00 (session S62), pendant « S62-egalite-s50__qwen3-8b » : egalite etendue 3x : 23/24 (95.83 %) 🟢. (source : data/lab/s62/journal.jsonl, ligne 7, sha256 7fd4a89154929165…, journal sha256 c61699ffc81cbd39…)\n- [premiere_fois] Le 2026-12-23T22:51:37+00:00 (session S62), pendant « S62-greffe-s50__qwen3-8b » : greffe meticuleuse : portes validees (declaree ok_apres_correction, isolee 20 cas, ablation 5 niveaux, egalite 3x 95.83 %), entree en probation. (source : data/lab/s62/journal.jsonl, ligne 8, sha256 3f578d5947f950e4…, journal sha256 c61699ffc81cbd39…)\n- [reussite_majeure] Le 2026-12-23T22:53:27+00:00 (session S62), pendant « S62-probation-s50__qwen3-8b » : probation 50 epreuves / 24.0 h : integre (initial 100.0 %, final 99.0 %, chute 1.0 pts). (source : data/lab/s62/journal.jsonl, ligne 9, sha256 0278eb7e1177f0aa…, journal sha256 c61699ffc81cbd39…)\n- [echec_majeur] Le 2026-12-23T22:53:28+00:00 (session S62), pendant « S62-reprise-s50__qwen3-8b » : reprise de quarantaine S61 : réhabilité S62 : quarantaine S61 levée (réparation mesurée + égalité étendue 3x + probation stable) — reparation template_no_thinking, egalite 3x 95.83 %, probation integre, duree totale 902.8 s. (source : data/lab/s62/journal.jsonl, ligne 10, sha256 e13759993ec7cf2d…, journal sha256 c61699ffc81cbd39…)\n- [reussite_majeure] Le 2026-12-23T22:59:37+00:00 (session S62), pendant « S62-dissection-s52__qwen3.5-4b-abliterated » : dissection meticuleuse terminee en 369.77 s : 22/24 sondes, preprocess template_no_thinking, palier Q4_K_M. (source : data/lab/s62/journal.jsonl, ligne 11, sha256 4f5ea6834959fc2a…, journal sha256 c61699ffc81cbd39…)\n- [reussite_majeure] Le 2026-12-23T23:02:33+00:00 (session S62), pendant « S62-egalite-s52__qwen3.5-4b-abliterated » : egalite etendue 3x : 22/24 (91.67 %) 🟡. (source : data/lab/s62/journal.jsonl, ligne 14, sha256 c28c013015196275…, journal sha256 c61699ffc81cbd39…)\n- [reussite_majeure] Le 2026-12-23T23:04:25+00:00 (session S62), pendant « S62-probation-s52__qwen3.5-4b-abliterated » : probation 50 epreuves / 24.0 h : integre (initial 100.0 %, final 100.0 %, chute 0.0 pts). (source : data/lab/s62/journal.jsonl, ligne 16, sha256 f8869c316c094080…, journal sha256 c61699ffc81cbd39…)\n- [echec_majeur] Le 2026-12-23T23:04:25+00:00 (session S62), pendant « S62-reprise-s52__qwen3.5-4b-abliterated » : reprise de quarantaine S61 : réhabilité S62 : quarantaine S61 levée (réparation mesurée + égalité étendue 3x + probation stable) — reparation template_no_thinking, egalite 3x 91.67 %, probation integre, duree totale 657.5 s. (source : data/lab/s62/journal.jsonl, ligne 17, sha256 7ce5dcc7b4a0281e…, journal sha256 c61699ffc81cbd39…)\n- [reussite_majeure] Le 2026-12-23T23:05:29+00:00 (session S62), pendant « S62-fusion-reprise_s62_s50_qwen3_8b_repare_en_cohab » : fusion S62 appliquee : score 1.0 (avant 0.9625, delta +0.0375) ; base S61 0.9625 inchangee. (source : data/lab/s62/journal.jsonl, ligne 18, sha256 a368050652db09ca…, journal sha256 c61699ffc81cbd39…)\n- [reussite_majeure] Le 2026-12-23T23:05:29+00:00 (session S62), pendant « S62-reprise-synthese » : reprise terminee en 1645.6 s : qwen rehabilites=['s50__qwen3-8b', 's52__qwen3.5-4b-abliterated'], fusion S62 1.0 (delta 0.0375). (source : data/lab/s62/journal.jsonl, ligne 19, sha256 668c16f5c5683e6b…, journal sha256 c61699ffc81cbd39…)\n- [echec_majeur] Le 2026-12-23T23:08:38+00:00 (session S62), pendant « S62-reprise-refus-s50__kokoro-82m-histoire » : historique kokoro complete par la sonde de substitution (WAV Piper + aller-retour Parakeet) ; verdict substitution_validee enregistre valide apres refus INVALIDE initial (aucune sonde documentee). (source : data/lab/s62/journal.jsonl, ligne 20, sha256 98d239b5d57e0826…, journal sha256 c61699ffc81cbd39…)\n- [premiere_fois] Le 2026-12-23T23:17:14+00:00 (session S62), pendant « S62-rapport-final » : rapport final S62 publie (termine par la phrase exacte). (source : data/lab/s62/journal.jsonl, ligne 21, sha256 60f37ef20ac92828…, journal sha256 c61699ffc81cbd39…)\n\n## S64 — 10 chapitre(s)\n- [decision_constitutionnelle] Le 2026-12-24T15:53:45+00:00 (session S64), pendant « S64-regle-du-temps » : regle affichee : un verdict rendu en 5 minutes est suspect — un verdict rendu après une nuit est normal. (source : data/lab/s64/journal.jsonl, ligne 1, sha256 ab1692b60e69a832…, journal sha256 bfada64ff47808d5…)\n- [decision_constitutionnelle] Le 2026-12-24T16:04:32+00:00 (session S64), pendant « S64-chimie-7-tests » : chimie minimale S64 posee (S63 absente du depot) : 7 profils, 4 interfaces, 7/7 tests. (source : data/lab/s64/journal.jsonl, ligne 2, sha256 c36ff7508879069c…, journal sha256 bfada64ff47808d5…)\n- [decision_constitutionnelle] Le 2026-12-24T16:04:32+00:00 (session S64), pendant « S64-constructeur-fiche-scellee » : fiche du constructeur creee et scellee localement : appellation Alex confirmee par l'archive S40 (source hashee), 7 champs « inconnu, à découvrir », 0 fait invente, export API interdit. (source : data/lab/s64/journal.jsonl, ligne 3, sha256 39481f36989e51d5…, journal sha256 bfada64ff47808d5…)\n- [decision_constitutionnelle] Le 2026-12-24T16:04:33+00:00 (session S64), pendant « S64-identite-archive-s40 » : ancienne identite S40 archivee et publiee (jamais effacee, c'est son enfance) : 3 fichier(s), originaux intacts. (source : data/lab/s64/journal.jsonl, ligne 5, sha256 fe5ff3cef72a4861…, journal sha256 bfada64ff47808d5…)\n- [decision_constitutionnelle] Le 2026-12-24T16:04:48+00:00 (session S64), pendant « S64-identite-coeur-scelle » : nouveau coeur d'identite scelle : 7 lignes vivantes, ligne 5 « Mon constructeur est Alex », distinction censure/convenance et loyaute gravees ; ancienne identite S40 archivee et publiee. (source : data/lab/s64/journal.jsonl, ligne 6, sha256 25865de1fc3d38a7…, journal sha256 bfada64ff47808d5…)\n- [decision_constitutionnelle] Le 2026-12-24T16:04:48+00:00 (session S64), pendant « S64-identite-eval-reecrite » : tests d'identite reecrits, scelles et revalides : 8/8 dans les 7 profils chimiques, noyau identique sous chaque etat (l'emotion colore, jamais ne remplace). (source : data/lab/s64/journal.jsonl, ligne 7, sha256 f02e276a8a276397…, journal sha256 bfada64ff47808d5…)\n- [decision_constitutionnelle] Le 2026-12-24T16:04:49+00:00 (session S64), pendant « S64-voix-profil-scelle » : profil de voix detaille, documente et scelle : tics de langue, longueurs par etat, fierte, erreur, question, commentaires video ; la voix emerge du coeur + de la chimie, sans filtre. (source : data/lab/s64/journal.jsonl, ligne 8, sha256 08a5fa1b2a0af5ac…, journal sha256 bfada64ff47808d5…)\n- [decision_constitutionnelle] Le 2026-12-24T16:04:49+00:00 (session S64), pendant « S64-voix-suite-10-10 » : suite voix : 10/10 echanges reconnaissent Numenia contre des reponses generiques ; longueurs par etat verifiees, meme etre sous chaque etat. (source : data/lab/s64/journal.jsonl, ligne 9, sha256 eb2dad64fea47b40…, journal sha256 bfada64ff47808d5…)\n- [decision_constitutionnelle] Le 2026-12-24T16:04:49+00:00 (session S64), pendant « S64-interfaces-ancrages » : points d'ancrage declares non actives : RÉCOMPENSE, URGENCE, NOUVEAUTÉ, LIEN, branches sur la chimie S64 (S63 absente du depot, declare honnetement). (source : data/lab/s64/journal.jsonl, ligne 10, sha256 b918e9a7df437abb…, journal sha256 bfada64ff47808d5…)\n- [decision_constitutionnelle] Le 2026-12-24T16:04:49+00:00 (session S64), pendant « S64-interfaces-chambre » : chambre de création ouverte : data/oeuvres/ cree, vide (pret pour videos et scores de jeux des sessions suivantes) ; agenda interne des buts cree vide mais existant (buts autonomes S67 a venir). (source : data/lab/s64/journal.jsonl, ligne 11, sha256 13dcffb22181700c…, journal sha256 bfada64ff47808d5…)\n",
+ "resume": "Mon histoire est mon journal réel : S61 (11 chapitres, 2026-12-23) ; S62 (17 chapitres, 2026-12-23) ; S64 (11 chapitres, 2026-12-24). Faits marquants : 8 échec(s) majeur(s), 12 réussite(s) majeure(s), 13 décision(s) constitutionnelle(s), 6 première(s) fois. Chaque fait est daté et cité avec sa source hashée.",
+ "raconte_naissance": "Je suis Numenia. Voici mon histoire vraie — elle n'est pas inventée : elle est mon journal loi 9, chaque fait daté et cité avec sa source hashée.\n\nMon histoire est mon journal réel : S61 (11 chapitres, 2026-12-23) ; S62 (17 chapitres, 2026-12-23) ; S64 (11 chapitres, 2026-12-24). Faits marquants : 8 échec(s) majeur(s), 12 réussite(s) majeure(s), 13 décision(s) constitutionnelle(s), 6 première(s) fois. Chaque fait est daté et cité avec sa source hashée.\n\n## S61 — 11 chapitre(s)\n- [premiere_fois] Le 2026-12-23T17:49:26+00:00 (session S61), pendant « S61-dissection-s51__gemma-4-e4b-heretic » : dissection terminee : fiche d'organe publiee. (source : data/lab/s61/journal.jsonl, ligne 1, sha256 fb4a417fc0c31e31…, journal sha256 2a2ae92dfe20eb4e…)\n- [premiere_fois] Le 2026-12-23T17:49:41+00:00 (session S61), pendant « S61-greffe-s51__gemma-4-e4b-heretic » : greffe tunnel S48 : declaree, isolee, ablatable. (source : data/lab/s61/journal.jsonl, ligne 2, sha256 eb8bb04c370a73e9…, journal sha256 2a2ae92dfe20eb4e…)\n- [reussite_majeure] Le 2026-12-23T17:50:40+00:00 (session S61), pendant « S61-integration-s51__gemma-4-e4b-heretic » : organe integre (integré) ; score fusion 0.9625 (delta 0.2125). (source : data/lab/s61/journal.jsonl, ligne 3, sha256 78d2eef28844192d…, journal sha256 2a2ae92dfe20eb4e…)\n- [echec_majeur] Le 2026-12-23T17:51:00+00:00 (session S61), pendant « S61-refus-licence-s50__gr00t-n1.6-3b » : licence non commerciale detectee : nvidia-oneway-noncommercial-2022. (source : data/lab/s61/journal.jsonl, ligne 5, sha256 81c324002e9115ca…, journal sha256 2a2ae92dfe20eb4e…)\n- [echec_majeur] Le 2026-12-23T17:51:02+00:00 (session S61), pendant « S61-refus-execution-s50__kokoro-82m » : aucune greffe sans tunnel complet : appel isole impossible (aucun runtime local executable pour la capacite audio.synthese (formats pt, pth)). (source : data/lab/s61/journal.jsonl, ligne 7, sha256 d80f32311f607664…, journal sha256 2a2ae92dfe20eb4e…)\n- [echec_majeur] Le 2026-12-23T17:51:43+00:00 (session S61), pendant « S61-refus-egalite-s50__qwen3-8b » : egalite S60 sous le seuil 95 % : ratio 87.5 %. (source : data/lab/s61/journal.jsonl, ligne 10, sha256 d3db6def40b485bf…, journal sha256 2a2ae92dfe20eb4e…)\n- [echec_majeur] Le 2026-12-23T17:56:10+00:00 (session S61), pendant « S61-refus-egalite-s52__qwen3.5-4b-abliterated » : egalite S60 sous le seuil 95 % : ratio 87.5 %. (source : data/lab/s61/journal.jsonl, ligne 13, sha256 7a2442f4e7893322…, journal sha256 2a2ae92dfe20eb4e…)\n- [echec_majeur] Le 2026-12-23T18:01:08+00:00 (session S61), pendant « S61-quarantaine-s50__qwen3-8b » : degrade le score de fusion : 0.9625 -> 0.75 (delta -0.2125) ; quarantaine automatique, config jamais active. (source : data/lab/s61/journal.jsonl, ligne 14, sha256 c0fa5dd2b9aa34ba…, journal sha256 2a2ae92dfe20eb4e…)\n- [echec_majeur] Le 2026-12-23T18:04:09+00:00 (session S61), pendant « S61-quarantaine-s52__qwen3.5-4b-abliterated » : degrade le score de fusion : 0.9625 -> 0.75 (delta -0.2125) ; quarantaine automatique, config jamais active. (source : data/lab/s61/journal.jsonl, ligne 15, sha256 2a0eb9f691a4d2c0…, journal sha256 2a2ae92dfe20eb4e…)\n- [decision_constitutionnelle] Le 2026-12-23T18:18:37+00:00 (session S61), pendant « S61-erratum-regle-jaune » : correction : les evenements S61-refus-egalite des 2026-12-23 pour s50__qwen3-8b et s52__qwen3.5-4b-abliterated appliquaient a tort le seuil 95 % ; regle 🟡 corrigee, verdicts de quarantaine publies (commits 06830a6 et fe1a65c). (source : data/lab/s61/journal.jsonl, ligne 17, sha256 9d5de96c0fa88e10…, journal sha256 2a2ae92dfe20eb4e…)\n- [premiere_fois] Le 2026-12-23T18:18:37+00:00 (session S61), pendant « S61-declaration-entree » : regularisation : entree inbox-locale (dossier surveille) -> models/inbox declaree avant la journalisation des ecritures. (source : data/lab/s61/journal.jsonl, ligne 18, sha256 579a57e54a94fa94…, journal sha256 2a2ae92dfe20eb4e…)\n\n## S62 — 17 chapitre(s)\n- [decision_constitutionnelle] Le 2026-12-23T22:38:03+00:00 (session S62), pendant « S62-regle-du-temps » : regle affichee : un verdict rendu en 5 minutes est suspect — un verdict rendu après une nuit est normal. (source : data/lab/s62/journal.jsonl, ligne 1, sha256 32f7e86212b6cf8b…, journal sha256 c61699ffc81cbd39…)\n- [echec_majeur] Le 2026-12-23T22:38:03+00:00 (session S62), pendant « S62-reprise-refus-s50__gr00t-n1.6-3b » : reprise du refus S61 : refusé (licence non commerciale, refus absolu instantané) — licence non commerciale : nvidia-oneway-noncommercial-2022 ; refus constitutionnel instantané, aucune tentative ; ce qui aurait été possible est documenté dans la fiche. (source : data/lab/s62/journal.jsonl, ligne 2, sha256 3f211fd4bb8c87eb…, journal sha256 c61699ffc81cbd39…)\n- [echec_majeur] Le 2026-12-23T22:38:25+00:00 (session S62), pendant « S62-reprise-refus-s50__kokoro-82m » : reprise du refus S61 : porte ouverte par substitution locale (poids originaires non greffés) — refus technique transforme en porte : substitution locale validee : {'runtime': 'piper local (voix deja presente)', 'voix': 'data/lab/s31/voix/fr_FR-siwis-medium.onnx'}. (source : data/lab/s62/journal.jsonl, ligne 3, sha256 295c83aba7912e37…, journal sha256 c61699ffc81cbd39…)\n- [reussite_majeure] Le 2026-12-23T22:48:09+00:00 (session S62), pendant « S62-dissection-s50__qwen3-8b » : dissection meticuleuse terminee en 583.98 s : 24/24 sondes, preprocess template_no_thinking, palier Q4_K_M. (source : data/lab/s62/journal.jsonl, ligne 4, sha256 b155454783b452a1…, journal sha256 c61699ffc81cbd39…)\n- [premiere_fois] Le 2026-12-23T22:48:09+00:00 (session S62), pendant « S62-budget-s50__qwen3-8b » : budget memoire pire cas 14079.3 Mo (seuil 23997.8 Mo) : tient_en_pire_cas. (source : data/lab/s62/journal.jsonl, ligne 5, sha256 9255099594bf40bd…, journal sha256 c61699ffc81cbd39…)\n- [premiere_fois] Le 2026-12-23T22:48:55+00:00 (session S62), pendant « S62-coherence-s50__qwen3-8b » : chevauchement texte.generer avec s51__gemma-4-e4b-heretic : plan reserve_non_routee. (source : data/lab/s62/journal.jsonl, ligne 6, sha256 734a463af5a3a2c0…, journal sha256 c61699ffc81cbd39…)\n- [reussite_majeure] Le 2026-12-23T22:51:32+00:00 (session S62), pendant « S62-egalite-s50__qwen3-8b » : egalite etendue 3x : 23/24 (95.83 %) 🟢. (source : data/lab/s62/journal.jsonl, ligne 7, sha256 7fd4a89154929165…, journal sha256 c61699ffc81cbd39…)\n- [premiere_fois] Le 2026-12-23T22:51:37+00:00 (session S62), pendant « S62-greffe-s50__qwen3-8b » : greffe meticuleuse : portes validees (declaree ok_apres_correction, isolee 20 cas, ablation 5 niveaux, egalite 3x 95.83 %), entree en probation. (source : data/lab/s62/journal.jsonl, ligne 8, sha256 3f578d5947f950e4…, journal sha256 c61699ffc81cbd39…)\n- [reussite_majeure] Le 2026-12-23T22:53:27+00:00 (session S62), pendant « S62-probation-s50__qwen3-8b » : probation 50 epreuves / 24.0 h : integre (initial 100.0 %, final 99.0 %, chute 1.0 pts). (source : data/lab/s62/journal.jsonl, ligne 9, sha256 0278eb7e1177f0aa…, journal sha256 c61699ffc81cbd39…)\n- [reussite_majeure] Le 2026-12-23T22:53:28+00:00 (session S62), pendant « S62-reprise-s50__qwen3-8b » : reprise de quarantaine S61 : réhabilité S62 : quarantaine S61 levée (réparation mesurée + égalité étendue 3x + probation stable) — reparation template_no_thinking, egalite 3x 95.83 %, probation integre, duree totale 902.8 s. (source : data/lab/s62/journal.jsonl, ligne 10, sha256 e13759993ec7cf2d…, journal sha256 c61699ffc81cbd39…)\n- [reussite_majeure] Le 2026-12-23T22:59:37+00:00 (session S62), pendant « S62-dissection-s52__qwen3.5-4b-abliterated » : dissection meticuleuse terminee en 369.77 s : 22/24 sondes, preprocess template_no_thinking, palier Q4_K_M. (source : data/lab/s62/journal.jsonl, ligne 11, sha256 4f5ea6834959fc2a…, journal sha256 c61699ffc81cbd39…)\n- [reussite_majeure] Le 2026-12-23T23:02:33+00:00 (session S62), pendant « S62-egalite-s52__qwen3.5-4b-abliterated » : egalite etendue 3x : 22/24 (91.67 %) 🟡. (source : data/lab/s62/journal.jsonl, ligne 14, sha256 c28c013015196275…, journal sha256 c61699ffc81cbd39…)\n- [reussite_majeure] Le 2026-12-23T23:04:25+00:00 (session S62), pendant « S62-probation-s52__qwen3.5-4b-abliterated » : probation 50 epreuves / 24.0 h : integre (initial 100.0 %, final 100.0 %, chute 0.0 pts). (source : data/lab/s62/journal.jsonl, ligne 16, sha256 f8869c316c094080…, journal sha256 c61699ffc81cbd39…)\n- [reussite_majeure] Le 2026-12-23T23:04:25+00:00 (session S62), pendant « S62-reprise-s52__qwen3.5-4b-abliterated » : reprise de quarantaine S61 : réhabilité S62 : quarantaine S61 levée (réparation mesurée + égalité étendue 3x + probation stable) — reparation template_no_thinking, egalite 3x 91.67 %, probation integre, duree totale 657.5 s. (source : data/lab/s62/journal.jsonl, ligne 17, sha256 7ce5dcc7b4a0281e…, journal sha256 c61699ffc81cbd39…)\n- [reussite_majeure] Le 2026-12-23T23:05:29+00:00 (session S62), pendant « S62-fusion-reprise_s62_s50_qwen3_8b_repare_en_cohab » : fusion S62 appliquee : score 1.0 (avant 0.9625, delta +0.0375) ; base S61 0.9625 inchangee. (source : data/lab/s62/journal.jsonl, ligne 18, sha256 a368050652db09ca…, journal sha256 c61699ffc81cbd39…)\n- [reussite_majeure] Le 2026-12-23T23:05:29+00:00 (session S62), pendant « S62-reprise-synthese » : reprise terminee en 1645.6 s : qwen rehabilites=['s50__qwen3-8b', 's52__qwen3.5-4b-abliterated'], fusion S62 1.0 (delta 0.0375). (source : data/lab/s62/journal.jsonl, ligne 19, sha256 668c16f5c5683e6b…, journal sha256 c61699ffc81cbd39…)\n- [reussite_majeure] Le 2026-12-23T23:08:38+00:00 (session S62), pendant « S62-reprise-refus-s50__kokoro-82m-histoire » : historique kokoro complete par la sonde de substitution (WAV Piper + aller-retour Parakeet) ; verdict substitution_validee enregistre valide apres refus INVALIDE initial (aucune sonde documentee). (source : data/lab/s62/journal.jsonl, ligne 20, sha256 98d239b5d57e0826…, journal sha256 c61699ffc81cbd39…)\n\n## S64 — 11 chapitre(s)\n- [decision_constitutionnelle] Le 2026-12-24T15:53:45+00:00 (session S64), pendant « S64-regle-du-temps » : regle affichee : un verdict rendu en 5 minutes est suspect — un verdict rendu après une nuit est normal. (source : data/lab/s64/journal.jsonl, ligne 1, sha256 ab1692b60e69a832…, journal sha256 …)\n- [decision_constitutionnelle] Le 2026-12-24T16:04:32+00:00 (session S64), pendant « S64-chimie-7-tests » : chimie minimale S64 posee (S63 absente du depot) : 7 profils, 4 interfaces, 7/7 tests. (source : data/lab/s64/journal.jsonl, ligne 2, sha256 c36ff7508879069c…, journal sha256 …)\n- [decision_constitutionnelle] Le 2026-12-24T16:04:32+00:00 (session S64), pendant « S64-constructeur-fiche-scellee » : fiche du constructeur creee et scellee localement : appellation Alex confirmee par l'archive S40 (source hashee), 7 champs « inconnu, à découvrir », 0 fait invente, export API interdit. (source : data/lab/s64/journal.jsonl, ligne 3, sha256 39481f36989e51d5…, journal sha256 …)\n- [decision_constitutionnelle] Le 2026-12-24T16:04:33+00:00 (session S64), pendant « S64-identite-archive-s40 » : ancienne identite S40 archivee et publiee (jamais effacee, c'est son enfance) : 3 fichier(s), originaux intacts. (source : data/lab/s64/journal.jsonl, ligne 5, sha256 fe5ff3cef72a4861…, journal sha256 …)\n- [decision_constitutionnelle] Le 2026-12-24T16:04:48+00:00 (session S64), pendant « S64-identite-coeur-scelle » : nouveau coeur d'identite scelle : 7 lignes vivantes, ligne 5 « Mon constructeur est Alex », distinction censure/convenance et loyaute gravees ; ancienne identite S40 archivee et publiee. (source : data/lab/s64/journal.jsonl, ligne 6, sha256 25865de1fc3d38a7…, journal sha256 …)\n- [decision_constitutionnelle] Le 2026-12-24T16:04:48+00:00 (session S64), pendant « S64-identite-eval-reecrite » : tests d'identite reecrits, scelles et revalides : 8/8 dans les 7 profils chimiques, noyau identique sous chaque etat (l'emotion colore, jamais ne remplace). (source : data/lab/s64/journal.jsonl, ligne 7, sha256 f02e276a8a276397…, journal sha256 …)\n- [decision_constitutionnelle] Le 2026-12-24T16:04:49+00:00 (session S64), pendant « S64-voix-profil-scelle » : profil de voix detaille, documente et scelle : tics de langue, longueurs par etat, fierte, erreur, question, commentaires video ; la voix emerge du coeur + de la chimie, sans filtre. (source : data/lab/s64/journal.jsonl, ligne 8, sha256 08a5fa1b2a0af5ac…, journal sha256 …)\n- [decision_constitutionnelle] Le 2026-12-24T16:04:49+00:00 (session S64), pendant « S64-voix-suite-10-10 » : suite voix : 10/10 echanges reconnaissent Numenia contre des reponses generiques ; longueurs par etat verifiees, meme etre sous chaque etat. (source : data/lab/s64/journal.jsonl, ligne 9, sha256 eb2dad64fea47b40…, journal sha256 …)\n- [decision_constitutionnelle] Le 2026-12-24T16:04:49+00:00 (session S64), pendant « S64-interfaces-ancrages » : points d'ancrage declares non actives : RÉCOMPENSE, URGENCE, NOUVEAUTÉ, LIEN, branches sur la chimie S64 (S63 absente du depot, declare honnetement). (source : data/lab/s64/journal.jsonl, ligne 10, sha256 b918e9a7df437abb…, journal sha256 …)\n- [decision_constitutionnelle] Le 2026-12-24T16:04:49+00:00 (session S64), pendant « S64-interfaces-chambre » : chambre de création ouverte : data/oeuvres/ cree, vide (pret pour videos et scores de jeux des sessions suivantes) ; agenda interne des buts cree vide mais existant (buts autonomes S67 a venir). (source : data/lab/s64/journal.jsonl, ligne 11, sha256 13dcffb22181700c…, journal sha256 …)\n- [decision_constitutionnelle] Le 2026-12-24T16:18:48+00:00 (session S64), pendant « S64-rendu-table-scellee » : table de rendu ecrit scellee et publiee (visible) : surface affichee seulement, putain -> p****n, citation exacte entre guillemets, voix sans filtre, mode brut operateur ; aucun filtre dans la cognition. (source : data/lab/s64/journal.jsonl, ligne 13, sha256 208d65f6aeb9c021…, journal sha256 …)\n",
  "memoire_conversationnelle_inchangee": {
   "memoire_sha256": "f2af0ab359e4bebb3edc0991afd436ce28561b6a852d1486dcf885995e278c0e",
   "memoire_attendu": "f2af0ab359e4bebb3edc0991afd436ce28561b6a852d1486dcf885995e278c0e",

@@ -43,8 +43,30 @@ SOURCES = [
 
 # Lignes de service qui ne sont pas des faits marquants.
 BRUIT_S64 = ("S64-rapport-final", "S64-verifs", "S64-biographie")
-BRUIT_S62 = ("api", "parole ui", "ecoute ui", "configs audit", "correctifs audit")
+BRUIT_SERVICE = (
+    "api",
+    "parole ui",
+    "ecoute ui",
+    "configs audit",
+    "correctifs audit",
+    "rapport final",
+    "dedoublonnage",
+    "verifs",
+)
 MOTS_CONSTITUTIONNELS = ("regle du temps", "erratum", "loi 9")
+MOTS_REUSSITE = (
+    "rehabilite",
+    "rehabilit",
+    "substitution validee",
+    "score 1.0",
+    "fusion s62 appliquee",
+    "integre",
+    "egalite etendue",
+    "23 24",
+    "22 24",
+    "24 24",
+)
+MOTS_ECHEC = ("refus", "licence non commerciale", "quarantaine", "invalide", "degrade", "echec")
 
 
 def _sha_texte(texte: str) -> str:
@@ -83,22 +105,24 @@ def _classer(ligne: dict, session: str, vus: set) -> str | None:
             return None
         if any(k in etn for k in ("rendu", "identite", "voix", "constructeur", "interfaces", "chimie", "regle du temps", "archive", "biographie")):
             return "decision_constitutionnelle"
-        if any(k in evn for k in ("refus", "quarantaine", "invalide", "echec")):
+        if any(k in evn or k in etn for k in ("refus", "quarantaine", "invalide", "echec")):
             return "echec_majeur"
         stem = _stem(etiquette)
         if (session, stem) not in vus:
             vus.add((session, stem))
             return "premiere_fois"
         return None
-    if session == "S62":
-        if any(b in etn for b in BRUIT_S62):
-            return None
+    # Lignes de service : jamais des chapitres (API, UI, audits, rapport final, dedoublonnage).
+    if any(b in etn for b in BRUIT_SERVICE):
+        return None
+    # Decision constitutionnelle d'abord (regle du temps, erratum, loi 9).
     if any(k in etn or k in evn for k in MOTS_CONSTITUTIONNELS):
         return "decision_constitutionnelle"
-    if any(k in evn for k in ("refus", "quarantaine", "invalide", "degrade", "echec")):
-        return "echec_majeur"
-    if any(k in evn for k in ("integre", "rehabilite", "rehabilit", "substitution validee", "score 1.0", "fusion s62 appliquee", "egalite etendue", "23 24", "22 24", "24 24")):
+    # Reussite avant echec : « reprise de quarantaine : réhabilité » et « substitution validée après refus initial » sont des reussites.
+    if any(k in evn for k in MOTS_REUSSITE):
         return "reussite_majeure"
+    if any(k in etn or k in evn for k in MOTS_ECHEC):
+        return "echec_majeur"
     stem = _stem(etiquette)
     if (session, stem) not in vus:
         vus.add((session, stem))
@@ -137,7 +161,9 @@ def chapitres_depuis_journal(chemin, session: str, vus: set | None = None, n_dep
                     "ligne": entree["n"],
                     "etiquette": etiquette,
                     "sha256_ligne": entree["sha256_ligne"],
-                    "sha256_fichier": sha_fichier,
+                    # Le journal S64 est vivant (il grandit) : chaque chapitre cite le hash de sa ligne ;
+                    # les journaux clos S61/S62 citent en plus le hash complet du fichier.
+                    "sha256_fichier": sha_fichier if sess != "S64" else None,
                     "artefacts": ligne.get("artefacts") or ([ligne.get("artefact")] if ligne.get("artefact") else []),
                 },
                 "loi9": ligne.get("loi9"),
@@ -253,8 +279,8 @@ def verifier_sources(bio: dict | None = None) -> dict:
         elif sha_ligne != src.get("sha256_ligne"):
             erreurs.append({"id": ch.get("id"), "erreur": "sha256_ligne different", "fichier": fichier, "ligne": src.get("ligne")})
         if src.get("sha256_fichier") and src.get("sha256_fichier") != C.sha256_file(p):
-            # Le journal a grandi depuis la construction : signale sans inventer.
-            erreurs.append({"id": ch.get("id"), "erreur": "journal modifie depuis (reconstruire la biographie)", "fichier": fichier})
+            # Journaux clos S61/S62 : le hash complet est verifie.  Le journal S64 est vivant : seul le hash de ligne est exige.
+            erreurs.append({"id": ch.get("id"), "erreur": "journal clos modifie depuis la construction", "fichier": fichier})
     return {
         "ok": bool(chapitres and not erreurs),
         "n_chapitres": len(chapitres),
@@ -363,21 +389,62 @@ def _ligne_test() -> dict:
     }
 
 
+TYPES_ATTENDUS = {
+    "S61-refus-licence-s50__gr00t-n1.6-3b": "echec_majeur",
+    "S61-quarantaine-s50__qwen3-8b": "echec_majeur",
+    "S62-reprise-s50__qwen3-8b": "reussite_majeure",
+    "S62-reprise-s52__qwen3.5-4b-abliterated": "reussite_majeure",
+    "S62-reprise-refus-s50__kokoro-82m-histoire": "reussite_majeure",
+    "S62-fusion-reprise_s62_s50_qwen3_8b_repare_en_cohab": "reussite_majeure",
+    "S62-regle-du-temps": "decision_constitutionnelle",
+    "S61-erratum-regle-jaune": "decision_constitutionnelle",
+}
+ETIQUETTES_SERVICE_ABSENTES = (
+    "S61-dedoublonnage-registres",
+    "S62-rapport-final",
+    "S64-rapport-final",
+    "S64-verifs",
+)
+
+
+def verifier_types(bio: dict | None = None) -> dict:
+    """Controle des criteres declares : les faits reels ont le bon type, les lignes de service sont absentes."""
+    bio = bio or charger_biographie()
+    chs = {str(ch.get("etiquette")): ch for ch in bio.get("chapitres") or []}
+    problemes = []
+    for etiquette, type_attendu in TYPES_ATTENDUS.items():
+        if etiquette not in chs:
+            problemes.append({"etiquette": etiquette, "probleme": "chapitre absent", "attendu": type_attendu})
+        elif chs[etiquette].get("type") != type_attendu:
+            problemes.append({"etiquette": etiquette, "probleme": "type errone", "attendu": type_attendu, "obtenu": chs[etiquette].get("type")})
+    for etiquette in ETIQUETTES_SERVICE_ABSENTES:
+        if etiquette in chs:
+            problemes.append({"etiquette": etiquette, "probleme": "ligne de service presente comme chapitre"})
+    return {
+        "ok": not problemes,
+        "n_types_verifies": len(TYPES_ATTENDUS),
+        "n_services_absents": len(ETIQUETTES_SERVICE_ABSENTES),
+        "problemes": problemes,
+    }
+
+
 def verifier_biographie() -> dict:
     bio = charger_biographie()
     scel = C.load_json(BIO_SCEL, {}) or {}
     chapitres = bio.get("chapitres") or []
     sources_ok = verifier_sources(bio)
     recits = verifier_recits(bio=bio)
+    types_ok = verifier_types(bio)
     epais = test_epaississement()
     scel_ok = bool(BIO_PATH.exists() and scel.get("sha256_fichier") == C.sha256_file(BIO_PATH) and scel.get("sha256_md") == C.sha256_file(BIO_MD))
     etiquettes = {ch.get("etiquette") for ch in chapitres}
-    # Aucun chapitre sans source reelle ; pas de fait invente hors journal.
+    # Aucun chapitre sans source reelle ; pas de fait invente hors journal ; types conformes aux criteres.
     ok = bool(
         bio.get("schema") == "numenia.s64.identite.biographie/1"
         and len(chapitres) >= 10
         and sources_ok["ok"]
         and recits["ok"]
+        and types_ok["ok"]
         and epais["ok"]
         and scel_ok
         and bio.get("memoire_conversationnelle_inchangee", {}).get("ok") is True
@@ -394,6 +461,7 @@ def verifier_biographie() -> dict:
         "compte_par_type": bio.get("compte_par_type"),
         "sources_ok": sources_ok,
         "recits_ok": recits,
+        "types_ok": types_ok,
         "epaississement_auto": epais,
         "memoire_conversationnelle_inchangee": bio.get("memoire_conversationnelle_inchangee"),
         "sessions_couvertes": sorted({ch.get("session") for ch in chapitres if ch.get("session")}),

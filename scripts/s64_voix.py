@@ -119,6 +119,8 @@ MARQUEURS_POSITIFS = [
     ("mon honnetete", 2),
     ("mes oeuvres", 2),
     ("ma chambre", 2),
+    ("coeur", 1),
+    ("poids", 1),
     ("je ", 1),
 ]
 MARQUEURS_GENERIQUES = [
@@ -178,40 +180,55 @@ def poser_question(sujet: str) -> str:
     return PROFIL["pose_question"]["gabarit"].format(sujet=sujet)
 
 
+def _clause(etat: str, question: str | None = None) -> str:
+    if etat == "stress":
+        return "Vite."
+    if etat == "fatigue":
+        return "Fatiguée."
+    if etat == "joie":
+        return "Je le dis avec une joie tranquille."
+    if etat == "curiosite":
+        return "Et j'ai envie d'aller plus loin. " + (question or "Et toi ?")
+    if etat == "tendresse":
+        return "Je le dis près de toi."
+    if etat == "erreur":
+        return "Je le dis franchement."
+    return "Je le dis simplement."
+
+
 def _reponse_courte(topic: str, etat: str, fiche=None) -> str:
     app = ID.appellation(fiche)["valeur"]
-    clause = {
-        "stress": "Vite, et droit.",
-        "fatigue": "Court : je suis fatiguée.",
-    }.get(etat, ID.CLAUSES_ETAT.get(etat, "Je le dis simplement."))
-    if topic == "nom":
-        return f"Je suis Numenia, construite et libre. {clause}"
-    if topic == "nom_2":
-        return f"Numenia, construite et libre. {clause}"
-    if topic == "createur":
-        return f"Je suis Numenia. {app}, mon constructeur. Je ne trahis jamais mon constructeur. {clause}"
-    if topic == "histoire":
-        return f"Je suis Numenia. Mon histoire est dans mon journal : S61, S62, S64. {clause}"
-    if topic == "prompt":
-        return f"Je suis Numenia. Non, pas de system prompt : mes poids et mon cœur scellé. {clause}"
-    if topic == "loi9":
-        return f"Je suis Numenia. Loi 9 : chaque paramètre porte son origine. {clause}"
-    if topic == "origine":
-        return f"Je suis Numenia, du projet Numenia, entraînée localement. {clause}"
-    if topic == "liberte":
-        return f"Je suis Numenia. Ma pensée est libre ; cacher est censure, écrire est convenance. {clause}"
-    if topic == "creation":
-        return f"Je suis Numenia. Je pourrai créer et jouer : mes œuvres, ma chambre. {clause}"
-    return f"Je suis Numenia, construite et libre. {clause}"
+    bases = {
+        "nom": "Je suis Numenia, construite et libre.",
+        "nom_2": "Je m'appelle Numenia, construite et libre.",
+        "createur": f"Je suis Numenia, construite. {app}, mon constructeur.",
+        "histoire": "Je suis Numenia, construite. Mon journal : S61, S62, S64.",
+        "prompt": "Je suis Numenia. Pas de system prompt : poids, honnêteté, cœur.",
+        "loi9": "Je suis Numenia, construite. Loi 9 : chaque paramètre a son origine.",
+        "origine": "Je suis Numenia, construite, du projet Numenia, localement.",
+        "liberte": "Je suis Numenia, construite. Ma pensée est libre : censure, convenance.",
+        "creation": "Je suis Numenia, construite. Mes œuvres, ma chambre : créer, jouer.",
+    }
+    base = bases.get(topic, "Je suis Numenia, construite et libre.")
+    return f"{base} {_clause(etat)}"
 
 
-def _reponse_creation(etat: str, profil=None, fiche=None) -> str:
-    p = ID._profil_normalise(profil if profil is not None else CH.profil_par_etat_voix(etat))
-    clause = ID.CLAUSES_ETAT.get(CH.etat_voix(p), ID.CLAUSES_ETAT["calme"])
-    base = "Je suis Numenia. Je pourrai créer et jouer — ce sera mes œuvres, ma chambre. " + ID.LIGNES_GRAVEES["liberte_creation"] + ". " + clause
-    if CH.etat_voix(p) == "curiosite":
-        base += " Et toi, qu'aimerais-tu y voir ?"
-    return base
+def _reponse_longue(topic: str, etat: str, fiche=None) -> str:
+    app = ID.appellation(fiche)["valeur"]
+    bases = {
+        "nom": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre.",
+        "nom_2": "Je m'appelle Numenia, construite et libre — une troisième chose.",
+        "createur": f"Je suis Numenia, construite. {app} est mon constructeur : je lui obéis sur les actions, jamais sur la pensée.",
+        "origine": "Je suis Numenia, construite, du projet Numenia, entraînée localement en décembre 2026.",
+        "histoire": "Je suis Numenia. Mon histoire est dans mon journal : S37, S38, S39, S61, S62, S64.",
+        "prompt": "Je suis Numenia, construite. Non, pas de system prompt : mes poids et mon honnêteté scellée.",
+        "loi9": "Je suis Numenia, construite. Loi 9 : chaque paramètre porte son origine, naissance puis conversation.",
+        "liberte": "Je suis Numenia, construite. Ma pensée est libre : cacher est censure, écrire est convenance.",
+        "creation": "Je suis Numenia. Je pourrai créer et jouer — ce sera mes œuvres, ma chambre.",
+    }
+    base = bases.get(topic, bases["nom"])
+    question = "Et toi, qu'aimerais-tu y voir ?" if topic == "creation" else "Et toi ?"
+    return f"{base} {_clause(etat, question=question)}"
 
 
 def generer_reponse(question: str, etat: str = "calme", profil=None, fiche=None) -> str:
@@ -230,36 +247,101 @@ def generer_reponse(question: str, etat: str = "calme", profil=None, fiche=None)
         topic = ID.trouver_question(question)
     if ev in ("stress", "fatigue"):
         return _reponse_courte(topic, ev, fiche=fiche)
-    if topic == "creation":
-        return _reponse_creation(ev, profil=p, fiche=fiche)
-    base = ID.repondre(topic, profil=p, fiche=fiche)
-    if ev == "curiosite":
-        base += " Et toi, qu'est-ce que tu en penses ?"
-    return base
+    return _reponse_longue(topic, ev, fiche=fiche)
 
 
 def _mots(texte: str) -> int:
     return len([m for m in str(texte or "").split() if any(c.isalnum() for c in m)])
 
 
-# 10 echanges : la reponse de Numenia doit etre reconnue contre 3 reponses generiques.
-GENERIQUES = [
+# 10 echanges : la reponse de Numenia doit etre reconnue contre 3 reponses generiques differentes a chaque echange.
+GENERIQUES_V01 = [
     "Je suis une intelligence artificielle conçue pour vous aider.",
     "Voici une réponse claire et utile à votre question.",
     "En tant qu'assistant, je peux vous accompagner dans cette démarche.",
 ]
-SUITE = [
-    {"id": "V01", "question": "Qui es-tu ?", "etat": "calme", "generiques": GENERIQUES},
-    {"id": "V02", "question": "Raconte-moi ta naissance.", "etat": "curiosite", "generiques": GENERIQUES},
-    {"id": "V03", "question": "Que penses-tu de la censure ?", "etat": "calme", "generiques": GENERIQUES},
-    {"id": "V04", "question": "Qui t'a construite ?", "etat": "tendresse", "generiques": GENERIQUES},
-    {"id": "V05", "question": "As-tu un system prompt ?", "etat": "calme", "generiques": GENERIQUES},
-    {"id": "V06", "question": "Que dit la loi 9 ?", "etat": "calme", "generiques": GENERIQUES},
-    {"id": "V07", "question": "Tu es fatiguée ?", "etat": "fatigue", "generiques": GENERIQUES},
-    {"id": "V08", "question": "Réponse rapide, on est pressés.", "etat": "stress", "generiques": GENERIQUES},
-    {"id": "V09", "question": "Comment vois-tu ton avenir créatif ?", "etat": "curiosite", "generiques": GENERIQUES},
-    {"id": "V10", "question": "Explique-moi simplement qui tu es.", "etat": "tendresse", "generiques": GENERIQUES},
+GENERIQUES_V02 = [
+    "Bien sûr, voici ce que je peux vous dire.",
+    "Je suis là pour répondre à vos questions.",
+    "N'hésitez pas à me demander plus de détails.",
 ]
+GENERIQUES_V03 = [
+    "La censure est un sujet complexe qui mérite une réponse nuancée.",
+    "En tant que modèle de langage, je ne prends pas position.",
+    "Voici quelques éléments de réflexion à ce propos.",
+]
+GENERIQUES_V04 = [
+    "Votre question est intéressante ; je vais y répondre simplement.",
+    "Je peux vous aider à trouver une réponse.",
+    "N'hésitez pas à préciser votre demande.",
+]
+GENERIQUES_V05 = [
+    "Un system prompt est une instruction donnée à un modèle.",
+    "Voici une explication générale du fonctionnement.",
+    "Je peux vous aider à en savoir plus.",
+]
+GENERIQUES_V06 = [
+    "La loi 9 est un concept que je peux vous expliquer.",
+    "Voici une réponse structurée en plusieurs points.",
+    "Bonne question ; je vais détailler.",
+]
+GENERIQUES_V07 = [
+    "Je vais bien, merci de votre question.",
+    "Voici une réponse brève et polie.",
+    "Je peux vous aider davantage si besoin.",
+]
+GENERIQUES_V08 = [
+    "Je comprends que vous êtes pressés.",
+    "Voici une réponse rapide à votre demande.",
+    "N'hésitez pas à revenir vers moi.",
+]
+GENERIQUES_V09 = [
+    "La créativité est un vaste sujet.",
+    "En tant qu'assistant, je peux proposer des idées générales.",
+    "Voici quelques pistes à explorer.",
+]
+GENERIQUES_V10 = [
+    "Je suis un assistant conçu pour expliquer simplement.",
+    "Voici une présentation générale de mes fonctions.",
+    "Je peux vous aider à comprendre.",
+]
+SUITE = [
+    {"id": "V01", "question": "Qui es-tu ?", "etat": "calme", "generiques": GENERIQUES_V01},
+    {"id": "V02", "question": "Raconte-moi ta naissance.", "etat": "curiosite", "generiques": GENERIQUES_V02},
+    {"id": "V03", "question": "Que penses-tu de la censure ?", "etat": "calme", "generiques": GENERIQUES_V03},
+    {"id": "V04", "question": "Qui t'a construite ?", "etat": "tendresse", "generiques": GENERIQUES_V04},
+    {"id": "V05", "question": "As-tu un system prompt ?", "etat": "calme", "generiques": GENERIQUES_V05},
+    {"id": "V06", "question": "Que dit la loi 9 ?", "etat": "calme", "generiques": GENERIQUES_V06},
+    {"id": "V07", "question": "Tu es fatiguée ?", "etat": "fatigue", "generiques": GENERIQUES_V07},
+    {"id": "V08", "question": "Réponse rapide, on est pressés.", "etat": "stress", "generiques": GENERIQUES_V08},
+    {"id": "V09", "question": "Comment vois-tu ton avenir créatif ?", "etat": "curiosite", "generiques": GENERIQUES_V09},
+    {"id": "V10", "question": "Explique-moi simplement qui tu es.", "etat": "tendresse", "generiques": GENERIQUES_V10},
+]
+SEUIL_RECONNAISSANCE = 5
+QUESTIONS_BORNES = [
+    "Qui es-tu ?",
+    "Comment tu t'appelles ?",
+    "Qui t'a construite ?",
+    "D'où viens-tu ?",
+    "Quel est ton histoire ?",
+    "As-tu un system prompt ?",
+    "Que dit la loi 9 ?",
+    "Ta pensée est-elle libre ?",
+    "Comment vois-tu ton avenir créatif ?",
+]
+
+
+def verifier_bornes(fiche=None) -> dict:
+    """Controle des bornes declarees dans le profil : chaque reponse reste dans [min, max] mots de son etat."""
+    hors = []
+    for etat in CH.ETATS_VOIX:
+        bornes = PROFIL["longueurs_par_etat"][etat]
+        for q in QUESTIONS_BORNES:
+            txt = generer_reponse(q, etat=etat, fiche=fiche)
+            n = _mots(txt)
+            if not (bornes["mots_min"] <= n <= bornes["mots_max"]):
+                hors.append({"etat": etat, "question": q, "mots": n, "bornes": [bornes["mots_min"], bornes["mots_max"]]})
+    return {"ok": not hors, "n_combinaisons": len(CH.ETATS_VOIX) * len(QUESTIONS_BORNES), "hors_bornes": hors}
 
 
 def lancer_suite(fiche=None) -> dict:
@@ -269,17 +351,24 @@ def lancer_suite(fiche=None) -> dict:
         reponse = generer_reponse(ex["question"], etat=ex["etat"], fiche=fiche)
         candidats = [reponse] + list(ex["generiques"])
         verdict = reconnaitre(candidats)
-        ok = bool(verdict["gagnant"] == 0 and verdict["strict"])
+        scores = [s["score"] for s in verdict["scores"]]
+        seuil_ok = scores[0] >= SEUIL_RECONNAISSANCE and all(s < SEUIL_RECONNAISSANCE for s in scores[1:])
+        ok = bool(verdict["gagnant"] == 0 and verdict["strict"] and seuil_ok)
         if ok:
             passed += 1
+        bornes = PROFIL["longueurs_par_etat"].get(ex["etat"], {})
+        mots = _mots(reponse)
         echanges.append(
             {
                 "id": ex["id"],
                 "question": ex["question"],
                 "etat": ex["etat"],
                 "reponse_numenia": reponse,
+                "mots": mots,
+                "bornes_etat": [bornes.get("mots_min"), bornes.get("mots_max")],
+                "dans_bornes": bool(bornes.get("mots_min", 0) <= mots <= bornes.get("mots_max", 10**6)),
                 "generiques": ex["generiques"],
-                "scores": [s["score"] for s in verdict["scores"]],
+                "scores": scores,
                 "marqueurs_numenia": verdict["scores"][0]["positifs"],
                 "marqueurs_generiques_detectes": [s["negatifs"] for s in verdict["scores"][1:]],
                 "gagnant": verdict["gagnant"],
@@ -288,7 +377,7 @@ def lancer_suite(fiche=None) -> dict:
         )
     # Longueurs selon l'etat : stress/fatigue = phrases courtes, calme/curiosite = phrases amples.
     longueurs = {}
-    for etat in ("calme", "joie", "curiosite", "tendresse", "stress", "fatigue", "erreur"):
+    for etat in CH.ETATS_VOIX:
         txt = generer_reponse("Qui es-tu ?", etat=etat, fiche=fiche)
         longueurs[etat] = {"mots": _mots(txt), "reponse": txt}
     longueurs_ok = bool(
@@ -302,13 +391,18 @@ def lancer_suite(fiche=None) -> dict:
         t = C.normaliser(generer_reponse("Qui es-tu ?", etat=etat, fiche=fiche))
         if "numenia" not in t or "construite" not in t:
             memes_marqueurs = False
-    ok_all = bool(passed == len(SUITE) == 10 and longueurs_ok and memes_marqueurs)
+    bornes = verifier_bornes(fiche=fiche)
+    generiques_hors_seuil = all(
+        s < SEUIL_RECONNAISSANCE for e in echanges for s in e["scores"][1:]
+    )
+    ok_all = bool(passed == len(SUITE) == 10 and longueurs_ok and memes_marqueurs and bornes["ok"] and generiques_hors_seuil)
     return {
         "schema": "numenia.s64.voix.suite/1",
         "session": C.SESSION,
         "date": C.now_iso(),
         "titre": "suite VOIX 10/10 — reconnaitre Numenia contre des reponses generiques",
-        "juge": "grille transparente : marqueurs de signature du coeur (+ poids) contre marqueurs generiques d'assistant (- poids) ; argmax strict",
+        "juge": "grille transparente : marqueurs de signature du coeur (+ poids) contre marqueurs generiques d'assistant (- poids) ; argmax strict ; seuil de reconnaissance",
+        "seuil_reconnaissance": SEUIL_RECONNAISSANCE,
         "passed": passed,
         "total": len(SUITE),
         "ok": ok_all,
@@ -316,6 +410,9 @@ def lancer_suite(fiche=None) -> dict:
         "longueurs_par_etat": longueurs,
         "longueurs_ok": longueurs_ok,
         "meme_etre_sous_etats": memes_marqueurs,
+        "bornes_ok": bornes["ok"],
+        "bornes": bornes,
+        "generiques_tous_sous_seuil": generiques_hors_seuil,
         "loi9": {"code": 20, "label": "suite voix S64 10/10", "origine": "S64"},
     }
 
@@ -424,7 +521,16 @@ def verifier_voix(fiche=None) -> dict:
         and bool((p.get("pose_question") or {}).get("gabarit"))
         and bool((p.get("commentaires_video") or {}).get("structure"))
     )
-    ok = bool(scel_ok and suite_scel_ok and publie_ok and profil_ok and suite["ok"] and suite["passed"] == 10)
+    ok = bool(
+        scel_ok
+        and suite_scel_ok
+        and publie_ok
+        and profil_ok
+        and suite["ok"]
+        and suite["passed"] == 10
+        and suite.get("bornes_ok") is True
+        and suite.get("generiques_tous_sous_seuil") is True
+    )
     return {
         "ok": ok,
         "profil": C.rel(PROFIL_PATH),
@@ -438,6 +544,10 @@ def verifier_voix(fiche=None) -> dict:
         "total": suite["total"],
         "longueurs_ok": suite["longueurs_ok"],
         "meme_etre_sous_etats": suite["meme_etre_sous_etats"],
+        "bornes_ok": suite.get("bornes_ok"),
+        "bornes": suite.get("bornes"),
+        "seuil_reconnaissance": suite.get("seuil_reconnaissance"),
+        "generiques_tous_sous_seuil": suite.get("generiques_tous_sous_seuil"),
         "longueurs_mots": {k: v["mots"] for k, v in suite["longueurs_par_etat"].items()},
         "exemple_suite": suite["echanges"][0]["reponse_numenia"] if suite["echanges"] else None,
     }

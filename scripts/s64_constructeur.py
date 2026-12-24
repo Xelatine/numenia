@@ -245,8 +245,8 @@ def _maj_memoire_identite(fiche: dict, lab=None) -> dict:
     return mem
 
 
-def corriger(champ: str, valeur: str, source: str = "operateur", fiche_path=None, lab=None) -> dict:
-    """Corrige une ligne de la fiche : se propage dans la memoire d'identite et le journal loi 9."""
+def corriger(champ: str, valeur: str, source: str = "operateur", fiche_path=None, lab=None, coeur_path=None) -> dict:
+    """Corrige une ligne de la fiche : se propage dans la memoire d'identite, le coeur scelle et le journal loi 9."""
     if champ not in CLES:
         raise ValueError(f"champ inconnu : {champ} (attendus : {', '.join(CLES)})")
     valeur = str(valeur or "").strip()
@@ -254,6 +254,7 @@ def corriger(champ: str, valeur: str, source: str = "operateur", fiche_path=None
         raise ValueError("valeur vide refusee : ecris « inconnu, à découvrir » pour effacer un fait")
     fiche_path = Path(fiche_path) if fiche_path else FICHE_PATH
     lab = Path(lab) if lab else LAB_DIR
+    est_reelle = fiche_path.resolve() == FICHE_PATH.resolve()
     fiche = charger_fiche(fiche_path) or _fiche_vide()
     champs = fiche.setdefault("champs", {})
     ancien = (champs.get(champ) or {}).get("valeur")
@@ -281,14 +282,20 @@ def corriger(champ: str, valeur: str, source: str = "operateur", fiche_path=None
         }
     )
     C.write_json(lab / MEMOIRE_IDENTITE.name, mem)
+    coeur = None
+    if est_reelle or coeur_path is not None:
+        # La correction se propage jusqu'au coeur scelle (ligne 5, appellation) : une seule verite.
+        import s64_identite as ID
+
+        coeur = ID.rafraichir_coeur(fiche, coeur_path=coeur_path, journaliser=est_reelle)
     C.journaliser(
         f"S64-constructeur-correction-{champ}",
-        f"fiche constructeur corrigee par l'operateur : {champ} → « {valeur} » ; correction propagee dans la memoire d'identite",
+        f"fiche constructeur corrigee par l'operateur : {champ} → « {valeur} » ; correction propagee dans la memoire d'identite et le coeur scelle",
         [fiche_path if fiche_path != FICHE_PATH else FICHE_PATH, lab / MEMOIRE_IDENTITE.name],
-        {"champ": champ, "statut": (champs.get(champ) or {}).get("statut")},
+        {"champ": champ, "statut": (champs.get(champ) or {}).get("statut"), "coeur_rafraichi": coeur is not None},
         lab=lab if lab != LAB_DIR else None,
     )
-    return {"fiche": fiche, "scellement": scel, "memoire": mem}
+    return {"fiche": fiche, "scellement": scel, "memoire": mem, "coeur": coeur}
 
 
 def ajouter_hypothese(champ: str, valeur: str, observation: str, fiche_path=None, lab=None) -> dict:

@@ -232,7 +232,7 @@ TESTS = [
     ("interfaces_4", "quatre interfaces RECOMPENSE/URGENCE/NOUVEAUTE/LIEN branchees", test_3_interfaces_4),
     ("calme_reference", "le profil calme est le profil de reference", test_4_calme_reference),
     ("activation_recompense", "la recompense monte et colore la voix en joie", test_5_activation_recompense),
-    ("urgence_et_voix", "l'urgence monte et raccourcit l'etat de voix", test_6_urgence_et_voix),
+    ("urgence_et_voix", "l'urgence monte et l'etat de voix devient stress (la longueur des phrases est verifiee par la suite voix)", test_6_urgence_et_voix),
     ("determinisme_et_trace", "meme entree -> meme profil, avec trace", test_7_determinisme_et_trace),
 ]
 
@@ -285,7 +285,7 @@ def init_chimie() -> dict:
         "loi9": {"code": 20, "label": "scellement chimie S64", "origine": "S64"},
     }
     C.write_json(SCEL_PATH, scel)
-    C.journaliser(
+    C.journaliser_une_fois(
         "S64-chimie-7-tests",
         f"chimie minimale S64 posee (S63 absente du depot) : {len(PROFILS)} profils, {len(INTERFACES)} interfaces, {tests['passed']}/{tests['total']} tests",
         [PROFILS_PATH, TESTS_PATH, SCEL_PATH],

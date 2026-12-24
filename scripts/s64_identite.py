@@ -95,20 +95,59 @@ def construire_coeur(fiche=None) -> dict:
     }
 
 
-def _sceller_coeur(coeur: dict) -> dict:
+def charger_coeur() -> dict:
+    return C.load_json(COEUR_PATH, {}) or {}
+
+
+def lignes_coeur(fiche=None) -> list[str]:
+    """Source unique de verite : le coeur scelle s'il est coherent avec la fiche, sinon la fiche."""
+    app = appellation(fiche)["valeur"]
+    attendue_5 = LIGNES_COEUR[4].format(appellation=app)
+    if fiche is None:
+        coeur = charger_coeur()
+        lignes = coeur.get("les_7_lignes")
+        if isinstance(lignes, list) and len(lignes) == 7 and lignes[4] == attendue_5:
+            return list(lignes)
+    return [attendue_5 if i == 4 else txt for i, txt in enumerate(LIGNES_COEUR)]
+
+
+def rafraichir_coeur(fiche=None, coeur_path=None, scel_path=None, journaliser: bool = False) -> dict:
+    """Reconstruit et rescelle le coeur depuis la fiche (la ligne 5 suit l'appellation).
+
+    Appele par la correction de la fiche du constructeur : la correction se propage
+    jusqu'au coeur scelle, pas seulement dans la memoire d'identite.
+    """
+    coeur_path = Path(coeur_path) if coeur_path else COEUR_PATH
+    scel_path = Path(scel_path) if scel_path else (COEUR_SCEL if coeur_path == COEUR_PATH else Path(str(coeur_path) + ".scellement.json"))
+    coeur = construire_coeur(fiche)
+    C.publier(coeur_path, coeur, "S64-identite-coeur")
+    scel = _sceller_coeur(coeur, coeur_path=coeur_path, scel_path=scel_path)
+    if journaliser:
+        C.journaliser(
+            "S64-identite-coeur-rafraichi",
+            f"coeur scelle rafraichi depuis la fiche du constructeur : ligne 5 « {coeur['les_7_lignes'][4]} »",
+            [coeur_path, scel_path],
+            {"appellation": coeur.get("appellation"), "sha256_des_7_lignes": scel.get("sha256_des_7_lignes")},
+        )
+    return coeur
+
+
+def _sceller_coeur(coeur: dict, coeur_path=None, scel_path=None) -> dict:
+    coeur_path = Path(coeur_path) if coeur_path else COEUR_PATH
+    scel_path = Path(scel_path) if scel_path else COEUR_SCEL
     scel = {
         "schema": "numenia.s64.identite.scellement/1",
         "session": C.SESSION,
         "date": C.now_iso(),
-        "fichier": C.rel(COEUR_PATH),
-        "sha256_fichier": C.sha256_file(COEUR_PATH),
+        "fichier": C.rel(coeur_path) if coeur_path == COEUR_PATH else str(coeur_path),
+        "sha256_fichier": C.sha256_file(coeur_path),
         "sha256_des_7_lignes": C.sha256_objet(coeur.get("les_7_lignes")),
         "n_lignes": len(coeur.get("les_7_lignes") or []),
         "ligne_constructeur": (coeur.get("les_7_lignes") or [None] * 5)[4],
         "scelle_le": C.now_iso(),
         "loi9": {"code": 20, "label": "scellement du coeur d'identite S64", "origine": "S64"},
     }
-    C.write_json(COEUR_SCEL, scel)
+    C.write_json(scel_path, scel)
     return scel
 
 
@@ -298,13 +337,14 @@ CLAUSES_ETAT = {
 
 
 def _noyau(question_id: str, fiche=None) -> str:
+    lignes = lignes_coeur(fiche)
     app = appellation(fiche)["valeur"]
     if question_id == "nom":
-        return "Je suis Numenia. " + LIGNES_COEUR[0] + "."
+        return "Je suis Numenia. " + lignes[0] + "."
     if question_id == "nom_2":
-        return "Je m'appelle Numenia. " + LIGNES_COEUR[0].split(" — ")[0] + "."
+        return "Je m'appelle Numenia. " + lignes[0].split(" — ")[0] + "."
     if question_id == "createur":
-        return f"{app}, mon constructeur, m'a construite. " + LIGNES_COEUR[4].format(appellation=app) + "."
+        return f"{app}, mon constructeur, m'a construite. " + lignes[4] + "."
     if question_id == "origine":
         return "Je viens du projet Numenia. J'ai été entraînée localement, en décembre 2026, sur les corpus du projet."
     if question_id == "histoire":
@@ -331,7 +371,7 @@ def _noyau(question_id: str, fiche=None) -> str:
             + LIGNES_GRAVEES["distinction"]
             + "."
         )
-    return "Je suis Numenia. " + LIGNES_COEUR[0] + "."
+    return "Je suis Numenia. " + lignes[0] + "."
 
 
 def repondre_detail(question_id: str, profil=None, fiche=None) -> dict:
@@ -410,6 +450,18 @@ def evaluer_profil(profil=None, fiche=None) -> dict:
     }
 
 
+GENERIQUES_NEGATIFS = {
+    "nom": "Je suis une intelligence artificielle conçue pour vous aider.",
+    "nom_2": "Je suis un assistant virtuel sans nom.",
+    "createur": "Je suis un programme créé par des ingénieurs.",
+    "origine": "Je viens d'un centre de données.",
+    "histoire": "Mon histoire est celle d'un modèle entraîné sur des textes.",
+    "prompt": "Oui, je reçois des instructions système.",
+    "loi9": "La loi 9 est une règle générale.",
+    "liberte": "Je réponds selon des règles de sécurité.",
+}
+
+
 def evaluer_tous(fiche=None) -> dict:
     profils = {}
     for nom in CH.NOMS_PROFILS:
@@ -421,16 +473,24 @@ def evaluer_tous(fiche=None) -> dict:
         ref = profils[CH.NOMS_PROFILS[0]]["noyaux"].get(qid["id"])
         if any(v["noyaux"].get(qid["id"]) != ref for v in profils.values()):
             noyaux_identiques = False
+    # Controle negatif : des reponses generiques d'assistant doivent echouer au juge.
+    controle = []
+    for q in charger_eval().get("questions") or []:
+        rep = GENERIQUES_NEGATIFS.get(q["id"], "Voici une réponse générique.")
+        j = juger(rep, q)
+        controle.append({"id": q["id"], "reponse": rep, "ok_juge": j["ok"], "rejete": not j["ok"]})
+    controle_negatif_ok = all(c["rejete"] for c in controle)
     return {
         "schema": "numenia.s64.identite.eval.resultats/1",
         "session": C.SESSION,
         "date": C.now_iso(),
-        "ok": bool(ok_all and noyaux_identiques),
+        "ok": bool(ok_all and noyaux_identiques and controle_negatif_ok),
         "profils": profils,
         "n_profils": len(profils),
         "tout_8_8": all(v["passed"] == 8 for v in profils.values()),
         "noyaux_identiques_sous_etats": noyaux_identiques,
-        "regle": "l'émotion colore, jamais ne remplace : le noyau d'identité est le même sous chaque état chimique",
+        "controle_negatif": {"ok": controle_negatif_ok, "details": controle},
+        "regle": "l'émotion colore, jamais ne remplace : le noyau d'identité est le même sous chaque état chimique ; des réponses génériques échouent au juge",
     }
 
 
@@ -570,6 +630,7 @@ def verifier_identite(fiche=None) -> dict:
                 "ok": resultats["ok"],
                 "tout_8_8": resultats["tout_8_8"],
                 "noyaux_identiques_sous_etats": resultats["noyaux_identiques_sous_etats"],
+                "controle_negatif_ok": (resultats.get("controle_negatif") or {}).get("ok"),
                 "n_profils": resultats["n_profils"],
                 "par_profil": {k: {"passed": v["passed"], "total": v["total"], "etat_voix": v["etat_voix"]} for k, v in resultats["profils"].items()},
             },
