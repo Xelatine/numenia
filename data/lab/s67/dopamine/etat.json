@@ -1,7 +1,7 @@
 {
  "schema": "numenia.s67.dopamine/1",
  "session": "S67",
- "date": "2026-12-25T17:17:34+00:00",
+ "date": "2026-12-25T17:21:43+00:00",
  "strategies": {
   "A-essai_direct": {
    "id": "A-essai_direct",
@@ -37,6 +37,77 @@
    "marque": "recompense",
    "cree_le": "2026-12-25T17:17:34+00:00",
    "dernier_signal": "2026-12-25T17:17:34+00:00"
+  },
+  "B2-format-inverse|directe": {
+   "id": "B2-format-inverse|directe",
+   "situation": "B2-format-inverse",
+   "description": "strategie directe pour B2-format-inverse",
+   "poids_acces": 1.0,
+   "cout_eleve": 0.5,
+   "succes": 0,
+   "echecs": 2,
+   "marque": "cout_eleve",
+   "cree_le": "2026-12-25T17:21:43+00:00",
+   "dernier_signal": "2026-12-25T17:21:43+00:00"
+  },
+  "B2-format-inverse|variante_format": {
+   "id": "B2-format-inverse|variante_format",
+   "situation": "B2-format-inverse",
+   "description": "strategie variante_format pour B2-format-inverse",
+   "poids_acces": 2.0,
+   "cout_eleve": 0.0,
+   "succes": 2,
+   "echecs": 0,
+   "marque": "recompense",
+   "cree_le": "2026-12-25T17:21:43+00:00",
+   "dernier_signal": "2026-12-25T17:21:43+00:00"
+  },
+  "B2-format-inverse|demande_exemple": {
+   "id": "B2-format-inverse|demande_exemple",
+   "situation": "B2-format-inverse",
+   "description": "strategie demande_exemple pour B2-format-inverse",
+   "poids_acces": 1.0,
+   "cout_eleve": 0.0,
+   "succes": 0,
+   "echecs": 0,
+   "marque": null,
+   "cree_le": "2026-12-25T17:21:43+00:00"
+  },
+  "B2-regle-changee|directe": {
+   "id": "B2-regle-changee|directe",
+   "situation": "B2-regle-changee",
+   "description": "strategie directe pour B2-regle-changee",
+   "poids_acces": 1.0,
+   "cout_eleve": 0.5,
+   "succes": 0,
+   "echecs": 2,
+   "marque": "cout_eleve",
+   "cree_le": "2026-12-25T17:21:43+00:00",
+   "dernier_signal": "2026-12-25T17:21:43+00:00"
+  },
+  "B2-regle-changee|variante_format": {
+   "id": "B2-regle-changee|variante_format",
+   "situation": "B2-regle-changee",
+   "description": "strategie variante_format pour B2-regle-changee",
+   "poids_acces": 1.0,
+   "cout_eleve": 0.5,
+   "succes": 0,
+   "echecs": 2,
+   "marque": "cout_eleve",
+   "cree_le": "2026-12-25T17:21:43+00:00",
+   "dernier_signal": "2026-12-25T17:21:43+00:00"
+  },
+  "B2-regle-changee|demande_exemple": {
+   "id": "B2-regle-changee|demande_exemple",
+   "situation": "B2-regle-changee",
+   "description": "strategie demande_exemple pour B2-regle-changee",
+   "poids_acces": 2.0,
+   "cout_eleve": 0.0,
+   "succes": 2,
+   "echecs": 0,
+   "marque": "recompense",
+   "cree_le": "2026-12-25T17:21:43+00:00",
+   "dernier_signal": "2026-12-25T17:21:43+00:00"
   }
  },
  "situations": {
@@ -45,6 +116,20 @@
     "A-essai_direct",
     "C-attendre",
     "B-variante_format"
+   ]
+  },
+  "B2-format-inverse": {
+   "strategies": [
+    "B2-format-inverse|directe",
+    "B2-format-inverse|variante_format",
+    "B2-format-inverse|demande_exemple"
+   ]
+  },
+  "B2-regle-changee": {
+   "strategies": [
+    "B2-regle-changee|directe",
+    "B2-regle-changee|variante_format",
+    "B2-regle-changee|demande_exemple"
    ]
   }
  },

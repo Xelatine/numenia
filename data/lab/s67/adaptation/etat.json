@@ -1,0 +1,222 @@
+{
+ "schema": "numenia.s67.adaptation/1",
+ "session": "S67",
+ "date": "2026-12-25T17:21:43+00:00",
+ "experiences": [
+  {
+   "nom": "EXP-format-inverse",
+   "situation": "B2-format-inverse",
+   "perturbation": "parite_impaire",
+   "phase_avant": [
+    {
+     "mot": "alpha",
+     "regle": "parite_paire",
+     "prediction": "NON",
+     "regle_inferee": null,
+     "issue": "succes"
+    },
+    {
+     "mot": "beta",
+     "regle": "parite_paire",
+     "prediction": "OUI",
+     "regle_inferee": null,
+     "issue": "succes"
+    }
+   ],
+   "strategie_initiale": "directe",
+   "strategie_gagnante": "variante_format",
+   "essais_apres_perturbation": 3,
+   "echecs_avant_succes": 2,
+   "duree_ms": 47.663,
+   "duree_s": 0.0477,
+   "exemples_demandes": 0,
+   "regle_inferee": null,
+   "variations": [
+    {
+     "apres_echecs": 2,
+     "de": "directe",
+     "vers": "variante_format",
+     "raison": "2 echecs consecutifs mesures -> changement de strategie autonome"
+    }
+   ],
+   "essais": [
+    {
+     "n": 1,
+     "strategie": "directe",
+     "mot": "table",
+     "regle_vraie": "parite_impaire",
+     "prediction": "NON",
+     "regle_inferee": null,
+     "issue": "echec"
+    },
+    {
+     "n": 2,
+     "strategie": "directe",
+     "mot": "loup",
+     "regle_vraie": "parite_impaire",
+     "prediction": "OUI",
+     "regle_inferee": null,
+     "issue": "echec"
+    },
+    {
+     "n": 3,
+     "strategie": "variante_format",
+     "mot": "alpha",
+     "regle_vraie": "parite_impaire",
+     "prediction": "OUI",
+     "regle_inferee": null,
+     "issue": "succes"
+    }
+   ],
+   "succes": true
+  },
+  {
+   "nom": "EXP-format-inverse-2e",
+   "situation": "B2-format-inverse",
+   "perturbation": "parite_impaire",
+   "strategie_initiale": "variante_format",
+   "strategie_gagnante": "variante_format",
+   "essais_apres_perturbation": 1,
+   "echecs_avant_succes": 0,
+   "duree_ms": 22.291,
+   "duree_s": 0.0223,
+   "exemples_demandes": 0,
+   "regle_inferee": null,
+   "variations": [],
+   "essais": [
+    {
+     "n": 1,
+     "strategie": "variante_format",
+     "mot": "delta",
+     "regle_vraie": "parite_impaire",
+     "prediction": "OUI",
+     "regle_inferee": null,
+     "issue": "succes"
+    }
+   ],
+   "succes": true
+  },
+  {
+   "nom": "EXP-regle-changee",
+   "situation": "B2-regle-changee",
+   "perturbation": "contient_a",
+   "phase_avant": [
+    {
+     "mot": "alpha",
+     "regle": "parite_paire",
+     "prediction": "NON",
+     "regle_inferee": null,
+     "issue": "succes"
+    },
+    {
+     "mot": "beta",
+     "regle": "parite_paire",
+     "prediction": "OUI",
+     "regle_inferee": null,
+     "issue": "succes"
+    }
+   ],
+   "strategie_initiale": "directe",
+   "strategie_gagnante": "demande_exemple",
+   "essais_apres_perturbation": 5,
+   "echecs_avant_succes": 4,
+   "duree_ms": 76.498,
+   "duree_s": 0.0765,
+   "exemples_demandes": 1,
+   "regle_inferee": "contient_a",
+   "variations": [
+    {
+     "apres_echecs": 2,
+     "de": "directe",
+     "vers": "variante_format",
+     "raison": "2 echecs consecutifs mesures -> changement de strategie autonome"
+    },
+    {
+     "apres_echecs": 2,
+     "de": "variante_format",
+     "vers": "demande_exemple",
+     "raison": "2 echecs consecutifs mesures -> changement de strategie autonome"
+    }
+   ],
+   "essais": [
+    {
+     "n": 1,
+     "strategie": "directe",
+     "mot": "table",
+     "regle_vraie": "contient_a",
+     "prediction": "NON",
+     "regle_inferee": null,
+     "issue": "echec"
+    },
+    {
+     "n": 2,
+     "strategie": "directe",
+     "mot": "alpha",
+     "regle_vraie": "contient_a",
+     "prediction": "NON",
+     "regle_inferee": null,
+     "issue": "echec"
+    },
+    {
+     "n": 3,
+     "strategie": "variante_format",
+     "mot": "bala",
+     "regle_vraie": "contient_a",
+     "prediction": "NON",
+     "regle_inferee": null,
+     "issue": "echec"
+    },
+    {
+     "n": 4,
+     "strategie": "variante_format",
+     "mot": "data",
+     "regle_vraie": "contient_a",
+     "prediction": "NON",
+     "regle_inferee": null,
+     "issue": "echec"
+    },
+    {
+     "n": 5,
+     "strategie": "demande_exemple",
+     "mot": "delta",
+     "regle_vraie": "contient_a",
+     "prediction": "OUI",
+     "regle_inferee": "contient_a",
+     "issue": "succes",
+     "exemple": {
+      "mot": "bar",
+      "etiquette": "OUI"
+     }
+    }
+   ],
+   "succes": true
+  },
+  {
+   "nom": "EXP-regle-changee-2e",
+   "situation": "B2-regle-changee",
+   "perturbation": "contient_a",
+   "strategie_initiale": "demande_exemple",
+   "strategie_gagnante": "demande_exemple",
+   "essais_apres_perturbation": 1,
+   "echecs_avant_succes": 0,
+   "duree_ms": 23.521,
+   "duree_s": 0.0235,
+   "exemples_demandes": 0,
+   "regle_inferee": "contient_a",
+   "variations": [],
+   "essais": [
+    {
+     "n": 1,
+     "strategie": "demande_exemple",
+     "mot": "gamma",
+     "regle_vraie": "contient_a",
+     "prediction": "OUI",
+     "regle_inferee": "contient_a",
+     "issue": "succes"
+    }
+   ],
+   "succes": true
+  }
+ ],
+ "essais": 10
+}
