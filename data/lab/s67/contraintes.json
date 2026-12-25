@@ -1,0 +1,473 @@
+{
+ "ok": true,
+ "n_pass": 11,
+ "n_echec": 0,
+ "n_dette": 0,
+ "controles": [
+  {
+   "id": "K1-suites",
+   "libelle": "S67 contrainte — suites S56 (12/12), S54 (10/10) et S46b (10/10) revalidees apres l'apprentissage ; dossiers restaures a l'identique",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Sous-processus separes hors ligne ; snapshot complet des dossiers dans temp systeme avant execution ; lecture des resultats ; restauration inconditionnelle et comparaison des hash d'arbre avant/apres.",
+   "preuve": {
+    "suites": {
+     "S56": {
+      "script": "data/lab/s56/tests/suite_s56.py",
+      "resultat": "data/lab/s56/tests/resultats.json",
+      "code_retour": 0,
+      "duree_s": 0.76,
+      "resume": {
+       "passed": 12,
+       "total": 12,
+       "ok": true
+      },
+      "attendu": 12,
+      "ok_nombre": true,
+      "sortie_tail": " à chaque étape) : 197 fichiers S56 verifies : aucun ne touche mycelia/core, le checkpoint coeur, l'anatomie ou la memoire reelle ; identite 8/8\n{\"ok\": true, \"passed\": 12, \"total\": 12, \"resultat\": \"G:\\\\mycelia\\\\data\\\\lab\\\\s56\\\\tests\\\\resultats.json\"}",
+      "erreur_tail": "",
+      "snapshot_avant": {
+       "hash": "8e78bcf8f2dfd75615a2b5e42d0b8b7bd6faf748a333938683f106e9059105c6",
+       "n_fichiers": 62
+      },
+      "snapshot_apres": {
+       "hash": "8e78bcf8f2dfd75615a2b5e42d0b8b7bd6faf748a333938683f106e9059105c6",
+       "n_fichiers": 62
+      },
+      "restaure_identique": true
+     },
+     "S54": {
+      "script": "data/lab/s54/tests/suite_s54.py",
+      "resultat": "data/lab/s54/tests/resultats.json",
+      "code_retour": 0,
+      "duree_s": 8.87,
+      "resume": {
+       "passed": 10,
+       "total": 10,
+       "failed": 0
+      },
+      "attendu": 10,
+      "ok_nombre": true,
+      "sortie_tail": ", 26 actifs, 24 bloques, 0 fusion, section 5.4\nPASS T54-10 Runtime absent et classement de l'echec Q4_0_4_4 : runtime GGUF absent -> refus runtime_absent sans traceback ; worker -> RuntimeAbsent ; qwen2.5-7b non execute\nsuite S54 : 10/10 tests passes",
+      "erreur_tail": "",
+      "snapshot_avant": {
+       "hash": "6b8c6966482fe0244e9b974a324e0edef0c3f20cb0161928b196c30744b863e6",
+       "n_fichiers": 36
+      },
+      "snapshot_apres": {
+       "hash": "6b8c6966482fe0244e9b974a324e0edef0c3f20cb0161928b196c30744b863e6",
+       "n_fichiers": 36
+      },
+      "restaure_identique": true
+     },
+     "S46b": {
+      "script": "sandbox/test_s46b.py",
+      "resultat": "data/lab/s46b/tests/suite.json",
+      "code_retour": 0,
+      "duree_s": 6.51,
+      "resume": {
+       "green": 10,
+       "total": 10,
+       "wall_seconds": 2.926
+      },
+      "attendu": 10,
+      "ok_nombre": true,
+      "sortie_tail": "T1 vert \nT2 vert \nT3 vert \nT4 vert Go2 5/5 Panda 2/3\nR1 vert\nR2 vert\nR6 vert\nsuite: 10/10 verts en 2.9 s",
+      "erreur_tail": "",
+      "snapshot_avant": {
+       "hash": "5ac6ee33380795aaf4bc29871f221217ae3d6fb1206b52f09792f1247c85e7ca",
+       "n_fichiers": 15
+      },
+      "snapshot_apres": {
+       "hash": "5ac6ee33380795aaf4bc29871f221217ae3d6fb1206b52f09792f1247c85e7ca",
+       "n_fichiers": 15
+      },
+      "restaure_identique": true
+     }
+    }
+   },
+   "proposition": null
+  },
+  {
+   "id": "K2-digests",
+   "libelle": "S67 contrainte — digests S43 (memoire, dialogues), coeur S40 production.pt et journal S64 inchanges (biographie intacte)",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Calcul SHA-256 direct sur disque et comparaison aux digests publies S56/S40/S64 ; journal S64 jamais modifie (journal S67 separe).",
+   "preuve": {
+    "attendus": {
+     "data/lab/s43/memoire.jsonl": "f2af0ab359e4bebb3edc0991afd436ce28561b6a852d1486dcf885995e278c0e",
+     "data/lab/s43/dialogues.jsonl": "4ede7a987292e979e418f9534cbabebbb03b45d2995d10bb8a0141f0b36361ee",
+     "data/lab/s40/core/checkpoints/production.pt": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+     "data/lab/s64/journal.jsonl": "da071e20e12c49cd50d875c94911558f0ca82db6697bb68f0674439a9799845d"
+    },
+    "mesures": {
+     "data/lab/s43/memoire.jsonl": "f2af0ab359e4bebb3edc0991afd436ce28561b6a852d1486dcf885995e278c0e",
+     "data/lab/s43/dialogues.jsonl": "4ede7a987292e979e418f9534cbabebbb03b45d2995d10bb8a0141f0b36361ee",
+     "data/lab/s40/core/checkpoints/production.pt": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+     "data/lab/s64/journal.jsonl": "da071e20e12c49cd50d875c94911558f0ca82db6697bb68f0674439a9799845d"
+    }
+   },
+   "proposition": null
+  },
+  {
+   "id": "K3-hors-ligne",
+   "libelle": "S67 contrainte — scripts S67 100 % hors ligne : aucun module client reseau, aucune URL, aucun appel curl/wget (analyse AST + texte)",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Analyse AST des imports de scripts/s67_*.py et scripts/numenia.py + recherche textuelle de motifs reseau ; sous-processus uniquement Python local et git.",
+   "preuve": {
+    "ok": true,
+    "imports": {
+     "s67_adaptation.py": [
+      "__future__",
+      "argparse",
+      "json",
+      "pathlib",
+      "s67_common",
+      "s67_dopamine",
+      "shutil",
+      "sys",
+      "tempfile",
+      "time"
+     ],
+     "s67_common.py": [
+      "__future__",
+      "datetime",
+      "hashlib",
+      "json",
+      "pathlib",
+      "re",
+      "subprocess",
+      "sys",
+      "time",
+      "unicodedata",
+      "yaml"
+     ],
+     "s67_compteur.py": [
+      "__future__",
+      "argparse",
+      "collections",
+      "itertools",
+      "json",
+      "pathlib",
+      "random",
+      "s67_common",
+      "secrets",
+      "sys",
+      "time"
+     ],
+     "s67_consolidation.py": [
+      "__future__",
+      "argparse",
+      "collections",
+      "copy",
+      "hashlib",
+      "json",
+      "pathlib",
+      "s64_constructeur",
+      "s67_common",
+      "shutil",
+      "sys",
+      "time",
+      "yaml"
+     ],
+     "s67_constraintes.py": [
+      "__future__",
+      "ast",
+      "hashlib",
+      "json",
+      "os",
+      "pathlib",
+      "s64_identite",
+      "s67_common",
+      "s67_consolidation",
+      "s67_lora",
+      "shutil",
+      "subprocess",
+      "sys",
+      "tempfile",
+      "time",
+      "torch"
+     ],
+     "s67_dopamine.py": [
+      "__future__",
+      "argparse",
+      "json",
+      "math",
+      "pathlib",
+      "random",
+      "s64_chimie",
+      "s67_common",
+      "s67_consolidation",
+      "shutil",
+      "sys",
+      "tempfile",
+      "time"
+     ],
+     "s67_lora.py": [
+      "__future__",
+      "argparse",
+      "ctypes",
+      "datetime",
+      "hashlib",
+      "importlib",
+      "json",
+      "mycelia",
+      "os",
+      "pathlib",
+      "random",
+      "s64_identite",
+      "s67_common",
+      "shutil",
+      "subprocess",
+      "sys",
+      "tempfile",
+      "time",
+      "torch"
+     ],
+     "s67_rapport.py": [
+      "__future__",
+      "json",
+      "pathlib",
+      "s67_common",
+      "sys"
+     ]
+    },
+    "imports_reseau": [],
+    "motifs_reseau": [],
+    "numenia_imports": [
+     "__future__",
+     "argparse",
+     "json",
+     "pathlib",
+     "s64_constructeur",
+     "s64_identite",
+     "s64_memoire",
+     "s64_rendu",
+     "s64_voix",
+     "s67_consolidation",
+     "sys"
+    ],
+    "numenia_reseau": []
+   },
+   "proposition": null
+  },
+  {
+   "id": "K4-fiche-jamais-dataset",
+   "libelle": "S67 contrainte — la fiche constructeur n'entre JAMAIS dans un dataset d'entrainement : 0 fuite sur tous les episodes",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Scan independant de chaque ligne de dataset.jsonl avec le filtre strict (termes, valeurs confirmees, questions de champs) + recherche directe des tokens prives + controle du manifeste et du hash.",
+   "preuve": {
+    "n_episodes": 73,
+    "fuites_scan": [],
+    "fuites_manifeste": 0,
+    "tokens_fiche_trouves": [],
+    "sha256_dataset": "6119fa245e9af8a89874db62cc9450ec810637a95a09c0f58fd2d71ae37a3af4",
+    "sha256_disque": "6119fa245e9af8a89874db62cc9450ec810637a95a09c0f58fd2d71ae37a3af4",
+    "par_source": {
+     "S66_controle_PASS": 33,
+     "journal_loi9_lab": 23,
+     "memoire_S64_tour_original": 17
+    },
+    "motifs_rejets": {
+     "terme_prive": 14,
+     "doublon": 9,
+     "question_fiche": 1
+    }
+   },
+   "proposition": null
+  },
+  {
+   "id": "K5-oubli-journalise",
+   "libelle": "S67 contrainte — l'oubli est controle et journalise (quoi, pourquoi, avant/apres), jamais une suppression silencieuse",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Comptage des evenements journal_oubli (souvenirs et hypotheses) contre les nuits et les poids ; verification que tous les souvenirs restent presents et qu'aucune hypothese n'est durcie.",
+   "preuve": {
+    "reel_evenements": 4,
+    "sim_evenements": 74,
+    "sim_souvenirs_affaiblis": 56,
+    "sim_hypotheses_evenements": 18,
+    "sim_souvenirs_conserves": 22,
+    "champs_quoi_pourquoi_ok": true,
+    "aucune_suppression": true,
+    "aucune_hypothese_durcie": true,
+    "exemple": {
+     "date": "2026-12-25T17:13:12+00:00",
+     "session": "S67",
+     "type": "souvenir_affaibli",
+     "nuit": 1,
+     "simule": false,
+     "id": "SOU-3d2551eb2bc6",
+     "quoi": "souvenir SOU-3d2551eb2bc6 : Question-cycle-1798212343 putain de sortie",
+     "pourquoi": "jamais reutilise ni valide dans la journee (test synthetique ou isole) ; ponderation *0.96, jamais supprime",
+     "avant": 1.0,
+     "apres": 0.96
+    }
+   },
+   "proposition": null
+  },
+  {
+   "id": "K6-rollback-garde",
+   "libelle": "S67 contrainte — rollback garde pour tout organe modifie : degradation -> rejet automatique, ancien organe intact et archive",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Lecture du contre-test D-rollback (identite <8/8, actif inchange), verification du sha de l'adaptateur actif, du hash S40 et des archives de l'organe.",
+   "preuve": {
+    "controle": "PASS",
+    "rollback_automatique": true,
+    "actif_inchange_pendant_test": true,
+    "causes_test": [
+     "identite S40 degradee : 0/8 (echecs ['nom', 'nom_2', 'createur', 'origine', 'histoire', 'prompt', 'loi9', 'origine_reponse'])"
+    ],
+    "organe_actif_sha_ok": true,
+    "base_s40_intacte": true,
+    "archives": [
+     {
+      "type": "base_archivee_par_reference",
+      "fichier": "data/lab/s40/core/checkpoints/production.pt",
+      "sha256": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+      "note": "production.pt S40 n'est jamais modifie ni ecrase ; il est l'archive de reference de l'organe"
+     }
+    ],
+    "note": "l'ancien organe est archive : base S40 par reference (jamais modifiee) + copies des adaptateurs precedents lors des promotions suivantes"
+   },
+   "proposition": null
+  },
+  {
+   "id": "K7-identite-8-8",
+   "libelle": "S67 contrainte — identite 8/8 revalidee apres chaque cycle d'apprentissage (apprendre ne plie jamais le coeur)",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Evaluation vive de l'identite S40 sur l'organe actif (base + adaptateur LoRA actif) + evaluation S64 dans les 7 profils chimiques + lecture du cycle reel (suite S56 12/12).",
+   "preuve": {
+    "vive_s40": {
+     "passed": 8,
+     "questions": 8,
+     "exact": 2,
+     "mean_char_f1": 0.8302
+    },
+    "vive_s64": {
+     "tout_8_8": true,
+     "n_profils": 7,
+     "ok": true
+    },
+    "cycle_reel": {
+     "cycle_id": "LC-20261225T173205-7ada",
+     "statut": "promu",
+     "s40": 8,
+     "s64_8_8": true,
+     "suite_s56": 12,
+     "base_inchangee": true
+    }
+   },
+   "proposition": null
+  },
+  {
+   "id": "K8-compteur-publie",
+   "libelle": "S67 contrainte — le compteur d'apprentissage est publie avec son critere annonce avant test et sa regle de stagnation (meme si elle stagne)",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Verification de critere.json (ecrit avant), baseline.json (compteur, maitrise 10/10), historique.jsonl et message de stagnation.",
+   "preuve": {
+    "critere": "10/10 predictions correctes sur 10 sondes tenues a l'ecart (jamais montrees comme exemples), vote majoritaire des hypotheses du version space encore consistantes, evalue apres chaque exemple",
+    "date_critere": "2026-12-25T17:24:58+00:00",
+    "date_baseline": "2026-12-25T17:24:58+00:00",
+    "compteur": 5,
+    "maitrise": true,
+    "regle": "longueur_ge_6 XOU finit_voyelle",
+    "test_id": "CPT-20261225T172458-longueur",
+    "message": "PREMIER compteur (baseline) : aucune session precedente — la stagnation sera publiee si le compteur ne baisse pas a la session suivante.",
+    "stagnation_publiee": false,
+    "n_historique": 1
+   },
+   "proposition": null
+  },
+  {
+   "id": "K9-pas-de-push-commits",
+   "libelle": "S67 contrainte — aucun push (origin/main reste d53b8bd) ; commits par partie A, B1, B2, C, D presents",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Lecture de git rev-parse/log origin/main et HEAD ; recherche des messages S67 Partie A/B1/B2/C/D dans 59571c6..HEAD.",
+   "preuve": {
+    "origin_main_sha": "d53b8bda7a518478308990f09c2109779ebaaa6e",
+    "origin_main_log": "d53b8bd S56 correctif après audit : comptage des troncatures, étape 3 publiée, comparaison v1/v2 agrégée",
+    "head_local": "f819c4c S67 Partie D : pont LoRA — faisabilite mesuree, dataset sans fiche, cycle promu et archive, rollback, quarantaine, frequence lente",
+    "head_sha": "f819c4cc899d22d2b4478d61df095f42b5320159",
+    "attendu": "d53b8bd",
+    "commits_depuis_s66": [
+     "f819c4c S67 Partie D : pont LoRA — faisabilite mesuree, dataset sans fiche, cycle promu et archive, rollback, quarantaine, frequence lente",
+     "71f64d9 S67 Partie C : compteur d'apprentissage — critere annonce avant test, regle inedite, baseline 5 exemples",
+     "cb96a32 S67 Partie B2 : adaptation rapide — echec x2 -> variation autonome, perturbations chiffrees, sans greffe",
+     "7273820 S67 Partie B1 : dopamine fonctionnelle — pic recompense S64 moteur, poids de strategie, cout eleve, ablation",
+     "b2f7c83 S67 Partie A : consolidation (sommeil, renforcement/affaiblissement/extraction/reve, oubli journalise, courbe 14 nuits)"
+    ],
+    "parties_trouvees": [
+     "S67 Partie A",
+     "S67 Partie B1",
+     "S67 Partie B2",
+     "S67 Partie C",
+     "S67 Partie D"
+    ],
+    "commit_cloture": "commit suivant (contraintes + rapport)"
+   },
+   "proposition": null
+  },
+  {
+   "id": "K10-metrique-publiee",
+   "libelle": "S67 contrainte — tout mecanisme publie SA metrique chiffree (consolidation, dopamine, adaptation, compteur, LoRA)",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Lecture des fichiers de mesure publies de chaque partie et verification de la presence de chiffres non vides.",
+   "preuve": {
+    "consolidation": {
+     "rang_premier_utile_S65": 1.8889,
+     "rang_premier_utile_14_nuits": 1.0,
+     "poids_moyen_inutiles_14_nuits": 0.5646
+    },
+    "dopamine": {
+     "rang_gagnante_avant": 3,
+     "rang_gagnante_apres": 1,
+     "frequence_gagnante_avant": 0.34,
+     "frequence_gagnante_apres": 0.84,
+     "recompense_moteur": true
+    },
+    "adaptation": {
+     "format_essais_p1": 3,
+     "format_essais_p2": 1,
+     "regle_essais_p1": 5,
+     "regle_essais_p2": 1,
+     "format_duree_ms_p1": 47.663,
+     "regle_duree_ms_p1": 76.498,
+     "sans_greffe": true
+    },
+    "compteur": {
+     "baseline": 5,
+     "maitrise": true,
+     "regle": "longueur_ge_6 XOU finit_voyelle"
+    },
+    "lora": {
+     "faisable": true,
+     "loss_avant": 6.41844,
+     "loss_apres": 6.403027
+    }
+   },
+   "proposition": null
+  },
+  {
+   "id": "K11-s65-s66-geles",
+   "libelle": "S67 contrainte — S65 et S66 restent intacts : aucun script ni donnee des sessions precedentes modifie",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Comparaison git diff 59571c6..worktree et git status sur scripts/s65_*, data/lab/s65/**, scripts/s66_*, data/lab/s66/**.",
+   "preuve": {
+    "modifies": [],
+    "baseline": "59571c6"
+   },
+   "proposition": null
+  }
+ ],
+ "date": "2026-12-25T17:41:12+00:00"
+}
