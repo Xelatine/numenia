@@ -1207,6 +1207,12 @@ class ApplicationPC:
             bg=COULEURS["fond"], fg=COULEURS["doux"], selectcolor=COULEURS["champ"], activebackground=COULEURS["fond"],
             activeforeground=COULEURS["accent"], font=("Courier New", 9), highlightthickness=0,
         ).pack(side="left", padx=(6, 0))
+        self.dlg_fatigue = tk.BooleanVar(value=False)
+        tk.Checkbutton(
+            surface, text="épargne (fatigue)", variable=self.dlg_fatigue, command=self._rafraichir_dialogue,
+            bg=COULEURS["fond"], fg=COULEURS["doux"], selectcolor=COULEURS["champ"], activebackground=COULEURS["fond"],
+            activeforeground=COULEURS["accent"], font=("Courier New", 9), highlightthickness=0,
+        ).pack(side="left", padx=(6, 0))
         panneaux = tk.Frame(cadre, bg=COULEURS["fond"])
         panneaux.pack(fill="both", expand=True, pady=(4, 2))
         gauche = tk.Frame(panneaux, bg=COULEURS["fond"])
@@ -1224,12 +1230,18 @@ class ApplicationPC:
 
     def _ui_dlg_repondre(self):
         question = self.dlg_question.get().strip() or "Qui es-tu ?"
-        original = VOIX.generer_reponse(question, etat="calme")
+        fatigue = bool(self.dlg_fatigue.get())
+        original = VOIX.generer_reponse(question, etat="fatigue" if fatigue else "calme")
+        fiche = CONS.charger_fiche()
+        signaux = {"fatigue": fatigue, "charge": 0.9 if fatigue else 0.0}
+        conseils = CONS.epargner(signaux, fiche=fiche)
+        appl = CONS.appliquer_epargne(question, original, signaux, fiche=fiche, epargne=conseils)
+        original = appl["reponse"]
         rec = MEM.enregistrer_tour(question, original, source="app", kind="tour")
         affiche = RENDU.rendre_pour_affichage(original, brut=bool(self.dlg_brut.get()))
         self._remplir_zone(self.dlg_reponse, affiche)
         self.dlg_info.configure(
-            text=f"Mémoire : original intact enregistré ({rec['id']}) avant rendu · réponse filtrée à l'écran · mode brut : {'oui' if self.dlg_brut.get() else 'non'}"
+            text=f"Mémoire : original intact enregistré ({rec['id']}) avant rendu · réponse filtrée à l'écran · mode brut : {'oui' if self.dlg_brut.get() else 'non'} · épargne : {'oui' if fatigue else 'non'}"
         )
         self.statut("réponse affichée après stockage de l'original ; filtre appliqué à l'affichage seulement", True)
 

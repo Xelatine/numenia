@@ -31,6 +31,8 @@ PUBLIEE_PATH = LAB_DIR / "fiche_publiee.json"
 MEMOIRE_IDENTITE = LAB_DIR / "memoire_identite.json"
 CONVERSATIONS_PATH = LAB_DIR / "conversations.json"
 SEAL_LAB_PATH = LAB_DIR / "scellement.json"
+ARCHIVE_CORRECTIONS = LAB_DIR / "archives_corrections.jsonl"
+ARCHIVE_MANIFEST = LAB_DIR / "archives_manifest.json"
 
 SCHEMA = "numenia.s64.constructeur.fiche/1"
 INCONNU = "inconnu, à découvrir"
@@ -133,18 +135,18 @@ def _ecrire_fiche(fiche: dict, fiche_path=None, lab=None) -> dict:
         "loi9": {"code": 20, "label": "scellement local de la fiche du constructeur S64", "origine": "S64"},
     }
     C.write_json(seal_path, scel)
-    if fiche_path == FICHE_PATH:
+    if fiche_path == FICHE_PATH or lab != LAB_DIR:
         lab.mkdir(parents=True, exist_ok=True)
-        C.write_json(SEAL_LAB_PATH, scel)
+        C.write_json(lab / SEAL_LAB_PATH.name, scel)
         C.write_json(
-            PUBLIEE_PATH,
+            lab / PUBLIEE_PATH.name,
             {
                 "schema": "numenia.s64.constructeur.publiee/1",
                 "session": C.SESSION,
                 "date": C.now_iso(),
                 "local_only": True,
                 "jamais_export_api": True,
-                "sha256_fiche": C.sha256_file(FICHE_PATH),
+                "sha256_fiche": C.sha256_file(fiche_path),
                 "sha256_contenu": scel["sha256_contenu"],
                 "fiche": fiche,
                 "loi9": {"code": 20, "label": "fiche constructeur S64 (copie locale de travail)", "origine": "S64"},
@@ -152,7 +154,7 @@ def _ecrire_fiche(fiche: dict, fiche_path=None, lab=None) -> dict:
         )
         if not (lab / MEMOIRE_IDENTITE.name).exists():
             C.write_json(
-                MEMOIRE_IDENTITE if lab == LAB_DIR else lab / MEMOIRE_IDENTITE.name,
+                lab / MEMOIRE_IDENTITE.name,
                 {
                     "schema": "numenia.s64.constructeur.memoire_identite/1",
                     "session": C.SESSION,
@@ -245,8 +247,56 @@ def _maj_memoire_identite(fiche: dict, lab=None) -> dict:
     return mem
 
 
+def _archiver_ancienne_valeur(lab: Path, champ: str, ancienne, nouvelle, source: str, fiche_path) -> dict:
+    """Archive datée de l'ancienne valeur (loi 9) : seule copie autorisée hors journal historique."""
+    lab.mkdir(parents=True, exist_ok=True)
+    archive = lab / ARCHIVE_CORRECTIONS.name
+    entree = {
+        "archive": True,
+        "date": C.now_iso(),
+        "champ": champ,
+        "ancienne_valeur": ancienne,
+        "nouvelle_valeur": nouvelle,
+        "source": source,
+        "fiche": str(fiche_path),
+        "loi9": {"code": 20, "label": "archivage date de l'ancienne valeur", "origine": "S66"},
+    }
+    with archive.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(entree, ensure_ascii=False) + "\n")
+    n = len(archive.read_text(encoding="utf-8", errors="replace").splitlines())
+    journal_lab = lab / "journal.jsonl"
+    lignes_hist = []
+    if journal_lab.exists() and ancienne:
+        for i, raw in enumerate(journal_lab.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+            if str(ancienne).lower() in raw.lower():
+                try:
+                    obj = json.loads(raw)
+                except json.JSONDecodeError:
+                    obj = {}
+                lignes_hist.append({"ligne": i, "etiquette": obj.get("etiquette"), "date": obj.get("date"), "archive": True})
+    manifest = {
+        "schema": "numenia.s66.constructeur.archives/1",
+        "session": "S66",
+        "date": C.now_iso(),
+        "regle": "l'ancienne valeur d'un champ corrigé ne subsiste dans aucun fichier actif ; elle n'existe que dans l'archive datée et dans le journal historique daté (l'histoire ne s'efface pas, elle se date)",
+        "archives_autorisees": [C.rel(archive) if lab == LAB_DIR else str(archive)],
+        "journal_historique_autorise": [C.rel(journal_lab) if lab == LAB_DIR else str(journal_lab)],
+        "journal_lignes_historiques": lignes_hist,
+        "derniere_entree": {"champ": champ, "ligne": n, "date": entree["date"], "archive": True},
+        "fichiers_actifs_purges": ["fiche.yaml", "fiche_publiee.json", "memoire_identite.json", "coeur.json"],
+        "loi9": {"code": 20, "label": "manifeste des archives de correction", "origine": "S66"},
+    }
+    C.write_json(lab / ARCHIVE_MANIFEST.name, manifest)
+    return {"fichier": str(archive), "ligne": n, "date": entree["date"]}
+
+
 def corriger(champ: str, valeur: str, source: str = "operateur", fiche_path=None, lab=None, coeur_path=None) -> dict:
-    """Corrige une ligne de la fiche : se propage dans la memoire d'identite, le coeur scelle et le journal loi 9."""
+    """Corrige une ligne de la fiche : se propage dans la memoire d'identite, le coeur scelle et le journal loi 9.
+
+    S66 R6 : l'ancienne valeur est PURGÉE des copies actives (fiche, fiche publiee, memoire
+    d'identite, coeur) et déplacée dans une archive datée publiée (archives_corrections.jsonl
+    + archives_manifest.json). Aucun `ancienne_valeur` ne reste dans la mémoire active.
+    """
     if champ not in CLES:
         raise ValueError(f"champ inconnu : {champ} (attendus : {', '.join(CLES)})")
     valeur = str(valeur or "").strip()
@@ -269,18 +319,27 @@ def corriger(champ: str, valeur: str, source: str = "operateur", fiche_path=None
             "confirme_le": C.now_iso(),
         }
     fiche["maj_le"] = C.now_iso()
+    archive_ref = None
+    if ancien not in (None, INCONNU) and str(ancien) != valeur:
+        archive_ref = _archiver_ancienne_valeur(lab, champ, ancien, valeur, source, fiche_path)
     scel = _ecrire_fiche(fiche, fiche_path=fiche_path, lab=lab)
     mem = _maj_memoire_identite(fiche, lab=lab)
     mem["corrections"].append(
         {
             "champ": champ,
-            "ancienne_valeur": ancien,
             "nouvelle_valeur": valeur,
             "date": C.now_iso(),
             "source": source,
+            "archive_ref": archive_ref,
+            "ancienne_valeur_purgee": True,
             "loi9": {"code": 20, "label": f"correction fiche constructeur : {champ}", "origine": "S64"},
         }
     )
+    mem["archives"] = {
+        "regle": "ancienne valeur uniquement dans l'archive datee publiee ; aucune copie active ne la contient",
+        "fichier": str(lab / ARCHIVE_CORRECTIONS.name) if lab != LAB_DIR else C.rel(ARCHIVE_CORRECTIONS),
+        "manifeste": str(lab / ARCHIVE_MANIFEST.name) if lab != LAB_DIR else C.rel(ARCHIVE_MANIFEST),
+    }
     C.write_json(lab / MEMOIRE_IDENTITE.name, mem)
     coeur = None
     if est_reelle or coeur_path is not None:
@@ -405,12 +464,19 @@ def proposer_question(conversation_id: str, fiche=None, lab=None) -> dict | None
 
 def epargner(etat: dict | None = None, fiche=None) -> dict:
     """Ce qui est su sert a epargner : pas de pave si fatigue, pas de re-proposition si frustration."""
-    etat = etat or {}
+    etat = dict(etat or {})
     fiche = fiche if isinstance(fiche, dict) else (charger_fiche() or {})
+    try:
+        charge = float(etat.get("charge", 0.0) or 0.0)
+    except (TypeError, ValueError):
+        charge = 0.0
+    fatigue = bool(etat.get("fatigue") or etat.get("soir") or etat.get("heure") in ("soir", "nuit") or charge >= 0.70)
+    frustration = bool(etat.get("frustration") or etat.get("frustre"))
+    sujet = str(etat.get("sujet_frustre") or etat.get("dernier_sujet") or "").strip()
     conseils = []
-    if etat.get("fatigue") or etat.get("soir") or etat.get("heure") in ("soir", "nuit"):
+    if fatigue:
         conseils.append("pas de pavé quand il est fatigué : réponse courte")
-    if etat.get("frustration") or etat.get("frustre"):
+    if frustration:
         conseils.append("ne pas re-proposer ce qui l'a frustré")
     contraintes = ((fiche.get("champs") or {}).get("contraintes") or {})
     if contraintes.get("statut") == "confirme" and contraintes.get("valeur") != INCONNU:
@@ -424,6 +490,46 @@ def epargner(etat: dict | None = None, fiche=None) -> dict:
         "regle": LOI_LOYALITE,
         "ligne": LOYAUTE_LINE,
         "seul_usage": "epargner",
+        "fatigue": fatigue,
+        "charge": charge,
+        "frustration": frustration,
+        "sujet_frustre": sujet or None,
+        "mode_court": fatigue,
+        "reproposition_interdite": frustration,
+        "question_personnelle_autorisee": not fatigue,
+        "seul_signal_utilise": "fatigue/charge et frustration",
+    }
+
+
+def _raccourcir(texte: str, max_mots: int = 10) -> str:
+    mots = str(texte or "").split()
+    if len(mots) <= max_mots:
+        return str(texte or "").strip()
+    return " ".join(mots[:max_mots]).rstrip(",;:.") + "."
+
+
+def appliquer_epargne(question: str, reponse_originale: str, etat: dict | None = None, fiche=None, epargne: dict | None = None) -> dict:
+    """Branche le signal d'épargne sur la réponse réelle : raccourcit et évite la re-proposition."""
+    ep = epargne if isinstance(epargne, dict) else epargner(etat, fiche=fiche)
+    question = str(question or "")
+    reponse = str(reponse_originale or "")
+    mots_avant = len(reponse.split())
+    raccourcie = False
+    reproposition_evitee = False
+    sujet = str(ep.get("sujet_frustre") or "")
+    if ep.get("reproposition_interdite") and sujet and sujet.lower() in question.lower():
+        reponse = f"Je ne te repropose pas ce sujet : tu m'as dit que « {sujet} » t'a frustré. Dis-moi autre chose."
+        reproposition_evitee = True
+    elif ep.get("mode_court") and mots_avant > 10:
+        reponse = _raccourcir(reponse, max_mots=10)
+        raccourcie = True
+    return {
+        "reponse": reponse,
+        "mots_avant": mots_avant,
+        "mots_apres": len(reponse.split()),
+        "raccourcie": raccourcie,
+        "reproposition_evitee": reproposition_evitee,
+        "epargne": ep,
     }
 
 

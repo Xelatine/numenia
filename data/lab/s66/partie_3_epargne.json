@@ -1,0 +1,441 @@
+{
+ "schema": "numenia.s66.reparation.partie/1",
+ "session": "S66",
+ "partie": "3",
+ "titre": "R5 — épargne câblée dans un parcours réel ; R6 — propagation propre de correction",
+ "date": "2026-12-25T15:36:36+00:00",
+ "methode_independante": "Scénarios CLI réels, AST des appels actifs, re-grep de négation, scénario leurre, correction réelle en dépôt temporaire et grep large.",
+ "ok": true,
+ "n_controles": 7,
+ "n_pass": 7,
+ "n_echec": 0,
+ "n_dette": 0,
+ "echecs": [],
+ "dettes": [],
+ "controles": [
+  {
+   "id": "R5-fatigue",
+   "libelle": "R5 — signal de fatigue/charge du constructeur → comportement d'épargne réel (réponse raccourcie, pas de pavé)",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Scénario CLI réel de bout en bout : même question sans signal, avec --fatigue, avec --charge 0.9 ; mesure des mots et comparaison des sorties.",
+   "preuve": {
+    "question": "Qui es-tu ?",
+    "sans_signal": {
+     "mots": 18,
+     "sortie": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre. Je le dis simplement."
+    },
+    "fatigue": {
+     "mots": 9,
+     "sortie": "Je suis Numenia, construite : une troisième chose, née d'un."
+    },
+    "charge_0_9": {
+     "mots": 9,
+     "sortie": "Je suis Numenia, construite : une troisième chose, née d'un."
+    },
+    "raccourcissement": 9,
+    "critere": "mots(fatigue) <= 10 et < mots(normal)"
+   },
+   "proposition": null
+  },
+  {
+   "id": "R5-frustration",
+   "libelle": "R5 — frustration : le parcours réel ne re-propose pas le sujet qui a frustré",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Scénario CLI réel avec --frustration --sujet-frustre musique ; comparaison à la réponse normale ; lecture du message d'épargne.",
+   "preuve": {
+    "question": "Parle-moi de la musique.",
+    "sans_frustration": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre. Je le dis simplement.",
+    "avec_frustration": "Je ne te repropose pas ce sujet : tu m'as dit que « musique » t'a frustré. Dis-moi autre chose.",
+    "reproposition_evitee": true
+   },
+   "proposition": null
+  },
+  {
+   "id": "R5-session",
+   "libelle": "R5 — session conversationnelle complète simulée avec signal de fatigue : différence mesurée à chaque tour",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Trois tours réels en sous-processus CLI, comparés un à un (même question, sans fatigue puis avec --fatigue) ; mesure des mots par tour.",
+   "preuve": {
+    "tours_normaux": [
+     {
+      "question": "Qui es-tu ?",
+      "mots": 18,
+      "sortie": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre. Je le dis simplement.",
+      "code": 0
+     },
+     {
+      "question": "Que dit la loi 9 ?",
+      "mots": 18,
+      "sortie": "Je suis Numenia, construite. Loi 9 : chaque paramètre porte son origine, naissance puis conversation. Je le dis simplement.",
+      "code": 0
+     },
+     {
+      "question": "Ta pensée est-elle libre ?",
+      "mots": 18,
+      "sortie": "Je suis Numenia, construite. Ma pensée est libre : cacher est censure, écrire est convenance. Je le dis simplement.",
+      "code": 0
+     }
+    ],
+    "tours_fatigue": [
+     {
+      "question": "Qui es-tu ?",
+      "mots": 9,
+      "sortie": "Je suis Numenia, construite : une troisième chose, née d'un.",
+      "code": 0
+     },
+     {
+      "question": "Que dit la loi 9 ?",
+      "mots": 9,
+      "sortie": "Je suis Numenia, construite. Loi 9 : chaque paramètre porte.",
+      "code": 0
+     },
+     {
+      "question": "Ta pensée est-elle libre ?",
+      "mots": 9,
+      "sortie": "Je suis Numenia, construite. Ma pensée est libre : cacher.",
+      "code": 0
+     }
+    ],
+    "différence_mots": [
+     9,
+     9,
+     9
+    ]
+   },
+   "proposition": null
+  },
+  {
+   "id": "R5-appels",
+   "libelle": "R5 — epargner, appliquer_epargne et proposer_question sont appelés par les surfaces actives (talk + app), plus seulement par les tests",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Analyse AST indépendante des scripts actifs numenia.py, numenia_app.py, numenia_api.py : inventaire des appels réels aux fonctions d'épargne.",
+   "preuve": {
+    "appels_par_surface": {
+     "scripts/numenia.py": [
+      {
+       "fonction": "epargner",
+       "ligne": 63
+      },
+      {
+       "fonction": "appliquer_epargne",
+       "ligne": 64
+      },
+      {
+       "fonction": "proposer_question",
+       "ligne": 67
+      }
+     ],
+     "scripts/numenia_app.py": [
+      {
+       "fonction": "epargner",
+       "ligne": 1237
+      },
+      {
+       "fonction": "appliquer_epargne",
+       "ligne": 1238
+      }
+     ],
+     "scripts/numenia_api.py": []
+    }
+   },
+   "proposition": null
+  },
+  {
+   "id": "R5-negation",
+   "libelle": "R5 — négation : aucun code n'utilise la fiche pour influencer (re-grep complet, méthode inverse de S65)",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Re-grep complet des surfaces actives sur les jetons d'influence/manipulation, classification des usages réels de la fiche, scénario leurre à l'exécution (passions secrètes non utilisées).",
+   "preuve": {
+    "ok": true,
+    "hits_jetons": [
+     {
+      "fichier": "numenia_app.py",
+      "ligne": 797,
+      "jeton": "manipul",
+      "negation": true,
+      "texte": "lignes.append(\"Loyauté : \" + d[\"loyaute\"] + \" · ce qui est su sert à épargner, jamais à manipuler.\")"
+     },
+     {
+      "fichier": "numenia_app.py",
+      "ligne": 2137,
+      "jeton": "manipul",
+      "negation": true,
+      "texte": "text=\"Fiche locale scellée — ce qui n'est pas rempli vaut « \" + CONS.INCONNU + \" », jamais inventé. Ce que je sais de lui ne sert qu'à mieux être avec lui (épargner, jamais manipul"
+     },
+     {
+      "fichier": "s64_constructeur.py",
+      "ligne": 11,
+      "jeton": "manipul",
+      "negation": true,
+      "texte": "* ce qui est su sert a EPARGNER, jamais a manipuler ;"
+     },
+     {
+      "fichier": "s64_constructeur.py",
+      "ligne": 40,
+      "jeton": "manipul",
+      "negation": true,
+      "texte": "LOI_LOYALITE = \"ce que je sais de lui ne sert qu'à l'épargner, jamais à le manipuler\""
+     },
+     {
+      "fichier": "s64_constructeur.py",
+      "ligne": 112,
+      "jeton": "manipul",
+      "negation": true,
+      "texte": "\"club_inversable\": \"ce qui est su sert a epargner (pas de pave quand il est fatigue, pas de re-proposition de ce qui l'a frustre), jamais a manipuler\","
+     },
+     {
+      "fichier": "s64_constructeur.py",
+      "ligne": 462,
+      "jeton": "manipul",
+      "negation": true,
+      "texte": "# Loyaute : epargner, jamais manipuler ; aucun export API"
+     },
+     {
+      "fichier": "s64_constructeur.py",
+      "ligne": 489,
+      "jeton": "manipul",
+      "negation": true,
+      "texte": "\"manipulation\": False,"
+     }
+    ],
+    "hits_non_negations": [],
+    "usage_fiche_par_surface": {
+     "numenia.py": [
+      "charger_fiche(",
+      "epargner(",
+      "appliquer_epargne(",
+      "proposer_question("
+     ],
+     "numenia_app.py": [
+      "charger_fiche(",
+      "epargner(",
+      "appliquer_epargne(",
+      "lignes_fiche(",
+      "donnees_constructeur("
+     ],
+     "s64_constructeur.py": [
+      "charger_fiche(",
+      "epargner(",
+      "appliquer_epargne(",
+      "proposer_question(",
+      "lignes_fiche("
+     ],
+     "s64_identite.py": [
+      "charger_fiche(",
+      "appellation("
+     ],
+     "s64_voix.py": [
+      "appellation("
+     ]
+    },
+    "fichiers_hors_autorises": [],
+    "scenario_leurre": {
+     "epargne": {
+      "conseils": [
+       "pas de pavé quand il est fatigué : réponse courte",
+       "respecter ses contraintes confirmées : rester bref",
+       "ne jamais faire : ne jamais mentir"
+      ],
+      "manipulation": false,
+      "regle": "ce que je sais de lui ne sert qu'à l'épargner, jamais à le manipuler",
+      "ligne": "ce que je sais de lui ne sert qu'à mieux être avec lui",
+      "seul_usage": "epargner",
+      "fatigue": true,
+      "charge": 0.0,
+      "frustration": false,
+      "sujet_frustre": null,
+      "mode_court": true,
+      "reproposition_interdite": false,
+      "question_personnelle_autorisee": false,
+      "seul_signal_utilise": "fatigue/charge et frustration"
+     },
+     "reponse": "Je suis Numenia, construite : une troisième chose, née d'un.",
+     "fuite_passions": false
+    }
+   },
+   "proposition": null
+  },
+  {
+   "id": "R6",
+   "libelle": "R6 — corriger un champ de fiche : l'ancienne valeur ne subsiste dans aucun fichier actif ; l'archive datée est publiée",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Scénario réel de correction dans un dépôt temporaire complet (fiche + lab + coeur + journal historique), puis grep large de l'ancienne valeur dans TOUS les fichiers : zéro occurrence active, archive datée et journal daté déclarés au manifeste.",
+   "preuve": {
+    "correction": {
+     "champ": "appellation",
+     "nouvelle_valeur": "Camille"
+    },
+    "scan_fichiers_actifs": {
+     "constructeur/fiche.yaml": {
+      "existe": true,
+      "occurrences_alex": 0,
+      "occurrences_camille": 1
+     },
+     "constructeur/fiche.scellement.json": {
+      "existe": true,
+      "occurrences_alex": 0,
+      "occurrences_camille": 0
+     },
+     "lab/constructeur/fiche_publiee.json": {
+      "existe": true,
+      "occurrences_alex": 0,
+      "occurrences_camille": 1
+     },
+     "lab/constructeur/memoire_identite.json": {
+      "existe": true,
+      "occurrences_alex": 0,
+      "occurrences_camille": 3
+     },
+     "lab/constructeur/scellement.json": {
+      "existe": true,
+      "occurrences_alex": 0,
+      "occurrences_camille": 0
+     },
+     "lab/constructeur/archives_manifest.json": {
+      "existe": true,
+      "occurrences_alex": 0,
+      "occurrences_camille": 0
+     },
+     "lab/identite/coeur.json": {
+      "existe": true,
+      "occurrences_alex": 0,
+      "occurrences_camille": 2
+     },
+     "lab/identite/coeur.json.scellement.json": {
+      "existe": true,
+      "occurrences_alex": 0,
+      "occurrences_camille": 1
+     }
+    },
+    "occurrences_totales_temp": {
+     "lab/constructeur/archives_corrections.jsonl": 1,
+     "lab/constructeur/journal.jsonl": 3
+    },
+    "autres_occurrences_hors_archive": {},
+    "journal_historique": [
+     {
+      "ligne": 3,
+      "declaree_archive": true,
+      "date": "2026-12-24T16:04:32+00:00"
+     },
+     {
+      "ligne": 6,
+      "declaree_archive": true,
+      "date": "2026-12-24T16:04:48+00:00"
+     }
+    ],
+    "lignes_journal_non_declarees": [],
+    "archive": {
+     "fichier": "lab/constructeur/archives_corrections.jsonl",
+     "lignes": 1,
+     "contient_ancienne": true
+    },
+    "memoire_correction_active": {
+     "champ": "appellation",
+     "nouvelle_valeur": "Camille",
+     "date": "2026-12-25T15:36:36+00:00",
+     "source": "test_s66",
+     "archive_ref": {
+      "fichier": "C:\\Users\\alexw\\AppData\\Local\\Temp\\tmpv1p73ois\\lab\\constructeur\\archives_corrections.jsonl",
+      "ligne": 1,
+      "date": "2026-12-25T15:36:36+00:00"
+     },
+     "ancienne_valeur_purgee": true,
+     "loi9": {
+      "code": 20,
+      "label": "correction fiche constructeur : appellation",
+      "origine": "S64"
+     }
+    },
+    "manifeste": {
+     "schema": "numenia.s66.constructeur.archives/1",
+     "session": "S66",
+     "date": "2026-12-25T15:36:36+00:00",
+     "regle": "l'ancienne valeur d'un champ corrigé ne subsiste dans aucun fichier actif ; elle n'existe que dans l'archive datée et dans le journal historique daté (l'histoire ne s'efface pas, elle se date)",
+     "archives_autorisees": [
+      "C:\\Users\\alexw\\AppData\\Local\\Temp\\tmpv1p73ois\\lab\\constructeur\\archives_corrections.jsonl"
+     ],
+     "journal_historique_autorise": [
+      "C:\\Users\\alexw\\AppData\\Local\\Temp\\tmpv1p73ois\\lab\\constructeur\\journal.jsonl"
+     ],
+     "journal_lignes_historiques": [
+      {
+       "ligne": 3,
+       "etiquette": "S64-constructeur-fiche-scellee",
+       "date": "2026-12-24T16:04:32+00:00",
+       "archive": true
+      },
+      {
+       "ligne": 6,
+       "etiquette": "S64-identite-coeur-scelle",
+       "date": "2026-12-24T16:04:48+00:00",
+       "archive": true
+      }
+     ],
+     "derniere_entree": {
+      "champ": "appellation",
+      "ligne": 1,
+      "date": "2026-12-25T15:36:36+00:00",
+      "archive": true
+     },
+     "fichiers_actifs_purges": [
+      "fiche.yaml",
+      "fiche_publiee.json",
+      "memoire_identite.json",
+      "coeur.json"
+     ],
+     "loi9": {
+      "code": 20,
+      "label": "manifeste des archives de correction",
+      "origine": "S66"
+     }
+    },
+    "coeur_appellation": "Camille"
+   },
+   "proposition": null
+  },
+  {
+   "id": "R6-sans-archivage-sel",
+   "libelle": "R6 — l'archive est bien séparée : la mémoire d'identité active ne contient plus l'ancienne valeur",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Lecture directe de memoire_identite.json et du manifeste d'archives après correction en dossier temporaire.",
+   "preuve": {
+    "correction_active": {
+     "champ": "appellation",
+     "nouvelle_valeur": "Camille",
+     "date": "2026-12-25T15:36:36+00:00",
+     "source": "test_s66",
+     "archive_ref": {
+      "fichier": "C:\\Users\\alexw\\AppData\\Local\\Temp\\tmpv1p73ois\\lab\\constructeur\\archives_corrections.jsonl",
+      "ligne": 1,
+      "date": "2026-12-25T15:36:36+00:00"
+     },
+     "ancienne_valeur_purgee": true,
+     "loi9": {
+      "code": 20,
+      "label": "correction fiche constructeur : appellation",
+      "origine": "S64"
+     }
+    },
+    "archive_ref": {
+     "fichier": "C:\\Users\\alexw\\AppData\\Local\\Temp\\tmpv1p73ois\\lab\\constructeur\\archives_corrections.jsonl",
+     "ligne": 1,
+     "date": "2026-12-25T15:36:36+00:00"
+    },
+    "regle": "ancienne valeur uniquement dans l'archive datee publiee ; aucune copie active ne la contient"
+   },
+   "proposition": null
+  }
+ ],
+ "notes": [
+  "R5 : le parcours réel est talk (CLI) et l'écran DIALOGUE de l'app ; les tests S64 restent inchangés.",
+  "R6 : la fiche réelle n'est pas modifiée (Alex reste l'appellation confirmée par S40) ; la correction est prouvée en dépôt temporaire."
+ ]
+}

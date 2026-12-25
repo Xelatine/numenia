@@ -48,8 +48,25 @@ def talk(args) -> int:
         surface = args.surface
         MEM.enregistrer_tour(None, surface, source="cli_surface", kind="surface")
     else:
+        import s64_constructeur as CONS
+
         question = args.question or "Qui es-tu ?"
-        surface = _reponse(question, args.etat or "calme")
+        charge = float(args.charge or 0.0)
+        fatigue = bool(args.fatigue or charge >= 0.70)
+        etat = args.etat or ("fatigue" if fatigue else "calme")
+        surface = _reponse(question, etat)
+        # R5 S66 : le signal de fatigue/charge et de frustration du constructeur agit
+        # sur le comportement réel (réponse courte, pas de re-proposition).
+        fiche = CONS.charger_fiche()
+        signaux = {"fatigue": bool(args.fatigue), "frustration": bool(args.frustration),
+                   "sujet_frustre": args.sujet_frustre, "charge": charge}
+        conseils = CONS.epargner(signaux, fiche=fiche)
+        appl = CONS.appliquer_epargne(question, surface, signaux, fiche=fiche, epargne=conseils)
+        surface = appl["reponse"]
+        if args.proposer_question and conseils.get("question_personnelle_autorisee"):
+            proposition = CONS.proposer_question(args.conversation_id or "cli", fiche=fiche)
+            if proposition:
+                surface = surface + " " + proposition["question"]
         MEM.enregistrer_tour(question, surface, source="cli", kind="tour")
     canal = args.canal or "ecrit"
     sortie = R.rendre_pour_affichage(surface, canal=canal, brut=bool(args.brut), citation=bool(args.citation))
@@ -69,6 +86,12 @@ def main(argv=None) -> int:
     t.add_argument("--canal", choices=["ecrit", "voix"], default="ecrit")
     t.add_argument("--citation", action="store_true", help="citation exacte entre guillemets")
     t.add_argument("--surface", default=None, help="texte de surface a rendre (test du filtre)")
+    t.add_argument("--fatigue", action="store_true", help="signal de fatigue du constructeur : épargne (réponse courte)")
+    t.add_argument("--frustration", action="store_true", help="signal de frustration : ne pas re-proposer le sujet")
+    t.add_argument("--sujet-frustre", default=None, help="sujet qui a frustré le constructeur")
+    t.add_argument("--charge", type=float, default=0.0, help="charge mesurée du constructeur (>= 0.70 = fatigue)")
+    t.add_argument("--conversation-id", default=None, help="identifiant de conversation pour le plafond de question personnelle")
+    t.add_argument("--proposer-question", action="store_true", help="proposer au plus une question personnelle naturelle")
     args = ap.parse_args(argv)
     if args.commande == "talk":
         return talk(args)
