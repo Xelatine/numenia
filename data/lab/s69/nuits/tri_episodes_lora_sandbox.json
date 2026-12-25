@@ -1,13 +1,14 @@
 {
  "schema": "numenia.s69.nuits.tri_lora_sandbox/1",
  "session": "S69",
- "date": "2026-12-25T21:00:28+00:00",
+ "date": "2026-12-25T21:37:24+00:00",
  "sandbox": true,
  "declare": "sandbox : tri de demonstration sur la journee 2026-12-25 deja vecue ; ce n'est PAS une nouvelle nuit reelle ; le tri reel des episodes se fera a la nuit 2",
+ "sandbox_dir": "data/lab/s69/nuits/sandbox_declaree",
  "resultat": {
   "schema": "numenia.s69.nuits.tri_lora/1",
   "session": "S69",
-  "date": "2026-12-25T21:00:28+00:00",
+  "date": "2026-12-25T21:37:24+00:00",
   "jour": "2026-12-25",
   "sandbox": true,
   "declare": "sandbox : demonstration du tri sur la journee deja vecue, pas une nouvelle nuit reelle",
@@ -18,7 +19,7 @@
   "dataset_sha256_apres": "3123882e7833f6a8ffb5973ba30de07298b6ce8946377fb87488c4c93b83864f",
   "dataset_intact": true,
   "n_entrees_store": 169,
-  "journal_oubli_lora": "C:/Users/alexw/AppData/Local/Temp/s69_tri_lora_37lssfi_/s69/nuits/journal_oubli_lora.jsonl",
+  "journal_oubli_lora": "data/lab/s69/nuits/sandbox_declaree/tri/nuits/journal_oubli_lora.jsonl",
   "n_evenements_oubli_lora": 143,
   "exemples": [
    {
@@ -103,13 +104,16 @@
    }
   ],
   "aucune_suppression": true,
-  "store": "C:/Users/alexw/AppData/Local/Temp/s69_tri_lora_37lssfi_/s69/nuits/episodes_lora_poids.json"
+  "store": "data/lab/s69/nuits/sandbox_declaree/tri/nuits/episodes_lora_poids.json"
  },
  "journal_oubli_lora": {
   "n": 143,
   "champs_quoi_pourquoi_avant_apres_ok": true,
+  "fichier": "data/lab/s69/nuits/sandbox_declaree/tri/nuits/journal_oubli_lora.jsonl",
+  "sha256": "afa9cada34c6ff798fe15b53fc6d41ad86c3acaf54ed063b8ab500b26b6ec4cb",
+  "lignes_relues_disque": 143,
   "exemple": {
-   "date": "2026-12-25T21:00:28+00:00",
+   "date": "2026-12-25T21:37:24+00:00",
    "session": "S69",
    "type": "episode_affaibli",
    "simule": true,
@@ -125,7 +129,10 @@
   "n_entrees": 169,
   "tous_les_episodes_presents": true,
   "poids_min": 0.96,
-  "poids_max": 1.08
+  "poids_max": 1.08,
+  "fichier": "data/lab/s69/nuits/sandbox_declaree/tri/nuits/episodes_lora_poids.json",
+  "existe": true,
+  "sha256": "18df04efef8619f0360d1ed7d791269a27e3297b5a44ce9cf6a179d870d1cb69"
  },
  "hook_nuit_reelle_test_sandbox": {
   "jour": "2026-12-25",
@@ -135,6 +142,11 @@
   "dataset_intact": true,
   "n_entrees_store": 169
  },
+ "hook_fichiers": {
+  "store": "data/lab/s69/nuits/sandbox_declaree/hook/nuits/episodes_lora_poids.json",
+  "existe": true
+ },
  "dataset_intact": true,
+ "journal_durable": true,
  "ok": true
 }

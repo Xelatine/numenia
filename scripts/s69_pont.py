@@ -152,7 +152,7 @@ def _patterns_contenu_adjacents() -> dict:
 
 
 def extraire_schemas_structurels(historique=None, lab=None, racine=None, contexte: str = "S69_extraction",
-                                 nuit=None, jour=None) -> dict:
+                                 nuit=None, jour=None, nom_fichier: str = "schemas_structurels.json") -> dict:
     """Calcule les schemas structurels (hypotheses faibles) et les publie.
 
     Appelee par la consolidation nocturne (hook apres_nuit_reelle) et par S69.
@@ -197,22 +197,31 @@ def extraire_schemas_structurels(historique=None, lab=None, racine=None, context
         "schemas": schemas,
         "patterns_contenu_adjacents": _patterns_contenu_adjacents(),
     }
-    C.write_json(lab / "pont" / "schemas_structurels.json", res)
+    cible = lab / "pont" / nom_fichier
+    cible.parent.mkdir(parents=True, exist_ok=True)
+    C.write_json(cible, res)
+    res["_fichier_ecrit"] = C.rel(cible)
     return res
 
 
 def apres_nuit_reelle(jour=None, nuit=None, lab=None, racine=None) -> dict:
-    """Hook de consolidation nocturne : ajoute les schemas structurels a cote du contenu."""
+    """Hook de consolidation nocturne : ajoute les schemas structurels a cote du contenu.
+
+    L'artefact FIGE avant test (pont/schemas_structurels.json, scelle TPM) n'est JAMAIS
+    ecrase : chaque nuit reelle ecrit son propre fichier pont/nuits/schemas_structurels_nuit_<n>.json.
+    """
     lab = Path(lab) if lab else LAB
-    res = extraire_schemas_structurels(lab=lab, racine=racine, contexte="nuit_reelle", nuit=nuit, jour=jour)
+    nom = f"nuits/schemas_structurels_nuit_{nuit if nuit is not None else 'reelle'}.json"
+    res = extraire_schemas_structurels(lab=lab, racine=racine, contexte="nuit_reelle", nuit=nuit, jour=jour, nom_fichier=nom)
     C.ajouter_jsonl(lab / "pont" / "journal_nuits.jsonl", {
         "date": C.now_iso(), "session": C.SESSION, "jour": jour, "nuit": nuit,
-        "evenement": "schemas structurels ajoutes par la consolidation nocturne (hypotheses faibles)",
+        "evenement": "schemas structurels ajoutes par la consolidation nocturne (hypotheses faibles) dans un fichier par nuit ; l'artefact fige avant test reste intact",
         "n_regles": res["n_regles"], "poids_par_forme": res["poids_par_forme"],
-        "aucune_sonde_utilisee": True,
+        "aucune_sonde_utilisee": True, "fichier": res.get("_fichier_ecrit"),
     })
     return {"schemas_mis_a_jour": True, "date": res["date"], "poids_par_forme": res["poids_par_forme"],
-            "n_regles_source": res["n_regles"]}
+            "n_regles_source": res["n_regles"], "schemas_fichier": res.get("_fichier_ecrit"),
+            "artefact_fige_preserve": True}
 
 
 # ---------------------------------------------------------------------------
@@ -369,9 +378,11 @@ def _tendance(sessions: list[dict], ablation: list[dict]) -> dict:
     deltas = [vals[i] - vals[i - 1] for i in range(1, len(vals))]
     if all(v < BASELINE for v in vals) and vals[-1] <= vals[0]:
         direction = "baisse"
+    elif deltas and all(d > 0 for d in deltas) and vals[-1] >= BASELINE:
+        direction = "hausse"
     elif all(v >= BASELINE for v in vals):
         direction = "stagnation_ou_hausse"
-    elif vals[-1] < vals[0]:
+    elif deltas and all(d < 0 for d in deltas):
         direction = "baisse_irreguliere"
     else:
         direction = "mixte"

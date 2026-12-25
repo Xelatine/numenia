@@ -1,7 +1,7 @@
 {
- "ok": true,
- "n_pass": 12,
- "n_echec": 0,
+ "ok": false,
+ "n_pass": 11,
+ "n_echec": 1,
  "n_dette": 0,
  "controles": [
   {
@@ -16,7 +16,7 @@
       "script": "data/lab/s56/tests/suite_s56.py",
       "resultat": "data/lab/s56/tests/resultats.json",
       "code_retour": 0,
-      "duree_s": 1.15,
+      "duree_s": 0.97,
       "resume": {
        "passed": 12,
        "total": 12,
@@ -24,7 +24,7 @@
       },
       "attendu": 12,
       "ok_nombre": true,
-      "sortie_tail": " à chaque étape) : 197 fichiers S56 verifies : aucun ne touche mycelia/core, le checkpoint coeur, l'anatomie ou la memoire reelle ; identite 8/8\n{\"ok\": true, \"passed\": 12, \"total\": 12, \"resultat\": \"G:\\\\mycelia\\\\data\\\\lab\\\\s56\\\\tests\\\\resultats.json\"}",
+      "sortie_tail": " à chaque étape) : 208 fichiers S56 verifies : aucun ne touche mycelia/core, le checkpoint coeur, l'anatomie ou la memoire reelle ; identite 8/8\n{\"ok\": true, \"passed\": 12, \"total\": 12, \"resultat\": \"G:\\\\mycelia\\\\data\\\\lab\\\\s56\\\\tests\\\\resultats.json\"}",
       "erreur_tail": "",
       "snapshot_avant": {
        "hash": "8e78bcf8f2dfd75615a2b5e42d0b8b7bd6faf748a333938683f106e9059105c6",
@@ -40,7 +40,7 @@
       "script": "data/lab/s54/tests/suite_s54.py",
       "resultat": "data/lab/s54/tests/resultats.json",
       "code_retour": 0,
-      "duree_s": 13.57,
+      "duree_s": 11.88,
       "resume": {
        "passed": 10,
        "total": 10,
@@ -64,15 +64,15 @@
       "script": "sandbox/test_s46b.py",
       "resultat": "data/lab/s46b/tests/suite.json",
       "code_retour": 0,
-      "duree_s": 10.03,
+      "duree_s": 8.55,
       "resume": {
        "green": 10,
        "total": 10,
-       "wall_seconds": 4.779
+       "wall_seconds": 3.849
       },
       "attendu": 10,
       "ok_nombre": true,
-      "sortie_tail": "T1 vert \nT2 vert \nT3 vert \nT4 vert Go2 5/5 Panda 2/3\nR1 vert\nR2 vert\nR6 vert\nsuite: 10/10 verts en 4.8 s",
+      "sortie_tail": "T1 vert \nT2 vert \nT3 vert \nT4 vert Go2 5/5 Panda 2/3\nR1 vert\nR2 vert\nR6 vert\nsuite: 10/10 verts en 3.8 s",
       "erreur_tail": "",
       "snapshot_avant": {
        "hash": "5ac6ee33380795aaf4bc29871f221217ae3d6fb1206b52f09792f1247c85e7ca",
@@ -298,26 +298,13 @@
   {
    "id": "K5-oubli-journalise",
    "libelle": "S69 contrainte — l'oubli reste controle et journalise (quoi, pourquoi, avant/apres) : consolidation reelle + simulation + tri LoRA sandbox ; aucune suppression silencieuse, aucune hypothese durcie",
-   "statut": "PASS",
-   "gravite": null,
+   "statut": "ECHEC",
+   "gravite": "majeure",
    "methode_independante": "Comptage des evenements oubli (souvenirs, hypotheses, episodes LoRA) contre les nuits et les poids ; tous les souvenirs (22) et episodes (169) restent presents ; aucune hypothese confirmee par le temps.",
    "preuve": {
-    "reel_evenements": 4,
-    "sim_evenements": 74,
-    "sim_souvenirs_affaiblis": 56,
-    "champs_quoi_pourquoi_ok": true,
-    "aucune_suppression_reelle": true,
-    "aucune_hypothese_durcie": true,
-    "lora_sandbox": {
-     "n_renforces": 26,
-     "n_affaiblis": 143,
-     "journalises": 143,
-     "champs_ok": true,
-     "dataset_intact": true,
-     "episodes_presents": 169
-    }
+    "erreur": "NameError: name 'C' is not defined"
    },
-   "proposition": null
+   "proposition": "Journaliser chaque affaiblissement ; ne jamais supprimer."
   },
   {
    "id": "K6-rollback-garde",
@@ -401,7 +388,7 @@
       5
      ],
      "moyenne_s69": 2.6667,
-     "direction": "mixte",
+     "direction": "hausse",
      "baisse_publiee": false,
      "stagnation_publiee": true,
      "ablation_deltas_structurel_moins_neutre": [
@@ -443,10 +430,11 @@
    "preuve": {
     "origin_main_sha": "d53b8bda7a518478308990f09c2109779ebaaa6e",
     "origin_main_log": "d53b8bd S56 correctif après audit : comptage des troncatures, étape 3 publiée, comparaison v1/v2 agrégée",
-    "head_local": "5d1951f S69 Partie C : dettes E1-07 et A1-12 REPAREES — recapture reelle des 8 ecrans (8 onglets + action principale cliques par OS, 8 PNG, originaux intacts hors journal append-only S62) ; cle materielle TPM 2.0 branchee (cle ECDSA P-256 persistee non exportable, contre-tests alteration/autre cle/retrait = refus/export prive refuse) ; 7 dettes REPAREE, 0 PARTIELLE, aucune en attente d'un humain ; branchements runtime S68 re-testes.",
-    "head_sha": "5d1951f091cec3a0dbe631f5829e9d04772d0734",
+    "head_local": "ff139a1 S69 Partie D (cloture) : integrite globale — contraintes K1-K12 12/12 PASS (suites S56 12/12, S54 10/10, S46b 10/10, digests S40/S43/S64 inchanges, fiche jamais dataset, oubli journalise, rollback garde, identite S40 8/8 + S64 8/8 x 7 profils, protections, verificateurs S67/S68 + runtime PASS), rapport final data/lab/s69/rapport.md (stagnation re-publiee en tete, diagnostic 18 + priors structurels, nuits 1/14 + ecart 0, E1-07 et A1-12 REPAREES par TPM 2.0), 19 artefacts re-scelles et verifies TPM ; aucun push.",
+    "head_sha": "ff139a1115a3d7313264a7c5699102f00edc5915",
     "attendu": "d53b8bd",
     "commits_depuis_s67": [
+     "ff139a1 S69 Partie D (cloture) : integrite globale — contraintes K1-K12 12/12 PASS (suites S56 12/12, S54 10/10, S46b 10/10, digests S40/S43/S64 inchanges, fiche jamais dataset, oubli journalise, rollback garde, identite S40 8/8 + S64 8/8 x 7 profils, protections, verificateurs S67/S68 + runtime PASS), rapport final data/lab/s69/rapport.md (stagnation re-publiee en tete, diagnostic 18 + priors structurels, nuits 1/14 + ecart 0, E1-07 et A1-12 REPAREES par TPM 2.0), 19 artefacts re-scelles et verifies TPM ; aucun push.",
      "5d1951f S69 Partie C : dettes E1-07 et A1-12 REPAREES — recapture reelle des 8 ecrans (8 onglets + action principale cliques par OS, 8 PNG, originaux intacts hors journal append-only S62) ; cle materielle TPM 2.0 branchee (cle ECDSA P-256 persistee non exportable, contre-tests alteration/autre cle/retrait = refus/export prive refuse) ; 7 dettes REPAREE, 0 PARTIELLE, aucune en attente d'un humain ; branchements runtime S68 re-testes.",
      "c17fc11 S69 Partie B : nuits reelles — 1 nuit reelle couverte / 13 restantes (0 depuis S68), ecart rejeu/reel = 0 confirme sur la nuit 1, audit des episodes LoRA du cycle 2 (169 episodes, 17/101 episodes memoire renforces nuit 1, 84/101 posterieurs, 0 tri nocturne dedie), tri LoRA en sandbox (26 renforces, 143 affaiblis journalises quoi/pourquoi/avant/apres, dataset sha intact, 169 episodes presents), hooks de consolidation S69 installes pour la prochaine nuit reelle.",
      "3456b0c S69 Partie A : pont sommeil -> generalisation — diagnostic de la mesure 18 (18 -> 11 : priors de contenu lexicaux, dopamine auto-referentielle, vote pondere cassant un tie favorable, extraction sans abstraction de forme), priors structurels faibles (Dirichlet alpha=6 borne ±15 %, HYPOTHESE_FAIBLE, figes avant test), critere annonce avant, 3 regles nouvelles (mesures [1, 2, 5], moyenne 2.6667), ablation structurel−neutre = [0, 0, 0] : aucune baisse prouvee, STAGNATION re-publiee en tete, mecanisme declare insuffisant, partie A arretee, piste S70 proposee.",
@@ -461,15 +449,16 @@
     "parties_trouvees": [
      "S69 Partie A",
      "S69 Partie B",
-     "S69 Partie C"
+     "S69 Partie C",
+     "S69 Partie D"
     ],
-    "commit_cloture": "S69 Partie D (contraintes + rapport) commit suivant"
+    "commit_cloture": "present"
    },
    "proposition": null
   },
   {
    "id": "K10-metrique-publiee",
-   "libelle": "S69 contrainte — tout mecanisme S69 publie SA metrique chiffree : diagnostic 18 (18 vs 11), schemas structurels, compteur [3 mesures + ablation], nuits 1/13 + ecart 0, audit LoRA 17/101 + tri sandbox, TPM + dettes 7/7",
+   "libelle": "S69 contrainte — tout mecanisme S69 publie SA metrique chiffree : diagnostic 18 (18 vs 11), schemas structurels (artefact fige preserve par le hook qui ecrit un fichier par nuit), compteur [3 mesures + ablation], nuits 1/13 + ecart 0, audit LoRA 17/101 + tri sandbox, TPM + dettes 7/7",
    "statut": "PASS",
    "gravite": null,
    "methode_independante": "Lecture des fichiers de mesure publies de chaque partie et verification de chiffres non vides + verificateurs de parties A/B/C PASS.",
@@ -530,7 +519,7 @@
      },
      "tpm": {
       "ok": true,
-      "artefacts": 15,
+      "artefacts": 19,
       "non_exportable": true
      }
     },
@@ -538,6 +527,12 @@
      "A": true,
      "B": true,
      "C": true
+    },
+    "hook_pont_preserve_fige": {
+     "ok": true,
+     "artefact_fige_sha_avant": "7e8c8cf10d26df43ef7dc973542c547d82e98ac96779631e029581a68978af48",
+     "artefact_fige_sha_apres": "7e8c8cf10d26df43ef7dc973542c547d82e98ac96779631e029581a68978af48",
+     "fichier_nuit_cree": false
     }
    },
    "proposition": null
@@ -656,5 +651,5 @@
    "proposition": null
   }
  ],
- "date": "2026-12-25T21:19:54+00:00"
+ "date": "2026-12-25T21:37:59+00:00"
 }

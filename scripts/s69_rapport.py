@@ -88,12 +88,16 @@ def construire() -> str:
     A = L.append
     A("# S69 — Numenia : le pont sommeil → généralisation, les nuits réelles, les 2 dettes réparées, l'intégrité globale")
     A("")
-    A(f"Session S69 · {C.now_iso()} · 100 % hors ligne · **aucun push** (`origin/main` = `{sha_o.strip() or C.ORIGIN_ATTENDU}`, HEAD local `{sha_h.strip()[:7]}`).")
+    A(f"Session S69 · {C.now_iso()} · 100 % hors ligne · **aucun push** (`origin/main` = `{sha_o.strip() or C.ORIGIN_ATTENDU}` ; HEAD local = dernier commit S69 : liste ci-dessous, puis commit correctif d'audit).")
     A("")
     A("> **EN TÊTE — ÉCHEC PUBLIÉ : le compteur ne baisse pas de façon prouvée.** Les 3 mesures nouvelles S69 donnent "
       f"**{tendance.get('mesures_s69')}** (moyenne {tendance.get('moyenne_s69')}) : la moyenne est sous la baseline 5, mais la tendance **monte** "
-      f"(1 → 2 → 5) et l'**ablation est nulle [0, 0, 0]** — aucune baisse n'est prouvée par le mécanisme. **Stagnation re-publiée en tête**, "
-      "diagnostic affiné, mécanisme déclaré insuffisant, partie A arrêtée, aucune 4e mesure. La baseline 5 n'est jamais réécrite.")
+      f"(1 → 2 → 5, direction `{tendance.get('direction')}`) et l'**ablation est nulle [0, 0, 0]** — aucune baisse n'est prouvée par le mécanisme. "
+      "**Stagnation re-publiée en tête**, diagnostic affiné, mécanisme déclaré insuffisant, partie A arrêtée, aucune 4e mesure. La baseline 5 n'est jamais réécrite.")
+    A("")
+    A("> **EN TÊTE — ÉCHEC PUBLIÉ AUSSI : le partage du sommeil reste incomplet.** Les épisodes du cycle LoRA 2 ne sont **pas** passés par un tri nocturne dédié "
+      "(nuit 1 antérieure au cycle 2 : 17/101 épisodes mémoire renforcés, 84/101 postérieurs, 68/169 non-mémoire jamais triés, **0/169** trié par une nuit dédiée) ; "
+      "le hook de tri est installé et testé en sandbox, mais **aucun consommateur ne lit encore les poids produits** — publié comme manquant, jamais prétendu bouclé.")
     A("")
     A(H1)
     A("")
@@ -173,11 +177,16 @@ def construire() -> str:
       f"**{audits.get('episodes_cycles_lora_ayant_passe_un_tri_nocturne_dedie')} épisode de cycle LoRA passé par un tri nocturne dédié** ; "
       f"chronologie : nuit 1 `{audit.get('chronologie', {}).get('nuit_1_date')}` < cycle 2 `{audit.get('chronologie', {}).get('cycle_lora_2_date')}` → "
       f"**`partage_sommeil_complet=false`** : les deux moteurs ne partagent pas encore le même sommeil. Le constat est publié : {audit.get('constat')}")
+    jl = tri.get('journal_oubli_lora') or {}
+    sd = tri.get('store_apres_sandbox') or {}
     A(f"- **Tri LoRA sandbox (déclaré sandbox, pas une nuit réelle)** : {res_tri.get('n_episodes')} épisodes → **{res_tri.get('n_renforces')} renforcés**, "
-      f"**{res_tri.get('n_affaiblis')} affaiblis** ; chaque affaiblissement journalisé quoi/pourquoi/avant/après (n={((tri.get('journal_oubli_lora') or {}).get('n'))}, "
-      f"champs_ok={str((tri.get('journal_oubli_lora') or {}).get('champs_quoi_pourquoi_avant_apres_ok')).lower()}) ; dataset sha avant = après (`{res_tri.get('dataset_sha256_avant')}`), "
-      f"`aucune_suppression={str(res_tri.get('aucune_suppression')).lower()}`, store {res_tri.get('n_entrees_store')} épisodes tous présents "
-      f"(poids {json.dumps(tri.get('store_apres_sandbox'), ensure_ascii=False)}) ; le hook `apres_nuit_reelle` est installé dans `scripts/s68_nuits.py` pour la prochaine nuit réelle (nuit 2).")
+      f"**{res_tri.get('n_affaiblis')} affaiblis** ; chaque affaiblissement journalisé quoi/pourquoi/avant/après dans un fichier **durable** "
+      f"`{jl.get('fichier')}` (n={jl.get('n')}, lignes relues sur disque={jl.get('lignes_relues_disque')}, champs_ok={str(jl.get('champs_quoi_pourquoi_avant_apres_ok')).lower()}, sha256 `{jl.get('sha256')}`) ; "
+      f"dataset sha avant = après (`{res_tri.get('dataset_sha256_avant')}`), `aucune_suppression={str(res_tri.get('aucune_suppression')).lower()}`, "
+      f"store durable `{sd.get('fichier')}` avec {res_tri.get('n_entrees_store')} épisodes tous présents (poids min/max {sd.get('poids_min')}/{sd.get('poids_max')}, sha256 `{sd.get('sha256')}`) ; "
+      "le hook `apres_nuit_reelle` est installé dans `scripts/s68_nuits.py` pour la prochaine nuit réelle (nuit 2).")
+    A("- **Limite publiée** : aucun consommateur ne lit encore `episodes_lora_poids.json` (ni `s68_lora.py` ni la consolidation) — le hook installe et persiste les poids d'épisodes, "
+      "mais **le partage opérationnel du sommeil reste manquant** jusqu'à ce qu'un moteur les consomme ; publié comme tel, sans le prétendre bouclé.")
     A("")
     A(H4)
     A("")
@@ -194,7 +203,7 @@ def construire() -> str:
     A(f"- **8 captures PNG réelles** conservées (`data/lab/s68/preuves_visuelles/01_organes.png` … `08_constructeur.png`, {taille_min}–{taille_max} octets), "
       f"toutes > 8 Ko et actives ; débordement horizontal max **{e1p.get('debordement_horizontal_max_px')} px**.")
     A(f"- **Originaux intacts** : `originaux_hors_journal_intacts={str(e1p.get('originaux_hors_journal_intacts')).lower()}` ; le journal append-only S62 a reçu les événements réels de MOUVEMENTS "
-      f"(`{json.dumps(e1p.get('journal_s62_append_only'), ensure_ascii=False)}`) : préfixe d'origine intact, aucune ligne perdue ; actions en sandbox.")
+      f"(**6 lignes ajoutées au total sur les 3 tentatives de recapture, dont 2 pour la capture conservée** : `{json.dumps(e1p.get('journal_s62_append_only'), ensure_ascii=False)}`) : préfixe d'origine intact, aucune ligne perdue ; actions en sandbox.")
     A(f"- Statut : **{e1.get('statut')}** — {e1.get('statut_clair')}.")
     A("")
     A(f"### A1-12 — la clé matérielle : **{a12.get('statut')}**")
@@ -212,7 +221,7 @@ def construire() -> str:
       f"signature d'une autre clé refusée={str(ct.get('signature_autre_cle_refusee')).lower()} ; export privé de la clé de test refusé={str(ct.get('export_cle_privee_test_refuse')).lower()} ; "
       f"clé de test supprimée du TPM (`supprimee={(ct.get('retrait_cle_supprimee') or {}).get('supprimee')}`) puis signature **refusée**={str(ct.get('signature_refusee_apres_retrait')).lower()} "
       f"(`{ct.get('message_refus_apres_retrait')}`).")
-    A(f"- Note technique : le fournisseur CNG du TPM n'expose pas HMAC directement à NCrypt ; le scellement utilise une clé ECDSA P-256 persistée DANS le TPM (non exportable) qui signe le SHA-256 de chaque artefact — même rôle que le HMAC, avec la clé protégée par le matériel. **Limite publiée** : {tpm.get('limite')}")
+    A(f"- **Écart assumé et publié par rapport à la lettre « HMAC »** : le fournisseur CNG du TPM n'expose pas HMAC directement à NCrypt ; le scellement utilise une clé ECDSA P-256 persistée DANS le TPM (non exportable) qui signe le SHA-256 de chaque artefact — même rôle que le HMAC, avec la clé protégée par le matériel. **Limite publiée** : {tpm.get('limite')}")
     A("")
     A("### Les 7 dettes (statut final)")
     A("")
@@ -253,6 +262,7 @@ def construire() -> str:
         if l.strip():
             A(f"- `{l.strip()}`")
     A("- Commit de clôture `S69 Partie D` : contraintes K1–K12 + ce rapport (contient aussi la mise à jour du scellement TPM).")
+    A("- Commit correctif d'audit (celui-ci) : durcissement des preuves S69 — journal/store sandbox LoRA durables et relus depuis le disque, valeurs d'audit calculées, hook préservant l'artefact figé scellé, vérificateur TPM en lecture seule, direction `hausse` corrigée, limites publiées en tête.")
     A("")
     A("---")
     A("")

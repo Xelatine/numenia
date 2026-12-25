@@ -3,7 +3,7 @@
  "session": "S69",
  "partie": "B",
  "titre": "Les nuits reelles cumulees, l'ecart rejeu/reel et le tri nocturne des episodes LoRA",
- "date": "2026-12-25T21:04:52+00:00",
+ "date": "2026-12-25T21:37:24+00:00",
  "methode_independante": "Comptage des cycles reels sans simulation, courbe cumulee, ecart rejeu/reel, audit des episodes du cycle 2, tri LoRA en sandbox declaree + hook de consolidation.",
  "ok": true,
  "n_controles": 5,
@@ -15,13 +15,13 @@
  "controles": [
   {
    "id": "B-nuits-reelles-cumulees",
-   "libelle": "les VRAIES nuits ecoulees depuis S68 sont comptees sans simulation (couvertes / restantes), avec la courbe reelle cumulee (rang 1er utile, poids des inutiles, oublis journalises) ; 0 nouvelle nuit depuis S68 (meme journee), prochaine nuit reelle = nuit 2 attendue au planificateur",
+   "libelle": "les VRAIES nuits ecoulees depuis S68 sont comptees sans simulation (couvertes / restantes), avec la courbe reelle cumulee (rang 1er utile, poids des inutiles, oublis journalises) ; 0 nouvelle(s) nuit(s) reelle(s) depuis le planificateur (recompte par dates), prochaine nuit reelle attendue au planificateur",
    "statut": "PASS",
    "gravite": null,
    "methode_independante": "Lecture des cycles du magasin reel (simule=False), interrogation schtasks /XML de la tache NumeniaConsolidation_S68, releve de la courbe cumulee et des evenements d'oubli ; aucune nuit simulee comptee.",
    "preuve": {
     "etat": {
-     "maintenant_local": "2026-12-25T22:04:52+01:00",
+     "maintenant_local": "2026-12-25T22:37:24+01:00",
      "cycles_reels": 1,
      "cycles_simules": 0,
      "n_nuits_reelles_couvertes": 1,
@@ -35,7 +35,7 @@
       "quand": "2026-12-25T23:55:00+01:00",
       "journee_deja_consolidee": true,
       "fera_un_nouveau_cycle": false,
-      "note": "la journee 2026-12-25 est deja consolidee (nuit 1, cycle reel anterieur au planificateur) : le declenchement de 23:55 ne cree pas de double cycle"
+      "note": "la journee 2026-12-25 est deja consolidee (dernier jour consolide 2026-12-25) : le declenchement de 23:55 ne cree pas de double cycle"
      },
      "prochaine_nuit_reelle_attendue": "2026-12-26T23:55:00+01:00"
     },
@@ -58,7 +58,7 @@
       "poids_moyen_utiles": 1.0,
       "rang_premier_inutile": 1.0,
       "poids_moyen_inutiles": 1.0,
-      "latence_mediane_ms": 1.3047,
+      "latence_mediane_ms": 1.0675,
       "n_utiles": 18,
       "n_inutiles": 4
      },
@@ -86,7 +86,7 @@
      "poids_moyen_utiles": 1.16,
      "rang_premier_inutile": 9.0,
      "poids_moyen_inutiles": 0.96,
-     "latence_mediane_ms": 1.1251,
+     "latence_mediane_ms": 1.0239,
      "n_utiles": 18,
      "n_inutiles": 4,
      "n_evenements_oubli_reels": 4,
@@ -134,7 +134,7 @@
       "identique": true
      }
     ],
-    "conclusion": "ecart rejeu vs reel = 0 sur la nuit 1 couverte ; aucune nouvelle nuit reelle n'est ecoulee depuis S68 (meme journee 2026-12-25), donc aucune divergence nouvelle n'est observable ; le rejeu garde sa valeur de prediction sur la seule nuit couverte et sera repris a la nuit 2 reelle",
+    "conclusion": "ecart rejeu vs reel = 0 sur les 1 nuit(s) couverte(s) ; aucune nouvelle nuit reelle n'est ecoulee depuis S68 (dernier jour consolide 2026-12-25), donc aucune divergence nouvelle n'est observable ; le rejeu garde sa valeur de prediction sur les nuits couvertes et sera repris a la nuit 2 reelle",
     "rejeu_identique_sur_nuits_couvertes": true
    },
    "proposition": null
@@ -160,7 +160,7 @@
      "cycle_lora_2_date": "2026-12-25T19:29:37+00:00",
      "nuit_1_avant_cycle_2": true
     },
-    "constat": "NON : les episodes du cycle LoRA 2 ne sont PAS passes par un tri nocturne dedie. La nuit 1 reelle a eu lieu AVANT l'entrainement du cycle 2 (2026-12-25T17:13:13+00:00 < 2026-12-25T19:29:37+00:00) ; seuls 17/101 episodes memoire avaient leur souvenir source dans la nuit 1 (17 renforces), 84/101 sont posterieurs a la nuit 1 et 68/169 episodes (journaux, controles) ne passent pas par le tri memoire. Les deux moteurs ne partagent donc PAS encore le meme sommeil : le crochet de tri nocturne des episodes LoRA est installe en S69 pour la prochaine nuit reelle (nuit 2).",
+    "constat": "NON : les episodes du cycle LoRA 2 ne sont PAS passes par un tri nocturne dedie. La nuit 1 reelle a eu lieu AVANT l'entrainement du cycle 2 (2026-12-25T17:13:13+00:00 < 2026-12-25T19:29:37+00:00) ; seuls 17/101 episodes memoire avaient leur souvenir source dans la nuit 1 (17 renforces), 84/101 sont posterieurs a la nuit 1 et 68/169 episodes (journaux, controles) ne passent pas par le tri memoire. Tri nocturne dedie reel : 0/169 (fichier data/lab/s69/nuits/episodes_lora_poids.json existe=False). Les deux moteurs ne partagent donc PAS encore le meme sommeil : le crochet de tri nocturne des episodes LoRA est installe en S69 pour la prochaine nuit reelle (nuit 2).",
     "organe_actif": {
      "cycle_id": "LC68-20261225T192937-dcc6",
      "version": 2,
@@ -179,6 +179,7 @@
    "methode_independante": "Execution reelle du tri sur copie sandbox (lab temporaire), controle des compteurs, du journal d'oubli, du sha du dataset avant/apres, de la presence des 169 entrees ; inspection du hook dans s68_nuits.consolide_planifie.",
    "preuve": {
     "sandbox": "sandbox : tri de demonstration sur la journee 2026-12-25 deja vecue ; ce n'est PAS une nouvelle nuit reelle ; le tri reel des episodes se fera a la nuit 2",
+    "sandbox_dir": "data/lab/s69/nuits/sandbox_declaree",
     "resultat": {
      "jour": "2026-12-25",
      "n_episodes": 169,
@@ -192,8 +193,11 @@
     "journal_oubli_lora": {
      "n": 143,
      "champs_quoi_pourquoi_avant_apres_ok": true,
+     "fichier": "data/lab/s69/nuits/sandbox_declaree/tri/nuits/journal_oubli_lora.jsonl",
+     "sha256": "afa9cada34c6ff798fe15b53fc6d41ad86c3acaf54ed063b8ab500b26b6ec4cb",
+     "lignes_relues_disque": 143,
      "exemple": {
-      "date": "2026-12-25T21:00:28+00:00",
+      "date": "2026-12-25T21:37:24+00:00",
       "session": "S69",
       "type": "episode_affaibli",
       "simule": true,
@@ -209,7 +213,19 @@
      "n_entrees": 169,
      "tous_les_episodes_presents": true,
      "poids_min": 0.96,
-     "poids_max": 1.08
+     "poids_max": 1.08,
+     "fichier": "data/lab/s69/nuits/sandbox_declaree/tri/nuits/episodes_lora_poids.json",
+     "existe": true,
+     "sha256": "18df04efef8619f0360d1ed7d791269a27e3297b5a44ce9cf6a179d870d1cb69"
+    },
+    "journal_durable_relu": {
+     "fichier": "data/lab/s69/nuits/sandbox_declaree/tri/nuits/journal_oubli_lora.jsonl",
+     "existe": true,
+     "lignes_relues": 143,
+     "champs_ok": true,
+     "sha256_ok": true,
+     "store_existe": true,
+     "store_entrees": 169
     },
     "hook_nuit_reelle_test_sandbox": {
      "jour": "2026-12-25",
@@ -236,7 +252,10 @@
     },
     "n_oubli_reel": 4,
     "n_oubli_lora_sandbox": 143,
+    "lignes_journal_durable_relues": 143,
     "n_affaiblis": 143,
+    "journal_lora": "data/lab/s69/nuits/sandbox_declaree/tri/nuits/journal_oubli_lora.jsonl",
+    "sha256_journal_ok": true,
     "souvenirs_reels": 22,
     "episodes_store": 169
    },
@@ -249,7 +268,7 @@
  "courbe_cumulee": {
   "schema": "numenia.s69.nuits.courbe_cumulee/1",
   "session": "S69",
-  "date": "2026-12-25T21:00:27+00:00",
+  "date": "2026-12-25T21:37:24+00:00",
   "honnetete": "aucune nuit n'est simulee : seuls les cycles simule=False du magasin reel sont comptes ; les nuits restantes seront produites par le planificateur au fil des jours reellement vecus",
   "planificateur": {
    "tache": "NumeniaConsolidation_S68",
@@ -268,7 +287,7 @@
    "quand": "2026-12-25T23:55:00+01:00",
    "journee_deja_consolidee": true,
    "fera_un_nouveau_cycle": false,
-   "note": "la journee 2026-12-25 est deja consolidee (nuit 1, cycle reel anterieur au planificateur) : le declenchement de 23:55 ne cree pas de double cycle"
+   "note": "la journee 2026-12-25 est deja consolidee (dernier jour consolide 2026-12-25) : le declenchement de 23:55 ne cree pas de double cycle"
   },
   "prochaine_nuit_reelle_attendue": "2026-12-26T23:55:00+01:00",
   "nuits_reelles_jours": [
@@ -285,7 +304,7 @@
     "poids_moyen_utiles": 1.0,
     "rang_premier_inutile": 1.0,
     "poids_moyen_inutiles": 1.0,
-    "latence_mediane_ms": 1.3047,
+    "latence_mediane_ms": 1.0675,
     "n_utiles": 18,
     "n_inutiles": 4
    },
@@ -523,7 +542,7 @@
    "poids_moyen_utiles": 1.16,
    "rang_premier_inutile": 9.0,
    "poids_moyen_inutiles": 0.96,
-   "latence_mediane_ms": 1.1251,
+   "latence_mediane_ms": 1.0239,
    "n_utiles": 18,
    "n_inutiles": 4,
    "n_evenements_oubli_reels": 4,
@@ -534,12 +553,12 @@
     "souvenir_affaibli": 4
    }
   },
-  "conclusion": "ecart rejeu vs reel = 0 sur la nuit 1 couverte ; aucune nouvelle nuit reelle n'est ecoulee depuis S68 (meme journee 2026-12-25), donc aucune divergence nouvelle n'est observable ; le rejeu garde sa valeur de prediction sur la seule nuit couverte et sera repris a la nuit 2 reelle"
+  "conclusion": "ecart rejeu vs reel = 0 sur les 1 nuit(s) couverte(s) ; aucune nouvelle nuit reelle n'est ecoulee depuis S68 (dernier jour consolide 2026-12-25), donc aucune divergence nouvelle n'est observable ; le rejeu garde sa valeur de prediction sur les nuits couvertes et sera repris a la nuit 2 reelle"
  },
  "audit_episodes": {
   "schema": "numenia.s69.nuits.audit_episodes_cycle2/1",
   "session": "S69",
-  "date": "2026-12-25T21:00:28+00:00",
+  "date": "2026-12-25T21:37:24+00:00",
   "dataset": "data/lab/s68/lora/dataset.jsonl",
   "n_episodes": 169,
   "sha256_dataset": "3123882e7833f6a8ffb5973ba30de07298b6ce8946377fb87488c4c93b83864f",
@@ -567,12 +586,18 @@
    "episodes_non_memoire_jamais_tries_par_la_nuit": 68,
    "episodes_cycles_lora_ayant_passe_un_tri_nocturne_dedie": 0
   },
+  "tri_dedie_reel": {
+   "fichier": "data/lab/s69/nuits/episodes_lora_poids.json",
+   "existe": false,
+   "sandbox": null,
+   "n_episodes_tries_nuit_dediee": 0
+  },
   "chronologie": {
    "nuit_1_date": "2026-12-25T17:13:13+00:00",
    "cycle_lora_2_date": "2026-12-25T19:29:37+00:00",
    "nuit_1_avant_cycle_2": true
   },
-  "constat": "NON : les episodes du cycle LoRA 2 ne sont PAS passes par un tri nocturne dedie. La nuit 1 reelle a eu lieu AVANT l'entrainement du cycle 2 (2026-12-25T17:13:13+00:00 < 2026-12-25T19:29:37+00:00) ; seuls 17/101 episodes memoire avaient leur souvenir source dans la nuit 1 (17 renforces), 84/101 sont posterieurs a la nuit 1 et 68/169 episodes (journaux, controles) ne passent pas par le tri memoire. Les deux moteurs ne partagent donc PAS encore le meme sommeil : le crochet de tri nocturne des episodes LoRA est installe en S69 pour la prochaine nuit reelle (nuit 2).",
+  "constat": "NON : les episodes du cycle LoRA 2 ne sont PAS passes par un tri nocturne dedie. La nuit 1 reelle a eu lieu AVANT l'entrainement du cycle 2 (2026-12-25T17:13:13+00:00 < 2026-12-25T19:29:37+00:00) ; seuls 17/101 episodes memoire avaient leur souvenir source dans la nuit 1 (17 renforces), 84/101 sont posterieurs a la nuit 1 et 68/169 episodes (journaux, controles) ne passent pas par le tri memoire. Tri nocturne dedie reel : 0/169 (fichier data/lab/s69/nuits/episodes_lora_poids.json existe=False). Les deux moteurs ne partagent donc PAS encore le meme sommeil : le crochet de tri nocturne des episodes LoRA est installe en S69 pour la prochaine nuit reelle (nuit 2).",
   "partage_sommeil_complet": false,
   "exemples_tries": [
    {
@@ -645,13 +670,14 @@
  "tri_sandbox": {
   "schema": "numenia.s69.nuits.tri_lora_sandbox/1",
   "session": "S69",
-  "date": "2026-12-25T21:00:28+00:00",
+  "date": "2026-12-25T21:37:24+00:00",
   "sandbox": true,
   "declare": "sandbox : tri de demonstration sur la journee 2026-12-25 deja vecue ; ce n'est PAS une nouvelle nuit reelle ; le tri reel des episodes se fera a la nuit 2",
+  "sandbox_dir": "data/lab/s69/nuits/sandbox_declaree",
   "resultat": {
    "schema": "numenia.s69.nuits.tri_lora/1",
    "session": "S69",
-   "date": "2026-12-25T21:00:28+00:00",
+   "date": "2026-12-25T21:37:24+00:00",
    "jour": "2026-12-25",
    "sandbox": true,
    "declare": "sandbox : demonstration du tri sur la journee deja vecue, pas une nouvelle nuit reelle",
@@ -662,7 +688,7 @@
    "dataset_sha256_apres": "3123882e7833f6a8ffb5973ba30de07298b6ce8946377fb87488c4c93b83864f",
    "dataset_intact": true,
    "n_entrees_store": 169,
-   "journal_oubli_lora": "C:/Users/alexw/AppData/Local/Temp/s69_tri_lora_37lssfi_/s69/nuits/journal_oubli_lora.jsonl",
+   "journal_oubli_lora": "data/lab/s69/nuits/sandbox_declaree/tri/nuits/journal_oubli_lora.jsonl",
    "n_evenements_oubli_lora": 143,
    "exemples": [
     {
@@ -747,13 +773,16 @@
     }
    ],
    "aucune_suppression": true,
-   "store": "C:/Users/alexw/AppData/Local/Temp/s69_tri_lora_37lssfi_/s69/nuits/episodes_lora_poids.json"
+   "store": "data/lab/s69/nuits/sandbox_declaree/tri/nuits/episodes_lora_poids.json"
   },
   "journal_oubli_lora": {
    "n": 143,
    "champs_quoi_pourquoi_avant_apres_ok": true,
+   "fichier": "data/lab/s69/nuits/sandbox_declaree/tri/nuits/journal_oubli_lora.jsonl",
+   "sha256": "afa9cada34c6ff798fe15b53fc6d41ad86c3acaf54ed063b8ab500b26b6ec4cb",
+   "lignes_relues_disque": 143,
    "exemple": {
-    "date": "2026-12-25T21:00:28+00:00",
+    "date": "2026-12-25T21:37:24+00:00",
     "session": "S69",
     "type": "episode_affaibli",
     "simule": true,
@@ -769,7 +798,10 @@
    "n_entrees": 169,
    "tous_les_episodes_presents": true,
    "poids_min": 0.96,
-   "poids_max": 1.08
+   "poids_max": 1.08,
+   "fichier": "data/lab/s69/nuits/sandbox_declaree/tri/nuits/episodes_lora_poids.json",
+   "existe": true,
+   "sha256": "18df04efef8619f0360d1ed7d791269a27e3297b5a44ce9cf6a179d870d1cb69"
   },
   "hook_nuit_reelle_test_sandbox": {
    "jour": "2026-12-25",
@@ -779,7 +811,12 @@
    "dataset_intact": true,
    "n_entrees_store": 169
   },
+  "hook_fichiers": {
+   "store": "data/lab/s69/nuits/sandbox_declaree/hook/nuits/episodes_lora_poids.json",
+   "existe": true
+  },
   "dataset_intact": true,
+  "journal_durable": true,
   "ok": true
  }
 }

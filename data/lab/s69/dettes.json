@@ -1,7 +1,7 @@
 {
  "schema": "numenia.s69.dettes/1",
  "session": "S69",
- "date": "2026-12-25T21:03:40+00:00",
+ "date": "2026-12-25T21:37:25+00:00",
  "source_dettes": "data/lab/s66/partie_6_dettes.json (S65/S66) ; suivi S68 data/lab/s68/dettes.json",
  "statuts_admis": [
   "REPAREE",
@@ -114,7 +114,7 @@
      "alteration_detectee": true,
      "signature_autre_cle_refusee": true,
      "export_cle_privee_test_refuse": true,
-     "message_refus_apres_retrait": "cle absente du TPM (NumeniaS69_Test_5a851892) : 0x80090016 — signature refusee",
+     "message_refus_apres_retrait": "cle absente du TPM (NumeniaS69_Test_1af35bd8) : 0x80090016 — signature refusee",
      "retrait_cle_supprimee": {
       "supprimee": true,
       "code": 0
@@ -208,7 +208,7 @@
    "statut": "REPAREE",
    "reference": "data/lab/s68/preuves_visuelles/recapture_8_ecrans.json + data/lab/s68/preuves_visuelles/*.png + scripts/s68_ecrans.py",
    "raison_origine_s66": "8 anciens ecrans pas tous recaptures un par un ; troncature PARLER/JOURNAL non re-prouvee ecran par ecran",
-   "traitement": "S68 : tentative refusee par l'ecran de verrouillage Windows (0 clic OS, 0 capture). S69 : poste deverrouille, recapture RELANCEE et REUSSIE — fenetre Tk 1360x860 au premier plan (fg_est_fenetre=true), 8 onglets et action principale de chaque ecran cliques par OS (SetCursorPos + mouse_event, clavier OS VkKeyScanW pour CONSTRUCTEUR), 8 captures PNG reelles conservees (57–101 Ko), aucun debordement horizontal, originaux hors journal intacts au sha256 ; le journal append-only S62 a recu 6 evenements MOUVEMENTS reels (prefixe d'origine intact, aucune ligne perdue) ; actions en sandbox (constructeur, parole, audio coupe)",
+   "traitement": "S68 : tentative refusee par l'ecran de verrouillage Windows (0 clic OS, 0 capture). S69 : poste deverrouille, recapture RELANCEE et REUSSIE — fenetre Tk 1360x860 au premier plan (fg_est_fenetre=true), 8 onglets et action principale de chaque ecran cliques par OS (SetCursorPos + mouse_event, clavier OS VkKeyScanW pour CONSTRUCTEUR), 8 captures PNG reelles conservees (57–101 Ko), aucun debordement horizontal, originaux hors journal intacts au sha256 ; le journal append-only S62 a recu 6 evenements MOUVEMENTS reels au total sur les 3 tentatives de recapture (dont 2 pour la capture conservee ; prefixe d'origine intact, aucune ligne perdue) ; actions en sandbox (constructeur, parole, audio coupe)",
    "contre_test": {
     "ok": true,
     "preuve": {
@@ -514,7 +514,7 @@
  "preuves_a1_12": {
   "preuve": "data/lab/s69/scellement/preuves_tpm.json",
   "scellement": "data/lab/s69/scellement/scellements_tpm.json",
-  "date_preuve": "2026-12-25T21:03:40+00:00",
+  "date_preuve": "2026-12-25T21:20:03+00:00",
   "materiel": {
    "fournisseur_cng": "Microsoft Platform Crypto Provider",
    "algorithme": "ECDSA_P256",
@@ -538,18 +538,18 @@
    "refuse": true,
    "octets_attendus": 0
   },
-  "artefacts_scelles": 13,
+  "artefacts_scelles": 19,
   "tous_scellements_reels_valides": true,
   "verifier_scellement": {
    "ok": true,
-   "n": 13
+   "n": 19
   },
   "contre_test_sandbox": {
    "original_valide": true,
    "alteration_detectee": true,
    "signature_autre_cle_refusee": true,
    "export_cle_privee_test_refuse": true,
-   "message_refus_apres_retrait": "cle absente du TPM (NumeniaS69_Test_5a851892) : 0x80090016 — signature refusee",
+   "message_refus_apres_retrait": "cle absente du TPM (NumeniaS69_Test_1af35bd8) : 0x80090016 — signature refusee",
    "retrait_cle_supprimee": {
     "supprimee": true,
     "code": 0
@@ -557,7 +557,7 @@
    "signature_refusee_apres_retrait": true
   },
   "limite": "la cle privee reste dans le TPM local de cette machine : un acteur qui controle physiquement le TPM et la session Windows proprietaire peut l'utiliser ; la cle ne peut pas etre lue ni resceler hors TPM",
-  "note": "le fournisseur CNG du TPM n'expose pas de HMAC directement a NCrypt ; le scellement utilise une cle ECDSA P-256 persistee DANS le TPM (non exportable) qui signe le SHA-256 de chaque artefact : meme role que le HMAC, avec la cle privee protegee par le materiel au lieu d'un fichier lisible"
+  "note": "ecart assume et publie par rapport a la lettre « HMAC » : le fournisseur CNG du TPM n'expose pas de HMAC directement a NCrypt ; le scellement utilise une cle ECDSA P-256 persistee DANS le TPM (non exportable) qui signe le SHA-256 de chaque artefact : meme role que le HMAC, avec la cle privee protegee par le materiel au lieu d'un fichier lisible"
  },
  "runtime_s68_retestes": {
   "preuves_s68_date": "2026-12-25T21:01:03+00:00",

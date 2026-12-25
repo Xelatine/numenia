@@ -97,7 +97,7 @@ def construire() -> dict:
         "artefacts_scelles": tpm.get("artefacts_scelles"), "tous_scellements_reels_valides": tpm.get("tous_scellements_reels_valides"),
         "verifier_scellement": tpm.get("verifier_scellement"), "contre_test_sandbox": ct,
         "limite": tpm.get("limite"),
-        "note": "le fournisseur CNG du TPM n'expose pas de HMAC directement a NCrypt ; le scellement utilise une cle ECDSA P-256 persistee DANS le TPM (non exportable) qui signe le SHA-256 de chaque artefact : meme role que le HMAC, avec la cle privee protegee par le materiel au lieu d'un fichier lisible",
+        "note": "ecart assume et publie par rapport a la lettre « HMAC » : le fournisseur CNG du TPM n'expose pas de HMAC directement a NCrypt ; le scellement utilise une cle ECDSA P-256 persistee DANS le TPM (non exportable) qui signe le SHA-256 de chaque artefact : meme role que le HMAC, avec la cle privee protegee par le materiel au lieu d'un fichier lisible",
     }
 
     # --- Branchements runtime S68 re-testes (preuves fraiches) ---
@@ -176,7 +176,7 @@ def construire() -> dict:
                         "fenetre Tk 1360x860 au premier plan (fg_est_fenetre=true), 8 onglets et action principale de chaque ecran cliques par OS "
                         "(SetCursorPos + mouse_event, clavier OS VkKeyScanW pour CONSTRUCTEUR), 8 captures PNG reelles conservees (57–101 Ko), "
                         "aucun debordement horizontal, originaux hors journal intacts au sha256 ; le journal append-only S62 a recu 6 evenements "
-                        "MOUVEMENTS reels (prefixe d'origine intact, aucune ligne perdue) ; actions en sandbox (constructeur, parole, audio coupe)"),
+                        "MOUVEMENTS reels au total sur les 3 tentatives de recapture (dont 2 pour la capture conservee ; prefixe d'origine intact, aucune ligne perdue) ; actions en sandbox (constructeur, parole, audio coupe)"),
          "contre_test": {"ok": e1_ok, "preuve": e1_preuve},
          "manque": None if e1_ok else "captures ou clics OS manquants",
          "critere_deblocage": None if e1_ok else "relancer scripts/s68_ecrans.py sur un poste deverrouille",

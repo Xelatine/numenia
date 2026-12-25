@@ -130,8 +130,8 @@ def etat_nuits() -> dict:
         "dernier_jour_consolide": dernier_jour,
         "ce_soir_2355": {"quand": ce_soir.isoformat(timespec="seconds"), "journee_deja_consolidee": not ce_soir_utile,
                          "fera_un_nouveau_cycle": ce_soir_utile,
-                         "note": ("la journee 2026-12-25 est deja consolidee (nuit 1, cycle reel anterieur au planificateur) : "
-                                  "le declenchement de 23:55 ne cree pas de double cycle") if not ce_soir_utile else "cycle du jour a consolider"},
+                         "note": (f"la journee {aujourdhui} est deja consolidee (dernier jour consolide {dernier_jour}) : "
+                                  "le declenchement de 23:55 ne cree pas de double cycle") if not ce_soir_utile else f"la journee {aujourdhui} n'est pas encore consolidee : le cycle de 23:55 la consolidera"},
         "prochaine_nuit_reelle_attendue": prochaine,
         "honnetete": "aucune nuit n'est simulee : seuls les cycles simule=False du magasin reel sont comptes ; les nuits restantes seront produites par le planificateur au fil des jours reellement vecus",
     }
@@ -170,6 +170,19 @@ def courbe_cumulee() -> dict:
                        "identique": all(v == 0 for v in diff.values() if v is not None) and all(v is not None for v in diff.values())})
     oubli = C.lire_jsonl(dirs["oubli"])
     oubli_sim = C.lire_jsonl(C.LAB_S67 / "simulation_14_nuits/consolidation/journal_oubli.jsonl")
+    if not ecarts:
+        conclusion = "aucune nuit reelle couverte : aucun ecart rejeu/reel calculable"
+    elif all(e.get("identique") for e in ecarts):
+        if etat.get("nouvelles_nuits_depuis_s68", 0) == 0:
+            conclusion = (f"ecart rejeu vs reel = 0 sur les {len(ecarts)} nuit(s) couverte(s) ; aucune nouvelle nuit reelle n'est ecoulee depuis S68 "
+                          f"(dernier jour consolide {etat.get('dernier_jour_consolide')}), donc aucune divergence nouvelle n'est observable ; le rejeu garde sa valeur "
+                          f"de prediction sur les nuits couvertes et sera repris a la nuit {len(reels) + 1} reelle")
+        else:
+            conclusion = (f"ecart rejeu vs reel = 0 sur les {len(ecarts)} nuit(s) couverte(s) ; {etat.get('nouvelles_nuits_depuis_s68')} nouvelle(s) nuit(s) reelle(s) "
+                          f"depuis S68 et l'ecart reste 0 ; le rejeu est confirme sur ces nuits, les {etat.get('n_nuits_reelles_restantes')} restantes trancheront")
+    else:
+        conclusion = (f"ECART rejeu vs reel detecte sur au moins une des {len(ecarts)} nuit(s) couverte(s) : le rejeu perd sa valeur de prediction "
+                      "(publie, detail dans ecarts_rejeu_vs_reel)")
     res = {
         "schema": "numenia.s69.nuits.courbe_cumulee/1", "session": C.SESSION, "date": C.now_iso(),
         "honnetete": etat["honnetete"],
@@ -194,9 +207,7 @@ def courbe_cumulee() -> dict:
             "n_evenements_oubli_rejeu": len(oubli_sim),
             "types_oubli_reels": dict(Counter(str(o.get("type")) for o in oubli)),
         },
-        "conclusion": ("ecart rejeu vs reel = 0 sur la nuit 1 couverte ; aucune nouvelle nuit reelle n'est ecoulee depuis S68 "
-                       "(meme journee 2026-12-25), donc aucune divergence nouvelle n'est observable ; le rejeu garde sa valeur "
-                       "de prediction sur la seule nuit couverte et sera repris a la nuit 2 reelle"),
+        "conclusion": conclusion,
     }
     NUITS.mkdir(parents=True, exist_ok=True)
     C.write_json(COURBE_CUMULEE, res)
@@ -217,6 +228,19 @@ def _episodes() -> list[dict]:
 
 def _cle_episode(e: dict) -> str:
     return f"{e.get('id')}#{str(e.get('sha256_texte') or '')[:8]}"
+
+
+def _tri_dedie_reel() -> dict:
+    """Compte, sur disque, les episodes passes par un tri de NUIT REELLE (jamais sandbox)."""
+    p = NUITS / "episodes_lora_poids.json"
+    if not p.exists():
+        return {"fichier": C.rel(p), "existe": False, "sandbox": None, "n_episodes_tries_nuit_dediee": 0}
+    etat = C.load_json(p, {}) or {}
+    if etat.get("sandbox"):
+        return {"fichier": C.rel(p), "existe": True, "sandbox": True, "n_episodes_tries_nuit_dediee": 0}
+    eps = etat.get("episodes") or {}
+    n = sum(1 for e in eps.values() if int(e.get("nuits", 0)) >= 1)
+    return {"fichier": C.rel(p), "existe": True, "sandbox": False, "n_episodes_tries_nuit_dediee": n}
 
 
 def audit_episodes_cycle2() -> dict:
@@ -250,6 +274,9 @@ def audit_episodes_cycle2() -> dict:
     n_mem_absents = len(mem) - n_mem_tries
     n_non_memoire = len(ds) - len(mem)
     sha_avant = C.sha256_file(DATASET_PATH)
+    tri_dedie = _tri_dedie_reel()
+    n_tri_dedie = tri_dedie["n_episodes_tries_nuit_dediee"]
+    partage = bool(len(ds) > 0 and n_tri_dedie == len(ds))
     res = {
         "schema": "numenia.s69.nuits.audit_episodes_cycle2/1", "session": C.SESSION, "date": C.now_iso(),
         "dataset": C.rel(DATASET_PATH), "n_episodes": len(ds), "sha256_dataset": sha_avant,
@@ -264,17 +291,23 @@ def audit_episodes_cycle2() -> dict:
             "episodes_memoire_affaiblis_nuit_1": n_mem_affaiblis,
             "episodes_memoire_absents_nuit_1": n_mem_absents,
             "episodes_non_memoire_jamais_tries_par_la_nuit": n_non_memoire,
-            "episodes_cycles_lora_ayant_passe_un_tri_nocturne_dedie": 0,
+            "episodes_cycles_lora_ayant_passe_un_tri_nocturne_dedie": n_tri_dedie,
         },
+        "tri_dedie_reel": tri_dedie,
         "chronologie": {"nuit_1_date": date_nuit1, "cycle_lora_2_date": date_dataset,
                         "nuit_1_avant_cycle_2": bool(date_nuit1 and date_dataset and date_nuit1 < date_dataset)},
-        "constat": ("NON : les episodes du cycle LoRA 2 ne sont PAS passes par un tri nocturne dedie. La nuit 1 reelle a eu lieu AVANT "
-                    f"l'entrainement du cycle 2 ({date_nuit1} < {date_dataset}) ; seuls {n_mem_tries}/{len(mem)} episodes memoire "
-                    f"avaient leur souvenir source dans la nuit 1 ({n_mem_renforces} renforces), {n_mem_absents}/{len(mem)} sont "
-                    f"posterieurs a la nuit 1 et {n_non_memoire}/{len(ds)} episodes (journaux, controles) ne passent pas par le tri memoire. "
-                    "Les deux moteurs ne partagent donc PAS encore le meme sommeil : le crochet de tri nocturne des episodes LoRA est "
-                    "installe en S69 pour la prochaine nuit reelle (nuit 2)."),
-        "partage_sommeil_complet": False,
+        "constat": (
+            (f"OUI : {n_tri_dedie}/{len(ds)} episodes LoRA ont ete tries par un tri nocturne reel dedie (fichier {tri_dedie['fichier']}).")
+            if partage else
+            ("NON : les episodes du cycle LoRA 2 ne sont PAS passes par un tri nocturne dedie. La nuit 1 reelle a eu lieu AVANT "
+             f"l'entrainement du cycle 2 ({date_nuit1} < {date_dataset}) ; seuls {n_mem_tries}/{len(mem)} episodes memoire "
+             f"avaient leur souvenir source dans la nuit 1 ({n_mem_renforces} renforces), {n_mem_absents}/{len(mem)} sont "
+             f"posterieurs a la nuit 1 et {n_non_memoire}/{len(ds)} episodes (journaux, controles) ne passent pas par le tri memoire. "
+             f"Tri nocturne dedie reel : {n_tri_dedie}/{len(ds)} (fichier {tri_dedie['fichier']} existe={tri_dedie['existe']}). "
+             "Les deux moteurs ne partagent donc PAS encore le meme sommeil : le crochet de tri nocturne des episodes LoRA est "
+             "installe en S69 pour la prochaine nuit reelle (nuit 2).")
+        ),
+        "partage_sommeil_complet": partage,
         "exemples_tries": matches[:8],
         "dataset_intact": bool(C.sha256_file(DATASET_PATH) == sha_avant == DATASET_SHA_ATTENDU),
     }
@@ -407,44 +440,67 @@ def apres_nuit_reelle(jour=None, nuit=None, lab=None, racine=None) -> dict:
 
 
 def sandbox_tri() -> dict:
-    """Demonstration en sandbox declaree du tri nocturne des 169 episodes du cycle 2."""
-    tmp = Path(tempfile.mkdtemp(prefix="s69_tri_lora_"))
-    try:
-        lab = tmp / "s69"
-        res = trier_episodes_lora(jour="2026-12-25", lab=lab, sandbox=True)
-        oubli = C.lire_jsonl(lab / "nuits/journal_oubli_lora.jsonl")
-        champs_ok = bool(oubli and all(o.get("quoi") and o.get("pourquoi") and o.get("avant") is not None and o.get("apres") is not None for o in oubli))
-        store = C.load_json(lab / "nuits/episodes_lora_poids.json", {}) or {}
-        eps = store.get("episodes") or {}
-        # Hook de nuit reelle teste sur copie sandbox (lab temporaire) :
-        hook = apres_nuit_reelle(jour="2026-12-25", nuit=1, lab=lab)
-        out = {
-            "schema": "numenia.s69.nuits.tri_lora_sandbox/1", "session": C.SESSION, "date": C.now_iso(),
-            "sandbox": True, "declare": "sandbox : tri de demonstration sur la journee 2026-12-25 deja vecue ; ce n'est PAS une nouvelle nuit reelle ; le tri reel des episodes se fera a la nuit 2",
-            "resultat": res,
-            "journal_oubli_lora": {"n": len(oubli), "champs_quoi_pourquoi_avant_apres_ok": champs_ok,
-                                   "exemple": oubli[0] if oubli else None},
-            "store_apres_sandbox": {"n_entrees": len(eps), "tous_les_episodes_presents": len(eps) == res["n_episodes"],
-                                    "poids_min": min((e.get("poids_acces") for e in eps.values()), default=None),
-                                    "poids_max": max((e.get("poids_acces") for e in eps.values()), default=None)},
-            "hook_nuit_reelle_test_sandbox": hook,
-            "dataset_intact": bool(res["dataset_intact"] and C.sha256_file(DATASET_PATH) == DATASET_SHA_ATTENDU),
-            "ok": bool(res["n_renforces"] + res["n_affaiblis"] == res["n_episodes"] == 169 and res["dataset_intact"]
-                       and res["n_renforces"] >= 1 and res["n_affaiblis"] >= 1 and champs_ok
-                       and len(eps) == 169 and res["aucune_suppression"]),
-        }
-        GARDER_SANDBOX.mkdir(parents=True, exist_ok=True)
-        C.write_json(TRI_SANDBOX, out)
-        C.journaliser(
-            "S69-tri-lora-sandbox",
-            f"sandbox declaree : tri nocturne des 169 episodes LoRA du cycle 2 sur la journee 2026-12-25 -> "
-            f"{res['n_renforces']} renforces, {res['n_affaiblis']} affaiblis (tous journalises, jamais supprimes), dataset intact "
-            f"(sha {res['dataset_sha256_avant'][:12]}), hook de nuit reelle teste sur copie ; le tri reel aura lieu a la nuit 2",
-            [TRI_SANDBOX, AUDIT_LORA], {"n_renforces": res["n_renforces"], "n_affaiblis": res["n_affaiblis"], "sandbox": True},
-        )
-        return out
-    finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+    """Demonstration en sandbox declaree du tri nocturne des 169 episodes du cycle 2.
+
+    Les preuves sont PERSISTEES dans data/lab/s69/nuits/sandbox_declaree/ (plus de dossier
+    temporaire supprime) : le journal des affaiblissements est relu depuis le disque.
+    """
+    GARDER_SANDBOX.mkdir(parents=True, exist_ok=True)
+    lab_tri = GARDER_SANDBOX / "tri"
+    lab_hook = GARDER_SANDBOX / "hook"
+    for d in (lab_tri, lab_hook):
+        if d.exists():
+            shutil.rmtree(d)
+    res = trier_episodes_lora(jour="2026-12-25", lab=lab_tri, sandbox=True)
+    journal_path = lab_tri / "nuits/journal_oubli_lora.jsonl"
+    oubli = []
+    if journal_path.exists():
+        for l in journal_path.read_text(encoding="utf-8").splitlines():
+            if l.strip():
+                try:
+                    oubli.append(json.loads(l))
+                except Exception:
+                    pass
+    champs_ok = bool(oubli and all(o.get("quoi") and o.get("pourquoi") and o.get("avant") is not None and o.get("apres") is not None for o in oubli))
+    journal_sha = C.sha256_file(journal_path) if journal_path.exists() else None
+    store_path = lab_tri / "nuits/episodes_lora_poids.json"
+    store = C.load_json(store_path, {}) or {}
+    eps = store.get("episodes") or {}
+    # Hook de nuit reelle teste sur une copie sandbox dediee (lab_hook) :
+    hook = apres_nuit_reelle(jour="2026-12-25", nuit=1, lab=lab_hook, racine=ROOT)
+    store_hook_path = lab_hook / "nuits/episodes_lora_poids.json"
+    out = {
+        "schema": "numenia.s69.nuits.tri_lora_sandbox/1", "session": C.SESSION, "date": C.now_iso(),
+        "sandbox": True, "declare": "sandbox : tri de demonstration sur la journee 2026-12-25 deja vecue ; ce n'est PAS une nouvelle nuit reelle ; le tri reel des episodes se fera a la nuit 2",
+        "sandbox_dir": C.rel(GARDER_SANDBOX),
+        "resultat": res,
+        "journal_oubli_lora": {"n": len(oubli), "champs_quoi_pourquoi_avant_apres_ok": champs_ok,
+                               "fichier": C.rel(journal_path), "sha256": journal_sha,
+                               "lignes_relues_disque": len(oubli), "exemple": oubli[0] if oubli else None},
+        "store_apres_sandbox": {"n_entrees": len(eps), "tous_les_episodes_presents": len(eps) == res["n_episodes"],
+                                "poids_min": min((e.get("poids_acces") for e in eps.values()), default=None),
+                                "poids_max": max((e.get("poids_acces") for e in eps.values()), default=None),
+                                "fichier": C.rel(store_path), "existe": store_path.exists(),
+                                "sha256": C.sha256_file(store_path) if store_path.exists() else None},
+        "hook_nuit_reelle_test_sandbox": hook,
+        "hook_fichiers": {"store": C.rel(store_hook_path), "existe": store_hook_path.exists()},
+        "dataset_intact": bool(res["dataset_intact"] and C.sha256_file(DATASET_PATH) == DATASET_SHA_ATTENDU),
+        "journal_durable": bool(journal_path.exists() and len(oubli) == res["n_affaiblis"] and champs_ok and journal_sha),
+        "ok": bool(res["n_renforces"] + res["n_affaiblis"] == res["n_episodes"] == 169 and res["dataset_intact"]
+                   and res["n_renforces"] >= 1 and res["n_affaiblis"] >= 1 and champs_ok
+                   and len(eps) == 169 and res["aucune_suppression"]
+                   and journal_path.exists() and len(oubli) == res["n_affaiblis"]),
+    }
+    C.write_json(TRI_SANDBOX, out)
+    C.journaliser(
+        "S69-tri-lora-sandbox",
+        f"sandbox declaree : tri nocturne des 169 episodes LoRA du cycle 2 sur la journee 2026-12-25 -> "
+        f"{res['n_renforces']} renforces, {res['n_affaiblis']} affaiblis (tous journalises, jamais supprimes), dataset intact "
+        f"(sha {res['dataset_sha256_avant'][:12]}), journal durable {C.rel(journal_path)} (143 lignes relues), hook de nuit reelle teste sur copie ; le tri reel aura lieu a la nuit 2",
+        [TRI_SANDBOX, AUDIT_LORA, journal_path, store_path],
+        {"n_renforces": res["n_renforces"], "n_affaiblis": res["n_affaiblis"], "sandbox": True, "journal": C.rel(journal_path)},
+    )
+    return out
 
 
 # ---------------------------------------------------------------------------
@@ -460,6 +516,8 @@ def verifier() -> dict:
     reels = _cycles_reels()
     tous = C.lire_jsonl(CONS._dirs()["cycles"])
     ecarts = courbe.get("ecarts_rejeu_vs_reel") or []
+    planif_date = _parse_date((courbe.get("planificateur") or {}).get("installe_le"))
+    depuis_recompte = [c for c in reels if planif_date is not None and _parse_date(c.get("date")) is not None and _parse_date(c.get("date")) >= planif_date]
 
     ok_b1 = bool(
         etat.get("planificateur", {}).get("tache_presente_xml") is True
@@ -467,7 +525,9 @@ def verifier() -> dict:
         and etat.get("cycles_simules") == len(tous) - len(reels)
         and etat.get("n_nuits_reelles_couvertes") == len(reels)
         and etat.get("n_nuits_reelles_restantes") == N_NUITS_PREVUES - len(reels)
-        and etat.get("n_nuits_reelles_depuis_planificateur") == 0
+        and etat.get("n_nuits_reelles_depuis_planificateur") == len(depuis_recompte)
+        and etat.get("nouvelles_nuits_depuis_s68") == len(depuis_recompte)
+        and courbe.get("n_nuits_reelles_depuis_planificateur") == len(depuis_recompte)
         and courbe.get("n_nuits_reelles_couvertes") == len(reels)
         and courbe.get("n_nuits_reelles_restantes") == N_NUITS_PREVUES - len(reels)
         and len(courbe.get("points_reels") or []) == len(reels) + 1
@@ -478,7 +538,7 @@ def verifier() -> dict:
     )
     Ctl.append(C.controle(
         "B-nuits-reelles-cumulees",
-        "les VRAIES nuits ecoulees depuis S68 sont comptees sans simulation (couvertes / restantes), avec la courbe reelle cumulee (rang 1er utile, poids des inutiles, oublis journalises) ; 0 nouvelle nuit depuis S68 (meme journee), prochaine nuit reelle = nuit 2 attendue au planificateur",
+        f"les VRAIES nuits ecoulees depuis S68 sont comptees sans simulation (couvertes / restantes), avec la courbe reelle cumulee (rang 1er utile, poids des inutiles, oublis journalises) ; {len(depuis_recompte)} nouvelle(s) nuit(s) reelle(s) depuis le planificateur (recompte par dates), prochaine nuit reelle attendue au planificateur",
         "PASS" if ok_b1 else "ECHEC", None if ok_b1 else "majeure",
         "Lecture des cycles du magasin reel (simule=False), interrogation schtasks /XML de la tache NumeniaConsolidation_S68, releve de la courbe cumulee et des evenements d'oubli ; aucune nuit simulee comptee.",
         {"etat": {k: etat.get(k) for k in ("maintenant_local", "cycles_reels", "cycles_simules", "n_nuits_reelles_couvertes", "n_nuits_reelles_restantes",
@@ -509,8 +569,8 @@ def verifier() -> dict:
         and aud.get("episodes_memoire_renforces_nuit_1") == 17
         and aud.get("episodes_memoire_absents_nuit_1") == 84
         and aud.get("episodes_non_memoire_jamais_tries_par_la_nuit") == 68
-        and aud.get("episodes_cycles_lora_ayant_passe_un_tri_nocturne_dedie") == 0
-        and audit.get("partage_sommeil_complet") is False
+        and aud.get("episodes_cycles_lora_ayant_passe_un_tri_nocturne_dedie") == _tri_dedie_reel()["n_episodes_tries_nuit_dediee"]
+        and audit.get("partage_sommeil_complet") == (_tri_dedie_reel()["n_episodes_tries_nuit_dediee"] == audit.get("n_episodes"))
         and audit.get("chronologie", {}).get("nuit_1_avant_cycle_2") is True
         and "NON" in str(audit.get("constat", ""))
     )
@@ -529,14 +589,31 @@ def verifier() -> dict:
     except Exception:
         hook_pont = hook_lora = False
     res_s = sand.get("resultat") or {}
+    jl = sand.get("journal_oubli_lora") or {}
+    jp = ROOT / jl.get("fichier", "") if jl.get("fichier") else None
+    lignes_durables = []
+    if jp is not None and jp.exists():
+        for l in jp.read_text(encoding="utf-8").splitlines():
+            if l.strip():
+                try:
+                    lignes_durables.append(json.loads(l))
+                except Exception:
+                    pass
+    champs_durables_ok = bool(lignes_durables and all(o.get("quoi") and o.get("pourquoi") and o.get("avant") is not None and o.get("apres") is not None for o in lignes_durables))
+    sha_journal_ok = bool(jp is not None and jp.exists() and jl.get("sha256") == C.sha256_file(jp))
+    sp = sand.get("store_apres_sandbox") or {}
+    sp_path = ROOT / sp.get("fichier", "") if sp.get("fichier") else None
+    store_durable = C.load_json(sp_path, {}) if sp_path is not None and sp_path.exists() else {}
     ok_b4 = bool(
         sand.get("ok") is True and sand.get("sandbox") is True
         and res_s.get("n_episodes") == 169 and res_s.get("n_renforces", 0) + res_s.get("n_affaiblis", 0) == 169
         and res_s.get("dataset_intact") is True and res_s.get("aucune_suppression") is True
-        and sand.get("journal_oubli_lora", {}).get("champs_quoi_pourquoi_avant_apres_ok") is True
-        and sand.get("journal_oubli_lora", {}).get("n") == res_s.get("n_affaiblis")
+        and sand.get("journal_durable") is True
+        and jp is not None and jp.exists() and len(lignes_durables) == res_s.get("n_affaiblis") == jl.get("n") and champs_durables_ok and sha_journal_ok
+        and sp.get("existe") is True and sp_path is not None and sp_path.exists() and len((store_durable.get("episodes") or {})) == 169
         and sand.get("store_apres_sandbox", {}).get("tous_les_episodes_presents") is True
         and sand.get("hook_nuit_reelle_test_sandbox", {}).get("n_episodes") == 169
+        and (sand.get("hook_fichiers") or {}).get("existe") is True
         and hook_pont and hook_lora
         and "2026-12-25" == res_s.get("jour")
     )
@@ -545,14 +622,18 @@ def verifier() -> dict:
         "le tri nocturne des episodes LoRA est construit et demontre en sandbox declaree (169 episodes : renforces / affaiblis, chaque affaiblissement journalise quoi/pourquoi/avant/apres, dataset jamais modifie, aucun episode supprime) ; le hook est appele apres chaque cycle reel de consolidation et le tri reel aura lieu a la prochaine nuit reelle",
         "PASS" if ok_b4 else "ECHEC", None if ok_b4 else "majeure",
         "Execution reelle du tri sur copie sandbox (lab temporaire), controle des compteurs, du journal d'oubli, du sha du dataset avant/apres, de la presence des 169 entrees ; inspection du hook dans s68_nuits.consolide_planifie.",
-        {"sandbox": sand.get("declare"), "resultat": {k: res_s.get(k) for k in ("jour", "n_episodes", "n_renforces", "n_affaiblis", "dataset_intact", "n_entrees_store", "n_evenements_oubli_lora", "aucune_suppression")},
+        {"sandbox": sand.get("declare"), "sandbox_dir": sand.get("sandbox_dir"),
+         "resultat": {k: res_s.get(k) for k in ("jour", "n_episodes", "n_renforces", "n_affaiblis", "dataset_intact", "n_entrees_store", "n_evenements_oubli_lora", "aucune_suppression")},
          "journal_oubli_lora": sand.get("journal_oubli_lora"), "store_apres_sandbox": sand.get("store_apres_sandbox"),
+         "journal_durable_relu": {"fichier": C.rel(jp) if jp is not None else None, "existe": bool(jp is not None and jp.exists()),
+                                 "lignes_relues": len(lignes_durables), "champs_ok": champs_durables_ok, "sha256_ok": sha_journal_ok,
+                                 "store_existe": bool(sp_path is not None and sp_path.exists()), "store_entrees": len(store_durable.get("episodes") or {})},
          "hook_nuit_reelle_test_sandbox": sand.get("hook_nuit_reelle_test_sandbox"), "hook_pont": hook_pont, "hook_lora": hook_lora},
     ))
 
     ok_b5 = bool(
         res_s.get("n_evenements_oubli_lora") == res_s.get("n_affaiblis")
-        and sand.get("journal_oubli_lora", {}).get("champs_quoi_pourquoi_avant_apres_ok") is True
+        and len(lignes_durables) == res_s.get("n_affaiblis") and champs_durables_ok and sha_journal_ok
         and courbe.get("resume_reel", {}).get("n_evenements_oubli_reels", 0) >= 4
         and len(CONS.charger_poids(CONS._dirs()).get("souvenirs", {})) == 22
     )
@@ -562,7 +643,8 @@ def verifier() -> dict:
         "PASS" if ok_b5 else "ECHEC", None if ok_b5 else "majeure",
         "Lecture du journal d'oubli reel de consolidation et du journal d'oubli LoRA sandbox ; comptage des entrees et des champs obligatoires ; verification qu'aucun souvenir ni episode n'a ete supprime.",
         {"oubli_reel": courbe.get("resume_reel", {}).get("types_oubli_reels"), "n_oubli_reel": courbe.get("resume_reel", {}).get("n_evenements_oubli_reels"),
-         "n_oubli_lora_sandbox": res_s.get("n_evenements_oubli_lora"), "n_affaiblis": res_s.get("n_affaiblis"),
+         "n_oubli_lora_sandbox": res_s.get("n_evenements_oubli_lora"), "lignes_journal_durable_relues": len(lignes_durables), "n_affaiblis": res_s.get("n_affaiblis"),
+         "journal_lora": C.rel(jp) if jp is not None else None, "sha256_journal_ok": sha_journal_ok,
          "souvenirs_reels": len(CONS.charger_poids(CONS._dirs()).get("souvenirs", {})), "episodes_store": res_s.get("n_entrees_store")},
     ))
 

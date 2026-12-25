@@ -1,7 +1,7 @@
 {
  "schema": "numenia.s69.nuits.audit_episodes_cycle2/1",
  "session": "S69",
- "date": "2026-12-25T21:00:28+00:00",
+ "date": "2026-12-25T21:37:24+00:00",
  "dataset": "data/lab/s68/lora/dataset.jsonl",
  "n_episodes": 169,
  "sha256_dataset": "3123882e7833f6a8ffb5973ba30de07298b6ce8946377fb87488c4c93b83864f",
@@ -29,12 +29,18 @@
   "episodes_non_memoire_jamais_tries_par_la_nuit": 68,
   "episodes_cycles_lora_ayant_passe_un_tri_nocturne_dedie": 0
  },
+ "tri_dedie_reel": {
+  "fichier": "data/lab/s69/nuits/episodes_lora_poids.json",
+  "existe": false,
+  "sandbox": null,
+  "n_episodes_tries_nuit_dediee": 0
+ },
  "chronologie": {
   "nuit_1_date": "2026-12-25T17:13:13+00:00",
   "cycle_lora_2_date": "2026-12-25T19:29:37+00:00",
   "nuit_1_avant_cycle_2": true
  },
- "constat": "NON : les episodes du cycle LoRA 2 ne sont PAS passes par un tri nocturne dedie. La nuit 1 reelle a eu lieu AVANT l'entrainement du cycle 2 (2026-12-25T17:13:13+00:00 < 2026-12-25T19:29:37+00:00) ; seuls 17/101 episodes memoire avaient leur souvenir source dans la nuit 1 (17 renforces), 84/101 sont posterieurs a la nuit 1 et 68/169 episodes (journaux, controles) ne passent pas par le tri memoire. Les deux moteurs ne partagent donc PAS encore le meme sommeil : le crochet de tri nocturne des episodes LoRA est installe en S69 pour la prochaine nuit reelle (nuit 2).",
+ "constat": "NON : les episodes du cycle LoRA 2 ne sont PAS passes par un tri nocturne dedie. La nuit 1 reelle a eu lieu AVANT l'entrainement du cycle 2 (2026-12-25T17:13:13+00:00 < 2026-12-25T19:29:37+00:00) ; seuls 17/101 episodes memoire avaient leur souvenir source dans la nuit 1 (17 renforces), 84/101 sont posterieurs a la nuit 1 et 68/169 episodes (journaux, controles) ne passent pas par le tri memoire. Tri nocturne dedie reel : 0/169 (fichier data/lab/s69/nuits/episodes_lora_poids.json existe=False). Les deux moteurs ne partagent donc PAS encore le meme sommeil : le crochet de tri nocturne des episodes LoRA est installe en S69 pour la prochaine nuit reelle (nuit 2).",
  "partage_sommeil_complet": false,
  "exemples_tries": [
   {

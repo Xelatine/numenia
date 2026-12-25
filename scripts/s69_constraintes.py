@@ -217,21 +217,41 @@ def executer() -> dict:
         ev_souv = [e for e in oubli_sim if e.get("type") == "souvenir_affaibli"]
         inutiles_sim = [s for s in poids_sim["souvenirs"].values() if not s.get("utile")]
         ev_hyp = [e for e in oubli_sim if str(e.get("type", "")).startswith("hypothese")]
-        champs_lora_ok = bool(tri_sand.get("journal_oubli_lora", {}).get("champs_quoi_pourquoi_avant_apres_ok"))
+        jl = tri_sand.get("journal_oubli_lora") or {}
+        jp = ROOT / jl.get("fichier", "") if jl.get("fichier") else None
+        lignes_lora = []
+        if jp is not None and jp.exists():
+            for l in jp.read_text(encoding="utf-8").splitlines():
+                if l.strip():
+                    try:
+                        lignes_lora.append(json.loads(l))
+                    except Exception:
+                        pass
+        champs_lora_ok = bool(jp is not None and jp.exists() and lignes_lora
+                              and all(o.get("quoi") and o.get("pourquoi") and o.get("avant") is not None and o.get("apres") is not None for o in lignes_lora)
+                              and len(lignes_lora) == res_tri.get("n_affaiblis") == jl.get("n")
+                              and jl.get("sha256") and S.sha256_file(jp) == jl.get("sha256"))
+        sp = tri_sand.get("store_apres_sandbox") or {}
+        sp_path = ROOT / sp.get("fichier", "") if sp.get("fichier") else None
+        store_lora = S.load_json(sp_path, {}) if sp_path is not None and sp_path.exists() else {}
+        store_lora_ok = bool(sp.get("existe") is True and sp_path is not None and sp_path.exists()
+                             and len((store_lora.get("episodes") or {})) == 169 and sp.get("n_entrees") == 169
+                             and sp.get("sha256") and S.sha256_file(sp_path) == sp.get("sha256"))
         ok_oubli = bool(len(ev_souv) == 4 * 14 and len(ev_souv) == sum(int(s.get("nuits", 0)) for s in inutiles_sim) and len(ev_hyp) >= 6 and champs_ok
                         and len(poids_sim["souvenirs"]) == 22 and not any(h.get("statut") == "confirmee" for h in A.charger_hypotheses(sim_dirs)["hypotheses"].values())
                         and all(e.get("id") in poids_sim["souvenirs"] for e in ev_souv) and len(oubli_reel) >= 4
                         and res_tri.get("n_affaiblis", 0) + res_tri.get("n_renforces", 0) == 169
                         and res_tri.get("dataset_intact") is True and res_tri.get("aucune_suppression") is True
-                        and champs_lora_ok and tri_sand.get("journal_oubli_lora", {}).get("n") == res_tri.get("n_affaiblis")
-                        and tri_sand.get("store_apres_sandbox", {}).get("n_entrees") == 169
+                        and champs_lora_ok and store_lora_ok
                         and len(A.charger_poids(d)["souvenirs"]) == 22)
         preuve_oubli = {"reel_evenements": len(oubli_reel), "sim_evenements": len(oubli_sim), "sim_souvenirs_affaiblis": len(ev_souv),
                         "champs_quoi_pourquoi_ok": champs_ok, "aucune_suppression_reelle": len(A.charger_poids(d)["souvenirs"]) == 22,
                         "aucune_hypothese_durcie": not any(h.get("statut") == "confirmee" for h in A.charger_hypotheses(sim_dirs)["hypotheses"].values()),
                         "lora_sandbox": {"n_renforces": res_tri.get("n_renforces"), "n_affaiblis": res_tri.get("n_affaiblis"),
-                                         "journalises": tri_sand.get("journal_oubli_lora", {}).get("n"), "champs_ok": champs_lora_ok,
-                                         "dataset_intact": res_tri.get("dataset_intact"), "episodes_presents": tri_sand.get("store_apres_sandbox", {}).get("n_entrees")}}
+                                         "journalises": jl.get("n"), "journal_fichier": C.rel(jp) if jp is not None else None,
+                                         "journal_lignes_relues_disque": len(lignes_lora), "journal_champs_ok": champs_lora_ok,
+                                         "store_fichier": C.rel(sp_path) if sp_path is not None else None, "store_ok": store_lora_ok,
+                                         "dataset_intact": res_tri.get("dataset_intact"), "episodes_presents": sp.get("n_entrees")}}
     except Exception as exc:
         ok_oubli = False
         preuve_oubli = {"erreur": f"{type(exc).__name__}: {exc}"}
@@ -374,6 +394,19 @@ def executer() -> dict:
         pa = S.load_json(LAB / "partie_a_pont.json", {}) or {}
         pb = S.load_json(LAB / "partie_b_nuits.json", {}) or {}
         pc = S.load_json(LAB / "partie_c_dettes.json", {}) or {}
+        import s69_pont as P69
+        tmp_hook = Path(tempfile.mkdtemp(prefix="s69_hook_pont_"))
+        try:
+            (tmp_hook / "pont").mkdir(parents=True, exist_ok=True)
+            fige = tmp_hook / "pont/schemas_structurels.json"
+            fige.write_text('{"fige_avant_test": true}', encoding="utf-8")
+            sha_fige_avant = S.sha256_file(fige)
+            hook_res = P69.apres_nuit_reelle(lab=tmp_hook, nuit=2, jour="2026-12-26")
+            sha_fige_apres = S.sha256_file(fige)
+            fichier_nuit = tmp_hook / "pont/nuits/schemas_structurels_nuit_2.json"
+            hook_pont_ok = bool(sha_fige_avant == sha_fige_apres and fichier_nuit.exists() and hook_res.get("schemas_fichier"))
+        finally:
+            shutil.rmtree(tmp_hook, ignore_errors=True)
         ok_met = bool(
             (diag.get("mesure_18") or {}).get("compteur_experience") == 18 and (diag.get("mesure_18") or {}).get("compteur_neutre") == 11
             and len(diag.get("classification_echecs") or []) >= 3
@@ -387,6 +420,7 @@ def executer() -> dict:
             and dettes.get("zero_dette_sans_statut") is True and (dettes.get("compte") or {}).get("REPAREE") == 7
             and tpm.get("ok") is True and tpm.get("artefacts_scelles", 0) >= 10
             and pa.get("ok") is True and pb.get("ok") is True and pc.get("ok") is True
+            and hook_pont_ok
         )
         preuve_m = {"A": {"mesure18": [18, 11], "poids_forme": schemas.get("poids_par_forme"), "mesures_s69": [s.get("compteur") for s in mes.get("sessions") or []],
                           "tendance": (mes.get("tendance") or {}).get("mesures_s69"), "stagnation_publiee": (mes.get("tendance") or {}).get("stagnation_publiee")},
@@ -394,12 +428,14 @@ def executer() -> dict:
                           "ecart_nuit1": (courbe.get("ecarts_rejeu_vs_reel") or [{}])[0].get("ecart_reel_moins_rejeu"),
                           "audit_lora": audit.get("audit"), "tri_sandbox": {k: (tri.get("resultat") or {}).get(k) for k in ("n_renforces", "n_affaiblis", "n_episodes")}},
                     "C": {"dettes": dettes.get("compte"), "tpm": {"ok": tpm.get("ok"), "artefacts": tpm.get("artefacts_scelles"), "non_exportable": tpm.get("cle_privee_non_exportable")}},
-                    "parties_ok": {"A": pa.get("ok"), "B": pb.get("ok"), "C": pc.get("ok")}}
+                    "parties_ok": {"A": pa.get("ok"), "B": pb.get("ok"), "C": pc.get("ok")},
+                    "hook_pont_preserve_fige": {"ok": hook_pont_ok, "artefact_fige_sha_avant": sha_fige_avant, "artefact_fige_sha_apres": sha_fige_apres,
+                                                "fichier_nuit_cree": fichier_nuit.exists()}}
     except Exception as exc:
         ok_met = False
         preuve_m = {"erreur": f"{type(exc).__name__}: {exc}"}
     Ctl.append(S.controle(
-        "K10-metrique-publiee", "S69 contrainte — tout mecanisme S69 publie SA metrique chiffree : diagnostic 18 (18 vs 11), schemas structurels, compteur [3 mesures + ablation], nuits 1/13 + ecart 0, audit LoRA 17/101 + tri sandbox, TPM + dettes 7/7",
+        "K10-metrique-publiee", "S69 contrainte — tout mecanisme S69 publie SA metrique chiffree : diagnostic 18 (18 vs 11), schemas structurels (artefact fige preserve par le hook qui ecrit un fichier par nuit), compteur [3 mesures + ablation], nuits 1/13 + ecart 0, audit LoRA 17/101 + tri sandbox, TPM + dettes 7/7",
         "PASS" if ok_met else "ECHEC", "majeure" if not ok_met else None,
         "Lecture des fichiers de mesure publies de chaque partie et verification de chiffres non vides + verificateurs de parties A/B/C PASS.",
         preuve_m, "Publier la metrique manquante ; sans chiffre, le mecanisme est refuse."))

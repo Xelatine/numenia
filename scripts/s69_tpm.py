@@ -301,10 +301,14 @@ def verifier_scellement(doc: dict | None = None) -> dict:
             "cle_publique_sha256": doc.get("cle_publique_sha256")}
 
 
-def tests(nom_cle_reelle: str = KEY_NAME) -> dict:
+def tests(nom_cle_reelle: str = KEY_NAME, reseeller: bool = False) -> dict:
     DIR.mkdir(parents=True, exist_ok=True)
-    # 1) Cle reelle : existe-t-elle deja ? on la cree/ouvre.
-    hprov_r, hkey_r, etat_cle = ouvrir_ou_creer_cle(nom_cle_reelle)
+    # 1) Cle reelle : en verification (defaut) on OUVRE la cle existante, sans creation ni rescellement.
+    if reseeller:
+        hprov_r, hkey_r, etat_cle = ouvrir_ou_creer_cle(nom_cle_reelle)
+    else:
+        hprov_r, hkey_r = ouvrir_cle_existante(nom_cle_reelle)
+        etat_cle = "existante (verification lecture seule)"
     try:
         pub_reelle = exporter_public(hkey_r)
         export_prive_reel = tenter_exporter_prive(hkey_r)
@@ -312,9 +316,11 @@ def tests(nom_cle_reelle: str = KEY_NAME) -> dict:
     finally:
         fermer(hkey_r)
         fermer(hprov_r)
-    doc = sceller_artefacts(nom_cle=nom_cle_reelle)
+    doc = sceller_artefacts(nom_cle=nom_cle_reelle) if reseeller else (C.load_json(SEAL_PATH, {}) or {})
     verif_reel = verifier_scellement(doc)
-    tous_scellements_valides = bool(verif_reel.get("ok") and all(e.get("verification_par_cle_publique") for e in doc.get("scellements", [])))
+    cle_doc_ok = bool(doc.get("cle_publique_sha256") == hashlib.sha256(pub_reelle).hexdigest())
+    tous_scellements_valides = bool(cle_doc_ok and doc.get("scellements") and verif_reel.get("ok")
+                                    and all(e.get("verification_par_cle_publique") for e in doc.get("scellements", [])))
 
     # 2) Contre-tests en sandbox avec une cle TPM de test (creee puis SUPPRIMEE du TPM).
     tmp = Path(tempfile.mkdtemp(prefix="s69_tpm_"))
@@ -364,6 +370,9 @@ def tests(nom_cle_reelle: str = KEY_NAME) -> dict:
                  and ct.get("retrait_cle_supprimee", {}).get("supprimee"))
     res = {
         "schema": "numenia.s69.scellement.tpm.preuves/1", "session": C.SESSION, "date": C.now_iso(),
+        "mode": "scellement" if reseeller else "verification_lecture_seule",
+        "scellements_modifies_par_verification": False,
+        "scellements_fichier_date": doc.get("date"),
         "fournisseur_cng": PROVIDER, "algorithme": ALGO, "cle_reelle": nom_cle_reelle, "cle_reelle_etat": etat_cle,
         "detection_materielle": detection,
         "cle_publique_sha256": hashlib.sha256(pub_reelle).hexdigest(),
@@ -374,7 +383,7 @@ def tests(nom_cle_reelle: str = KEY_NAME) -> dict:
         "contre_test_sandbox_cle_test": ct,
         "contre_test_ok": ok_ct,
         "limite": "la cle privee reste dans le TPM local de cette machine : un acteur qui controle physiquement le TPM et la session Windows proprietaire peut l'utiliser ; la cle ne peut pas etre lue ni resceler hors TPM",
-        "ok": bool(non_exportable and tous_scellements_valides and ok_ct and detection.get("tpm_detecte")),
+        "ok": bool(non_exportable and tous_scellements_valides and ok_ct and detection.get("tpm_detecte") and cle_doc_ok and doc.get("scellements")),
     }
     C.write_json(PREUVES_PATH, res)
     return res
@@ -389,10 +398,13 @@ def main() -> int:
         doc = sceller_artefacts()
         print(json.dumps({"ok": True, "artefacts": len(doc.get("scellements") or []), "cle": doc.get("cle_nom"),
                           "etat": doc.get("cle_etat"), "cle_publique_sha256": doc.get("cle_publique_sha256")}, ensure_ascii=False, indent=1))
+        if not a.verifier:
+            return 0
     if a.verifier or not a.sceller:
         r = tests()
-        print(json.dumps({k: r[k] for k in ("ok", "cle_reelle", "artefacts_scelles", "tous_scellements_reels_valides",
-                                            "cle_privee_non_exportable", "contre_test_ok", "contre_test_sandbox_cle_test")}, ensure_ascii=False, indent=1))
+        print(json.dumps({k: r[k] for k in ("ok", "mode", "scellements_modifies_par_verification", "cle_reelle", "artefacts_scelles",
+                                            "tous_scellements_reels_valides", "cle_privee_non_exportable", "contre_test_ok",
+                                            "contre_test_sandbox_cle_test")}, ensure_ascii=False, indent=1))
         return 0 if r["ok"] else 1
     return 0
 

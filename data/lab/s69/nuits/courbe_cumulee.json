@@ -1,7 +1,7 @@
 {
  "schema": "numenia.s69.nuits.courbe_cumulee/1",
  "session": "S69",
- "date": "2026-12-25T21:00:27+00:00",
+ "date": "2026-12-25T21:37:24+00:00",
  "honnetete": "aucune nuit n'est simulee : seuls les cycles simule=False du magasin reel sont comptes ; les nuits restantes seront produites par le planificateur au fil des jours reellement vecus",
  "planificateur": {
   "tache": "NumeniaConsolidation_S68",
@@ -20,7 +20,7 @@
   "quand": "2026-12-25T23:55:00+01:00",
   "journee_deja_consolidee": true,
   "fera_un_nouveau_cycle": false,
-  "note": "la journee 2026-12-25 est deja consolidee (nuit 1, cycle reel anterieur au planificateur) : le declenchement de 23:55 ne cree pas de double cycle"
+  "note": "la journee 2026-12-25 est deja consolidee (dernier jour consolide 2026-12-25) : le declenchement de 23:55 ne cree pas de double cycle"
  },
  "prochaine_nuit_reelle_attendue": "2026-12-26T23:55:00+01:00",
  "nuits_reelles_jours": [
@@ -37,7 +37,7 @@
    "poids_moyen_utiles": 1.0,
    "rang_premier_inutile": 1.0,
    "poids_moyen_inutiles": 1.0,
-   "latence_mediane_ms": 1.3047,
+   "latence_mediane_ms": 1.0675,
    "n_utiles": 18,
    "n_inutiles": 4
   },
@@ -275,7 +275,7 @@
   "poids_moyen_utiles": 1.16,
   "rang_premier_inutile": 9.0,
   "poids_moyen_inutiles": 0.96,
-  "latence_mediane_ms": 1.1251,
+  "latence_mediane_ms": 1.0239,
   "n_utiles": 18,
   "n_inutiles": 4,
   "n_evenements_oubli_reels": 4,
@@ -286,5 +286,5 @@
    "souvenir_affaibli": 4
   }
  },
- "conclusion": "ecart rejeu vs reel = 0 sur la nuit 1 couverte ; aucune nouvelle nuit reelle n'est ecoulee depuis S68 (meme journee 2026-12-25), donc aucune divergence nouvelle n'est observable ; le rejeu garde sa valeur de prediction sur la seule nuit couverte et sera repris a la nuit 2 reelle"
+ "conclusion": "ecart rejeu vs reel = 0 sur les 1 nuit(s) couverte(s) ; aucune nouvelle nuit reelle n'est ecoulee depuis S68 (dernier jour consolide 2026-12-25), donc aucune divergence nouvelle n'est observable ; le rejeu garde sa valeur de prediction sur les nuits couvertes et sera repris a la nuit 2 reelle"
 }
