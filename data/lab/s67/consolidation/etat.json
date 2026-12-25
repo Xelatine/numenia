@@ -1,0 +1,25 @@
+{
+ "schema": "numenia.s67.consolidation.etat/1",
+ "session": "S67",
+ "date": "2026-12-25T17:13:13+00:00",
+ "dernier_cycle": {
+  "jour": "2026-12-25",
+  "nuit": 1,
+  "simule": false,
+  "date": "2026-12-25T17:13:13+00:00"
+ },
+ "n_cycles": 1,
+ "n_souvenirs": 22,
+ "n_hypotheses": 6,
+ "criteres": {
+  "utile": "souvenir reel (non synthetique) original_intact, reutilise (meme question normalisee >= 2 fois dans la journee) ou valide (tour reel source cli/app/api)",
+  "inutile": "souvenir de test synthetique (Question-cycle / Scenario-complet) ou jamais reutilise",
+  "renforcer": "poids_acces += 0.16 par nuit si reutilise, +0.12 si valide, plafond 3.0",
+  "affaiblir_souvenir": "souvenir inutile : poids_acces *= 0.96 par nuit, plancher 0.2, jamais supprime",
+  "affaiblir_hypothese": "hypothese non confirmee : apres 3 nuits sans confirmation, niveau -1 et statut incertaine ; jamais confirmee par le temps",
+  "extraire": "pattern repete >= 3 fois (question stable) ou >= 2 fois (sujet frustre non re-propose) -> regle d'experience proposee a la fiche comme HYPOTHESE",
+  "reve": "deux souvenirs lointains (faible recouvrement lexical, dates eloignees) -> question deposee dans l'agenda interne comme pensee de la nuit",
+  "acces": "score = similarite lexicale (recouvrement requete/souvenir) * (0.35 + poids_acces) ; rang = position du souvenir cible ; comparaisons = nombre de candidats examines avant lui ; S65 = poids neutres 1.0"
+ },
+ "commande": "numenia consolide (planifiable : tache quotidienne apres la journee)"
+}

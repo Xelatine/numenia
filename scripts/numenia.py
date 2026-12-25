@@ -73,9 +73,24 @@ def talk(args) -> int:
     return 0
 
 
+def consolide(args) -> int:
+    """S67 — cycle de consolidation (sommeil de Numenia), appelable manuellement ou par planificateur."""
+    import json
+    import s67_consolidation as A
+
+    res = A.cycle(jour=args.jour, rever_actif=not args.sans_reve, forcer=bool(args.forcer))
+    resume = {k: res[k] for k in ("jour", "nuit", "simule", "deja_fait", "renforcer", "affaiblir_souvenirs", "extraire", "hypotheses", "reve", "duree_ms") if k in res}
+    print(json.dumps(resume, ensure_ascii=False, indent=1))
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="numenia", description="Numenia S64 — parler avec elle (100 % hors ligne).")
     sub = ap.add_subparsers(dest="commande")
+    c = sub.add_parser("consolide", help="S67 : cycle de consolidation (relit la journee, renforce/affaiblit/extraire/reve)")
+    c.add_argument("--jour", default=None, help="journee a relire (AAAA-MM-JJ, defaut aujourd'hui)")
+    c.add_argument("--sans-reve", action="store_true", help="desactive le reve (pensee de la nuit)")
+    c.add_argument("--forcer", action="store_true", help="relance un cycle deja fait pour ce jour")
     t = sub.add_parser("talk", help="parler a Numenia (rendu ecrit par defaut, --brut pour l'operateur)")
     t.add_argument("--brut", action="store_true", help="desactive le filtre de rendu ecrit pour l'operateur seul")
     t.add_argument("--question", default=None)
@@ -92,6 +107,8 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
     if args.commande == "talk":
         return talk(args)
+    if args.commande == "consolide":
+        return consolide(args)
     ap.print_help()
     return 0
 
