@@ -356,6 +356,106 @@ def profil_personnalise(axes: dict, energie: float | None = None, nom: str = "pe
     return p
 
 
+# ---------------------------------------------------------------------------
+# S68 A1-09 / A1-08 : regles comportementales RUNTIME gatees par les axes
+# ---------------------------------------------------------------------------
+
+LATENCE_FORMULE = {
+    "base_ms": 60.0,
+    "poids_urgence": 180.0,
+    "poids_manque_energie": 120.0,
+    "formule": "60 + 180*(1 - urgence) + 120*(1 - energie)",
+    "declaree_avant_mesure": True,
+}
+REGLES_ABSTENTION = {
+    "repondre": "toujours autorisee",
+    "proposer_question": "refusee si energie <= 0.30 (fatigue) ou urgence >= 0.70",
+    "reproposer_sujet": "refusee si urgence >= 0.70",
+    "repondre_longuement": "refusee si energie <= 0.30 ou urgence >= 0.70 (reponse courte imposee)",
+}
+
+
+def profil_depuis_etat(profil_like) -> dict:
+    """Resout un nom de profil, un etat de voix ou des axes personnalises en profil."""
+    if isinstance(profil_like, dict):
+        if isinstance(profil_like.get("axes"), dict):
+            if "personnalise" in profil_like and profil_like.get("etat_voix") in ETATS_VOIX:
+                return profil_like
+            return profil_personnalise(profil_like["axes"], energie=profil_like.get("energie"), nom=profil_like.get("nom") or "personnalise")
+        raise ValueError("profil invalide : cle 'axes' attendue")
+    if isinstance(profil_like, str):
+        nom = profil_like.strip()
+        if nom in PROFILS:
+            return profil(nom)
+        if nom in ETATS_VOIX:
+            return profil_par_etat_voix(nom)
+    raise ValueError(f"profil ou etat inconnu : {profil_like!r} (profils : {', '.join(NOMS_PROFILS)} ; etats : {', '.join(ETATS_VOIX)})")
+
+
+def latence_cible_ms(profil_like) -> float:
+    p = profil_depuis_etat(profil_like)
+    u = float(p["axes"].get("urgence", 0.0))
+    e = float(p.get("energie", 0.5))
+    return round(LATENCE_FORMULE["base_ms"] + LATENCE_FORMULE["poids_urgence"] * (1.0 - u)
+                 + LATENCE_FORMULE["poids_manque_energie"] * (1.0 - e), 1)
+
+
+def attendre_latence(profil_like) -> dict:
+    """Latence gated reelle : attend la cible declaree et mesure le temps ecoule."""
+    import time as _time
+
+    cible = latence_cible_ms(profil_like)
+    t0 = _time.perf_counter()
+    _time.sleep(cible / 1000.0)
+    mesure = round((_time.perf_counter() - t0) * 1000.0, 1)
+    return {"cible_ms": cible, "mesure_ms": mesure, "dans_tolerance": bool(cible - 5.0 <= mesure <= cible + 60.0)}
+
+
+def action_autorisee(profil_like, action: str) -> dict:
+    """Abstention d'action : si profil_like est None, lit le PROFIL CHIMIQUE ACTIF reel."""
+    p = etat_actif()["composite"] if profil_like is None else profil_depuis_etat(profil_like)
+    u = float((p.get("axes") or {}).get("urgence", 0.0))
+    e = float(p.get("energie", 0.5))
+    if action == "repondre":
+        return {"action": action, "autorisee": True, "raison": "toujours autorisee", "profil": p.get("nom")}
+    if action == "proposer_question":
+        if e <= 0.30:
+            return {"action": action, "autorisee": False, "raison": "fatigue (energie <= 0.30) : pas de question personnelle", "profil": p.get("nom")}
+        if u >= 0.70:
+            return {"action": action, "autorisee": False, "raison": "urgence (>= 0.70) : pas de question personnelle", "profil": p.get("nom")}
+        return {"action": action, "autorisee": True, "raison": "energie et urgence compatibles", "profil": p.get("nom")}
+    if action == "reproposer_sujet":
+        if u >= 0.70:
+            return {"action": action, "autorisee": False, "raison": "urgence (>= 0.70) : pas de re-proposition", "profil": p.get("nom")}
+        return {"action": action, "autorisee": True, "raison": "urgence sous le seuil", "profil": p.get("nom")}
+    if action == "repondre_longuement":
+        if e <= 0.30:
+            return {"action": action, "autorisee": False, "raison": "fatigue : reponse courte imposee", "profil": p.get("nom")}
+        if u >= 0.70:
+            return {"action": action, "autorisee": False, "raison": "urgence : reponse courte imposee", "profil": p.get("nom")}
+        return {"action": action, "autorisee": True, "raison": "reponse longue autorisee", "profil": p.get("nom")}
+    raise ValueError(f"action inconnue : {action}")
+
+
+def autoriser_organe(organe: str, quarantaine=None, chemin_etat=None, profil_like=None) -> dict:
+    """A1-08 runtime : organe en quarantaine refuse, en lisant le profil chimique actif reel."""
+    if quarantaine is None:
+        q = set()
+    elif isinstance(quarantaine, dict):
+        q = set(quarantaine.get("organes") or [])
+    else:
+        q = set((C.load_json(Path(quarantaine), {}) or {}).get("organes") or [])
+    etat = etat_actif(chemin_etat)
+    actifs = list(etat.get("actifs") or ["calme"])
+    p = etat.get("composite")
+    nom_actif = actifs[0] if len(actifs) == 1 else "+".join(actifs)
+    if organe in q:
+        return {"organe": organe, "profil_actif": nom_actif, "actifs": actifs, "autorise": False,
+                "raison": "organe en quarantaine : refuse quel que soit le profil actif", "quarantaine": sorted(q)}
+    return {"organe": organe, "profil_actif": nom_actif, "actifs": actifs, "autorise": True,
+            "raison": "organe hors quarantaine", "latence_cible_ms": latence_cible_ms(p), "quarantaine": sorted(q)}
+
+
 def _lire_etat(chemin=None) -> dict:
     p = Path(chemin) if chemin else ETAT_ACTIF_PATH
     etat = C.load_json(p, {}) or {}

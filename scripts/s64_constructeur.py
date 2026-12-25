@@ -542,6 +542,13 @@ def preparer_tour(question: str, reponse_originale: str, signaux: dict | None = 
     appl = appliquer_epargne(question, reponse_originale, signaux, fiche=fiche, epargne=conseils)
     sortie = appl["reponse"]
     question_perso = None
+    if demander_question:
+        # S68 A1-09 runtime : abstention gatee par le PROFIL CHIMIQUE ACTIF reel
+        # (talk, application PC et API passent tous par preparer_tour).
+        import s64_chimie as _CH
+
+        if not _CH.action_autorisee(None, "proposer_question")["autorisee"]:
+            demander_question = False
     if demander_question and conseils.get("question_personnelle_autorisee") and conversation_id:
         prop = proposer_question(str(conversation_id), fiche=fiche, lab=lab)
         if prop:

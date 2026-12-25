@@ -161,7 +161,10 @@ def construire() -> str:
             manque = f" **Manque** : {d.get('manque')} **Critère de déblocage** : {d.get('critere_deblocage')}"
         A(f"| {d.get('id')} | **{d.get('statut')}** | {d.get('traitement')}{manque} |")
     A("")
-    A("- **Contre-tests indépendants** : A1-09 latence réelle mesurée (urgence < calme < fatigue), abstention par axes, quarantaine ; A1-08 sandbox cycle LoRA refusé avant entraînement, aucun candidat, profil intact ; C1-05 3 noms inconnus refusés (`ValueError`), profil par axes (urgence avec nom « calme » → état `stress`), composition préservée ; A1-12 HMAC altéré détecté, mauvaise clé refusée, rescellement possible avec la clé locale publié ; C3-03 tics dans la voix S68, absents avant ; C3-04 hors lexique honnête dans les 7 états, dans les bornes ; E1-07 script prêt, bloqué par l'écran de verrouillage Windows (0 clic OS reçu, 0 capture, originaux intacts).")
+    pr = preuves_d
+    rtlat = ((pr.get("A1_09") or {}).get("latence_runtime_voix") or {}).get("mesures") or {}
+    rtlat_txt = ", ".join(f"{k} {v.get('mediane_ms')} ms (cible {v.get('cible_ms')})" for k, v in rtlat.items())
+    A("- **Contre-tests indépendants, runtime compris** : A1-09 latence mesurée autour de la voix réelle `s68_voix.repondre` (" + rtlat_txt + ") et abstention runtime via `s64_constructeur.preparer_tour` (talk/app/API) sur profil chimique actif urgence (aucune question personnelle) + table d'abstention par axes + quarantaine ; A1-08 `s64_chimie.autoriser_organe` lit le profil chimique actif réel (`etat_actif.json` : urgence) et refuse l'organe en quarantaine, sandbox cycle LoRA refusé avant entraînement, aucun candidat, profil intact ; C1-05 3 noms inconnus refusés (`ValueError`) dans `profil_par_etat`, `s64_voix` et `s68_voix`, **CLI `numenia talk --etat profil_bidon` code retour 2 + REFUS EXPLICITE sans repli calme**, profil par axes (urgence avec nom « calme » → état `stress`) aussi en runtime, composition préservée ; A1-12 HMAC altéré détecté, mauvaise clé refusée, rescellement possible avec la clé locale publié ; C3-03 tics dans la voix S68, absents avant ; C3-04 hors lexique honnête dans les 7 états, dans les bornes ; E1-07 script prêt, bloqué par l'écran de verrouillage Windows (0 clic OS reçu, 0 capture, originaux intacts).")
     A("")
     A("## Contraintes dures et vérifications")
     A("")

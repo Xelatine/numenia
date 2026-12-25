@@ -271,6 +271,8 @@ def est_hors_lexique(question: str) -> bool:
 def repondre(question: str, etat: str = "calme", fiche=None, adapter_path=None, dataset_path=None, ep=None) -> str:
     """Reponse de Numenia : style S64 scelle + contenu appris par l'adaptateur actif."""
     etat = etat if etat in CH.ETATS_VOIX else V._etat_voix(etat)
+    # S68 A1-09 runtime : latence gated reelle selon l'etat (leve avant si etat inconnu).
+    CH.attendre_latence(etat)
     t = C.norm(question)
     if any(k in t for k in ("appris", "apprendre", "lecon", "semaine derniere")) and any(
             k in t for k in ("as tu", "qu as tu", "quest ce que", "quoi", "appris", "raconte")):

@@ -137,13 +137,22 @@ MARQUEURS_GENERIQUES = [
 ]
 
 
-def _etat_voix(etat: str) -> str:
-    etat = (etat or "calme").strip()
-    if etat in CH.ETATS_VOIX:
-        return etat
-    if etat in CH.PROFILS:
-        return CH.etat_voix(CH.profil(etat))
-    return "calme"
+def _etat_voix(etat) -> str:
+    """Resout un etat de voix ; S68 C1-05 : refus explicite d'un nom inconnu, axes acceptes."""
+    if isinstance(etat, dict):
+        if isinstance(etat.get("axes"), dict):
+            return CH.etat_voix(CH.profil_personnalise(etat["axes"], energie=etat.get("energie"), nom=etat.get("nom") or "personnalise"))
+        raise ValueError("profil personnalise invalide : cle 'axes' (dict) attendue")
+    nom = "calme" if etat is None else str(etat).strip()
+    if nom == "":
+        nom = "calme"
+    if nom in CH.ETATS_VOIX:
+        return nom
+    if nom in CH.PROFILS:
+        return CH.etat_voix(CH.profil(nom))
+    raise ValueError(
+        f"profil ou etat inconnu : {nom} (profils : {', '.join(CH.NOMS_PROFILS)} ; etats : {', '.join(CH.ETATS_VOIX)})"
+    )
 
 
 def profil_voix() -> dict:

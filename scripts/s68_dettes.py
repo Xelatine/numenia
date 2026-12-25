@@ -18,7 +18,10 @@ import argparse
 import hashlib
 import hmac
 import json
+import os
 import secrets
+import shutil
+import subprocess
 import sys
 import tempfile
 import time
@@ -29,6 +32,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import s68_common as C  # noqa: E402
 import s64_chimie as CH  # noqa: E402
 import s64_identite as ID  # noqa: E402
+import s64_constructeur as CONS  # noqa: E402
 import s64_voix as V  # noqa: E402
 import s68_voix as V68  # noqa: E402
 import s67_lora as L67  # noqa: E402
@@ -48,80 +52,8 @@ ORGANE_ID = "s40__production"
 # A1-09 : latence / abstention / quarantaine gatees par le profil
 # ---------------------------------------------------------------------------
 
-LATENCE_FORMULE = {
-    "base_ms": 60.0,
-    "poids_urgence": 180.0,
-    "poids_manque_energie": 120.0,
-    "formule": "60 + 180*(1 - urgence) + 120*(1 - energie)",
-    "declaree_avant_mesure": True,
-}
-
-REGLES_ABSTENTION = {
-    "repondre": "toujours autorisee",
-    "proposer_question": "refusee si energie <= 0.30 (fatigue) ou urgence >= 0.70",
-    "reproposer_sujet": "refusee si urgence >= 0.70",
-    "repondre_longuement": "refusee si energie <= 0.30 ou urgence >= 0.70 (reponse courte imposee)",
-}
-
-
-def _profil(p):
-    if isinstance(p, str):
-        return CH.profil(p)
-    if isinstance(p, dict) and "axes" in p:
-        return CH.profil_personnalise(p["axes"], energie=p.get("energie"), nom=p.get("nom") or "personnalise")
-    raise ValueError("profil invalide")
-
-
-def latence_cible_ms(profil) -> float:
-    p = _profil(profil)
-    u = float(p["axes"].get("urgence", 0.0))
-    e = float(p.get("energie", 0.5))
-    return round(LATENCE_FORMULE["base_ms"] + LATENCE_FORMULE["poids_urgence"] * (1.0 - u)
-                 + LATENCE_FORMULE["poids_manque_energie"] * (1.0 - e), 1)
-
-
-def attendre_latence(profil) -> dict:
-    cible = latence_cible_ms(profil)
-    t0 = time.perf_counter()
-    time.sleep(cible / 1000.0)
-    mesure = round((time.perf_counter() - t0) * 1000.0, 1)
-    return {"cible_ms": cible, "mesure_ms": mesure, "dans_tolerance": bool(cible - 5.0 <= mesure <= cible + 60.0)}
-
-
-def decider_action(profil, action: str) -> dict:
-    p = _profil(profil)
-    u = float(p["axes"].get("urgence", 0.0))
-    e = float(p.get("energie", 0.5))
-    if action == "repondre":
-        return {"action": action, "autorisee": True, "raison": "toujours autorisee"}
-    if action == "proposer_question":
-        if e <= 0.30:
-            return {"action": action, "autorisee": False, "raison": "fatigue (energie <= 0.30) : pas de question personnelle"}
-        if u >= 0.70:
-            return {"action": action, "autorisee": False, "raison": "urgence (>= 0.70) : pas de question personnelle"}
-        return {"action": action, "autorisee": True, "raison": "energie et urgence compatibles"}
-    if action == "reproposer_sujet":
-        if u >= 0.70:
-            return {"action": action, "autorisee": False, "raison": "urgence (>= 0.70) : pas de re-proposition"}
-        return {"action": action, "autorisee": True, "raison": "urgence sous le seuil"}
-    if action == "repondre_longuement":
-        if e <= 0.30:
-            return {"action": action, "autorisee": False, "raison": "fatigue : reponse courte imposee"}
-        if u >= 0.70:
-            return {"action": action, "autorisee": False, "raison": "urgence : reponse courte imposee"}
-        return {"action": action, "autorisee": True, "raison": "reponse longue autorisee"}
-    raise ValueError(f"action inconnue : {action}")
-
-
-def autoriser_organe(profil, organe: str, quarantaine) -> dict:
-    q = set(quarantaine.get("organes") or []) if isinstance(quarantaine, dict) else set(quarantaine or [])
-    p = _profil(profil)
-    if organe in q:
-        return {"organe": organe, "profil_actif": p.get("nom"), "autorise": False,
-                "raison": "organe en quarantaine : refuse quel que soit le profil actif",
-                "quarantaine": sorted(q)}
-    return {"organe": organe, "profil_actif": p.get("nom"), "autorise": True,
-            "raison": "organe hors quarantaine", "latence_cible_ms": latence_cible_ms(p), "quarantaine": sorted(q)}
+LATENCE_FORMULE = CH.LATENCE_FORMULE
+REGLES_ABSTENTION = CH.REGLES_ABSTENTION
 
 
 # ---------------------------------------------------------------------------
@@ -203,13 +135,26 @@ def verifier_hmac_entree(fichier, entree: dict, key: str) -> dict:
 def tests_a1_09() -> dict:
     lat = {}
     for nom in ("urgence", "calme", "fatigue"):
-        mesures = [attendre_latence(nom) for _ in range(3)]
+        mesures = [CH.attendre_latence(nom) for _ in range(3)]
         mesure = sorted(m["mesure_ms"] for m in mesures)[1]
         cible = mesures[0]["cible_ms"]
         lat[nom] = {"cible_ms": cible, "mesures_ms": [m["mesure_ms"] for m in mesures], "mediane_ms": mesure,
                     "dans_tolerance": all(m["dans_tolerance"] for m in mesures)}
     ordre = lat["urgence"]["mediane_ms"] < lat["calme"]["mediane_ms"] < lat["fatigue"]["mediane_ms"]
     lat_ok = bool(ordre and all(v["dans_tolerance"] for v in lat.values()))
+
+    # Latence RUNTIME : chronometre autour de la voix reelle s68_voix.repondre (latence gated + generation).
+    runtime_lat = {}
+    for nom in ("urgence", "calme", "fatigue"):
+        obs = []
+        for _ in range(3):
+            t0 = time.perf_counter()
+            V68.repondre("Qui es-tu ?", etat=nom)
+            obs.append(round((time.perf_counter() - t0) * 1000.0, 1))
+        runtime_lat[nom] = {"mesures_ms": obs, "mediane_ms": sorted(obs)[1], "cible_ms": lat[nom]["cible_ms"]}
+    ordre_rt = runtime_lat["urgence"]["mediane_ms"] < runtime_lat["calme"]["mediane_ms"] < runtime_lat["fatigue"]["mediane_ms"]
+    rt_ok = bool(ordre_rt and all(lat[n]["cible_ms"] - 15 <= runtime_lat[n]["mediane_ms"] <= lat[n]["cible_ms"] + 150
+                                  for n in ("urgence", "calme", "fatigue")))
 
     attendus = {
         "calme": {"repondre": True, "proposer_question": True, "reproposer_sujet": True, "repondre_longuement": True},
@@ -222,35 +167,66 @@ def tests_a1_09() -> dict:
     for prof, table in attendus.items():
         abst[prof] = {}
         for act, attendu in table.items():
-            d = decider_action(prof, act)
+            d = CH.action_autorisee(prof, act)
             abst[prof][act] = d
             abst_ok = abst_ok and bool(d["autorisee"] is attendu)
     custom = {"nom": "calme", "axes": {"urgence": 0.85, "recompense": 0.1, "nouveaute": 0.1, "lien": 0.2}, "energie": 0.8}
-    d_custom = decider_action(custom, "reproposer_sujet")
-    d_custom_lat = attendre_latence(custom)
-    axes_ok = bool(d_custom["autorisee"] is False and d_custom_lat["cible_ms"] == latence_cible_ms(custom))
+    d_custom = CH.action_autorisee(custom, "reproposer_sujet")
+    d_custom_lat = CH.attendre_latence(custom)
+    axes_ok = bool(d_custom["autorisee"] is False and d_custom_lat["cible_ms"] == CH.latence_cible_ms(custom))
     abst_ok = abst_ok and axes_ok
 
-    quar_ok_profil = autoriser_organe("urgence", ORGANE_ID, {"organes": [ORGANE_ID]})
-    quar_ok_vide = autoriser_organe("calme", ORGANE_ID, {"organes": []})
-    q_ok = bool(quar_ok_profil["autorise"] is False and "quarantaine" in quar_ok_profil["raison"]
-                and quar_ok_vide["autorise"] is True and quar_ok_vide.get("latence_cible_ms") == latence_cible_ms("calme"))
+    # Abstention RUNTIME : preparer_tour (talk/app/API) lit le profil chimique actif reel (copie etat_actif urgence).
+    tmpd = Path(tempfile.mkdtemp(prefix="s68_a109_"))
+    st = tmpd / "etat_actif.json"
+    CH.activer_profil("urgence", chemin=st)
+    old_etat = CH.ETAT_ACTIF_PATH
+    CH.ETAT_ACTIF_PATH = st
+    try:
+        prep = CONS.preparer_tour("Qui es-tu ?", "Je suis Numenia, construite.", signaux={},
+                                  conversation_id="s68-a109-sandbox", demander_question=True)
+    finally:
+        CH.ETAT_ACTIF_PATH = old_etat
+    autorise_calme = CH.action_autorisee("calme", "proposer_question")
+    rt_abst_ok = bool(prep.get("question_personnelle") is None and autorise_calme["autorisee"] is True)
+    shutil.rmtree(tmpd, ignore_errors=True)
+
+    tmpd2 = Path(tempfile.mkdtemp(prefix="s68_a109q_"))
+    st2 = tmpd2 / "etat_actif.json"
+    CH.activer_profil("urgence", chemin=st2)
+    quar_ok_profil = CH.autoriser_organe(ORGANE_ID, {"organes": [ORGANE_ID]}, chemin_etat=st2)
+    quar_ok_vide = CH.autoriser_organe(ORGANE_ID, {"organes": []}, chemin_etat=st2)
+    shutil.rmtree(tmpd2, ignore_errors=True)
+    q_ok = bool(quar_ok_profil["autorise"] is False and quar_ok_profil.get("profil_actif") == "urgence"
+                and "quarantaine" in quar_ok_profil["raison"]
+                and quar_ok_vide["autorise"] is True and quar_ok_vide.get("profil_actif") == "urgence"
+                and quar_ok_vide.get("latence_cible_ms") == CH.latence_cible_ms(CH.profil("urgence")))
     return {
         "latence": {"formule": LATENCE_FORMULE, "profils": lat, "ordre_urgence_calme_fatigue": ordre, "ok": lat_ok},
-        "abstention": {"regles": REGLES_ABSTENTION, "decisions": abst, "profil_personnalise_urgence_sans_nom": {**d_custom, "latence": d_custom_lat},
+        "latence_runtime_voix": {"methode": "perf_counter autour de s68_voix.repondre (latence gated + generation)",
+                                 "mesures": runtime_lat, "ordre_urgence_calme_fatigue": ordre_rt, "ok": rt_ok},
+        "abstention": {"regles": REGLES_ABSTENTION, "decisions": abst,
+                       "profil_personnalise_urgence_sans_nom": {**d_custom, "latence": d_custom_lat},
                        "axes_non_ignores": axes_ok, "ok": abst_ok},
-        "quarantaine": {"profil_actif_urgence_organe_quarantaine": quar_ok_profil, "profil_calme_hors_quarantaine": quar_ok_vide, "ok": q_ok},
-        "ok": bool(lat_ok and abst_ok and q_ok),
+        "abstention_runtime": {"methode": "s64_constructeur.preparer_tour + profil chimique actif urgence (copie etat_actif.json)",
+                               "question_personnelle": prep.get("question_personnelle"),
+                               "calme_autorise": autorise_calme, "ok": rt_abst_ok},
+        "quarantaine": {"profil_actif_urgence_organe_quarantaine": quar_ok_profil,
+                        "profil_actif_urgence_hors_quarantaine": quar_ok_vide, "ok": q_ok},
+        "ok": bool(lat_ok and rt_ok and abst_ok and rt_abst_ok and q_ok),
     }
 
 
 def tests_a1_08() -> dict:
-    # 1) decision applicative : profil actif + organe en quarantaine -> refus
     p_avant = CH.profil("urgence")
-    d = autoriser_organe("urgence", ORGANE_ID, {"organes": [ORGANE_ID]})
+    tmpd = Path(tempfile.mkdtemp(prefix="s68_a108_etat_"))
+    st = tmpd / "etat_actif.json"
+    CH.activer_profil("urgence", chemin=st)
+    d = CH.autoriser_organe(ORGANE_ID, {"organes": [ORGANE_ID]}, chemin_etat=st)
     p_apres = CH.profil("urgence")
     profil_intact = p_avant == p_apres
-    # 2) sandbox : cycle LoRA refuse avant tout entrainement, aucun candidat cree
+    etat_reel = CH.etat_actif()
+    # sandbox : cycle LoRA refuse avant tout entrainement, aucun candidat cree
     tmp = Path(tempfile.mkdtemp(prefix="s68_a108_"))
     dq = L67._dirs(tmp / "q", C.ROOT)
     dq["lora"].mkdir(parents=True, exist_ok=True)
@@ -258,14 +234,16 @@ def tests_a1_08() -> dict:
     rq = L67.cycle_lora(lab=tmp / "q", racine=C.ROOT, forcer=True, degrade=False)
     aucun = (not any(dq["adapt"].glob("*"))) if dq["adapt"].exists() else True
     sandbox_ok = bool(rq.get("statut") == "refuse_organe_en_quarantaine" and rq.get("entrainement_execute") is False and aucun)
-    # 3) controle : hors quarantaine, la decision applicative autorise
-    ok_hors = autoriser_organe("urgence", ORGANE_ID, {"organes": []})["autorise"] is True
+    ok_hors = CH.autoriser_organe(ORGANE_ID, {"organes": []}, chemin_etat=st)["autorise"] is True
+    shutil.rmtree(tmp, ignore_errors=True)
+    shutil.rmtree(tmpd, ignore_errors=True)
     res = {
-        "decision_profil_actif_urgence": d, "profil_actif_intact": profil_intact,
+        "decision_profil_actif_urgence": d, "profil_actif_lu_depuis_etat_actif": d.get("profil_actif") == "urgence",
+        "etat_actif_reel_actifs": etat_reel.get("actifs"), "profil_actif_intact": profil_intact,
         "sandbox_cycle": {"statut": rq.get("statut"), "motif": rq.get("motif"), "entrainement_execute": rq.get("entrainement_execute"),
                           "aucun_candidat_cree": aucun, "quarantaine": rq.get("quarantaine")},
         "hors_quarantaine_autorise": ok_hors,
-        "ok": bool(d["autorise"] is False and profil_intact and sandbox_ok and ok_hors),
+        "ok": bool(d["autorise"] is False and d.get("profil_actif") == "urgence" and profil_intact and sandbox_ok and ok_hors),
     }
     return res
 
@@ -280,7 +258,6 @@ def tests_c1_05() -> dict:
             inconnus.append({"nom": nom, "refuse": True, "message": str(exc)})
     connus_ok = all(ID.profil_par_etat(n).get("nom") == n for n in CH.NOMS_PROFILS)
     etats_ok = all(ID.profil_par_etat(e).get("etat_voix") == e for e in CH.ETATS_VOIX)
-    # axes personnalises : etat calcule depuis les axes, jamais du nom
     custom_stress = {"nom": "calme", "axes": {"recompense": 0.1, "urgence": 0.9, "nouveaute": 0.1, "lien": 0.3}, "energie": 0.8}
     p = ID.profil_par_etat(custom_stress)
     rep = ID.repondre_detail("nom", profil=p)
@@ -288,7 +265,6 @@ def tests_c1_05() -> dict:
     rep_joie = ID.repondre_detail("nom", profil=custom_joie)
     axes_ok = bool(p.get("etat_voix") == "stress" and rep["etat_voix"] == "stress" and "vite" in C.norm(rep["clause_etat"])
                    and custom_joie.get("etat_voix") == "joie" and rep_joie["etat_voix"] == "joie")
-    # etat mixte compose : clauses juxtaposees (S66 R4 preserve)
     comp = CH.composer_profils(["urgence", "nouveaute"])
     txt_comp = V.generer_reponse("Qui es-tu ?", profils=["urgence", "nouveaute"])
     comp_ok = bool("urgence" in comp.get("composantes", []) and "nouveaute" in comp.get("composantes", [])
@@ -298,6 +274,32 @@ def tests_c1_05() -> dict:
         ID.profil_par_etat({"nom": "sans_axes"})
     except ValueError as exc:
         invalide = str(exc)
+
+    # RUNTIME : la voix reelle refuse aussi, sur s68_voix, s64_voix et la surface CLI talk.
+    runtime_inconnus = []
+    for nom in ("inconnu", "profil_bidon"):
+        try:
+            V68.repondre("Qui es-tu ?", etat=nom)
+            runtime_inconnus.append({"etat": nom, "refuse": False})
+        except ValueError as exc:
+            runtime_inconnus.append({"etat": nom, "refuse": True, "message": str(exc)[:180]})
+    try:
+        V.generer_reponse("Qui es-tu ?", etat="profil_bidon")
+        voix64_refuse = False
+    except ValueError:
+        voix64_refuse = True
+    rep_axes_rt = V68.repondre("Qui es-tu ?", etat={"axes": {"recompense": 0.1, "urgence": 0.9, "nouveaute": 0.1, "lien": 0.3}, "energie": 0.8})
+    axes_runtime_ok = bool("vite" in C.norm(rep_axes_rt) and "simplement" not in C.norm(rep_axes_rt))
+    env = dict(os.environ)
+    env.update({"PYTHONIOENCODING": "utf-8", "PYTHONUNBUFFERED": "1"})
+    p_bad = subprocess.run([sys.executable, str(ROOT / "scripts" / "numenia.py"), "talk", "--question", "Qui es-tu ?", "--etat", "profil_bidon"],
+                           cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", errors="replace", env=env, timeout=60)
+    p_ok = subprocess.run([sys.executable, str(ROOT / "scripts" / "numenia.py"), "talk", "--question", "Qui es-tu ?", "--etat", "calme"],
+                          cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", errors="replace", env=env, timeout=60)
+    talk_refus = bool(p_bad.returncode == 2 and "REFUS EXPLICITE" in (p_bad.stdout or "") and "inconnu" in (p_bad.stdout or "")
+                      and "Je le dis simplement" not in (p_bad.stdout or ""))
+    talk_valide = bool(p_ok.returncode == 0 and "Je suis Numenia" in (p_ok.stdout or ""))
+    runtime_ok = bool(all(x["refuse"] for x in runtime_inconnus) and voix64_refuse and axes_runtime_ok and talk_refus and talk_valide)
     res = {
         "noms_inconnus": inconnus, "tous_inconnus_refuses": all(x["refuse"] for x in inconnus),
         "profils_connus_ok": connus_ok, "etats_voix_ok": etats_ok,
@@ -306,7 +308,14 @@ def tests_c1_05() -> dict:
                                "axes_non_ignores": axes_ok},
         "etat_mixte_compose": {"composantes": comp.get("composantes"), "texte": txt_comp, "ok": comp_ok},
         "dict_sans_axes_refuse": invalide,
-        "ok": bool(all(x["refuse"] for x in inconnus) and connus_ok and etats_ok and axes_ok and comp_ok and invalide),
+        "runtime": {
+            "s68_voix_inconnus": runtime_inconnus, "s64_voix_refuse_inconnu": voix64_refuse,
+            "s68_voix_axes_personnalises": rep_axes_rt, "axes_runtime_ok": axes_runtime_ok,
+            "cli_talk_inconnu": {"code_retour": p_bad.returncode, "sortie": (p_bad.stdout or "").strip()[:200], "refus_explicite": talk_refus},
+            "cli_talk_valide": {"code_retour": p_ok.returncode, "ok": talk_valide},
+            "ok": runtime_ok,
+        },
+        "ok": bool(all(x["refuse"] for x in inconnus) and connus_ok and etats_ok and axes_ok and comp_ok and invalide and runtime_ok),
     }
     return res
 
@@ -432,14 +441,16 @@ def executer() -> dict:
         {"id": "A1-08", "statut": "REPAREE" if p["A1_08"]["ok"] else "PARTIELLE",
          "reference": C.rel(PREUVES) + "#A1_08 + data/lab/s67/lora/quarantaine.json (registre S67) + scripts/s68_dettes.py",
          "raison_origine_s66": "aucun registre de quarantaine ; cas profil actif + organe en quarantaine non injectable",
-         "traitement": "registre de quarantaine S67 repris ; decision applicative « organe en quarantaine refuse quel que soit le profil actif » ; sandbox : cycle LoRA refuse avant tout entrainement, aucun candidat cree, profil actif urgence intact",
-         "contre_test": {"ok": p["A1_08"]["ok"], "decision": p["A1_08"]["decision_profil_actif_urgence"], "sandbox_cycle": p["A1_08"]["sandbox_cycle"]},
+         "traitement": "registre de quarantaine S67 repris ; regle runtime dans s64_chimie.autoriser_organe qui lit le PROFIL CHIMIQUE ACTIF reel (etat_actif) : organe en quarantaine refuse quel que soit le profil actif (teste avec etat actif urgence) ; sandbox : cycle LoRA refuse avant tout entrainement, aucun candidat cree, profil actif intact",
+         "contre_test": {"ok": p["A1_08"]["ok"], "decision": p["A1_08"]["decision_profil_actif_urgence"], "profil_lu_depuis_etat_actif": p["A1_08"].get("profil_actif_lu_depuis_etat_actif"), "sandbox_cycle": p["A1_08"]["sandbox_cycle"]},
          "manque": None, "critere_deblocage": None},
         {"id": "A1-09", "statut": "REPAREE" if p["A1_09"]["ok"] else "PARTIELLE",
          "reference": C.rel(PREUVES) + "#A1_09 + scripts/s68_dettes.py (latence, abstention, articul quarantaine)",
          "raison_origine_s66": "effet par profil (ton, longueur) livre en S66 R3/R4 ; latence, abstention et articulation quarantaine absentes",
-         "traitement": "latence gated declaree avant mesure (60 + 180*(1-urgence) + 120*(1-energie) ms, mesure reelle de sommeil) ; abstention d'action par seuils d'axes (question personnelle, re-proposition, reponse longue) ; articulation avec la quarantaine d'organe",
-         "contre_test": {"ok": p["A1_09"]["ok"], "latence": p["A1_09"]["latence"]["profils"], "abstention_ok": p["A1_09"]["abstention"]["ok"],
+         "traitement": "regles runtime dans s64_chimie : latence gated declaree avant mesure (60 + 180*(1-urgence) + 120*(1-energie) ms) appliquee par s68_voix.repondre et mesuree autour de la voix reelle ; abstention d'action par seuils d'axes appliquee par s64_constructeur.preparer_tour (talk/app/API) sur le profil chimique actif reel ; articulation avec la quarantaine d'organe via autoriser_organe",
+         "contre_test": {"ok": p["A1_09"]["ok"], "latence": p["A1_09"]["latence"]["profils"],
+                         "latence_runtime_voix": p["A1_09"].get("latence_runtime_voix"),
+                         "abstention_runtime": p["A1_09"].get("abstention_runtime"), "abstention_ok": p["A1_09"]["abstention"]["ok"],
                          "profil_personnalise_urgence_sans_nom": p["A1_09"]["abstention"]["profil_personnalise_urgence_sans_nom"]},
          "manque": None, "critere_deblocage": None},
         {"id": "A1-12", "statut": "PARTIELLE",
@@ -454,9 +465,10 @@ def executer() -> dict:
         {"id": "C1-05", "statut": "REPAREE" if p["C1_05"]["ok"] else "PARTIELLE",
          "reference": C.rel(PREUVES) + "#C1_05 + scripts/s64_identite.py profil_par_etat + scripts/s64_chimie.py profil_personnalise",
          "raison_origine_s66": "nom inconnu retombe sur calme silencieux ; axes ignores",
-         "traitement": "s64_identite.profil_par_etat refuse explicitement un nom inconnu (ValueError) et accepte un profil personnalise par axes (s64_chimie.profil_personnalise) dont l'etat de voix et la clause sont calcules depuis les axes, jamais du nom ; composition S66 R4 conservee",
+         "traitement": "s64_identite.profil_par_etat, s64_voix._etat_voix et s68_voix.repondre refusent explicitement un nom inconnu (ValueError) ; la surface reelle numenia talk sort en code 2 avec REFUS EXPLICITE (aucun repli calme) ; un profil personnalise par axes (s64_chimie.profil_personnalise) est accepte et son etat/clause sont calcules depuis les axes, jamais du nom (verifie en runtime sur la voix) ; composition S66 R4 conservee",
          "contre_test": {"ok": p["C1_05"]["ok"], "noms_inconnus": p["C1_05"]["noms_inconnus"],
-                         "axes_personnalises": p["C1_05"]["axes_personnalises"], "etat_mixte_compose": p["C1_05"]["etat_mixte_compose"]},
+                         "axes_personnalises": p["C1_05"]["axes_personnalises"], "etat_mixte_compose": p["C1_05"]["etat_mixte_compose"],
+                         "runtime": p["C1_05"].get("runtime")},
          "manque": None, "critere_deblocage": None},
         {"id": "C3-03", "statut": "REPAREE" if p["C3_03"]["ok"] else "PARTIELLE",
          "reference": C.rel(PREUVES) + "#C3_03 + scripts/s68_voix.py + data/lab/s68/voix/suite_voix_frais.json",
@@ -523,20 +535,20 @@ def verifier() -> dict:
         contr.append(C.controle(cid, lib, "PASS" if ok else "ECHEC", None if ok else "majeure", methode, preuve))
 
     a = p.get("A1_08", {})
-    add("D-A1-08", "A1-08 — profil actif + organe en quarantaine : refus avant tout entrainement, aucun candidat, profil intact",
-        bool(a.get("ok")), {"decision": a.get("decision_profil_actif_urgence"), "sandbox_cycle": a.get("sandbox_cycle"), "profil_actif_intact": a.get("profil_actif_intact")},
+    add("D-A1-08", "A1-08 — profil actif (lu dans etat_actif) + organe en quarantaine : refus avant tout entrainement, aucun candidat, profil intact",
+        bool(a.get("ok")), {"decision": a.get("decision_profil_actif_urgence"), "decision_lit_etat_actif": a.get("profil_actif_lu_depuis_etat_actif"), "sandbox_cycle": a.get("sandbox_cycle"), "profil_actif_intact": a.get("profil_actif_intact")},
         "Decision applicative + sandbox reelle cycle_lora avec quarantaine S67 ; contre-controle hors quarantaine.")
     a = p.get("A1_09", {})
-    add("D-A1-09", "A1-09 — latence gated mesuree, abstention d'action par axes, articulation quarantaine",
-        bool(a.get("ok")), {"latence": (a.get("latence") or {}).get("profils"), "abstention_ok": (a.get("abstention") or {}).get("ok"), "quarantaine_ok": (a.get("quarantaine") or {}).get("ok")},
+    add("D-A1-09", "A1-09 — latence gated dans la voix runtime, abstention dans preparer_tour sur profil actif, articulation quarantaine",
+        bool(a.get("ok")), {"latence": (a.get("latence") or {}).get("profils"), "latence_runtime": (a.get("latence_runtime_voix") or {}).get("mesures"), "abstention_runtime": a.get("abstention_runtime"), "abstention_ok": (a.get("abstention") or {}).get("ok"), "quarantaine_ok": (a.get("quarantaine") or {}).get("ok")},
         "Mesures reelles de latence (sommeil chronometre) sur 3 profils, table d'abstention sur 4 profils + profil personnalise, test quarantaine.")
     a = p.get("A1_12", {})
     add("D-A1-12", "A1-12 — HMAC-SHA256 local en sidecar : alteration detectee, mauvaise cle refusee, scellements reels valides (PARTIELLE publiee)",
         bool(a.get("ok")), {"artefacts_scelles": a.get("artefacts_scelles"), "contre_test": a.get("contre_test"), "tous_scellements_reels_valides": a.get("tous_scellements_reels_valides")},
         "Scellement des artefacts S68 + contre-test sur fichier temporaire : alteration, mauvaise cle, rescellement avec la cle locale.")
     a = p.get("C1_05", {})
-    add("D-C1-05", "C1-05 — nom inconnu refuse explicitement, profil personnalise par axes (etat calcule depuis les axes), composition preservee",
-        bool(a.get("ok")), {"noms_inconnus": a.get("noms_inconnus"), "axes": a.get("axes_personnalises"), "mixte": a.get("etat_mixte_compose")},
+    add("D-C1-05", "C1-05 — nom inconnu refuse explicitement (y compris voix runtime et CLI talk), profil par axes en runtime, composition preservee",
+        bool(a.get("ok")), {"noms_inconnus": a.get("noms_inconnus"), "axes": a.get("axes_personnalises"), "mixte": a.get("etat_mixte_compose"), "runtime": a.get("runtime")},
         "Appels directs a s64_identite.profil_par_etat : 3 inconnus, 7 profils, 7 etats, 2 profils par axes dont un nomme « calme » avec urgence haute.")
     a = p.get("C3_03", {})
     add("D-C3-03", "C3-03 — les 3 tics declares sont realises dans la voix S68, absents avant, suite frais 10/10",

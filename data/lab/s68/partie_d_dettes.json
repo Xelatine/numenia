@@ -3,7 +3,7 @@
  "session": "S68",
  "partie": "D",
  "titre": "Le rattrapage des dettes S65/S66",
- "date": "2026-12-25T19:50:01+00:00",
+ "date": "2026-12-25T20:00:06+00:00",
  "methode_independante": "Chaque dette reprise avec sa raison S66 publiee ; contre-test independant par dette (latence reelle, refus explicite, HMAC altere, sandbox quarantaine, corpus voix) ; recapture OS reelle des 8 anciens ecrans ; aucune dette sans statut.",
  "ok": false,
  "n_controles": 8,
@@ -42,7 +42,7 @@
   },
   {
    "id": "D-A1-08",
-   "libelle": "A1-08 — profil actif + organe en quarantaine : refus avant tout entrainement, aucun candidat, profil intact",
+   "libelle": "A1-08 — profil actif (lu dans etat_actif) + organe en quarantaine : refus avant tout entrainement, aucun candidat, profil intact",
    "statut": "PASS",
    "gravite": null,
    "methode_independante": "Decision applicative + sandbox reelle cycle_lora avec quarantaine S67 ; contre-controle hors quarantaine.",
@@ -50,12 +50,16 @@
     "decision": {
      "organe": "s40__production",
      "profil_actif": "urgence",
+     "actifs": [
+      "urgence"
+     ],
      "autorise": false,
      "raison": "organe en quarantaine : refuse quel que soit le profil actif",
      "quarantaine": [
       "s40__production"
      ]
     },
+    "decision_lit_etat_actif": true,
     "sandbox_cycle": {
      "statut": "refuse_organe_en_quarantaine",
      "motif": "un organe en quarantaine ne s'entraine JAMAIS",
@@ -71,7 +75,7 @@
   },
   {
    "id": "D-A1-09",
-   "libelle": "A1-09 — latence gated mesuree, abstention d'action par axes, articulation quarantaine",
+   "libelle": "A1-09 — latence gated dans la voix runtime, abstention dans preparer_tour sur profil actif, articulation quarantaine",
    "statut": "PASS",
    "gravite": null,
    "methode_independante": "Mesures reelles de latence (sommeil chronometre) sur 3 profils, table d'abstention sur 4 profils + profil personnalise, test quarantaine.",
@@ -80,8 +84,8 @@
      "urgence": {
       "cible_ms": 96.0,
       "mesures_ms": [
-       96.1,
-       96.4,
+       96.0,
+       96.2,
        96.1
       ],
       "mediane_ms": 96.1,
@@ -90,23 +94,63 @@
      "calme": {
       "cible_ms": 282.0,
       "mesures_ms": [
-       282.1,
        282.5,
-       282.5
+       282.1,
+       282.2
       ],
-      "mediane_ms": 282.5,
+      "mediane_ms": 282.2,
       "dans_tolerance": true
      },
      "fatigue": {
       "cible_ms": 324.0,
       "mesures_ms": [
-       324.4,
-       324.4,
-       324.1
+       324.2,
+       324.5,
+       324.8
       ],
-      "mediane_ms": 324.4,
+      "mediane_ms": 324.5,
       "dans_tolerance": true
      }
+    },
+    "latence_runtime": {
+     "urgence": {
+      "mesures_ms": [
+       142.1,
+       107.0,
+       106.2
+      ],
+      "mediane_ms": 107.0,
+      "cible_ms": 96.0
+     },
+     "calme": {
+      "mesures_ms": [
+       292.3,
+       292.3,
+       292.7
+      ],
+      "mediane_ms": 292.3,
+      "cible_ms": 282.0
+     },
+     "fatigue": {
+      "mesures_ms": [
+       334.0,
+       335.0,
+       334.1
+      ],
+      "mediane_ms": 334.1,
+      "cible_ms": 324.0
+     }
+    },
+    "abstention_runtime": {
+     "methode": "s64_constructeur.preparer_tour + profil chimique actif urgence (copie etat_actif.json)",
+     "question_personnelle": null,
+     "calme_autorise": {
+      "action": "proposer_question",
+      "autorisee": true,
+      "raison": "energie et urgence compatibles",
+      "profil": "calme"
+     },
+     "ok": true
     },
     "abstention_ok": true,
     "quarantaine_ok": true
@@ -133,7 +177,7 @@
   },
   {
    "id": "D-C1-05",
-   "libelle": "C1-05 — nom inconnu refuse explicitement, profil personnalise par axes (etat calcule depuis les axes), composition preservee",
+   "libelle": "C1-05 — nom inconnu refuse explicitement (y compris voix runtime et CLI talk), profil par axes en runtime, composition preservee",
    "statut": "PASS",
    "gravite": null,
    "methode_independante": "Appels directs a s64_identite.profil_par_etat : 3 inconnus, 7 profils, 7 etats, 2 profils par axes dont un nomme « calme » avec urgence haute.",
@@ -174,6 +218,33 @@
       "nouveaute"
      ],
      "texte": "Je suis Numenia, construite et libre. Vite. Et j'ai envie d'aller plus loin. Et toi ?",
+     "ok": true
+    },
+    "runtime": {
+     "s68_voix_inconnus": [
+      {
+       "etat": "inconnu",
+       "refuse": true,
+       "message": "profil ou etat inconnu : inconnu (profils : calme, recompense, urgence, nouveaute, lien, fatigue, erreur ; etats : calme, joie, stress, curiosite, tendresse, fatigue, erreur)"
+      },
+      {
+       "etat": "profil_bidon",
+       "refuse": true,
+       "message": "profil ou etat inconnu : profil_bidon (profils : calme, recompense, urgence, nouveaute, lien, fatigue, erreur ; etats : calme, joie, stress, curiosite, tendresse, fatigue, erreur)"
+      }
+     ],
+     "s64_voix_refuse_inconnu": true,
+     "s68_voix_axes_personnalises": "Je suis Numenia, construite et libre. Vite.",
+     "axes_runtime_ok": true,
+     "cli_talk_inconnu": {
+      "code_retour": 2,
+      "sortie": "REFUS EXPLICITE — profil ou etat inconnu : profil_bidon (profils : calme, recompense, urgence, nouveaute, lien, fatigue, erreur ; etats : calme, joie, stress, curiosite, tendresse, fatigue, erreur)",
+      "refus_explicite": true
+     },
+     "cli_talk_valide": {
+      "code_retour": 0,
+      "ok": true
+     },
      "ok": true
     }
    },

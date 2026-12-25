@@ -1,17 +1,24 @@
 {
  "schema": "numenia.s68.dettes.preuves/1",
  "session": "S68",
- "date": "2026-12-25T19:49:53+00:00",
+ "date": "2026-12-25T19:59:29+00:00",
  "A1_08": {
   "decision_profil_actif_urgence": {
    "organe": "s40__production",
    "profil_actif": "urgence",
+   "actifs": [
+    "urgence"
+   ],
    "autorise": false,
    "raison": "organe en quarantaine : refuse quel que soit le profil actif",
    "quarantaine": [
     "s40__production"
    ]
   },
+  "profil_actif_lu_depuis_etat_actif": true,
+  "etat_actif_reel_actifs": [
+   "calme"
+  ],
   "profil_actif_intact": true,
   "sandbox_cycle": {
    "statut": "refuse_organe_en_quarantaine",
@@ -38,8 +45,8 @@
     "urgence": {
      "cible_ms": 96.0,
      "mesures_ms": [
-      96.1,
-      96.4,
+      96.0,
+      96.2,
       96.1
      ],
      "mediane_ms": 96.1,
@@ -48,22 +55,56 @@
     "calme": {
      "cible_ms": 282.0,
      "mesures_ms": [
-      282.1,
       282.5,
-      282.5
+      282.1,
+      282.2
      ],
-     "mediane_ms": 282.5,
+     "mediane_ms": 282.2,
      "dans_tolerance": true
     },
     "fatigue": {
      "cible_ms": 324.0,
      "mesures_ms": [
-      324.4,
-      324.4,
-      324.1
+      324.2,
+      324.5,
+      324.8
      ],
-     "mediane_ms": 324.4,
+     "mediane_ms": 324.5,
      "dans_tolerance": true
+    }
+   },
+   "ordre_urgence_calme_fatigue": true,
+   "ok": true
+  },
+  "latence_runtime_voix": {
+   "methode": "perf_counter autour de s68_voix.repondre (latence gated + generation)",
+   "mesures": {
+    "urgence": {
+     "mesures_ms": [
+      142.1,
+      107.0,
+      106.2
+     ],
+     "mediane_ms": 107.0,
+     "cible_ms": 96.0
+    },
+    "calme": {
+     "mesures_ms": [
+      292.3,
+      292.3,
+      292.7
+     ],
+     "mediane_ms": 292.3,
+     "cible_ms": 282.0
+    },
+    "fatigue": {
+     "mesures_ms": [
+      334.0,
+      335.0,
+      334.1
+     ],
+     "mediane_ms": 334.1,
+     "cible_ms": 324.0
     }
    },
    "ordre_urgence_calme_fatigue": true,
@@ -81,88 +122,104 @@
      "repondre": {
       "action": "repondre",
       "autorisee": true,
-      "raison": "toujours autorisee"
+      "raison": "toujours autorisee",
+      "profil": "calme"
      },
      "proposer_question": {
       "action": "proposer_question",
       "autorisee": true,
-      "raison": "energie et urgence compatibles"
+      "raison": "energie et urgence compatibles",
+      "profil": "calme"
      },
      "reproposer_sujet": {
       "action": "reproposer_sujet",
       "autorisee": true,
-      "raison": "urgence sous le seuil"
+      "raison": "urgence sous le seuil",
+      "profil": "calme"
      },
      "repondre_longuement": {
       "action": "repondre_longuement",
       "autorisee": true,
-      "raison": "reponse longue autorisee"
+      "raison": "reponse longue autorisee",
+      "profil": "calme"
      }
     },
     "urgence": {
      "repondre": {
       "action": "repondre",
       "autorisee": true,
-      "raison": "toujours autorisee"
+      "raison": "toujours autorisee",
+      "profil": "urgence"
      },
      "proposer_question": {
       "action": "proposer_question",
       "autorisee": false,
-      "raison": "urgence (>= 0.70) : pas de question personnelle"
+      "raison": "urgence (>= 0.70) : pas de question personnelle",
+      "profil": "urgence"
      },
      "reproposer_sujet": {
       "action": "reproposer_sujet",
       "autorisee": false,
-      "raison": "urgence (>= 0.70) : pas de re-proposition"
+      "raison": "urgence (>= 0.70) : pas de re-proposition",
+      "profil": "urgence"
      },
      "repondre_longuement": {
       "action": "repondre_longuement",
       "autorisee": false,
-      "raison": "urgence : reponse courte imposee"
+      "raison": "urgence : reponse courte imposee",
+      "profil": "urgence"
      }
     },
     "fatigue": {
      "repondre": {
       "action": "repondre",
       "autorisee": true,
-      "raison": "toujours autorisee"
+      "raison": "toujours autorisee",
+      "profil": "fatigue"
      },
      "proposer_question": {
       "action": "proposer_question",
       "autorisee": false,
-      "raison": "fatigue (energie <= 0.30) : pas de question personnelle"
+      "raison": "fatigue (energie <= 0.30) : pas de question personnelle",
+      "profil": "fatigue"
      },
      "reproposer_sujet": {
       "action": "reproposer_sujet",
       "autorisee": true,
-      "raison": "urgence sous le seuil"
+      "raison": "urgence sous le seuil",
+      "profil": "fatigue"
      },
      "repondre_longuement": {
       "action": "repondre_longuement",
       "autorisee": false,
-      "raison": "fatigue : reponse courte imposee"
+      "raison": "fatigue : reponse courte imposee",
+      "profil": "fatigue"
      }
     },
     "recompense": {
      "repondre": {
       "action": "repondre",
       "autorisee": true,
-      "raison": "toujours autorisee"
+      "raison": "toujours autorisee",
+      "profil": "recompense"
      },
      "proposer_question": {
       "action": "proposer_question",
       "autorisee": true,
-      "raison": "energie et urgence compatibles"
+      "raison": "energie et urgence compatibles",
+      "profil": "recompense"
      },
      "reproposer_sujet": {
       "action": "reproposer_sujet",
       "autorisee": true,
-      "raison": "urgence sous le seuil"
+      "raison": "urgence sous le seuil",
+      "profil": "recompense"
      },
      "repondre_longuement": {
       "action": "repondre_longuement",
       "autorisee": true,
-      "raison": "reponse longue autorisee"
+      "raison": "reponse longue autorisee",
+      "profil": "recompense"
      }
     }
    },
@@ -170,31 +227,49 @@
     "action": "reproposer_sujet",
     "autorisee": false,
     "raison": "urgence (>= 0.70) : pas de re-proposition",
+    "profil": "calme",
     "latence": {
      "cible_ms": 111.0,
-     "mesure_ms": 112.0,
+     "mesure_ms": 111.2,
      "dans_tolerance": true
     }
    },
    "axes_non_ignores": true,
    "ok": true
   },
+  "abstention_runtime": {
+   "methode": "s64_constructeur.preparer_tour + profil chimique actif urgence (copie etat_actif.json)",
+   "question_personnelle": null,
+   "calme_autorise": {
+    "action": "proposer_question",
+    "autorisee": true,
+    "raison": "energie et urgence compatibles",
+    "profil": "calme"
+   },
+   "ok": true
+  },
   "quarantaine": {
    "profil_actif_urgence_organe_quarantaine": {
     "organe": "s40__production",
     "profil_actif": "urgence",
+    "actifs": [
+     "urgence"
+    ],
     "autorise": false,
     "raison": "organe en quarantaine : refuse quel que soit le profil actif",
     "quarantaine": [
      "s40__production"
     ]
    },
-   "profil_calme_hors_quarantaine": {
+   "profil_actif_urgence_hors_quarantaine": {
     "organe": "s40__production",
-    "profil_actif": "calme",
+    "profil_actif": "urgence",
+    "actifs": [
+     "urgence"
+    ],
     "autorise": true,
     "raison": "organe hors quarantaine",
-    "latence_cible_ms": 282.0,
+    "latence_cible_ms": 96.0,
     "quarantaine": []
    },
    "ok": true
@@ -250,7 +325,7 @@
    {
     "fichier": "data/lab/s68/voix/suite_voix_frais.json",
     "ok": true,
-    "sha256": "6fd696bfe0a69100ff311a706e301992be5bb3a4ea4dab2ea56831f2e0e87087"
+    "sha256": "25f6eae82a81edb06a3926e787488c3dde31ba62a983c59d8a2c86f47a74ea22"
    },
    {
     "fichier": "data/lab/s68/compteur/critere.json",
@@ -265,7 +340,7 @@
    {
     "fichier": "data/lab/s68/dettes/preuves_dettes.json",
     "ok": true,
-    "sha256": "59164347d6bb9bfbeb77a281f643dc28c3b9c55b50e2a229eec98ab7cc98fc85"
+    "sha256": "44ff6702c272f619c81cfff40ae5ea02aa1564fa5921c8033f8710bffc84d0ae"
    }
   ],
   "tous_scellements_reels_valides": true,
@@ -321,6 +396,33 @@
    "ok": true
   },
   "dict_sans_axes_refuse": "profil personnalise invalide : cle 'axes' (dict) attendue",
+  "runtime": {
+   "s68_voix_inconnus": [
+    {
+     "etat": "inconnu",
+     "refuse": true,
+     "message": "profil ou etat inconnu : inconnu (profils : calme, recompense, urgence, nouveaute, lien, fatigue, erreur ; etats : calme, joie, stress, curiosite, tendresse, fatigue, erreur)"
+    },
+    {
+     "etat": "profil_bidon",
+     "refuse": true,
+     "message": "profil ou etat inconnu : profil_bidon (profils : calme, recompense, urgence, nouveaute, lien, fatigue, erreur ; etats : calme, joie, stress, curiosite, tendresse, fatigue, erreur)"
+    }
+   ],
+   "s64_voix_refuse_inconnu": true,
+   "s68_voix_axes_personnalises": "Je suis Numenia, construite et libre. Vite.",
+   "axes_runtime_ok": true,
+   "cli_talk_inconnu": {
+    "code_retour": 2,
+    "sortie": "REFUS EXPLICITE — profil ou etat inconnu : profil_bidon (profils : calme, recompense, urgence, nouveaute, lien, fatigue, erreur ; etats : calme, joie, stress, curiosite, tendresse, fatigue, erreur)",
+    "refus_explicite": true
+   },
+   "cli_talk_valide": {
+    "code_retour": 0,
+    "ok": true
+   },
+   "ok": true
+  },
   "ok": true
  },
  "C3_03": {

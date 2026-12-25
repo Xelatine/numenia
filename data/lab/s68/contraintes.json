@@ -40,7 +40,7 @@
       "script": "data/lab/s54/tests/suite_s54.py",
       "resultat": "data/lab/s54/tests/resultats.json",
       "code_retour": 0,
-      "duree_s": 8.65,
+      "duree_s": 8.81,
       "resume": {
        "passed": 10,
        "total": 10,
@@ -64,11 +64,11 @@
       "script": "sandbox/test_s46b.py",
       "resultat": "data/lab/s46b/tests/suite.json",
       "code_retour": 0,
-      "duree_s": 6.38,
+      "duree_s": 6.29,
       "resume": {
        "green": 10,
        "total": 10,
-       "wall_seconds": 2.825
+       "wall_seconds": 2.789
       },
       "attendu": 10,
       "ok_nombre": true,
@@ -170,14 +170,18 @@
       "hashlib",
       "hmac",
       "json",
+      "os",
       "pathlib",
       "s64_chimie",
+      "s64_constructeur",
       "s64_identite",
       "s64_voix",
       "s67_lora",
       "s68_common",
       "s68_voix",
       "secrets",
+      "shutil",
+      "subprocess",
       "sys",
       "tempfile",
       "time"
@@ -446,10 +450,11 @@
    "preuve": {
     "origin_main_sha": "d53b8bda7a518478308990f09c2109779ebaaa6e",
     "origin_main_log": "d53b8bd S56 correctif après audit : comptage des troncatures, étape 3 publiée, comparaison v1/v2 agrégée",
-    "head_local": "5f4b61a S68 Partie D : dettes S65/S66 — A1-08, A1-09, C1-05, C3-03, C3-04 reparees avec contre-tests ; A1-12 HMAC local PARTIELLE ; E1-07 recapture 8 ecrans tentee mais poste verrouille (PARTIELLE publiee, aucun clic OS recu)",
-    "head_sha": "5f4b61a34ff9245c6dbb1ee0220e6b8d6ec74a25",
+    "head_local": "e28fb08 S68 cloture : contraintes K1-K12 12/12 PASS, verificateurs S67 restent PASS, rapport final data/lab/s68/rapport.md (stagnation en tete, 1/14 nuits reelles, tendance compteur [4,18,5], LoRA cycle 2 + voix branchee, 7 dettes avec statut)",
+    "head_sha": "e28fb085237b08a06a86c3f86ae80ae6a61e4c71",
     "attendu": "d53b8bd",
     "commits_depuis_s67": [
+     "e28fb08 S68 cloture : contraintes K1-K12 12/12 PASS, verificateurs S67 restent PASS, rapport final data/lab/s68/rapport.md (stagnation en tete, 1/14 nuits reelles, tendance compteur [4,18,5], LoRA cycle 2 + voix branchee, 7 dettes avec statut)",
      "5f4b61a S68 Partie D : dettes S65/S66 — A1-08, A1-09, C1-05, C3-03, C3-04 reparees avec contre-tests ; A1-12 HMAC local PARTIELLE ; E1-07 recapture 8 ecrans tentee mais poste verrouille (PARTIELLE publiee, aucun clic OS recu)",
      "f936061 S68 Partie C : LoRA approfondi — voix branchee sur l'adaptateur (episode appris par perte reelle, suite 10/10 generiques frais), dataset 169 episodes relu a l'oeil, cycle 2 promu avec anticipation justifiee, ancien adaptateur archive",
      "d0a02bc S68 correctif Partie A : planificateur a 23:55 locale sur la journee locale vecue, rattrapage au reveil teste",
@@ -545,18 +550,12 @@
     "modifies_interdits": [],
     "s67_modifies": [
      "data/lab/s67/consolidation/memoire_poids.json",
-     "data/lab/s67/contraintes.json",
      "data/lab/s67/dopamine/etat.json",
      "data/lab/s67/dopamine/journal.jsonl",
      "data/lab/s67/lora/adaptateurs/adaptateur_LC68-20261225T192937-dcc6.pt",
      "data/lab/s67/lora/archives/archive_LC68-20261225T192937-dcc6_adaptateur_LC-20261225T173205-7ada.pt",
      "data/lab/s67/lora/organe_actif.json",
-     "data/lab/s67/lora/registre_cycles.json",
-     "data/lab/s67/partie_a_consolidation.json",
-     "data/lab/s67/partie_b1_dopamine.json",
-     "data/lab/s67/partie_b2_adaptation.json",
-     "data/lab/s67/partie_c_compteur.json",
-     "data/lab/s67/partie_d_lora.json"
+     "data/lab/s67/lora/registre_cycles.json"
     ],
     "s67_hors_liste_blanche": [],
     "liste_blanche": [
@@ -617,5 +616,5 @@
    "proposition": null
   }
  ],
- "date": "2026-12-25T19:50:27+00:00"
+ "date": "2026-12-25T20:02:21+00:00"
 }

@@ -27,17 +27,23 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 
-def _reponse(question: str, etat: str) -> str:
+def _reponse(question: str, etat) -> str:
+    # S68 C1 : la voix est branchee sur l'adaptateur LoRA actif (style S64 scelle).
+    # S68 C1-05 : un profil/etat inconnu est refuse explicitement (ValueError propagee),
+    # jamais avale en repli silencieux sur calme.
+    import s68_voix as V68
+
     try:
-        # S68 C1 : la voix est branchee sur l'adaptateur LoRA actif (style S64 scelle).
-        import s68_voix as V68
-
         return V68.repondre(question, etat=etat)
+    except ValueError:
+        raise
     except Exception:
-        try:
-            import s64_voix as V
+        import s64_voix as V
 
+        try:
             return V.generer_reponse(question, etat=etat)
+        except ValueError:
+            raise
         except Exception:
             import s64_identite as I
 
@@ -60,7 +66,11 @@ def talk(args) -> int:
         charge = float(args.charge or 0.0)
         fatigue = bool(args.fatigue or charge >= 0.70)
         etat = args.etat or ("fatigue" if fatigue else "calme")
-        surface = _reponse(question, etat)
+        try:
+            surface = _reponse(question, etat)
+        except ValueError as exc:
+            print(f"REFUS EXPLICITE — {exc}")
+            return 2
         # R5 S66 : le signal de fatigue/charge et de frustration du constructeur agit
         # sur le comportement réel (réponse courte, pas de re-proposition).
         fiche = CONS.charger_fiche()
