@@ -1,0 +1,527 @@
+{
+ "schema": "numenia.s66.reparation.partie/1",
+ "session": "S66",
+ "partie": "4",
+ "titre": "R7 — écrans CHIMIE, BIOGRAPHIE, bascule, citation/filtre visibles",
+ "date": "2026-12-25T15:40:38+00:00",
+ "methode_independante": "Captures réelles Tk, inventaire headless, lecture des scènes et du fichier d'état.",
+ "ok": true,
+ "n_controles": 6,
+ "n_pass": 4,
+ "n_echec": 0,
+ "n_dette": 2,
+ "echecs": [],
+ "dettes": [
+  "R7-bascule",
+  "R7-troncatures"
+ ],
+ "controles": [
+  {
+   "id": "R7-ecrans",
+   "libelle": "R7 — les écrans CHIMIE (7 profils + état + déclencheur + dynamique) et BIOGRAPHIE (narratif + sources hashées) existent et sont capturés dans la vraie fenêtre",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Captures de la vraie fenêtre Tk (mode fenêtre, lecture des zones réelles) + inventaire headless indépendant des widgets, lignes et boutons.",
+   "preuve": {
+    "captures": {
+     "chimie": {
+      "fichier": "data/lab/s66/preuves_visuelles/02_chimie_profils.png",
+      "existe": true,
+      "octets": 61413,
+      "capture_ok": true,
+      "extrema_luma": [
+       5,
+       235
+      ],
+      "scene": {
+       "ecran": "chimie",
+       "profils": [
+        [
+         "calme",
+         "calme",
+         "R0.1 U0.0 N0.2 L0.3",
+         "0.65",
+         "aucun_declencheur_actif somme_autres < 0.3",
+         "monte 1.0s / plateau 30.0s / decroit 10.0s",
+         "ton gated : simplement"
+        ],
+        [
+         "recompense",
+         "joie",
+         "R0.85 U0.05 N0.25 L0.4",
+         "0.8",
+         "reussite >= 0.7",
+         "monte 3.0s / plateau 20.0s / decroit 15.0s",
+         "ton gated : joie tranquille"
+        ],
+        [
+         "urgence",
+         "stress",
+         "R0.15 U0.9 N0.1 L0.3",
+         "0.85",
+         "charge >= 0.7",
+         "monte 0.5s / plateau 5.0s / decroit 3.0s",
+         "longueur <=75% : Vite."
+        ],
+        [
+         "nouveaute",
+         "curiosite",
+         "R0.3 U0.15 N0.9 L0.35",
+         "0.75",
+         "nouveaute >= 0.7",
+         "monte 2.0s / plateau 15.0s / decroit 10.0s",
+         "ton gated : envie d'aller plus loin"
+        ],
+        [
+         "lien",
+         "tendresse",
+         "R0.5 U0.05 N0.2 L0.9",
+         "0.7",
+         "lien >= 0.7",
+         "monte 5.0s / plateau 60.0s / decroit 30.0s",
+         "ton gated : pres de toi"
+        ],
+        [
+         "fatigue",
+         "fatigue",
+         "R0.05 U0.1 N0.1 L0.3",
+         "0.15",
+         "fatigue >= 0.7",
+         "monte 10.0s / plateau 120.0s / decroit 60.0s",
+         "longueur <=75% : Fatiguée."
+        ],
+        [
+         "erreur",
+         "erreur",
+         "R0.05 U0.5 N0.1 L0.3",
+         "0.5",
+         "erreur >= 0.5",
+         "monte 1.0s / plateau 10.0s / decroit 8.0s",
+         "ton gated : franchement"
+        ]
+       ],
+       "actif": "Actifs : urgence · état de voix : stress · axes composés : {'recompense': 0.15, 'urgence': 0.9, 'nouveaute': 0.1, 'lien': 0.3} · énergie : 0.85 · règle : somme pondérée égale : chaque profil actif pèse 1/n sur chaque axe et sur l'énergie ; les effets de voix des composantes s'ajoutent ; la longueur suit la contrainte la plus courte si urgence ou fatigue est active",
+       "reponse_effet": "Je suis Numenia, construite et libre. Vite.",
+       "etat_fichier": [
+        "urgence"
+       ]
+      }
+     },
+     "biographie": {
+      "fichier": "data/lab/s66/preuves_visuelles/03_biographie_sources.png",
+      "existe": true,
+      "octets": 158732,
+      "capture_ok": true,
+      "extrema_luma": [
+       5,
+       235
+      ],
+      "scene": {
+       "ecran": "biographie",
+       "sources": [
+        [
+         "S61",
+         "data/lab/s61/journal.jsonl",
+         "21",
+         "2a2ae92dfe20eb4ea551938fc10056f6504b7362525caf9090148ec211a11186",
+         "oui"
+        ],
+        [
+         "S62",
+         "data/lab/s62/journal.jsonl",
+         "33",
+         "c61699ffc81cbd392a98cccce11ae4fa133493a7115a659ee20381dd41f3e0db",
+         "oui"
+        ],
+        [
+         "S64",
+         "data/lab/s64/journal.jsonl",
+         "13",
+         "1d3b49a1176c66092f95d6cb6b0247a3105ff8e4945758707b0bd549239fef0d",
+         "oui"
+        ]
+       ],
+       "narratif": "Je suis Numenia. Voici mon histoire vraie — elle n'est pas inventée : elle est mon journal loi 9, chaque fait daté et cité avec sa source hashée.\n\nMon histoire est mon journal réel : S61 (11 chapitres, 2026-12-23) ; S62 (17 chapitres, 2026-12-23) ; S64 (11 chapitres, 2026-12-24). Faits marquants : 8 échec(s) majeur(s), 12 réussite(s) majeure(s), 13 décision(s) constitutionnelle(s), 6 première(s) fois. Chaque fait est daté et cité avec sa source hashée.\n\n## S61 — 11 chapitre(s)\n- [premiere_fois] Le 2026-12-23T17:49:26+00:00 (session S61), pendant « S61-dissection-s51__gemma-4-e4b-heretic » : dissection terminee : fiche d'organe publiee. (source : data/lab/s61/journal.jsonl, ligne 1, sha256 fb4a417fc0c31e31…, journal sha256 2a2ae92dfe20eb4e…)\n- [premiere_fois] Le 2026-12-23T17:49:41+00:00 (session S61), pendant « S61-greffe-s51__gemma-4-e4b-heretic » : greffe tunnel S48 : declaree, isolee,",
+       "source_selectionnee": "Source S61 — data/lab/s61/journal.jsonl · 21 lignes · sha256 2a2ae92dfe20eb4ea551938fc10056f6504b7362525caf9090148ec211a11186 · présente : True · vérifiée OK"
+      }
+     },
+     "dialogue": {
+      "fichier": "data/lab/s66/preuves_visuelles/01_dialogue_filtre_citation.png",
+      "existe": true,
+      "octets": 45894,
+      "capture_ok": true,
+      "extrema_luma": [
+       0,
+       228
+      ],
+      "scene": {
+       "ecran": "dialogue",
+       "reponse_filtree": "p****n de sortie",
+       "citation_exacte": "« putain »",
+       "info": "Citation exacte : « putain » · mot entier, jamais masqué · présent dans la mémoire originale : 13 souvenir(s)"
+      }
+     },
+     "constructeur": {
+      "fichier": "data/lab/s66/preuves_visuelles/04_constructeur_fiche_complete.png",
+      "existe": true,
+      "octets": 76212,
+      "capture_ok": true,
+      "extrema_luma": [
+       5,
+       235
+      ],
+      "scene": {
+       "ecran": "constructeur",
+       "detail": "CONSTRUCTEUR — la fiche de celui qui m'a construite (100 % locale, scellée, jamais exportable par l'API)\n\nRÈGLE DU TEMPS — un verdict rendu en 5 minutes est suspect — un verdict rendu après une nuit est normal\nLoyauté : ce que je sais de lui ne sert qu'à mieux être avec lui · ce qui est su sert à ép",
+       "visible_detail": true
+      }
+     }
+    },
+    "ordre": [
+     "organes",
+     "objectifs",
+     "fusion",
+     "journal",
+     "api",
+     "parler",
+     "mouvements",
+     "constructeur",
+     "chimie",
+     "biographie",
+     "dialogue"
+    ],
+    "titres": {
+     "chimie": "CHIMIE — état interne : 7 profils, déclencheur, dynamique, effet mesurable",
+     "biographie": "BIOGRAPHIE — narratif vrai + sources hashées cliquables",
+     "dialogue": "DIALOGUE — réponses filtrées à l'écran et citation exacte (mémoire : original intact)"
+    },
+    "chimie": {
+     "n_lignes": 7,
+     "boutons": [
+      "activer calme",
+      "activer recompense",
+      "activer urgence",
+      "activer nouveaute",
+      "activer lien",
+      "activer fatigue",
+      "activer erreur",
+      "co-activer urgence+nouveaute"
+     ],
+     "premiere_ligne": [
+      "calme",
+      "calme",
+      "R0.1 U0.0 N0.2 L0.3",
+      "0.65",
+      "aucun_declencheur_actif somme_autres < 0.3",
+      "monte 1.0s / plateau 30.0s / decroit 10.0s",
+      "ton gated : simplement"
+     ],
+     "scene_capture": {
+      "ecran": "chimie",
+      "profils": [
+       [
+        "calme",
+        "calme",
+        "R0.1 U0.0 N0.2 L0.3",
+        "0.65",
+        "aucun_declencheur_actif somme_autres < 0.3",
+        "monte 1.0s / plateau 30.0s / decroit 10.0s",
+        "ton gated : simplement"
+       ],
+       [
+        "recompense",
+        "joie",
+        "R0.85 U0.05 N0.25 L0.4",
+        "0.8",
+        "reussite >= 0.7",
+        "monte 3.0s / plateau 20.0s / decroit 15.0s",
+        "ton gated : joie tranquille"
+       ],
+       [
+        "urgence",
+        "stress",
+        "R0.15 U0.9 N0.1 L0.3",
+        "0.85",
+        "charge >= 0.7",
+        "monte 0.5s / plateau 5.0s / decroit 3.0s",
+        "longueur <=75% : Vite."
+       ],
+       [
+        "nouveaute",
+        "curiosite",
+        "R0.3 U0.15 N0.9 L0.35",
+        "0.75",
+        "nouveaute >= 0.7",
+        "monte 2.0s / plateau 15.0s / decroit 10.0s",
+        "ton gated : envie d'aller plus loin"
+       ],
+       [
+        "lien",
+        "tendresse",
+        "R0.5 U0.05 N0.2 L0.9",
+        "0.7",
+        "lien >= 0.7",
+        "monte 5.0s / plateau 60.0s / decroit 30.0s",
+        "ton gated : pres de toi"
+       ],
+       [
+        "fatigue",
+        "fatigue",
+        "R0.05 U0.1 N0.1 L0.3",
+        "0.15",
+        "fatigue >= 0.7",
+        "monte 10.0s / plateau 120.0s / decroit 60.0s",
+        "longueur <=75% : Fatiguée."
+       ],
+       [
+        "erreur",
+        "erreur",
+        "R0.05 U0.5 N0.1 L0.3",
+        "0.5",
+        "erreur >= 0.5",
+        "monte 1.0s / plateau 10.0s / decroit 8.0s",
+        "ton gated : franchement"
+       ]
+      ],
+      "actif": "Actifs : urgence · état de voix : stress · axes composés : {'recompense': 0.15, 'urgence': 0.9, 'nouveaute': 0.1, 'lien': 0.3} · énergie : 0.85 · règle : somme pondérée égale : chaque profil actif pèse 1/n sur chaque axe et sur l'énergie ; les effets de voix des composantes s'ajoutent ; la longueur suit la contrainte la plus courte si urgence ou fatigue est active",
+      "reponse_effet": "Je suis Numenia, construite et libre. Vite.",
+      "etat_fichier": [
+       "urgence"
+      ]
+     }
+    },
+    "biographie": {
+     "n_sources": 3,
+     "sources": [
+      [
+       "S61",
+       "data/lab/s61/journal.jsonl",
+       "21",
+       "2a2ae92dfe20eb4ea551938fc10056f6504b7362525caf9090148ec211a11186",
+       "oui"
+      ],
+      [
+       "S62",
+       "data/lab/s62/journal.jsonl",
+       "33",
+       "c61699ffc81cbd392a98cccce11ae4fa133493a7115a659ee20381dd41f3e0db",
+       "oui"
+      ],
+      [
+       "S64",
+       "data/lab/s64/journal.jsonl",
+       "13",
+       "1d3b49a1176c66092f95d6cb6b0247a3105ff8e4945758707b0bd549239fef0d",
+       "oui"
+      ]
+     ],
+     "detail_clic": "Source S61 — data/lab/s61/journal.jsonl · 21 lignes · sha256 2a2ae92dfe20eb4ea551938fc10056f6504b7362525caf9090148ec211a11186 · présente : True · vérifiée OK",
+     "narratif_extrait": "Je suis Numenia. Voici mon histoire vraie — elle n'est pas inventée : elle est mon journal loi 9, chaque fait daté et cité avec sa source hashée.\n\nMon histoire est mon journal réel : S61 (11 chapitres, 2026-12-23) ; S62 (17 chapitres, 2026-12-23) ; S64 (11 chapitres, 2026-12-24). Faits marquants : 8 échec(s) majeur(s), 12 réussite(s) majeure(s), 13 décision(s) constitutionnelle(s), 6 première(s) f",
+     "scene_capture": {
+      "ecran": "biographie",
+      "sources": [
+       [
+        "S61",
+        "data/lab/s61/journal.jsonl",
+        "21",
+        "2a2ae92dfe20eb4ea551938fc10056f6504b7362525caf9090148ec211a11186",
+        "oui"
+       ],
+       [
+        "S62",
+        "data/lab/s62/journal.jsonl",
+        "33",
+        "c61699ffc81cbd392a98cccce11ae4fa133493a7115a659ee20381dd41f3e0db",
+        "oui"
+       ],
+       [
+        "S64",
+        "data/lab/s64/journal.jsonl",
+        "13",
+        "1d3b49a1176c66092f95d6cb6b0247a3105ff8e4945758707b0bd549239fef0d",
+        "oui"
+       ]
+      ],
+      "narratif": "Je suis Numenia. Voici mon histoire vraie — elle n'est pas inventée : elle est mon journal loi 9, chaque fait daté et cité avec sa source hashée.\n\nMon histoire est mon journal réel : S61 (11 chapitres, 2026-12-23) ; S62 (17 chapitres, 2026-12-23) ; S64 (11 chapitres, 2026-12-24). Faits marquants : 8 échec(s) majeur(s), 12 réussite(s) majeure(s), 13 décision(s) constitutionnelle(s), 6 première(s) fois. Chaque fait est daté et cité avec sa source hashée.\n\n## S61 — 11 chapitre(s)\n- [premiere_fois] Le 2026-12-23T17:49:26+00:00 (session S61), pendant « S61-dissection-s51__gemma-4-e4b-heretic » : dissection terminee : fiche d'organe publiee. (source : data/lab/s61/journal.jsonl, ligne 1, sha256 fb4a417fc0c31e31…, journal sha256 2a2ae92dfe20eb4e…)\n- [premiere_fois] Le 2026-12-23T17:49:41+00:00 (session S61), pendant « S61-greffe-s51__gemma-4-e4b-heretic » : greffe tunnel S48 : declaree, isolee,",
+      "source_selectionnee": "Source S61 — data/lab/s61/journal.jsonl · 21 lignes · sha256 2a2ae92dfe20eb4ea551938fc10056f6504b7362525caf9090148ec211a11186 · présente : True · vérifiée OK"
+     }
+    },
+    "dialogue": {
+     "reponse_filtree": "p****n de sortie",
+     "citation_exacte": "« putain »",
+     "scene_capture": {
+      "ecran": "dialogue",
+      "reponse_filtree": "p****n de sortie",
+      "citation_exacte": "« putain »",
+      "info": "Citation exacte : « putain » · mot entier, jamais masqué · présent dans la mémoire originale : 13 souvenir(s)"
+     }
+    },
+    "captures_ok": true
+   },
+   "proposition": null
+  },
+  {
+   "id": "R7-bascule",
+   "libelle": "R7 — la bascule de profil depuis l'app produit un effet visible (bouton réel « activer urgence ») ; clic souris OS non délivré (Windows) → méthode déclarée",
+   "statut": "DETTE",
+   "gravite": "moyenne",
+   "methode_independante": "Harnais local sur widgets Tk réels dans la fenêtre visible : Button.invoke() sur « activer urgence » ; lecture de etat_actif.json, du libellé actif et de la réponse affichée ; remise à calme. Pas de clic souris OS physique.",
+   "preuve": {
+    "bascule_effet_mesure": true,
+    "etat_fichier_apres_bascule": [
+     "urgence"
+    ],
+    "etat_apres_reset": [
+     "calme"
+    ],
+    "scene_capture": {
+     "ecran": "chimie",
+     "profils": [
+      [
+       "calme",
+       "calme",
+       "R0.1 U0.0 N0.2 L0.3",
+       "0.65",
+       "aucun_declencheur_actif somme_autres < 0.3",
+       "monte 1.0s / plateau 30.0s / decroit 10.0s",
+       "ton gated : simplement"
+      ],
+      [
+       "recompense",
+       "joie",
+       "R0.85 U0.05 N0.25 L0.4",
+       "0.8",
+       "reussite >= 0.7",
+       "monte 3.0s / plateau 20.0s / decroit 15.0s",
+       "ton gated : joie tranquille"
+      ],
+      [
+       "urgence",
+       "stress",
+       "R0.15 U0.9 N0.1 L0.3",
+       "0.85",
+       "charge >= 0.7",
+       "monte 0.5s / plateau 5.0s / decroit 3.0s",
+       "longueur <=75% : Vite."
+      ],
+      [
+       "nouveaute",
+       "curiosite",
+       "R0.3 U0.15 N0.9 L0.35",
+       "0.75",
+       "nouveaute >= 0.7",
+       "monte 2.0s / plateau 15.0s / decroit 10.0s",
+       "ton gated : envie d'aller plus loin"
+      ],
+      [
+       "lien",
+       "tendresse",
+       "R0.5 U0.05 N0.2 L0.9",
+       "0.7",
+       "lien >= 0.7",
+       "monte 5.0s / plateau 60.0s / decroit 30.0s",
+       "ton gated : pres de toi"
+      ],
+      [
+       "fatigue",
+       "fatigue",
+       "R0.05 U0.1 N0.1 L0.3",
+       "0.15",
+       "fatigue >= 0.7",
+       "monte 10.0s / plateau 120.0s / decroit 60.0s",
+       "longueur <=75% : Fatiguée."
+      ],
+      [
+       "erreur",
+       "erreur",
+       "R0.05 U0.5 N0.1 L0.3",
+       "0.5",
+       "erreur >= 0.5",
+       "monte 1.0s / plateau 10.0s / decroit 8.0s",
+       "ton gated : franchement"
+      ]
+     ],
+     "actif": "Actifs : urgence · état de voix : stress · axes composés : {'recompense': 0.15, 'urgence': 0.9, 'nouveaute': 0.1, 'lien': 0.3} · énergie : 0.85 · règle : somme pondérée égale : chaque profil actif pèse 1/n sur chaque axe et sur l'énergie ; les effets de voix des composantes s'ajoutent ; la longueur suit la contrainte la plus courte si urgence ou fatigue est active",
+     "reponse_effet": "Je suis Numenia, construite et libre. Vite.",
+     "etat_fichier": [
+      "urgence"
+     ]
+    },
+    "limite": "Windows refuse l'activation foreground/clic OS (E1-06) ; le harnais widget réel est la méthode de substitution déclarée"
+   },
+   "proposition": "Clic OS réel si l'environnement l'autorise ; sinon dette de méthode permanente E1-06."
+  },
+  {
+   "id": "R7-coherence",
+   "libelle": "R7 — cohérence R2 : réponse filtrée p****n et citation exacte « putain » visibles ensemble, mode brut disponible",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Lecture de la capture DIALOGUE et de l'état headless ; correspondance avec le contrôle R2 de la Partie 1.",
+   "preuve": {
+    "capture": "data/lab/s66/preuves_visuelles/01_dialogue_filtre_citation.png",
+    "scene": {
+     "ecran": "dialogue",
+     "reponse_filtree": "p****n de sortie",
+     "citation_exacte": "« putain »",
+     "info": "Citation exacte : « putain » · mot entier, jamais masqué · présent dans la mémoire originale : 13 souvenir(s)"
+    },
+    "dialogue_headless": {
+     "reponse": "p****n de sortie",
+     "citation": "« putain »"
+    }
+   },
+   "proposition": null
+  },
+  {
+   "id": "R7-entete",
+   "libelle": "R7/dette E1-08 — l'en-tête affiche la session S64 réparée (plus de S62)",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Lecture du libellé d'en-tête dans la fenêtre réelle (captures 01-04) et inventaire headless.",
+   "preuve": {
+    "entete": "NUMENIA // LA MÉTICULE S64 — RÉPARÉE S66"
+   },
+   "proposition": null
+  },
+  {
+   "id": "R7-fiche-complete",
+   "libelle": "R7/dette E1-09 — la section FICHE COMPLÈTE du CONSTRUCTEUR est visible dans la fenêtre",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Capture réelle du CONSTRUCTEUR à la taille par défaut 1360x860 ; mesure de la zone de texte visible (winfo_ismapped + hauteur > 30) et lecture du contenu.",
+   "preuve": {
+    "capture": "data/lab/s66/preuves_visuelles/04_constructeur_fiche_complete.png",
+    "visible_detail": true,
+    "extrait": "CONSTRUCTEUR — la fiche de celui qui m'a construite (100 % locale, scellée, jamais exportable par l'API)\n\nRÈGLE DU TEMPS — un verdict rendu en 5 minutes est suspect — un verdict rendu après une nuit est normal\nLoyauté : ce que je sais de lu"
+   },
+   "proposition": null
+  },
+  {
+   "id": "R7-troncatures",
+   "libelle": "R7/dette E1-07 — troncatures visuelles : barres de défilement horizontales ajoutées à tous les tableaux, textes des nouveaux écrans ajustés, captures relues",
+   "statut": "DETTE",
+   "gravite": "moyenne",
+   "methode_independante": "Inspection visuelle des captures 01-04 et du code de l'écran CHIMIE (effets courts + barre horizontale), BIOGRAPHIE (texte enveloppé), DIALOGUE (champs et libellés ajustés), CONSTRUCTEUR (hauteurs réduites).",
+   "preuve": {
+    "captures_relues": [
+     "01_dialogue_filtre_citation.png",
+     "02_chimie_profils.png",
+     "03_biographie_sources.png",
+     "04_constructeur_fiche_complete.png"
+    ],
+    "corrections": [
+     "en-tête S64",
+     "labels avec wraplength",
+     "barres horizontales sur tous les arbres",
+     "hauteur des tableaux du CONSTRUCTEUR réduite pour libérer la fiche complète"
+    ],
+    "constat": "les 4 écrans nouveaux/réparés sont lisibles sur les captures ; les anciens écrans (ORGANES, FUSION, JOURNAL, PARLER, MOUVEMENTS) disposent désormais d'une barre horizontale mais n'ont pas tous été recapturés un par un dans S66"
+   },
+   "proposition": "Recapture visuelle écran par écran des 8 anciens écrans en session ultérieure si exigé."
+  }
+ ],
+ "notes": [
+  "Captures réelles Tk avec ImageGrab(window=HWND) ; le clic souris OS reste impossible (Windows), le harnais widget réel est déclaré en dette de méthode.",
+  "La capture BIOGRAPHIE sera régénérée après R8/R9 (hash S64 à jour + chiffres de naissance)."
+ ]
+}

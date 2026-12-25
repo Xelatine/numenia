@@ -46,15 +46,24 @@ def scene(app, root):
         res["citation_exacte"] = app.dlg_citation.get("1.0", "end").strip()
         res["info"] = app.dlg_info.cget("text")
     elif nom == "chimie":
-        b = trouver_bouton(root, "activer")
+        b = trouver_bouton(root, "activer urgence")
         if b is not None:
             b.invoke()
             root.update()
         res["profils"] = [app.chimie_tree.item(i, "values") for i in app.chimie_tree.get_children()]
         res["actif"] = app.chimie_actif.cget("text") if hasattr(app, "chimie_actif") else None
+        res["reponse_effet"] = app.chimie_reponse.get("1.0", "end").strip() if hasattr(app, "chimie_reponse") else None
+        res["etat_fichier"] = W.CHIMIE.etat_actif()["actifs"]
     elif nom == "biographie":
         res["sources"] = [app.bio_tree.item(i, "values") for i in app.bio_tree.get_children()]
-        res["narratif"] = app.bio_zone.get("1.0", "end").strip()[:500]
+        res["narratif"] = app.bio_zone.get("1.0", "end").strip()[:900]
+        if app.bio_tree.get_children():
+            premier = app.bio_tree.get_children()[0]
+            app.bio_tree.selection_set(premier)
+            app.bio_tree.focus(premier)
+            app.bio_tree.event_generate("<<TreeviewSelect>>")
+            root.update()
+        res["source_selectionnee"] = app.bio_source_detail.cget("text") if hasattr(app, "bio_source_detail") else None
     elif nom == "constructeur":
         res["detail"] = app.con_detail.get("1.0", "end").strip()[:300]
         res["visible_detail"] = bool(app.con_detail.winfo_ismapped() and app.con_detail.winfo_height() > 30)

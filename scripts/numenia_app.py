@@ -829,9 +829,11 @@ def _tk():
 class ApplicationPC:
     """Fenêtre PC native Numenia (Tkinter), vert phosphore, quatre écrans."""
 
-    ORDRE = ("organes", "objectifs", "fusion", "journal", "api", "parler", "mouvements", "constructeur", "dialogue")
+    ORDRE = ("organes", "objectifs", "fusion", "journal", "api", "parler", "mouvements", "constructeur", "chimie", "biographie", "dialogue")
     TITRES = {
         "organes": "ORGANES — fiches, verdicts d'égalité, greffe",
+        "chimie": "CHIMIE — état interne : 7 profils, déclencheur, dynamique, effet mesurable",
+        "biographie": "BIOGRAPHIE — narratif vrai + sources hashées cliquables",
         "dialogue": "DIALOGUE — réponses filtrées à l'écran et citation exacte (mémoire : original intact)",
         "objectifs": "OBJECTIFS — l'agent propose, l'opérateur valide",
         "fusion": "FUSION — vérité du corps entier",
@@ -856,7 +858,7 @@ class ApplicationPC:
         self._obj_plans: list[dict] = []
         self._api_voir_jeton = False
         self._mvt_resultat = _charger_dernier_mouvement()
-        root.title("Numenia S64 — La naissance (application PC)")
+        root.title("Numenia S64 — La naissance (application PC, réparée S66)")
         root.configure(bg=COULEURS["fond"])
         root.geometry("1360x860")
         root.minsize(1100, 700)
@@ -918,7 +920,7 @@ class ApplicationPC:
         tk = self.tk
         entete = tk.Frame(self.root, bg=COULEURS["fond"])
         entete.pack(side="top", fill="x", padx=16, pady=(12, 0))
-        tk.Label(entete, text="NUMENIA // LA MÉTICULE S62", bg=COULEURS["fond"], fg=COULEURS["texte"], font=("Courier New", 18, "bold")).pack(anchor="w")
+        tk.Label(entete, text="NUMENIA // LA MÉTICULE S64 — RÉPARÉE S66", bg=COULEURS["fond"], fg=COULEURS["texte"], font=("Courier New", 18, "bold")).pack(anchor="w")
         tk.Label(
             entete,
             text="Application PC locale — fenêtre native, API locale optionnelle (127.0.0.1, jeton), aucun navigateur, aucun cloud",
@@ -1065,11 +1067,15 @@ class ApplicationPC:
         arbre = ttk.Treeview(cadre, columns=[c[0] for c in colonnes], show="headings", height=hauteur, style="Numenia.Treeview", selectmode="browse")
         for cle, titre in colonnes:
             arbre.heading(cle, text=titre, anchor="w")
-            arbre.column(cle, anchor="w", width=(largeurs or {}).get(cle, 120), stretch=True)
+            arbre.column(cle, anchor="w", width=(largeurs or {}).get(cle, 120), stretch=True, minwidth=50)
         sb = ttk.Scrollbar(cadre, orient="vertical", command=arbre.yview, style="Numenia.Vertical.TScrollbar")
-        arbre.configure(yscrollcommand=sb.set)
-        arbre.pack(side="left", fill="both", expand=True)
-        sb.pack(side="right", fill="y")
+        xsb = ttk.Scrollbar(cadre, orient="horizontal", command=arbre.xview, style="Numenia.Horizontal.TScrollbar")
+        arbre.configure(yscrollcommand=sb.set, xscrollcommand=xsb.set)
+        arbre.grid(row=0, column=0, sticky="nsew")
+        sb.grid(row=0, column=1, sticky="ns")
+        xsb.grid(row=1, column=0, sticky="ew")
+        cadre.grid_rowconfigure(0, weight=1)
+        cadre.grid_columnconfigure(0, weight=1)
         return cadre, arbre
 
     # -- navigation ----------------------------------------------------------
@@ -1175,28 +1181,152 @@ class ApplicationPC:
             self._construire_constructeur(cadre)
         elif nom == "dialogue":
             self._construire_dialogue(cadre)
+        elif nom == "chimie":
+            self._construire_chimie(cadre)
+        elif nom == "biographie":
+            self._construire_biographie(cadre)
+
+    # CHIMIE ---------------------------------------------------------------
+
+    def _construire_chimie(self, cadre):
+        tk = self.tk
+        self._libelle(cadre, self.TITRES["chimie"], COULEURS["titre"], True, 13).pack(anchor="w", pady=(2, 4))
+        self.chimie_info = tk.Label(cadre, text="", bg=COULEURS["fond"], fg=COULEURS["accent"], font=("Courier New", 9, "bold"), anchor="w", justify="left", wraplength=1280)
+        self.chimie_info.pack(anchor="w", pady=(0, 4))
+        cols = [("profil", "Profil"), ("etat", "État voix"), ("axes", "Axes"), ("energie", "Énergie"), ("declencheur", "Déclencheur"), ("dynamique", "Dynamique"), ("effet", "Effet mesurable attendu")]
+        cadre_tree, self.chimie_tree = self._arbre(cadre, cols, hauteur=8, largeurs={"profil": 95, "etat": 85, "axes": 230, "energie": 55, "declencheur": 200, "dynamique": 200, "effet": 380})
+        cadre_tree.pack(fill="x", pady=(2, 4))
+        barre = tk.Frame(cadre, bg=COULEURS["fond"])
+        barre.pack(fill="x", pady=(0, 3))
+        for nom in CHIMIE.NOMS_PROFILS:
+            self._bouton(barre, f"activer {nom}", lambda n=nom: self._ui_chimie_activer(n)).pack(side="left", padx=(0, 4))
+        self._bouton(barre, "co-activer urgence+nouveaute", self._ui_chimie_composer).pack(side="left", padx=(0, 4))
+        self.chimie_actif = tk.Label(cadre, text="", bg=COULEURS["panneau"], fg=COULEURS["accent"], font=("Courier New", 9), anchor="w", justify="left", wraplength=1280, padx=6, pady=4)
+        self.chimie_actif.pack(fill="x", pady=(2, 3))
+        self._libelle(cadre, "EFFET SUR LA RÉPONSE RÉELLE (« Qui es-tu ? ») SELON LE PROFIL ACTIF", COULEURS["accent"], True, 9).pack(anchor="w")
+        cadre_rep, self.chimie_reponse = self._zone_defilante(cadre, hauteur=3, largeur=100)
+        cadre_rep.pack(fill="both", expand=True, pady=(2, 0))
+
+    def _rafraichir_chimie(self):
+        etat = CHIMIE.etat_actif()
+        actifs = etat["actifs"]
+        self.chimie_tree.delete(*self.chimie_tree.get_children())
+        for nom, p in CHIMIE.PROFILS.items():
+            axes = p["axes"]
+            d = p["dynamique"]
+            eff = p["effet"]
+            if eff.get("type") == "longueur":
+                effet_court = "longueur <=75% : " + str(eff.get("marqueur"))
+            else:
+                effet_court = "ton gated : " + str(eff.get("marqueur"))
+            self.chimie_tree.insert("", "end", iid=nom, values=(
+                nom, p["etat_voix"], f"R{axes['recompense']} U{axes['urgence']} N{axes['nouveaute']} L{axes['lien']}", p["energie"],
+                p["declencheur"]["signal"] + " " + str(p["declencheur"]["comparateur"]) + " " + str(p["declencheur"]["seuil"]),
+                f"monte {d['montee_s']}s / plateau {d['plateau_s']}s / decroit {d['decroissance_s']}s",
+                effet_court,
+            ))
+        comp = etat["composite"]
+        self.chimie_actif.configure(
+            text=f"Actifs : {' + '.join(actifs)} · état de voix : {CHIMIE.etat_voix(comp)} · axes composés : {comp['axes']} · énergie : {comp['energie']} · règle : {CHIMIE.REGLE_COMPOSITION['loi']}"
+        )
+        self._remplir_zone(self.chimie_reponse, VOIX.generer_reponse("Qui es-tu ?", profils=actifs))
+
+    def _ui_chimie_activer(self, nom):
+        try:
+            CHIMIE.activer_profil(nom, source="app")
+        except ValueError as exc:
+            self.statut(str(exc), False)
+            return
+        self.statut(f"profil chimique actif : {nom} (journalisé dans etat_actif.json)", True)
+        self._rafraichir_chimie()
+
+    def _ui_chimie_composer(self):
+        CHIMIE.activer_profils(["urgence", "nouveaute"], source="app")
+        self.statut("co-activité urgence+nouveauté active : effets composés", True)
+        self._rafraichir_chimie()
+
+    # BIOGRAPHIE ---------------------------------------------------------------
+
+    def _construire_biographie(self, cadre):
+        tk = self.tk
+        self._libelle(cadre, self.TITRES["biographie"], COULEURS["titre"], True, 13).pack(anchor="w", pady=(2, 4))
+        barre = tk.Frame(cadre, bg=COULEURS["fond"])
+        barre.pack(fill="x", pady=(0, 3))
+        self._bouton(barre, "vérifier les sources (sha256)", self._ui_bio_verifier).pack(side="left", padx=(0, 6))
+        self._bouton(barre, "rafraîchir", self._rafraichir_biographie).pack(side="left", padx=(0, 6))
+        self.bio_info = tk.Label(barre, text="", bg=COULEURS["fond"], fg=COULEURS["doux"], font=("Courier New", 9), anchor="w")
+        self.bio_info.pack(side="left", padx=(6, 0))
+        self._libelle(cadre, "NARRATIF VRAI (source : journaux loi 9)", COULEURS["accent"], True, 9).pack(anchor="w")
+        cadre_zone, self.bio_zone = self._zone_defilante(cadre, hauteur=11, largeur=110)
+        cadre_zone.pack(fill="both", expand=True, pady=(2, 4))
+        self._libelle(cadre, "SOURCES HASHÉES CLIQUABLES (sélectionne une ligne pour voir le hash complet)", COULEURS["accent"], True, 9).pack(anchor="w")
+        cols = [("session", "Session"), ("fichier", "Fichier"), ("lignes", "Lignes"), ("sha256", "sha256"), ("present", "Présent")]
+        cadre_tree, self.bio_tree = self._arbre(cadre, cols, hauteur=3, largeurs={"session": 70, "fichier": 300, "lignes": 60, "sha256": 520, "present": 70})
+        cadre_tree.pack(fill="x", pady=(2, 2))
+        self.bio_tree.bind("<<TreeviewSelect>>", self._selection_biographie)
+        self.bio_source_detail = tk.Label(cadre, text="", bg=COULEURS["panneau"], fg=COULEURS["accent"], font=("Courier New", 9), anchor="w", justify="left", wraplength=1280, padx=6, pady=4)
+        self.bio_source_detail.pack(fill="x", pady=(2, 0))
+
+    def _rafraichir_biographie(self):
+        bio = BIO.charger_biographie()
+        if not bio:
+            self._remplir_zone(self.bio_zone, "Biographie absente : lance s64_biographie.py --construire.")
+            self.bio_tree.delete(*self.bio_tree.get_children())
+            return
+        ver = BIO.verifier_sources(bio)
+        self.bio_info.configure(text=f"{bio.get('n_chapitres')} chapitres · sources vérifiées : {'OK' if ver.get('ok') else 'SIGNALÉES'} · sha256 bio {str(CONS.C.sha256_file(BIO.BIO_PATH) or '')[:16]}…")
+        self.bio_tree.delete(*self.bio_tree.get_children())
+        sources = bio.get("sources") or []
+        for s in sources:
+            sess = str(s.get("session") or "")
+            self.bio_tree.insert("", "end", iid=sess, values=(sess, s.get("fichier"), s.get("n_lignes"), s.get("sha256"), "oui" if s.get("present") else "non"))
+        texte = bio.get("raconte_naissance") or ""
+        self._remplir_zone(self.bio_zone, texte.rstrip())
+        if sources:
+            self.bio_tree.selection_set(str(sources[0].get("session")))
+            self._selection_biographie()
+
+    def _selection_biographie(self, _event=None):
+        sel = self.bio_tree.selection()
+        if not sel:
+            return
+        bio = BIO.charger_biographie()
+        ver = BIO.verifier_sources(bio)
+        for s in bio.get("sources") or []:
+            if str(s.get("session")) == str(sel[0]):
+                etat = "vérifiée OK" if ver.get("ok") else "SIGNALÉE : source modifiée depuis l'écriture"
+                self.bio_source_detail.configure(
+                    text=f"Source {s.get('session')} — {s.get('fichier')} · {s.get('n_lignes')} lignes · sha256 {s.get('sha256')} · présente : {s.get('present')} · {etat}"
+                )
+                return
+
+    def _ui_bio_verifier(self):
+        bio = BIO.charger_biographie()
+        ver = BIO.verifier_sources(bio)
+        self.statut("sources de la biographie vérifiées : " + ("OK" if ver.get("ok") else "MODIFIÉES — la biographie le signale"), bool(ver.get("ok")))
+        self._rafraichir_biographie()
 
     # DIALOGUE ---------------------------------------------------------------
 
     def _construire_dialogue(self, cadre):
         tk = self.tk
         self._libelle(cadre, self.TITRES["dialogue"], COULEURS["titre"], True, 13).pack(anchor="w", pady=(2, 4))
-        self._libelle(
+        tk.Label(
             cadre,
-            "La réponse est stockée ORIGINALE dans la mémoire (data/lab/s64/memoire.jsonl) puis filtrée à l'affichage seulement. La citation exacte rend le mot entier entre guillemets. La voix ne filtre jamais.",
-            COULEURS["doux"], False, 9,
+            text="La réponse est stockée ORIGINALE dans la mémoire (data/lab/s64/memoire.jsonl) puis filtrée à l'affichage seulement. La citation exacte rend le mot entier entre guillemets. La voix ne filtre jamais.",
+            bg=COULEURS["fond"], fg=COULEURS["doux"], font=("Courier New", 9), anchor="w", justify="left", wraplength=1260,
         ).pack(anchor="w", pady=(0, 4))
         ligne = tk.Frame(cadre, bg=COULEURS["fond"])
         ligne.pack(fill="x", pady=(0, 3))
         tk.Label(ligne, text="QUESTION ", bg=COULEURS["fond"], fg=COULEURS["doux"], font=("Courier New", 9, "bold")).pack(side="left")
-        self.dlg_question = self._champ(ligne, largeur=48)
+        self.dlg_question = self._champ(ligne, largeur=34)
         self.dlg_question.insert(0, "Qui es-tu ?")
         self.dlg_question.pack(side="left", fill="x", expand=True)
         self._bouton(ligne, "répondre (filtré, mémoire original)", self._ui_dlg_repondre).pack(side="left", padx=(6, 0))
         surface = tk.Frame(cadre, bg=COULEURS["fond"])
         surface.pack(fill="x", pady=(0, 3))
         tk.Label(surface, text="SURFACE (test du filtre) ", bg=COULEURS["fond"], fg=COULEURS["doux"], font=("Courier New", 9, "bold")).pack(side="left")
-        self.dlg_surface = self._champ(surface, largeur=40)
+        self.dlg_surface = self._champ(surface, largeur=28)
         self.dlg_surface.insert(0, "putain de sortie")
         self.dlg_surface.pack(side="left", fill="x", expand=True)
         self.dlg_brut = tk.BooleanVar(value=False)
@@ -2147,7 +2277,7 @@ class ApplicationPC:
 
         self._libelle(cadre, "FAITS CONFIRMÉS / CHAMPS DE LA FICHE", COULEURS["accent"], True, 10).pack(anchor="w")
         cols = [("cle", "Champ"), ("question", "Question"), ("valeur", "Valeur"), ("statut", "Statut"), ("source", "Source")]
-        cadre_arbre, self.con_tree = self._arbre(cadre, cols, hauteur=8, largeurs={"cle": 130, "question": 250, "valeur": 210, "statut": 110, "source": 250})
+        cadre_arbre, self.con_tree = self._arbre(cadre, cols, hauteur=6, largeurs={"cle": 110, "question": 220, "valeur": 190, "statut": 95, "source": 210})
         cadre_arbre.pack(fill="x", pady=(2, 4))
         self.con_tree.bind("<<TreeviewSelect>>", self._selection_constructeur)
 
@@ -2173,11 +2303,11 @@ class ApplicationPC:
 
         self._libelle(cadre, "HYPOTHÈSES EN COURS — marquées HYPOTHÈSE jusqu'à confirmation de l'opérateur", COULEURS["accent"], True, 10).pack(anchor="w")
         cols_h = [("id", "Id"), ("champ", "Champ"), ("valeur", "Valeur"), ("observation", "Observation"), ("statut", "Statut")]
-        cadre_h, self.con_hyp_tree = self._arbre(cadre, cols_h, hauteur=3, largeurs={"id": 80, "champ": 130, "valeur": 250, "observation": 360, "statut": 100})
+        cadre_h, self.con_hyp_tree = self._arbre(cadre, cols_h, hauteur=2, largeurs={"id": 70, "champ": 110, "valeur": 200, "observation": 300, "statut": 90})
         cadre_h.pack(fill="x", pady=(2, 4))
 
         self._libelle(cadre, "FICHE COMPLÈTE (SCELLÉE, 100 % LOCALE, JAMAIS EXPORTABLE PAR L'API)", COULEURS["accent"], True, 10).pack(anchor="w")
-        cadre_detail, self.con_detail = self._zone_defilante(cadre, hauteur=7, largeur=90)
+        cadre_detail, self.con_detail = self._zone_defilante(cadre, hauteur=5, largeur=90)
         cadre_detail.pack(fill="both", expand=True, pady=(2, 0))
 
     def _rafraichir_constructeur(self):

@@ -1,11 +1,56 @@
 {
  "schema": "numenia.s66.chimie.etat_actif/1",
  "session": "S66",
- "date": "2026-12-25T15:29:49+00:00",
+ "date": "2026-12-25T15:40:38+00:00",
  "actifs": [
   "calme"
  ],
- "historique": [],
+ "historique": [
+  {
+   "seq": 1,
+   "date": "2026-12-25T15:38:59+00:00",
+   "avant": [
+    "calme"
+   ],
+   "apres": [
+    "urgence"
+   ],
+   "source": "app"
+  },
+  {
+   "seq": 2,
+   "date": "2026-12-25T15:39:09+00:00",
+   "avant": [
+    "urgence"
+   ],
+   "apres": [
+    "calme"
+   ],
+   "source": "operateur"
+  },
+  {
+   "seq": 3,
+   "date": "2026-12-25T15:40:37+00:00",
+   "avant": [
+    "calme"
+   ],
+   "apres": [
+    "urgence"
+   ],
+   "source": "app"
+  },
+  {
+   "seq": 4,
+   "date": "2026-12-25T15:40:38+00:00",
+   "avant": [
+    "urgence"
+   ],
+   "apres": [
+    "calme"
+   ],
+   "source": "s66_p4_reset"
+  }
+ ],
  "regle_composition": {
   "schema": "numenia.s66.chimie.composition/1",
   "loi": "somme pondérée égale : chaque profil actif pèse 1/n sur chaque axe et sur l'énergie ; les effets de voix des composantes s'ajoutent ; la longueur suit la contrainte la plus courte si urgence ou fatigue est active",
@@ -19,7 +64,7 @@
  },
  "loi9": {
   "code": 20,
-  "label": "etat actif initial",
+  "label": "profil chimique actif bascule par l'operateur",
   "origine": "S66"
  }
 }

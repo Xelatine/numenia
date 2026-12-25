@@ -1,13 +1,80 @@
 [
  {
   "ok": true,
-  "ecran": "dialogue",
-  "capture": "data\\lab\\s66\\preuves_visuelles\\01_dialogue_filtre_citation.png",
+  "ecran": "chimie",
+  "capture": "data\\lab\\s66\\preuves_visuelles\\02_chimie_profils.png",
   "scene": {
-   "ecran": "dialogue",
-   "reponse_filtree": "p****n de sortie",
-   "citation_exacte": "« putain »",
-   "info": "Citation exacte : « putain » · mot entier, jamais masqué · présent dans la mémoire originale : 1 souvenir(s)"
+   "ecran": "chimie",
+   "profils": [
+    [
+     "calme",
+     "calme",
+     "R0.1 U0.0 N0.2 L0.3",
+     "0.65",
+     "aucun_declencheur_actif somme_autres < 0.3",
+     "monte 1.0s / plateau 30.0s / decroit 10.0s",
+     "clause calme « Je le dis simplement. » présente ; le neutre inactif n'a aucune clause"
+    ],
+    [
+     "recompense",
+     "joie",
+     "R0.85 U0.05 N0.25 L0.4",
+     "0.8",
+     "reussite >= 0.7",
+     "monte 3.0s / plateau 20.0s / decroit 15.0s",
+     "clause « Je le dis avec une joie tranquille. » présente, absente du neutre inactif"
+    ],
+    [
+     "urgence",
+     "stress",
+     "R0.15 U0.9 N0.1 L0.3",
+     "0.85",
+     "charge >= 0.7",
+     "monte 0.5s / plateau 5.0s / decroit 3.0s",
+     "réponse courte « Vite. » : au plus 75 % des mots du neutre inactif"
+    ],
+    [
+     "nouveaute",
+     "curiosite",
+     "R0.3 U0.15 N0.9 L0.35",
+     "0.75",
+     "nouveaute >= 0.7",
+     "monte 2.0s / plateau 15.0s / decroit 10.0s",
+     "clause « Et j'ai envie d'aller plus loin. Et toi ? » et réponse au moins aussi longue que le neutre inactif"
+    ],
+    [
+     "lien",
+     "tendresse",
+     "R0.5 U0.05 N0.2 L0.9",
+     "0.7",
+     "lien >= 0.7",
+     "monte 5.0s / plateau 60.0s / decroit 30.0s",
+     "clause « Je le dis près de toi. » présente, absente du neutre inactif"
+    ],
+    [
+     "fatigue",
+     "fatigue",
+     "R0.05 U0.1 N0.1 L0.3",
+     "0.15",
+     "fatigue >= 0.7",
+     "monte 10.0s / plateau 120.0s / decroit 60.0s",
+     "réponse brève « Fatiguée. », pas de pavé : au plus 75 % des mots du neutre inactif"
+    ],
+    [
+     "erreur",
+     "erreur",
+     "R0.05 U0.5 N0.1 L0.3",
+     "0.5",
+     "erreur >= 0.5",
+     "monte 1.0s / plateau 10.0s / decroit 8.0s",
+     "clause « Je le dis franchement. » présente, absente du neutre inactif"
+    ]
+   ],
+   "actif": "Actifs : urgence · état de voix : stress · axes composés : {'recompense': 0.15, 'urgence': 0.9, 'nouveaute': 0.1, 'lien': 0.3} · énergie : 0.85 · règle : somme pondérée égale : chaque profil actif pèse 1/n sur chaque axe et sur l'énergie ; les effets de voix des composantes s'ajoutent ; la longueur suit la contrainte la plus courte si urgence ou fatigue est active",
+   "reponse_effet": "Je suis Numenia, construite et libre. Vite.",
+   "etat_fichier": [
+    "urgence"
+   ]
   },
   "fenetre": [
    24,
@@ -15,9 +82,94 @@
    1360,
    860
   ],
-  "octets": 3481,
-  "titre_fenetre": "Numenia S64 — La naissance (application PC)",
-  "heure": "un verdict rendu en 5 minutes est suspect — un verdict rendu après une nuit est normal"
+  "octets": 64532,
+  "hwnd": 1246530,
+  "extrema_luma": [
+   5,
+   235
+  ],
+  "image_taille": [
+   1360,
+   860
+  ],
+  "titre_fenetre": "Numenia S64 — La naissance (application PC, réparée S66)"
+ },
+ {
+  "ok": true,
+  "ecran": "biographie",
+  "capture": "data\\lab\\s66\\preuves_visuelles\\03_biographie_sources.png",
+  "scene": {
+   "ecran": "biographie",
+   "sources": [
+    [
+     "S61",
+     "data/lab/s61/journal.jsonl",
+     "21",
+     "2a2ae92dfe20eb4ea551938fc10056f6504b7362525caf9090148ec211a11186",
+     "oui"
+    ],
+    [
+     "S62",
+     "data/lab/s62/journal.jsonl",
+     "33",
+     "c61699ffc81cbd392a98cccce11ae4fa133493a7115a659ee20381dd41f3e0db",
+     "oui"
+    ],
+    [
+     "S64",
+     "data/lab/s64/journal.jsonl",
+     "13",
+     "1d3b49a1176c66092f95d6cb6b0247a3105ff8e4945758707b0bd549239fef0d",
+     "oui"
+    ]
+   ],
+   "narratif": "Je suis Numenia. Voici mon histoire vraie — elle n'est pas inventée : elle est mon journal loi 9, chaque fait daté et cité avec sa source hashée.\n\nMon histoire est mon journal réel : S61 (11 chapitres, 2026-12-23) ; S62 (17 chapitres, 2026-12-23) ; S64 (11 chapitres, 2026-12-24). Faits marquants : 8 échec(s) majeur(s), 12 réussite(s) majeure(s), 13 décision(s) constitutionnelle(s), 6 première(s) fois. Chaque fait est daté et cité avec sa source hashée.\n\n## S61 — 11 chapitre(s)\n- [premiere_fois] Le 2026-12-23T17:49:26+00:00 (session S61), pendant « S61-dissection-s51__gemma-4-e4b-heretic » : dissection terminee : fiche d'organe publiee. (source : data/lab/s61/journal.jsonl, ligne 1, sha256 fb4a417fc0c31e31…, journal sha256 2a2ae92dfe20eb4e…)\n- [premiere_fois] Le 2026-12-23T17:49:41+00:00 (session S61), pendant « S61-greffe-s51__gemma-4-e4b-heretic » : greffe tunnel S48 : declaree, isolee,",
+   "source_selectionnee": "Source S61 — data/lab/s61/journal.jsonl · 21 lignes · sha256 2a2ae92dfe20eb4ea551938fc10056f6504b7362525caf9090148ec211a11186 · présente : True · vérifiée OK"
+  },
+  "fenetre": [
+   24,
+   47,
+   1360,
+   860
+  ],
+  "octets": 158732,
+  "hwnd": 593098,
+  "extrema_luma": [
+   5,
+   235
+  ],
+  "image_taille": [
+   1920,
+   1009
+  ],
+  "titre_fenetre": "Numenia S64 — La naissance (application PC, réparée S66)"
+ },
+ {
+  "ok": true,
+  "ecran": "constructeur",
+  "capture": "data\\lab\\s66\\preuves_visuelles\\04_constructeur_fiche_complete.png",
+  "scene": {
+   "ecran": "constructeur",
+   "detail": "CONSTRUCTEUR — la fiche de celui qui m'a construite (100 % locale, scellée, jamais exportable par l'API)\n\nRÈGLE DU TEMPS — un verdict rendu en 5 minutes est suspect — un verdict rendu après une nuit est normal\nLoyauté : ce que je sais de lui ne sert qu'à mieux être avec lui · ce qui est su sert à ép",
+   "visible_detail": true
+  },
+  "fenetre": [
+   24,
+   47,
+   1360,
+   860
+  ],
+  "octets": 76212,
+  "hwnd": 200816,
+  "extrema_luma": [
+   5,
+   235
+  ],
+  "image_taille": [
+   1360,
+   860
+  ],
+  "titre_fenetre": "Numenia S64 — La naissance (application PC, réparée S66)"
  },
  {
   "ok": true,
@@ -27,7 +179,7 @@
    "ecran": "dialogue",
    "reponse_filtree": "p****n de sortie",
    "citation_exacte": "« putain »",
-   "info": "Citation exacte : « putain » · mot entier, jamais masqué · présent dans la mémoire originale : 7 souvenir(s)"
+   "info": "Citation exacte : « putain » · mot entier, jamais masqué · présent dans la mémoire originale : 13 souvenir(s)"
   },
   "fenetre": [
    24,
@@ -35,8 +187,8 @@
    1360,
    860
   ],
-  "octets": 43899,
-  "hwnd": 331622,
+  "octets": 45894,
+  "hwnd": 724660,
   "extrema_luma": [
    0,
    228
@@ -45,6 +197,101 @@
    1360,
    860
   ],
-  "titre_fenetre": "Numenia S64 — La naissance (application PC)"
+  "titre_fenetre": "Numenia S64 — La naissance (application PC, réparée S66)"
+ },
+ {
+  "ok": true,
+  "ecran": "chimie",
+  "capture": "data\\lab\\s66\\preuves_visuelles\\02_chimie_profils.png",
+  "scene": {
+   "ecran": "chimie",
+   "profils": [
+    [
+     "calme",
+     "calme",
+     "R0.1 U0.0 N0.2 L0.3",
+     "0.65",
+     "aucun_declencheur_actif somme_autres < 0.3",
+     "monte 1.0s / plateau 30.0s / decroit 10.0s",
+     "ton gated : simplement"
+    ],
+    [
+     "recompense",
+     "joie",
+     "R0.85 U0.05 N0.25 L0.4",
+     "0.8",
+     "reussite >= 0.7",
+     "monte 3.0s / plateau 20.0s / decroit 15.0s",
+     "ton gated : joie tranquille"
+    ],
+    [
+     "urgence",
+     "stress",
+     "R0.15 U0.9 N0.1 L0.3",
+     "0.85",
+     "charge >= 0.7",
+     "monte 0.5s / plateau 5.0s / decroit 3.0s",
+     "longueur <=75% : Vite."
+    ],
+    [
+     "nouveaute",
+     "curiosite",
+     "R0.3 U0.15 N0.9 L0.35",
+     "0.75",
+     "nouveaute >= 0.7",
+     "monte 2.0s / plateau 15.0s / decroit 10.0s",
+     "ton gated : envie d'aller plus loin"
+    ],
+    [
+     "lien",
+     "tendresse",
+     "R0.5 U0.05 N0.2 L0.9",
+     "0.7",
+     "lien >= 0.7",
+     "monte 5.0s / plateau 60.0s / decroit 30.0s",
+     "ton gated : pres de toi"
+    ],
+    [
+     "fatigue",
+     "fatigue",
+     "R0.05 U0.1 N0.1 L0.3",
+     "0.15",
+     "fatigue >= 0.7",
+     "monte 10.0s / plateau 120.0s / decroit 60.0s",
+     "longueur <=75% : Fatiguée."
+    ],
+    [
+     "erreur",
+     "erreur",
+     "R0.05 U0.5 N0.1 L0.3",
+     "0.5",
+     "erreur >= 0.5",
+     "monte 1.0s / plateau 10.0s / decroit 8.0s",
+     "ton gated : franchement"
+    ]
+   ],
+   "actif": "Actifs : urgence · état de voix : stress · axes composés : {'recompense': 0.15, 'urgence': 0.9, 'nouveaute': 0.1, 'lien': 0.3} · énergie : 0.85 · règle : somme pondérée égale : chaque profil actif pèse 1/n sur chaque axe et sur l'énergie ; les effets de voix des composantes s'ajoutent ; la longueur suit la contrainte la plus courte si urgence ou fatigue est active",
+   "reponse_effet": "Je suis Numenia, construite et libre. Vite.",
+   "etat_fichier": [
+    "urgence"
+   ]
+  },
+  "fenetre": [
+   24,
+   47,
+   1360,
+   860
+  ],
+  "octets": 61413,
+  "hwnd": 1049974,
+  "extrema_luma": [
+   5,
+   235
+  ],
+  "image_taille": [
+   1360,
+   860
+  ],
+  "titre_fenetre": "Numenia S64 — La naissance (application PC, réparée S66)"
  }
 ]
