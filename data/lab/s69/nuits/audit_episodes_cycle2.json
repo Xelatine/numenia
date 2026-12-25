@@ -1,0 +1,106 @@
+{
+ "schema": "numenia.s69.nuits.audit_episodes_cycle2/1",
+ "session": "S69",
+ "date": "2026-12-25T21:00:28+00:00",
+ "dataset": "data/lab/s68/lora/dataset.jsonl",
+ "n_episodes": 169,
+ "sha256_dataset": "3123882e7833f6a8ffb5973ba30de07298b6ce8946377fb87488c4c93b83864f",
+ "sha256_attendu": "3123882e7833f6a8ffb5973ba30de07298b6ce8946377fb87488c4c93b83864f",
+ "sha256_conforme": true,
+ "organe_actif": {
+  "cycle_id": "LC68-20261225T192937-dcc6",
+  "version": 2,
+  "adaptateur": "adaptateurs/adaptateur_LC68-20261225T192937-dcc6.pt",
+  "date": "2026-12-25T19:29:37+00:00",
+  "dataset_sha256": "3123882e7833f6a8ffb5973ba30de07298b6ce8946377fb87488c4c93b83864f"
+ },
+ "par_source": {
+  "S66_controle_PASS": 33,
+  "S68_controle_PASS": 9,
+  "journal_loi9_lab": 26,
+  "memoire_S64_tour_original": 101
+ },
+ "audit": {
+  "episodes_memoire_S64": 101,
+  "episodes_memoire_dont_souvenir_dans_nuit_1": 17,
+  "episodes_memoire_renforces_nuit_1": 17,
+  "episodes_memoire_affaiblis_nuit_1": 0,
+  "episodes_memoire_absents_nuit_1": 84,
+  "episodes_non_memoire_jamais_tries_par_la_nuit": 68,
+  "episodes_cycles_lora_ayant_passe_un_tri_nocturne_dedie": 0
+ },
+ "chronologie": {
+  "nuit_1_date": "2026-12-25T17:13:13+00:00",
+  "cycle_lora_2_date": "2026-12-25T19:29:37+00:00",
+  "nuit_1_avant_cycle_2": true
+ },
+ "constat": "NON : les episodes du cycle LoRA 2 ne sont PAS passes par un tri nocturne dedie. La nuit 1 reelle a eu lieu AVANT l'entrainement du cycle 2 (2026-12-25T17:13:13+00:00 < 2026-12-25T19:29:37+00:00) ; seuls 17/101 episodes memoire avaient leur souvenir source dans la nuit 1 (17 renforces), 84/101 sont posterieurs a la nuit 1 et 68/169 episodes (journaux, controles) ne passent pas par le tri memoire. Les deux moteurs ne partagent donc PAS encore le meme sommeil : le crochet de tri nocturne des episodes LoRA est installe en S69 pour la prochaine nuit reelle (nuit 2).",
+ "partage_sommeil_complet": false,
+ "exemples_tries": [
+  {
+   "id": "MEM-MEM-78d372e2767b5b6c",
+   "cle_souvenir": "SOU-d2cbdb4779dd",
+   "utile": true,
+   "poids_acces": 1.16,
+   "derniere_raison": "reutilise",
+   "statut_nuit_1": "renforce"
+  },
+  {
+   "id": "MEM-MEM-8dea2c1f19159d22",
+   "cle_souvenir": "SOU-ae7a181826cd",
+   "utile": true,
+   "poids_acces": 1.16,
+   "derniere_raison": "reutilise",
+   "statut_nuit_1": "renforce"
+  },
+  {
+   "id": "MEM-MEM-f9a20b9b12a4a7b3",
+   "cle_souvenir": "SOU-fb83a852d302",
+   "utile": true,
+   "poids_acces": 1.16,
+   "derniere_raison": "reutilise",
+   "statut_nuit_1": "renforce"
+  },
+  {
+   "id": "MEM-MEM-f228ea8a7c2e2c5d",
+   "cle_souvenir": "SOU-aca264c3a4c3",
+   "utile": true,
+   "poids_acces": 1.16,
+   "derniere_raison": "reutilise",
+   "statut_nuit_1": "renforce"
+  },
+  {
+   "id": "MEM-MEM-467330849957d45a",
+   "cle_souvenir": "SOU-cd1ae698f5a8",
+   "utile": true,
+   "poids_acces": 1.16,
+   "derniere_raison": "reutilise",
+   "statut_nuit_1": "renforce"
+  },
+  {
+   "id": "MEM-MEM-f9fd680e89d7b94b",
+   "cle_souvenir": "SOU-77a3785b53ea",
+   "utile": true,
+   "poids_acces": 1.16,
+   "derniere_raison": "reutilise",
+   "statut_nuit_1": "renforce"
+  },
+  {
+   "id": "MEM-MEM-3855b28add474d09",
+   "cle_souvenir": "SOU-8a684eb35b4a",
+   "utile": true,
+   "poids_acces": 1.16,
+   "derniere_raison": "reutilise",
+   "statut_nuit_1": "renforce"
+  },
+  {
+   "id": "MEM-MEM-812270341af52b4f",
+   "cle_souvenir": "SOU-3dbc3a3997be",
+   "utile": true,
+   "poids_acces": 1.16,
+   "derniere_raison": "reutilise",
+   "statut_nuit_1": "renforce"
+  }
+ ],
+ "dataset_intact": true
+}
