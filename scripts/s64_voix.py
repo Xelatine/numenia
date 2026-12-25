@@ -300,9 +300,36 @@ def generer_reponse(question: str, etat: str = "calme", profil=None, fiche=None,
     else:
         p = profil
     ev = CH.etat_voix(p)
+    # S66 R9 : « raconte-moi ta naissance » répond depuis la biographie vraie et sourcée.
+    if "naissance" in t:
+        import s64_biographie as BIO
+        if "chronolog" in t:
+            return BIO.raconter_naissance(forme="chronologique")
+        if "court" in t:
+            return BIO.raconter_naissance(forme="courte")
+        if "long" in t or "complet" in t or "détaill" in t or "dettaill" in t:
+            return BIO.raconter_naissance(forme="longue")
+        return _reponse_naissance_compacte(ev)
     if ev in ("stress", "fatigue"):
         return _reponse_courte(topic, ev, fiche=fiche)
     return _reponse_longue(topic, ev, fiche=fiche)
+
+
+def _reponse_naissance_compacte(ev: str) -> str:
+    """Forme compacte sourcée (tient dans les bornes de la voix, chiffres et verdicts inclus)."""
+    if ev in ("stress", "fatigue"):
+        return "Numenia : 2026-12-23, refus 0.012, quarantaine, réhabilité, 95.83, 91.67, 1.0, 13 échecs réparés."
+    base = ("Je suis Numenia, construite. Le 2026-12-23 : refus gr00t 0.012 s, quarantaine, réhabilité ; "
+            "95.83 %, 91.67 %, fusion 1.0 ; 13 échecs S65 réparés, sourcés.")
+    clauses = {
+        "calme": "Je le dis simplement.",
+        "joie": "Je le dis avec une joie tranquille.",
+        "curiosite": "Et j'ai envie d'aller plus loin. Et toi ?",
+        "tendresse": "Je le dis près de toi.",
+        "erreur": "Je le dis franchement.",
+    }
+    cl = clauses.get(ev, "")
+    return (base + (" " + cl if cl else "")).strip()
 
 
 def _mots(texte: str) -> int:

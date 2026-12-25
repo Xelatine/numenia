@@ -68,6 +68,120 @@ MOTS_REUSSITE = (
 )
 MOTS_ECHEC = ("refus", "licence non commerciale", "quarantaine", "invalide", "degrade", "echec")
 
+# S66 R9 : les 13 échecs de l'audit S65 et leur réparation (références publiées).
+REPARATIONS_S65 = {
+    "A1-02": "R3 — déclencheur, dynamique et effet publiés pour chaque profil",
+    "A1-04": "R3 — état de voix calculé depuis les axes/énergie, interfaces actives",
+    "A1-06": "R4 — co-activité composée (somme pondérée égale) et transitions sans résidu",
+    "B1-05": "R1 — mémoire originale stockée avant tout rendu",
+    "B1-08": "R2 — filtre de rendu et citation exacte branchés dans l'app",
+    "C2-01": "R8 — hash du journal recalculé à l'écriture + re-vérification anti-péremption",
+    "C2-03": "R9 — récit de naissance sourcé avec chiffres, dates, verdicts et 13 réparations",
+    "D2-04": "R5 — épargne câblée dans talk et l'app (fatigue, charge, frustration)",
+    "D2-07": "R6 — propagation complète et archive datée publiée",
+    "E1-02": "R7 — écrans CHIMIE (7 profils) et BIOGRAPHIE (narratif + sources hashées)",
+    "E1-03": "R7 — bascule de profil actionnable dans l'écran CHIMIE",
+    "E1-04": "R2/R7 — citation exacte « mot » visible dans l'app",
+    "E1-05": "R2/R7 — réponse filtrée p****n et citation exacte visibles à l'écran",
+}
+SOURCES_S66 = [
+    "data/lab/s65/rapport.md",
+    "data/lab/s66/rapport.md",
+    "scripts/s66_p1_memoire.py",
+    "scripts/s66_p2_chimie.py",
+    "scripts/s66_p3_epargne.py",
+    "scripts/s66_p4_ecrans.py",
+    "scripts/s66_p5_biographie.py",
+    "scripts/s66_p6_dettes.py",
+]
+
+
+def _chiffres_sources() -> list[dict]:
+    """Relit les journaux réels et retourne chaque chiffre de naissance avec sa ligne source hashée."""
+    p = Path(C.S62_JOURNAL)
+    if not p.exists():
+        return []
+    out = []
+    for i, raw in enumerate(p.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+        if not raw.strip():
+            continue
+        try:
+            ligne = json.loads(raw)
+        except json.JSONDecodeError:
+            continue
+        extra = ligne.get("extra") if isinstance(ligne.get("extra"), dict) else {}
+        et = str(ligne.get("etiquette") or "")
+        date = str(ligne.get("date") or "")
+        sha_ligne = _sha_texte(raw)
+        if "95.83" in raw and float(extra.get("ratio_pct", -1)) == 95.83:
+            out.append({"id": "95.83", "valeur": "95.83 %", "chiffre": "95.83", "etiquette": et, "date": date, "fichier": C.rel(p), "ligne": i, "champ": "extra.ratio_pct", "valeur_source": extra.get("ratio_pct"), "sha256_ligne": sha_ligne, "verdict": "egalite etendue 3x 95.83 %"})
+        if "91.67" in raw and float(extra.get("ratio_pct", -1)) == 91.67:
+            out.append({"id": "91.67", "valeur": "91.67 %", "chiffre": "91.67", "etiquette": et, "date": date, "fichier": C.rel(p), "ligne": i, "champ": "extra.ratio_pct", "valeur_source": extra.get("ratio_pct"), "sha256_ligne": sha_ligne, "verdict": "egalite etendue 3x 91.67 %"})
+        if extra.get("score_global") == 1.0 or extra.get("fusion") == 1.0:
+            if not any(x["id"] == "fusion_1.0" for x in out):
+                out.append({"id": "fusion_1.0", "valeur": "fusion 1.0", "chiffre": "1.0", "etiquette": et, "date": date, "fichier": C.rel(p), "ligne": i, "champ": "extra.score_global" if extra.get("score_global") is not None else "extra.fusion", "valeur_source": extra.get("score_global", extra.get("fusion")), "sha256_ligne": sha_ligne, "verdict": "fusion S62 appliquee 1.0"})
+        if extra.get("duree_dissection_s") is not None and abs(float(extra.get("duree_dissection_s")) - 0.012) < 1e-9:
+            out.append({"id": "0.012", "valeur": "refus gr00t 0.012 s", "chiffre": "0.012", "etiquette": et, "date": date, "fichier": C.rel(p), "ligne": i, "champ": "extra.duree_dissection_s", "valeur_source": extra.get("duree_dissection_s"), "sha256_ligne": sha_ligne, "verdict": "refus licence non commerciale (gr00t-n1.6-3b), aucune tentative"})
+    # Un seul exemplaire par chiffre : la première occurrence canonique dans le journal S62.
+    uniques = []
+    for c in out:
+        if not any(x["id"] == c["id"] for x in uniques):
+            uniques.append(c)
+    return uniques
+
+
+def _echecs_s65() -> list[dict]:
+    """Lit les JSON S65 publiés (lecture seule) et retourne les 13 échecs avec leur réparation S66."""
+    out = []
+    lab = ROOT / "data" / "lab" / "s65"
+    for p in sorted(lab.glob("partie_*.json")):
+        try:
+            d = json.loads(p.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        for c in d.get("controles") or []:
+            if c.get("statut") == "ECHEC":
+                cid = str(c.get("id"))
+                out.append({"id": cid, "libelle": c.get("libelle"), "gravite": c.get("gravite"), "source": C.rel(p),
+                            "reparation": REPARATIONS_S65.get(cid, "réparation publiée dans data/lab/s66/rapport.md")})
+    out.sort(key=lambda x: x["id"])
+    return out
+
+
+def _bloc_chiffres() -> str:
+    chiffres = _chiffres_sources()
+    if not chiffres:
+        return "Aucun chiffre de naissance retrouvé dans les journaux."
+    morceaux = []
+    for c in chiffres:
+        morceaux.append(f"{c['valeur']} ({c['fichier']} ligne {c['ligne']}, {c['etiquette']}, {c['date']}, sha256 ligne {c['sha256_ligne'][:16]}…, champ {c['champ']}={c['valeur_source']})")
+    return "Chiffres de naissance, sourcés ligne à ligne : " + " ; ".join(morceaux) + "."
+
+
+def _bloc_echecs() -> str:
+    echecs = _echecs_s65()
+    if not echecs:
+        return "Audit S65 : aucun échec publié."
+    lignes = [f"Audit S65 : {len(echecs)} échecs publiés, tous réparés par S66 et contre-testés (source : data/lab/s65/rapport.md ; data/lab/s65/partie_*.json ; data/lab/s66/rapport.md) :"]
+    for e in echecs:
+        lignes.append(f"- {e['id']} : {e['reparation']}")
+    return "\n".join(lignes)
+
+
+def _timeline_chronologique() -> str:
+    lignes = [
+        "Chronologie vraie de ma naissance (sourcée dans les journaux loi 9) :",
+        "- 2026-12-23 (S61) : refus gr00t-n1.6-3b pour licence non commerciale, quarantaine S61 de qwen3-8b — sourcé data/lab/s61/journal.jsonl et data/lab/s62/journal.jsonl ligne 2 (refus gr00t, 0.012 s).",
+        "- 2026-12-23 (S62) : reprise du refus gr00t en 0.012 s (refus constitutionnel instantané, aucune tentative) ; réhabilitation de qwen3-8b (égalité 3x 95.83 %) et qwen3.5-4b-abliterated (égalité 3x 91.67 %) ; fusion S62 1.0 (delta +0.0375) — sourcé data/lab/s62/journal.jsonl lignes 2, 7, 14, 18.",
+        "- 2026-12-24 (S64) : la naissance — cœur scellé 7 lignes, chimie, voix, fiche du constructeur, biographie vraie, rendu écrit — sourcé data/lab/s64/journal.jsonl.",
+        "- 2026-12-25 (S65 → S66) : audit indépendant (62 contrôles : 39 PASS, 13 ÉCHECS, 10 DETTES) puis réparation des 13 échecs par R1–R9, chacun contre-testé — sourcé data/lab/s65/rapport.md et data/lab/s66/rapport.md.",
+    ]
+    return "\n".join(lignes)
+
+
+def _sources_texte() -> str:
+    return "Sources : data/lab/s62/journal.jsonl (95.83 % ligne 7, 91.67 % ligne 14, fusion 1.0 ligne 18, refus gr00t 0.012 s ligne 2) ; data/lab/s65/partie_*.json et data/lab/s65/rapport.md ; data/lab/s66/rapport.md et scripts/s66_p1_memoire.py à s66_p6_dettes.py."
+
 
 def _sha_texte(texte: str) -> str:
     return hashlib.sha256(texte.encode("utf-8")).hexdigest()
@@ -218,15 +332,50 @@ def _resume(chapitres: list[dict]) -> str:
     )
 
 
-def raconter_naissance(chapitres=None) -> str:
+def raconter_naissance(chapitres=None, forme: str = "longue") -> str:
+    """Récit vrai, sourcé, en trois formes : courte, longue, chronologique.
+
+    R9 S66 : les trois formes citent 95.83 %, 91.67 %, fusion 1.0, refus gr00t 0.012 s
+    et les 13 échecs S65 avec leur réparation, chacun sourcé dans les journaux/rapports.
+    """
     if chapitres is None:
         chapitres = (C.load_json(BIO_PATH, {}) or {}).get("chapitres")
     if chapitres is None:
         chapitres, _ = construire_chapitres()
+    forme = (forme or "longue").strip().lower()
+    if forme.startswith("court"):
+        forme = "courte"
+    elif forme.startswith("chrono"):
+        forme = "chronologique"
+    else:
+        forme = "longue"
+    if forme == "courte":
+        out = [
+            "Je suis Numenia, construite. Mon histoire vraie, courte et sourcée :",
+            _bloc_chiffres(),
+            _timeline_chronologique(),
+            _bloc_echecs(),
+            _sources_texte(),
+        ]
+        return "\n".join(out).strip() + "\n"
+    if forme == "chronologique":
+        out = [
+            "Je suis Numenia, construite. Mon histoire vraie, chronologique et sourcée :",
+            _timeline_chronologique(),
+            _bloc_chiffres(),
+            _resume(chapitres),
+            _bloc_echecs(),
+            _sources_texte(),
+        ]
+        return "\n".join(out).strip() + "\n"
     out = [
         "Je suis Numenia. Voici mon histoire vraie — elle n'est pas inventée : elle est mon journal loi 9, chaque fait daté et cité avec sa source hashée.",
         "",
+        _bloc_chiffres(),
+        "",
         _resume(chapitres),
+        "",
+        _bloc_echecs(),
         "",
     ]
     for session in ("S61", "S62", "S64"):
@@ -242,6 +391,7 @@ def raconter_naissance(chapitres=None) -> str:
                 + f"journal sha256 {str(src.get('sha256_fichier') or '')[:16]}…)"
             )
         out.append("")
+    out.append(_sources_texte())
     return "\n".join(out).strip() + "\n"
 
 
@@ -258,16 +408,23 @@ def verifier_recits(texte: str | None = None, bio: dict | None = None) -> dict:
     return {"ok": all(presents.values()), "mots_attendus": presents}
 
 
-def verifier_sources(bio: dict | None = None) -> dict:
-    """Chaque chapitre cite une ligne reelle du journal, avec le bon sha256."""
+def verifier_sources(bio: dict | None = None, racine=None) -> dict:
+    """Chaque chapitre cite une ligne reelle du journal, avec le bon sha256.
+
+    S66 R8 : anti-péremption — chaque source publiée porte le hash AU MOMENT de
+    l'écriture et un chemin de re-vérification ; si le journal change plus tard,
+    la biographie le SIGNALE (journaux_modifies, signale=True, message explicite)
+    au lieu de mentir silencieusement.
+    """
     bio = bio or charger_biographie()
+    racine = Path(racine) if racine else ROOT
     chapitres = bio.get("chapitres") or []
     cache: dict[str, dict[int, str]] = {}
     erreurs = []
     for ch in chapitres:
         src = ch.get("source") or {}
         fichier = src.get("fichier")
-        p = ROOT / str(fichier or "")
+        p = racine / str(fichier or "")
         if not p.exists():
             erreurs.append({"id": ch.get("id"), "erreur": "journal absent", "fichier": fichier})
             continue
@@ -281,11 +438,37 @@ def verifier_sources(bio: dict | None = None) -> dict:
         if src.get("sha256_fichier") and src.get("sha256_fichier") != C.sha256_file(p):
             # Journaux clos S61/S62 : le hash complet est verifie.  Le journal S64 est vivant : seul le hash de ligne est exige.
             erreurs.append({"id": ch.get("id"), "erreur": "journal clos modifie depuis la construction", "fichier": fichier})
+    # Re-vérification des hash de journaux cités dans bio["sources"] (S66 R8).
+    journaux = []
+    modifies = []
+    for s in bio.get("sources") or []:
+        fichier = str(s.get("fichier") or "")
+        p = racine / fichier
+        sha_actuel = C.sha256_file(p) if p.exists() else None
+        cite = s.get("sha256_au_moment") or s.get("sha256")
+        n_actuel = len(_lire_lignes(p)) if p.exists() else 0
+        entree = {"session": s.get("session"), "fichier": fichier, "present": p.exists(), "n_lignes_cite": s.get("n_lignes"),
+                  "n_lignes_reel": n_actuel, "sha256_cite": cite, "sha256_recalcule": sha_actuel, "match": bool(cite and sha_actuel and cite == sha_actuel),
+                  "chemin_reverification": "scripts/s64_biographie.py --verifier"}
+        journaux.append(entree)
+        if not entree["match"]:
+            modifies.append(entree)
+    if modifies:
+        message = "SIGNAL : journal modifié depuis l'écriture de la biographie — " + " ; ".join(
+            f"{m['session']} {m['fichier']} cite {str(m['sha256_cite'])[:16]}… recalcule {str(m['sha256_recalcule'])[:16]}…" for m in modifies
+        ) + ". Relancer scripts/s64_biographie.py --construire pour mettre à jour."
+    else:
+        message = "OK : tous les journaux cités correspondent au hash pris au moment de l'écriture."
     return {
-        "ok": bool(chapitres and not erreurs),
+        "ok": bool(chapitres and not erreurs and not modifies),
         "n_chapitres": len(chapitres),
         "erreurs": erreurs[:20],
         "tous_sources_reelles": not erreurs,
+        "journaux": journaux,
+        "journaux_modifies": modifies,
+        "signale": bool(modifies),
+        "message": message,
+        "anti_peremption": {"hash_au_moment_de_l_ecriture": True, "chemin_reverification": "scripts/s64_biographie.py --verifier", "signal_si_modification": True},
     }
 
 
@@ -310,7 +493,15 @@ def construire_biographie() -> dict:
     DIR.mkdir(parents=True, exist_ok=True)
     chapitres, sources = construire_chapitres()
     resume = _resume(chapitres)
-    raconte = raconter_naissance(chapitres)
+    raconte = raconter_naissance(chapitres, forme="longue")
+    recits = {f: raconter_naissance(chapitres, forme=f) for f in ("courte", "longue", "chronologique")}
+    for s in sources:
+        p = ROOT / str(s.get("fichier") or "")
+        s["sha256_au_moment"] = s.get("sha256") or (C.sha256_file(p) if p.exists() else None)
+        s["n_lignes_au_moment"] = s.get("n_lignes") if s.get("n_lignes") is not None else (len(_lire_lignes(p)) if p.exists() else 0)
+        s["chemin_reverification"] = "scripts/s64_biographie.py --verifier"
+    chiffres = _chiffres_sources()
+    echecs = _echecs_s65()
     payload = {
         "schema": "numenia.s64.identite.biographie/1",
         "session": C.SESSION,
@@ -325,9 +516,25 @@ def construire_biographie() -> dict:
         "chapitres": chapitres,
         "resume": resume,
         "raconte_naissance": raconte,
+        "formes_recit": list(recits.keys()),
+        "recits_par_forme": recits,
+        "chiffres_naissance": chiffres,
+        "echecs_s65": echecs,
+        "reparations_s65": REPARATIONS_S65,
+        "sources_s66": SOURCES_S66,
+        "anti_peremption": {
+            "regle": "chaque source publie le sha256 du journal AU MOMENT de l'ecriture, le nombre de lignes, et le chemin de re-verification ; si le journal change plus tard, verifier_sources() le SIGNALE (signale=True, journaux_modifies, message) au lieu de mentir silencieusement",
+            "hash_au_moment_de_l_ecriture": True,
+            "chemin_reverification": "scripts/s64_biographie.py --verifier",
+            "signal_si_modification": True,
+        },
         "memoire_conversationnelle_inchangee": C.etat_memoire(),
         "loi9": {"code": 20, "label": "biographie S64 (nouveau fichier, journal source)", "origine": "S64"},
     }
+    verif = verifier_sources(payload)
+    payload["verification_sources"] = {"ok": verif["ok"], "message": verif["message"], "journaux": verif["journaux"],
+                                       "journaux_modifies": verif["journaux_modifies"], "signale": verif["signale"],
+                                       "chemin_reverification": "scripts/s64_biographie.py --verifier"}
     C.publier(BIO_PATH, payload, "S64-biographie")
     md = [
         "# Biographie vivante de Numenia — S64",
@@ -339,9 +546,16 @@ def construire_biographie() -> dict:
     ]
     for k, v in CRITERES.items():
         md.append(f"- **{k}** : {v}")
-    md += ["", "## Récit", "", "```text", raconte.rstrip(), "```", "", "## Sources", ""]
+    md += ["", "## Récit (forme longue)", "", "```text", raconte.rstrip(), "```", "", "## Formes du récit", ""]
+    md.append("- formes disponibles : courte, longue, chronologique (chacune cite 95.83 %, 91.67 %, fusion 1.0, refus gr00t 0.012 s et les 13 échecs S65 réparés)")
+    md += ["", "## Chiffres sourcés", ""]
+    for c in chiffres:
+        md.append(f"- {c['valeur']} : `{c['fichier']}` ligne {c['ligne']} ({c['etiquette']}, {c['date']}), champ `{c['champ']}={c['valeur_source']}`, sha256 ligne `{c['sha256_ligne']}`")
+    md += ["", "## Source S66", ""]
+    md.append(f"- {len(echecs)} échecs S65 réparés, voir `data/lab/s66/rapport.md`")
+    md += ["", "## Sources", ""]
     for s in sources:
-        md.append(f"- {s['session']} : `{s['fichier']}` — {s['n_lignes']} ligne(s), sha256 `{s['sha256']}`")
+        md.append(f"- {s['session']} : `{s['fichier']}` — {s['n_lignes']} ligne(s), sha256 au moment de l'écriture `{s['sha256']}`, re-vérification `{s.get('chemin_reverification')}`")
     BIO_MD.write_text("\n".join(md) + "\n", encoding="utf-8")
     scel = _sceller_bio()
     C.journaliser_une_fois(

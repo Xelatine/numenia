@@ -1,0 +1,571 @@
+{
+ "schema": "numenia.s66.reparation.partie/1",
+ "session": "S66",
+ "partie": "5",
+ "titre": "R8/R9 — biographie fiable (anti-péremption) et récit sourcé en 3 formes",
+ "date": "2026-12-25T15:47:00+00:00",
+ "methode_independante": "Recalcul indépendant des hashes et des chiffres, copies altérées, voix + CLI réels, vérificateurs S64.",
+ "ok": true,
+ "n_controles": 6,
+ "n_pass": 6,
+ "n_echec": 0,
+ "n_dette": 0,
+ "echecs": [],
+ "dettes": [],
+ "controles": [
+  {
+   "id": "R8-a",
+   "libelle": "R8 — la biographie cite le hash réel du journal S64 au moment de l'écriture, le nombre de lignes et un chemin de re-vérification",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Recalcul indépendant sha256 du journal S64 et de tous les journaux cités ; comparaison aux champs sha256/sha256_au_moment/n_lignes_au_moment/chemin_reverification ; appel de verifier_sources().",
+   "preuve": {
+    "sha256_journal_s64": "da071e20e12c49cd50d875c94911558f0ca82db6697bb68f0674439a9799845d",
+    "n_lignes_s64": 13,
+    "source_s64": {
+     "session": "S64",
+     "fichier": "data/lab/s64/journal.jsonl",
+     "present": true,
+     "n_lignes": 13,
+     "sha256": "da071e20e12c49cd50d875c94911558f0ca82db6697bb68f0674439a9799845d",
+     "sha256_au_moment": "da071e20e12c49cd50d875c94911558f0ca82db6697bb68f0674439a9799845d",
+     "n_lignes_au_moment": 13,
+     "chemin_reverification": "scripts/s64_biographie.py --verifier"
+    },
+    "sources": [
+     {
+      "session": "S61",
+      "fichier": "data/lab/s61/journal.jsonl",
+      "n_lignes": 21,
+      "sha256": "2a2ae92dfe20eb4ea551938fc10056f6504b7362525caf9090148ec211a11186",
+      "sha256_au_moment": "2a2ae92dfe20eb4ea551938fc10056f6504b7362525caf9090148ec211a11186",
+      "n_lignes_au_moment": 21,
+      "chemin_reverification": "scripts/s64_biographie.py --verifier"
+     },
+     {
+      "session": "S62",
+      "fichier": "data/lab/s62/journal.jsonl",
+      "n_lignes": 33,
+      "sha256": "c61699ffc81cbd392a98cccce11ae4fa133493a7115a659ee20381dd41f3e0db",
+      "sha256_au_moment": "c61699ffc81cbd392a98cccce11ae4fa133493a7115a659ee20381dd41f3e0db",
+      "n_lignes_au_moment": 33,
+      "chemin_reverification": "scripts/s64_biographie.py --verifier"
+     },
+     {
+      "session": "S64",
+      "fichier": "data/lab/s64/journal.jsonl",
+      "n_lignes": 13,
+      "sha256": "da071e20e12c49cd50d875c94911558f0ca82db6697bb68f0674439a9799845d",
+      "sha256_au_moment": "da071e20e12c49cd50d875c94911558f0ca82db6697bb68f0674439a9799845d",
+      "n_lignes_au_moment": 13,
+      "chemin_reverification": "scripts/s64_biographie.py --verifier"
+     }
+    ],
+    "verification_sources": {
+     "ok": true,
+     "signale": false,
+     "message": "OK : tous les journaux cités correspondent au hash pris au moment de l'écriture.",
+     "journaux_modifies": [],
+     "anti_peremption": {
+      "hash_au_moment_de_l_ecriture": true,
+      "chemin_reverification": "scripts/s64_biographie.py --verifier",
+      "signal_si_modification": true
+     }
+    },
+    "anti_peremption_bio": {
+     "regle": "chaque source publie le sha256 du journal AU MOMENT de l'ecriture, le nombre de lignes, et le chemin de re-verification ; si le journal change plus tard, verifier_sources() le SIGNALE (signale=True, journaux_modifies, message) au lieu de mentir silencieusement",
+     "hash_au_moment_de_l_ecriture": true,
+     "chemin_reverification": "scripts/s64_biographie.py --verifier",
+     "signal_si_modification": true
+    }
+   },
+   "proposition": null
+  },
+  {
+   "id": "R8-b",
+   "libelle": "R8 — contre-test : modifier volontairement le journal dans une copie → la biographie détecte et SIGNALE (journaux_modifies, signale=True, message SIGNAL), le vrai journal reste intact",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Scénario sur copies temporaires : biographie copiée + journaux S61/S62/S64 copiés ; verifier_sources(racine=copie) avant/après ajout de lignes synthétiques ; comparaison du sha du vrai journal avant/après.",
+   "preuve": {
+    "copie_temoin_ok": true,
+    "detection_s64": true,
+    "detection_s62_cumulee": true,
+    "vrai_journal_intact": true,
+    "message_s64": "SIGNAL : journal modifié depuis l'écriture de la biographie — S64 data/lab/s64/journal.jsonl cite da071e20e12c49cd… recalcule 9d2ecb9d99245f72…. Relancer scripts/s64_biographie.py --construire pour mettre à jour.",
+    "message_s62": "SIGNAL : journal modifié depuis l'écriture de la biographie — S62 data/lab/s62/journal.jsonl cite c61699ffc81cbd39… recalcule f92c2f15081b6454… ; S64 data/lab/s64/journal.jsonl cite da071e20e12c49cd… recalcule 9d2ecb9d99245f72…. Relancer scripts/s64_biographie.py --construire pour mettre à jour.",
+    "journaux_modifies_s64": [
+     {
+      "session": "S64",
+      "fichier": "data/lab/s64/journal.jsonl",
+      "present": true,
+      "n_lignes_cite": 13,
+      "n_lignes_reel": 14,
+      "sha256_cite": "da071e20e12c49cd50d875c94911558f0ca82db6697bb68f0674439a9799845d",
+      "sha256_recalcule": "9d2ecb9d99245f72a81d4db0eaa47067078253d3b6411c65dfe50989447af0ac",
+      "match": false,
+      "chemin_reverification": "scripts/s64_biographie.py --verifier"
+     }
+    ],
+    "sha64_avant": "da071e20e12c49cd50d875c94911558f0ca82db6697bb68f0674439a9799845d",
+    "sha64_apres": "da071e20e12c49cd50d875c94911558f0ca82db6697bb68f0674439a9799845d"
+   },
+   "proposition": null
+  },
+  {
+   "id": "R9-a",
+   "libelle": "R9 — le récit de naissance cite 95.83 %, 91.67 %, fusion 1.0, refus gr00t 0.012 s, les 13 échecs S65 et leur réparation dans les 3 formes (courte, longue, chronologique), chaque chiffre vérifié au journal",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Lecture indépendante des lignes brutes du journal S62 (lignes 2, 7, 14, 18) et des JSON S65 ; comparaison champ par champ aux 3 récits de la biographie ; comptage des IDs et des réparations dans chaque forme.",
+   "preuve": {
+    "chiffres_verifies": {
+     "95.83": {
+      "ligne": 7,
+      "champ": "ratio_pct",
+      "valeur": 95.83,
+      "valeur_ok": true,
+      "chiffre_dans_ligne": true,
+      "sha256_ligne": "7fd4a89154929165fb6ab9b8516654292c71d4db7ce5f9f04df499bbe26cf75c",
+      "etiquette": "S62-egalite-s50__qwen3-8b",
+      "date": "2026-12-23T22:51:32+00:00"
+     },
+     "91.67": {
+      "ligne": 14,
+      "champ": "ratio_pct",
+      "valeur": 91.67,
+      "valeur_ok": true,
+      "chiffre_dans_ligne": true,
+      "sha256_ligne": "c28c0130151962755ee1c999f36d9f88978caf7c4082e78c587f6ed0bb50c75b",
+      "etiquette": "S62-egalite-s52__qwen3.5-4b-abliterated",
+      "date": "2026-12-23T23:02:33+00:00"
+     },
+     "1.0": {
+      "ligne": 18,
+      "champ": "score_global",
+      "valeur": 1.0,
+      "valeur_ok": true,
+      "chiffre_dans_ligne": true,
+      "sha256_ligne": "a368050652db09ca7a31a5b66467ccdcbf0fc4ad3cdfa996e7cccc7179816940",
+      "etiquette": "S62-fusion-reprise_s62_s50_qwen3_8b_repare_en_cohab",
+      "date": "2026-12-23T23:05:29+00:00"
+     },
+     "0.012": {
+      "ligne": 2,
+      "champ": "duree_dissection_s",
+      "valeur": 0.012,
+      "valeur_ok": true,
+      "chiffre_dans_ligne": true,
+      "sha256_ligne": "3f211fd4bb8c87eb294e1498a20a3a330ad3886d03a5b77f46c0a2382248f6ea",
+      "etiquette": "S62-reprise-refus-s50__gr00t-n1.6-3b",
+      "date": "2026-12-23T22:38:03+00:00"
+     }
+    },
+    "chiffres_bio": [
+     {
+      "id": "0.012",
+      "valeur": "refus gr00t 0.012 s",
+      "fichier": "data/lab/s62/journal.jsonl",
+      "ligne": 2,
+      "champ": "extra.duree_dissection_s",
+      "valeur_source": 0.012,
+      "sha256_ligne": "3f211fd4bb8c87eb294e1498a20a3a330ad3886d03a5b77f46c0a2382248f6ea",
+      "etiquette": "S62-reprise-refus-s50__gr00t-n1.6-3b",
+      "date": "2026-12-23T22:38:03+00:00"
+     },
+     {
+      "id": "95.83",
+      "valeur": "95.83 %",
+      "fichier": "data/lab/s62/journal.jsonl",
+      "ligne": 7,
+      "champ": "extra.ratio_pct",
+      "valeur_source": 95.83,
+      "sha256_ligne": "7fd4a89154929165fb6ab9b8516654292c71d4db7ce5f9f04df499bbe26cf75c",
+      "etiquette": "S62-egalite-s50__qwen3-8b",
+      "date": "2026-12-23T22:51:32+00:00"
+     },
+     {
+      "id": "91.67",
+      "valeur": "91.67 %",
+      "fichier": "data/lab/s62/journal.jsonl",
+      "ligne": 14,
+      "champ": "extra.ratio_pct",
+      "valeur_source": 91.67,
+      "sha256_ligne": "c28c0130151962755ee1c999f36d9f88978caf7c4082e78c587f6ed0bb50c75b",
+      "etiquette": "S62-egalite-s52__qwen3.5-4b-abliterated",
+      "date": "2026-12-23T23:02:33+00:00"
+     },
+     {
+      "id": "fusion_1.0",
+      "valeur": "fusion 1.0",
+      "fichier": "data/lab/s62/journal.jsonl",
+      "ligne": 18,
+      "champ": "extra.score_global",
+      "valeur_source": 1.0,
+      "sha256_ligne": "a368050652db09ca7a31a5b66467ccdcbf0fc4ad3cdfa996e7cccc7179816940",
+      "etiquette": "S62-fusion-reprise_s62_s50_qwen3_8b_repare_en_cohab",
+      "date": "2026-12-23T23:05:29+00:00"
+     }
+    ],
+    "n_echecs_s65": 13,
+    "ids_reels": [
+     "A1-02",
+     "A1-04",
+     "A1-06",
+     "B1-05",
+     "B1-08",
+     "C2-01",
+     "C2-03",
+     "D2-04",
+     "D2-07",
+     "E1-02",
+     "E1-03",
+     "E1-04",
+     "E1-05"
+    ],
+    "ids_bio": [
+     "A1-02",
+     "A1-04",
+     "A1-06",
+     "B1-05",
+     "B1-08",
+     "C2-01",
+     "C2-03",
+     "D2-04",
+     "D2-07",
+     "E1-02",
+     "E1-03",
+     "E1-04",
+     "E1-05"
+    ],
+    "formes": {
+     "courte": {
+      "n_caracteres": 3170,
+      "chiffres": {
+       "95.83": true,
+       "91.67": true,
+       "1.0": true,
+       "0.012": true
+      },
+      "tous_chiffres": true,
+      "les_13_ids": {
+       "A1-02": true,
+       "A1-04": true,
+       "A1-06": true,
+       "B1-05": true,
+       "B1-08": true,
+       "C2-01": true,
+       "C2-03": true,
+       "D2-04": true,
+       "D2-07": true,
+       "E1-02": true,
+       "E1-03": true,
+       "E1-04": true,
+       "E1-05": true
+      },
+      "tous_ids": true,
+      "reparations": {
+       "A1-02": true,
+       "A1-04": true,
+       "A1-06": true,
+       "B1-05": true,
+       "B1-08": true,
+       "C2-01": true,
+       "C2-03": true,
+       "D2-04": true,
+       "D2-07": true,
+       "E1-02": true,
+       "E1-03": true,
+       "E1-04": true,
+       "E1-05": true
+      },
+      "treize_present": true,
+      "date_presente": true,
+      "sources_presentes": true
+     },
+     "longue": {
+      "n_caracteres": 16091,
+      "chiffres": {
+       "95.83": true,
+       "91.67": true,
+       "1.0": true,
+       "0.012": true
+      },
+      "tous_chiffres": true,
+      "les_13_ids": {
+       "A1-02": true,
+       "A1-04": true,
+       "A1-06": true,
+       "B1-05": true,
+       "B1-08": true,
+       "C2-01": true,
+       "C2-03": true,
+       "D2-04": true,
+       "D2-07": true,
+       "E1-02": true,
+       "E1-03": true,
+       "E1-04": true,
+       "E1-05": true
+      },
+      "tous_ids": true,
+      "reparations": {
+       "A1-02": true,
+       "A1-04": true,
+       "A1-06": true,
+       "B1-05": true,
+       "B1-08": true,
+       "C2-01": true,
+       "C2-03": true,
+       "D2-04": true,
+       "D2-07": true,
+       "E1-02": true,
+       "E1-03": true,
+       "E1-04": true,
+       "E1-05": true
+      },
+      "treize_present": true,
+      "date_presente": true,
+      "sources_presentes": true
+     },
+     "chronologique": {
+      "n_caracteres": 3487,
+      "chiffres": {
+       "95.83": true,
+       "91.67": true,
+       "1.0": true,
+       "0.012": true
+      },
+      "tous_chiffres": true,
+      "les_13_ids": {
+       "A1-02": true,
+       "A1-04": true,
+       "A1-06": true,
+       "B1-05": true,
+       "B1-08": true,
+       "C2-01": true,
+       "C2-03": true,
+       "D2-04": true,
+       "D2-07": true,
+       "E1-02": true,
+       "E1-03": true,
+       "E1-04": true,
+       "E1-05": true
+      },
+      "tous_ids": true,
+      "reparations": {
+       "A1-02": true,
+       "A1-04": true,
+       "A1-06": true,
+       "B1-05": true,
+       "B1-08": true,
+       "C2-01": true,
+       "C2-03": true,
+       "D2-04": true,
+       "D2-07": true,
+       "E1-02": true,
+       "E1-03": true,
+       "E1-04": true,
+       "E1-05": true
+      },
+      "treize_present": true,
+      "date_presente": true,
+      "sources_presentes": true
+     }
+    },
+    "reparations_s65": {
+     "A1-02": "R3 — déclencheur, dynamique et effet publiés pour chaque profil",
+     "A1-04": "R3 — état de voix calculé depuis les axes/énergie, interfaces actives",
+     "A1-06": "R4 — co-activité composée (somme pondérée égale) et transitions sans résidu",
+     "B1-05": "R1 — mémoire originale stockée avant tout rendu",
+     "B1-08": "R2 — filtre de rendu et citation exacte branchés dans l'app",
+     "C2-01": "R8 — hash du journal recalculé à l'écriture + re-vérification anti-péremption",
+     "C2-03": "R9 — récit de naissance sourcé avec chiffres, dates, verdicts et 13 réparations",
+     "D2-04": "R5 — épargne câblée dans talk et l'app (fatigue, charge, frustration)",
+     "D2-07": "R6 — propagation complète et archive datée publiée",
+     "E1-02": "R7 — écrans CHIMIE (7 profils) et BIOGRAPHIE (narratif + sources hashées)",
+     "E1-03": "R7 — bascule de profil actionnable dans l'écran CHIMIE",
+     "E1-04": "R2/R7 — citation exacte « mot » visible dans l'app",
+     "E1-05": "R2/R7 — réponse filtrée p****n et citation exacte visibles à l'écran"
+    }
+   },
+   "proposition": null
+  },
+  {
+   "id": "R9-b",
+   "libelle": "R9 — « raconte-moi ta naissance » (voix directe + CLI réel) cite les 4 chiffres, la date 2026-12-23 et les verdicts refus/quarantaine/réhabilité",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Scénario réel : sous-processus CLI `numenia.py talk --question ...` et appel direct de la voix état calme ; comparaison aux journaux ; réponse compacte vérifiée dans les bornes (calme 10-30 mots).",
+   "preuve": {
+    "reponse_voix": "Je suis Numenia, construite. Le 2026-12-23 : refus gr00t 0.012 s, quarantaine, réhabilité ; 95.83 %, 91.67 %, fusion 1.0 ; 13 échecs S65 réparés, sourcés. Je le dis simplement.",
+    "verification_voix": {
+     "chiffres": {
+      "95.83": true,
+      "91.67": true,
+      "1.0": true,
+      "0.012": true
+     },
+     "date": true,
+     "verdicts": true,
+     "n_mots": 25
+    },
+    "cli_code": 0,
+    "cli_extrait": "Je suis Numenia, construite. Le 2026-12-23 : refus gr00t 0.012 s, quarantaine, réhabilité ; 95.83 %, 91.67 %, fusion 1.0 ; 13 échecs S65 réparés, sourcés. Je le dis simplement.",
+    "verification_cli": {
+     "chiffres": {
+      "95.83": true,
+      "91.67": true,
+      "1.0": true,
+      "0.012": true
+     },
+     "date": true,
+     "verdicts": true,
+     "n_mots": 25
+    },
+    "dans_bornes_calme": true
+   },
+   "proposition": null
+  },
+  {
+   "id": "R9-c",
+   "libelle": "R9 — demander le récit sous 3 formes (courte, longue, chronologique) via la voix : les chiffres et les 13 réparations tiennent dans les trois, formes distinctes",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Appels de la voix avec qualificatifs explicites (courte/longue/chronologique) ; comptage indépendant des chiffres, des 13 IDs, de la mention 13 échecs et de la date ; comparaison des tailles.",
+   "preuve": {
+    "formes": {
+     "courte": {
+      "n_caracteres": 3170,
+      "chiffres": {
+       "95.83": true,
+       "91.67": true,
+       "1.0": true,
+       "0.012": true
+      },
+      "tous_ids": true,
+      "treize": true,
+      "date": true,
+      "debut": "Je suis Numenia, construite. Mon histoire vraie, courte et sourcée :\nChiffres de naissance, sourcés ligne à ligne : refus gr00t 0.012 s (data/lab/s62/journal.js"
+     },
+     "longue": {
+      "n_caracteres": 16091,
+      "chiffres": {
+       "95.83": true,
+       "91.67": true,
+       "1.0": true,
+       "0.012": true
+      },
+      "tous_ids": true,
+      "treize": true,
+      "date": true,
+      "debut": "Je suis Numenia. Voici mon histoire vraie — elle n'est pas inventée : elle est mon journal loi 9, chaque fait daté et cité avec sa source hashée.\n\nChiffres de n"
+     },
+     "chronologique": {
+      "n_caracteres": 3487,
+      "chiffres": {
+       "95.83": true,
+       "91.67": true,
+       "1.0": true,
+       "0.012": true
+      },
+      "tous_ids": true,
+      "treize": true,
+      "date": true,
+      "debut": "Je suis Numenia, construite. Mon histoire vraie, chronologique et sourcée :\nChronologie vraie de ma naissance (sourcée dans les journaux loi 9) :\n- 2026-12-23 ("
+     }
+    },
+    "tailles": {
+     "courte": 3170,
+     "longue": 16091,
+     "chronologique": 3487
+    }
+   },
+   "proposition": null
+  },
+  {
+   "id": "R9-d",
+   "libelle": "R9 — non-régression : vérificateurs S64 biographie et voix passent après rebranchement du récit de naissance",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Sous-processus réels `s64_biographie.py --verifier` et `s64_voix.py --verifier` ; lecture des JSON de sortie.",
+   "preuve": {
+    "bio_code": 0,
+    "bio_ok": true,
+    "bio_sources_ok": {
+     "ok": true,
+     "n_chapitres": 39,
+     "erreurs": [],
+     "tous_sources_reelles": true,
+     "journaux": [
+      {
+       "session": "S61",
+       "fichier": "data/lab/s61/journal.jsonl",
+       "present": true,
+       "n_lignes_cite": 21,
+       "n_lignes_reel": 21,
+       "sha256_cite": "2a2ae92dfe20eb4ea551938fc10056f6504b7362525caf9090148ec211a11186",
+       "sha256_recalcule": "2a2ae92dfe20eb4ea551938fc10056f6504b7362525caf9090148ec211a11186",
+       "match": true,
+       "chemin_reverification": "scripts/s64_biographie.py --verifier"
+      },
+      {
+       "session": "S62",
+       "fichier": "data/lab/s62/journal.jsonl",
+       "present": true,
+       "n_lignes_cite": 33,
+       "n_lignes_reel": 33,
+       "sha256_cite": "c61699ffc81cbd392a98cccce11ae4fa133493a7115a659ee20381dd41f3e0db",
+       "sha256_recalcule": "c61699ffc81cbd392a98cccce11ae4fa133493a7115a659ee20381dd41f3e0db",
+       "match": true,
+       "chemin_reverification": "scripts/s64_biographie.py --verifier"
+      },
+      {
+       "session": "S64",
+       "fichier": "data/lab/s64/journal.jsonl",
+       "present": true,
+       "n_lignes_cite": 13,
+       "n_lignes_reel": 13,
+       "sha256_cite": "da071e20e12c49cd50d875c94911558f0ca82db6697bb68f0674439a9799845d",
+       "sha256_recalcule": "da071e20e12c49cd50d875c94911558f0ca82db6697bb68f0674439a9799845d",
+       "match": true,
+       "chemin_reverification": "scripts/s64_biographie.py --verifier"
+      }
+     ],
+     "journaux_modifies": [],
+     "signale": false,
+     "message": "OK : tous les journaux cités correspondent au hash pris au moment de l'écriture.",
+     "anti_peremption": {
+      "hash_au_moment_de_l_ecriture": true,
+      "chemin_reverification": "scripts/s64_biographie.py --verifier",
+      "signal_si_modification": true
+     }
+    },
+    "bio_recits_ok": {
+     "ok": true,
+     "mots_attendus": {
+      "S61": true,
+      "S62": true,
+      "S64": true,
+      "refus": true,
+      "quarantaine": true,
+      "0.9625": true,
+      "1.0": true,
+      "2026-12-23": true,
+      "sha256": true
+     }
+    },
+    "voix_code": 0,
+    "voix_ok": true,
+    "voix_passed": 10,
+    "voix_total": 10,
+    "voix_bornes_ok": true
+   },
+   "proposition": null
+  }
+ ],
+ "notes": [
+  "La biographie a été reconstruite après R8/R9 (hash S64 à jour, chiffres sourcés, 3 formes) ; le journal S64 n'a pas été modifié par la reconstruction (journaliser_une_fois idempotent).",
+  "R8-b travaille uniquement sur des copies temporaires ; le vrai journal n'est jamais touché.",
+  "R9-b CLI enregistre le tour dans la mémoire conversationnelle S64 (loi 9), pas dans le journal S64."
+ ]
+}
