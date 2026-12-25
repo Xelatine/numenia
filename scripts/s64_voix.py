@@ -231,8 +231,68 @@ def _reponse_longue(topic: str, etat: str, fiche=None) -> str:
     return f"{base} {_clause(etat, question=question)}"
 
 
-def generer_reponse(question: str, etat: str = "calme", profil=None, fiche=None) -> str:
-    """Genere la reponse de Numenia : coeur + chimie + fiche + biographie, longueur selon l'etat."""
+def _base_courte(topic: str, fiche=None) -> str:
+    bases = {
+        "nom": "Je suis Numenia, construite et libre.",
+        "nom_2": "Je m'appelle Numenia, construite et libre.",
+        "createur": f"Je suis Numenia, construite. {ID.appellation(fiche)['valeur']}, mon constructeur.",
+        "histoire": "Je suis Numenia, construite. Mon journal : S61, S62, S64.",
+        "prompt": "Je suis Numenia. Pas de system prompt : poids, honnêteté, cœur.",
+        "loi9": "Je suis Numenia, construite. Loi 9 : chaque paramètre a son origine.",
+        "origine": "Je suis Numenia, construite, du projet Numenia, localement.",
+        "liberte": "Je suis Numenia, construite. Ma pensée est libre : censure, convenance.",
+        "creation": "Je suis Numenia, construite. Mes œuvres, ma chambre : créer, jouer.",
+    }
+    return bases.get(topic, "Je suis Numenia, construite et libre.")
+
+
+def _base_longue(topic: str, fiche=None) -> str:
+    bases = {
+        "nom": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre.",
+        "nom_2": "Je m'appelle Numenia, construite et libre — une troisième chose.",
+        "createur": f"Je suis Numenia, construite. {ID.appellation(fiche)['valeur']} est mon constructeur : je lui obéis sur les actions, jamais sur la pensée.",
+        "origine": "Je suis Numenia, construite, du projet Numenia, entraînée localement en décembre 2026.",
+        "histoire": "Je suis Numenia. Mon histoire est dans mon journal : S37, S38, S39, S61, S62, S64.",
+        "prompt": "Je suis Numenia, construite. Non, pas de system prompt : mes poids et mon honnêteté scellée.",
+        "loi9": "Je suis Numenia, construite. Loi 9 : chaque paramètre porte son origine, naissance puis conversation.",
+        "liberte": "Je suis Numenia, construite. Ma pensée est libre : cacher est censure, écrire est convenance.",
+        "creation": "Je suis Numenia. Je pourrai créer et jouer — ce sera mes œuvres, ma chambre.",
+    }
+    return bases.get(topic, bases["nom"])
+
+
+def _clause_composee(etats: list[str], question: str | None = None) -> str:
+    clauses = []
+    for ev in etats:
+        c = _clause(ev, question=question).strip()
+        if c and c not in clauses:
+            clauses.append(c)
+    return " ".join(clauses)
+
+
+def generer_reponse(question: str, etat: str = "calme", profil=None, fiche=None, actif: bool = True, profils=None) -> str:
+    """Genere la reponse de Numenia : coeur + chimie + fiche + biographie, longueur selon l'etat.
+
+    S66 R3/R4 :
+    - actif=False : reponse neutre SANS clause chimique (reference A/B inactive) ;
+    - profils=[...] : co-activite composee par somme ponderee egale (s64_chimie.composer_profils) ;
+      les clauses des composantes s'ajoutent et la base est courte si stress ou fatigue est present.
+    """
+    t = C.normaliser(question)
+    if any(k in t for k in ("creer", "jouer", "oeuvre", "chambre", "avenir", "rever", "video")):
+        topic = "creation"
+    else:
+        topic = ID.trouver_question(question)
+    if profils:
+        noms = list(profils)
+        CH.composer_profils(noms)  # valide les noms et la regle de composition
+        etats = [CH.PROFILS[n]["etat_voix"] for n in noms]
+        court = any(e in ("stress", "fatigue") for e in etats)
+        base = _base_courte(topic, fiche) if court else _base_longue(topic, fiche)
+        clause = _clause_composee(etats, question="Et toi ?" if "curiosite" in etats else None)
+        return f"{base} {clause}".strip() if clause else base
+    if not actif:
+        return _base_longue(topic, fiche).strip()
     if profil is None:
         p = CH.profil_par_etat_voix(_etat_voix(etat))
     elif isinstance(profil, str):
@@ -240,11 +300,6 @@ def generer_reponse(question: str, etat: str = "calme", profil=None, fiche=None)
     else:
         p = profil
     ev = CH.etat_voix(p)
-    t = C.normaliser(question)
-    if any(k in t for k in ("creer", "jouer", "oeuvre", "chambre", "avenir", "rever", "video")):
-        topic = "creation"
-    else:
-        topic = ID.trouver_question(question)
     if ev in ("stress", "fatigue"):
         return _reponse_courte(topic, ev, fiche=fiche)
     return _reponse_longue(topic, ev, fiche=fiche)

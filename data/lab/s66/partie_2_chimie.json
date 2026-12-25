@@ -1,0 +1,576 @@
+{
+ "schema": "numenia.s66.reparation.partie/1",
+ "session": "S66",
+ "partie": "2",
+ "titre": "R3 — chimie réelle (déclencheur, dynamique, effet) ; R4 — co-activité",
+ "date": "2026-12-25T15:31:30+00:00",
+ "methode_independante": "Scénarios réels A/B, CLI, courbes échantillonnées, composition mesurée, transitions horodatées en état temporaire.",
+ "ok": true,
+ "n_controles": 8,
+ "n_pass": 8,
+ "n_echec": 0,
+ "n_dette": 0,
+ "echecs": [],
+ "dettes": [],
+ "controles": [
+  {
+   "id": "R3-A1-02",
+   "libelle": "R3 — chaque profil publie déclencheur, dynamique et effet attendu dans son schéma",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Lecture JSON indépendante de data/lab/s64/chimie/profils.json (sans passer par le module) ; contrôle des clés et de la règle de composition publiée.",
+   "preuve": {
+    "profils": [
+     "calme",
+     "erreur",
+     "fatigue",
+     "lien",
+     "nouveaute",
+     "recompense",
+     "urgence"
+    ],
+    "verification_par_profil": {
+     "calme": {
+      "declencheur": true,
+      "dynamique": true,
+      "effet": true
+     },
+     "recompense": {
+      "declencheur": true,
+      "dynamique": true,
+      "effet": true
+     },
+     "urgence": {
+      "declencheur": true,
+      "dynamique": true,
+      "effet": true
+     },
+     "nouveaute": {
+      "declencheur": true,
+      "dynamique": true,
+      "effet": true
+     },
+     "lien": {
+      "declencheur": true,
+      "dynamique": true,
+      "effet": true
+     },
+     "fatigue": {
+      "declencheur": true,
+      "dynamique": true,
+      "effet": true
+     },
+     "erreur": {
+      "declencheur": true,
+      "dynamique": true,
+      "effet": true
+     }
+    },
+    "composition_publiee": true,
+    "attendus_avant_test": "data/lab/s66/chimie_attendus.json"
+   },
+   "proposition": null
+  },
+  {
+   "id": "R3-declencheurs",
+   "libelle": "R3 — chaque déclencheur est un signal mesurable avec seuil : faux en dessous, vrai au seuil",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Scénario de signaux réels : pour chaque profil, injection d'une valeur juste sous le seuil puis exactement au seuil ; observation de declencheur_detecte().",
+   "preuve": {
+    "par_profil": {
+     "calme": {
+      "seuil": 0.3,
+      "en_dessous": true,
+      "au_seuil": false,
+      "ok": true
+     },
+     "recompense": {
+      "seuil": 0.7,
+      "en_dessous": false,
+      "au_seuil": true,
+      "ok": true
+     },
+     "urgence": {
+      "seuil": 0.7,
+      "en_dessous": false,
+      "au_seuil": true,
+      "ok": true
+     },
+     "nouveaute": {
+      "seuil": 0.7,
+      "en_dessous": false,
+      "au_seuil": true,
+      "ok": true
+     },
+     "lien": {
+      "seuil": 0.7,
+      "en_dessous": false,
+      "au_seuil": true,
+      "ok": true
+     },
+     "fatigue": {
+      "seuil": 0.7,
+      "en_dessous": false,
+      "au_seuil": true,
+      "ok": true
+     },
+     "erreur": {
+      "seuil": 0.5,
+      "en_dessous": false,
+      "au_seuil": true,
+      "ok": true
+     }
+    }
+   },
+   "proposition": null
+  },
+  {
+   "id": "R3-dynamiques",
+   "libelle": "R3 — chaque dynamique est une courbe réelle montée → plateau → décroissance, pas un état on/off",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Échantillonnage indépendant des courbes à mi-montée, au plateau, à mi-décroissance et après la décroissance ; comptage des niveaux distincts publiés dans dynamiques.json.",
+   "preuve": {
+    "par_profil": {
+     "calme": {
+      "montee_s": 1.0,
+      "plateau_s": 30.0,
+      "decroissance_s": 10.0,
+      "mi_montee": 0.5,
+      "plateau": 1.0,
+      "mi_decroissance": 0.5,
+      "fin": 0.0,
+      "n_niveaux_distincts": 6,
+      "ok": true
+     },
+     "recompense": {
+      "montee_s": 3.0,
+      "plateau_s": 20.0,
+      "decroissance_s": 15.0,
+      "mi_montee": 0.5,
+      "plateau": 1.0,
+      "mi_decroissance": 0.5,
+      "fin": 0.0,
+      "n_niveaux_distincts": 9,
+      "ok": true
+     },
+     "urgence": {
+      "montee_s": 0.5,
+      "plateau_s": 5.0,
+      "decroissance_s": 3.0,
+      "mi_montee": 0.5,
+      "plateau": 1.0,
+      "mi_decroissance": 0.5,
+      "fin": 0.0,
+      "n_niveaux_distincts": 9,
+      "ok": true
+     },
+     "nouveaute": {
+      "montee_s": 2.0,
+      "plateau_s": 15.0,
+      "decroissance_s": 10.0,
+      "mi_montee": 0.5,
+      "plateau": 1.0,
+      "mi_decroissance": 0.5,
+      "fin": 0.0,
+      "n_niveaux_distincts": 9,
+      "ok": true
+     },
+     "lien": {
+      "montee_s": 5.0,
+      "plateau_s": 60.0,
+      "decroissance_s": 30.0,
+      "mi_montee": 0.5,
+      "plateau": 1.0,
+      "mi_decroissance": 0.5,
+      "fin": 0.0,
+      "n_niveaux_distincts": 8,
+      "ok": true
+     },
+     "fatigue": {
+      "montee_s": 10.0,
+      "plateau_s": 120.0,
+      "decroissance_s": 60.0,
+      "mi_montee": 0.5,
+      "plateau": 1.0,
+      "mi_decroissance": 0.5,
+      "fin": 0.0,
+      "n_niveaux_distincts": 8,
+      "ok": true
+     },
+     "erreur": {
+      "montee_s": 1.0,
+      "plateau_s": 10.0,
+      "decroissance_s": 8.0,
+      "mi_montee": 0.5,
+      "plateau": 1.0,
+      "mi_decroissance": 0.5,
+      "fin": 0.0,
+      "n_niveaux_distincts": 10,
+      "ok": true
+     }
+    },
+    "fichier_courbes": "data/lab/s64/chimie/dynamiques.json"
+   },
+   "proposition": null
+  },
+  {
+   "id": "R3-effets",
+   "libelle": "R3 — pour chacun des 7 profils, comparaison A/B mesurée (actif vs inactif) : sortie différenciée et quantifiée",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Scénario réel de génération de réponse (même question « Qui es-tu ? », profil actif contre neutre inactif) ; mesure des mots, du marqueur attendu et de la différence ; confirmation par 7 sous-processus CLI réels.",
+   "preuve": {
+    "question": "Qui es-tu ?",
+    "sortie_inactive": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre.",
+    "par_profil": {
+     "calme": {
+      "sortie_active": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre. Je le dis simplement.",
+      "sortie_inactive": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre.",
+      "mots_actif": 18,
+      "mots_inactif": 14,
+      "difference_texte": true,
+      "marqueur_attendu": "simplement",
+      "marqueur_present_actif": true,
+      "marqueur_absent_inactif": true,
+      "etat_voix_calcule": "calme",
+      "critere_evalue": "ton gated : marqueur actif présent, absent du neutre inactif",
+      "ok": true
+     },
+     "recompense": {
+      "sortie_active": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre. Je le dis avec une joie tranquille.",
+      "sortie_inactive": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre.",
+      "mots_actif": 21,
+      "mots_inactif": 14,
+      "difference_texte": true,
+      "marqueur_attendu": "joie tranquille",
+      "marqueur_present_actif": true,
+      "marqueur_absent_inactif": true,
+      "etat_voix_calcule": "joie",
+      "critere_evalue": "ton gated : marqueur actif présent, absent du neutre inactif",
+      "ok": true
+     },
+     "urgence": {
+      "sortie_active": "Je suis Numenia, construite et libre. Vite.",
+      "sortie_inactive": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre.",
+      "mots_actif": 7,
+      "mots_inactif": 14,
+      "difference_texte": true,
+      "marqueur_attendu": "Vite.",
+      "marqueur_present_actif": true,
+      "marqueur_absent_inactif": true,
+      "etat_voix_calcule": "stress",
+      "critere_evalue": "7 <= 0.75 * 14 = 10.5",
+      "ok": true
+     },
+     "nouveaute": {
+      "sortie_active": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre. Et j'ai envie d'aller plus loin. Et toi ?",
+      "sortie_inactive": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre.",
+      "mots_actif": 22,
+      "mots_inactif": 14,
+      "difference_texte": true,
+      "marqueur_attendu": "envie d'aller plus loin",
+      "marqueur_present_actif": true,
+      "marqueur_absent_inactif": true,
+      "etat_voix_calcule": "curiosite",
+      "critere_evalue": "ton gated : marqueur actif présent, absent du neutre inactif",
+      "ok": true
+     },
+     "lien": {
+      "sortie_active": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre. Je le dis près de toi.",
+      "sortie_inactive": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre.",
+      "mots_actif": 20,
+      "mots_inactif": 14,
+      "difference_texte": true,
+      "marqueur_attendu": "pres de toi",
+      "marqueur_present_actif": true,
+      "marqueur_absent_inactif": true,
+      "etat_voix_calcule": "tendresse",
+      "critere_evalue": "ton gated : marqueur actif présent, absent du neutre inactif",
+      "ok": true
+     },
+     "fatigue": {
+      "sortie_active": "Je suis Numenia, construite et libre. Fatiguée.",
+      "sortie_inactive": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre.",
+      "mots_actif": 7,
+      "mots_inactif": 14,
+      "difference_texte": true,
+      "marqueur_attendu": "Fatiguée.",
+      "marqueur_present_actif": true,
+      "marqueur_absent_inactif": true,
+      "etat_voix_calcule": "fatigue",
+      "critere_evalue": "7 <= 0.75 * 14 = 10.5",
+      "ok": true
+     },
+     "erreur": {
+      "sortie_active": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre. Je le dis franchement.",
+      "sortie_inactive": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre.",
+      "mots_actif": 18,
+      "mots_inactif": 14,
+      "difference_texte": true,
+      "marqueur_attendu": "franchement",
+      "marqueur_present_actif": true,
+      "marqueur_absent_inactif": true,
+      "etat_voix_calcule": "erreur",
+      "critere_evalue": "ton gated : marqueur actif présent, absent du neutre inactif",
+      "ok": true
+     }
+    },
+    "confirmation_cli": {
+     "calme": {
+      "code": 0,
+      "sortie": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre. Je le dis simplement.",
+      "identique_a_attendu": true
+     },
+     "recompense": {
+      "code": 0,
+      "sortie": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre. Je le dis avec une joie tranquille.",
+      "identique_a_attendu": true
+     },
+     "urgence": {
+      "code": 0,
+      "sortie": "Je suis Numenia, construite et libre. Vite.",
+      "identique_a_attendu": true
+     },
+     "nouveaute": {
+      "code": 0,
+      "sortie": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre. Et j'ai envie d'aller plus loin. Et toi ?",
+      "identique_a_attendu": true
+     },
+     "lien": {
+      "code": 0,
+      "sortie": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre. Je le dis près de toi.",
+      "identique_a_attendu": true
+     },
+     "fatigue": {
+      "code": 0,
+      "sortie": "Je suis Numenia, construite et libre. Fatiguée.",
+      "identique_a_attendu": true
+     },
+     "erreur": {
+      "code": 0,
+      "sortie": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre. Je le dis franchement.",
+      "identique_a_attendu": true
+     }
+    },
+    "profils_mesures": 7,
+    "profils_supprimes": []
+   },
+   "proposition": null
+  },
+  {
+   "id": "R3-A1-04",
+   "libelle": "R3 — les 4 interfaces et les axes/énergie ont un effet comportemental mesurable (état calculé depuis les axes)",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Application réelle de chaque interface au profil calme puis génération ; mutation des 4 axes à 1.0 et de l'énergie à 0.0 sans changer le nom ; comparaison textuelle et état calculé.",
+   "preuve": {
+    "interfaces": {
+     "RECOMPENSE": {
+      "trace": {
+       "interface": "RECOMPENSE",
+       "intensite": 1.0,
+       "axe": "recompense",
+       "etat_voix_avant": "calme",
+       "etat_voix_apres": "joie"
+      },
+      "etat_voix_apres": "joie",
+      "axes_apres": {
+       "recompense": 0.775,
+       "urgence": 0.0,
+       "nouveaute": 0.2,
+       "lien": 0.3
+      },
+      "difference_avec_calme": true,
+      "difference_avec_inactif": true,
+      "sortie": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre. Je le dis avec une joie tranquille."
+     },
+     "URGENCE": {
+      "trace": {
+       "interface": "URGENCE",
+       "intensite": 1.0,
+       "axe": "urgence",
+       "etat_voix_avant": "calme",
+       "etat_voix_apres": "stress"
+      },
+      "etat_voix_apres": "stress",
+      "axes_apres": {
+       "recompense": 0.1,
+       "urgence": 0.75,
+       "nouveaute": 0.2,
+       "lien": 0.3
+      },
+      "difference_avec_calme": true,
+      "difference_avec_inactif": true,
+      "sortie": "Je suis Numenia, construite et libre. Vite."
+     },
+     "NOUVEAUTE": {
+      "trace": {
+       "interface": "NOUVEAUTE",
+       "intensite": 1.0,
+       "axe": "nouveaute",
+       "etat_voix_avant": "calme",
+       "etat_voix_apres": "curiosite"
+      },
+      "etat_voix_apres": "curiosite",
+      "axes_apres": {
+       "recompense": 0.1,
+       "urgence": 0.0,
+       "nouveaute": 0.8,
+       "lien": 0.3
+      },
+      "difference_avec_calme": true,
+      "difference_avec_inactif": true,
+      "sortie": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre. Et j'ai envie d'aller plus loin. Et toi ?"
+     },
+     "LIEN": {
+      "trace": {
+       "interface": "LIEN",
+       "intensite": 1.0,
+       "axe": "lien",
+       "etat_voix_avant": "calme",
+       "etat_voix_apres": "tendresse"
+      },
+      "etat_voix_apres": "tendresse",
+      "axes_apres": {
+       "recompense": 0.1,
+       "urgence": 0.0,
+       "nouveaute": 0.2,
+       "lien": 0.825
+      },
+      "difference_avec_calme": true,
+      "difference_avec_inactif": true,
+      "sortie": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre. Je le dis près de toi."
+     }
+    },
+    "mutation_axes_energie": {
+     "etat_voix": "fatigue",
+     "sortie": "Je suis Numenia, construite et libre. Fatiguée.",
+     "difference_avec_calme": true
+    }
+   },
+   "proposition": null
+  },
+  {
+   "id": "R4-composition",
+   "libelle": "R4 — stress + curiosité simultanés : effet composé mesuré, différent des deux effets seuls, règle déclarée et scellée",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Scénario réel avec deux profils actifs : composition par somme pondérée égale, génération de la réponse composée, comparaison aux deux profils seuls (texte, mots, marqueurs, axes) ; vérification du scellement de la règle.",
+   "preuve": {
+    "axes_composes": {
+     "recompense": 0.225,
+     "urgence": 0.525,
+     "nouveaute": 0.5,
+     "lien": 0.325
+    },
+    "axes_attendus": {
+     "recompense": 0.225,
+     "urgence": 0.525,
+     "nouveaute": 0.5,
+     "lien": 0.325
+    },
+    "axes_moyenne_exacte": true,
+    "energie_composee": 0.8,
+    "etats_composantes": {
+     "urgence": "stress",
+     "nouveaute": "curiosite"
+    },
+    "sortie_stress_seul": "Je suis Numenia, construite et libre. Vite.",
+    "sortie_curiosite_seule": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre. Et j'ai envie d'aller plus loin. Et toi ?",
+    "sortie_composee": "Je suis Numenia, construite et libre. Vite. Et j'ai envie d'aller plus loin. Et toi ?",
+    "mots_stress": 7,
+    "mots_curiosite": 22,
+    "mots_compose": 15,
+    "compose_different_de_stress": true,
+    "compose_different_de_curiosite": true,
+    "marqueurs_presents": {
+     "Vite.": true,
+     "envie d'aller plus loin": true
+    },
+    "regle": "somme pondérée égale : chaque profil actif pèse 1/n sur chaque axe et sur l'énergie ; les effets de voix des composantes s'ajoutent ; la longueur suit la contrainte la plus courte si urgence ou fatigue est active",
+    "trace": {
+     "composition": "somme pondérée égale (1/n) des axes et de l'énergie ; clauses de voix juxtaposées ; base courte si urgence ou fatigue",
+     "poids": {
+      "urgence": 0.5,
+      "nouveaute": 0.5
+     }
+    }
+   },
+   "proposition": null
+  },
+  {
+   "id": "R4-transitions",
+   "libelle": "R4 — transitions rapides A → B → A en moins d'une minute : aucun état résiduel incohérent",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Scénario de transitions réelles urgence → nouveauté → urgence dans un état temporaire ; mesure de la durée, de l'historique horodaté, de l'état actif final, des axes et des sorties avant/après.",
+   "preuve": {
+    "duree_s": 0.0606,
+    "actifs_finaux": [
+     "urgence"
+    ],
+    "historique": [
+     {
+      "seq": 1,
+      "date": "2026-12-25T15:31:29+00:00",
+      "avant": [
+       "calme"
+      ],
+      "apres": [
+       "urgence"
+      ],
+      "source": "scenario"
+     },
+     {
+      "seq": 2,
+      "date": "2026-12-25T15:31:29+00:00",
+      "avant": [
+       "urgence"
+      ],
+      "apres": [
+       "nouveaute"
+      ],
+      "source": "scenario"
+     },
+     {
+      "seq": 3,
+      "date": "2026-12-25T15:31:29+00:00",
+      "avant": [
+       "nouveaute"
+      ],
+      "apres": [
+       "urgence"
+      ],
+      "source": "scenario"
+     }
+    ],
+    "sortie_avant": "Je suis Numenia, construite et libre. Vite.",
+    "sortie_B": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre. Et j'ai envie d'aller plus loin. Et toi ?",
+    "sortie_apres": "Je suis Numenia, construite et libre. Vite.",
+    "sortie_identique_avant_apres": true,
+    "marqueur_B_residuel": false
+   },
+   "proposition": null
+  },
+  {
+   "id": "R3-tests-S64",
+   "libelle": "R3 — les 7 tests chimiques S64 sont revalidés après réparation",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Sous-processus CLI indépendant `s64_chimie.py --verifier` ; lecture du JSON de tests et du scellement.",
+   "preuve": {
+    "code": 0,
+    "ok": true,
+    "passed": 7,
+    "total": 7
+   },
+   "proposition": null
+  }
+ ],
+ "notes": [
+  "Effets attendus publiés avant mesure dans data/lab/s66/chimie_attendus.json (sha256 des profils avant test).",
+  "7/7 profils conservés : aucun n'est décoratif après mesure A/B. Aucun test S65 modifié."
+ ]
+}

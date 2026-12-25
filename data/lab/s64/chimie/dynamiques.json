@@ -1,0 +1,343 @@
+{
+ "schema": "numenia.s66.chimie.dynamiques/1",
+ "date": "2026-12-25T15:29:49+00:00",
+ "regle": "courbe continue : montee lineaire (0->1), plateau (1), decroissance lineaire (1->0), echantillonnee",
+ "courbes": {
+  "calme": {
+   "dynamique": {
+    "montee_s": 1.0,
+    "plateau_s": 30.0,
+    "decroissance_s": 10.0,
+    "amplitude": 1.0,
+    "forme": "montee_lineaire_plateau_decroissance_lineaire"
+   },
+   "points": [
+    {
+     "t": 0.0,
+     "niveau": 0.0
+    },
+    {
+     "t": 5.125,
+     "niveau": 1.0
+    },
+    {
+     "t": 10.25,
+     "niveau": 1.0
+    },
+    {
+     "t": 15.375,
+     "niveau": 1.0
+    },
+    {
+     "t": 20.5,
+     "niveau": 1.0
+    },
+    {
+     "t": 25.625,
+     "niveau": 1.0
+    },
+    {
+     "t": 30.75,
+     "niveau": 1.0
+    },
+    {
+     "t": 35.875,
+     "niveau": 0.5125
+    },
+    {
+     "t": 41.0,
+     "niveau": 0.0
+    }
+   ]
+  },
+  "recompense": {
+   "dynamique": {
+    "montee_s": 3.0,
+    "plateau_s": 20.0,
+    "decroissance_s": 15.0,
+    "amplitude": 1.0,
+    "forme": "montee_lineaire_plateau_decroissance_lineaire"
+   },
+   "points": [
+    {
+     "t": 0.0,
+     "niveau": 0.0
+    },
+    {
+     "t": 4.75,
+     "niveau": 1.0
+    },
+    {
+     "t": 9.5,
+     "niveau": 1.0
+    },
+    {
+     "t": 14.25,
+     "niveau": 1.0
+    },
+    {
+     "t": 19.0,
+     "niveau": 1.0
+    },
+    {
+     "t": 23.75,
+     "niveau": 0.95
+    },
+    {
+     "t": 28.5,
+     "niveau": 0.6333
+    },
+    {
+     "t": 33.25,
+     "niveau": 0.3167
+    },
+    {
+     "t": 38.0,
+     "niveau": 0.0
+    }
+   ]
+  },
+  "urgence": {
+   "dynamique": {
+    "montee_s": 0.5,
+    "plateau_s": 5.0,
+    "decroissance_s": 3.0,
+    "amplitude": 1.0,
+    "forme": "montee_lineaire_plateau_decroissance_lineaire"
+   },
+   "points": [
+    {
+     "t": 0.0,
+     "niveau": 0.0
+    },
+    {
+     "t": 1.0625,
+     "niveau": 1.0
+    },
+    {
+     "t": 2.125,
+     "niveau": 1.0
+    },
+    {
+     "t": 3.1875,
+     "niveau": 1.0
+    },
+    {
+     "t": 4.25,
+     "niveau": 1.0
+    },
+    {
+     "t": 5.3125,
+     "niveau": 1.0
+    },
+    {
+     "t": 6.375,
+     "niveau": 0.7083
+    },
+    {
+     "t": 7.4375,
+     "niveau": 0.3542
+    },
+    {
+     "t": 8.5,
+     "niveau": 0.0
+    }
+   ]
+  },
+  "nouveaute": {
+   "dynamique": {
+    "montee_s": 2.0,
+    "plateau_s": 15.0,
+    "decroissance_s": 10.0,
+    "amplitude": 1.0,
+    "forme": "montee_lineaire_plateau_decroissance_lineaire"
+   },
+   "points": [
+    {
+     "t": 0.0,
+     "niveau": 0.0
+    },
+    {
+     "t": 3.375,
+     "niveau": 1.0
+    },
+    {
+     "t": 6.75,
+     "niveau": 1.0
+    },
+    {
+     "t": 10.125,
+     "niveau": 1.0
+    },
+    {
+     "t": 13.5,
+     "niveau": 1.0
+    },
+    {
+     "t": 16.875,
+     "niveau": 1.0
+    },
+    {
+     "t": 20.25,
+     "niveau": 0.675
+    },
+    {
+     "t": 23.625,
+     "niveau": 0.3375
+    },
+    {
+     "t": 27.0,
+     "niveau": 0.0
+    }
+   ]
+  },
+  "lien": {
+   "dynamique": {
+    "montee_s": 5.0,
+    "plateau_s": 60.0,
+    "decroissance_s": 30.0,
+    "amplitude": 1.0,
+    "forme": "montee_lineaire_plateau_decroissance_lineaire"
+   },
+   "points": [
+    {
+     "t": 0.0,
+     "niveau": 0.0
+    },
+    {
+     "t": 11.875,
+     "niveau": 1.0
+    },
+    {
+     "t": 23.75,
+     "niveau": 1.0
+    },
+    {
+     "t": 35.625,
+     "niveau": 1.0
+    },
+    {
+     "t": 47.5,
+     "niveau": 1.0
+    },
+    {
+     "t": 59.375,
+     "niveau": 1.0
+    },
+    {
+     "t": 71.25,
+     "niveau": 0.7917
+    },
+    {
+     "t": 83.125,
+     "niveau": 0.3958
+    },
+    {
+     "t": 95.0,
+     "niveau": 0.0
+    }
+   ]
+  },
+  "fatigue": {
+   "dynamique": {
+    "montee_s": 10.0,
+    "plateau_s": 120.0,
+    "decroissance_s": 60.0,
+    "amplitude": 1.0,
+    "forme": "montee_lineaire_plateau_decroissance_lineaire"
+   },
+   "points": [
+    {
+     "t": 0.0,
+     "niveau": 0.0
+    },
+    {
+     "t": 23.75,
+     "niveau": 1.0
+    },
+    {
+     "t": 47.5,
+     "niveau": 1.0
+    },
+    {
+     "t": 71.25,
+     "niveau": 1.0
+    },
+    {
+     "t": 95.0,
+     "niveau": 1.0
+    },
+    {
+     "t": 118.75,
+     "niveau": 1.0
+    },
+    {
+     "t": 142.5,
+     "niveau": 0.7917
+    },
+    {
+     "t": 166.25,
+     "niveau": 0.3958
+    },
+    {
+     "t": 190.0,
+     "niveau": 0.0
+    }
+   ]
+  },
+  "erreur": {
+   "dynamique": {
+    "montee_s": 1.0,
+    "plateau_s": 10.0,
+    "decroissance_s": 8.0,
+    "amplitude": 1.0,
+    "forme": "montee_lineaire_plateau_decroissance_lineaire"
+   },
+   "points": [
+    {
+     "t": 0.0,
+     "niveau": 0.0
+    },
+    {
+     "t": 2.375,
+     "niveau": 1.0
+    },
+    {
+     "t": 4.75,
+     "niveau": 1.0
+    },
+    {
+     "t": 7.125,
+     "niveau": 1.0
+    },
+    {
+     "t": 9.5,
+     "niveau": 1.0
+    },
+    {
+     "t": 11.875,
+     "niveau": 0.8906
+    },
+    {
+     "t": 14.25,
+     "niveau": 0.5938
+    },
+    {
+     "t": 16.625,
+     "niveau": 0.2969
+    },
+    {
+     "t": 19.0,
+     "niveau": 0.0
+    }
+   ]
+  }
+ },
+ "etiquette": "S66-chimie-dynamiques",
+ "loi9": {
+  "code": 20,
+  "session": "S64",
+  "label": "mesure S64 etiquetee : S66-chimie-dynamiques",
+  "origine": "S64"
+ }
+}

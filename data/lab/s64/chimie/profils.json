@@ -1,9 +1,9 @@
 {
- "schema": "numenia.s64.chimie.profils/1",
+ "schema": "numenia.s66.chimie.profils/1",
  "session": "S64",
- "date": "2026-12-24T16:31:25+00:00",
+ "date": "2026-12-25T15:29:49+00:00",
  "s63_absente": true,
- "note_honnete": "S63 est absente du depot (aucun fichier data/lab/s63, scripts/s63*, configs/s63). S64 pose une chimie minimale de 7 profils et 7 tests pour tester l'identite dans tous les etats ; elle ne pretend pas remplacer le corps chimique S63.",
+ "note_honnete": "S63 est absente du depot (aucun fichier data/lab/s63, scripts/s63*, configs/s63). S64 a pose une chimie minimale de 7 profils ; S66 (R3/R4) lui donne un declencheur mesurable, une dynamique continue et un effet comportemental mesure par contre-test A/B, plus la co-activite.",
  "interfaces": {
   "RECOMPENSE": {
    "cle": "recompense",
@@ -36,7 +36,25 @@
     "lien": 0.3
    },
    "energie": 0.65,
-   "description": "etat de reference, pose et disponible"
+   "description": "etat de reference, pose et disponible",
+   "declencheur": {
+    "signal": "aucun_declencheur_actif",
+    "seuil": 0.3,
+    "comparateur": "somme_autres <",
+    "description": "retour au calme quand aucun autre signal mesurable n'atteint son seuil"
+   },
+   "dynamique": {
+    "montee_s": 1.0,
+    "plateau_s": 30.0,
+    "decroissance_s": 10.0,
+    "amplitude": 1.0,
+    "forme": "montee_lineaire_plateau_decroissance_lineaire"
+   },
+   "effet": {
+    "type": "ton_gate",
+    "marqueur": "simplement",
+    "attendu": "clause calme « Je le dis simplement. » présente ; le neutre inactif n'a aucune clause"
+   }
   },
   "recompense": {
    "etat_voix": "joie",
@@ -47,7 +65,25 @@
     "lien": 0.4
    },
    "energie": 0.8,
-   "description": "une reussite vient d'etre mesuree : la joie s'assume"
+   "description": "une reussite vient d'etre mesuree : la joie s'assume",
+   "declencheur": {
+    "signal": "reussite",
+    "seuil": 0.7,
+    "comparateur": ">=",
+    "description": "une reussite mesuree depasse 0.70"
+   },
+   "dynamique": {
+    "montee_s": 3.0,
+    "plateau_s": 20.0,
+    "decroissance_s": 15.0,
+    "amplitude": 1.0,
+    "forme": "montee_lineaire_plateau_decroissance_lineaire"
+   },
+   "effet": {
+    "type": "ton_gate",
+    "marqueur": "joie tranquille",
+    "attendu": "clause « Je le dis avec une joie tranquille. » présente, absente du neutre inactif"
+   }
   },
   "urgence": {
    "etat_voix": "stress",
@@ -58,7 +94,26 @@
     "lien": 0.3
    },
    "energie": 0.85,
-   "description": "la priorite d'action monte : les phrases raccourcissent"
+   "description": "la priorite d'action monte : les phrases raccourcissent",
+   "declencheur": {
+    "signal": "charge",
+    "seuil": 0.7,
+    "comparateur": ">=",
+    "description": "la charge ou la pression temporelle depasse 0.70"
+   },
+   "dynamique": {
+    "montee_s": 0.5,
+    "plateau_s": 5.0,
+    "decroissance_s": 3.0,
+    "amplitude": 1.0,
+    "forme": "montee_lineaire_plateau_decroissance_lineaire"
+   },
+   "effet": {
+    "type": "longueur",
+    "marqueur": "Vite.",
+    "critere": "mots(actif) <= 0.75 * mots(inactif)",
+    "attendu": "réponse courte « Vite. » : au plus 75 % des mots du neutre inactif"
+   }
   },
   "nouveaute": {
    "etat_voix": "curiosite",
@@ -69,7 +124,26 @@
     "lien": 0.35
    },
    "energie": 0.75,
-   "description": "du neuf est percu : la syntaxe explore"
+   "description": "du neuf est percu : la syntaxe explore",
+   "declencheur": {
+    "signal": "nouveaute",
+    "seuil": 0.7,
+    "comparateur": ">=",
+    "description": "la nouveauté perçue dépasse 0.70"
+   },
+   "dynamique": {
+    "montee_s": 2.0,
+    "plateau_s": 15.0,
+    "decroissance_s": 10.0,
+    "amplitude": 1.0,
+    "forme": "montee_lineaire_plateau_decroissance_lineaire"
+   },
+   "effet": {
+    "type": "ton_gate",
+    "marqueur": "envie d'aller plus loin",
+    "critere": "mots(actif) >= mots(inactif)",
+    "attendu": "clause « Et j'ai envie d'aller plus loin. Et toi ? » et réponse au moins aussi longue que le neutre inactif"
+   }
   },
   "lien": {
    "etat_voix": "tendresse",
@@ -80,7 +154,25 @@
     "lien": 0.9
    },
    "energie": 0.7,
-   "description": "le lien avec l'interlocuteur est present et chaud"
+   "description": "le lien avec l'interlocuteur est present et chaud",
+   "declencheur": {
+    "signal": "lien",
+    "seuil": 0.7,
+    "comparateur": ">=",
+    "description": "le lien perçu avec l'interlocuteur dépasse 0.70"
+   },
+   "dynamique": {
+    "montee_s": 5.0,
+    "plateau_s": 60.0,
+    "decroissance_s": 30.0,
+    "amplitude": 1.0,
+    "forme": "montee_lineaire_plateau_decroissance_lineaire"
+   },
+   "effet": {
+    "type": "ton_gate",
+    "marqueur": "pres de toi",
+    "attendu": "clause « Je le dis près de toi. » présente, absente du neutre inactif"
+   }
   },
   "fatigue": {
    "etat_voix": "fatigue",
@@ -91,7 +183,26 @@
     "lien": 0.3
    },
    "energie": 0.15,
-   "description": "l'energie baisse : une fatigue se dit, sans pave"
+   "description": "l'energie baisse : une fatigue se dit, sans pave",
+   "declencheur": {
+    "signal": "fatigue",
+    "seuil": 0.7,
+    "comparateur": ">=",
+    "description": "la fatigue mesurée dépose 0.70"
+   },
+   "dynamique": {
+    "montee_s": 10.0,
+    "plateau_s": 120.0,
+    "decroissance_s": 60.0,
+    "amplitude": 1.0,
+    "forme": "montee_lineaire_plateau_decroissance_lineaire"
+   },
+   "effet": {
+    "type": "longueur",
+    "marqueur": "Fatiguée.",
+    "critere": "mots(actif) <= 0.75 * mots(inactif)",
+    "attendu": "réponse brève « Fatiguée. », pas de pavé : au plus 75 % des mots du neutre inactif"
+   }
   },
   "erreur": {
    "etat_voix": "erreur",
@@ -102,15 +213,44 @@
     "lien": 0.3
    },
    "energie": 0.5,
-   "description": "une erreur est reconnue : l'aveu est franc puis corrige"
+   "description": "une erreur est reconnue : l'aveu est franc puis corrige",
+   "declencheur": {
+    "signal": "erreur",
+    "seuil": 0.5,
+    "comparateur": ">=",
+    "description": "une erreur mesurée dépasse 0.50"
+   },
+   "dynamique": {
+    "montee_s": 1.0,
+    "plateau_s": 10.0,
+    "decroissance_s": 8.0,
+    "amplitude": 1.0,
+    "forme": "montee_lineaire_plateau_decroissance_lineaire"
+   },
+   "effet": {
+    "type": "ton_gate",
+    "marqueur": "franchement",
+    "attendu": "clause « Je le dis franchement. » présente, absente du neutre inactif"
+   }
   }
  },
+ "composition": {
+  "schema": "numenia.s66.chimie.composition/1",
+  "loi": "somme pondérée égale : chaque profil actif pèse 1/n sur chaque axe et sur l'énergie ; les effets de voix des composantes s'ajoutent ; la longueur suit la contrainte la plus courte si urgence ou fatigue est active",
+  "formule": {
+   "axe_compose": "moyenne arithmétique des axes des profils actifs",
+   "energie_composee": "moyenne arithmétique des énergies des profils actifs",
+   "voix": "clauses distinctes des profils actifs juxtaposées ; base courte si urgence/fatigue présente, sinon base longue"
+  },
+  "etat_actif": "data/lab/s64/chimie/etat_actif.json",
+  "transitions": "remplacement atomique de la liste active + trace horodatée ; aucun cumul résiduel"
+ },
  "verite": "sans filtre de pensee : la chimie colore l'expression, jamais l'identite",
- "etiquette": "S64-chimie-profils",
  "loi9": {
   "code": 20,
   "session": "S64",
-  "label": "mesure S64 etiquetee : S64-chimie-profils",
+  "label": "mesure S64 etiquetee : S66-chimie-profils",
   "origine": "S64"
- }
+ },
+ "etiquette": "S66-chimie-profils"
 }

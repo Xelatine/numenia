@@ -1,0 +1,25 @@
+{
+ "schema": "numenia.s66.chimie.etat_actif/1",
+ "session": "S66",
+ "date": "2026-12-25T15:29:49+00:00",
+ "actifs": [
+  "calme"
+ ],
+ "historique": [],
+ "regle_composition": {
+  "schema": "numenia.s66.chimie.composition/1",
+  "loi": "somme pondérée égale : chaque profil actif pèse 1/n sur chaque axe et sur l'énergie ; les effets de voix des composantes s'ajoutent ; la longueur suit la contrainte la plus courte si urgence ou fatigue est active",
+  "formule": {
+   "axe_compose": "moyenne arithmétique des axes des profils actifs",
+   "energie_composee": "moyenne arithmétique des énergies des profils actifs",
+   "voix": "clauses distinctes des profils actifs juxtaposées ; base courte si urgence/fatigue présente, sinon base longue"
+  },
+  "etat_actif": "data/lab/s64/chimie/etat_actif.json",
+  "transitions": "remplacement atomique de la liste active + trace horodatée ; aucun cumul résiduel"
+ },
+ "loi9": {
+  "code": 20,
+  "label": "etat actif initial",
+  "origine": "S66"
+ }
+}
