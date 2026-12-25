@@ -173,6 +173,21 @@ def consolide_planifie(maintenant: datetime | None = None, lab=None, racine=None
                     {"jour_manque": jour, "rattrape_le": ev["rattrape_le"], "nuit": res.get("nuit")},
                     lab=out_dir.parent if lab != S67_LAB else LAB,
                 )
+    # S69 : la consolidation nocturne reellement vecue ajoute, a cote des patterns de contenu,
+    # les SCHEMAS STRUCTURELS (pont sommeil -> generalisation) et TRIE les episodes LoRA du jour.
+    # Hooks executes uniquement sur le magasin reel (lab == S67_LAB), jamais dans les sandbox.
+    if lab == S67_LAB:
+        for cr in cycles_executes:
+            try:
+                import s69_pont as P69
+                cr["schemas_structurels"] = P69.apres_nuit_reelle(jour=cr.get("jour"), nuit=cr.get("nuit"), racine=racine)
+            except Exception as exc:
+                cr["schemas_structurels"] = {"erreur": f"{type(exc).__name__}: {exc}"}
+            try:
+                import s69_nuits as N69
+                cr["tri_episodes_lora"] = N69.apres_nuit_reelle(jour=cr.get("jour"), nuit=cr.get("nuit"))
+            except Exception as exc:
+                cr["tri_episodes_lora"] = {"erreur": f"{type(exc).__name__}: {exc}"}
     if not jours_a_faire:
         # Journee deja consolidee : rien de neuf (pas de double cycle silencieux).
         pass

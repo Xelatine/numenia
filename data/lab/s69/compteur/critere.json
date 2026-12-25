@@ -1,0 +1,25 @@
+{
+ "schema": "numenia.s69.compteur.critere/1",
+ "session": "S69",
+ "date": "2026-12-25T20:56:58+00:00",
+ "annonce_avant_test": true,
+ "tache": "classifier des mots inedits OUI/NON selon une regle jamais vue (predicat simple ou combinaison ET/XOU de deux predicats)",
+ "maitrise": "10/10 predictions correctes sur 10 sondes tenues a l'ecart (jamais montrees comme exemples), vote majoritaire des hypotheses du version space encore consistantes, evalue apres chaque exemple",
+ "compteur": "nombre d'exemples necessaires pour atteindre la maitrise (plus petit = apprentissage plus rapide)",
+ "plafond": 60,
+ "n_sondes": 10,
+ "en_cas_de_plafond": "compteur = 60, statut non_maitrise publie tel quel (jamais masque)",
+ "n_mesures": 3,
+ "nouveaute": "3 regles differentes JAMAIS vues (signatures et empreintes interdites : baseline S67 + 3 mesures S68 + deja tirees S69) ; sondes renouvelees a chaque mesure et tenues a l'ecart des exemples",
+ "priors": "PRIORS STRUCTURELS : la consolidation nocturne extrait des schemas de FORME (simple / ET / XOU) des regles deja apprises ; initialises comme hypotheses FAIBLES (poids bornes a +/-15 %), jamais comme reponses ; aucune sonde dans les priors ; figes avant le tirage du test",
+ "ablation": "meme test rejoue avec les priors structurels RETIRES (poids neutres 1.0) ; obligatoire pour toute baisse revendiquee",
+ "criteres_de_decision": {
+  "tendance_descend": "moyenne des 3 mesures strictement sous la baseline 5 ET derniere mesure < 5 ET derniere <= premiere",
+  "ablation_probante": "moyenne(compteur_neutre - compteur_structurel) > 0 : retirer les priors structurels degrade la mesure",
+  "baisse_publiee": "tendance_descend ET ablation_probante",
+  "sinon": "stagnation re-publiee EN TETE avec diagnostic affine + piste S70 ; la partie A s'arrete la ; aucune 4e mesure"
+ },
+ "baseline_reference": 5,
+ "baseline_jamais_reecrite": true,
+ "pas_de_relance": "sessions.json deja ecrit => refus de relancer (exactement 3 mesures nouvelles)"
+}

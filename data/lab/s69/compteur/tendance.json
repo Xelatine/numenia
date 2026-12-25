@@ -1,0 +1,40 @@
+{
+ "schema": "numenia.s69.compteur.tendance/1",
+ "session": "S69",
+ "date": "2026-12-25T20:56:58+00:00",
+ "baseline_s67": 5,
+ "mesures_s69": [
+  1,
+  2,
+  5
+ ],
+ "moyenne_s69": 2.6667,
+ "delta_moyen_vs_s67": -2.3333,
+ "deltas_entre_mesures": [
+  1,
+  3
+ ],
+ "direction": "mixte",
+ "ablation_deltas_structurel_moins_neutre": [
+  0,
+  0,
+  0
+ ],
+ "ablation_moyenne_structurel_moins_neutre": 0.0,
+ "ablation_probante": false,
+ "tendance_descend": false,
+ "baisse_publiee": false,
+ "stagnation_publiee": true,
+ "regles": [
+  "paire_ET_lettre_doublee",
+  "finit_voyelle_ET_lettre_doublee",
+  "paire_XOU_longueur_ge_6"
+ ],
+ "compteurs": [
+  1,
+  2,
+  5
+ ],
+ "message": "STAGNATION PUBLIEE EN TETE : tendance [1, 2, 5] (moyenne 2.6667) non strictement sous la baseline 5 avec derniere <= premiere ; ablation non probante (deltas experience - neutre [0, 0, 0]) — le mecanisme des priors structurels de forme n'a pas fait baisser le compteur sous la baseline 5.",
+ "note": "la tendance porte sur les 3 mesures S69 avec 3 regles differentes ; le meilleur chiffre isole n'est pas la metrique publiee"
+}
