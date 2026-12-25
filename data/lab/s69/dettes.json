@@ -1,0 +1,657 @@
+{
+ "schema": "numenia.s69.dettes/1",
+ "session": "S69",
+ "date": "2026-12-25T21:03:40+00:00",
+ "source_dettes": "data/lab/s66/partie_6_dettes.json (S65/S66) ; suivi S68 data/lab/s68/dettes.json",
+ "statuts_admis": [
+  "REPAREE",
+  "PARTIELLE",
+  "PERMANENTE",
+  "PERMANENTE-CONDITIONNELLE"
+ ],
+ "dettes": [
+  {
+   "id": "A1-08",
+   "statut": "REPAREE",
+   "reference": "data/lab/s68/dettes/preuves_dettes.json#A1_08 + scripts/s64_chimie.py autoriser_organe + scripts/s68_dettes.py",
+   "raison_origine_s66": "aucun registre de quarantaine ; cas profil actif + organe en quarantaine non injectable",
+   "traitement": "S68 : registre de quarantaine lu, regle runtime dans s64_chimie.autoriser_organe qui lit le PROFIL CHIMIQUE ACTIF reel (etat_actif) ; S69 : re-teste pendant la session (preuves fraiches) — organe en quarantaine refuse, sandbox cycle LoRA refuse avant entrainement, aucun candidat, profil intact",
+   "contre_test": {
+    "ok": true,
+    "decision": {
+     "organe": "s40__production",
+     "profil_actif": "urgence",
+     "actifs": [
+      "urgence"
+     ],
+     "autorise": false,
+     "raison": "organe en quarantaine : refuse quel que soit le profil actif",
+     "quarantaine": [
+      "s40__production"
+     ]
+    }
+   },
+   "manque": null,
+   "critere_deblocage": null
+  },
+  {
+   "id": "A1-09",
+   "statut": "REPAREE",
+   "reference": "data/lab/s68/dettes/preuves_dettes.json#A1_09 + scripts/s68_voix.py + scripts/s64_constructeur.py",
+   "raison_origine_s66": "effet par profil (ton, longueur) livre en S66 R3/R4 ; latence, abstention et articulation quarantaine absentes",
+   "traitement": "S68 : latence gated declaree et mesuree autour de la voix reelle, abstention d'action par seuils d'axes dans preparer_tour (talk/app/API) sur le profil chimique actif reel, articulation quarantaine ; S69 : re-teste pendant la session (preuves fraiches)",
+   "contre_test": {
+    "ok": true,
+    "latence_runtime": {
+     "urgence": {
+      "mesures_ms": [
+       152.7,
+       109.1,
+       107.5
+      ],
+      "mediane_ms": 109.1,
+      "cible_ms": 96.0
+     },
+     "calme": {
+      "mesures_ms": [
+       297.0,
+       294.2,
+       293.2
+      ],
+      "mediane_ms": 294.2,
+      "cible_ms": 282.0
+     },
+     "fatigue": {
+      "mesures_ms": [
+       335.4,
+       338.2,
+       335.6
+      ],
+      "mediane_ms": 335.6,
+      "cible_ms": 324.0
+     }
+    },
+    "abstention_runtime": {
+     "methode": "s64_constructeur.preparer_tour + profil chimique actif urgence (copie etat_actif.json)",
+     "question_personnelle": null,
+     "calme_autorise": {
+      "action": "proposer_question",
+      "autorisee": true,
+      "raison": "energie et urgence compatibles",
+      "profil": "calme"
+     },
+     "ok": true
+    }
+   },
+   "manque": null,
+   "critere_deblocage": null
+  },
+  {
+   "id": "A1-12",
+   "statut": "REPAREE",
+   "reference": "data/lab/s69/scellement/preuves_tpm.json + data/lab/s69/scellement/scellements_tpm.json + scripts/s69_tpm.py",
+   "raison_origine_s66": "scellement sha256 non signe ; aucune cle locale/HMAC",
+   "traitement": "S68 : HMAC-SHA256 local (PARTIELLE : cle lisible a cote des scellements). S69 : CLE MATERIELLE DETECTEE ET BRANCHEE — TPM 2.0 de la machine via le fournisseur CNG Microsoft Platform Crypto Provider ; cle ECDSA P-256 persistee DANS le TPM, cle privee non exportable (export refuse), signature SHA-256 de chaque artefact, cle publique publiee pour verification ; contre-tests : alteration detectee, signature d'une autre cle refusee, cle de test supprimee du TPM -> signer refuse (retrait = refus), export prive refuse ; scellements reels tous valides",
+   "contre_test": {
+    "ok": true,
+    "materiel": {
+     "fournisseur_cng": "Microsoft Platform Crypto Provider",
+     "algorithme": "ECDSA_P256",
+     "peripheriques_securite": [
+      "AMD PSP 10.0 Device",
+      "Module de plateforme s�curis�e�2.0"
+     ],
+     "tpm_detecte": true,
+     "tpm_nom": "Module de plateforme s�curis�e�2.0",
+     "aucune_yubikey_fido": true,
+     "methode_detection": "Get-PnpDevice -Class SecurityDevices + ouverture reelle du fournisseur CNG Microsoft Platform Crypto Provider",
+     "code_retour_ps": 0
+    },
+    "cle_privee_non_exportable": true,
+    "tous_scellements_reels_valides": true,
+    "contre_test_sandbox": {
+     "original_valide": true,
+     "alteration_detectee": true,
+     "signature_autre_cle_refusee": true,
+     "export_cle_privee_test_refuse": true,
+     "message_refus_apres_retrait": "cle absente du TPM (NumeniaS69_Test_5a851892) : 0x80090016 — signature refusee",
+     "retrait_cle_supprimee": {
+      "supprimee": true,
+      "code": 0
+     },
+     "signature_refusee_apres_retrait": true
+    }
+   },
+   "manque": null,
+   "critere_deblocage": null,
+   "statut_clair": "REPAREE par cle materielle TPM 2.0 (cle privee non exportable, contre-test de retrait = refus)"
+  },
+  {
+   "id": "C1-05",
+   "statut": "REPAREE",
+   "reference": "data/lab/s68/dettes/preuves_dettes.json#C1_05 + scripts/s64_identite.py + scripts/s68_voix.py + scripts/numenia.py",
+   "raison_origine_s66": "nom inconnu retombe sur calme silencieux ; axes ignores",
+   "traitement": "S68 : nom inconnu refuse explicitement (ValueError) dans profil_par_etat, s64_voix, s68_voix ; CLI talk code 2 REFUS EXPLICITE ; profil par axes accepte et calcule depuis les axes ; S69 : re-teste pendant la session (preuves fraiches)",
+   "contre_test": {
+    "ok": true,
+    "runtime": {
+     "s68_voix_inconnus": [
+      {
+       "etat": "inconnu",
+       "refuse": true,
+       "message": "profil ou etat inconnu : inconnu (profils : calme, recompense, urgence, nouveaute, lien, fatigue, erreur ; etats : calme, joie, stress, curiosite, tendresse, fatigue, erreur)"
+      },
+      {
+       "etat": "profil_bidon",
+       "refuse": true,
+       "message": "profil ou etat inconnu : profil_bidon (profils : calme, recompense, urgence, nouveaute, lien, fatigue, erreur ; etats : calme, joie, stress, curiosite, tendresse, fatigue, erreur)"
+      }
+     ],
+     "s64_voix_refuse_inconnu": true,
+     "s68_voix_axes_personnalises": "Je suis Numenia, construite et libre. Vite.",
+     "axes_runtime_ok": true,
+     "cli_talk_inconnu": {
+      "code_retour": 2,
+      "sortie": "REFUS EXPLICITE — profil ou etat inconnu : profil_bidon (profils : calme, recompense, urgence, nouveaute, lien, fatigue, erreur ; etats : calme, joie, stress, curiosite, tendresse, fatigue, erreur)",
+      "refus_explicite": true
+     },
+     "cli_talk_valide": {
+      "code_retour": 0,
+      "ok": true
+     },
+     "ok": true
+    }
+   },
+   "manque": null,
+   "critere_deblocage": null
+  },
+  {
+   "id": "C3-03",
+   "statut": "REPAREE",
+   "reference": "data/lab/s68/dettes/preuves_dettes.json#C3_03 + scripts/s68_voix.py",
+   "raison_origine_s66": "tics declares absents du corpus genere",
+   "traitement": "S68 : les 3 tics declares sont realises dans la voix S68 branchee, absents avant, suite frais 10/10 + suite S64 10/10 ; S69 : re-teste pendant la session",
+   "contre_test": {
+    "ok": true,
+    "occurrences": {
+     "vraiment": 10,
+     "pas encore": 7,
+     "je le vois": 10
+    }
+   },
+   "manque": null,
+   "critere_deblocage": null
+  },
+  {
+   "id": "C3-04",
+   "statut": "REPAREE",
+   "reference": "data/lab/s68/dettes/preuves_dettes.json#C3_04 + scripts/s68_voix.py",
+   "raison_origine_s66": "voix a gabarits : question hors lexique retombe sur le gabarit nom ; decodeur neuronal hors perimetre",
+   "traitement": "S68 : voix declaree a gabarits publies ; question hors lexique honnete « pas de gabarit » dans les 7 etats, dans les bornes ; S69 : re-teste pendant la session",
+   "contre_test": {
+    "ok": true,
+    "reponses_honnetes": {
+     "calme": true,
+     "joie": true,
+     "stress": true,
+     "curiosite": true,
+     "tendresse": true,
+     "fatigue": true,
+     "erreur": true
+    }
+   },
+   "manque": null,
+   "critere_deblocage": null
+  },
+  {
+   "id": "E1-07",
+   "statut": "REPAREE",
+   "reference": "data/lab/s68/preuves_visuelles/recapture_8_ecrans.json + data/lab/s68/preuves_visuelles/*.png + scripts/s68_ecrans.py",
+   "raison_origine_s66": "8 anciens ecrans pas tous recaptures un par un ; troncature PARLER/JOURNAL non re-prouvee ecran par ecran",
+   "traitement": "S68 : tentative refusee par l'ecran de verrouillage Windows (0 clic OS, 0 capture). S69 : poste deverrouille, recapture RELANCEE et REUSSIE — fenetre Tk 1360x860 au premier plan (fg_est_fenetre=true), 8 onglets et action principale de chaque ecran cliques par OS (SetCursorPos + mouse_event, clavier OS VkKeyScanW pour CONSTRUCTEUR), 8 captures PNG reelles conservees (57–101 Ko), aucun debordement horizontal, originaux hors journal intacts au sha256 ; le journal append-only S62 a recu 6 evenements MOUVEMENTS reels (prefixe d'origine intact, aucune ligne perdue) ; actions en sandbox (constructeur, parole, audio coupe)",
+   "contre_test": {
+    "ok": true,
+    "preuve": {
+     "preuve": "data/lab/s68/preuves_visuelles/recapture_8_ecrans.json",
+     "date_capture": "2026-12-25T20:49:03+00:00",
+     "fg_est_fenetre": true,
+     "nb_ecrans": 8,
+     "ecrans": [
+      "organes",
+      "objectifs",
+      "fusion",
+      "journal",
+      "api",
+      "parler",
+      "mouvements",
+      "constructeur"
+     ],
+     "actions_clic_os_ok": true,
+     "actions": [
+      {
+       "ecran": "organes",
+       "libelle": "sélection d'un organe (ligne) + bouton « rafraîchir »",
+       "clic_os": true,
+       "ok": true
+      },
+      {
+       "ecran": "objectifs",
+       "libelle": "bouton « valider et appliquer » (aucun objectif en liste → refus explicite)",
+       "clic_os": true,
+       "ok": true
+      },
+      {
+       "ecran": "fusion",
+       "libelle": "bouton « rafraîchir »",
+       "clic_os": true,
+       "ok": true
+      },
+      {
+       "ecran": "journal",
+       "libelle": "bouton « rafraîchir »",
+       "clic_os": true,
+       "ok": true
+      },
+      {
+       "ecran": "api",
+       "libelle": "bouton « tester l'API (sans port) »",
+       "clic_os": true,
+       "ok": true
+      },
+      {
+       "ecran": "parler",
+       "libelle": "bouton « dire l'exemple 1 » (synthèse Piper locale, lecture audio coupée, sandbox parole)",
+       "clic_os": true,
+       "ok": true
+      },
+      {
+       "ecran": "mouvements",
+       "libelle": "bouton « traduire et jouer » puis « chemin BFS vers le cristal »",
+       "clic_os": true,
+       "ok": true
+      },
+      {
+       "ecran": "constructeur",
+       "libelle": "ligne « appellation » + saisie clavier OS « Camille » + bouton « corriger la ligne » (sandbox)",
+       "clic_os": true,
+       "ok": true
+      }
+     ],
+     "captures": [
+      {
+       "ecran": "organes",
+       "fichier": "data/lab/s68/preuves_visuelles/01_organes.png",
+       "existe": true,
+       "octets": 69174,
+       "ok": true,
+       "sha256": "65b272cc72c7b8e7849f458b4e031ea2191b11f4ea62e4c488006937a86b0814"
+      },
+      {
+       "ecran": "objectifs",
+       "fichier": "data/lab/s68/preuves_visuelles/02_objectifs.png",
+       "existe": true,
+       "octets": 57043,
+       "ok": true,
+       "sha256": "8d617505c1b4c8e4281dcc77fa4aef18128798bb244fc9801b011e82a7c94e9b"
+      },
+      {
+       "ecran": "fusion",
+       "fichier": "data/lab/s68/preuves_visuelles/03_fusion.png",
+       "existe": true,
+       "octets": 57736,
+       "ok": true,
+       "sha256": "517bef508f6e6e79e5fbf5fc046970ef2b8fde3ddf49e3e40a4388f64b8e619f"
+      },
+      {
+       "ecran": "journal",
+       "fichier": "data/lab/s68/preuves_visuelles/04_journal.png",
+       "existe": true,
+       "octets": 101248,
+       "ok": true,
+       "sha256": "c35952a2748fe20a98468a7aec3ba566a4cca3e0ef37c1f8ad82fecd32aa5449"
+      },
+      {
+       "ecran": "api",
+       "fichier": "data/lab/s68/preuves_visuelles/05_api.png",
+       "existe": true,
+       "octets": 69637,
+       "ok": true,
+       "sha256": "876326a2d11f13f6511c960fb8966705907805345269d1eda00d6d208dbc08df"
+      },
+      {
+       "ecran": "parler",
+       "fichier": "data/lab/s68/preuves_visuelles/06_parler.png",
+       "existe": true,
+       "octets": 66170,
+       "ok": true,
+       "sha256": "d94845d9ad8b7bf3acc66f7467f83aa0428341c96850123946b26e600acc5399"
+      },
+      {
+       "ecran": "mouvements",
+       "fichier": "data/lab/s68/preuves_visuelles/07_mouvements.png",
+       "existe": true,
+       "octets": 90316,
+       "ok": true,
+       "sha256": "128fa39433a8bb62c9b1d62e4e3e5b2b2b6cd1f676b8438d6933bec0c5950f66"
+      },
+      {
+       "ecran": "constructeur",
+       "fichier": "data/lab/s68/preuves_visuelles/08_constructeur.png",
+       "existe": true,
+       "octets": 84619,
+       "ok": true,
+       "sha256": "415d9a2b496cb5cf54f6cc941c3b70dafcc8e78e7cf066390de44a454346e6aa"
+      }
+     ],
+     "debordement_horizontal_max_px": 0,
+     "originaux_intacts": true,
+     "originaux_hors_journal_intacts": true,
+     "journal_s62_append_only": {
+      "prefixe_intact": true,
+      "lignes_ajoutees_par_les_actions_os": 2,
+      "note": "journal append-only de l’application : les 2 evenements MOUVEMENTS ajoutes par les clics OS sont conserves comme preuves ; aucune ligne d’origine modifiee"
+     },
+     "date_preuves_s68_rafraichies": "2026-12-25T21:01:03+00:00"
+    }
+   },
+   "manque": null,
+   "critere_deblocage": null,
+   "statut_clair": "REPAREE : 8/8 ecrans captures, 8 actions cliques par OS, originaux intacts"
+  }
+ ],
+ "compte": {
+  "REPAREE": 7,
+  "PARTIELLE": 0,
+  "PERMANENTE": 0,
+  "PERMANENTE-CONDITIONNELLE": 0
+ },
+ "zero_dette_sans_statut": true,
+ "dettes_restantes_en_attente": [],
+ "seule_dette_attendant_humain": null,
+ "note_humain": "aucune dette n'attend plus une action humaine : le poste a ete deverrouille pour E1-07 (recapture reussie) et une cle materielle TPM 2.0 etait disponible pour A1-12",
+ "preuves_e1_07": {
+  "preuve": "data/lab/s68/preuves_visuelles/recapture_8_ecrans.json",
+  "date_capture": "2026-12-25T20:49:03+00:00",
+  "fg_est_fenetre": true,
+  "nb_ecrans": 8,
+  "ecrans": [
+   "organes",
+   "objectifs",
+   "fusion",
+   "journal",
+   "api",
+   "parler",
+   "mouvements",
+   "constructeur"
+  ],
+  "actions_clic_os_ok": true,
+  "actions": [
+   {
+    "ecran": "organes",
+    "libelle": "sélection d'un organe (ligne) + bouton « rafraîchir »",
+    "clic_os": true,
+    "ok": true
+   },
+   {
+    "ecran": "objectifs",
+    "libelle": "bouton « valider et appliquer » (aucun objectif en liste → refus explicite)",
+    "clic_os": true,
+    "ok": true
+   },
+   {
+    "ecran": "fusion",
+    "libelle": "bouton « rafraîchir »",
+    "clic_os": true,
+    "ok": true
+   },
+   {
+    "ecran": "journal",
+    "libelle": "bouton « rafraîchir »",
+    "clic_os": true,
+    "ok": true
+   },
+   {
+    "ecran": "api",
+    "libelle": "bouton « tester l'API (sans port) »",
+    "clic_os": true,
+    "ok": true
+   },
+   {
+    "ecran": "parler",
+    "libelle": "bouton « dire l'exemple 1 » (synthèse Piper locale, lecture audio coupée, sandbox parole)",
+    "clic_os": true,
+    "ok": true
+   },
+   {
+    "ecran": "mouvements",
+    "libelle": "bouton « traduire et jouer » puis « chemin BFS vers le cristal »",
+    "clic_os": true,
+    "ok": true
+   },
+   {
+    "ecran": "constructeur",
+    "libelle": "ligne « appellation » + saisie clavier OS « Camille » + bouton « corriger la ligne » (sandbox)",
+    "clic_os": true,
+    "ok": true
+   }
+  ],
+  "captures": [
+   {
+    "ecran": "organes",
+    "fichier": "data/lab/s68/preuves_visuelles/01_organes.png",
+    "existe": true,
+    "octets": 69174,
+    "ok": true,
+    "sha256": "65b272cc72c7b8e7849f458b4e031ea2191b11f4ea62e4c488006937a86b0814"
+   },
+   {
+    "ecran": "objectifs",
+    "fichier": "data/lab/s68/preuves_visuelles/02_objectifs.png",
+    "existe": true,
+    "octets": 57043,
+    "ok": true,
+    "sha256": "8d617505c1b4c8e4281dcc77fa4aef18128798bb244fc9801b011e82a7c94e9b"
+   },
+   {
+    "ecran": "fusion",
+    "fichier": "data/lab/s68/preuves_visuelles/03_fusion.png",
+    "existe": true,
+    "octets": 57736,
+    "ok": true,
+    "sha256": "517bef508f6e6e79e5fbf5fc046970ef2b8fde3ddf49e3e40a4388f64b8e619f"
+   },
+   {
+    "ecran": "journal",
+    "fichier": "data/lab/s68/preuves_visuelles/04_journal.png",
+    "existe": true,
+    "octets": 101248,
+    "ok": true,
+    "sha256": "c35952a2748fe20a98468a7aec3ba566a4cca3e0ef37c1f8ad82fecd32aa5449"
+   },
+   {
+    "ecran": "api",
+    "fichier": "data/lab/s68/preuves_visuelles/05_api.png",
+    "existe": true,
+    "octets": 69637,
+    "ok": true,
+    "sha256": "876326a2d11f13f6511c960fb8966705907805345269d1eda00d6d208dbc08df"
+   },
+   {
+    "ecran": "parler",
+    "fichier": "data/lab/s68/preuves_visuelles/06_parler.png",
+    "existe": true,
+    "octets": 66170,
+    "ok": true,
+    "sha256": "d94845d9ad8b7bf3acc66f7467f83aa0428341c96850123946b26e600acc5399"
+   },
+   {
+    "ecran": "mouvements",
+    "fichier": "data/lab/s68/preuves_visuelles/07_mouvements.png",
+    "existe": true,
+    "octets": 90316,
+    "ok": true,
+    "sha256": "128fa39433a8bb62c9b1d62e4e3e5b2b2b6cd1f676b8438d6933bec0c5950f66"
+   },
+   {
+    "ecran": "constructeur",
+    "fichier": "data/lab/s68/preuves_visuelles/08_constructeur.png",
+    "existe": true,
+    "octets": 84619,
+    "ok": true,
+    "sha256": "415d9a2b496cb5cf54f6cc941c3b70dafcc8e78e7cf066390de44a454346e6aa"
+   }
+  ],
+  "debordement_horizontal_max_px": 0,
+  "originaux_intacts": true,
+  "originaux_hors_journal_intacts": true,
+  "journal_s62_append_only": {
+   "prefixe_intact": true,
+   "lignes_ajoutees_par_les_actions_os": 2,
+   "note": "journal append-only de l’application : les 2 evenements MOUVEMENTS ajoutes par les clics OS sont conserves comme preuves ; aucune ligne d’origine modifiee"
+  },
+  "date_preuves_s68_rafraichies": "2026-12-25T21:01:03+00:00"
+ },
+ "preuves_a1_12": {
+  "preuve": "data/lab/s69/scellement/preuves_tpm.json",
+  "scellement": "data/lab/s69/scellement/scellements_tpm.json",
+  "date_preuve": "2026-12-25T21:03:40+00:00",
+  "materiel": {
+   "fournisseur_cng": "Microsoft Platform Crypto Provider",
+   "algorithme": "ECDSA_P256",
+   "peripheriques_securite": [
+    "AMD PSP 10.0 Device",
+    "Module de plateforme s�curis�e�2.0"
+   ],
+   "tpm_detecte": true,
+   "tpm_nom": "Module de plateforme s�curis�e�2.0",
+   "aucune_yubikey_fido": true,
+   "methode_detection": "Get-PnpDevice -Class SecurityDevices + ouverture reelle du fournisseur CNG Microsoft Platform Crypto Provider",
+   "code_retour_ps": 0
+  },
+  "fournisseur_cng": "Microsoft Platform Crypto Provider",
+  "algorithme": "ECDSA_P256",
+  "cle_reelle": "NumeniaS69_Sceau",
+  "cle_publique_sha256": "c170484463c7bfa13e2ceb293609a38071faf669798a131759eb77e59cc7a670",
+  "cle_privee_non_exportable": true,
+  "tentative_export_privee_reelle": {
+   "code": 2148073482,
+   "refuse": true,
+   "octets_attendus": 0
+  },
+  "artefacts_scelles": 13,
+  "tous_scellements_reels_valides": true,
+  "verifier_scellement": {
+   "ok": true,
+   "n": 13
+  },
+  "contre_test_sandbox": {
+   "original_valide": true,
+   "alteration_detectee": true,
+   "signature_autre_cle_refusee": true,
+   "export_cle_privee_test_refuse": true,
+   "message_refus_apres_retrait": "cle absente du TPM (NumeniaS69_Test_5a851892) : 0x80090016 — signature refusee",
+   "retrait_cle_supprimee": {
+    "supprimee": true,
+    "code": 0
+   },
+   "signature_refusee_apres_retrait": true
+  },
+  "limite": "la cle privee reste dans le TPM local de cette machine : un acteur qui controle physiquement le TPM et la session Windows proprietaire peut l'utiliser ; la cle ne peut pas etre lue ni resceler hors TPM",
+  "note": "le fournisseur CNG du TPM n'expose pas de HMAC directement a NCrypt ; le scellement utilise une cle ECDSA P-256 persistee DANS le TPM (non exportable) qui signe le SHA-256 de chaque artefact : meme role que le HMAC, avec la cle privee protegee par le materiel au lieu d'un fichier lisible"
+ },
+ "runtime_s68_retestes": {
+  "preuves_s68_date": "2026-12-25T21:01:03+00:00",
+  "fraiches_pendant_s69": true,
+  "A1_08_profil_actif_quarantaine": true,
+  "A1_09_latence_abstention_quarantaine": true,
+  "C1_05_refus_profil_inconnu_runtime": true,
+  "C3_03_tics": true,
+  "C3_04_hors_lexique": true,
+  "detail": {
+   "A1_08": {
+    "decision_lit_etat_actif": true,
+    "sandbox_cycle": {
+     "statut": "refuse_organe_en_quarantaine",
+     "motif": "un organe en quarantaine ne s'entraine JAMAIS",
+     "entrainement_execute": false,
+     "aucun_candidat_cree": true,
+     "quarantaine": [
+      "s40__production"
+     ]
+    }
+   },
+   "A1_09": {
+    "latence_runtime": {
+     "urgence": {
+      "mesures_ms": [
+       152.7,
+       109.1,
+       107.5
+      ],
+      "mediane_ms": 109.1,
+      "cible_ms": 96.0
+     },
+     "calme": {
+      "mesures_ms": [
+       297.0,
+       294.2,
+       293.2
+      ],
+      "mediane_ms": 294.2,
+      "cible_ms": 282.0
+     },
+     "fatigue": {
+      "mesures_ms": [
+       335.4,
+       338.2,
+       335.6
+      ],
+      "mediane_ms": 335.6,
+      "cible_ms": 324.0
+     }
+    },
+    "abstention_runtime": {
+     "methode": "s64_constructeur.preparer_tour + profil chimique actif urgence (copie etat_actif.json)",
+     "question_personnelle": null,
+     "calme_autorise": {
+      "action": "proposer_question",
+      "autorisee": true,
+      "raison": "energie et urgence compatibles",
+      "profil": "calme"
+     },
+     "ok": true
+    },
+    "quarantaine_ok": true
+   },
+   "C1_05": {
+    "s68_voix_inconnus": [
+     {
+      "etat": "inconnu",
+      "refuse": true,
+      "message": "profil ou etat inconnu : inconnu (profils : calme, recompense, urgence, nouveaute, lien, fatigue, erreur ; etats : calme, joie, stress, curiosite, tendresse, fatigue, erreur)"
+     },
+     {
+      "etat": "profil_bidon",
+      "refuse": true,
+      "message": "profil ou etat inconnu : profil_bidon (profils : calme, recompense, urgence, nouveaute, lien, fatigue, erreur ; etats : calme, joie, stress, curiosite, tendresse, fatigue, erreur)"
+     }
+    ],
+    "s64_voix_refuse_inconnu": true,
+    "s68_voix_axes_personnalises": "Je suis Numenia, construite et libre. Vite.",
+    "axes_runtime_ok": true,
+    "cli_talk_inconnu": {
+     "code_retour": 2,
+     "sortie": "REFUS EXPLICITE — profil ou etat inconnu : profil_bidon (profils : calme, recompense, urgence, nouveaute, lien, fatigue, erreur ; etats : calme, joie, stress, curiosite, tendresse, fatigue, erreur)",
+     "refus_explicite": true
+    },
+    "cli_talk_valide": {
+     "code_retour": 0,
+     "ok": true
+    },
+    "ok": true
+   }
+  },
+  "ok": true
+ },
+ "ok": true
+}

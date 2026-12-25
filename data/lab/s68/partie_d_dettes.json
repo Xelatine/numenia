@@ -3,16 +3,14 @@
  "session": "S68",
  "partie": "D",
  "titre": "Le rattrapage des dettes S65/S66",
- "date": "2026-12-25T20:00:06+00:00",
+ "date": "2026-12-25T21:01:41+00:00",
  "methode_independante": "Chaque dette reprise avec sa raison S66 publiee ; contre-test independant par dette (latence reelle, refus explicite, HMAC altere, sandbox quarantaine, corpus voix) ; recapture OS reelle des 8 anciens ecrans ; aucune dette sans statut.",
- "ok": false,
+ "ok": true,
  "n_controles": 8,
- "n_pass": 7,
- "n_echec": 1,
+ "n_pass": 8,
+ "n_echec": 0,
  "n_dette": 0,
- "echecs": [
-  "D-E1-07"
- ],
+ "echecs": [],
  "dettes": [],
  "controles": [
   {
@@ -23,8 +21,8 @@
    "methode_independante": "Lecture de data/lab/s68/dettes.json : ids exacts, statuts admis, PARTIELLE dote de « manque » + « critere_deblocage ».",
    "preuve": {
     "compte": {
-     "REPAREE": 5,
-     "PARTIELLE": 2,
+     "REPAREE": 6,
+     "PARTIELLE": 1,
      "PERMANENTE": 0
     },
     "statuts": {
@@ -34,7 +32,7 @@
      "C1-05": "REPAREE",
      "C3-03": "REPAREE",
      "C3-04": "REPAREE",
-     "E1-07": "PARTIELLE"
+     "E1-07": "REPAREE"
     },
     "zero_dette_sans_statut": true
    },
@@ -84,8 +82,8 @@
      "urgence": {
       "cible_ms": 96.0,
       "mesures_ms": [
-       96.0,
-       96.2,
+       96.1,
+       96.1,
        96.1
       ],
       "mediane_ms": 96.1,
@@ -95,49 +93,49 @@
       "cible_ms": 282.0,
       "mesures_ms": [
        282.5,
-       282.1,
+       282.4,
        282.2
       ],
-      "mediane_ms": 282.2,
+      "mediane_ms": 282.4,
       "dans_tolerance": true
      },
      "fatigue": {
       "cible_ms": 324.0,
       "mesures_ms": [
        324.2,
-       324.5,
-       324.8
+       324.2,
+       324.6
       ],
-      "mediane_ms": 324.5,
+      "mediane_ms": 324.2,
       "dans_tolerance": true
      }
     },
     "latence_runtime": {
      "urgence": {
       "mesures_ms": [
-       142.1,
-       107.0,
-       106.2
+       152.7,
+       109.1,
+       107.5
       ],
-      "mediane_ms": 107.0,
+      "mediane_ms": 109.1,
       "cible_ms": 96.0
      },
      "calme": {
       "mesures_ms": [
-       292.3,
-       292.3,
-       292.7
+       297.0,
+       294.2,
+       293.2
       ],
-      "mediane_ms": 292.3,
+      "mediane_ms": 294.2,
       "cible_ms": 282.0
      },
      "fatigue": {
       "mesures_ms": [
-       334.0,
-       335.0,
-       334.1
+       335.4,
+       338.2,
+       335.6
       ],
-      "mediane_ms": 334.1,
+      "mediane_ms": 335.6,
       "cible_ms": 324.0
      }
     },
@@ -313,13 +311,22 @@
   {
    "id": "D-E1-07",
    "libelle": "E1-07 — recapture reelle des 8 anciens ecrans : onglets et actions principales cliques par OS, captures conservees, originaux intacts",
-   "statut": "ECHEC",
-   "gravite": "majeure",
+   "statut": "PASS",
+   "gravite": null,
    "methode_independante": "Fenetre Tk reelle au premier plan, SetCursorPos/mouse_event sur 8 onglets + action principale de chaque ecran, ImageGrab, sha256 des originaux avant/apres.",
    "preuve": {
-    "fg_est_fenetre": false,
-    "nb_ecrans": 0,
-    "ecrans": [],
+    "fg_est_fenetre": true,
+    "nb_ecrans": 8,
+    "ecrans": [
+     "organes",
+     "objectifs",
+     "fusion",
+     "journal",
+     "api",
+     "parler",
+     "mouvements",
+     "constructeur"
+    ],
     "originaux_intacts": true,
     "preuve": "data/lab/s68/preuves_visuelles/recapture_8_ecrans.json"
    },

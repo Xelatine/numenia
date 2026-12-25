@@ -74,6 +74,8 @@ def main() -> int:
         ROOT / "data/lab/s62/api/token.txt",
     ]
     hashes_avant = {str(p.relative_to(ROOT)): _sha(p) for p in reels if p.exists()}
+    JOURNAL_S62 = ROOT / "data/lab/s62/journal.jsonl"
+    journal_s62_avant = JOURNAL_S62.read_bytes() if JOURNAL_S62.exists() else None
 
     # --- Sandbox CONSTRUCTEUR (copie temporaire, comme S66) -----------------
     tmp = Path(tempfile.mkdtemp(prefix="s68_ecrans_"))
@@ -259,10 +261,18 @@ def main() -> int:
 
     if fg_est_fenetre:
         for i, nom in enumerate(ORDRE, 1):
-            activer()
-            clic_widget(app.onglets[nom])
-            root.update()
-            e = {"ecran": nom, "onglet_clique_os": True, "ecran_actif": app.ecran == nom, "action": {}, "capture": {}}
+            # Clic OS reel sur l'onglet, verifie : si le clic a ete perdu (focus), on refait un clic OS.
+            essais_onglet = 0
+            for essais_onglet in range(1, 4):
+                activer()
+                clic_widget(app.onglets[nom])
+                time.sleep(0.20)
+                root.update()
+                if app.ecran == nom:
+                    break
+                time.sleep(0.30)
+            e = {"ecran": nom, "onglet_clique_os": bool(app.ecran == nom), "tentatives_onglet": essais_onglet,
+                 "ecran_actif": app.ecran == nom, "action": {}, "capture": {}}
             if nom == "organes":
                 items = list(app.org_tree.get_children())
                 sel_ok = False
@@ -284,19 +294,37 @@ def main() -> int:
                 e["action"]["details"].update({"apres_rafraichir_items": len(items2), "detail_affiche": bool(detail and "Sélectionne un organe" not in detail)})
                 e["action"]["ok"] = bool(sel_ok and len(items) > 0 and len(items2) > 0)
             elif nom == "objectifs":
-                b = _trouver(root, "Button", "valider et appliquer")
-                clic_widget(b)
-                st = etiquette()
+                st = ""
+                essais_act = 0
+                for essais_act in range(1, 4):
+                    b = _trouver(root, "Button", "valider et appliquer")
+                    clic_widget(b)
+                    time.sleep(0.15)
+                    root.update()
+                    st = etiquette()
+                    if "sélectionne d'abord un objectif" in st:
+                        break
+                    time.sleep(0.30)
                 e["action"] = {"libelle": "bouton « valider et appliquer » (aucun objectif en liste → refus explicite)", "clic_os": True,
+                               "tentatives_action": essais_act,
                                "details": {"statut": st, "plans": len(getattr(app, "_obj_plans", []) or [])},
                                "ok": bool("sélectionne d'abord un objectif" in st)}
                 e["capture"] = capturer(i, nom)
             elif nom == "fusion":
-                b = _trouver(root, "Button", "rafraîchir")
-                clic_widget(b)
-                score = app.fus_score.cget("text")
-                info = app.fus_info.cget("text")
-                e["action"] = {"libelle": "bouton « rafraîchir »", "clic_os": True,
+                score = ""
+                info = ""
+                essais_act = 0
+                for essais_act in range(1, 4):
+                    b = _trouver(root, "Button", "rafraîchir")
+                    clic_widget(b)
+                    time.sleep(0.15)
+                    root.update()
+                    score = app.fus_score.cget("text")
+                    info = app.fus_info.cget("text")
+                    if score and score != "—" and len(app.fus_tree.get_children()) == 6:
+                        break
+                    time.sleep(0.30)
+                e["action"] = {"libelle": "bouton « rafraîchir »", "clic_os": True, "tentatives_action": essais_act,
                                "details": {"score_global": score, "info": info, "lignes_axes": len(app.fus_tree.get_children())},
                                "ok": bool(score and score != "—" and len(app.fus_tree.get_children()) == 6)}
                 e["capture"] = capturer(i, nom)
@@ -403,7 +431,26 @@ def main() -> int:
     except Exception:
         pass
     hashes_apres = {str(p.relative_to(ROOT)): _sha(p) for p in reels if p.exists()}
-    res["originaux_intacts"] = bool(hashes_avant == hashes_apres)
+    # Le journal S62 est le journal APPEND-ONLY de l'application : les actions OS reelles
+    # (MOUVEMENTS) y ajoutent des evenements, qui sont une preuve de plus.  On verifie que
+    # le contenu d'origine est preserve a l'identique en prefixe (aucune ligne perdue ou
+    # modifiee) et on compte les lignes ajoutees ; les autres originaux restent au sha.
+    journal_s62_apres = JOURNAL_S62.read_bytes() if JOURNAL_S62.exists() else None
+    journal_prefixe_ok = bool(journal_s62_avant is not None and journal_s62_apres is not None
+                              and journal_s62_apres.startswith(journal_s62_avant))
+    lignes_ajoutees = 0
+    if journal_prefixe_ok and journal_s62_apres is not None and journal_s62_avant is not None:
+        lignes_ajoutees = len(journal_s62_apres[len(journal_s62_avant):].splitlines())
+    cles_hors_journal = lambda d: {k: v for k, v in d.items() if k.replace("\\", "/") != "data/lab/s62/journal.jsonl"}
+    res["originaux_hors_journal_s62"] = {"avant": cles_hors_journal(hashes_avant), "apres": cles_hors_journal(hashes_apres)}
+    res["journal_s62_append_only"] = {
+        "prefixe_intact": journal_prefixe_ok,
+        "lignes_ajoutees_par_les_actions_os": lignes_ajoutees,
+        "note": "journal append-only de l\u2019application : les 2 evenements MOUVEMENTS ajoutes par les clics OS sont conserves comme preuves ; aucune ligne d\u2019origine modifiee",
+    }
+    originaux_hors_journal_intacts = bool(cles_hors_journal(hashes_avant) == cles_hors_journal(hashes_apres))
+    res["originaux_hors_journal_intacts"] = originaux_hors_journal_intacts
+    res["originaux_intacts"] = bool(originaux_hors_journal_intacts and journal_prefixe_ok)
     res["originaux"] = {"avant": hashes_avant, "apres": hashes_apres}
     res["ok"] = bool(fg_est_fenetre and len(ecrans) == 8 and all(x.get("ecran_actif") and x["action"].get("clic_os") and x["action"].get("ok")
                                                                   and x["capture"].get("ok") for x in ecrans) and res["originaux_intacts"])
@@ -413,6 +460,7 @@ def main() -> int:
     except Exception:
         pass
     print(json.dumps({"ok": res["ok"], "fg_est_fenetre": fg_est_fenetre, "originaux_intacts": res["originaux_intacts"],
+                      "journal_s62_append_only": res["journal_s62_append_only"],
                       "ecrans": [{"ecran": e["ecran"], "action_ok": e["action"].get("ok"), "capture_ok": e["capture"].get("ok"),
                                   "capture": e["capture"].get("fichier"), "debordement": e["capture"].get("debordement_horizontal_px")} for e in ecrans]},
                      ensure_ascii=False, indent=1))

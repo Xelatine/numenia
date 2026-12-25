@@ -1,7 +1,7 @@
 {
  "schema": "numenia.s68.dettes.preuves/1",
  "session": "S68",
- "date": "2026-12-25T19:59:29+00:00",
+ "date": "2026-12-25T21:01:03+00:00",
  "A1_08": {
   "decision_profil_actif_urgence": {
    "organe": "s40__production",
@@ -45,8 +45,8 @@
     "urgence": {
      "cible_ms": 96.0,
      "mesures_ms": [
-      96.0,
-      96.2,
+      96.1,
+      96.1,
       96.1
      ],
      "mediane_ms": 96.1,
@@ -56,20 +56,20 @@
      "cible_ms": 282.0,
      "mesures_ms": [
       282.5,
-      282.1,
+      282.4,
       282.2
      ],
-     "mediane_ms": 282.2,
+     "mediane_ms": 282.4,
      "dans_tolerance": true
     },
     "fatigue": {
      "cible_ms": 324.0,
      "mesures_ms": [
       324.2,
-      324.5,
-      324.8
+      324.2,
+      324.6
      ],
-     "mediane_ms": 324.5,
+     "mediane_ms": 324.2,
      "dans_tolerance": true
     }
    },
@@ -81,29 +81,29 @@
    "mesures": {
     "urgence": {
      "mesures_ms": [
-      142.1,
-      107.0,
-      106.2
+      152.7,
+      109.1,
+      107.5
      ],
-     "mediane_ms": 107.0,
+     "mediane_ms": 109.1,
      "cible_ms": 96.0
     },
     "calme": {
      "mesures_ms": [
-      292.3,
-      292.3,
-      292.7
+      297.0,
+      294.2,
+      293.2
      ],
-     "mediane_ms": 292.3,
+     "mediane_ms": 294.2,
      "cible_ms": 282.0
     },
     "fatigue": {
      "mesures_ms": [
-      334.0,
-      335.0,
-      334.1
+      335.4,
+      338.2,
+      335.6
      ],
-     "mediane_ms": 334.1,
+     "mediane_ms": 335.6,
      "cible_ms": 324.0
     }
    },
@@ -230,7 +230,7 @@
     "profil": "calme",
     "latence": {
      "cible_ms": 111.0,
-     "mesure_ms": 111.2,
+     "mesure_ms": 111.1,
      "dans_tolerance": true
     }
    },
@@ -295,7 +295,7 @@
    {
     "fichier": "data/lab/s68/partie_c1_voix.json",
     "ok": true,
-    "sha256": "53ff9dbae1e7cccc18f3a7b4ab8fc24941e84adb9322002204141e425c7c35a7"
+    "sha256": "1f3f48081c5f098b4eb965b82e0cd594a0065b42a92ccd5c7b90cbcceb4e8fa6"
    },
    {
     "fichier": "data/lab/s68/partie_c2_lora.json",
@@ -340,7 +340,7 @@
    {
     "fichier": "data/lab/s68/dettes/preuves_dettes.json",
     "ok": true,
-    "sha256": "44ff6702c272f619c81cfff40ae5ea02aa1564fa5921c8033f8710bffc84d0ae"
+    "sha256": "fe8268a0d82143c07ea1131431d542994726ccd478e52b904949c77ca58dfa0a"
    }
   ],
   "tous_scellements_reels_valides": true,
@@ -509,12 +509,266 @@
  },
  "E1_07": {
   "preuve": "data/lab/s68/preuves_visuelles/recapture_8_ecrans.json",
-  "fg_est_fenetre": false,
-  "nb_ecrans": 0,
-  "ecrans": [],
-  "actions": [],
-  "captures": [],
+  "fg_est_fenetre": true,
+  "nb_ecrans": 8,
+  "ecrans": [
+   "organes",
+   "objectifs",
+   "fusion",
+   "journal",
+   "api",
+   "parler",
+   "mouvements",
+   "constructeur"
+  ],
+  "actions": [
+   {
+    "ecran": "organes",
+    "action": {
+     "libelle": "sélection d'un organe (ligne) + bouton « rafraîchir »",
+     "clic_os": true,
+     "details": {
+      "ligne_selectionnee": true,
+      "organes_listes": 4,
+      "apres_rafraichir_items": 4,
+      "detail_affiche": true
+     },
+     "ok": true
+    }
+   },
+   {
+    "ecran": "objectifs",
+    "action": {
+     "libelle": "bouton « valider et appliquer » (aucun objectif en liste → refus explicite)",
+     "clic_os": true,
+     "tentatives_action": 1,
+     "details": {
+      "statut": "sélectionne d'abord un objectif dans la liste.",
+      "plans": 0
+     },
+     "ok": true
+    }
+   },
+   {
+    "ecran": "fusion",
+    "action": {
+     "libelle": "bouton « rafraîchir »",
+     "clic_os": true,
+     "tentatives_action": 1,
+     "details": {
+      "score_global": "1.0",
+      "info": "moyenne pondérée des six axes · mode texte routeur_cohabitation · organe routeur_cohabitation:gemma+qwen3-8b_repare",
+      "lignes_axes": 6
+     },
+     "ok": true
+    }
+   },
+   {
+    "ecran": "journal",
+    "action": {
+     "libelle": "bouton « rafraîchir »",
+     "clic_os": true,
+     "details": {
+      "info": "37 événements · tous étiquetés : oui · journal data/lab/s62/journal.jsonl",
+      "lignes": 37
+     },
+     "ok": true
+    }
+   },
+   {
+    "ecran": "api",
+    "action": {
+     "libelle": "bouton « tester l'API (sans port) »",
+     "clic_os": true,
+     "details": {
+      "dernier_test_ok": true,
+      "extrait": "DERNIER TEST : OK\n{\n \"ok\": true,\n \"service\": \"numenia-api-s62\",\n \"session\": \"S62\",\n \"jeton_fichier\": \"data/lab/s62/api/token.txt\",\n \"jeton_present\": true,\n \"routes\": 11,\n \"checks\": {\n  \"jeton_obligatoire\": true,\n  \"cors_"
+     },
+     "ok": true
+    }
+   },
+   {
+    "ecran": "parler",
+    "action": {
+     "libelle": "bouton « dire l'exemple 1 » (synthèse Piper locale, lecture audio coupée, sandbox parole)",
+     "clic_os": true,
+     "details": {
+      "statut": "phrase parlée (1.44 s de son) — C:/Users/alexw/AppData/Local/Temp/s68_ecrans_kx308pkz/parole/phrase_20261225T214918_688.wav",
+      "wav_cree": 1,
+      "fichier_wav": "C:/Users/alexw/AppData/Local/Temp/s68_ecrans_kx308pkz/parole/phrase_20261225T214918_688.wav",
+      "moteur": "piper local (voix deja presente, aucun telechargement)",
+      "voix": "data/lab/s31/voix/fr_FR-siwis-medium.onnx",
+      "octets": 63532,
+      "historique_ecrit": 1,
+      "jouee": false
+     },
+     "ok": true
+    }
+   },
+   {
+    "ecran": "mouvements",
+    "action": {
+     "libelle": "bouton « traduire et jouer » puis « chemin BFS vers le cristal »",
+     "clic_os": true,
+     "details": {
+      "commandes_traduire": 7,
+      "commandes_bfs": 7,
+      "cristal_saisi": [
+       "cristal"
+      ],
+      "statut": "chemin BFS : 6 cases, 7 commande(s) · position [4, 1] · cristal saisi : oui",
+      "phrase": "chemin BFS de [1, 3] vers le cristal [4, 1] en evitant [2, 2]"
+     },
+     "ok": true
+    }
+   },
+   {
+    "ecran": "constructeur",
+    "action": {
+     "libelle": "ligne « appellation » + saisie clavier OS « Camille » + bouton « corriger la ligne » (sandbox)",
+     "clic_os": true,
+     "details": {
+      "ligne_selectionnee": true,
+      "saisie": "Camille",
+      "valeur_fiche_copie": "Camille",
+      "statut": "ligne « appellation » corrigée par l'opérateur ; correction propagée dans la mémoire d'identité",
+      "garder_les_indices_constructeur_non_modifies": true
+     },
+     "ok": true
+    }
+   }
+  ],
+  "captures": [
+   {
+    "ecran": "organes",
+    "capture": {
+     "ok": true,
+     "fichier": "data/lab/s68/preuves_visuelles/01_organes.png",
+     "octets": 69174,
+     "sha256": "65b272cc72c7b8e7849f458b4e031ea2191b11f4ea62e4c488006937a86b0814",
+     "taille": [
+      1360,
+      860
+     ],
+     "fg_est_fenetre_au_clic": true,
+     "debordement_horizontal_px": 0,
+     "widgets_hors_fenetre": 0
+    }
+   },
+   {
+    "ecran": "objectifs",
+    "capture": {
+     "ok": true,
+     "fichier": "data/lab/s68/preuves_visuelles/02_objectifs.png",
+     "octets": 57043,
+     "sha256": "8d617505c1b4c8e4281dcc77fa4aef18128798bb244fc9801b011e82a7c94e9b",
+     "taille": [
+      1360,
+      860
+     ],
+     "fg_est_fenetre_au_clic": true,
+     "debordement_horizontal_px": 0,
+     "widgets_hors_fenetre": 0
+    }
+   },
+   {
+    "ecran": "fusion",
+    "capture": {
+     "ok": true,
+     "fichier": "data/lab/s68/preuves_visuelles/03_fusion.png",
+     "octets": 57736,
+     "sha256": "517bef508f6e6e79e5fbf5fc046970ef2b8fde3ddf49e3e40a4388f64b8e619f",
+     "taille": [
+      1360,
+      860
+     ],
+     "fg_est_fenetre_au_clic": true,
+     "debordement_horizontal_px": 0,
+     "widgets_hors_fenetre": 0
+    }
+   },
+   {
+    "ecran": "journal",
+    "capture": {
+     "ok": true,
+     "fichier": "data/lab/s68/preuves_visuelles/04_journal.png",
+     "octets": 101248,
+     "sha256": "c35952a2748fe20a98468a7aec3ba566a4cca3e0ef37c1f8ad82fecd32aa5449",
+     "taille": [
+      1360,
+      860
+     ],
+     "fg_est_fenetre_au_clic": true,
+     "debordement_horizontal_px": 0,
+     "widgets_hors_fenetre": 0
+    }
+   },
+   {
+    "ecran": "api",
+    "capture": {
+     "ok": true,
+     "fichier": "data/lab/s68/preuves_visuelles/05_api.png",
+     "octets": 69637,
+     "sha256": "876326a2d11f13f6511c960fb8966705907805345269d1eda00d6d208dbc08df",
+     "taille": [
+      1360,
+      860
+     ],
+     "fg_est_fenetre_au_clic": true,
+     "debordement_horizontal_px": 0,
+     "widgets_hors_fenetre": 0
+    }
+   },
+   {
+    "ecran": "parler",
+    "capture": {
+     "ok": true,
+     "fichier": "data/lab/s68/preuves_visuelles/06_parler.png",
+     "octets": 66170,
+     "sha256": "d94845d9ad8b7bf3acc66f7467f83aa0428341c96850123946b26e600acc5399",
+     "taille": [
+      1360,
+      860
+     ],
+     "fg_est_fenetre_au_clic": true,
+     "debordement_horizontal_px": 0,
+     "widgets_hors_fenetre": 0
+    }
+   },
+   {
+    "ecran": "mouvements",
+    "capture": {
+     "ok": true,
+     "fichier": "data/lab/s68/preuves_visuelles/07_mouvements.png",
+     "octets": 90316,
+     "sha256": "128fa39433a8bb62c9b1d62e4e3e5b2b2b6cd1f676b8438d6933bec0c5950f66",
+     "taille": [
+      1360,
+      860
+     ],
+     "fg_est_fenetre_au_clic": true,
+     "debordement_horizontal_px": 0,
+     "widgets_hors_fenetre": 0
+    }
+   },
+   {
+    "ecran": "constructeur",
+    "capture": {
+     "ok": true,
+     "fichier": "data/lab/s68/preuves_visuelles/08_constructeur.png",
+     "octets": 84619,
+     "sha256": "415d9a2b496cb5cf54f6cc941c3b70dafcc8e78e7cf066390de44a454346e6aa",
+     "taille": [
+      1360,
+      860
+     ],
+     "fg_est_fenetre_au_clic": true,
+     "debordement_horizontal_px": 0,
+     "widgets_hors_fenetre": 0
+    }
+   }
+  ],
   "originaux_intacts": true,
-  "ok": false
+  "ok": true
  }
 }
