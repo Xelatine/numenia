@@ -1,0 +1,47 @@
+{
+ "schema": "numenia.s70.nuits.etat/1",
+ "session": "S70",
+ "date": "2026-12-25T22:58:54+00:00",
+ "maintenant_local": "2026-12-25T23:58:54+01:00",
+ "planificateur": {
+  "tache": "NumeniaConsolidation_S68",
+  "heure_locale": "23:55",
+  "installe_le": "2026-12-25T19:21:35+00:00",
+  "tache_presente_xml": true,
+  "commande_xml": "\"G:\\mycelia\\.venv\\Scripts\\python.exe\"",
+  "arguments_xml": "\"G:\\mycelia\\scripts\\numenia.py\" consolide --planifie"
+ },
+ "cycles_total": 1,
+ "cycles_reels": 1,
+ "cycles_simules": 0,
+ "nuits_reelles_jours": [
+  "2026-12-25"
+ ],
+ "n_nuits_reelles_couvertes": 1,
+ "n_nuits_reelles_restantes": 13,
+ "dernier_jour_consolide": "2026-12-25",
+ "nuit_2026_12_26_23_55": {
+  "jour_attendu": "2026-12-26",
+  "a_eu_lieu": false,
+  "pas_encore_echue": true,
+  "prochaine_nuit_reelle_attendue": "2026-12-26T23:55:00+01:00",
+  "constat": "la nuit du 2026-12-26 23:55 n'a PAS encore eu lieu (maintenant local 2026-12-25T23:58:54+01:00 < 2026-12-26T23:55:00+01:00) : aucune nuit n'est inventee ; nuits reelles = 1/14, prochaine attendue 2026-12-26T23:55:00+01:00"
+ },
+ "ce_soir_2355": {
+  "quand": "2026-12-25T23:55:00+01:00",
+  "journee_deja_consolidee": true,
+  "fera_un_nouveau_cycle": false,
+  "note": "la journee 2026-12-25 est deja consolidee (dernier jour 2026-12-25) : le declenchement de 23:55 ne cree pas de double cycle"
+ },
+ "rattrapage": {
+  "n_evenements_rattrapage_reels": 0,
+  "rattrapage_publie": false,
+  "constat": "aucune machine eteinte, aucune journee manquee : aucun rattrapage « consolidation en retard » a publier"
+ },
+ "tri_lora_dans_nuit_reelle": {
+  "n_nuits_reelles_avec_tri_lora": 0,
+  "n_entrees_store_tri_reel": 169,
+  "constat": "aucune nuit reelle n'a encore trie d'episodes LoRA : le tri reel S70 (partie B) a ete execute hors nouveau cycle sur la journee deja consolidee (2026-12-25) ; la nuit 2 (2026-12-26T23:55:00+01:00) sera la premiere nuit ou les deux moteurs dormiront ensemble (hook arme, verifie en B5)"
+ },
+ "honnetete": "aucune nuit n'est simulee : seuls les cycles simule=False du magasin reel sont comptes ; les nuits restantes seront produites par le planificateur au fil des jours reellement vecus"
+}
