@@ -1,0 +1,40 @@
+{
+ "schema": "numenia.s70.compteur.tendance/1",
+ "session": "S70",
+ "date": "2026-12-25T22:54:04+00:00",
+ "baseline_s67": 5,
+ "mesures_s70": [
+  4,
+  9,
+  2
+ ],
+ "moyenne_s70": 5.0,
+ "delta_moyen_vs_s67": 0.0,
+ "deltas_entre_mesures": [
+  5,
+  -7
+ ],
+ "direction": "mixte",
+ "ablation_deltas_neutre_moins_prior": [
+  0,
+  0,
+  0
+ ],
+ "ablation_moyenne_neutre_moins_prior": 0.0,
+ "ablation_probante": false,
+ "tendance_descend": false,
+ "baisse_publiee": false,
+ "stagnation_publiee": true,
+ "regles": [
+  "finit_voyelle_XOU_lettre_doublee",
+  "longueur_ge_6_XOU_commence_voyelle",
+  "commence_voyelle_ET_finit_voyelle"
+ ],
+ "compteurs": [
+  4,
+  9,
+  2
+ ],
+ "message": "STAGNATION REPUBLIEE EN TETE : tendance [4, 9, 2] (moyenne 5.0) non strictement sous la baseline 5 avec derniere <= premiere ; ablation non probante (deltas neutre - prior [0, 0, 0]) — ce qui a change : le prior n'elimine plus la bonne hypothese et ne peut plus faire passer le vote de juste a faux (cas du pas 11 corrige : 18 -> 11, 3 sondes OUI justes) ; mais le prior de forme, suspendu avant confirmation, ne accelere pas le compteur — ablations nulles par construction ; aucune 4e mesure, aucune relance.",
+ "note": "la tendance porte sur les 3 mesures S70 avec 3 regles differentes ; le meilleur chiffre isole n'est pas la metrique publiee"
+}

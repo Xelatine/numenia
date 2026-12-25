@@ -1,0 +1,168 @@
+{
+ "schema": "numenia.s70.pont.priors/1",
+ "session": "S70",
+ "date": "2026-12-25T22:53:49+00:00",
+ "source": "consolidation des regles CONFIRMEES (maitrise 10/10) avant S70 : S67 baseline + S68 + S69",
+ "hypotheses_faibles": true,
+ "initialisees_comme_reponses": false,
+ "aucune_sonde_utilisee": true,
+ "alpha_dirichlet": 6.0,
+ "poids_bornes": 0.15,
+ "n_regles_confirmees": 7,
+ "compte_par_forme": {
+  "simple": 2,
+  "ET": 2,
+  "XOU": 3
+ },
+ "proportion_observee": {
+  "simple": 0.2857,
+  "ET": 0.2857,
+  "XOU": 0.4286
+ },
+ "regles_confirmees": [
+  {
+   "session": "S67",
+   "signature": "longueur_ge_6_XOU_finit_voyelle",
+   "forme": "XOU",
+   "compteur": 5
+  },
+  {
+   "session": "S68",
+   "signature": "commence_voyelle",
+   "forme": "simple",
+   "compteur": 5
+  },
+  {
+   "session": "S68",
+   "signature": "paire_XOU_finit_voyelle",
+   "forme": "XOU",
+   "compteur": 4
+  },
+  {
+   "session": "S68",
+   "signature": "voyelles_ge_3",
+   "forme": "simple",
+   "compteur": 18
+  },
+  {
+   "session": "S69",
+   "signature": "finit_voyelle_ET_lettre_doublee",
+   "forme": "ET",
+   "compteur": 2
+  },
+  {
+   "session": "S69",
+   "signature": "paire_ET_lettre_doublee",
+   "forme": "ET",
+   "compteur": 1
+  },
+  {
+   "session": "S69",
+   "signature": "paire_XOU_longueur_ge_6",
+   "forme": "XOU",
+   "compteur": 5
+  }
+ ],
+ "mecanisme": {
+  "etape_1_elargir": {
+   "quand": "tant que les survivants ne sont pas unanimes sur les 10 sondes (doute)",
+   "poids_par_forme": {
+    "simple": 1.0,
+    "ET": 1.0,
+    "XOU": 1.0
+   },
+   "poids_par_signature": {
+    "paire": 1.0,
+    "longueur_ge_6": 1.0,
+    "commence_voyelle": 1.0,
+    "finit_voyelle": 1.0,
+    "lettre_doublee": 1.0,
+    "voyelles_ge_3": 1.0,
+    "paire_ET_longueur_ge_6": 1.0,
+    "paire_XOU_longueur_ge_6": 1.0,
+    "paire_ET_commence_voyelle": 1.0,
+    "paire_XOU_commence_voyelle": 1.0,
+    "paire_ET_finit_voyelle": 1.0,
+    "paire_XOU_finit_voyelle": 1.0,
+    "paire_ET_lettre_doublee": 1.0,
+    "paire_XOU_lettre_doublee": 1.0,
+    "paire_ET_voyelles_ge_3": 1.0,
+    "paire_XOU_voyelles_ge_3": 1.0,
+    "longueur_ge_6_ET_commence_voyelle": 1.0,
+    "longueur_ge_6_XOU_commence_voyelle": 1.0,
+    "longueur_ge_6_ET_finit_voyelle": 1.0,
+    "longueur_ge_6_XOU_finit_voyelle": 1.0,
+    "longueur_ge_6_ET_lettre_doublee": 1.0,
+    "longueur_ge_6_XOU_lettre_doublee": 1.0,
+    "longueur_ge_6_ET_voyelles_ge_3": 1.0,
+    "longueur_ge_6_XOU_voyelles_ge_3": 1.0,
+    "commence_voyelle_ET_finit_voyelle": 1.0,
+    "commence_voyelle_XOU_finit_voyelle": 1.0,
+    "commence_voyelle_ET_lettre_doublee": 1.0,
+    "commence_voyelle_XOU_lettre_doublee": 1.0,
+    "commence_voyelle_ET_voyelles_ge_3": 1.0,
+    "commence_voyelle_XOU_voyelles_ge_3": 1.0,
+    "finit_voyelle_ET_lettre_doublee": 1.0,
+    "finit_voyelle_XOU_lettre_doublee": 1.0,
+    "finit_voyelle_ET_voyelles_ge_3": 1.0,
+    "finit_voyelle_XOU_voyelles_ge_3": 1.0,
+    "lettre_doublee_ET_voyelles_ge_3": 1.0,
+    "lettre_doublee_XOU_voyelles_ge_3": 1.0
+   },
+   "vote": "chaque survivant consistant pese 1.0 ; aucune hypothese consistante n'est eliminee ni affaiblie par le prior ; egalite -> OUI",
+   "prior_actif_dans_le_vote": false
+  },
+  "etape_2_resserrer": {
+   "quand": "confirmation : tous les survivants predisent la meme etiquette sur les 10 sondes",
+   "poids_par_forme": {
+    "simple": 1.15,
+    "ET": 0.85,
+    "XOU": 1.0154
+   },
+   "poids_par_signature": {
+    "paire": 1.15,
+    "longueur_ge_6": 1.15,
+    "commence_voyelle": 1.15,
+    "finit_voyelle": 1.15,
+    "lettre_doublee": 1.15,
+    "voyelles_ge_3": 1.15,
+    "paire_ET_longueur_ge_6": 0.85,
+    "paire_XOU_longueur_ge_6": 1.0154,
+    "paire_ET_commence_voyelle": 0.85,
+    "paire_XOU_commence_voyelle": 1.0154,
+    "paire_ET_finit_voyelle": 0.85,
+    "paire_XOU_finit_voyelle": 1.0154,
+    "paire_ET_lettre_doublee": 0.85,
+    "paire_XOU_lettre_doublee": 1.0154,
+    "paire_ET_voyelles_ge_3": 0.85,
+    "paire_XOU_voyelles_ge_3": 1.0154,
+    "longueur_ge_6_ET_commence_voyelle": 0.85,
+    "longueur_ge_6_XOU_commence_voyelle": 1.0154,
+    "longueur_ge_6_ET_finit_voyelle": 0.85,
+    "longueur_ge_6_XOU_finit_voyelle": 1.0154,
+    "longueur_ge_6_ET_lettre_doublee": 0.85,
+    "longueur_ge_6_XOU_lettre_doublee": 1.0154,
+    "longueur_ge_6_ET_voyelles_ge_3": 0.85,
+    "longueur_ge_6_XOU_voyelles_ge_3": 1.0154,
+    "commence_voyelle_ET_finit_voyelle": 0.85,
+    "commence_voyelle_XOU_finit_voyelle": 1.0154,
+    "commence_voyelle_ET_lettre_doublee": 0.85,
+    "commence_voyelle_XOU_lettre_doublee": 1.0154,
+    "commence_voyelle_ET_voyelles_ge_3": 0.85,
+    "commence_voyelle_XOU_voyelles_ge_3": 1.0154,
+    "finit_voyelle_ET_lettre_doublee": 0.85,
+    "finit_voyelle_XOU_lettre_doublee": 1.0154,
+    "finit_voyelle_ET_voyelles_ge_3": 0.85,
+    "finit_voyelle_XOU_voyelles_ge_3": 1.0154,
+    "lettre_doublee_ET_voyelles_ge_3": 0.85,
+    "lettre_doublee_XOU_voyelles_ge_3": 1.0154
+   },
+   "vote": "poids de forme appliques uniquement apres confirmation ; les survivants etant unanimes, le poids ne change pas la prediction",
+   "prior_actif_dans_le_vote": true,
+   "mise_a_jour": "les schemas de forme ne comptent QUE les regles confirmees (maitrise 10/10), jamais les regles en cours"
+  }
+ },
+ "garde_fou": "un prior ne peut jamais faire passer le vote pondere de juste a faux : hors confirmation le vote est neutre (poids 1.0), en confirmation le vote est unanime",
+ "fige_le": "2026-12-25T22:53:49+00:00",
+ "fige_avant_critere": true
+}

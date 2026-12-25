@@ -1,0 +1,160 @@
+{
+ "schema": "numenia.s70.pont.rejeu_mesure18/1",
+ "session": "S70",
+ "date": "2026-12-25T22:53:49+00:00",
+ "source": "data/lab/s68/compteur/sessions.json session 2 (regle voyelles_ge_3) — relecture + rejeu, aucune nouvelle regle",
+ "regle_signature": "voyelles_ge_3",
+ "n_exemples_source": 18,
+ "compteur_avant_correction": 18,
+ "maitrise_avant": true,
+ "compteur_corrige": 11,
+ "maitrise_corrige": true,
+ "compteur_corrige_priors_s70": 11,
+ "compteur_neutre_attendu": 11,
+ "pas_critique": 11,
+ "survivants_pas11": [
+  {
+   "signature": "voyelles_ge_3",
+   "forme": "simple",
+   "poids_ancien": 0.7574,
+   "poids_corrige": 1.0
+  },
+  {
+   "signature": "longueur_ge_6_XOU_lettre_doublee",
+   "forme": "XOU",
+   "poids_ancien": 0.8073,
+   "poids_corrige": 1.0
+  }
+ ],
+ "confirmation_unanime_au_pas11": false,
+ "phase_au_pas11": "elargir",
+ "sondes_fausses_avant": 3,
+ "sondes_fausses_apres": 0,
+ "sondes_corrigees_detail": [
+  {
+   "sonde": "umycadac",
+   "attendu": "OUI",
+   "predit_ancien": "OUI",
+   "accord_ancien": 1.0,
+   "predit_corrige": "OUI",
+   "accord_corrige": 1.0,
+   "ancien_faux": false,
+   "corrige_faux": false
+  },
+  {
+   "sonde": "agyy",
+   "attendu": "OUI",
+   "predit_ancien": "OUI",
+   "accord_ancien": 1.0,
+   "predit_corrige": "OUI",
+   "accord_corrige": 1.0,
+   "ancien_faux": false,
+   "corrige_faux": false
+  },
+  {
+   "sonde": "evyypesu",
+   "attendu": "OUI",
+   "predit_ancien": "NON",
+   "accord_ancien": 0.5159,
+   "predit_corrige": "OUI",
+   "accord_corrige": 0.5,
+   "ancien_faux": true,
+   "corrige_faux": false
+  },
+  {
+   "sonde": "ipegydoga",
+   "attendu": "OUI",
+   "predit_ancien": "OUI",
+   "accord_ancien": 1.0,
+   "predit_corrige": "OUI",
+   "accord_corrige": 1.0,
+   "ancien_faux": false,
+   "corrige_faux": false
+  },
+  {
+   "sonde": "rypo",
+   "attendu": "NON",
+   "predit_ancien": "NON",
+   "accord_ancien": 1.0,
+   "predit_corrige": "NON",
+   "accord_corrige": 1.0,
+   "ancien_faux": false,
+   "corrige_faux": false
+  },
+  {
+   "sonde": "iketi",
+   "attendu": "OUI",
+   "predit_ancien": "NON",
+   "accord_ancien": 0.5159,
+   "predit_corrige": "OUI",
+   "accord_corrige": 0.5,
+   "ancien_faux": true,
+   "corrige_faux": false
+  },
+  {
+   "sonde": "nawyxyyk",
+   "attendu": "OUI",
+   "predit_ancien": "NON",
+   "accord_ancien": 0.5159,
+   "predit_corrige": "OUI",
+   "accord_corrige": 0.5,
+   "ancien_faux": true,
+   "corrige_faux": false
+  },
+  {
+   "sonde": "wis",
+   "attendu": "NON",
+   "predit_ancien": "NON",
+   "accord_ancien": 1.0,
+   "predit_corrige": "NON",
+   "accord_corrige": 1.0,
+   "ancien_faux": false,
+   "corrige_faux": false
+  },
+  {
+   "sonde": "ram",
+   "attendu": "NON",
+   "predit_ancien": "NON",
+   "accord_ancien": 1.0,
+   "predit_corrige": "NON",
+   "accord_corrige": 1.0,
+   "ancien_faux": false,
+   "corrige_faux": false
+  },
+  {
+   "sonde": "cawe",
+   "attendu": "NON",
+   "predit_ancien": "NON",
+   "accord_ancien": 1.0,
+   "predit_corrige": "NON",
+   "accord_corrige": 1.0,
+   "ancien_faux": false,
+   "corrige_faux": false
+  }
+ ],
+ "sondes_ou_ancien_avait_tort": [
+  "evyypesu",
+  "iketi",
+  "nawyxyyk"
+ ],
+ "votes_juste_vers_faux_avant": 3,
+ "votes_juste_vers_faux_corrige": 0,
+ "etape11_corrigee": {
+  "n": 11,
+  "mot": "hyfee",
+  "etiquette": "OUI",
+  "hypotheses_avant": 5,
+  "hypotheses_apres": 2,
+  "phase": "elargir",
+  "confirmation_unanime": false,
+  "prior_actif_dans_le_vote": false,
+  "poids_prior_utilises": "neutres_1.0",
+  "toutes_hypotheses_consistantes_protegees": true,
+  "sondes_correctes": 10,
+  "accord_min": 0.5,
+  "flips_juste_vers_faux": 0
+ },
+ "cas_pas11_corrige": true,
+ "cas_reste_ouvert": false,
+ "verdict": "CAS DU PAS 11 CORRIGE : avec les priors corriges (elargir d'abord, vote neutre 1.0 tant que non confirme), le vote est juste sur les 3 sondes OUI et la maitrise revient au pas 11 (au lieu de 18) ; l'ancien vote pondere avant confirmation avait fait passer 3 sondes de juste a faux."
+}
