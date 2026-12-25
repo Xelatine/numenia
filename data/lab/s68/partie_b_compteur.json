@@ -1,0 +1,1953 @@
+{
+ "schema": "numenia.s68.partie/1",
+ "session": "S68",
+ "partie": "B",
+ "titre": "La baisse du compteur (priors d'experience, 3 mesures, tendance)",
+ "date": "2026-12-25T19:19:20+00:00",
+ "methode_independante": "Critere annonce avant, priors initialises par consolidation + dopamine, 3 tests inedits, ablation appariee priors neutres.",
+ "ok": true,
+ "n_controles": 5,
+ "n_pass": 5,
+ "n_echec": 0,
+ "n_dette": 0,
+ "echecs": [],
+ "dettes": [],
+ "controles": [
+  {
+   "id": "B-critere-avant",
+   "libelle": "le critere (10/10 sondes tenues a l'ecart, plafond 60) est annonce et ecrit AVANT le premier test",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Comparaison des horodatages critere.json / priors_initiaux.json / premiere session et lecture du critere identique dans critere.json et chaque session.",
+   "preuve": {
+    "critere_date": "2026-12-25T19:17:51+00:00",
+    "prior_init_date": "2026-12-25T19:17:51+00:00",
+    "premiere_session": "2026-12-25T19:17:51+00:00",
+    "maitrise": "10/10 predictions correctes sur 10 sondes tenues a l'ecart (jamais montrees comme exemples), vote majoritaire des hypotheses du version space encore consistantes, evalue apres chaque exemple",
+    "plafond": 60
+   },
+   "proposition": null
+  },
+  {
+   "id": "B-priors-experience",
+   "libelle": "les priors neutres deviennent des priors d'experience : les patterns de la consolidation reelle initialisent les hypotheses du compteur (aucune sonde dans les priors)",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Recalcul independant de la prevalence lexicale sur le corpus consolide (souvenirs + regles + hypotheses + journees) ; lecture des priors figes AVANT test ; verification des entrees COMPTEUR| dans l'etat dopamine ; controle d'horodatage priors < tests.",
+   "preuve": {
+    "priors_initiaux": {
+     "date": "2026-12-25T19:17:51+00:00",
+     "neutre": false,
+     "base": {
+      "paire": 0.9718,
+      "longueur_ge_6": 0.7754,
+      "commence_voyelle": 0.8399,
+      "finit_voyelle": 1.2007,
+      "lettre_doublee": 0.8405,
+      "voyelles_ge_3": 0.7574
+     },
+     "details": {
+      "paire": {
+       "prevalence_corpus_consolide": 0.4718,
+       "chance_declaree": 0.5,
+       "poids": 0.9718
+      },
+      "longueur_ge_6": {
+       "prevalence_corpus_consolide": 0.2754,
+       "chance_declaree": 0.5,
+       "poids": 0.7754
+      },
+      "commence_voyelle": {
+       "prevalence_corpus_consolide": 0.1419,
+       "chance_declaree": 0.35,
+       "poids": 0.8399
+      },
+      "finit_voyelle": {
+       "prevalence_corpus_consolide": 0.6109,
+       "chance_declaree": 0.35,
+       "poids": 1.2007
+      },
+      "lettre_doublee": {
+       "prevalence_corpus_consolide": 0.0767,
+       "chance_declaree": 0.3,
+       "poids": 0.8405
+      },
+      "voyelles_ge_3": {
+       "prevalence_corpus_consolide": 0.2574,
+       "chance_declaree": 0.5,
+       "poids": 0.7574
+      }
+     },
+     "derive_de": {
+      "jours_consolides": [
+       "2026-12-25"
+      ],
+      "n_mots_corpus": 2164,
+      "n_souvenirs": 22,
+      "n_regles": 6,
+      "n_hypotheses": 6,
+      "n_tours_journees": 64
+     },
+     "aucune_sonde_utilisee": true
+    },
+    "dopamine_compteur": {
+     "COMPTEUR|paire": {
+      "poids_acces": 1.4718,
+      "source": "consolidation_S68",
+      "succes": 1
+     },
+     "COMPTEUR|longueur_ge_6": {
+      "poids_acces": 0.7754,
+      "source": "consolidation_S68",
+      "succes": 0
+     },
+     "COMPTEUR|commence_voyelle": {
+      "poids_acces": 1.3399,
+      "source": "consolidation_S68",
+      "succes": 1
+     },
+     "COMPTEUR|finit_voyelle": {
+      "poids_acces": 1.7007,
+      "source": "consolidation_S68",
+      "succes": 1
+     },
+     "COMPTEUR|lettre_doublee": {
+      "poids_acces": 0.8405,
+      "source": "consolidation_S68",
+      "succes": 0
+     },
+     "COMPTEUR|voyelles_ge_3": {
+      "poids_acces": 1.2574,
+      "source": "consolidation_S68",
+      "succes": 1
+     }
+    }
+   },
+   "proposition": null
+  },
+  {
+   "id": "B-nouveaute",
+   "libelle": "3 mesures avec 3 regles differentes jamais vues, sondes renouvelees a chaque mesure et tenues a l'ecart des exemples",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Lecture des signatures et empreintes (baseline S67 + 3 sessions toutes distinctes) ; verification sondes/exemples disjoints ; priors figes avant chaque test.",
+   "preuve": {
+    "signatures": [
+     "longueur_ge_6_XOU_finit_voyelle",
+     "paire_XOU_finit_voyelle",
+     "voyelles_ge_3",
+     "commence_voyelle"
+    ],
+    "empreintes": [
+     "a8d0b38026cebc006013fcccba434163e4793e17fd2c0e06e1cda4364cc7ff42",
+     "77d564346085436bf688a79c08e265b608bfe6b905711826091cee9aa0be3b6c",
+     "a3016666c3e7bd59f5b04a6957fdc205e9e443a1bf42fa8a012ee2b2c9800f47",
+     "40cbdbe87f6d0312fb2f8bbf18b64e57a0340c39e89c9688a3e9883851c105a5"
+    ],
+    "disjoints": [
+     true,
+     true,
+     true
+    ],
+    "n_sondes": [
+     10,
+     10,
+     10
+    ],
+    "compteurs": [
+     4,
+     18,
+     5
+    ]
+   },
+   "proposition": null
+  },
+  {
+   "id": "B-mesure-tendance",
+   "libelle": "le compteur est mesure 3 fois sur des regles differentes et la TENDANCE sur 3 mesures est publiee (pas le meilleur chiffre) ; baisse ou stagnation publiee",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Lecture des 3 sessions, de la baseline S67, du calcul de tendance (moyenne, deltas, direction) et du message de stagnation/baisse ; verification de l'historique.",
+   "preuve": {
+    "baseline_s67": 5,
+    "compteurs_s68": [
+     4,
+     18,
+     5
+    ],
+    "moyenne_s68": 9.0,
+    "direction": "mixte",
+    "baisse_publiee": false,
+    "stagnation_publiee": true,
+    "message": "STAGNATION PUBLIEE : compteur 5 >= baseline S67 5 (delta +0) — le mecanisme n'a pas encore fait baisser le compteur.",
+    "conclusion": "tendance mixte : pas de baisse stable sur les 3 mesures ; publie tel quel",
+    "regles": [
+     "paire XOU finit_voyelle",
+     "voyelles_ge_3",
+     "commence_voyelle"
+    ],
+    "n_nuits_reelles": 1
+   },
+   "proposition": null
+  },
+  {
+   "id": "B-ablation-mecanisme",
+   "libelle": "contre-test : les memes 3 tests rejoues avec priors neutres isolent la part du mecanisme (delta par test + moyenne) ; la tendance sur 3 regles est publiee",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Ablation appariee : chaque test tire est execute deux fois, avec les priors d'experience figes puis avec des poids neutres 1.0 ; comparaison des compteurs et des predictions finales.",
+   "preuve": {
+    "ablation": [
+     {
+      "test_id": "CPT68-20261225T191751-paire_XOU_",
+      "regle_signature": "paire_XOU_finit_voyelle",
+      "compteur_priors_experience": 4,
+      "maitrise_priors_experience": true,
+      "compteur_priors_neutres": 4,
+      "maitrise_priors_neutres": true,
+      "delta_experience_moins_neutre": 0,
+      "sondes_correctes_neutre": 10,
+      "accord_min_final_neutre": 0.6,
+      "predictions_identiques": true
+     },
+     {
+      "test_id": "CPT68-20261225T191751-voyelles_g",
+      "regle_signature": "voyelles_ge_3",
+      "compteur_priors_experience": 18,
+      "maitrise_priors_experience": true,
+      "compteur_priors_neutres": 11,
+      "maitrise_priors_neutres": true,
+      "delta_experience_moins_neutre": 7,
+      "sondes_correctes_neutre": 10,
+      "accord_min_final_neutre": 0.5,
+      "predictions_identiques": true
+     },
+     {
+      "test_id": "CPT68-20261225T191751-commence_v",
+      "regle_signature": "commence_voyelle",
+      "compteur_priors_experience": 5,
+      "maitrise_priors_experience": true,
+      "compteur_priors_neutres": 5,
+      "maitrise_priors_neutres": true,
+      "delta_experience_moins_neutre": 0,
+      "sondes_correctes_neutre": 10,
+      "accord_min_final_neutre": 0.6667,
+      "predictions_identiques": true
+     }
+    ],
+    "delta_moyen_experience_moins_neutre": 2.3333,
+    "tests_identiques": true,
+    "tendance_3_mesures": {
+     "schema": "numenia.s68.compteur.tendance/1",
+     "session": "S68",
+     "date": "2026-12-25T19:17:51+00:00",
+     "baseline_s67": 5,
+     "mesures_s68": [
+      4,
+      18,
+      5
+     ],
+     "moyenne_s68": 9.0,
+     "delta_moyen_vs_s67": 4.0,
+     "deltas_entre_mesures": [
+      14,
+      -13
+     ],
+     "direction": "mixte",
+     "baisse_publiee": false,
+     "stagnation_publiee": true,
+     "regles": [
+      "paire_XOU_finit_voyelle",
+      "voyelles_ge_3",
+      "commence_voyelle"
+     ],
+     "compteurs": [
+      4,
+      18,
+      5
+     ],
+     "note": "la tendance porte sur les 3 mesures S68 avec 3 regles differentes ; le meilleur chiffre isole n'est pas la metrique publiee"
+    }
+   },
+   "proposition": null
+  }
+ ],
+ "notes": [
+  "Une seule vraie nuit de consolidation avant ces mesures ; la tendance sur 3 regles est publiee telle quelle."
+ ],
+ "mesures": {
+  "schema": "numenia.s68.compteur.mesures/1",
+  "session": "S68",
+  "date": "2026-12-25T19:17:51+00:00",
+  "critere": [
+   {
+    "schema": "numenia.s67.compteur.critere/1",
+    "session": "S68",
+    "annonce_avant_test": true,
+    "tache": "classifier des mots inedits OUI/NON selon une regle jamais vue (predicat simple ou combinaison ET/XOU de deux predicats)",
+    "maitrise": "10/10 predictions correctes sur 10 sondes tenues a l'ecart (jamais montrees comme exemples), vote majoritaire des hypotheses du version space encore consistantes, evalue apres chaque exemple",
+    "compteur": "nombre d'exemples necessaires pour atteindre la maitrise (plus petit = apprentissage plus rapide)",
+    "plafond": 60,
+    "en_cas_de_plafond": "compteur = 60, statut non_maitrise publie tel quel (jamais masque)",
+    "nouveaute": "regle tiree avec entropie OS (secrets) ; signature et empreinte des mots interdites si deja dans l'historique (jamais le meme test deux fois)",
+    "stagnation": "si compteur >= compteur de la session precedente, stagnation_publiee=true et message explicite",
+    "poids_priors": "vote pondere par les acquis d'experience S67 si presents ; baseline = poids neutres 1.0 (aucun acquis sur cette famille)",
+    "espace_hypotheses": 36,
+    "date": "2026-12-25T19:17:51+00:00",
+    "priors": "initialises par les patterns de la consolidation reelle avant le tirage du test ; renforces par la dopamine apres chaque session ; aucune sonde dans les priors",
+    "tendance": "3 mesures avec 3 regles differentes jamais vues ; la tendance sur 3 mesures est publiee, pas le meilleur chiffre"
+   }
+  ],
+  "priors_initiaux": {
+   "schema": "numenia.s68.compteur.priors/1",
+   "session": "S68",
+   "date": "2026-12-25T19:17:51+00:00",
+   "source": "patterns de la consolidation reelle : souvenirs consolides + regles extraites + hypotheses + journees consolidees",
+   "neutre": false,
+   "derive_de": {
+    "jours_consolides": [
+     "2026-12-25"
+    ],
+    "n_mots_corpus": 2164,
+    "n_souvenirs": 22,
+    "n_regles": 6,
+    "n_hypotheses": 6,
+    "n_tours_journees": 64
+   },
+   "base": {
+    "paire": 0.9718,
+    "longueur_ge_6": 0.7754,
+    "commence_voyelle": 0.8399,
+    "finit_voyelle": 1.2007,
+    "lettre_doublee": 0.8405,
+    "voyelles_ge_3": 0.7574
+   },
+   "details": {
+    "paire": {
+     "prevalence_corpus_consolide": 0.4718,
+     "chance_declaree": 0.5,
+     "poids": 0.9718
+    },
+    "longueur_ge_6": {
+     "prevalence_corpus_consolide": 0.2754,
+     "chance_declaree": 0.5,
+     "poids": 0.7754
+    },
+    "commence_voyelle": {
+     "prevalence_corpus_consolide": 0.1419,
+     "chance_declaree": 0.35,
+     "poids": 0.8399
+    },
+    "finit_voyelle": {
+     "prevalence_corpus_consolide": 0.6109,
+     "chance_declaree": 0.35,
+     "poids": 1.2007
+    },
+    "lettre_doublee": {
+     "prevalence_corpus_consolide": 0.0767,
+     "chance_declaree": 0.3,
+     "poids": 0.8405
+    },
+    "voyelles_ge_3": {
+     "prevalence_corpus_consolide": 0.2574,
+     "chance_declaree": 0.5,
+     "poids": 0.7574
+    }
+   },
+   "poids": {
+    "paire": 0.9718,
+    "longueur_ge_6": 0.7754,
+    "commence_voyelle": 0.8399,
+    "finit_voyelle": 1.2007,
+    "lettre_doublee": 0.8405,
+    "voyelles_ge_3": 0.7574,
+    "paire_ET_longueur_ge_6": 0.8681,
+    "paire_XOU_longueur_ge_6": 0.8681,
+    "paire_ET_commence_voyelle": 0.9034,
+    "paire_XOU_commence_voyelle": 0.9034,
+    "paire_ET_finit_voyelle": 1.0802,
+    "paire_XOU_finit_voyelle": 1.0802,
+    "paire_ET_lettre_doublee": 0.9038,
+    "paire_XOU_lettre_doublee": 0.9038,
+    "paire_ET_voyelles_ge_3": 0.8579,
+    "paire_XOU_voyelles_ge_3": 0.8579,
+    "longueur_ge_6_ET_commence_voyelle": 0.807,
+    "longueur_ge_6_XOU_commence_voyelle": 0.807,
+    "longueur_ge_6_ET_finit_voyelle": 0.9649,
+    "longueur_ge_6_XOU_finit_voyelle": 0.9649,
+    "longueur_ge_6_ET_lettre_doublee": 0.8073,
+    "longueur_ge_6_XOU_lettre_doublee": 0.8073,
+    "longueur_ge_6_ET_voyelles_ge_3": 0.7663,
+    "longueur_ge_6_XOU_voyelles_ge_3": 0.7663,
+    "commence_voyelle_ET_finit_voyelle": 1.0042,
+    "commence_voyelle_XOU_finit_voyelle": 1.0042,
+    "commence_voyelle_ET_lettre_doublee": 0.8402,
+    "commence_voyelle_XOU_lettre_doublee": 0.8402,
+    "commence_voyelle_ET_voyelles_ge_3": 0.7976,
+    "commence_voyelle_XOU_voyelles_ge_3": 0.7976,
+    "finit_voyelle_ET_lettre_doublee": 1.0046,
+    "finit_voyelle_XOU_lettre_doublee": 1.0046,
+    "finit_voyelle_ET_voyelles_ge_3": 0.9536,
+    "finit_voyelle_XOU_voyelles_ge_3": 0.9536,
+    "lettre_doublee_ET_voyelles_ge_3": 0.7979,
+    "lettre_doublee_XOU_voyelles_ge_3": 0.7979
+   },
+   "aucune_sonde_utilisee": true,
+   "note": "les priors sont calcules AVANT le tirage du test, uniquement sur le corpus vecu et consolide ; aucune sonde ni regle du test n'entre dans leur calcul"
+  },
+  "n_nuits_reelles_au_moment_des_mesures": 1,
+  "honnetete_nuits": "une seule vraie nuit de consolidation (2026-12-25) avant ces mesures ; les nuits suivantes seront reelles et le planificateur les produira",
+  "sessions": [
+   {
+    "schema": "numenia.s68.compteur.session/1",
+    "session": "S68",
+    "date": "2026-12-25T19:17:51+00:00",
+    "test_id": "CPT68-20261225T191751-paire_XOU_",
+    "n_session": 1,
+    "critere": [
+     {
+      "schema": "numenia.s67.compteur.critere/1",
+      "session": "S68",
+      "annonce_avant_test": true,
+      "tache": "classifier des mots inedits OUI/NON selon une regle jamais vue (predicat simple ou combinaison ET/XOU de deux predicats)",
+      "maitrise": "10/10 predictions correctes sur 10 sondes tenues a l'ecart (jamais montrees comme exemples), vote majoritaire des hypotheses du version space encore consistantes, evalue apres chaque exemple",
+      "compteur": "nombre d'exemples necessaires pour atteindre la maitrise (plus petit = apprentissage plus rapide)",
+      "plafond": 60,
+      "en_cas_de_plafond": "compteur = 60, statut non_maitrise publie tel quel (jamais masque)",
+      "nouveaute": "regle tiree avec entropie OS (secrets) ; signature et empreinte des mots interdites si deja dans l'historique (jamais le meme test deux fois)",
+      "stagnation": "si compteur >= compteur de la session precedente, stagnation_publiee=true et message explicite",
+      "poids_priors": "vote pondere par les acquis d'experience S67 si presents ; baseline = poids neutres 1.0 (aucun acquis sur cette famille)",
+      "espace_hypotheses": 36,
+      "date": "2026-12-25T19:17:51+00:00",
+      "priors": "initialises par les patterns de la consolidation reelle avant le tirage du test ; renforces par la dopamine apres chaque session ; aucune sonde dans les priors",
+      "tendance": "3 mesures avec 3 regles differentes jamais vues ; la tendance sur 3 mesures est publiee, pas le meilleur chiffre"
+     }
+    ],
+    "critere_annonce_avant_test": true,
+    "priors_utilises": {
+     "schema": "numenia.s68.compteur.priors/1",
+     "session": "S68",
+     "date": "2026-12-25T19:17:51+00:00",
+     "source": "poids d'experience : consolidation (initialisation) + dopamine (renforcement des ingredients des regles maitrisees)",
+     "neutre": false,
+     "base": {
+      "paire": 0.9718,
+      "longueur_ge_6": 0.7754,
+      "commence_voyelle": 0.8399,
+      "finit_voyelle": 1.2007,
+      "lettre_doublee": 0.8405,
+      "voyelles_ge_3": 0.7574
+     },
+     "details": {
+      "paire": {
+       "poids_dopamine": 0.9718,
+       "source": "consolidation_S68",
+       "succes": 0,
+       "echecs": 0,
+       "cout_eleve": 0.0,
+       "marque": null
+      },
+      "longueur_ge_6": {
+       "poids_dopamine": 0.7754,
+       "source": "consolidation_S68",
+       "succes": 0,
+       "echecs": 0,
+       "cout_eleve": 0.0,
+       "marque": null
+      },
+      "commence_voyelle": {
+       "poids_dopamine": 0.8399,
+       "source": "consolidation_S68",
+       "succes": 0,
+       "echecs": 0,
+       "cout_eleve": 0.0,
+       "marque": null
+      },
+      "finit_voyelle": {
+       "poids_dopamine": 1.2007,
+       "source": "consolidation_S68",
+       "succes": 0,
+       "echecs": 0,
+       "cout_eleve": 0.0,
+       "marque": null
+      },
+      "lettre_doublee": {
+       "poids_dopamine": 0.8405,
+       "source": "consolidation_S68",
+       "succes": 0,
+       "echecs": 0,
+       "cout_eleve": 0.0,
+       "marque": null
+      },
+      "voyelles_ge_3": {
+       "poids_dopamine": 0.7574,
+       "source": "consolidation_S68",
+       "succes": 0,
+       "echecs": 0,
+       "cout_eleve": 0.0,
+       "marque": null
+      }
+     },
+     "poids": {
+      "paire": 0.9718,
+      "longueur_ge_6": 0.7754,
+      "commence_voyelle": 0.8399,
+      "finit_voyelle": 1.2007,
+      "lettre_doublee": 0.8405,
+      "voyelles_ge_3": 0.7574,
+      "paire_ET_longueur_ge_6": 0.8681,
+      "paire_XOU_longueur_ge_6": 0.8681,
+      "paire_ET_commence_voyelle": 0.9034,
+      "paire_XOU_commence_voyelle": 0.9034,
+      "paire_ET_finit_voyelle": 1.0802,
+      "paire_XOU_finit_voyelle": 1.0802,
+      "paire_ET_lettre_doublee": 0.9038,
+      "paire_XOU_lettre_doublee": 0.9038,
+      "paire_ET_voyelles_ge_3": 0.8579,
+      "paire_XOU_voyelles_ge_3": 0.8579,
+      "longueur_ge_6_ET_commence_voyelle": 0.807,
+      "longueur_ge_6_XOU_commence_voyelle": 0.807,
+      "longueur_ge_6_ET_finit_voyelle": 0.9649,
+      "longueur_ge_6_XOU_finit_voyelle": 0.9649,
+      "longueur_ge_6_ET_lettre_doublee": 0.8073,
+      "longueur_ge_6_XOU_lettre_doublee": 0.8073,
+      "longueur_ge_6_ET_voyelles_ge_3": 0.7663,
+      "longueur_ge_6_XOU_voyelles_ge_3": 0.7663,
+      "commence_voyelle_ET_finit_voyelle": 1.0042,
+      "commence_voyelle_XOU_finit_voyelle": 1.0042,
+      "commence_voyelle_ET_lettre_doublee": 0.8402,
+      "commence_voyelle_XOU_lettre_doublee": 0.8402,
+      "commence_voyelle_ET_voyelles_ge_3": 0.7976,
+      "commence_voyelle_XOU_voyelles_ge_3": 0.7976,
+      "finit_voyelle_ET_lettre_doublee": 1.0046,
+      "finit_voyelle_XOU_lettre_doublee": 1.0046,
+      "finit_voyelle_ET_voyelles_ge_3": 0.9536,
+      "finit_voyelle_XOU_voyelles_ge_3": 0.9536,
+      "lettre_doublee_ET_voyelles_ge_3": 0.7979,
+      "lettre_doublee_XOU_voyelles_ge_3": 0.7979
+     },
+     "aucune_sonde_utilisee": true,
+     "fige_le": "2026-12-25T19:17:51+00:00"
+    },
+    "priors_neutres": false,
+    "regle_signature": "paire_XOU_finit_voyelle",
+    "regle_description": "paire XOU finit_voyelle",
+    "empreinte_test": "77d564346085436bf688a79c08e265b608bfe6b905711826091cee9aa0be3b6c",
+    "test_inedit": true,
+    "n_hypotheses_initiales": 36,
+    "sondes_et_exemples_disjoints": true,
+    "familles_renforcees_apres": {
+     "signature": "paire_XOU_finit_voyelle",
+     "ingredients": [
+      "paire",
+      "finit_voyelle"
+     ],
+     "signaux": [
+      {
+       "ingredient": "paire",
+       "poids_avant": 0.9718,
+       "poids_apres": 1.4718,
+       "delta": 0.5
+      },
+      {
+       "ingredient": "finit_voyelle",
+       "poids_avant": 1.2007,
+       "poids_apres": 1.7007,
+       "delta": 0.5
+      }
+     ]
+    },
+    "compteur": 4,
+    "maitrise": true,
+    "statut": "maitrise",
+    "n_exemples": 4,
+    "n_sondes": 10,
+    "sondes_correctes_finales": 10,
+    "accord_min_final": 0.626,
+    "hypotheses_survivantes_finales": 5,
+    "sondes": [
+     "ifutavug",
+     "tohi",
+     "kohog",
+     "viirafip",
+     "xuukynep",
+     "ylux",
+     "vuraa",
+     "bud",
+     "kix",
+     "cummanide"
+    ],
+    "predictions_finales": [
+     {
+      "mot": "ifutavug",
+      "predit": "OUI",
+      "attendu": "OUI"
+     },
+     {
+      "mot": "tohi",
+      "predit": "NON",
+      "attendu": "NON"
+     },
+     {
+      "mot": "kohog",
+      "predit": "NON",
+      "attendu": "NON"
+     },
+     {
+      "mot": "viirafip",
+      "predit": "OUI",
+      "attendu": "OUI"
+     },
+     {
+      "mot": "xuukynep",
+      "predit": "OUI",
+      "attendu": "OUI"
+     },
+     {
+      "mot": "ylux",
+      "predit": "OUI",
+      "attendu": "OUI"
+     },
+     {
+      "mot": "vuraa",
+      "predit": "OUI",
+      "attendu": "OUI"
+     },
+     {
+      "mot": "bud",
+      "predit": "NON",
+      "attendu": "NON"
+     },
+     {
+      "mot": "kix",
+      "predit": "NON",
+      "attendu": "NON"
+     },
+     {
+      "mot": "cummanide",
+      "predit": "OUI",
+      "attendu": "OUI"
+     }
+    ],
+    "exemples": [
+     {
+      "n": 1,
+      "mot": "wigerr",
+      "etiquette": "OUI",
+      "hypotheses_avant": 36,
+      "hypotheses_apres": 15,
+      "sondes_correctes": 6,
+      "accord_min": 0.5225
+     },
+     {
+      "n": 2,
+      "mot": "pufa",
+      "etiquette": "NON",
+      "hypotheses_avant": 15,
+      "hypotheses_apres": 10,
+      "sondes_correctes": 8,
+      "accord_min": 0.514
+     },
+     {
+      "n": 3,
+      "mot": "hyzux",
+      "etiquette": "NON",
+      "hypotheses_avant": 10,
+      "hypotheses_apres": 10,
+      "sondes_correctes": 8,
+      "accord_min": 0.514
+     },
+     {
+      "n": 4,
+      "mot": "atofy",
+      "etiquette": "OUI",
+      "hypotheses_avant": 10,
+      "hypotheses_apres": 5,
+      "sondes_correctes": 10,
+      "accord_min": 0.626
+     }
+    ],
+    "duree_ms": 0.619,
+    "poids_priors": {
+     "schema": "numenia.s68.compteur.priors/1",
+     "session": "S68",
+     "date": "2026-12-25T19:17:51+00:00",
+     "source": "poids d'experience : consolidation (initialisation) + dopamine (renforcement des ingredients des regles maitrisees)",
+     "neutre": false,
+     "base": {
+      "paire": 0.9718,
+      "longueur_ge_6": 0.7754,
+      "commence_voyelle": 0.8399,
+      "finit_voyelle": 1.2007,
+      "lettre_doublee": 0.8405,
+      "voyelles_ge_3": 0.7574
+     },
+     "details": {
+      "paire": {
+       "poids_dopamine": 0.9718,
+       "source": "consolidation_S68",
+       "succes": 0,
+       "echecs": 0,
+       "cout_eleve": 0.0,
+       "marque": null
+      },
+      "longueur_ge_6": {
+       "poids_dopamine": 0.7754,
+       "source": "consolidation_S68",
+       "succes": 0,
+       "echecs": 0,
+       "cout_eleve": 0.0,
+       "marque": null
+      },
+      "commence_voyelle": {
+       "poids_dopamine": 0.8399,
+       "source": "consolidation_S68",
+       "succes": 0,
+       "echecs": 0,
+       "cout_eleve": 0.0,
+       "marque": null
+      },
+      "finit_voyelle": {
+       "poids_dopamine": 1.2007,
+       "source": "consolidation_S68",
+       "succes": 0,
+       "echecs": 0,
+       "cout_eleve": 0.0,
+       "marque": null
+      },
+      "lettre_doublee": {
+       "poids_dopamine": 0.8405,
+       "source": "consolidation_S68",
+       "succes": 0,
+       "echecs": 0,
+       "cout_eleve": 0.0,
+       "marque": null
+      },
+      "voyelles_ge_3": {
+       "poids_dopamine": 0.7574,
+       "source": "consolidation_S68",
+       "succes": 0,
+       "echecs": 0,
+       "cout_eleve": 0.0,
+       "marque": null
+      }
+     },
+     "poids": {
+      "paire": 0.9718,
+      "longueur_ge_6": 0.7754,
+      "commence_voyelle": 0.8399,
+      "finit_voyelle": 1.2007,
+      "lettre_doublee": 0.8405,
+      "voyelles_ge_3": 0.7574,
+      "paire_ET_longueur_ge_6": 0.8681,
+      "paire_XOU_longueur_ge_6": 0.8681,
+      "paire_ET_commence_voyelle": 0.9034,
+      "paire_XOU_commence_voyelle": 0.9034,
+      "paire_ET_finit_voyelle": 1.0802,
+      "paire_XOU_finit_voyelle": 1.0802,
+      "paire_ET_lettre_doublee": 0.9038,
+      "paire_XOU_lettre_doublee": 0.9038,
+      "paire_ET_voyelles_ge_3": 0.8579,
+      "paire_XOU_voyelles_ge_3": 0.8579,
+      "longueur_ge_6_ET_commence_voyelle": 0.807,
+      "longueur_ge_6_XOU_commence_voyelle": 0.807,
+      "longueur_ge_6_ET_finit_voyelle": 0.9649,
+      "longueur_ge_6_XOU_finit_voyelle": 0.9649,
+      "longueur_ge_6_ET_lettre_doublee": 0.8073,
+      "longueur_ge_6_XOU_lettre_doublee": 0.8073,
+      "longueur_ge_6_ET_voyelles_ge_3": 0.7663,
+      "longueur_ge_6_XOU_voyelles_ge_3": 0.7663,
+      "commence_voyelle_ET_finit_voyelle": 1.0042,
+      "commence_voyelle_XOU_finit_voyelle": 1.0042,
+      "commence_voyelle_ET_lettre_doublee": 0.8402,
+      "commence_voyelle_XOU_lettre_doublee": 0.8402,
+      "commence_voyelle_ET_voyelles_ge_3": 0.7976,
+      "commence_voyelle_XOU_voyelles_ge_3": 0.7976,
+      "finit_voyelle_ET_lettre_doublee": 1.0046,
+      "finit_voyelle_XOU_lettre_doublee": 1.0046,
+      "finit_voyelle_ET_voyelles_ge_3": 0.9536,
+      "finit_voyelle_XOU_voyelles_ge_3": 0.9536,
+      "lettre_doublee_ET_voyelles_ge_3": 0.7979,
+      "lettre_doublee_XOU_voyelles_ge_3": 0.7979
+     },
+     "aucune_sonde_utilisee": true,
+     "fige_le": "2026-12-25T19:17:51+00:00"
+    },
+    "comparaison_precedent": {
+     "precedent": "S67",
+     "test_id": "CPT-20261225T172458-longueur",
+     "compteur_precedent": 5,
+     "delta": -1,
+     "stagne": false
+    }
+   },
+   {
+    "schema": "numenia.s68.compteur.session/1",
+    "session": "S68",
+    "date": "2026-12-25T19:17:51+00:00",
+    "test_id": "CPT68-20261225T191751-voyelles_g",
+    "n_session": 2,
+    "critere": [
+     {
+      "schema": "numenia.s67.compteur.critere/1",
+      "session": "S68",
+      "annonce_avant_test": true,
+      "tache": "classifier des mots inedits OUI/NON selon une regle jamais vue (predicat simple ou combinaison ET/XOU de deux predicats)",
+      "maitrise": "10/10 predictions correctes sur 10 sondes tenues a l'ecart (jamais montrees comme exemples), vote majoritaire des hypotheses du version space encore consistantes, evalue apres chaque exemple",
+      "compteur": "nombre d'exemples necessaires pour atteindre la maitrise (plus petit = apprentissage plus rapide)",
+      "plafond": 60,
+      "en_cas_de_plafond": "compteur = 60, statut non_maitrise publie tel quel (jamais masque)",
+      "nouveaute": "regle tiree avec entropie OS (secrets) ; signature et empreinte des mots interdites si deja dans l'historique (jamais le meme test deux fois)",
+      "stagnation": "si compteur >= compteur de la session precedente, stagnation_publiee=true et message explicite",
+      "poids_priors": "vote pondere par les acquis d'experience S67 si presents ; baseline = poids neutres 1.0 (aucun acquis sur cette famille)",
+      "espace_hypotheses": 36,
+      "date": "2026-12-25T19:17:51+00:00",
+      "priors": "initialises par les patterns de la consolidation reelle avant le tirage du test ; renforces par la dopamine apres chaque session ; aucune sonde dans les priors",
+      "tendance": "3 mesures avec 3 regles differentes jamais vues ; la tendance sur 3 mesures est publiee, pas le meilleur chiffre"
+     }
+    ],
+    "critere_annonce_avant_test": true,
+    "priors_utilises": {
+     "schema": "numenia.s68.compteur.priors/1",
+     "session": "S68",
+     "date": "2026-12-25T19:17:51+00:00",
+     "source": "poids d'experience : consolidation (initialisation) + dopamine (renforcement des ingredients des regles maitrisees)",
+     "neutre": false,
+     "base": {
+      "paire": 1.4718,
+      "longueur_ge_6": 0.7754,
+      "commence_voyelle": 0.8399,
+      "finit_voyelle": 1.5,
+      "lettre_doublee": 0.8405,
+      "voyelles_ge_3": 0.7574
+     },
+     "details": {
+      "paire": {
+       "poids_dopamine": 1.4718,
+       "source": "consolidation_S68",
+       "succes": 1,
+       "echecs": 0,
+       "cout_eleve": 0.0,
+       "marque": "recompense"
+      },
+      "longueur_ge_6": {
+       "poids_dopamine": 0.7754,
+       "source": "consolidation_S68",
+       "succes": 0,
+       "echecs": 0,
+       "cout_eleve": 0.0,
+       "marque": null
+      },
+      "commence_voyelle": {
+       "poids_dopamine": 0.8399,
+       "source": "consolidation_S68",
+       "succes": 0,
+       "echecs": 0,
+       "cout_eleve": 0.0,
+       "marque": null
+      },
+      "finit_voyelle": {
+       "poids_dopamine": 1.7007,
+       "source": "consolidation_S68",
+       "succes": 1,
+       "echecs": 0,
+       "cout_eleve": 0.0,
+       "marque": "recompense"
+      },
+      "lettre_doublee": {
+       "poids_dopamine": 0.8405,
+       "source": "consolidation_S68",
+       "succes": 0,
+       "echecs": 0,
+       "cout_eleve": 0.0,
+       "marque": null
+      },
+      "voyelles_ge_3": {
+       "poids_dopamine": 0.7574,
+       "source": "consolidation_S68",
+       "succes": 0,
+       "echecs": 0,
+       "cout_eleve": 0.0,
+       "marque": null
+      }
+     },
+     "poids": {
+      "paire": 1.4718,
+      "longueur_ge_6": 0.7754,
+      "commence_voyelle": 0.8399,
+      "finit_voyelle": 1.5,
+      "lettre_doublee": 0.8405,
+      "voyelles_ge_3": 0.7574,
+      "paire_ET_longueur_ge_6": 1.0683,
+      "paire_XOU_longueur_ge_6": 1.0683,
+      "paire_ET_commence_voyelle": 1.1118,
+      "paire_XOU_commence_voyelle": 1.1118,
+      "paire_ET_finit_voyelle": 1.4858,
+      "paire_XOU_finit_voyelle": 1.4858,
+      "paire_ET_lettre_doublee": 1.1122,
+      "paire_XOU_lettre_doublee": 1.1122,
+      "paire_ET_voyelles_ge_3": 1.0558,
+      "paire_XOU_voyelles_ge_3": 1.0558,
+      "longueur_ge_6_ET_commence_voyelle": 0.807,
+      "longueur_ge_6_XOU_commence_voyelle": 0.807,
+      "longueur_ge_6_ET_finit_voyelle": 1.0785,
+      "longueur_ge_6_XOU_finit_voyelle": 1.0785,
+      "longueur_ge_6_ET_lettre_doublee": 0.8073,
+      "longueur_ge_6_XOU_lettre_doublee": 0.8073,
+      "longueur_ge_6_ET_voyelles_ge_3": 0.7663,
+      "longueur_ge_6_XOU_voyelles_ge_3": 0.7663,
+      "commence_voyelle_ET_finit_voyelle": 1.1224,
+      "commence_voyelle_XOU_finit_voyelle": 1.1224,
+      "commence_voyelle_ET_lettre_doublee": 0.8402,
+      "commence_voyelle_XOU_lettre_doublee": 0.8402,
+      "commence_voyelle_ET_voyelles_ge_3": 0.7976,
+      "commence_voyelle_XOU_voyelles_ge_3": 0.7976,
+      "finit_voyelle_ET_lettre_doublee": 1.1228,
+      "finit_voyelle_XOU_lettre_doublee": 1.1228,
+      "finit_voyelle_ET_voyelles_ge_3": 1.0659,
+      "finit_voyelle_XOU_voyelles_ge_3": 1.0659,
+      "lettre_doublee_ET_voyelles_ge_3": 0.7979,
+      "lettre_doublee_XOU_voyelles_ge_3": 0.7979
+     },
+     "aucune_sonde_utilisee": true,
+     "fige_le": "2026-12-25T19:17:51+00:00"
+    },
+    "priors_neutres": false,
+    "regle_signature": "voyelles_ge_3",
+    "regle_description": "voyelles_ge_3",
+    "empreinte_test": "a3016666c3e7bd59f5b04a6957fdc205e9e443a1bf42fa8a012ee2b2c9800f47",
+    "test_inedit": true,
+    "n_hypotheses_initiales": 36,
+    "sondes_et_exemples_disjoints": true,
+    "familles_renforcees_apres": {
+     "signature": "voyelles_ge_3",
+     "ingredients": [
+      "voyelles_ge_3"
+     ],
+     "signaux": [
+      {
+       "ingredient": "voyelles_ge_3",
+       "poids_avant": 0.7574,
+       "poids_apres": 1.2574,
+       "delta": 0.5
+      }
+     ]
+    },
+    "compteur": 18,
+    "maitrise": true,
+    "statut": "maitrise",
+    "n_exemples": 18,
+    "n_sondes": 10,
+    "sondes_correctes_finales": 10,
+    "accord_min_final": 1.0,
+    "hypotheses_survivantes_finales": 1,
+    "sondes": [
+     "umycadac",
+     "agyy",
+     "evyypesu",
+     "ipegydoga",
+     "rypo",
+     "iketi",
+     "nawyxyyk",
+     "wis",
+     "ram",
+     "cawe"
+    ],
+    "predictions_finales": [
+     {
+      "mot": "umycadac",
+      "predit": "OUI",
+      "attendu": "OUI"
+     },
+     {
+      "mot": "agyy",
+      "predit": "OUI",
+      "attendu": "OUI"
+     },
+     {
+      "mot": "evyypesu",
+      "predit": "OUI",
+      "attendu": "OUI"
+     },
+     {
+      "mot": "ipegydoga",
+      "predit": "OUI",
+      "attendu": "OUI"
+     },
+     {
+      "mot": "rypo",
+      "predit": "NON",
+      "attendu": "NON"
+     },
+     {
+      "mot": "iketi",
+      "predit": "OUI",
+      "attendu": "OUI"
+     },
+     {
+      "mot": "nawyxyyk",
+      "predit": "OUI",
+      "attendu": "OUI"
+     },
+     {
+      "mot": "wis",
+      "predit": "NON",
+      "attendu": "NON"
+     },
+     {
+      "mot": "ram",
+      "predit": "NON",
+      "attendu": "NON"
+     },
+     {
+      "mot": "cawe",
+      "predit": "NON",
+      "attendu": "NON"
+     }
+    ],
+    "exemples": [
+     {
+      "n": 1,
+      "mot": "ifynehe",
+      "etiquette": "OUI",
+      "hypotheses_avant": 36,
+      "hypotheses_apres": 18,
+      "sondes_correctes": 7,
+      "accord_min": 0.5127
+     },
+     {
+      "n": 2,
+      "mot": "aluteca",
+      "etiquette": "OUI",
+      "hypotheses_avant": 18,
+      "hypotheses_apres": 18,
+      "sondes_correctes": 7,
+      "accord_min": 0.5127
+     },
+     {
+      "n": 3,
+      "mot": "zafa",
+      "etiquette": "NON",
+      "hypotheses_avant": 18,
+      "hypotheses_apres": 13,
+      "sondes_correctes": 8,
+      "accord_min": 0.5486
+     },
+     {
+      "n": 4,
+      "mot": "uzoxaxycy",
+      "etiquette": "OUI",
+      "hypotheses_avant": 13,
+      "hypotheses_apres": 13,
+      "sondes_correctes": 8,
+      "accord_min": 0.5486
+     },
+     {
+      "n": 5,
+      "mot": "rezejyz",
+      "etiquette": "OUI",
+      "hypotheses_avant": 13,
+      "hypotheses_apres": 5,
+      "sondes_correctes": 8,
+      "accord_min": 0.5889
+     },
+     {
+      "n": 6,
+      "mot": "oha",
+      "etiquette": "NON",
+      "hypotheses_avant": 5,
+      "hypotheses_apres": 5,
+      "sondes_correctes": 8,
+      "accord_min": 0.5889
+     },
+     {
+      "n": 7,
+      "mot": "jyrybel",
+      "etiquette": "OUI",
+      "hypotheses_avant": 5,
+      "hypotheses_apres": 5,
+      "sondes_correctes": 8,
+      "accord_min": 0.5889
+     },
+     {
+      "n": 8,
+      "mot": "dobymyxy",
+      "etiquette": "OUI",
+      "hypotheses_avant": 5,
+      "hypotheses_apres": 5,
+      "sondes_correctes": 8,
+      "accord_min": 0.5889
+     },
+     {
+      "n": 9,
+      "mot": "ure",
+      "etiquette": "NON",
+      "hypotheses_avant": 5,
+      "hypotheses_apres": 5,
+      "sondes_correctes": 8,
+      "accord_min": 0.5889
+     },
+     {
+      "n": 10,
+      "mot": "adyripo",
+      "etiquette": "OUI",
+      "hypotheses_avant": 5,
+      "hypotheses_apres": 5,
+      "sondes_correctes": 8,
+      "accord_min": 0.5889
+     },
+     {
+      "n": 11,
+      "mot": "hyfee",
+      "etiquette": "OUI",
+      "hypotheses_avant": 5,
+      "hypotheses_apres": 2,
+      "sondes_correctes": 7,
+      "accord_min": 0.5159
+     },
+     {
+      "n": 12,
+      "mot": "hijozuxuc",
+      "etiquette": "OUI",
+      "hypotheses_avant": 2,
+      "hypotheses_apres": 2,
+      "sondes_correctes": 7,
+      "accord_min": 0.5159
+     },
+     {
+      "n": 13,
+      "mot": "bivadufyj",
+      "etiquette": "OUI",
+      "hypotheses_avant": 2,
+      "hypotheses_apres": 2,
+      "sondes_correctes": 7,
+      "accord_min": 0.5159
+     },
+     {
+      "n": 14,
+      "mot": "kyj",
+      "etiquette": "NON",
+      "hypotheses_avant": 2,
+      "hypotheses_apres": 2,
+      "sondes_correctes": 7,
+      "accord_min": 0.5159
+     },
+     {
+      "n": 15,
+      "mot": "awegiba",
+      "etiquette": "OUI",
+      "hypotheses_avant": 2,
+      "hypotheses_apres": 2,
+      "sondes_correctes": 7,
+      "accord_min": 0.5159
+     },
+     {
+      "n": 16,
+      "mot": "yjaw",
+      "etiquette": "NON",
+      "hypotheses_avant": 2,
+      "hypotheses_apres": 2,
+      "sondes_correctes": 7,
+      "accord_min": 0.5159
+     },
+     {
+      "n": 17,
+      "mot": "huviw",
+      "etiquette": "NON",
+      "hypotheses_avant": 2,
+      "hypotheses_apres": 2,
+      "sondes_correctes": 7,
+      "accord_min": 0.5159
+     },
+     {
+      "n": 18,
+      "mot": "guviceeje",
+      "etiquette": "OUI",
+      "hypotheses_avant": 2,
+      "hypotheses_apres": 1,
+      "sondes_correctes": 10,
+      "accord_min": 1.0
+     }
+    ],
+    "duree_ms": 1.732,
+    "poids_priors": {
+     "schema": "numenia.s68.compteur.priors/1",
+     "session": "S68",
+     "date": "2026-12-25T19:17:51+00:00",
+     "source": "poids d'experience : consolidation (initialisation) + dopamine (renforcement des ingredients des regles maitrisees)",
+     "neutre": false,
+     "base": {
+      "paire": 1.4718,
+      "longueur_ge_6": 0.7754,
+      "commence_voyelle": 0.8399,
+      "finit_voyelle": 1.5,
+      "lettre_doublee": 0.8405,
+      "voyelles_ge_3": 0.7574
+     },
+     "details": {
+      "paire": {
+       "poids_dopamine": 1.4718,
+       "source": "consolidation_S68",
+       "succes": 1,
+       "echecs": 0,
+       "cout_eleve": 0.0,
+       "marque": "recompense"
+      },
+      "longueur_ge_6": {
+       "poids_dopamine": 0.7754,
+       "source": "consolidation_S68",
+       "succes": 0,
+       "echecs": 0,
+       "cout_eleve": 0.0,
+       "marque": null
+      },
+      "commence_voyelle": {
+       "poids_dopamine": 0.8399,
+       "source": "consolidation_S68",
+       "succes": 0,
+       "echecs": 0,
+       "cout_eleve": 0.0,
+       "marque": null
+      },
+      "finit_voyelle": {
+       "poids_dopamine": 1.7007,
+       "source": "consolidation_S68",
+       "succes": 1,
+       "echecs": 0,
+       "cout_eleve": 0.0,
+       "marque": "recompense"
+      },
+      "lettre_doublee": {
+       "poids_dopamine": 0.8405,
+       "source": "consolidation_S68",
+       "succes": 0,
+       "echecs": 0,
+       "cout_eleve": 0.0,
+       "marque": null
+      },
+      "voyelles_ge_3": {
+       "poids_dopamine": 0.7574,
+       "source": "consolidation_S68",
+       "succes": 0,
+       "echecs": 0,
+       "cout_eleve": 0.0,
+       "marque": null
+      }
+     },
+     "poids": {
+      "paire": 1.4718,
+      "longueur_ge_6": 0.7754,
+      "commence_voyelle": 0.8399,
+      "finit_voyelle": 1.5,
+      "lettre_doublee": 0.8405,
+      "voyelles_ge_3": 0.7574,
+      "paire_ET_longueur_ge_6": 1.0683,
+      "paire_XOU_longueur_ge_6": 1.0683,
+      "paire_ET_commence_voyelle": 1.1118,
+      "paire_XOU_commence_voyelle": 1.1118,
+      "paire_ET_finit_voyelle": 1.4858,
+      "paire_XOU_finit_voyelle": 1.4858,
+      "paire_ET_lettre_doublee": 1.1122,
+      "paire_XOU_lettre_doublee": 1.1122,
+      "paire_ET_voyelles_ge_3": 1.0558,
+      "paire_XOU_voyelles_ge_3": 1.0558,
+      "longueur_ge_6_ET_commence_voyelle": 0.807,
+      "longueur_ge_6_XOU_commence_voyelle": 0.807,
+      "longueur_ge_6_ET_finit_voyelle": 1.0785,
+      "longueur_ge_6_XOU_finit_voyelle": 1.0785,
+      "longueur_ge_6_ET_lettre_doublee": 0.8073,
+      "longueur_ge_6_XOU_lettre_doublee": 0.8073,
+      "longueur_ge_6_ET_voyelles_ge_3": 0.7663,
+      "longueur_ge_6_XOU_voyelles_ge_3": 0.7663,
+      "commence_voyelle_ET_finit_voyelle": 1.1224,
+      "commence_voyelle_XOU_finit_voyelle": 1.1224,
+      "commence_voyelle_ET_lettre_doublee": 0.8402,
+      "commence_voyelle_XOU_lettre_doublee": 0.8402,
+      "commence_voyelle_ET_voyelles_ge_3": 0.7976,
+      "commence_voyelle_XOU_voyelles_ge_3": 0.7976,
+      "finit_voyelle_ET_lettre_doublee": 1.1228,
+      "finit_voyelle_XOU_lettre_doublee": 1.1228,
+      "finit_voyelle_ET_voyelles_ge_3": 1.0659,
+      "finit_voyelle_XOU_voyelles_ge_3": 1.0659,
+      "lettre_doublee_ET_voyelles_ge_3": 0.7979,
+      "lettre_doublee_XOU_voyelles_ge_3": 0.7979
+     },
+     "aucune_sonde_utilisee": true,
+     "fige_le": "2026-12-25T19:17:51+00:00"
+    },
+    "comparaison_precedent": {
+     "precedent": "S68",
+     "test_id": "CPT68-20261225T191751-paire_XOU_",
+     "compteur_precedent": 4,
+     "delta": 14,
+     "stagne": true
+    }
+   },
+   {
+    "schema": "numenia.s68.compteur.session/1",
+    "session": "S68",
+    "date": "2026-12-25T19:17:51+00:00",
+    "test_id": "CPT68-20261225T191751-commence_v",
+    "n_session": 3,
+    "critere": [
+     {
+      "schema": "numenia.s67.compteur.critere/1",
+      "session": "S68",
+      "annonce_avant_test": true,
+      "tache": "classifier des mots inedits OUI/NON selon une regle jamais vue (predicat simple ou combinaison ET/XOU de deux predicats)",
+      "maitrise": "10/10 predictions correctes sur 10 sondes tenues a l'ecart (jamais montrees comme exemples), vote majoritaire des hypotheses du version space encore consistantes, evalue apres chaque exemple",
+      "compteur": "nombre d'exemples necessaires pour atteindre la maitrise (plus petit = apprentissage plus rapide)",
+      "plafond": 60,
+      "en_cas_de_plafond": "compteur = 60, statut non_maitrise publie tel quel (jamais masque)",
+      "nouveaute": "regle tiree avec entropie OS (secrets) ; signature et empreinte des mots interdites si deja dans l'historique (jamais le meme test deux fois)",
+      "stagnation": "si compteur >= compteur de la session precedente, stagnation_publiee=true et message explicite",
+      "poids_priors": "vote pondere par les acquis d'experience S67 si presents ; baseline = poids neutres 1.0 (aucun acquis sur cette famille)",
+      "espace_hypotheses": 36,
+      "date": "2026-12-25T19:17:51+00:00",
+      "priors": "initialises par les patterns de la consolidation reelle avant le tirage du test ; renforces par la dopamine apres chaque session ; aucune sonde dans les priors",
+      "tendance": "3 mesures avec 3 regles differentes jamais vues ; la tendance sur 3 mesures est publiee, pas le meilleur chiffre"
+     }
+    ],
+    "critere_annonce_avant_test": true,
+    "priors_utilises": {
+     "schema": "numenia.s68.compteur.priors/1",
+     "session": "S68",
+     "date": "2026-12-25T19:17:51+00:00",
+     "source": "poids d'experience : consolidation (initialisation) + dopamine (renforcement des ingredients des regles maitrisees)",
+     "neutre": false,
+     "base": {
+      "paire": 1.4718,
+      "longueur_ge_6": 0.7754,
+      "commence_voyelle": 0.8399,
+      "finit_voyelle": 1.5,
+      "lettre_doublee": 0.8405,
+      "voyelles_ge_3": 1.2574
+     },
+     "details": {
+      "paire": {
+       "poids_dopamine": 1.4718,
+       "source": "consolidation_S68",
+       "succes": 1,
+       "echecs": 0,
+       "cout_eleve": 0.0,
+       "marque": "recompense"
+      },
+      "longueur_ge_6": {
+       "poids_dopamine": 0.7754,
+       "source": "consolidation_S68",
+       "succes": 0,
+       "echecs": 0,
+       "cout_eleve": 0.0,
+       "marque": null
+      },
+      "commence_voyelle": {
+       "poids_dopamine": 0.8399,
+       "source": "consolidation_S68",
+       "succes": 0,
+       "echecs": 0,
+       "cout_eleve": 0.0,
+       "marque": null
+      },
+      "finit_voyelle": {
+       "poids_dopamine": 1.7007,
+       "source": "consolidation_S68",
+       "succes": 1,
+       "echecs": 0,
+       "cout_eleve": 0.0,
+       "marque": "recompense"
+      },
+      "lettre_doublee": {
+       "poids_dopamine": 0.8405,
+       "source": "consolidation_S68",
+       "succes": 0,
+       "echecs": 0,
+       "cout_eleve": 0.0,
+       "marque": null
+      },
+      "voyelles_ge_3": {
+       "poids_dopamine": 1.2574,
+       "source": "consolidation_S68",
+       "succes": 1,
+       "echecs": 0,
+       "cout_eleve": 0.0,
+       "marque": "recompense"
+      }
+     },
+     "poids": {
+      "paire": 1.4718,
+      "longueur_ge_6": 0.7754,
+      "commence_voyelle": 0.8399,
+      "finit_voyelle": 1.5,
+      "lettre_doublee": 0.8405,
+      "voyelles_ge_3": 1.2574,
+      "paire_ET_longueur_ge_6": 1.0683,
+      "paire_XOU_longueur_ge_6": 1.0683,
+      "paire_ET_commence_voyelle": 1.1118,
+      "paire_XOU_commence_voyelle": 1.1118,
+      "paire_ET_finit_voyelle": 1.4858,
+      "paire_XOU_finit_voyelle": 1.4858,
+      "paire_ET_lettre_doublee": 1.1122,
+      "paire_XOU_lettre_doublee": 1.1122,
+      "paire_ET_voyelles_ge_3": 1.3604,
+      "paire_XOU_voyelles_ge_3": 1.3604,
+      "longueur_ge_6_ET_commence_voyelle": 0.807,
+      "longueur_ge_6_XOU_commence_voyelle": 0.807,
+      "longueur_ge_6_ET_finit_voyelle": 1.0785,
+      "longueur_ge_6_XOU_finit_voyelle": 1.0785,
+      "longueur_ge_6_ET_lettre_doublee": 0.8073,
+      "longueur_ge_6_XOU_lettre_doublee": 0.8073,
+      "longueur_ge_6_ET_voyelles_ge_3": 0.9874,
+      "longueur_ge_6_XOU_voyelles_ge_3": 0.9874,
+      "commence_voyelle_ET_finit_voyelle": 1.1224,
+      "commence_voyelle_XOU_finit_voyelle": 1.1224,
+      "commence_voyelle_ET_lettre_doublee": 0.8402,
+      "commence_voyelle_XOU_lettre_doublee": 0.8402,
+      "commence_voyelle_ET_voyelles_ge_3": 1.0277,
+      "commence_voyelle_XOU_voyelles_ge_3": 1.0277,
+      "finit_voyelle_ET_lettre_doublee": 1.1228,
+      "finit_voyelle_XOU_lettre_doublee": 1.1228,
+      "finit_voyelle_ET_voyelles_ge_3": 1.3734,
+      "finit_voyelle_XOU_voyelles_ge_3": 1.3734,
+      "lettre_doublee_ET_voyelles_ge_3": 1.028,
+      "lettre_doublee_XOU_voyelles_ge_3": 1.028
+     },
+     "aucune_sonde_utilisee": true,
+     "fige_le": "2026-12-25T19:17:51+00:00"
+    },
+    "priors_neutres": false,
+    "regle_signature": "commence_voyelle",
+    "regle_description": "commence_voyelle",
+    "empreinte_test": "40cbdbe87f6d0312fb2f8bbf18b64e57a0340c39e89c9688a3e9883851c105a5",
+    "test_inedit": true,
+    "n_hypotheses_initiales": 36,
+    "sondes_et_exemples_disjoints": true,
+    "familles_renforcees_apres": {
+     "signature": "commence_voyelle",
+     "ingredients": [
+      "commence_voyelle"
+     ],
+     "signaux": [
+      {
+       "ingredient": "commence_voyelle",
+       "poids_avant": 0.8399,
+       "poids_apres": 1.3399,
+       "delta": 0.5
+      }
+     ]
+    },
+    "compteur": 5,
+    "maitrise": true,
+    "statut": "maitrise",
+    "n_exemples": 5,
+    "n_sondes": 10,
+    "sondes_correctes_finales": 10,
+    "accord_min_final": 0.631,
+    "hypotheses_survivantes_finales": 6,
+    "sondes": [
+     "totoh",
+     "ofykej",
+     "row",
+     "anudem",
+     "zowucem",
+     "gyhytepeh",
+     "ani",
+     "rohaabym",
+     "liimib",
+     "tos"
+    ],
+    "predictions_finales": [
+     {
+      "mot": "totoh",
+      "predit": "NON",
+      "attendu": "NON"
+     },
+     {
+      "mot": "ofykej",
+      "predit": "OUI",
+      "attendu": "OUI"
+     },
+     {
+      "mot": "row",
+      "predit": "NON",
+      "attendu": "NON"
+     },
+     {
+      "mot": "anudem",
+      "predit": "OUI",
+      "attendu": "OUI"
+     },
+     {
+      "mot": "zowucem",
+      "predit": "NON",
+      "attendu": "NON"
+     },
+     {
+      "mot": "gyhytepeh",
+      "predit": "NON",
+      "attendu": "NON"
+     },
+     {
+      "mot": "ani",
+      "predit": "OUI",
+      "attendu": "OUI"
+     },
+     {
+      "mot": "rohaabym",
+      "predit": "NON",
+      "attendu": "NON"
+     },
+     {
+      "mot": "liimib",
+      "predit": "NON",
+      "attendu": "NON"
+     },
+     {
+      "mot": "tos",
+      "predit": "NON",
+      "attendu": "NON"
+     }
+    ],
+    "exemples": [
+     {
+      "n": 1,
+      "mot": "hoc",
+      "etiquette": "NON",
+      "hypotheses_avant": 36,
+      "hypotheses_apres": 36,
+      "sondes_correctes": 7,
+      "accord_min": 0.503
+     },
+     {
+      "n": 2,
+      "mot": "nobyjyk",
+      "etiquette": "NON",
+      "hypotheses_avant": 36,
+      "hypotheses_apres": 25,
+      "sondes_correctes": 7,
+      "accord_min": 0.5591
+     },
+     {
+      "n": 3,
+      "mot": "wehowavo",
+      "etiquette": "NON",
+      "hypotheses_avant": 25,
+      "hypotheses_apres": 14,
+      "sondes_correctes": 7,
+      "accord_min": 0.5624
+     },
+     {
+      "n": 4,
+      "mot": "woguna",
+      "etiquette": "NON",
+      "hypotheses_avant": 14,
+      "hypotheses_apres": 14,
+      "sondes_correctes": 7,
+      "accord_min": 0.5624
+     },
+     {
+      "n": 5,
+      "mot": "ijado",
+      "etiquette": "OUI",
+      "hypotheses_avant": 14,
+      "hypotheses_apres": 6,
+      "sondes_correctes": 10,
+      "accord_min": 0.631
+     }
+    ],
+    "duree_ms": 0.674,
+    "poids_priors": {
+     "schema": "numenia.s68.compteur.priors/1",
+     "session": "S68",
+     "date": "2026-12-25T19:17:51+00:00",
+     "source": "poids d'experience : consolidation (initialisation) + dopamine (renforcement des ingredients des regles maitrisees)",
+     "neutre": false,
+     "base": {
+      "paire": 1.4718,
+      "longueur_ge_6": 0.7754,
+      "commence_voyelle": 0.8399,
+      "finit_voyelle": 1.5,
+      "lettre_doublee": 0.8405,
+      "voyelles_ge_3": 1.2574
+     },
+     "details": {
+      "paire": {
+       "poids_dopamine": 1.4718,
+       "source": "consolidation_S68",
+       "succes": 1,
+       "echecs": 0,
+       "cout_eleve": 0.0,
+       "marque": "recompense"
+      },
+      "longueur_ge_6": {
+       "poids_dopamine": 0.7754,
+       "source": "consolidation_S68",
+       "succes": 0,
+       "echecs": 0,
+       "cout_eleve": 0.0,
+       "marque": null
+      },
+      "commence_voyelle": {
+       "poids_dopamine": 0.8399,
+       "source": "consolidation_S68",
+       "succes": 0,
+       "echecs": 0,
+       "cout_eleve": 0.0,
+       "marque": null
+      },
+      "finit_voyelle": {
+       "poids_dopamine": 1.7007,
+       "source": "consolidation_S68",
+       "succes": 1,
+       "echecs": 0,
+       "cout_eleve": 0.0,
+       "marque": "recompense"
+      },
+      "lettre_doublee": {
+       "poids_dopamine": 0.8405,
+       "source": "consolidation_S68",
+       "succes": 0,
+       "echecs": 0,
+       "cout_eleve": 0.0,
+       "marque": null
+      },
+      "voyelles_ge_3": {
+       "poids_dopamine": 1.2574,
+       "source": "consolidation_S68",
+       "succes": 1,
+       "echecs": 0,
+       "cout_eleve": 0.0,
+       "marque": "recompense"
+      }
+     },
+     "poids": {
+      "paire": 1.4718,
+      "longueur_ge_6": 0.7754,
+      "commence_voyelle": 0.8399,
+      "finit_voyelle": 1.5,
+      "lettre_doublee": 0.8405,
+      "voyelles_ge_3": 1.2574,
+      "paire_ET_longueur_ge_6": 1.0683,
+      "paire_XOU_longueur_ge_6": 1.0683,
+      "paire_ET_commence_voyelle": 1.1118,
+      "paire_XOU_commence_voyelle": 1.1118,
+      "paire_ET_finit_voyelle": 1.4858,
+      "paire_XOU_finit_voyelle": 1.4858,
+      "paire_ET_lettre_doublee": 1.1122,
+      "paire_XOU_lettre_doublee": 1.1122,
+      "paire_ET_voyelles_ge_3": 1.3604,
+      "paire_XOU_voyelles_ge_3": 1.3604,
+      "longueur_ge_6_ET_commence_voyelle": 0.807,
+      "longueur_ge_6_XOU_commence_voyelle": 0.807,
+      "longueur_ge_6_ET_finit_voyelle": 1.0785,
+      "longueur_ge_6_XOU_finit_voyelle": 1.0785,
+      "longueur_ge_6_ET_lettre_doublee": 0.8073,
+      "longueur_ge_6_XOU_lettre_doublee": 0.8073,
+      "longueur_ge_6_ET_voyelles_ge_3": 0.9874,
+      "longueur_ge_6_XOU_voyelles_ge_3": 0.9874,
+      "commence_voyelle_ET_finit_voyelle": 1.1224,
+      "commence_voyelle_XOU_finit_voyelle": 1.1224,
+      "commence_voyelle_ET_lettre_doublee": 0.8402,
+      "commence_voyelle_XOU_lettre_doublee": 0.8402,
+      "commence_voyelle_ET_voyelles_ge_3": 1.0277,
+      "commence_voyelle_XOU_voyelles_ge_3": 1.0277,
+      "finit_voyelle_ET_lettre_doublee": 1.1228,
+      "finit_voyelle_XOU_lettre_doublee": 1.1228,
+      "finit_voyelle_ET_voyelles_ge_3": 1.3734,
+      "finit_voyelle_XOU_voyelles_ge_3": 1.3734,
+      "lettre_doublee_ET_voyelles_ge_3": 1.028,
+      "lettre_doublee_XOU_voyelles_ge_3": 1.028
+     },
+     "aucune_sonde_utilisee": true,
+     "fige_le": "2026-12-25T19:17:51+00:00"
+    },
+    "comparaison_precedent": {
+     "precedent": "S68",
+     "test_id": "CPT68-20261225T191751-voyelles_g",
+     "compteur_precedent": 18,
+     "delta": -13,
+     "stagne": false
+    }
+   }
+  ],
+  "ablation": [
+   {
+    "test_id": "CPT68-20261225T191751-paire_XOU_",
+    "regle_signature": "paire_XOU_finit_voyelle",
+    "compteur_priors_experience": 4,
+    "maitrise_priors_experience": true,
+    "compteur_priors_neutres": 4,
+    "maitrise_priors_neutres": true,
+    "delta_experience_moins_neutre": 0,
+    "sondes_correctes_neutre": 10,
+    "accord_min_final_neutre": 0.6,
+    "predictions_identiques": true
+   },
+   {
+    "test_id": "CPT68-20261225T191751-voyelles_g",
+    "regle_signature": "voyelles_ge_3",
+    "compteur_priors_experience": 18,
+    "maitrise_priors_experience": true,
+    "compteur_priors_neutres": 11,
+    "maitrise_priors_neutres": true,
+    "delta_experience_moins_neutre": 7,
+    "sondes_correctes_neutre": 10,
+    "accord_min_final_neutre": 0.5,
+    "predictions_identiques": true
+   },
+   {
+    "test_id": "CPT68-20261225T191751-commence_v",
+    "regle_signature": "commence_voyelle",
+    "compteur_priors_experience": 5,
+    "maitrise_priors_experience": true,
+    "compteur_priors_neutres": 5,
+    "maitrise_priors_neutres": true,
+    "delta_experience_moins_neutre": 0,
+    "sondes_correctes_neutre": 10,
+    "accord_min_final_neutre": 0.6667,
+    "predictions_identiques": true
+   }
+  ],
+  "tendance": {
+   "schema": "numenia.s68.compteur.tendance/1",
+   "session": "S68",
+   "date": "2026-12-25T19:17:51+00:00",
+   "baseline_s67": 5,
+   "mesures_s68": [
+    4,
+    18,
+    5
+   ],
+   "moyenne_s68": 9.0,
+   "delta_moyen_vs_s67": 4.0,
+   "deltas_entre_mesures": [
+    14,
+    -13
+   ],
+   "direction": "mixte",
+   "baisse_publiee": false,
+   "stagnation_publiee": true,
+   "regles": [
+    "paire_XOU_finit_voyelle",
+    "voyelles_ge_3",
+    "commence_voyelle"
+   ],
+   "compteurs": [
+    4,
+    18,
+    5
+   ],
+   "note": "la tendance porte sur les 3 mesures S68 avec 3 regles differentes ; le meilleur chiffre isole n'est pas la metrique publiee"
+  },
+  "analyse_stagnation": {
+   "reference_s67": 5,
+   "compteur": 5,
+   "delta_vs_s67": 0,
+   "baisse_vs_s67": false,
+   "stagnation_publiee": true,
+   "message": "STAGNATION PUBLIEE : compteur 5 >= baseline S67 5 (delta +0) — le mecanisme n'a pas encore fait baisser le compteur.",
+   "tendance_3_mesures": {
+    "schema": "numenia.s68.compteur.tendance/1",
+    "session": "S68",
+    "date": "2026-12-25T19:17:51+00:00",
+    "baseline_s67": 5,
+    "mesures_s68": [
+     4,
+     18,
+     5
+    ],
+    "moyenne_s68": 9.0,
+    "delta_moyen_vs_s67": 4.0,
+    "deltas_entre_mesures": [
+     14,
+     -13
+    ],
+    "direction": "mixte",
+    "baisse_publiee": false,
+    "stagnation_publiee": true,
+    "regles": [
+     "paire_XOU_finit_voyelle",
+     "voyelles_ge_3",
+     "commence_voyelle"
+    ],
+    "compteurs": [
+     4,
+     18,
+     5
+    ],
+    "note": "la tendance porte sur les 3 mesures S68 avec 3 regles differentes ; le meilleur chiffre isole n'est pas la metrique publiee"
+   }
+  },
+  "conclusion": "tendance mixte : pas de baisse stable sur les 3 mesures ; publie tel quel",
+  "loi9": {
+   "code": 20,
+   "label": "compteur S68 : priors d'experience, 3 mesures, tendance, ablation",
+   "origine": "S68"
+  }
+ },
+ "tendance": {
+  "schema": "numenia.s68.compteur.tendance/1",
+  "session": "S68",
+  "date": "2026-12-25T19:17:51+00:00",
+  "baseline_s67": 5,
+  "mesures_s68": [
+   4,
+   18,
+   5
+  ],
+  "moyenne_s68": 9.0,
+  "delta_moyen_vs_s67": 4.0,
+  "deltas_entre_mesures": [
+   14,
+   -13
+  ],
+  "direction": "mixte",
+  "baisse_publiee": false,
+  "stagnation_publiee": true,
+  "regles": [
+   "paire_XOU_finit_voyelle",
+   "voyelles_ge_3",
+   "commence_voyelle"
+  ],
+  "compteurs": [
+   4,
+   18,
+   5
+  ],
+  "note": "la tendance porte sur les 3 mesures S68 avec 3 regles differentes ; le meilleur chiffre isole n'est pas la metrique publiee"
+ },
+ "ablation": [
+  {
+   "test_id": "CPT68-20261225T191751-paire_XOU_",
+   "regle_signature": "paire_XOU_finit_voyelle",
+   "compteur_priors_experience": 4,
+   "maitrise_priors_experience": true,
+   "compteur_priors_neutres": 4,
+   "maitrise_priors_neutres": true,
+   "delta_experience_moins_neutre": 0,
+   "sondes_correctes_neutre": 10,
+   "accord_min_final_neutre": 0.6,
+   "predictions_identiques": true
+  },
+  {
+   "test_id": "CPT68-20261225T191751-voyelles_g",
+   "regle_signature": "voyelles_ge_3",
+   "compteur_priors_experience": 18,
+   "maitrise_priors_experience": true,
+   "compteur_priors_neutres": 11,
+   "maitrise_priors_neutres": true,
+   "delta_experience_moins_neutre": 7,
+   "sondes_correctes_neutre": 10,
+   "accord_min_final_neutre": 0.5,
+   "predictions_identiques": true
+  },
+  {
+   "test_id": "CPT68-20261225T191751-commence_v",
+   "regle_signature": "commence_voyelle",
+   "compteur_priors_experience": 5,
+   "maitrise_priors_experience": true,
+   "compteur_priors_neutres": 5,
+   "maitrise_priors_neutres": true,
+   "delta_experience_moins_neutre": 0,
+   "sondes_correctes_neutre": 10,
+   "accord_min_final_neutre": 0.6667,
+   "predictions_identiques": true
+  }
+ ],
+ "priors_initiaux": {
+  "schema": "numenia.s68.compteur.priors/1",
+  "session": "S68",
+  "date": "2026-12-25T19:17:51+00:00",
+  "source": "patterns de la consolidation reelle : souvenirs consolides + regles extraites + hypotheses + journees consolidees",
+  "neutre": false,
+  "derive_de": {
+   "jours_consolides": [
+    "2026-12-25"
+   ],
+   "n_mots_corpus": 2164,
+   "n_souvenirs": 22,
+   "n_regles": 6,
+   "n_hypotheses": 6,
+   "n_tours_journees": 64
+  },
+  "base": {
+   "paire": 0.9718,
+   "longueur_ge_6": 0.7754,
+   "commence_voyelle": 0.8399,
+   "finit_voyelle": 1.2007,
+   "lettre_doublee": 0.8405,
+   "voyelles_ge_3": 0.7574
+  },
+  "details": {
+   "paire": {
+    "prevalence_corpus_consolide": 0.4718,
+    "chance_declaree": 0.5,
+    "poids": 0.9718
+   },
+   "longueur_ge_6": {
+    "prevalence_corpus_consolide": 0.2754,
+    "chance_declaree": 0.5,
+    "poids": 0.7754
+   },
+   "commence_voyelle": {
+    "prevalence_corpus_consolide": 0.1419,
+    "chance_declaree": 0.35,
+    "poids": 0.8399
+   },
+   "finit_voyelle": {
+    "prevalence_corpus_consolide": 0.6109,
+    "chance_declaree": 0.35,
+    "poids": 1.2007
+   },
+   "lettre_doublee": {
+    "prevalence_corpus_consolide": 0.0767,
+    "chance_declaree": 0.3,
+    "poids": 0.8405
+   },
+   "voyelles_ge_3": {
+    "prevalence_corpus_consolide": 0.2574,
+    "chance_declaree": 0.5,
+    "poids": 0.7574
+   }
+  },
+  "poids": {
+   "paire": 0.9718,
+   "longueur_ge_6": 0.7754,
+   "commence_voyelle": 0.8399,
+   "finit_voyelle": 1.2007,
+   "lettre_doublee": 0.8405,
+   "voyelles_ge_3": 0.7574,
+   "paire_ET_longueur_ge_6": 0.8681,
+   "paire_XOU_longueur_ge_6": 0.8681,
+   "paire_ET_commence_voyelle": 0.9034,
+   "paire_XOU_commence_voyelle": 0.9034,
+   "paire_ET_finit_voyelle": 1.0802,
+   "paire_XOU_finit_voyelle": 1.0802,
+   "paire_ET_lettre_doublee": 0.9038,
+   "paire_XOU_lettre_doublee": 0.9038,
+   "paire_ET_voyelles_ge_3": 0.8579,
+   "paire_XOU_voyelles_ge_3": 0.8579,
+   "longueur_ge_6_ET_commence_voyelle": 0.807,
+   "longueur_ge_6_XOU_commence_voyelle": 0.807,
+   "longueur_ge_6_ET_finit_voyelle": 0.9649,
+   "longueur_ge_6_XOU_finit_voyelle": 0.9649,
+   "longueur_ge_6_ET_lettre_doublee": 0.8073,
+   "longueur_ge_6_XOU_lettre_doublee": 0.8073,
+   "longueur_ge_6_ET_voyelles_ge_3": 0.7663,
+   "longueur_ge_6_XOU_voyelles_ge_3": 0.7663,
+   "commence_voyelle_ET_finit_voyelle": 1.0042,
+   "commence_voyelle_XOU_finit_voyelle": 1.0042,
+   "commence_voyelle_ET_lettre_doublee": 0.8402,
+   "commence_voyelle_XOU_lettre_doublee": 0.8402,
+   "commence_voyelle_ET_voyelles_ge_3": 0.7976,
+   "commence_voyelle_XOU_voyelles_ge_3": 0.7976,
+   "finit_voyelle_ET_lettre_doublee": 1.0046,
+   "finit_voyelle_XOU_lettre_doublee": 1.0046,
+   "finit_voyelle_ET_voyelles_ge_3": 0.9536,
+   "finit_voyelle_XOU_voyelles_ge_3": 0.9536,
+   "lettre_doublee_ET_voyelles_ge_3": 0.7979,
+   "lettre_doublee_XOU_voyelles_ge_3": 0.7979
+  },
+  "aucune_sonde_utilisee": true,
+  "note": "les priors sont calcules AVANT le tirage du test, uniquement sur le corpus vecu et consolide ; aucune sonde ni regle du test n'entre dans leur calcul"
+ }
+}

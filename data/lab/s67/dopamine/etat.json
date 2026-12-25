@@ -1,7 +1,7 @@
 {
  "schema": "numenia.s67.dopamine/1",
  "session": "S67",
- "date": "2026-12-25T17:21:43+00:00",
+ "date": "2026-12-25T19:17:51+00:00",
  "strategies": {
   "A-essai_direct": {
    "id": "A-essai_direct",
@@ -108,6 +108,124 @@
    "marque": "recompense",
    "cree_le": "2026-12-25T17:21:43+00:00",
    "dernier_signal": "2026-12-25T17:21:43+00:00"
+  },
+  "COMPTEUR|paire": {
+   "id": "COMPTEUR|paire",
+   "situation": "COMPTEUR-priors",
+   "description": "famille d'hypothese paire",
+   "poids_acces": 1.4718,
+   "cout_eleve": 0.0,
+   "succes": 1,
+   "echecs": 0,
+   "marque": "recompense",
+   "cree_le": "2026-12-25T19:17:51+00:00",
+   "poids_avant_consolidation": 0.9718,
+   "source": "consolidation_S68",
+   "detail_consolidation": {
+    "prevalence_corpus_consolide": 0.4718,
+    "chance_declaree": 0.5,
+    "poids": 0.9718
+   },
+   "derniere_maj": "2026-12-25T19:17:51+00:00",
+   "dernier_signal": "2026-12-25T19:17:51+00:00"
+  },
+  "COMPTEUR|longueur_ge_6": {
+   "id": "COMPTEUR|longueur_ge_6",
+   "situation": "COMPTEUR-priors",
+   "description": "famille d'hypothese longueur_ge_6",
+   "poids_acces": 0.7754,
+   "cout_eleve": 0.0,
+   "succes": 0,
+   "echecs": 0,
+   "marque": null,
+   "cree_le": "2026-12-25T19:17:51+00:00",
+   "poids_avant_consolidation": 0.7754,
+   "source": "consolidation_S68",
+   "detail_consolidation": {
+    "prevalence_corpus_consolide": 0.2754,
+    "chance_declaree": 0.5,
+    "poids": 0.7754
+   },
+   "derniere_maj": "2026-12-25T19:17:51+00:00"
+  },
+  "COMPTEUR|commence_voyelle": {
+   "id": "COMPTEUR|commence_voyelle",
+   "situation": "COMPTEUR-priors",
+   "description": "famille d'hypothese commence_voyelle",
+   "poids_acces": 1.3399,
+   "cout_eleve": 0.0,
+   "succes": 1,
+   "echecs": 0,
+   "marque": "recompense",
+   "cree_le": "2026-12-25T19:17:51+00:00",
+   "poids_avant_consolidation": 0.8399,
+   "source": "consolidation_S68",
+   "detail_consolidation": {
+    "prevalence_corpus_consolide": 0.1419,
+    "chance_declaree": 0.35,
+    "poids": 0.8399
+   },
+   "derniere_maj": "2026-12-25T19:17:51+00:00",
+   "dernier_signal": "2026-12-25T19:17:51+00:00"
+  },
+  "COMPTEUR|finit_voyelle": {
+   "id": "COMPTEUR|finit_voyelle",
+   "situation": "COMPTEUR-priors",
+   "description": "famille d'hypothese finit_voyelle",
+   "poids_acces": 1.7007,
+   "cout_eleve": 0.0,
+   "succes": 1,
+   "echecs": 0,
+   "marque": "recompense",
+   "cree_le": "2026-12-25T19:17:51+00:00",
+   "poids_avant_consolidation": 1.2007,
+   "source": "consolidation_S68",
+   "detail_consolidation": {
+    "prevalence_corpus_consolide": 0.6109,
+    "chance_declaree": 0.35,
+    "poids": 1.2007
+   },
+   "derniere_maj": "2026-12-25T19:17:51+00:00",
+   "dernier_signal": "2026-12-25T19:17:51+00:00"
+  },
+  "COMPTEUR|lettre_doublee": {
+   "id": "COMPTEUR|lettre_doublee",
+   "situation": "COMPTEUR-priors",
+   "description": "famille d'hypothese lettre_doublee",
+   "poids_acces": 0.8405,
+   "cout_eleve": 0.0,
+   "succes": 0,
+   "echecs": 0,
+   "marque": null,
+   "cree_le": "2026-12-25T19:17:51+00:00",
+   "poids_avant_consolidation": 0.8405,
+   "source": "consolidation_S68",
+   "detail_consolidation": {
+    "prevalence_corpus_consolide": 0.0767,
+    "chance_declaree": 0.3,
+    "poids": 0.8405
+   },
+   "derniere_maj": "2026-12-25T19:17:51+00:00"
+  },
+  "COMPTEUR|voyelles_ge_3": {
+   "id": "COMPTEUR|voyelles_ge_3",
+   "situation": "COMPTEUR-priors",
+   "description": "famille d'hypothese voyelles_ge_3",
+   "poids_acces": 1.2574,
+   "cout_eleve": 0.0,
+   "succes": 1,
+   "echecs": 0,
+   "marque": "recompense",
+   "cree_le": "2026-12-25T19:17:51+00:00",
+   "poids_avant_consolidation": 0.7574,
+   "source": "consolidation_S68",
+   "detail_consolidation": {
+    "prevalence_corpus_consolide": 0.2574,
+    "chance_declaree": 0.5,
+    "poids": 0.7574
+   },
+   "derniere_maj": "2026-12-25T19:17:51+00:00",
+   "dernier_signal": "2026-12-25T19:17:51+00:00"
   }
  },
  "situations": {
@@ -130,6 +248,16 @@
     "B2-regle-changee|directe",
     "B2-regle-changee|variante_format",
     "B2-regle-changee|demande_exemple"
+   ]
+  },
+  "COMPTEUR-priors": {
+   "strategies": [
+    "COMPTEUR|paire",
+    "COMPTEUR|longueur_ge_6",
+    "COMPTEUR|commence_voyelle",
+    "COMPTEUR|finit_voyelle",
+    "COMPTEUR|lettre_doublee",
+    "COMPTEUR|voyelles_ge_3"
    ]
   }
  },

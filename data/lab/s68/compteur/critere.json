@@ -1,0 +1,17 @@
+{
+ "schema": "numenia.s67.compteur.critere/1",
+ "session": "S68",
+ "annonce_avant_test": true,
+ "tache": "classifier des mots inedits OUI/NON selon une regle jamais vue (predicat simple ou combinaison ET/XOU de deux predicats)",
+ "maitrise": "10/10 predictions correctes sur 10 sondes tenues a l'ecart (jamais montrees comme exemples), vote majoritaire des hypotheses du version space encore consistantes, evalue apres chaque exemple",
+ "compteur": "nombre d'exemples necessaires pour atteindre la maitrise (plus petit = apprentissage plus rapide)",
+ "plafond": 60,
+ "en_cas_de_plafond": "compteur = 60, statut non_maitrise publie tel quel (jamais masque)",
+ "nouveaute": "regle tiree avec entropie OS (secrets) ; signature et empreinte des mots interdites si deja dans l'historique (jamais le meme test deux fois)",
+ "stagnation": "si compteur >= compteur de la session precedente, stagnation_publiee=true et message explicite",
+ "poids_priors": "vote pondere par les acquis d'experience S67 si presents ; baseline = poids neutres 1.0 (aucun acquis sur cette famille)",
+ "espace_hypotheses": 36,
+ "date": "2026-12-25T19:17:51+00:00",
+ "priors": "initialises par les patterns de la consolidation reelle avant le tirage du test ; renforces par la dopamine apres chaque session ; aucune sonde dans les priors",
+ "tendance": "3 mesures avec 3 regles differentes jamais vues ; la tendance sur 3 mesures est publiee, pas le meilleur chiffre"
+}
