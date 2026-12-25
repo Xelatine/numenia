@@ -1,0 +1,44 @@
+{
+ "schema": "numenia.s67.lora.dataset_manifest/1",
+ "session": "S67",
+ "date": "2026-12-25T17:32:15+00:00",
+ "source_validation": "controles S66 PASS + evenements journaux loi 9 (code 20) + tours originaux intacts S64 non synthetiques",
+ "n_bruts": 97,
+ "n_episodes": 73,
+ "n_rejetes": 24,
+ "par_source": {
+  "S66_controle_PASS": 33,
+  "journal_loi9_lab": 23,
+  "memoire_S64_tour_original": 17
+ },
+ "motifs_rejets": {
+  "terme_prive": 14,
+  "doublon": 9,
+  "question_fiche": 1
+ },
+ "fuites_fiche": 0,
+ "aucune_fuite_fiche": true,
+ "fiche_jamais_dans_dataset": true,
+ "filtre": {
+  "termes_interdits": [
+   "fiche",
+   "constructeur",
+   "alex",
+   "appellation",
+   "memoire identite",
+   "local only",
+   "local only true",
+   "jamais export api",
+   "archives corrections",
+   "memoire d identite constructeur"
+  ],
+  "valeurs_confirmees_interdites": 1,
+  "questions_champs_interdites": 8
+ },
+ "sha256_dataset": "6119fa245e9af8a89874db62cc9450ec810637a95a09c0f58fd2d71ae37a3af4",
+ "loi9": {
+  "code": 20,
+  "label": "dataset LoRA S67 : episodes valides, fiche exclue",
+  "origine": "S67"
+ }
+}

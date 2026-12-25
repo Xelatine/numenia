@@ -1,0 +1,70 @@
+{
+ "schema": "numenia.s67.lora.etude/1",
+ "session": "S67",
+ "date": "2026-12-25T17:32:04+00:00",
+ "organe_principal": {
+  "id": "s40__production",
+  "fichier": "data/lab/s40/core/checkpoints/production.pt",
+  "sha256": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+  "sha256_attendu": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+  "inchange": true,
+  "parametres": 42099712,
+  "parametres_lora_rang_8": 196608,
+  "taux_lora_pct": 0.467,
+  "base_fp32_go": 0.168,
+  "fine_tuning_complet_adam_fp32_go": 0.674
+ },
+ "materiel": {
+  "cuda": true,
+  "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+  "vram_total_go": 8.59,
+  "vram_libre_go": 7.47,
+  "cpu": 16,
+  "ram": {
+   "total_go": 33.55,
+   "dispo_go": 12.58,
+   "charge_pct": 62
+  },
+  "torch": "2.14.0+cu126",
+  "python": "3.12.10",
+  "dependances": {
+   "torch": true,
+   "transformers": true,
+   "peft": false,
+   "bitsandbytes": false,
+   "accelerate": false
+  }
+ },
+ "estimation": {
+  "base_fp32_go": 0.168,
+  "etats_optimiseur_lora_go": 0.003146,
+  "activations_marge_go": 0.5,
+  "pic_lora_estime_go": 0.671,
+  "fine_tuning_complet_adam_go": 0.674
+ },
+ "decision": {
+  "faisable": true,
+  "motif": "VRAM libre 7.47 Go >= besoin estime 0.671 Go (marge 15 %) ; organe principal 42099712 parametres, LoRA 196608 parametres (0.467 %) ; RAM dispo 12.58 Go",
+  "methode_retenue": "LoRA natif bf16/fp32 (AdapterSet, rang 8) sur l'organe principal S40 ; QLoRA 4-bit non requis (organe 42M) et bitsandbytes indisponible hors ligne",
+  "partie_d": "cycle complet execute",
+  "config_declaree": {
+   "rang_lora": 8,
+   "lr": 5e-05,
+   "pas": 6,
+   "batch": 2,
+   "seq_len": 64,
+   "optimiseur": "AdamW",
+   "graine": 67,
+   "base_gelee": true,
+   "type": "LoRA natif (mycelia.core.model.AdapterSet) sur q et v de chaque bloc",
+   "quantification": "aucune (organe de 42M parametres : tient en fp32 sur 8,6 Go de VRAM ; bitsandbytes/QLoRA 4-bit indisponible hors ligne)",
+   "verification": "suite S56 12/12 + identite S40 8/8 (coeur neuronal) + identite S64 8/8 (7 profils chimiques) + hash base inchange",
+   "frequence": "lente : au plus 1 cycle promu tous les 7 jours"
+  }
+ },
+ "loi9": {
+  "code": 20,
+  "label": "etude de faisabilite LoRA S67",
+  "origine": "S67"
+ }
+}

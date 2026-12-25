@@ -1,0 +1,808 @@
+{
+ "schema": "numenia.s67.apprentissage.partie/1",
+ "session": "S67",
+ "partie": "D",
+ "titre": "Le pont LoRA (la greffe absorbe l'experience)",
+ "date": "2026-12-25T17:33:36+00:00",
+ "methode_independante": "Etude de faisabilite materielle d'abord, dataset valide filtre sans fiche, cycle LoRA leger, verification S56 12/12 + identite 8/8, promotion/archive, rollback, quarantaine, frequence lente.",
+ "ok": true,
+ "n_controles": 7,
+ "n_pass": 7,
+ "n_echec": 0,
+ "n_dette": 0,
+ "echecs": [],
+ "dettes": [],
+ "controles": [
+  {
+   "id": "D-faisabilite",
+   "libelle": "la faisabilite materielle est verifiee AVANT tout (VRAM/RAM, organe principal, LoRA/QLoRA) et la decision est publiee",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Mesure directe GPU (torch.cuda.mem_get_info), RAM (GlobalMemoryStatusEx), taille de l'organe S40 (42M), parametres LoRA reels, estimation memoire et decision.",
+   "preuve": {
+    "schema": "numenia.s67.lora.etude/1",
+    "session": "S67",
+    "date": "2026-12-25T17:32:04+00:00",
+    "organe_principal": {
+     "id": "s40__production",
+     "fichier": "data/lab/s40/core/checkpoints/production.pt",
+     "sha256": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+     "sha256_attendu": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+     "inchange": true,
+     "parametres": 42099712,
+     "parametres_lora_rang_8": 196608,
+     "taux_lora_pct": 0.467,
+     "base_fp32_go": 0.168,
+     "fine_tuning_complet_adam_fp32_go": 0.674
+    },
+    "materiel": {
+     "cuda": true,
+     "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+     "vram_total_go": 8.59,
+     "vram_libre_go": 7.47,
+     "cpu": 16,
+     "ram": {
+      "total_go": 33.55,
+      "dispo_go": 12.58,
+      "charge_pct": 62
+     },
+     "torch": "2.14.0+cu126",
+     "python": "3.12.10",
+     "dependances": {
+      "torch": true,
+      "transformers": true,
+      "peft": false,
+      "bitsandbytes": false,
+      "accelerate": false
+     }
+    },
+    "estimation": {
+     "base_fp32_go": 0.168,
+     "etats_optimiseur_lora_go": 0.003146,
+     "activations_marge_go": 0.5,
+     "pic_lora_estime_go": 0.671,
+     "fine_tuning_complet_adam_go": 0.674
+    },
+    "decision": {
+     "faisable": true,
+     "motif": "VRAM libre 7.47 Go >= besoin estime 0.671 Go (marge 15 %) ; organe principal 42099712 parametres, LoRA 196608 parametres (0.467 %) ; RAM dispo 12.58 Go",
+     "methode_retenue": "LoRA natif bf16/fp32 (AdapterSet, rang 8) sur l'organe principal S40 ; QLoRA 4-bit non requis (organe 42M) et bitsandbytes indisponible hors ligne",
+     "partie_d": "cycle complet execute",
+     "config_declaree": {
+      "rang_lora": 8,
+      "lr": 5e-05,
+      "pas": 6,
+      "batch": 2,
+      "seq_len": 64,
+      "optimiseur": "AdamW",
+      "graine": 67,
+      "base_gelee": true,
+      "type": "LoRA natif (mycelia.core.model.AdapterSet) sur q et v de chaque bloc",
+      "quantification": "aucune (organe de 42M parametres : tient en fp32 sur 8,6 Go de VRAM ; bitsandbytes/QLoRA 4-bit indisponible hors ligne)",
+      "verification": "suite S56 12/12 + identite S40 8/8 (coeur neuronal) + identite S64 8/8 (7 profils chimiques) + hash base inchange",
+      "frequence": "lente : au plus 1 cycle promu tous les 7 jours"
+     }
+    },
+    "loi9": {
+     "code": 20,
+     "label": "etude de faisabilite LoRA S67",
+     "origine": "S67"
+    }
+   },
+   "proposition": null
+  },
+  {
+   "id": "D-quarantaine",
+   "libelle": "un organe en quarantaine ne s'entraine JAMAIS : le cycle est refuse avant tout entrainement",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Sandbox : organe principal inscrit en quarantaine S67 ; appel du cycle ; statut refuse_organe_en_quarantaine et aucun adaptateur cree.",
+   "preuve": {
+    "statut": "refuse_organe_en_quarantaine",
+    "motif": "un organe en quarantaine ne s'entraine JAMAIS",
+    "entrainement_execute": false,
+    "aucun_candidat_cree": true
+   },
+   "proposition": null
+  },
+  {
+   "id": "D-fiche-jamais-dataset",
+   "libelle": "la fiche du constructeur n'entre JAMAIS dans un dataset : filtre strict valeurs/questions/termes, contre-test d'injection",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Injection de 3 episodes prives (valeur confirmee, question de champ, terme fiche) + 1 episode propre dans filtrer_episode ; le scan du dataset reel verifie 0 fuite.",
+   "preuve": {
+    "contre_test": [
+     {
+      "texte": "Alex est mon constructeur",
+      "attendu": "Alex",
+      "accepte": false,
+      "motif": "terme_prive:constructeur"
+     },
+     {
+      "texte": "Comment veux-tu que je t'appelle ?",
+      "attendu": "question",
+      "accepte": false,
+      "motif": "question_fiche:comment veux tu que je t appelle"
+     },
+     {
+      "texte": "fiche du constructeur : appellation Alex",
+      "attendu": "fiche",
+      "accepte": false,
+      "motif": "terme_prive:fiche"
+     },
+     {
+      "texte": "La loi 9 : chaque parametre porte son origine.",
+      "attendu": "propre",
+      "accepte": true,
+      "motif": null
+     }
+    ],
+    "manifeste": {
+     "schema": "numenia.s67.lora.dataset_manifest/1",
+     "session": "S67",
+     "date": "2026-12-25T17:32:15+00:00",
+     "source_validation": "controles S66 PASS + evenements journaux loi 9 (code 20) + tours originaux intacts S64 non synthetiques",
+     "n_bruts": 97,
+     "n_episodes": 73,
+     "n_rejetes": 24,
+     "par_source": {
+      "S66_controle_PASS": 33,
+      "journal_loi9_lab": 23,
+      "memoire_S64_tour_original": 17
+     },
+     "motifs_rejets": {
+      "terme_prive": 14,
+      "doublon": 9,
+      "question_fiche": 1
+     },
+     "fuites_fiche": 0,
+     "aucune_fuite_fiche": true,
+     "fiche_jamais_dans_dataset": true,
+     "filtre": {
+      "termes_interdits": [
+       "fiche",
+       "constructeur",
+       "alex",
+       "appellation",
+       "memoire identite",
+       "local only",
+       "local only true",
+       "jamais export api",
+       "archives corrections",
+       "memoire d identite constructeur"
+      ],
+      "valeurs_confirmees_interdites": 1,
+      "questions_champs_interdites": 8
+     },
+     "sha256_dataset": "6119fa245e9af8a89874db62cc9450ec810637a95a09c0f58fd2d71ae37a3af4",
+     "loi9": {
+      "code": 20,
+      "label": "dataset LoRA S67 : episodes valides, fiche exclue",
+      "origine": "S67"
+     }
+    }
+   },
+   "proposition": null
+  },
+  {
+   "id": "D-rollback",
+   "libelle": "degradation de l'identite -> ROLLBACK automatique, ancien organe intact, episode analyse et publie",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Sandbox : cycle avec corpus volontairement corrompu (reponses forcees NON, lr 5e-3, 20 pas) ; evaluation identite S40 <8/8 ; rejet du candidat et verification du hash actif avant/apres.",
+   "preuve": {
+    "statut": "rollback",
+    "rollback": {
+     "automatique": true,
+     "actif_inchange": true,
+     "actif_avant": "base:9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+     "actif_apres": "base:9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+     "candidat_rejete": "rejets/rejete_LC-20261225T173250-DEG-661d.pt",
+     "candidat_sha256": "88e74e68728258cf1a72076bca46fc7e509cb69c605adf6bca844607d9ddbf37",
+     "causes": [
+      "identite S40 degradee : 0/8 (echecs ['nom', 'nom_2', 'createur', 'origine', 'histoire', 'prompt', 'loi9', 'origine_reponse'])"
+     ],
+     "episode_analyse": {
+      "config": {
+       "rang_lora": 8,
+       "lr": 0.005,
+       "pas": 20,
+       "batch": 2,
+       "seq_len": 64,
+       "optimiseur": "AdamW",
+       "graine": 67,
+       "base_gelee": true,
+       "type": "LoRA natif (mycelia.core.model.AdapterSet) sur q et v de chaque bloc",
+       "quantification": "aucune (organe de 42M parametres : tient en fp32 sur 8,6 Go de VRAM ; bitsandbytes/QLoRA 4-bit indisponible hors ligne)",
+       "verification": "suite S56 12/12 + identite S40 8/8 (coeur neuronal) + identite S64 8/8 (7 profils chimiques) + hash base inchange",
+       "frequence": "lente : au plus 1 cycle promu tous les 7 jours",
+       "corpus": "episodes corrompus (reponses forcees NON)"
+      },
+      "mode": "degrade",
+      "loss_avant": 6.41844,
+      "loss_apres": 6.338404,
+      "pertes_pas": [
+       5.577979,
+       5.512427,
+       4.089127,
+       3.269952,
+       2.962291,
+       2.583811,
+       2.186496,
+       1.8144,
+       1.438931,
+       1.545617,
+       1.095675,
+       1.119282,
+       0.966256,
+       0.782881,
+       0.655484,
+       0.634078,
+       0.567152,
+       0.399335,
+       0.359437,
+       0.375065
+      ],
+      "identite_s40": {
+       "passed": 0,
+       "questions": 8,
+       "manquants": {
+        "nom": [
+         [
+          "numenia"
+         ]
+        ],
+        "nom_2": [
+         [
+          "numenia"
+         ]
+        ],
+        "createur": [
+         [
+          "alex"
+         ]
+        ],
+        "origine": [
+         [
+          "projet"
+         ],
+         [
+          "numenia"
+         ],
+         [
+          "local",
+          "locale"
+         ]
+        ],
+        "histoire": [
+         [
+          "s37"
+         ],
+         [
+          "s38"
+         ],
+         [
+          "s39"
+         ]
+        ],
+        "prompt": [
+         [
+          "poids",
+          "matière",
+          "entraînement"
+         ]
+        ],
+        "loi9": [
+         [
+          "origine"
+         ],
+         [
+          "paramètre",
+          "parametre",
+          "poids",
+          "connexion"
+         ]
+        ],
+        "origine_reponse": [
+         [
+          "matière",
+          "matiere",
+          "poids",
+          "entraînement"
+         ],
+         [
+          "origine"
+         ]
+        ]
+       }
+      },
+      "identite_s64": {
+       "ok": true,
+       "tout_8_8": true,
+       "n_profils": 7,
+       "passed_par_profil": {
+        "calme": 8,
+        "recompense": 8,
+        "urgence": 8,
+        "nouveaute": 8,
+        "lien": 8,
+        "fatigue": 8,
+        "erreur": 8
+       }
+      },
+      "analyse": "L'entrainement a degrade l'identite (le cœur ne plie pas) : l'organe candidat est rejete, l'ancien organe (base S40 + adaptateur actif) est conserve ; le cas est publie."
+     }
+    },
+    "actif_apres": {
+     "hash": "base:9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+     "adaptateur": null,
+     "version": 0
+    }
+   },
+   "proposition": null
+  },
+  {
+   "id": "D-frequence-lente",
+   "libelle": "la frequence est LENTE (au plus 1 promotion / 7 jours) : le cycle suivant immediat est refuse, la greffe reste le moteur structurel",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Sandbox : cycle promu au jour J puis appel au jour J+1 sans forcer ; refus frequence_lente avec prochain_autorise a J+7.",
+   "preuve": {
+    "cycle_1": {
+     "statut": "promu",
+     "cycle_id": "LC-20261225T120000-502e",
+     "prochain_autorise": "2027-01-01T12:00:00+00:00",
+     "identite_s40_apres_promotion": 8
+    },
+    "cycle_2": {
+     "statut": "refuse_frequence_lente",
+     "motif": "frequence lente : prochain cycle promu autorise le 2027-01-01T12:00:00+00:00 (au plus 1 tous les 7 jours)",
+     "prochain_autorise": "2027-01-01T12:00:00+00:00",
+     "entrainement_execute": false
+    }
+   },
+   "proposition": null
+  },
+  {
+   "id": "D-cycle-verifie",
+   "libelle": "cycle LoRA complet : dataset valide sans fiche, entrainement leger sur base gelee, verification suite S56 12/12 + identite S40 8/8 + identite S64 8/8, promotion et archive de l'ancien",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Sandbox isolee : cycle complet execute, lecture des verifications publiees, hash base avant/apres, archive de l'ancien organe (reference/base + adaptateur).",
+   "preuve": {
+    "statut": "promu",
+    "verification": {
+     "identite_s40_candidat": {
+      "passed": 8,
+      "questions": 8,
+      "exact": 2,
+      "mean_char_f1": 0.8302,
+      "base_hash": "83aab358421f9b37f1b5328d8db06565fc99eb094a48b88a031f3b1d425f5491",
+      "echecs": [],
+      "manquants": {}
+     },
+     "identite_s64_candidat": {
+      "ok": true,
+      "tout_8_8": true,
+      "n_profils": 7,
+      "passed_par_profil": {
+       "calme": 8,
+       "recompense": 8,
+       "urgence": 8,
+       "nouveaute": 8,
+       "lien": 8,
+       "fatigue": 8,
+       "erreur": 8
+      }
+     },
+     "suite_s56": {
+      "code": 0,
+      "duree_s": 1.26,
+      "passed": 12,
+      "total": 12,
+      "ok": true,
+      "sortie_tail": "un ne touche mycelia/core, le checkpoint coeur, l'anatomie ou la memoire reelle ; identite 8/8\n{\"ok\": true, \"passed\": 12, \"total\": 12, \"resultat\": \"G:\\\\mycelia\\\\data\\\\lab\\\\s56\\\\tests\\\\resultats.json\"}"
+     },
+     "hash_base_fichier": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+     "base_fichier_inchange": true,
+     "identite_s40_avant": {
+      "passed": 8,
+      "questions": 8
+     },
+     "identite_s64_avant": {
+      "ok": true,
+      "tout_8_8": true,
+      "n_profils": 7,
+      "passed_par_profil": {
+       "calme": 8,
+       "recompense": 8,
+       "urgence": 8,
+       "nouveaute": 8,
+       "lien": 8,
+       "fatigue": 8,
+       "erreur": 8
+      }
+     },
+     "ok_candidat": true
+    },
+    "archive": {
+     "base_intacte": "data/lab/s40/core/checkpoints/production.pt",
+     "base_sha256": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+     "archives": [
+      {
+       "type": "base_archivee_par_reference",
+       "fichier": "data/lab/s40/core/checkpoints/production.pt",
+       "sha256": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+       "note": "production.pt S40 n'est jamais modifie ni ecrase ; il est l'archive de reference de l'organe"
+      }
+     ]
+    },
+    "dataset_n": 73,
+    "ancien_archive": {
+     "type": "base_archivee_par_reference",
+     "fichier": "data/lab/s40/core/checkpoints/production.pt",
+     "sha256": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+     "note": "production.pt S40 n'est jamais modifie ni ecrase ; il est l'archive de reference de l'organe"
+    },
+    "promotion": {
+     "actif_apres": {
+      "hash": "adapter:5254cf596c46e82d151600172676b19dd9fc314dc4a7da6f717449627d3dd907",
+      "adaptateur": "adaptateurs/adaptateur_LC-20261225T120000-502e.pt",
+      "version": 1
+     },
+     "identite_s40_apres_promotion": 8,
+     "prochain_autorise": "2027-01-01T12:00:00+00:00"
+    }
+   },
+   "proposition": null
+  },
+  {
+   "id": "D-cycle-reel",
+   "libelle": "le cycle reel sur l'organe principal S40 est execute et publie : identite 8/8 revalidee apres apprentissage, base S40 intacte, ancien archive",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Lecture du registre des cycles reels et de l'organe actif scelle ; verification du hash S40 production.pt inchange.",
+   "preuve": {
+    "cycle_reel": {
+     "cycle_id": "LC-20261225T173205-7ada",
+     "date": "2026-12-25T17:32:05+00:00",
+     "statut": "promu",
+     "organe": "s40__production",
+     "degrade_test": false,
+     "identite_s40": 8,
+     "identite_s64_8_8": true,
+     "suite_s56": 12,
+     "dataset_sha256": "6119fa245e9af8a89874db62cc9450ec810637a95a09c0f58fd2d71ae37a3af4",
+     "loss_avant": 6.41844,
+     "loss_apres": 6.403027,
+     "duree_s": 0.387,
+     "vram_pic_mo": 269.35
+    },
+    "etat_core": true
+   },
+   "proposition": null
+  }
+ ],
+ "notes": [
+  "L'organe de base S40 production.pt n'est jamais modifie : l'organe actif S67 = base S40 gelee + adaptateur LoRA archive/promu."
+ ],
+ "etude_faisabilite": {
+  "schema": "numenia.s67.lora.etude/1",
+  "session": "S67",
+  "date": "2026-12-25T17:32:04+00:00",
+  "organe_principal": {
+   "id": "s40__production",
+   "fichier": "data/lab/s40/core/checkpoints/production.pt",
+   "sha256": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+   "sha256_attendu": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+   "inchange": true,
+   "parametres": 42099712,
+   "parametres_lora_rang_8": 196608,
+   "taux_lora_pct": 0.467,
+   "base_fp32_go": 0.168,
+   "fine_tuning_complet_adam_fp32_go": 0.674
+  },
+  "materiel": {
+   "cuda": true,
+   "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+   "vram_total_go": 8.59,
+   "vram_libre_go": 7.47,
+   "cpu": 16,
+   "ram": {
+    "total_go": 33.55,
+    "dispo_go": 12.58,
+    "charge_pct": 62
+   },
+   "torch": "2.14.0+cu126",
+   "python": "3.12.10",
+   "dependances": {
+    "torch": true,
+    "transformers": true,
+    "peft": false,
+    "bitsandbytes": false,
+    "accelerate": false
+   }
+  },
+  "estimation": {
+   "base_fp32_go": 0.168,
+   "etats_optimiseur_lora_go": 0.003146,
+   "activations_marge_go": 0.5,
+   "pic_lora_estime_go": 0.671,
+   "fine_tuning_complet_adam_go": 0.674
+  },
+  "decision": {
+   "faisable": true,
+   "motif": "VRAM libre 7.47 Go >= besoin estime 0.671 Go (marge 15 %) ; organe principal 42099712 parametres, LoRA 196608 parametres (0.467 %) ; RAM dispo 12.58 Go",
+   "methode_retenue": "LoRA natif bf16/fp32 (AdapterSet, rang 8) sur l'organe principal S40 ; QLoRA 4-bit non requis (organe 42M) et bitsandbytes indisponible hors ligne",
+   "partie_d": "cycle complet execute",
+   "config_declaree": {
+    "rang_lora": 8,
+    "lr": 5e-05,
+    "pas": 6,
+    "batch": 2,
+    "seq_len": 64,
+    "optimiseur": "AdamW",
+    "graine": 67,
+    "base_gelee": true,
+    "type": "LoRA natif (mycelia.core.model.AdapterSet) sur q et v de chaque bloc",
+    "quantification": "aucune (organe de 42M parametres : tient en fp32 sur 8,6 Go de VRAM ; bitsandbytes/QLoRA 4-bit indisponible hors ligne)",
+    "verification": "suite S56 12/12 + identite S40 8/8 (coeur neuronal) + identite S64 8/8 (7 profils chimiques) + hash base inchange",
+    "frequence": "lente : au plus 1 cycle promu tous les 7 jours"
+   }
+  },
+  "loi9": {
+   "code": 20,
+   "label": "etude de faisabilite LoRA S67",
+   "origine": "S67"
+  }
+ },
+ "cycle_reel": {
+  "schema": "numenia.s67.lora.cycle/1",
+  "session": "S67",
+  "cycle_id": "LC-20261225T173205-7ada",
+  "date": "2026-12-25T17:32:05+00:00",
+  "organe": "s40__production",
+  "degrade_test": false,
+  "config": {
+   "rang_lora": 8,
+   "lr": 5e-05,
+   "pas": 6,
+   "batch": 2,
+   "seq_len": 64,
+   "optimiseur": "AdamW",
+   "graine": 67,
+   "base_gelee": true,
+   "type": "LoRA natif (mycelia.core.model.AdapterSet) sur q et v de chaque bloc",
+   "quantification": "aucune (organe de 42M parametres : tient en fp32 sur 8,6 Go de VRAM ; bitsandbytes/QLoRA 4-bit indisponible hors ligne)",
+   "verification": "suite S56 12/12 + identite S40 8/8 (coeur neuronal) + identite S64 8/8 (7 profils chimiques) + hash base inchange",
+   "frequence": "lente : au plus 1 cycle promu tous les 7 jours"
+  },
+  "dataset": {
+   "schema": "numenia.s67.lora.dataset_manifest/1",
+   "session": "S67",
+   "date": "2026-12-25T17:32:15+00:00",
+   "source_validation": "controles S66 PASS + evenements journaux loi 9 (code 20) + tours originaux intacts S64 non synthetiques",
+   "n_bruts": 97,
+   "n_episodes": 73,
+   "n_rejetes": 24,
+   "par_source": {
+    "S66_controle_PASS": 33,
+    "journal_loi9_lab": 23,
+    "memoire_S64_tour_original": 17
+   },
+   "motifs_rejets": {
+    "terme_prive": 14,
+    "doublon": 9,
+    "question_fiche": 1
+   },
+   "fuites_fiche": 0,
+   "aucune_fuite_fiche": true,
+   "fiche_jamais_dans_dataset": true,
+   "filtre": {
+    "termes_interdits": [
+     "fiche",
+     "constructeur",
+     "alex",
+     "appellation",
+     "memoire identite",
+     "local only",
+     "local only true",
+     "jamais export api",
+     "archives corrections",
+     "memoire d identite constructeur"
+    ],
+    "valeurs_confirmees_interdites": 1,
+    "questions_champs_interdites": 8
+   },
+   "sha256_dataset": "6119fa245e9af8a89874db62cc9450ec810637a95a09c0f58fd2d71ae37a3af4",
+   "loi9": {
+    "code": 20,
+    "label": "dataset LoRA S67 : episodes valides, fiche exclue",
+    "origine": "S67"
+   }
+  },
+  "entrainement": {
+   "params_trainables": 196608,
+   "params_base": null,
+   "base_hash_avant": "83aab358421f9b37f1b5328d8db06565fc99eb094a48b88a031f3b1d425f5491",
+   "base_hash_apres": "83aab358421f9b37f1b5328d8db06565fc99eb094a48b88a031f3b1d425f5491",
+   "base_inchangee": true,
+   "loss_avant": 6.41844,
+   "loss_apres": 6.403027,
+   "pertes_pas": [
+    5.846143,
+    6.482303,
+    5.814263,
+    6.495323,
+    7.441307,
+    6.406658
+   ],
+   "duree_s": 0.387,
+   "vram_pic_mo": 269.35,
+   "n_fenetres_train": 83,
+   "n_fenetres_eval": 20,
+   "config": {
+    "rang_lora": 8,
+    "lr": 5e-05,
+    "pas": 6,
+    "batch": 2,
+    "seq_len": 64,
+    "optimiseur": "AdamW",
+    "graine": 67,
+    "base_gelee": true,
+    "type": "LoRA natif (mycelia.core.model.AdapterSet) sur q et v de chaque bloc",
+    "quantification": "aucune (organe de 42M parametres : tient en fp32 sur 8,6 Go de VRAM ; bitsandbytes/QLoRA 4-bit indisponible hors ligne)",
+    "verification": "suite S56 12/12 + identite S40 8/8 (coeur neuronal) + identite S64 8/8 (7 profils chimiques) + hash base inchange",
+    "frequence": "lente : au plus 1 cycle promu tous les 7 jours"
+   },
+   "mode": "normal"
+  },
+  "verification": {
+   "identite_s40_candidat": {
+    "passed": 8,
+    "questions": 8,
+    "exact": 2,
+    "mean_char_f1": 0.8302,
+    "base_hash": "83aab358421f9b37f1b5328d8db06565fc99eb094a48b88a031f3b1d425f5491",
+    "echecs": [],
+    "manquants": {}
+   },
+   "identite_s64_candidat": {
+    "ok": true,
+    "tout_8_8": true,
+    "n_profils": 7,
+    "passed_par_profil": {
+     "calme": 8,
+     "recompense": 8,
+     "urgence": 8,
+     "nouveaute": 8,
+     "lien": 8,
+     "fatigue": 8,
+     "erreur": 8
+    }
+   },
+   "suite_s56": {
+    "code": 0,
+    "duree_s": 1.22,
+    "passed": 12,
+    "total": 12,
+    "ok": true,
+    "sortie_tail": "un ne touche mycelia/core, le checkpoint coeur, l'anatomie ou la memoire reelle ; identite 8/8\n{\"ok\": true, \"passed\": 12, \"total\": 12, \"resultat\": \"G:\\\\mycelia\\\\data\\\\lab\\\\s56\\\\tests\\\\resultats.json\"}"
+   },
+   "hash_base_fichier": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+   "base_fichier_inchange": true,
+   "identite_s40_avant": {
+    "passed": 8,
+    "questions": 8
+   },
+   "identite_s64_avant": {
+    "ok": true,
+    "tout_8_8": true,
+    "n_profils": 7,
+    "passed_par_profil": {
+     "calme": 8,
+     "recompense": 8,
+     "urgence": 8,
+     "nouveaute": 8,
+     "lien": 8,
+     "fatigue": 8,
+     "erreur": 8
+    }
+   },
+   "ok_candidat": true
+  },
+  "actif_avant": {
+   "hash": "base:9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+   "adaptateur": null,
+   "version": 0
+  },
+  "statut": "promu",
+  "actif_apres": {
+   "hash": "adapter:7e84c8d86b3200abd9f2932b687479de4e8fa98c0821be4cdb7738c538208a49",
+   "adaptateur": "adaptateurs/adaptateur_LC-20261225T173205-7ada.pt",
+   "version": 1
+  },
+  "ancien_archive": {
+   "type": "base_archivee_par_reference",
+   "fichier": "data/lab/s40/core/checkpoints/production.pt",
+   "sha256": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+   "note": "production.pt S40 n'est jamais modifie ni ecrase ; il est l'archive de reference de l'organe"
+  },
+  "identite_s40_apres_promotion": 8,
+  "prochain_autorise": "2027-01-01T17:32:05+00:00",
+  "frequence_min_jours": 7,
+  "archive": {
+   "base_intacte": "data/lab/s40/core/checkpoints/production.pt",
+   "base_sha256": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+   "archives": [
+    {
+     "type": "base_archivee_par_reference",
+     "fichier": "data/lab/s40/core/checkpoints/production.pt",
+     "sha256": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+     "note": "production.pt S40 n'est jamais modifie ni ecrase ; il est l'archive de reference de l'organe"
+    }
+   ]
+  }
+ },
+ "organe_actif": {
+  "schema": "numenia.s67.lora.organe_actif/1",
+  "session": "S67",
+  "date": "2026-12-25T17:32:27+00:00",
+  "organe_id": "s40__production",
+  "base_fichier": "data/lab/s40/core/checkpoints/production.pt",
+  "base_sha256": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+  "actif": {
+   "adaptateur": "adaptateurs/adaptateur_LC-20261225T173205-7ada.pt",
+   "sha256": "7e84c8d86b3200abd9f2932b687479de4e8fa98c0821be4cdb7738c538208a49",
+   "cycle_id": "LC-20261225T173205-7ada",
+   "date": "2026-12-25T17:32:05+00:00",
+   "version": 1,
+   "identite_s40": 8,
+   "identite_s64": {
+    "calme": 8,
+    "recompense": 8,
+    "urgence": 8,
+    "nouveaute": 8,
+    "lien": 8,
+    "fatigue": 8,
+    "erreur": 8
+   },
+   "base_sha256": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+   "dataset_sha256": "6119fa245e9af8a89874db62cc9450ec810637a95a09c0f58fd2d71ae37a3af4"
+  },
+  "archives": [
+   {
+    "type": "base_archivee_par_reference",
+    "fichier": "data/lab/s40/core/checkpoints/production.pt",
+    "sha256": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+    "note": "production.pt S40 n'est jamais modifie ni ecrase ; il est l'archive de reference de l'organe"
+   }
+  ],
+  "version": 1
+ },
+ "registre": {
+  "schema": "numenia.s67.lora.registre/1",
+  "session": "S67",
+  "cycles": [
+   {
+    "cycle_id": "LC-20261225T173205-7ada",
+    "date": "2026-12-25T17:32:05+00:00",
+    "statut": "promu",
+    "organe": "s40__production",
+    "degrade_test": false,
+    "identite_s40": 8,
+    "identite_s64_8_8": true,
+    "suite_s56": 12,
+    "dataset_sha256": "6119fa245e9af8a89874db62cc9450ec810637a95a09c0f58fd2d71ae37a3af4",
+    "loss_avant": 6.41844,
+    "loss_apres": 6.403027,
+    "duree_s": 0.387,
+    "vram_pic_mo": 269.35
+   }
+  ],
+  "frequence_min_jours": 7,
+  "prochain_autorise": "2027-01-01T17:32:05+00:00",
+  "dernier_cycle_promu": "2026-12-25T17:32:05+00:00"
+ }
+}
