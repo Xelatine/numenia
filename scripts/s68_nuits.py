@@ -38,7 +38,8 @@ COURBE_REELLE = NUITS / "courbe_reelle.json"
 PLANIFICATEUR = NUITS / "planificateur.json"
 RATTRAPAGES = NUITS / "rattrapages.jsonl"
 TACHE_NOM = "NumeniaConsolidation_S68"
-HEURE_LOCALE = "03:00"
+HEURE_LOCALE = "23:55"
+HEURE_LOCALE_MINUTES = 23 * 60 + 55
 N_NUITS = 14
 
 
@@ -118,7 +119,12 @@ def consolide_planifie(maintenant: datetime | None = None, lab=None, racine=None
     now_dt = maintenant or datetime.now(timezone.utc)
     if now_dt.tzinfo is None:
         now_dt = now_dt.replace(tzinfo=timezone.utc)
-    today = now_dt.strftime("%Y-%m-%d")
+    # La journee vecue est la journee LOCALE : le cycle de 23:55 consolide le jour local.
+    now_local = now_dt.astimezone()
+    today = now_local.strftime("%Y-%m-%d")
+    today_date = now_local.date()
+    minutes = now_local.hour * 60 + now_local.minute
+    due_last = today_date if minutes >= HEURE_LOCALE_MINUTES else today_date - timedelta(days=1)
     lab = Path(lab) if lab else S67_LAB
     dirs = A._dirs(lab)
     out_dir = (Path(lab) / "nuits") if lab != S67_LAB else NUITS
@@ -130,20 +136,19 @@ def consolide_planifie(maintenant: datetime | None = None, lab=None, racine=None
     rattrapages = []
     cycles_executes = []
     if last_jour is None:
-        jours_a_faire = [(today, False)]
-    elif last_jour >= today:
+        jours_a_faire = [(due_last.isoformat(), due_last < today_date)]
+    elif _parse_date(last_jour).date() >= due_last:
         jours_a_faire = []
     else:
         d = _parse_date(last_jour).date()
-        fin = _parse_date(today).date()
         jours_a_faire = []
         cur = d + timedelta(days=1)
-        while cur < fin:
+        while cur <= due_last:
             if cur.isoformat() not in jours_faits:
-                jours_a_faire.append((cur.isoformat(), True))
+                # Retard si la journee n'est pas le jour local courant acheve a l'heure planifiee.
+                retard = bool(cur < today_date or minutes < HEURE_LOCALE_MINUTES)
+                jours_a_faire.append((cur.isoformat(), retard))
             cur += timedelta(days=1)
-        if today not in jours_faits:
-            jours_a_faire.append((today, False))
 
     for jour, retard in jours_a_faire:
         res = A.cycle(jour=jour, lab=lab, racine=racine, fiche_path=fiche_path, simule=False,
@@ -440,8 +445,8 @@ def contre_test_rattrapage() -> dict:
         # Cycle reel J (20 decembre).
         c1 = A.cycle(jour="2026-12-20", lab=lab, racine=racine, fiche_path=fiche, simule=False, rever_actif=False, forcer=True,
                      nuit=1)
-        # Machine eteinte les nuits du 21 et 22 ; reveil le 23 a 08:00 UTC.
-        reveil = datetime(2026, 12, 23, 8, 0, tzinfo=timezone.utc)
+        # Machine eteinte les nuits du 21 et 22 ; reveil le 23 a 23:56 heure locale (creneau planifie).
+        reveil = datetime(2026, 12, 23, 23, 56).astimezone().astimezone(timezone.utc)
         r = consolide_planifie(maintenant=reveil, lab=lab, racine=racine, fiche_path=fiche, journaliser=True)
         cycles = C.lire_jsonl(lab / "consolidation/cycles.jsonl")
         rattrapages = C.lire_jsonl(lab / "nuits/rattrapages.jsonl")
@@ -458,6 +463,7 @@ def contre_test_rattrapage() -> dict:
             "attendu": {"jours_manquants": ["2026-12-21", "2026-12-22"], "jour_du_reveil": "2026-12-23"},
             "ok": bool([c.get("jour") for c in cycles] == ["2026-12-20", "2026-12-21", "2026-12-22", "2026-12-23"]
                        and [x.get("jour_manque") for x in rattrapages] == ["2026-12-21", "2026-12-22"]
+                       and [c.get("retard") for c in r.get("cycles_executes", [])] == [True, True, False]
                        and len(ev_retard) >= 2
                        and all(c.get("simule") is False for c in cycles)),
         }

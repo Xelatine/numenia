@@ -3,7 +3,7 @@
  "session": "S68",
  "partie": "A",
  "titre": "Les vraies nuits (consolidation en temps reel)",
- "date": "2026-12-25T19:14:30+00:00",
+ "date": "2026-12-25T19:21:37+00:00",
  "methode_independante": "Planificateur local hors ligne, rattrapage journalise, courbe reelle comparee au rejeu, contre-test de journee perturbee.",
  "ok": true,
  "n_controles": 4,
@@ -28,12 +28,12 @@
     "stocke": {
      "schema": "numenia.s68.nuits.planificateur/1",
      "session": "S68",
-     "date": "2026-12-25T19:14:29+00:00",
+     "date": "2026-12-25T19:21:35+00:00",
      "tache": "NumeniaConsolidation_S68",
      "hors_ligne": true,
      "commande": "\"G:\\mycelia\\.venv\\Scripts\\python.exe\" \"G:\\mycelia\\scripts\\numenia.py\" consolide --planifie",
      "frequence": "quotidienne",
-     "heure_locale": "03:00",
+     "heure_locale": "23:55",
      "outil": "schtasks.exe (Planificateur de taches Windows, local, hors ligne)",
      "creation": {
       "code": 0,
@@ -60,14 +60,14 @@
    "preuve": {
     "schema": "numenia.s68.nuits.contre_test_rattrapage/1",
     "session": "S68",
-    "date": "2026-12-25T19:14:29+00:00",
+    "date": "2026-12-25T19:21:36+00:00",
     "sandbox": true,
     "declare": "contre-test en bac a sable : dates injectees",
     "cycle_initial": {
      "jour": "2026-12-20",
      "nuit": 1
     },
-    "reveil": "2026-12-23T08:00:00+00:00",
+    "reveil": "2026-12-23T22:56:00+00:00",
     "cycles_apres": [
      {
       "jour": "2026-12-20",
@@ -94,9 +94,9 @@
      {
       "schema": "numenia.s68.nuits.rattrapage/1",
       "session": "S68",
-      "date": "2026-12-25T19:14:29+00:00",
+      "date": "2026-12-25T19:21:36+00:00",
       "jour_manque": "2026-12-21",
-      "rattrape_le": "2026-12-23T08:00:00+00:00",
+      "rattrape_le": "2026-12-23T22:56:00+00:00",
       "nuit": 2,
       "retard": true,
       "message": "consolidation en retard : la nuit du 2026-12-21 n'avait pas ete consolidee (machine eteinte), rattrapee au reveil du 2026-12-23"
@@ -104,9 +104,9 @@
      {
       "schema": "numenia.s68.nuits.rattrapage/1",
       "session": "S68",
-      "date": "2026-12-25T19:14:29+00:00",
+      "date": "2026-12-25T19:21:36+00:00",
       "jour_manque": "2026-12-22",
-      "rattrape_le": "2026-12-23T08:00:00+00:00",
+      "rattrape_le": "2026-12-23T22:56:00+00:00",
       "nuit": 3,
       "retard": true,
       "message": "consolidation en retard : la nuit du 2026-12-22 n'avait pas ete consolidee (machine eteinte), rattrapee au reveil du 2026-12-23"
@@ -153,7 +153,7 @@
      "poids_moyen_utiles": 1.16,
      "rang_premier_inutile": 9.0,
      "poids_moyen_inutiles": 0.96,
-     "latence_mediane_ms": 0.6388,
+     "latence_mediane_ms": 0.643,
      "n_utiles": 18,
      "n_inutiles": 4,
      "n_evenements_oubli_reels": 4,
@@ -201,7 +201,7 @@
    "preuve": {
     "schema": "numenia.s68.nuits.contre_test_perturbation/1",
     "session": "S68",
-    "date": "2026-12-25T19:14:30+00:00",
+    "date": "2026-12-25T19:21:37+00:00",
     "sandbox": true,
     "declare": "contre-test en bac a sable : ce n'est pas une nuit reelle",
     "injection": "6 tours repetes sur 'Quelle est ta couleur préférée ?' (pattern repete) + 10 tours synthetiques 'Question-cycle anormale' + 6 echecs de jeu",
@@ -271,7 +271,7 @@
  "courbe_reelle": {
   "schema": "numenia.s68.nuits.courbe_reelle/1",
   "session": "S68",
-  "date": "2026-12-25T19:14:30+00:00",
+  "date": "2026-12-25T19:21:36+00:00",
   "honnetete": "COURBE REELLE : seuls les cycles simule=False du magasin reel sont comptes. Les nuits restantes ne sont PAS simulees : elles seront consolidees par le planificateur au fil des jours reellement vecus. Le rejeu S67 reste publie separement comme simulation declaree.",
   "n_nuits_prevues": 14,
   "n_nuits_reelles_couvertes": 1,
@@ -280,7 +280,7 @@
   "nuits_reelles_jours": [
    "2026-12-25"
   ],
-  "planificateur_installe_le": "2026-12-25T19:14:29+00:00",
+  "planificateur_installe_le": "2026-12-25T19:21:35+00:00",
   "points_reels": [
    {
     "nuit": 0,
@@ -292,7 +292,7 @@
     "poids_moyen_utiles": 1.0,
     "rang_premier_inutile": 1.0,
     "poids_moyen_inutiles": 1.0,
-    "latence_mediane_ms": 0.6758,
+    "latence_mediane_ms": 0.6639,
     "n_utiles": 18,
     "n_inutiles": 4
    },
@@ -529,7 +529,7 @@
    "poids_moyen_utiles": 1.16,
    "rang_premier_inutile": 9.0,
    "poids_moyen_inutiles": 0.96,
-   "latence_mediane_ms": 0.6388,
+   "latence_mediane_ms": 0.643,
    "n_utiles": 18,
    "n_inutiles": 4,
    "n_evenements_oubli_reels": 4,
@@ -547,12 +547,12 @@
   "stocke": {
    "schema": "numenia.s68.nuits.planificateur/1",
    "session": "S68",
-   "date": "2026-12-25T19:14:29+00:00",
+   "date": "2026-12-25T19:21:35+00:00",
    "tache": "NumeniaConsolidation_S68",
    "hors_ligne": true,
    "commande": "\"G:\\mycelia\\.venv\\Scripts\\python.exe\" \"G:\\mycelia\\scripts\\numenia.py\" consolide --planifie",
    "frequence": "quotidienne",
-   "heure_locale": "03:00",
+   "heure_locale": "23:55",
    "outil": "schtasks.exe (Planificateur de taches Windows, local, hors ligne)",
    "creation": {
     "code": 0,
