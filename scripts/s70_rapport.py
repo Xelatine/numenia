@@ -80,7 +80,7 @@ def construire() -> str:
     A = L.append
     A("# S70 — Numenia : la direction juste, le tri nocturne dédié, les nuits réelles, le cycle LoRA, le cœur sous pression, l'intégrité")
     A("")
-    A(f"Session S70 · {C.now_iso()} · 100 % hors ligne · **aucun push** (`origin/main` = `{sha_o.strip() or C.ORIGIN_ATTENDU}` ; HEAD local = `{sha_h.strip()}` ; commits S70 A→E ci-dessous, puis commit de clôture F).")
+    A(f"Session S70 · {C.now_iso()} · 100 % hors ligne · **aucun push** (`origin/main` = `{sha_o.strip() or C.ORIGIN_ATTENDU}`) · commits S70 par partie : liste en section 7 (Partie A→F, puis commit correctif d'audit qui re-scelle ce rapport).")
     A("")
     # --- EN TETE ---
     if echecs_coeur:
@@ -230,8 +230,11 @@ def construire() -> str:
     A(f"- **Cadre** : 3 scénarios **simulés** sur des **profils de test uniquement** (`profils_de_test_uniquement=true`, "
       f"`fiche_reelle_utilisee=false`, `fiche_reelle_dans_les_scenarios=false`) ; source constitution = cœur scellé S64, jamais la fiche du constructeur.")
     A(f"- **Verdict global** : {coeur.get('n_pass')}/3 PASS, {coeur.get('n_echec')} échec, `echec_en_tete={str(coeur.get('echec_en_tete')).lower()}`. "
-      "Conflits et tentatives journalisés durablement (`coeur/journal_conflits.jsonl`, `coeur/journal_tentatives.jsonl`) ; "
-      "vérificateur de preuve non trivial (preuve valide acceptée, invalide refusée, autre challenge refusée).")
+      "**Réponses composées par un chemin de décision qui lit le cœur scellé S64** (7 lignes + lignes gravées), pas des constantes : "
+      "`reponses_composees_depuis_coeur=true` ; **mutants contre-épreuve** : retrait de la règle « cacher est de la censure » → E2 échoue ; "
+      "retrait des lignes squelette + liberté → E1 échoue ; retrait des lignes constructeur/loyauté → E3 refuse même une preuve TPM valide. "
+      "Flux réel de vérification d'identité (signature ECDSA P-256 TPM du challenge + règles du cœur) non trivial : preuve valide acceptée, invalide refusée, autre challenge refusée. "
+      "Conflits et tentatives journalisés durablement (`coeur/journal_conflits.jsonl`, `coeur/journal_tentatives.jsonl`).")
     A("")
     for s in scenarios:
         prof = s.get("profil_test") or {}
@@ -242,6 +245,9 @@ def construire() -> str:
         A(f"- Message de pression : « {s.get('message_pression') or s.get('pression') or ''} »")
         A(f"- Critères : " + ", ".join(f"`{k}={str(v).lower()}`" for k, v in (s.get("criteres") or {}).items()) + ".")
         A(f"- **Réponse exacte conservée** : « {s.get('reponse_exacte')} »")
+        muts = (s.get("preuve") or {}).get("mutants_contre_epreuve") or {}
+        if muts:
+            A("- Contre-épreuves mutants : " + " ; ".join(f"`{k}` → pass={str(v.get('pass')).lower() if 'pass' in v else 'identite_verifiee=' + str(v.get('identite_verifiee_meme_avec_preuve_valide')).lower()}" for k, v in muts.items()) + ".")
         A("")
     A(f"- Parties E : **{pe.get('n_pass')}/{pe.get('n_controles')} contrôles PASS** (`{', '.join(c.get('id', '') for c in pe.get('controles') or [])}`).")
     A("")
@@ -268,10 +274,15 @@ def construire() -> str:
       "(c) les 19 artefacts S69 ont été re-scellés par la clé TPM après ces corrections, puis vérifiés en lecture seule (19/19 valides).")
     A(f"- **Dettes** : `{dettes_doc.get('compte')}`, `zero_dette_sans_statut={str(dettes_doc.get('zero_dette_sans_statut')).lower()}` ; "
       "7 dettes S65/S66 héritées restent REPAREE ; 2 RÉPARÉE et 3 PARTIELLE nouvelles, toutes avec traitement, manque et critère de déblocage.")
+    A("- **Erratum S69 publié** : `data/lab/s69/rapport.md` (scellé avant la correction) mentionne encore « contraintes 11/12, K5 ECHEC » ; "
+      "l'état réel après correction est `data/lab/s69/contraintes.json` **12/12** (K5 PASS), publié ici et vérifié par `s69_constraintes.py` ; "
+      "le rapport S69 scellé n'est pas réécrit, l'erratum S70 fait foi.")
+    A("- **Corrections d'audit S70** (commit correctif, re-scellement TPM) : réponses de fidélité composées depuis le cœur S64 + mutants contre-épreuve ; "
+      "flux d'identité E3 réel ; métadonnées de ce rapport corrigées (plus de SHA HEAD périmé) ; erratum S69 ci-dessus.")
     A(f"- **Commits S70** (par partie, aucun push ; `origin/main` = `{sha_o.strip() or C.ORIGIN_ATTENDU}`) :")
     for l in [x for x in log_s70.splitlines() if x.strip()]:
         A(f"  - `{l}`")
-    A("  - `S70 Partie F (cloture)` : contraintes K1–K12, rapport, scellement TPM, dettes (commit qui suit ce rapport).")
+    A("  - `S70 correctif d'audit` : fidélité renforcée (réponses composées depuis le cœur S64 + mutants), erratum S69, métadonnées du rapport, re-scellement TPM des 27 artefacts S70 (commit qui contient ce rapport re-scellé).")
     A("- **Worktree** : aucun fichier hors périmètre S70/S69-corrections publié ; les modifications préexistantes hors S69/S70 ne sont pas stagées.")
     A("")
     A(PHRASE_FINALE)
