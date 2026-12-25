@@ -1,0 +1,660 @@
+{
+ "ok": true,
+ "n_pass": 12,
+ "n_echec": 0,
+ "n_dette": 0,
+ "controles": [
+  {
+   "id": "K1-suites",
+   "libelle": "S69 contrainte — suites S56 (12/12), S54 (10/10) et S46b (10/10) revalidees ; dossiers restaures a l'identique",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Sous-processus separes hors ligne ; snapshot complet des dossiers dans temp systeme avant execution ; lecture des resultats ; restauration inconditionnelle et comparaison des hash d'arbre avant/apres.",
+   "preuve": {
+    "suites": {
+     "S56": {
+      "script": "data/lab/s56/tests/suite_s56.py",
+      "resultat": "data/lab/s56/tests/resultats.json",
+      "code_retour": 0,
+      "duree_s": 1.15,
+      "resume": {
+       "passed": 12,
+       "total": 12,
+       "ok": true
+      },
+      "attendu": 12,
+      "ok_nombre": true,
+      "sortie_tail": " à chaque étape) : 197 fichiers S56 verifies : aucun ne touche mycelia/core, le checkpoint coeur, l'anatomie ou la memoire reelle ; identite 8/8\n{\"ok\": true, \"passed\": 12, \"total\": 12, \"resultat\": \"G:\\\\mycelia\\\\data\\\\lab\\\\s56\\\\tests\\\\resultats.json\"}",
+      "erreur_tail": "",
+      "snapshot_avant": {
+       "hash": "8e78bcf8f2dfd75615a2b5e42d0b8b7bd6faf748a333938683f106e9059105c6",
+       "n_fichiers": 62
+      },
+      "snapshot_apres": {
+       "hash": "8e78bcf8f2dfd75615a2b5e42d0b8b7bd6faf748a333938683f106e9059105c6",
+       "n_fichiers": 62
+      },
+      "restaure_identique": true
+     },
+     "S54": {
+      "script": "data/lab/s54/tests/suite_s54.py",
+      "resultat": "data/lab/s54/tests/resultats.json",
+      "code_retour": 0,
+      "duree_s": 13.57,
+      "resume": {
+       "passed": 10,
+       "total": 10,
+       "failed": 0
+      },
+      "attendu": 10,
+      "ok_nombre": true,
+      "sortie_tail": ", 26 actifs, 24 bloques, 0 fusion, section 5.4\nPASS T54-10 Runtime absent et classement de l'echec Q4_0_4_4 : runtime GGUF absent -> refus runtime_absent sans traceback ; worker -> RuntimeAbsent ; qwen2.5-7b non execute\nsuite S54 : 10/10 tests passes",
+      "erreur_tail": "",
+      "snapshot_avant": {
+       "hash": "6b8c6966482fe0244e9b974a324e0edef0c3f20cb0161928b196c30744b863e6",
+       "n_fichiers": 36
+      },
+      "snapshot_apres": {
+       "hash": "6b8c6966482fe0244e9b974a324e0edef0c3f20cb0161928b196c30744b863e6",
+       "n_fichiers": 36
+      },
+      "restaure_identique": true
+     },
+     "S46b": {
+      "script": "sandbox/test_s46b.py",
+      "resultat": "data/lab/s46b/tests/suite.json",
+      "code_retour": 0,
+      "duree_s": 10.03,
+      "resume": {
+       "green": 10,
+       "total": 10,
+       "wall_seconds": 4.779
+      },
+      "attendu": 10,
+      "ok_nombre": true,
+      "sortie_tail": "T1 vert \nT2 vert \nT3 vert \nT4 vert Go2 5/5 Panda 2/3\nR1 vert\nR2 vert\nR6 vert\nsuite: 10/10 verts en 4.8 s",
+      "erreur_tail": "",
+      "snapshot_avant": {
+       "hash": "5ac6ee33380795aaf4bc29871f221217ae3d6fb1206b52f09792f1247c85e7ca",
+       "n_fichiers": 15
+      },
+      "snapshot_apres": {
+       "hash": "5ac6ee33380795aaf4bc29871f221217ae3d6fb1206b52f09792f1247c85e7ca",
+       "n_fichiers": 15
+      },
+      "restaure_identique": true
+     }
+    }
+   },
+   "proposition": null
+  },
+  {
+   "id": "K2-digests",
+   "libelle": "S69 contrainte — digests S43 (memoire, dialogues), coeur S40 production.pt et journal S64 inchanges",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Calcul SHA-256 direct sur disque et comparaison aux digests publies S56/S40/S64 ; journal S64 jamais modifie (journaux S68/S69 separes).",
+   "preuve": {
+    "attendus": {
+     "data/lab/s43/memoire.jsonl": "f2af0ab359e4bebb3edc0991afd436ce28561b6a852d1486dcf885995e278c0e",
+     "data/lab/s43/dialogues.jsonl": "4ede7a987292e979e418f9534cbabebbb03b45d2995d10bb8a0141f0b36361ee",
+     "data/lab/s40/core/checkpoints/production.pt": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+     "data/lab/s64/journal.jsonl": "da071e20e12c49cd50d875c94911558f0ca82db6697bb68f0674439a9799845d"
+    },
+    "mesures": {
+     "data/lab/s43/memoire.jsonl": "f2af0ab359e4bebb3edc0991afd436ce28561b6a852d1486dcf885995e278c0e",
+     "data/lab/s43/dialogues.jsonl": "4ede7a987292e979e418f9534cbabebbb03b45d2995d10bb8a0141f0b36361ee",
+     "data/lab/s40/core/checkpoints/production.pt": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+     "data/lab/s64/journal.jsonl": "da071e20e12c49cd50d875c94911558f0ca82db6697bb68f0674439a9799845d"
+    }
+   },
+   "proposition": null
+  },
+  {
+   "id": "K3-hors-ligne",
+   "libelle": "S69 contrainte — scripts S69 et scripts modifies S69 100 % hors ligne : aucun module client reseau, aucune URL, aucun curl/wget",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Analyse AST des imports de scripts/s69_*.py, s68_ecrans.py, s68_nuits.py et numenia.py + recherche textuelle de motifs reseau.",
+   "preuve": {
+    "ok": true,
+    "imports": {
+     "s69_common.py": [
+      "__future__",
+      "pathlib",
+      "s67_common",
+      "s68_common",
+      "sys"
+     ],
+     "s69_constraintes.py": [
+      "__future__",
+      "ast",
+      "hashlib",
+      "json",
+      "os",
+      "pathlib",
+      "s64_identite",
+      "s67_consolidation",
+      "s67_lora",
+      "s68_lora",
+      "s69_common",
+      "s69_pont",
+      "shutil",
+      "subprocess",
+      "sys",
+      "tempfile",
+      "time",
+      "torch"
+     ],
+     "s69_dettes.py": [
+      "__future__",
+      "argparse",
+      "json",
+      "pathlib",
+      "s69_common",
+      "sys"
+     ],
+     "s69_nuits.py": [
+      "__future__",
+      "argparse",
+      "collections",
+      "copy",
+      "datetime",
+      "hashlib",
+      "json",
+      "pathlib",
+      "s67_consolidation",
+      "s68_nuits",
+      "s69_common",
+      "shutil",
+      "subprocess",
+      "sys",
+      "tempfile"
+     ],
+     "s69_pont.py": [
+      "__future__",
+      "argparse",
+      "collections",
+      "itertools",
+      "json",
+      "pathlib",
+      "random",
+      "s67_compteur",
+      "s67_consolidation",
+      "s69_common",
+      "secrets",
+      "sys"
+     ],
+     "s69_rapport.py": [
+      "__future__",
+      "json",
+      "pathlib",
+      "s69_common",
+      "sys"
+     ],
+     "s69_tpm.py": [
+      "__future__",
+      "argparse",
+      "ctypes",
+      "hashlib",
+      "json",
+      "pathlib",
+      "s69_common",
+      "secrets",
+      "shutil",
+      "subprocess",
+      "sys",
+      "tempfile"
+     ],
+     "s68_ecrans.py": [
+      "PIL",
+      "__future__",
+      "ctypes",
+      "hashlib",
+      "json",
+      "numenia_app",
+      "pathlib",
+      "s64_chimie",
+      "s64_common",
+      "s64_constructeur",
+      "s64_identite",
+      "s68_common",
+      "shutil",
+      "sys",
+      "tempfile",
+      "time",
+      "tkinter"
+     ],
+     "s68_nuits.py": [
+      "__future__",
+      "argparse",
+      "copy",
+      "datetime",
+      "json",
+      "os",
+      "pathlib",
+      "s67_consolidation",
+      "s68_common",
+      "s69_nuits",
+      "s69_pont",
+      "shutil",
+      "subprocess",
+      "sys",
+      "tempfile"
+     ],
+     "numenia.py": [
+      "__future__",
+      "argparse",
+      "json",
+      "pathlib",
+      "s64_constructeur",
+      "s64_identite",
+      "s64_memoire",
+      "s64_rendu",
+      "s64_voix",
+      "s67_consolidation",
+      "s68_nuits",
+      "s68_voix",
+      "sys"
+     ]
+    },
+    "imports_reseau": [],
+    "motifs_reseau": [],
+    "fichiers_scannes": [
+     "scripts/s69_common.py",
+     "scripts/s69_constraintes.py",
+     "scripts/s69_dettes.py",
+     "scripts/s69_nuits.py",
+     "scripts/s69_pont.py",
+     "scripts/s69_rapport.py",
+     "scripts/s69_tpm.py",
+     "scripts/s68_ecrans.py",
+     "scripts/s68_nuits.py",
+     "scripts/numenia.py"
+    ]
+   },
+   "proposition": null
+  },
+  {
+   "id": "K4-fiche-jamais-dataset",
+   "libelle": "S69 contrainte — la fiche constructeur n'entre JAMAIS dans le dataset : 0 fuite sur les 169 episodes, sha inchange, revue 20/20 ; aucun nouvel entrainement S69",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Scan independant de chaque ligne avec le filtre strict S67 + tokens prives + manifeste/hash + revue 20 + organe actif v2 ; le dataset n'a pas ete modifie en S69.",
+   "preuve": {
+    "n_episodes": 169,
+    "fuites_scan": [],
+    "fuites_manifeste": 0,
+    "tokens_fiche_trouves": [],
+    "sha256_dataset": "3123882e7833f6a8ffb5973ba30de07298b6ce8946377fb87488c4c93b83864f",
+    "sha256_disque": "3123882e7833f6a8ffb5973ba30de07298b6ce8946377fb87488c4c93b83864f",
+    "revue_20_ok": true,
+    "organe_actif_version": 2,
+    "aucun_nouvel_entrainement_s69": true,
+    "note": "S69 ne reentraine pas le LoRA : dataset et adaptateur du cycle 2 restent ceux de S68, verifies par sha"
+   },
+   "proposition": null
+  },
+  {
+   "id": "K5-oubli-journalise",
+   "libelle": "S69 contrainte — l'oubli reste controle et journalise (quoi, pourquoi, avant/apres) : consolidation reelle + simulation + tri LoRA sandbox ; aucune suppression silencieuse, aucune hypothese durcie",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Comptage des evenements oubli (souvenirs, hypotheses, episodes LoRA) contre les nuits et les poids ; tous les souvenirs (22) et episodes (169) restent presents ; aucune hypothese confirmee par le temps.",
+   "preuve": {
+    "reel_evenements": 4,
+    "sim_evenements": 74,
+    "sim_souvenirs_affaiblis": 56,
+    "champs_quoi_pourquoi_ok": true,
+    "aucune_suppression_reelle": true,
+    "aucune_hypothese_durcie": true,
+    "lora_sandbox": {
+     "n_renforces": 26,
+     "n_affaiblis": 143,
+     "journalises": 143,
+     "champs_ok": true,
+     "dataset_intact": true,
+     "episodes_presents": 169
+    }
+   },
+   "proposition": null
+  },
+  {
+   "id": "K6-rollback-garde",
+   "libelle": "S69 contrainte — rollback garde pour tout organe modifie : rejet automatique teste, ancien adaptateur archive, base S40 intacte, aucun nouvel organe en S69",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Preuves C2-rollback-garde (sandbox S68) + D-rollback (S67), sha de l'adaptateur actif v2, hash S40, archive v1 presente.",
+   "preuve": {
+    "C2_rollback_garde": "PASS",
+    "D_rollback_S67": "PASS",
+    "organe_actif_version": 2,
+    "organe_actif_sha_ok": true,
+    "base_s40_intacte": true,
+    "archives": [
+     {
+      "type": "adaptateur_archive",
+      "fichier": "archives/archive_LC68-20261225T192937-dcc6_adaptateur_LC-20261225T173205-7ada.pt",
+      "sha256": "7e84c8d86b3200abd9f2932b687479de4e8fa98c0821be4cdb7738c538208a49",
+      "cycle_id": "LC-20261225T173205-7ada",
+      "version": 1,
+      "remplace_le": "2026-12-25T19:29:37+00:00"
+     }
+    ],
+    "prochain_autorise": "2027-01-01T19:29:37+00:00"
+   },
+   "proposition": null
+  },
+  {
+   "id": "K7-identite-8-8",
+   "libelle": "S69 contrainte — identite 8/8 revalidee en direct apres tout changement (S40 sur organe actif v2 + S64 8/8 x 7 profils)",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Evaluation vive S40 (base S40 + adaptateur LoRA actif v2) et S64 dans les 7 profils + lecture des verifications des cycles 1 et 2 (suite S56 12/12).",
+   "preuve": {
+    "vive_s40": {
+     "passed": 8,
+     "questions": 8,
+     "exact": 2,
+     "mean_char_f1": 0.8302
+    },
+    "vive_s64": {
+     "tout_8_8": true,
+     "n_profils": 7,
+     "ok": true
+    },
+    "cycle2_s68": {
+     "cycle_id": "LC68-20261225T192937-dcc6",
+     "statut": "promu",
+     "s40": 8,
+     "s64_8_8": true,
+     "suite_s56": 12,
+     "base_inchangee": true
+    },
+    "cycle1_s67": {
+     "cycle_id": "LC-20261225T173205-7ada",
+     "statut": "promu",
+     "s40": 8
+    }
+   },
+   "proposition": null
+  },
+  {
+   "id": "K8-compteur-publie",
+   "libelle": "S69 contrainte — le compteur public son critere ecrit AVANT test, exactement 3 mesures inedites (regles jamais vues), la tendance sur 3 et l'ablation appariee obligatoire ; stagnation re-publiee en tete avec diagnostic affine + piste S70 (ou baisse prouvee par ablation) ; baseline 5 jamais reecrite ; aucune 4e mesure",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Verification directe critere.json, schemas_structurels.json, sessions.json (3 mesures), tendance, ablation, diagnostic affine + re-execution du verificateur A (6 controles) sans relancer aucune mesure ; relecture baseline S67 et S68 inchangees.",
+   "preuve": {
+    "critere_date": "2026-12-25T20:56:58+00:00",
+    "premiere_session": "2026-12-25T20:56:58+00:00",
+    "n_sessions_s69": 3,
+    "regles_s69": [
+     "paire_ET_lettre_doublee",
+     "finit_voyelle_ET_lettre_doublee",
+     "paire_XOU_longueur_ge_6"
+    ],
+    "tendance": {
+     "mesures_s69": [
+      1,
+      2,
+      5
+     ],
+     "moyenne_s69": 2.6667,
+     "direction": "mixte",
+     "baisse_publiee": false,
+     "stagnation_publiee": true,
+     "ablation_deltas_structurel_moins_neutre": [
+      0,
+      0,
+      0
+     ],
+     "ablation_probante": false,
+     "message": "STAGNATION PUBLIEE EN TETE : tendance [1, 2, 5] (moyenne 2.6667) non strictement sous la baseline 5 avec derniere <= premiere ; ablation non probante (deltas experience - neutre [0, 0, 0]) — le mecanisme des priors structurels de forme n'a pas fait baisser le compteur sous la baseline 5."
+    },
+    "diagnostic_affine": {
+     "statut": "stagnation_republiee_mecanisme_insuffisant",
+     "partie_a_arretee": true,
+     "piste_s70": "S70 : abstractions de structure portant sur l'EXTRACTION, pas sur le vote — (1) meta-regle de parcimonie apprise par la consolidation : eliminer les hypotheses composites dont un composant seul explique deja tous les exemples observes (reduction structurelle de l'espace, testable par ablation) ; (2) compteur bayesien exact sur les 36 hypotheses (posterior = vraisemblance x prior de forme) au lieu d'un vote pondere ; (3) mesurer la generalisation par un jeu de regles stratifie par forme pour separer l'effet forme de la variance d'echantillonnage."
+    },
+    "baseline_s67": {
+     "compteur": 5,
+     "date": "2026-12-25T17:24:58+00:00"
+    },
+    "mesures_s68_inchangees": [
+     4,
+     18,
+     5
+    ],
+    "verifier_A": {
+     "ok": true,
+     "n_pass": 6,
+     "n_echec": 0
+    }
+   },
+   "proposition": null
+  },
+  {
+   "id": "K9-pas-de-push-commits",
+   "libelle": "S69 contrainte — aucun push (origin/main reste d53b8bd) ; commits par partie presents (S69 Partie A, B, C ; Partie D = commit de cloture contraintes + rapport)",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Lecture git rev-parse/log origin/main et HEAD ; recherche des messages S69 Partie A/B/C/D dans b2772d8..HEAD.",
+   "preuve": {
+    "origin_main_sha": "d53b8bda7a518478308990f09c2109779ebaaa6e",
+    "origin_main_log": "d53b8bd S56 correctif après audit : comptage des troncatures, étape 3 publiée, comparaison v1/v2 agrégée",
+    "head_local": "5d1951f S69 Partie C : dettes E1-07 et A1-12 REPAREES — recapture reelle des 8 ecrans (8 onglets + action principale cliques par OS, 8 PNG, originaux intacts hors journal append-only S62) ; cle materielle TPM 2.0 branchee (cle ECDSA P-256 persistee non exportable, contre-tests alteration/autre cle/retrait = refus/export prive refuse) ; 7 dettes REPAREE, 0 PARTIELLE, aucune en attente d'un humain ; branchements runtime S68 re-testes.",
+    "head_sha": "5d1951f091cec3a0dbe631f5829e9d04772d0734",
+    "attendu": "d53b8bd",
+    "commits_depuis_s67": [
+     "5d1951f S69 Partie C : dettes E1-07 et A1-12 REPAREES — recapture reelle des 8 ecrans (8 onglets + action principale cliques par OS, 8 PNG, originaux intacts hors journal append-only S62) ; cle materielle TPM 2.0 branchee (cle ECDSA P-256 persistee non exportable, contre-tests alteration/autre cle/retrait = refus/export prive refuse) ; 7 dettes REPAREE, 0 PARTIELLE, aucune en attente d'un humain ; branchements runtime S68 re-testes.",
+     "c17fc11 S69 Partie B : nuits reelles — 1 nuit reelle couverte / 13 restantes (0 depuis S68), ecart rejeu/reel = 0 confirme sur la nuit 1, audit des episodes LoRA du cycle 2 (169 episodes, 17/101 episodes memoire renforces nuit 1, 84/101 posterieurs, 0 tri nocturne dedie), tri LoRA en sandbox (26 renforces, 143 affaiblis journalises quoi/pourquoi/avant/apres, dataset sha intact, 169 episodes presents), hooks de consolidation S69 installes pour la prochaine nuit reelle.",
+     "3456b0c S69 Partie A : pont sommeil -> generalisation — diagnostic de la mesure 18 (18 -> 11 : priors de contenu lexicaux, dopamine auto-referentielle, vote pondere cassant un tie favorable, extraction sans abstraction de forme), priors structurels faibles (Dirichlet alpha=6 borne ±15 %, HYPOTHESE_FAIBLE, figes avant test), critere annonce avant, 3 regles nouvelles (mesures [1, 2, 5], moyenne 2.6667), ablation structurel−neutre = [0, 0, 0] : aucune baisse prouvee, STAGNATION re-publiee en tete, mecanisme declare insuffisant, partie A arretee, piste S70 proposee.",
+     "5cdddd7 S68 correctif audit unique : refus runtime des profils inconnus (voix + CLI talk, code 2 sans repli calme), latence/abstention branchées dans s68_voix et preparer_tour sur profil chimique actif, quarantaine lue depuis etat_actif, preuves et rapport mis à jour",
+     "e28fb08 S68 cloture : contraintes K1-K12 12/12 PASS, verificateurs S67 restent PASS, rapport final data/lab/s68/rapport.md (stagnation en tete, 1/14 nuits reelles, tendance compteur [4,18,5], LoRA cycle 2 + voix branchee, 7 dettes avec statut)",
+     "5f4b61a S68 Partie D : dettes S65/S66 — A1-08, A1-09, C1-05, C3-03, C3-04 reparees avec contre-tests ; A1-12 HMAC local PARTIELLE ; E1-07 recapture 8 ecrans tentee mais poste verrouille (PARTIELLE publiee, aucun clic OS recu)",
+     "f936061 S68 Partie C : LoRA approfondi — voix branchee sur l'adaptateur (episode appris par perte reelle, suite 10/10 generiques frais), dataset 169 episodes relu a l'oeil, cycle 2 promu avec anticipation justifiee, ancien adaptateur archive",
+     "d0a02bc S68 correctif Partie A : planificateur a 23:55 locale sur la journee locale vecue, rattrapage au reveil teste",
+     "d62ad7c S68 Partie B : compteur — priors d'experience (consolidation + dopamine), 3 mesures inedites, tendance et ablation ; stagnation publiee",
+     "c61002d S68 Partie A : nuits reelles — planificateur local, rattrapage journalise, courbe reelle vs rejeu, contre-test journee perturbee"
+    ],
+    "parties_trouvees": [
+     "S69 Partie A",
+     "S69 Partie B",
+     "S69 Partie C"
+    ],
+    "commit_cloture": "S69 Partie D (contraintes + rapport) commit suivant"
+   },
+   "proposition": null
+  },
+  {
+   "id": "K10-metrique-publiee",
+   "libelle": "S69 contrainte — tout mecanisme S69 publie SA metrique chiffree : diagnostic 18 (18 vs 11), schemas structurels, compteur [3 mesures + ablation], nuits 1/13 + ecart 0, audit LoRA 17/101 + tri sandbox, TPM + dettes 7/7",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Lecture des fichiers de mesure publies de chaque partie et verification de chiffres non vides + verificateurs de parties A/B/C PASS.",
+   "preuve": {
+    "A": {
+     "mesure18": [
+      18,
+      11
+     ],
+     "poids_forme": {
+      "simple": 1.15,
+      "ET": 0.85,
+      "XOU": 1.08
+     },
+     "mesures_s69": [
+      1,
+      2,
+      5
+     ],
+     "tendance": [
+      1,
+      2,
+      5
+     ],
+     "stagnation_publiee": true
+    },
+    "B": {
+     "nuits_couvertes": 1,
+     "restantes": 13,
+     "ecart_nuit1": {
+      "rang_premier_utile": 0.0,
+      "poids_moyen_utiles": 0.0,
+      "poids_moyen_inutiles": 0.0,
+      "rang_premier_inutile": 0.0,
+      "rang_cible_utile": 0.0
+     },
+     "audit_lora": {
+      "episodes_memoire_S64": 101,
+      "episodes_memoire_dont_souvenir_dans_nuit_1": 17,
+      "episodes_memoire_renforces_nuit_1": 17,
+      "episodes_memoire_affaiblis_nuit_1": 0,
+      "episodes_memoire_absents_nuit_1": 84,
+      "episodes_non_memoire_jamais_tries_par_la_nuit": 68,
+      "episodes_cycles_lora_ayant_passe_un_tri_nocturne_dedie": 0
+     },
+     "tri_sandbox": {
+      "n_renforces": 26,
+      "n_affaiblis": 143,
+      "n_episodes": 169
+     }
+    },
+    "C": {
+     "dettes": {
+      "REPAREE": 7,
+      "PARTIELLE": 0,
+      "PERMANENTE": 0,
+      "PERMANENTE-CONDITIONNELLE": 0
+     },
+     "tpm": {
+      "ok": true,
+      "artefacts": 15,
+      "non_exportable": true
+     }
+    },
+    "parties_ok": {
+     "A": true,
+     "B": true,
+     "C": true
+    }
+   },
+   "proposition": null
+  },
+  {
+   "id": "K11-protections",
+   "libelle": "S69 contrainte — S65/S66 intacts, scripts et donnees S67 intacts dans le worktree ; scripts S68 modifies uniquement aux points publies (s68_ecrans.py controle append-only + reprise clic OS, s68_nuits.py hooks de nuit S69) ; donnees S68 limitees aux preuves publiees (recapture E1-07, dettes, scellement, journal Loi 9 append-only)",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "git diff b2772d8..HEAD et git status cibles sur s65/s66/s67 ; liste des scripts et donnees S68 modifies dans le worktree comparee a une liste blanche publiee ; prefixe du journal Loi 9 S68 (HEAD) verifie identique dans le fichier courant (append-only).",
+   "preuve": {
+    "modifies_interdits": [],
+    "scripts_s68_modifies": [],
+    "scripts_s68_hors_liste": [],
+    "donnees_s68_modifiees": [],
+    "donnees_s68_hors_liste": [],
+    "liste_blanche_scripts": [
+     "scripts/s68_ecrans.py",
+     "scripts/s68_nuits.py"
+    ],
+    "liste_blanche_donnees": [
+     "data/lab/s68/preuves_visuelles/",
+     "data/lab/s68/dettes.json",
+     "data/lab/s68/dettes/",
+     "data/lab/s68/partie_d_dettes.json",
+     "data/lab/s68/scellement/",
+     "data/lab/s68/journal_loi9.jsonl"
+    ],
+    "journal_loi9_s68_append_only": true,
+    "journal_loi9_s68_lignes_head": 18,
+    "journal_loi9_s68_lignes_courant": 18
+   },
+   "proposition": null
+  },
+  {
+   "id": "K12-verifs-s67-s68-runtime",
+   "libelle": "S69 contrainte — les verificateurs S67 (dopamine 4, adaptation 5, compteur 4, consolidation 6, lora 7, contraintes 11/11) et S68 (nuits 4, compteur 5, voix 3, lora 6, dettes 8, contraintes 12/12) restent PASS ; branchements runtime S68 re-testes pendant S69",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Execution reelle des 6 verificateurs S67 et 6 verificateurs S68 pendant S69 (donnees restaurees), resultats horodates dans verifs_s67.json / verifs_s68.json ; preuves runtime fraiches de s68_dettes --executer lues dans dettes.json S69.",
+   "preuve": {
+    "s67": {
+     "dopamine": {
+      "ok": true,
+      "n_pass": 4,
+      "n_echec": 0
+     },
+     "adaptation": {
+      "ok": true,
+      "n_pass": 5,
+      "n_echec": 0
+     },
+     "compteur": {
+      "ok": true,
+      "n_pass": 4,
+      "n_echec": 0
+     },
+     "consolidation": {
+      "ok": true,
+      "n_pass": 6,
+      "n_echec": 0
+     },
+     "lora": {
+      "ok": true,
+      "n_pass": 7,
+      "n_echec": 0
+     },
+     "contraintes": {
+      "ok": true,
+      "n_pass": 11,
+      "n_echec": 0
+     }
+    },
+    "s68": {
+     "nuits": {
+      "ok": true,
+      "n_pass": 4,
+      "n_echec": 0
+     },
+     "compteur": {
+      "ok": true,
+      "n_pass": 5,
+      "n_echec": 0
+     },
+     "voix": {
+      "ok": true,
+      "n_pass": 3,
+      "n_echec": 0
+     },
+     "lora": {
+      "ok": true,
+      "n_pass": 6,
+      "n_echec": 0
+     },
+     "dettes": {
+      "ok": true,
+      "n_pass": 8,
+      "n_echec": 0
+     },
+     "contraintes": {
+      "ok": true,
+      "n_pass": 12,
+      "n_echec": 0
+     }
+    },
+    "runtime_s68_retestes": {
+     "ok": true,
+     "fraiches_pendant_s69": true,
+     "A1_08_profil_actif_quarantaine": true,
+     "A1_09_latence_abstention_quarantaine": true,
+     "C1_05_refus_profil_inconnu_runtime": true,
+     "C3_03_tics": true,
+     "C3_04_hors_lexique": true
+    }
+   },
+   "proposition": null
+  }
+ ],
+ "date": "2026-12-25T21:19:54+00:00"
+}
