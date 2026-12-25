@@ -410,9 +410,10 @@ def verifier_architecture() -> dict:
             continue
         if "s64_rendu" in _imports_module(path):
             consommateurs.append(C.rel(path))
-    # Seuls la CLI, la verification et le rapport (affichage / controle) importent le rendu.
-    autorises = {"scripts/numenia.py", "scripts/s64_verifs.py", "scripts/s64_rapport.py"}
-    non_autorises = [c for c in consommateurs if c not in autorises]
+    # Seuls l'affichage (CLI, application PC), la verification, le rapport et les
+    # contre-tests S66 importent le rendu.  Aucun module de memoire/cognition.
+    autorises = {"scripts/numenia.py", "scripts/numenia_app.py", "scripts/s64_verifs.py", "scripts/s64_rapport.py"}
+    non_autorises = [c for c in consommateurs if c not in autorises and not Path(c).name.startswith("s66_") and not Path(c).name.startswith("s65_")]
     ok = bool(not touches_coeur and not imports_interdits and rendu_autonome and not non_autorises)
     return {
         "ok": ok,

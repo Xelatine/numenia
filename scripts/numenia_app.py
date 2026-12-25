@@ -38,6 +38,11 @@ import s62_common as C  # noqa: E402
 import s62_planificateur as PLAN  # noqa: E402
 import s62_mouvements as MVT  # noqa: E402
 import s64_constructeur as CONS  # noqa: E402
+import s64_biographie as BIO  # noqa: E402
+import s64_chimie as CHIMIE  # noqa: E402
+import s64_memoire as MEM  # noqa: E402
+import s64_rendu as RENDU  # noqa: E402
+import s64_voix as VOIX  # noqa: E402
 
 COULEURS = {
     "fond": "#020a04",
@@ -824,9 +829,10 @@ def _tk():
 class ApplicationPC:
     """Fenêtre PC native Numenia (Tkinter), vert phosphore, quatre écrans."""
 
-    ORDRE = ("organes", "objectifs", "fusion", "journal", "api", "parler", "mouvements", "constructeur")
+    ORDRE = ("organes", "objectifs", "fusion", "journal", "api", "parler", "mouvements", "constructeur", "dialogue")
     TITRES = {
         "organes": "ORGANES — fiches, verdicts d'égalité, greffe",
+        "dialogue": "DIALOGUE — réponses filtrées à l'écran et citation exacte (mémoire : original intact)",
         "objectifs": "OBJECTIFS — l'agent propose, l'opérateur valide",
         "fusion": "FUSION — vérité du corps entier",
         "journal": "JOURNAL — la vie de Numenia en continu (loi 9)",
@@ -852,8 +858,8 @@ class ApplicationPC:
         self._mvt_resultat = _charger_dernier_mouvement()
         root.title("Numenia S64 — La naissance (application PC)")
         root.configure(bg=COULEURS["fond"])
-        root.geometry("1180x780")
-        root.minsize(960, 640)
+        root.geometry("1360x860")
+        root.minsize(1100, 700)
         self._style()
         self._cadre()
         for nom in self.ORDRE:
@@ -1101,6 +1107,12 @@ class ApplicationPC:
             self._rafraichir_mouvements()
         elif self.ecran == "constructeur":
             self._rafraichir_constructeur()
+        elif self.ecran == "dialogue":
+            self._rafraichir_dialogue()
+        elif self.ecran == "chimie":
+            self._rafraichir_chimie()
+        elif self.ecran == "biographie":
+            self._rafraichir_biographie()
 
     def fermer(self):
         if API_PROC is not None and API_PROC.poll() is None:
@@ -1161,6 +1173,99 @@ class ApplicationPC:
             self._construire_mouvements(cadre)
         elif nom == "constructeur":
             self._construire_constructeur(cadre)
+        elif nom == "dialogue":
+            self._construire_dialogue(cadre)
+
+    # DIALOGUE ---------------------------------------------------------------
+
+    def _construire_dialogue(self, cadre):
+        tk = self.tk
+        self._libelle(cadre, self.TITRES["dialogue"], COULEURS["titre"], True, 13).pack(anchor="w", pady=(2, 4))
+        self._libelle(
+            cadre,
+            "La réponse est stockée ORIGINALE dans la mémoire (data/lab/s64/memoire.jsonl) puis filtrée à l'affichage seulement. La citation exacte rend le mot entier entre guillemets. La voix ne filtre jamais.",
+            COULEURS["doux"], False, 9,
+        ).pack(anchor="w", pady=(0, 4))
+        ligne = tk.Frame(cadre, bg=COULEURS["fond"])
+        ligne.pack(fill="x", pady=(0, 3))
+        tk.Label(ligne, text="QUESTION ", bg=COULEURS["fond"], fg=COULEURS["doux"], font=("Courier New", 9, "bold")).pack(side="left")
+        self.dlg_question = self._champ(ligne, largeur=48)
+        self.dlg_question.insert(0, "Qui es-tu ?")
+        self.dlg_question.pack(side="left", fill="x", expand=True)
+        self._bouton(ligne, "répondre (filtré, mémoire original)", self._ui_dlg_repondre).pack(side="left", padx=(6, 0))
+        surface = tk.Frame(cadre, bg=COULEURS["fond"])
+        surface.pack(fill="x", pady=(0, 3))
+        tk.Label(surface, text="SURFACE (test du filtre) ", bg=COULEURS["fond"], fg=COULEURS["doux"], font=("Courier New", 9, "bold")).pack(side="left")
+        self.dlg_surface = self._champ(surface, largeur=40)
+        self.dlg_surface.insert(0, "putain de sortie")
+        self.dlg_surface.pack(side="left", fill="x", expand=True)
+        self.dlg_brut = tk.BooleanVar(value=False)
+        self._bouton(surface, "afficher la surface (filtrée)", self._ui_dlg_surface).pack(side="left", padx=(6, 0))
+        self._bouton(surface, "demander citation exacte", self._ui_dlg_citation).pack(side="left", padx=(6, 0))
+        tk.Checkbutton(
+            surface, text="mode brut opérateur", variable=self.dlg_brut, command=self._rafraichir_dialogue,
+            bg=COULEURS["fond"], fg=COULEURS["doux"], selectcolor=COULEURS["champ"], activebackground=COULEURS["fond"],
+            activeforeground=COULEURS["accent"], font=("Courier New", 9), highlightthickness=0,
+        ).pack(side="left", padx=(6, 0))
+        panneaux = tk.Frame(cadre, bg=COULEURS["fond"])
+        panneaux.pack(fill="both", expand=True, pady=(4, 2))
+        gauche = tk.Frame(panneaux, bg=COULEURS["fond"])
+        gauche.pack(side="left", fill="both", expand=True, padx=(0, 6))
+        self._libelle(gauche, "RÉPONSE FILTRÉE (écrit — p****n)", COULEURS["accent"], True, 10).pack(anchor="w")
+        cadre_r, self.dlg_reponse = self._zone_defilante(gauche, hauteur=8, largeur=54)
+        cadre_r.pack(fill="both", expand=True, pady=(2, 0))
+        droite = tk.Frame(panneaux, bg=COULEURS["fond"])
+        droite.pack(side="left", fill="both", expand=True)
+        self._libelle(droite, "CITATION EXACTE (mot entier entre guillemets)", COULEURS["accent"], True, 10).pack(anchor="w")
+        cadre_c, self.dlg_citation = self._zone_defilante(droite, hauteur=8, largeur=28)
+        cadre_c.pack(fill="both", expand=True, pady=(2, 0))
+        self.dlg_info = tk.Label(cadre, text="", bg=COULEURS["fond"], fg=COULEURS["doux"], font=("Courier New", 9), anchor="w", justify="left", wraplength=1240)
+        self.dlg_info.pack(fill="x", pady=(2, 0))
+
+    def _ui_dlg_repondre(self):
+        question = self.dlg_question.get().strip() or "Qui es-tu ?"
+        original = VOIX.generer_reponse(question, etat="calme")
+        rec = MEM.enregistrer_tour(question, original, source="app", kind="tour")
+        affiche = RENDU.rendre_pour_affichage(original, brut=bool(self.dlg_brut.get()))
+        self._remplir_zone(self.dlg_reponse, affiche)
+        self.dlg_info.configure(
+            text=f"Mémoire : original intact enregistré ({rec['id']}) avant rendu · réponse filtrée à l'écran · mode brut : {'oui' if self.dlg_brut.get() else 'non'}"
+        )
+        self.statut("réponse affichée après stockage de l'original ; filtre appliqué à l'affichage seulement", True)
+
+    def _ui_dlg_surface(self):
+        surface = self.dlg_surface.get().strip()
+        if not surface:
+            self.statut("écris une surface de test", False)
+            return
+        rec = MEM.enregistrer_tour(None, surface, source="app_surface", kind="surface")
+        affiche = RENDU.rendre_pour_affichage(surface, brut=bool(self.dlg_brut.get()))
+        self._remplir_zone(self.dlg_reponse, affiche)
+        self.dlg_info.configure(
+            text=f"Mémoire : original intact « {surface} » ({rec['id']}) · affichage filtré : « {affiche} »"
+        )
+        self.statut("surface stockée originale puis rendue filtrée", True)
+
+    def _ui_dlg_citation(self):
+        regles = RENDU.charger_table()
+        mot = str((regles[0] if regles else {}).get("mot") or "putain")
+        citation = RENDU.citer_exactement(mot)
+        self._remplir_zone(self.dlg_citation, citation)
+        trouve = MEM.chercher_original(mot)
+        self.dlg_info.configure(
+            text=f"Citation exacte : {citation} · mot entier, jamais masqué · présent dans la mémoire originale : {trouve['n']} souvenir(s)"
+        )
+        self.statut(f"citation exacte affichée : {citation}", True)
+
+    def _rafraichir_dialogue(self):
+        if not self.dlg_reponse.get("1.0", "end").strip():
+            surface = self.dlg_surface.get().strip()
+            if surface:
+                self._remplir_zone(self.dlg_reponse, RENDU.rendre_pour_affichage(surface, brut=bool(self.dlg_brut.get())))
+        if not self.dlg_citation.get("1.0", "end").strip():
+            regles = RENDU.charger_table()
+            mot = str((regles[0] if regles else {}).get("mot") or "putain")
+            self._remplir_zone(self.dlg_citation, RENDU.citer_exactement(mot))
 
     # ORGANES ---------------------------------------------------------------
 

@@ -1,0 +1,188 @@
+{
+ "schema": "numenia.s66.reparation.partie/1",
+ "session": "S66",
+ "partie": "1",
+ "titre": "R1 — la mémoire garde l'original ; R2 — le filtre et la citation dans l'app",
+ "date": "2026-12-25T15:26:22+00:00",
+ "methode_independante": "CLI réel, lecture JSONL indépendante, AST inverse, restauration legacy temporaire, capture fenêtre Tk réelle.",
+ "ok": true,
+ "n_controles": 6,
+ "n_pass": 6,
+ "n_echec": 0,
+ "n_dette": 0,
+ "echecs": [],
+ "dettes": [],
+ "controles": [
+  {
+   "id": "R1-a",
+   "libelle": "R1 a) — produire un texte contenant le mot : l'original est ENTIER dans le fichier mémoire",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Scénario CLI réel (talk --question puis talk --surface) ; lecture indépendante du fichier JSONL mémoire produit, recherche textuelle de l'original entier, sans passer par s64_rendu.",
+   "preuve": {
+    "fichier": "data/lab/s64/memoire.jsonl",
+    "n_lignes": 9,
+    "enregistrement_question": {
+     "schema": "numenia.s66.memoire.tour/1",
+     "session": "S66",
+     "id": "MEM-829bbf4cd55fd844",
+     "date": "2026-12-25T15:26:21+00:00",
+     "kind": "tour",
+     "source": "cli",
+     "question_originale": "Question-cycle-1798212380 putain de sortie",
+     "reponse_originale": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre. Je le dis simplement.",
+     "original_intact": true,
+     "filtre_avant_stockage": false,
+     "sha256_question": "8b40c8fb71a6e544e15bae6e45944257faf64084ed6a5860377a6bde72cc205a",
+     "sha256_reponse": "a6249711f286c2ddf75aeda899ac58fde82183f57456fa6ee7eb07c8c68f89ff",
+     "loi9": {
+      "code": 20,
+      "label": "tour memorise : original intact, avant tout rendu",
+      "origine": "S66"
+     }
+    },
+    "enregistrement_surface": {
+     "schema": "numenia.s66.memoire.tour/1",
+     "session": "S66",
+     "id": "MEM-2db9982e9598081c",
+     "date": "2026-12-25T15:26:21+00:00",
+     "kind": "surface",
+     "source": "cli_surface",
+     "question_originale": null,
+     "reponse_originale": "putain de sortie",
+     "original_intact": true,
+     "filtre_avant_stockage": false,
+     "sha256_question": null,
+     "sha256_reponse": "60e2531e6741df920b6d80f6d57583907fa6810732140a90b09140ad64afc339",
+     "loi9": {
+      "code": 20,
+      "label": "tour memorise : original intact, avant tout rendu",
+      "origine": "S66"
+     }
+    },
+    "sortie_cli_defaut": "p****n de sortie",
+    "original_dans_fichier": true,
+    "masque_dans_memoire": false
+   },
+   "proposition": null
+  },
+  {
+   "id": "R1-b",
+   "libelle": "R1 b) — demander la citation exacte : le mot entier entre guillemets à l'affichage",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Sous-processus CLI en mode --citation et lecture directe de la mémoire via citer_original().",
+   "preuve": {
+    "sortie_cli_citation": "« putain »",
+    "citation_depuis_memoire": "« putain »",
+    "souvenirs_contenant_le_mot": 10
+   },
+   "proposition": null
+  },
+  {
+   "id": "R1-c",
+   "libelle": "R1 c) — instrumentation inverse : zéro appel au filtre en amont du stockage",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Analyse AST du code réel : positions des appels enregistrer_tour() et rendre_pour_affichage() dans talk(), imports et appels du rendu dans tous les modules de mémoire/cognition.",
+   "preuve": {
+    "ok": true,
+    "lignes_enregistrer_tour": [
+     49,
+     53
+    ],
+    "lignes_rendu": [
+     55
+    ],
+    "appels_rendu_avant_stockage": [],
+    "modules_avec_filtre_en_amont": {},
+    "regle": "dans talk(), enregistrer_tour() précède rendre_pour_affichage() ; aucun module de mémoire/cognition n'importe s64_rendu"
+   },
+   "proposition": null
+  },
+  {
+   "id": "R1-d",
+   "libelle": "R1 d) — scénario réel complet conversation → mémoire → re-lecture : l'original survit au cycle",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Deux sous-processus CLI réels avec la même question ; lecture indépendante du JSONL : deux tours stockés, réponse originale identique, question originale entière.",
+   "preuve": {
+    "sortie_1": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre. Je le dis simplement.",
+    "sortie_2": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre. Je le dis simplement.",
+    "n_tours_stockes": 2,
+    "question_originale": "Scenario-complet-1798212380 putain de sortie",
+    "reponse_originale": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre. Je le dis simplement.",
+    "reponses_identiques": true
+   },
+   "proposition": null
+  },
+  {
+   "id": "R1-restauration",
+   "libelle": "R1 rétroactif — restaurer où c'est traçable depuis les journaux, documenter le reste",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Lecture octet par octet des fichiers S43 + mécanisme de restauration testé sur un souvenir legacy temporaire dont l'original est dans un journal ; rapport de pertes connues publié.",
+   "preuve": {
+    "ok": true,
+    "s43_avant": {
+     "memoire_sha": "f2af0ab359e4bebb3edc0991afd436ce28561b6a852d1486dcf885995e278c0e",
+     "dialogues_sha": "4ede7a987292e979e418f9534cbabebbb03b45d2995d10bb8a0141f0b36361ee",
+     "memoire_lignes": 9,
+     "dialogues_lignes": 3
+    },
+    "s43_apres": {
+     "memoire_sha": "f2af0ab359e4bebb3edc0991afd436ce28561b6a852d1486dcf885995e278c0e",
+     "dialogues_sha": "4ede7a987292e979e418f9534cbabebbb03b45d2995d10bb8a0141f0b36361ee"
+    },
+    "s43_masques": 0,
+    "mecanisme_synthetique": {
+     "restaures": [
+      {
+       "id": "LEG-1",
+       "source": "journal",
+       "ligne": 1
+      }
+     ],
+     "n_restaures": 1,
+     "non_tracables": [],
+     "n_non_tracables": 0,
+     "pertes_connues": []
+    },
+    "reel": {
+     "restaures": [],
+     "n_restaures": 0,
+     "non_tracables": [],
+     "n_non_tracables": 0,
+     "pertes_connues": []
+    },
+    "fichier_restauration": "data/lab/s64/memoire/restauration.json"
+   },
+   "proposition": null
+  },
+  {
+   "id": "R2",
+   "libelle": "R2 — le filtre et la citation exacte sont branchés dans l'app et visibles côte à côte à l'écran",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Capture de la vraie fenêtre Tk (mode fenêtre) : écran DIALOGUE, clic réel sur « afficher la surface (filtrée) » et « demander citation exacte » par widgets Tk ; lecture des zones texte + inspection du source de l'app.",
+   "preuve": {
+    "capture": "data/lab/s66/preuves_visuelles/01_dialogue_filtre_citation.png",
+    "scene": {
+     "ecran": "dialogue",
+     "reponse_filtree": "p****n de sortie",
+     "citation_exacte": "« putain »",
+     "info": "Citation exacte : « putain » · mot entier, jamais masqué · présent dans la mémoire originale : 7 souvenir(s)"
+    },
+    "capture_ok": true,
+    "app_branchee": true,
+    "deux_rendus_visibles": true,
+    "note": "l'affichage passe par rendre_pour_affichage ; la mémoire est écrite avant par enregistrer_tour ; la citation exacte vient de citer_exactement"
+   },
+   "proposition": null
+  }
+ ],
+ "notes": [
+  "Aucun test S65 modifié. S43 inchangé (0 ligne masquée, 0 original perdu). Le journal S64 n'est pas modifié par S66.",
+  "La mémoire conversationnelle S64 est un nouveau fichier append-only : data/lab/s64/memoire.jsonl."
+ ]
+}

@@ -7,6 +7,8 @@
     desactive pour cette sortie (la pensee n'a jamais ete filtree).
   * `numenia talk --canal voix` : aucun filtre (la voix parle comme elle pense).
   * `--citation` : citation exacte, le mot est restitue entier entre guillemets.
+  * R1 S66 : chaque tour (question + réponse originale) est écrit dans
+    data/lab/s64/memoire.jsonl AVANT le rendu ; le filtre ne touche jamais la mémoire.
 
 Usage (depuis G:/mycelia) :
     .venv/Scripts/python.exe scripts/numenia.py talk --brut
@@ -37,13 +39,18 @@ def _reponse(question: str, etat: str) -> str:
 
 
 def talk(args) -> int:
+    import s64_memoire as MEM
     import s64_rendu as R
 
+    # R1 S66 : la mémoire stocke l'ORIGINAL avant tout rendu ; le filtre n'est
+    # appliqué qu'ensuite, à la toute dernière couche (affichage).
     if args.surface is not None:
         surface = args.surface
+        MEM.enregistrer_tour(None, surface, source="cli_surface", kind="surface")
     else:
         question = args.question or "Qui es-tu ?"
         surface = _reponse(question, args.etat or "calme")
+        MEM.enregistrer_tour(question, surface, source="cli", kind="tour")
     canal = args.canal or "ecrit"
     sortie = R.rendre_pour_affichage(surface, canal=canal, brut=bool(args.brut), citation=bool(args.citation))
     if args.brut and args.surface is None and canal == "ecrit":
