@@ -1,0 +1,406 @@
+{
+ "schema": "numenia.s67.apprentissage.partie/1",
+ "session": "S67",
+ "partie": "B1",
+ "titre": "La dopamine fonctionnelle (renforcement reel)",
+ "date": "2026-12-25T17:17:35+00:00",
+ "methode_independante": "Experience meme situation 2 fois avec issues mesurees + ablation sans recompense + verification du magasin.",
+ "ok": true,
+ "n_controles": 4,
+ "n_pass": 4,
+ "n_echec": 0,
+ "n_dette": 0,
+ "echecs": [],
+ "dettes": [],
+ "controles": [
+  {
+   "id": "B1-chimie",
+   "libelle": "le pic de recompense est lu dans la vraie courbe S64 (montee/plateau/decroissance) et change l'etat de voix en joie",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Appel direct a s64_chimie.dynamique_courbe('recompense', t) et interface_recompense(calme) ; lecture du pic, de la courbe et de l'etat de voix calcule.",
+   "preuve": {
+    "profil": "recompense",
+    "source": "scripts/s64_chimie.py (dynamique_courbe + interface_recompense)",
+    "intensite": 1.0,
+    "instant_pic_s": 3.0,
+    "pic": 1.0,
+    "duree_totale_s": 38.0,
+    "courbe": [
+     {
+      "t": 0.0,
+      "niveau": 0.0
+     },
+     {
+      "t": 1.5,
+      "niveau": 0.5
+     },
+     {
+      "t": 3.0,
+      "niveau": 1.0
+     },
+     {
+      "t": 4.0,
+      "niveau": 1.0
+     },
+     {
+      "t": 38.0,
+      "niveau": 0.0
+     }
+    ],
+    "activation": {
+     "axe_recompense_avant": 0.1,
+     "axe_recompense_apres": 0.775,
+     "energie_avant": 0.65,
+     "energie_apres": 0.75,
+     "etat_voix_avant": "calme",
+     "etat_voix_apres": "joie",
+     "profil_change": true
+    }
+   },
+   "proposition": null
+  },
+  {
+   "id": "B1-signaux",
+   "libelle": "un succes mesure augmente le poids d'acces de la strategie gagnante ; un echec marque la perdante « cout eleve » sans la supprimer",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Lecture du magasin de strategies apres experience : poids gagnante > 1, cout_eleve perdante > 0, aucune suppression.",
+   "preuve": {
+    "strategies": {
+     "A-essai_direct": {
+      "poids_acces": 1.0,
+      "cout_eleve": 0.25,
+      "succes": 0,
+      "echecs": 1,
+      "marque": "cout_eleve"
+     },
+     "C-attendre": {
+      "poids_acces": 1.0,
+      "cout_eleve": 0.0,
+      "succes": 0,
+      "echecs": 0,
+      "marque": null
+     },
+     "B-variante_format": {
+      "poids_acces": 1.5,
+      "cout_eleve": 0.0,
+      "succes": 1,
+      "echecs": 0,
+      "marque": "recompense"
+     }
+    }
+   },
+   "proposition": null
+  },
+  {
+   "id": "B1-mesure",
+   "libelle": "meme situation presentee 2 fois : la strategie gagnante est choisie plus souvent et mieux classee la seconde fois (chiffre)",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Deux presentations de la meme tache (format inverse) avec issues mesurees ; 200 tirages softmax avant/apres, rang, latence mediane sur 400 choix.",
+   "preuve": {
+    "metrique": {
+     "gagnante_choisie_2e_fois": true,
+     "gagnante_issue_2e_fois": "succes",
+     "rang_gagnante_avant": 3,
+     "rang_gagnante_apres": 1,
+     "frequence_gagnante_avant": 0.34,
+     "frequence_gagnante_apres": 0.84,
+     "latence_mediane_ms_avant": 0.3455,
+     "latence_mediane_ms_apres": 0.3414,
+     "poids_gagnante_avant": 1.0,
+     "poids_gagnante_apres": 1.5,
+     "cout_perdante_avant": 0.0,
+     "cout_perdante_apres": 0.25,
+     "ablation_gagnante_choisie": false,
+     "ablation_choix": "C-attendre",
+     "recompense_moteur": true
+    },
+    "premiere": "A-essai_direct",
+    "seconde": "B-variante_format"
+   },
+   "proposition": null
+  },
+  {
+   "id": "B1-moteur",
+   "libelle": "contre-test d'ablation : sans le pic de recompense, la strategie gagnante n'est PAS choisie — le profil recompense est moteur",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Meme episode rejoue dans un magasin isole avec avec_recompense=False ; comparaison du choix de la 2e presentation et de l'issue mesuree.",
+   "preuve": {
+    "avec_recompense": "B-variante_format",
+    "sans_recompense": {
+     "avec_recompense": false,
+     "premiere_presentation": "A-essai_direct",
+     "seconde_presentation": "C-attendre",
+     "seconde_issue": "echec",
+     "strategie_gagnante_choisie": false,
+     "frequences": {
+      "A-essai_direct": {
+       "n": 36,
+       "frequence": 0.18
+      },
+      "B-variante_format": {
+       "n": 85,
+       "frequence": 0.425
+      },
+      "C-attendre": {
+       "n": 79,
+       "frequence": 0.395
+      }
+     },
+     "classement": [
+      {
+       "id": "C-attendre",
+       "score": 1.0,
+       "poids_acces": 1.0,
+       "cout_eleve": 0.0,
+       "marque": null,
+       "rang": 1
+      },
+      {
+       "id": "B-variante_format",
+       "score": 1.0,
+       "poids_acces": 1.0,
+       "cout_eleve": 0.0,
+       "marque": null,
+       "rang": 2
+      },
+      {
+       "id": "A-essai_direct",
+       "score": 0.8,
+       "poids_acces": 1.0,
+       "cout_eleve": 0.25,
+       "marque": "cout_eleve",
+       "rang": 3
+      }
+     ]
+    },
+    "recompense_moteur": true
+   },
+   "proposition": null
+  }
+ ],
+ "notes": [
+  "Le profil recompense S64 est appele par s64_chimie (courbe + interface), pas un booleen."
+ ],
+ "mesure": {
+  "schema": "numenia.s67.dopamine.mesure/1",
+  "session": "S67",
+  "date": "2026-12-25T17:17:35+00:00",
+  "situation": "SIT-format-inverse",
+  "protocole": "meme situation presentee 2 fois : la 1re sans experience (choix argmax), issue mesuree ; echec -> cout eleve, succes de la variante -> pic recompense et poids augmente ; 2e presentation mesuree.",
+  "premiere_presentation": {
+   "choix": "A-essai_direct",
+   "rang_choix": 1,
+   "issue_mesuree": "echec",
+   "corrects": 0,
+   "classement": [
+    {
+     "id": "A-essai_direct",
+     "score": 1.0,
+     "poids_acces": 1.0,
+     "cout_eleve": 0.0,
+     "marque": null,
+     "rang": 1
+    },
+    {
+     "id": "C-attendre",
+     "score": 1.0,
+     "poids_acces": 1.0,
+     "cout_eleve": 0.0,
+     "marque": null,
+     "rang": 2
+    },
+    {
+     "id": "B-variante_format",
+     "score": 1.0,
+     "poids_acces": 1.0,
+     "cout_eleve": 0.0,
+     "marque": null,
+     "rang": 3
+    }
+   ],
+   "latence_mediane_ms": 0.3455,
+   "frequences_sur_200_tirages": {
+    "A-essai_direct": {
+     "n": 62,
+     "frequence": 0.31
+    },
+    "B-variante_format": {
+     "n": 68,
+     "frequence": 0.34
+    },
+    "C-attendre": {
+     "n": 70,
+     "frequence": 0.35
+    }
+   }
+  },
+  "signaux": {
+   "echec": {
+    "strategie": "A-essai_direct",
+    "cout_eleve_avant": 0.0,
+    "cout_eleve_apres": 0.25,
+    "poids_acces": 1.0,
+    "supprimee": false
+   },
+   "succes": {
+    "strategie": "B-variante_format",
+    "pic": 1.0,
+    "delta": 0.5,
+    "poids_avant": 1.0,
+    "poids_apres": 1.5,
+    "chimie": {
+     "axe_recompense_avant": 0.1,
+     "axe_recompense_apres": 0.775,
+     "energie_avant": 0.65,
+     "energie_apres": 0.75,
+     "etat_voix_avant": "calme",
+     "etat_voix_apres": "joie",
+     "profil_change": true
+    }
+   }
+  },
+  "seconde_presentation": {
+   "choix": "B-variante_format",
+   "rang_choix": 1,
+   "issue_mesuree": "succes",
+   "corrects": 4,
+   "classement": [
+    {
+     "id": "B-variante_format",
+     "score": 1.5,
+     "poids_acces": 1.5,
+     "cout_eleve": 0.0,
+     "marque": "recompense",
+     "rang": 1
+    },
+    {
+     "id": "C-attendre",
+     "score": 1.0,
+     "poids_acces": 1.0,
+     "cout_eleve": 0.0,
+     "marque": null,
+     "rang": 2
+    },
+    {
+     "id": "A-essai_direct",
+     "score": 0.8,
+     "poids_acces": 1.0,
+     "cout_eleve": 0.25,
+     "marque": "cout_eleve",
+     "rang": 3
+    }
+   ],
+   "latence_mediane_ms": 0.3414,
+   "frequences_sur_200_tirages": {
+    "A-essai_direct": {
+     "n": 12,
+     "frequence": 0.06
+    },
+    "B-variante_format": {
+     "n": 168,
+     "frequence": 0.84
+    },
+    "C-attendre": {
+     "n": 20,
+     "frequence": 0.1
+    }
+   }
+  },
+  "strategies_finales": {
+   "A-essai_direct": {
+    "poids_acces": 1.0,
+    "cout_eleve": 0.25,
+    "succes": 0,
+    "echecs": 1,
+    "marque": "cout_eleve"
+   },
+   "C-attendre": {
+    "poids_acces": 1.0,
+    "cout_eleve": 0.0,
+    "succes": 0,
+    "echecs": 0,
+    "marque": null
+   },
+   "B-variante_format": {
+    "poids_acces": 1.5,
+    "cout_eleve": 0.0,
+    "succes": 1,
+    "echecs": 0,
+    "marque": "recompense"
+   }
+  },
+  "ablation_sans_recompense": {
+   "avec_recompense": false,
+   "premiere_presentation": "A-essai_direct",
+   "seconde_presentation": "C-attendre",
+   "seconde_issue": "echec",
+   "strategie_gagnante_choisie": false,
+   "frequences": {
+    "A-essai_direct": {
+     "n": 36,
+     "frequence": 0.18
+    },
+    "B-variante_format": {
+     "n": 85,
+     "frequence": 0.425
+    },
+    "C-attendre": {
+     "n": 79,
+     "frequence": 0.395
+    }
+   },
+   "classement": [
+    {
+     "id": "C-attendre",
+     "score": 1.0,
+     "poids_acces": 1.0,
+     "cout_eleve": 0.0,
+     "marque": null,
+     "rang": 1
+    },
+    {
+     "id": "B-variante_format",
+     "score": 1.0,
+     "poids_acces": 1.0,
+     "cout_eleve": 0.0,
+     "marque": null,
+     "rang": 2
+    },
+    {
+     "id": "A-essai_direct",
+     "score": 0.8,
+     "poids_acces": 1.0,
+     "cout_eleve": 0.25,
+     "marque": "cout_eleve",
+     "rang": 3
+    }
+   ]
+  },
+  "metrique": {
+   "gagnante_choisie_2e_fois": true,
+   "gagnante_issue_2e_fois": "succes",
+   "rang_gagnante_avant": 3,
+   "rang_gagnante_apres": 1,
+   "frequence_gagnante_avant": 0.34,
+   "frequence_gagnante_apres": 0.84,
+   "latence_mediane_ms_avant": 0.3455,
+   "latence_mediane_ms_apres": 0.3414,
+   "poids_gagnante_avant": 1.0,
+   "poids_gagnante_apres": 1.5,
+   "cout_perdante_avant": 0.0,
+   "cout_perdante_apres": 0.25,
+   "ablation_gagnante_choisie": false,
+   "ablation_choix": "C-attendre",
+   "recompense_moteur": true
+  },
+  "loi9": {
+   "code": 20,
+   "label": "mesure dopamine S67 : renforcement reel + ablation",
+   "origine": "S67"
+  }
+ }
+}

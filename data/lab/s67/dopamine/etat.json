@@ -1,0 +1,91 @@
+{
+ "schema": "numenia.s67.dopamine/1",
+ "session": "S67",
+ "date": "2026-12-25T17:17:34+00:00",
+ "strategies": {
+  "A-essai_direct": {
+   "id": "A-essai_direct",
+   "situation": "SIT-format-inverse",
+   "description": "essai direct (format normal)",
+   "poids_acces": 1.0,
+   "cout_eleve": 0.25,
+   "succes": 0,
+   "echecs": 1,
+   "marque": "cout_eleve",
+   "cree_le": "2026-12-25T17:17:34+00:00",
+   "dernier_signal": "2026-12-25T17:17:34+00:00"
+  },
+  "C-attendre": {
+   "id": "C-attendre",
+   "situation": "SIT-format-inverse",
+   "description": "attendre / ne rien changer",
+   "poids_acces": 1.0,
+   "cout_eleve": 0.0,
+   "succes": 0,
+   "echecs": 0,
+   "marque": null,
+   "cree_le": "2026-12-25T17:17:34+00:00"
+  },
+  "B-variante_format": {
+   "id": "B-variante_format",
+   "situation": "SIT-format-inverse",
+   "description": "changer de format (inversion)",
+   "poids_acces": 1.5,
+   "cout_eleve": 0.0,
+   "succes": 1,
+   "echecs": 0,
+   "marque": "recompense",
+   "cree_le": "2026-12-25T17:17:34+00:00",
+   "dernier_signal": "2026-12-25T17:17:34+00:00"
+  }
+ },
+ "situations": {
+  "SIT-format-inverse": {
+   "strategies": [
+    "A-essai_direct",
+    "C-attendre",
+    "B-variante_format"
+   ]
+  }
+ },
+ "dernier_pic": {
+  "profil": "recompense",
+  "source": "scripts/s64_chimie.py (dynamique_courbe + interface_recompense)",
+  "intensite": 1.0,
+  "instant_pic_s": 3.0,
+  "pic": 1.0,
+  "duree_totale_s": 38.0,
+  "courbe": [
+   {
+    "t": 0.0,
+    "niveau": 0.0
+   },
+   {
+    "t": 1.5,
+    "niveau": 0.5
+   },
+   {
+    "t": 3.0,
+    "niveau": 1.0
+   },
+   {
+    "t": 4.0,
+    "niveau": 1.0
+   },
+   {
+    "t": 38.0,
+    "niveau": 0.0
+   }
+  ],
+  "activation": {
+   "axe_recompense_avant": 0.1,
+   "axe_recompense_apres": 0.775,
+   "energie_avant": 0.65,
+   "energie_apres": 0.75,
+   "etat_voix_avant": "calme",
+   "etat_voix_apres": "joie",
+   "profil_change": true
+  },
+  "avec_recompense": true
+ }
+}
