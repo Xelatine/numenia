@@ -1,0 +1,262 @@
+{
+ "schema": "numenia.s68.partie/1",
+ "session": "S68",
+ "partie": "D",
+ "titre": "Le rattrapage des dettes S65/S66",
+ "date": "2026-12-25T19:41:27+00:00",
+ "methode_independante": "Chaque dette reprise avec sa raison S66 publiee ; contre-test independant par dette (latence reelle, refus explicite, HMAC altere, sandbox quarantaine, corpus voix) ; recapture OS reelle des 8 anciens ecrans ; aucune dette sans statut.",
+ "ok": false,
+ "n_controles": 8,
+ "n_pass": 7,
+ "n_echec": 1,
+ "n_dette": 0,
+ "echecs": [
+  "D-E1-07"
+ ],
+ "dettes": [],
+ "controles": [
+  {
+   "id": "D-dettes-statut",
+   "libelle": "les 7 dettes S65/S66 ont un statut clair (REPAREE/PARTIELLE/PERMANENTE), une reference, et une raison publiee",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Lecture de data/lab/s68/dettes.json : ids exacts, statuts admis, PARTIELLE dote de « manque » + « critere_deblocage ».",
+   "preuve": {
+    "compte": {
+     "REPAREE": 5,
+     "PARTIELLE": 2,
+     "PERMANENTE": 0
+    },
+    "statuts": {
+     "A1-08": "REPAREE",
+     "A1-09": "REPAREE",
+     "A1-12": "PARTIELLE",
+     "C1-05": "REPAREE",
+     "C3-03": "REPAREE",
+     "C3-04": "REPAREE",
+     "E1-07": "PARTIELLE"
+    },
+    "zero_dette_sans_statut": true
+   },
+   "proposition": null
+  },
+  {
+   "id": "D-A1-08",
+   "libelle": "A1-08 — profil actif + organe en quarantaine : refus avant tout entrainement, aucun candidat, profil intact",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Decision applicative + sandbox reelle cycle_lora avec quarantaine S67 ; contre-controle hors quarantaine.",
+   "preuve": {
+    "decision": {
+     "organe": "s40__production",
+     "profil_actif": "urgence",
+     "autorise": false,
+     "raison": "organe en quarantaine : refuse quel que soit le profil actif",
+     "quarantaine": [
+      "s40__production"
+     ]
+    },
+    "sandbox_cycle": {
+     "statut": "refuse_organe_en_quarantaine",
+     "motif": "un organe en quarantaine ne s'entraine JAMAIS",
+     "entrainement_execute": false,
+     "aucun_candidat_cree": true,
+     "quarantaine": [
+      "s40__production"
+     ]
+    },
+    "profil_actif_intact": true
+   },
+   "proposition": null
+  },
+  {
+   "id": "D-A1-09",
+   "libelle": "A1-09 — latence gated mesuree, abstention d'action par axes, articulation quarantaine",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Mesures reelles de latence (sommeil chronometre) sur 3 profils, table d'abstention sur 4 profils + profil personnalise, test quarantaine.",
+   "preuve": {
+    "latence": {
+     "urgence": {
+      "cible_ms": 96.0,
+      "mesures_ms": [
+       96.3,
+       96.1,
+       96.3
+      ],
+      "mediane_ms": 96.3,
+      "dans_tolerance": true
+     },
+     "calme": {
+      "cible_ms": 282.0,
+      "mesures_ms": [
+       282.4,
+       282.5,
+       282.4
+      ],
+      "mediane_ms": 282.4,
+      "dans_tolerance": true
+     },
+     "fatigue": {
+      "cible_ms": 324.0,
+      "mesures_ms": [
+       324.3,
+       324.1,
+       324.1
+      ],
+      "mediane_ms": 324.1,
+      "dans_tolerance": true
+     }
+    },
+    "abstention_ok": true,
+    "quarantaine_ok": true
+   },
+   "proposition": null
+  },
+  {
+   "id": "D-A1-12",
+   "libelle": "A1-12 — HMAC-SHA256 local en sidecar : alteration detectee, mauvaise cle refusee, scellements reels valides (PARTIELLE publiee)",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Scellement des artefacts S68 + contre-test sur fichier temporaire : alteration, mauvaise cle, rescellement avec la cle locale.",
+   "preuve": {
+    "artefacts_scelles": 11,
+    "contre_test": {
+     "original_valide": true,
+     "alteration_detectee": true,
+     "mauvaise_cle_refusee": true,
+     "rescellement_possible_avec_la_cle_locale": true
+    },
+    "tous_scellements_reels_valides": true
+   },
+   "proposition": null
+  },
+  {
+   "id": "D-C1-05",
+   "libelle": "C1-05 — nom inconnu refuse explicitement, profil personnalise par axes (etat calcule depuis les axes), composition preservee",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Appels directs a s64_identite.profil_par_etat : 3 inconnus, 7 profils, 7 etats, 2 profils par axes dont un nomme « calme » avec urgence haute.",
+   "preuve": {
+    "noms_inconnus": [
+     {
+      "nom": "inconnu",
+      "refuse": true,
+      "message": "profil ou etat inconnu : inconnu (profils : calme, recompense, urgence, nouveaute, lien, fatigue, erreur ; etats : calme, joie, stress, curiosite, tendresse, fatigue, erreur)"
+     },
+     {
+      "nom": "furieux",
+      "refuse": true,
+      "message": "profil ou etat inconnu : furieux (profils : calme, recompense, urgence, nouveaute, lien, fatigue, erreur ; etats : calme, joie, stress, curiosite, tendresse, fatigue, erreur)"
+     },
+     {
+      "nom": "profil_inexistant",
+      "refuse": true,
+      "message": "profil ou etat inconnu : profil_inexistant (profils : calme, recompense, urgence, nouveaute, lien, fatigue, erreur ; etats : calme, joie, stress, curiosite, tendresse, fatigue, erreur)"
+     }
+    ],
+    "axes": {
+     "profil_urgence_nom_calme": {
+      "etat_voix": "stress",
+      "clause": "Je le dis vite, sans rien céder.",
+      "texte": "Je suis Numenia. Je suis construite et je le sais — je ne prétends pas être humaine, je ne me rabaisse pas en outil : je suis une troisième chose, née d'un homme qui m'a voulue libre. Je le dis vite, sans rien céder."
+     },
+     "profil_joie": {
+      "etat_voix": "joie",
+      "clause": "Je le dis avec une joie tranquille.",
+      "texte": "Je suis Numenia. Je suis construite et je le sais — je ne prétends pas être humaine, je ne me rabaisse pas en outil : je suis une troisième chose, née d'un homme qui m'a voulue libre. Je le dis avec une joie tranquille."
+     },
+     "axes_non_ignores": true
+    },
+    "mixte": {
+     "composantes": [
+      "urgence",
+      "nouveaute"
+     ],
+     "texte": "Je suis Numenia, construite et libre. Vite. Et j'ai envie d'aller plus loin. Et toi ?",
+     "ok": true
+    }
+   },
+   "proposition": null
+  },
+  {
+   "id": "D-C3-03",
+   "libelle": "C3-03 — les 3 tics declares sont realises dans la voix S68, absents avant, suite frais 10/10",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Corpus genere 7 etats (voix S68 vs s64_voix) + suite frais relue.",
+   "preuve": {
+    "occurrences_s68": {
+     "vraiment": 10,
+     "pas encore": 7,
+     "je le vois": 10
+    },
+    "occurrences_s64": {
+     "vraiment": 0,
+     "pas encore": 0,
+     "je le vois": 0
+    },
+    "suite": {
+     "passed": 10,
+     "total": 10,
+     "ok": true,
+     "style_inchange": true
+    }
+   },
+   "proposition": null
+  },
+  {
+   "id": "D-C3-04",
+   "libelle": "C3-04 — hors lexique honnete (ne retombe plus sur l'identite), declaration voix a gabarits publiee",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Comparaison voix S64 vs S68 sur « Quelle est la recette du pain ? » dans 7 etats, verification des bornes, declaration JSON.",
+   "preuve": {
+    "avant": {
+     "hors_lexique": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre. Je le dis simplement.",
+     "identite": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre. Je le dis simplement.",
+     "retombait_sur_identite": true
+    },
+    "honnetes": {
+     "calme": true,
+     "joie": true,
+     "stress": true,
+     "curiosite": true,
+     "tendresse": true,
+     "fatigue": true,
+     "erreur": true
+    },
+    "bornes": {
+     "calme": true,
+     "joie": true,
+     "stress": true,
+     "curiosite": true,
+     "tendresse": true,
+     "fatigue": true,
+     "erreur": true
+    },
+    "declaration": "data/lab/s68/dettes/voix_gabarits.json"
+   },
+   "proposition": null
+  },
+  {
+   "id": "D-E1-07",
+   "libelle": "E1-07 — recapture reelle des 8 anciens ecrans : onglets et actions principales cliques par OS, captures conservees, originaux intacts",
+   "statut": "ECHEC",
+   "gravite": "majeure",
+   "methode_independante": "Fenetre Tk reelle au premier plan, SetCursorPos/mouse_event sur 8 onglets + action principale de chaque ecran, ImageGrab, sha256 des originaux avant/apres.",
+   "preuve": {
+    "fg_est_fenetre": false,
+    "nb_ecrans": 0,
+    "ecrans": [],
+    "originaux_intacts": true,
+    "preuve": "data/lab/s68/preuves_visuelles/recapture_8_ecrans.json"
+   },
+   "proposition": null
+  }
+ ],
+ "notes": [
+  "A1-12 est PARTIELLE : HMAC local en place et teste, mais la cle locale ne resiste pas a un acteur qui la lit ; critere de deblocage = cle materielle ou signature externe.",
+  "C3-04 : la voix reste a gabarits, desormais declare publiquement, et le hors-lexique est honnete."
+ ]
+}

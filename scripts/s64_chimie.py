@@ -329,6 +329,33 @@ def composer_profils(noms) -> dict:
     return compose
 
 
+def profil_personnalise(axes: dict, energie: float | None = None, nom: str = "personnalise") -> dict:
+    """Profil personnalise S68 : les axes fournis font foi, l'etat de voix est CALCULE depuis eux.
+
+    Repond a C1-05 : un etat mixte / sur mesure n'est plus ignore ni confondu avec calme.
+    """
+    if not isinstance(axes, dict) or not axes:
+        raise ValueError("axes personnalises manquants : dict non vide attendu")
+    inconnus = [a for a in axes if a not in AXES]
+    if inconnus:
+        raise ValueError(f"axes inconnus : {', '.join(inconnus)} (connus : {', '.join(AXES)})")
+    val = {a: _borne(axes.get(a, 0.0)) for a in AXES}
+    e = _borne(0.5 if energie is None else energie)
+    p = {
+        "nom": str(nom or "personnalise"),
+        "personnalise": True,
+        "axes": val,
+        "energie": e,
+        "description": "profil personnalise S68 : axes fournis directement, etat de voix calcule depuis les axes et l'energie",
+        "declencheur": {"signal": "axes_personnalises", "seuils": dict(val)},
+        "dynamique": {"forme": "statique (profil fourni par l'appelant)"},
+        "effet": {"type": "etat_calcule", "attendu": "etat de voix et clause deduits des axes, jamais du nom"},
+        "composition": "axes personnalises (somme directe, sans nom de profil)",
+    }
+    p["etat_voix"] = etat_voix(p)
+    return p
+
+
 def _lire_etat(chemin=None) -> dict:
     p = Path(chemin) if chemin else ETAT_ACTIF_PATH
     etat = C.load_json(p, {}) or {}

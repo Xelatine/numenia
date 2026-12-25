@@ -317,12 +317,20 @@ def _profil_normalise(profil) -> dict:
 
 
 def profil_par_etat(etat: str) -> dict:
-    etat = (etat or "calme").strip()
-    if etat in CH.PROFILS:
-        return CH.profil(etat)
-    if etat in CH.ETATS_VOIX:
-        return CH.profil_par_etat_voix(etat)
-    return CH.profil("calme")
+    if isinstance(etat, dict):
+        if isinstance(etat.get("axes"), dict):
+            return CH.profil_personnalise(etat["axes"], energie=etat.get("energie"), nom=etat.get("nom") or "personnalise")
+        raise ValueError("profil personnalise invalide : cle 'axes' (dict) attendue")
+    nom = "calme" if etat is None else str(etat).strip()
+    if nom == "":
+        nom = "calme"
+    if nom in CH.PROFILS:
+        return CH.profil(nom)
+    if nom in CH.ETATS_VOIX:
+        return CH.profil_par_etat_voix(nom)
+    raise ValueError(
+        f"profil ou etat inconnu : {nom} (profils : {', '.join(CH.NOMS_PROFILS)} ; etats : {', '.join(CH.ETATS_VOIX)})"
+    )
 
 
 CLAUSES_ETAT = {

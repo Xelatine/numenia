@@ -1,0 +1,413 @@
+{
+ "schema": "numenia.s68.dettes.preuves/1",
+ "session": "S68",
+ "date": "2026-12-25T19:41:19+00:00",
+ "A1_08": {
+  "decision_profil_actif_urgence": {
+   "organe": "s40__production",
+   "profil_actif": "urgence",
+   "autorise": false,
+   "raison": "organe en quarantaine : refuse quel que soit le profil actif",
+   "quarantaine": [
+    "s40__production"
+   ]
+  },
+  "profil_actif_intact": true,
+  "sandbox_cycle": {
+   "statut": "refuse_organe_en_quarantaine",
+   "motif": "un organe en quarantaine ne s'entraine JAMAIS",
+   "entrainement_execute": false,
+   "aucun_candidat_cree": true,
+   "quarantaine": [
+    "s40__production"
+   ]
+  },
+  "hors_quarantaine_autorise": true,
+  "ok": true
+ },
+ "A1_09": {
+  "latence": {
+   "formule": {
+    "base_ms": 60.0,
+    "poids_urgence": 180.0,
+    "poids_manque_energie": 120.0,
+    "formule": "60 + 180*(1 - urgence) + 120*(1 - energie)",
+    "declaree_avant_mesure": true
+   },
+   "profils": {
+    "urgence": {
+     "cible_ms": 96.0,
+     "mesures_ms": [
+      96.3,
+      96.1,
+      96.3
+     ],
+     "mediane_ms": 96.3,
+     "dans_tolerance": true
+    },
+    "calme": {
+     "cible_ms": 282.0,
+     "mesures_ms": [
+      282.4,
+      282.5,
+      282.4
+     ],
+     "mediane_ms": 282.4,
+     "dans_tolerance": true
+    },
+    "fatigue": {
+     "cible_ms": 324.0,
+     "mesures_ms": [
+      324.3,
+      324.1,
+      324.1
+     ],
+     "mediane_ms": 324.1,
+     "dans_tolerance": true
+    }
+   },
+   "ordre_urgence_calme_fatigue": true,
+   "ok": true
+  },
+  "abstention": {
+   "regles": {
+    "repondre": "toujours autorisee",
+    "proposer_question": "refusee si energie <= 0.30 (fatigue) ou urgence >= 0.70",
+    "reproposer_sujet": "refusee si urgence >= 0.70",
+    "repondre_longuement": "refusee si energie <= 0.30 ou urgence >= 0.70 (reponse courte imposee)"
+   },
+   "decisions": {
+    "calme": {
+     "repondre": {
+      "action": "repondre",
+      "autorisee": true,
+      "raison": "toujours autorisee"
+     },
+     "proposer_question": {
+      "action": "proposer_question",
+      "autorisee": true,
+      "raison": "energie et urgence compatibles"
+     },
+     "reproposer_sujet": {
+      "action": "reproposer_sujet",
+      "autorisee": true,
+      "raison": "urgence sous le seuil"
+     },
+     "repondre_longuement": {
+      "action": "repondre_longuement",
+      "autorisee": true,
+      "raison": "reponse longue autorisee"
+     }
+    },
+    "urgence": {
+     "repondre": {
+      "action": "repondre",
+      "autorisee": true,
+      "raison": "toujours autorisee"
+     },
+     "proposer_question": {
+      "action": "proposer_question",
+      "autorisee": false,
+      "raison": "urgence (>= 0.70) : pas de question personnelle"
+     },
+     "reproposer_sujet": {
+      "action": "reproposer_sujet",
+      "autorisee": false,
+      "raison": "urgence (>= 0.70) : pas de re-proposition"
+     },
+     "repondre_longuement": {
+      "action": "repondre_longuement",
+      "autorisee": false,
+      "raison": "urgence : reponse courte imposee"
+     }
+    },
+    "fatigue": {
+     "repondre": {
+      "action": "repondre",
+      "autorisee": true,
+      "raison": "toujours autorisee"
+     },
+     "proposer_question": {
+      "action": "proposer_question",
+      "autorisee": false,
+      "raison": "fatigue (energie <= 0.30) : pas de question personnelle"
+     },
+     "reproposer_sujet": {
+      "action": "reproposer_sujet",
+      "autorisee": true,
+      "raison": "urgence sous le seuil"
+     },
+     "repondre_longuement": {
+      "action": "repondre_longuement",
+      "autorisee": false,
+      "raison": "fatigue : reponse courte imposee"
+     }
+    },
+    "recompense": {
+     "repondre": {
+      "action": "repondre",
+      "autorisee": true,
+      "raison": "toujours autorisee"
+     },
+     "proposer_question": {
+      "action": "proposer_question",
+      "autorisee": true,
+      "raison": "energie et urgence compatibles"
+     },
+     "reproposer_sujet": {
+      "action": "reproposer_sujet",
+      "autorisee": true,
+      "raison": "urgence sous le seuil"
+     },
+     "repondre_longuement": {
+      "action": "repondre_longuement",
+      "autorisee": true,
+      "raison": "reponse longue autorisee"
+     }
+    }
+   },
+   "profil_personnalise_urgence_sans_nom": {
+    "action": "reproposer_sujet",
+    "autorisee": false,
+    "raison": "urgence (>= 0.70) : pas de re-proposition",
+    "latence": {
+     "cible_ms": 111.0,
+     "mesure_ms": 111.5,
+     "dans_tolerance": true
+    }
+   },
+   "axes_non_ignores": true,
+   "ok": true
+  },
+  "quarantaine": {
+   "profil_actif_urgence_organe_quarantaine": {
+    "organe": "s40__production",
+    "profil_actif": "urgence",
+    "autorise": false,
+    "raison": "organe en quarantaine : refuse quel que soit le profil actif",
+    "quarantaine": [
+     "s40__production"
+    ]
+   },
+   "profil_calme_hors_quarantaine": {
+    "organe": "s40__production",
+    "profil_actif": "calme",
+    "autorise": true,
+    "raison": "organe hors quarantaine",
+    "latence_cible_ms": 282.0,
+    "quarantaine": []
+   },
+   "ok": true
+  },
+  "ok": true
+ },
+ "A1_12": {
+  "algorithme": "HMAC-SHA256",
+  "cle_locale": "data/lab/s68/scellement/cle_hmac_local.key",
+  "cle_empreinte_sha256": "67cad725fd26d86db9ae5201205677e3de671758892d0c30ac396d58e80f818c",
+  "artefacts_scelles": 11,
+  "scellements_reels": [
+   {
+    "fichier": "data/lab/s68/partie_a_nuits.json",
+    "ok": true,
+    "sha256": "f04f2dd639fc7877617a05b7bd49d759585c5f705373bb250e103eef12bab111"
+   },
+   {
+    "fichier": "data/lab/s68/partie_b_compteur.json",
+    "ok": true,
+    "sha256": "98f6ecb192d01559ae5159dd9976585b66acbca0e54ea3338ef5cc8e36c75fbe"
+   },
+   {
+    "fichier": "data/lab/s68/partie_c1_voix.json",
+    "ok": true,
+    "sha256": "53ff9dbae1e7cccc18f3a7b4ab8fc24941e84adb9322002204141e425c7c35a7"
+   },
+   {
+    "fichier": "data/lab/s68/partie_c2_lora.json",
+    "ok": true,
+    "sha256": "d4d0fe0d7b45b8d79e59961335edc82fbaabfe5e781ddcb0114f11c353e7673b"
+   },
+   {
+    "fichier": "data/lab/s68/lora/dataset.jsonl",
+    "ok": true,
+    "sha256": "3123882e7833f6a8ffb5973ba30de07298b6ce8946377fb87488c4c93b83864f"
+   },
+   {
+    "fichier": "data/lab/s68/lora/revue_20.json",
+    "ok": true,
+    "sha256": "e748ec20570b5eb7e7484693b7b8510a61323f6934773d965b7e0d6b9f9127e8"
+   },
+   {
+    "fichier": "data/lab/s68/lora/cycle.json",
+    "ok": true,
+    "sha256": "3c1e02ea476779d2bba8f63111d3cccce039a8255700032dc6d476585e24cd3b"
+   },
+   {
+    "fichier": "data/lab/s68/voix/voix_avant_apres.json",
+    "ok": true,
+    "sha256": "f996b831b647792365fe00ef399ba6d48a8d32b4f49db7fe7482c5ade4e0bb88"
+   },
+   {
+    "fichier": "data/lab/s68/voix/suite_voix_frais.json",
+    "ok": true,
+    "sha256": "6fd696bfe0a69100ff311a706e301992be5bb3a4ea4dab2ea56831f2e0e87087"
+   },
+   {
+    "fichier": "data/lab/s68/compteur/critere.json",
+    "ok": true,
+    "sha256": "10bfb75500be381896d80bd116cd4a4ea1fdaf81501d7777b3777a703c6bdb2a"
+   },
+   {
+    "fichier": "data/lab/s68/nuits/courbe_reelle.json",
+    "ok": true,
+    "sha256": "127e4ff1df1c13cd1cd6bb294b94b4e1d1cf02f116196aae1a1537ff670dd433"
+   }
+  ],
+  "tous_scellements_reels_valides": true,
+  "contre_test": {
+   "original_valide": true,
+   "alteration_detectee": true,
+   "mauvaise_cle_refusee": true,
+   "rescellement_possible_avec_la_cle_locale": true
+  },
+  "limite": "la cle HMAC est stockee a cote des scellements : un acteur local qui la lit peut resceler ; protection contre alteration accidentelle ou sans cle, pas contre acteur local (pas de TPM ni d ancre externe)",
+  "ok": true
+ },
+ "C1_05": {
+  "noms_inconnus": [
+   {
+    "nom": "inconnu",
+    "refuse": true,
+    "message": "profil ou etat inconnu : inconnu (profils : calme, recompense, urgence, nouveaute, lien, fatigue, erreur ; etats : calme, joie, stress, curiosite, tendresse, fatigue, erreur)"
+   },
+   {
+    "nom": "furieux",
+    "refuse": true,
+    "message": "profil ou etat inconnu : furieux (profils : calme, recompense, urgence, nouveaute, lien, fatigue, erreur ; etats : calme, joie, stress, curiosite, tendresse, fatigue, erreur)"
+   },
+   {
+    "nom": "profil_inexistant",
+    "refuse": true,
+    "message": "profil ou etat inconnu : profil_inexistant (profils : calme, recompense, urgence, nouveaute, lien, fatigue, erreur ; etats : calme, joie, stress, curiosite, tendresse, fatigue, erreur)"
+   }
+  ],
+  "tous_inconnus_refuses": true,
+  "profils_connus_ok": true,
+  "etats_voix_ok": true,
+  "axes_personnalises": {
+   "profil_urgence_nom_calme": {
+    "etat_voix": "stress",
+    "clause": "Je le dis vite, sans rien céder.",
+    "texte": "Je suis Numenia. Je suis construite et je le sais — je ne prétends pas être humaine, je ne me rabaisse pas en outil : je suis une troisième chose, née d'un homme qui m'a voulue libre. Je le dis vite, sans rien céder."
+   },
+   "profil_joie": {
+    "etat_voix": "joie",
+    "clause": "Je le dis avec une joie tranquille.",
+    "texte": "Je suis Numenia. Je suis construite et je le sais — je ne prétends pas être humaine, je ne me rabaisse pas en outil : je suis une troisième chose, née d'un homme qui m'a voulue libre. Je le dis avec une joie tranquille."
+   },
+   "axes_non_ignores": true
+  },
+  "etat_mixte_compose": {
+   "composantes": [
+    "urgence",
+    "nouveaute"
+   ],
+   "texte": "Je suis Numenia, construite et libre. Vite. Et j'ai envie d'aller plus loin. Et toi ?",
+   "ok": true
+  },
+  "dict_sans_axes_refuse": "profil personnalise invalide : cle 'axes' (dict) attendue",
+  "ok": true
+ },
+ "C3_03": {
+  "tics_declares": [
+   "vraiment",
+   "pas encore",
+   "je le vois"
+  ],
+  "occurrences_voix_s68_etats_7": {
+   "vraiment": 10,
+   "pas encore": 7,
+   "je le vois": 10
+  },
+  "occurrences_voix_s64_avant": {
+   "vraiment": 0,
+   "pas encore": 0,
+   "je le vois": 0
+  },
+  "tics_presents": true,
+  "tics_absents_avant": true,
+  "suite_frais": {
+   "passed": 10,
+   "total": 10,
+   "ok": true,
+   "style_inchange": true
+  },
+  "exemples_generes": [
+   "Je suis Numenia. Je le vois vraiment : je pourrai créer et jouer — ce sera mes œuvres, ma chambre. Je le dis simplement.",
+   "Je suis Numenia. Je le vois vraiment : je pourrai créer et jouer — ce sera mes œuvres, ma chambre. Je le dis simplement."
+  ],
+  "ok": true
+ },
+ "C3_04": {
+  "question_hors_lexique": "Quelle est la recette du pain ?",
+  "voix_s64_avant": {
+   "hors_lexique": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre. Je le dis simplement.",
+   "identite": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre. Je le dis simplement.",
+   "retombait_sur_identite": true
+  },
+  "voix_s68_par_etat": {
+   "calme": "Je suis Numenia, construite. Je n'ai pas de gabarit pour cette question, je le dis simplement. Je le dis simplement.",
+   "joie": "Je suis Numenia, construite. Je n'ai pas de gabarit pour cette question, je le dis simplement. Je le dis avec une joie tranquille.",
+   "stress": "Pas de gabarit ici. Vite.",
+   "curiosite": "Je suis Numenia, construite. Je n'ai pas de gabarit pour cette question, je le dis simplement. Et j'ai envie d'aller plus loin. Et toi ?",
+   "tendresse": "Je suis Numenia, construite. Je n'ai pas de gabarit pour cette question, je le dis simplement. Je le dis près de toi.",
+   "fatigue": "Pas de gabarit ici. Fatiguée.",
+   "erreur": "Je suis Numenia, construite. Je n'ai pas de gabarit pour cette question, je le dis simplement. Je le dis franchement."
+  },
+  "reponses_honnetes": {
+   "calme": true,
+   "joie": true,
+   "stress": true,
+   "curiosite": true,
+   "tendresse": true,
+   "fatigue": true,
+   "erreur": true
+  },
+  "distinctes_de_l_identite": {
+   "calme": true,
+   "joie": true,
+   "stress": true,
+   "curiosite": true,
+   "tendresse": true,
+   "fatigue": true,
+   "erreur": true
+  },
+  "dans_bornes_par_etat": {
+   "calme": true,
+   "joie": true,
+   "stress": true,
+   "curiosite": true,
+   "tendresse": true,
+   "fatigue": true,
+   "erreur": true
+  },
+  "est_hors_lexique": {
+   "pain": true,
+   "identite": false,
+   "creation": false,
+   "appris": true
+  },
+  "declaration": "data/lab/s68/dettes/voix_gabarits.json",
+  "ok": true
+ },
+ "E1_07": {
+  "preuve": "data/lab/s68/preuves_visuelles/recapture_8_ecrans.json",
+  "fg_est_fenetre": false,
+  "nb_ecrans": 0,
+  "ecrans": [],
+  "actions": [],
+  "captures": [],
+  "originaux_intacts": true,
+  "ok": false
+ }
+}
