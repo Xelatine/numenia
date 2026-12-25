@@ -1,0 +1,140 @@
+{
+ "7e84c8d86b3200abd9f2932b687479de4e8fa98c0821be4cdb7738c538208a49|6119fa245e9af8a89874db62cc9450ec810637a95a09c0f58fd2d71ae37a3af4": {
+  "schema": "numenia.s68.voix.episode_appris/1",
+  "session": "S68",
+  "date": "2026-12-25T19:28:59+00:00",
+  "methode": "l'adaptateur LoRA actif note chaque episode vecu (perte du modele adapte contre base, 64 tokens) ; l'episode avec la plus grande reduction de perte est l'episode appris",
+  "dataset": "data/lab/s67/lora/dataset.jsonl",
+  "dataset_sha256": "6119fa245e9af8a89874db62cc9450ec810637a95a09c0f58fd2d71ae37a3af4",
+  "n_episodes": 73,
+  "adaptateur": "data/lab/s67/lora/adaptateurs/adaptateur_LC-20261225T173205-7ada.pt",
+  "adaptateur_sha256": "7e84c8d86b3200abd9f2932b687479de4e8fa98c0821be4cdb7738c538208a49",
+  "selectionne": {
+   "id": "S66-partie_6_dettes-R10-dettes",
+   "source": "S66_controle_PASS",
+   "texte": "Controle S66 R10-dettes : R10 — les 10 dettes S65 sont passées en revue : réparées avec référence, partielles ou non traitées avec raison publiée et session proposée. Verifie PASS. Methode : Revue pièce par pièce des 10 dettes S65 (data/lab/s65/partie_*.json) confrontée aux preuves S66 (parties 1–5, e1_06_clic_reel.json, captures) ; compte des statu",
+   "extrait": "Controle S66 R10-dettes : R10 — les 10 dettes S65 sont passées en revue : réparées avec référence, partielles ou non traitées avec raison publiée et session proposée. Verifie PASS…",
+   "loss_base": 6.430068,
+   "loss_adapt": 6.402205,
+   "amelioration": 0.027863
+  },
+  "top": [
+   {
+    "id": "S66-partie_6_dettes-R10-dettes",
+    "source": "S66_controle_PASS",
+    "texte": "Controle S66 R10-dettes : R10 — les 10 dettes S65 sont passées en revue : réparées avec référence, partielles ou non traitées avec raison publiée et session proposée. Verifie PASS. Methode : Revue pièce par pièce des 10 dettes S65 (data/lab/s65/partie_*.json) confrontée aux preuves S66 (parties 1–5, e1_06_clic_reel.json, captures) ; compte des statu",
+    "extrait": "Controle S66 R10-dettes : R10 — les 10 dettes S65 sont passées en revue : réparées avec référence, partielles ou non traitées avec raison publiée et session proposée. Verifie PASS…",
+    "loss_base": 6.430068,
+    "loss_adapt": 6.402205,
+    "amelioration": 0.027863
+   },
+   {
+    "id": "S66-partie_2_chimie-R3-declencheurs",
+    "source": "S66_controle_PASS",
+    "texte": "Controle S66 R3-declencheurs : R3 — chaque déclencheur est un signal mesurable avec seuil : faux en dessous, vrai au seuil. Verifie PASS. Methode : Scénario de signaux réels : pour chaque profil, injection d'une valeur juste sous le seuil puis exactement au seuil ; observation de declencheur_detecte().",
+    "extrait": "Controle S66 R3-declencheurs : R3 — chaque déclencheur est un signal mesurable avec seuil : faux en dessous, vrai au seuil. Verifie PASS. Methode : Scénario de signaux réels …",
+    "loss_base": 6.822105,
+    "loss_adapt": 6.79443,
+    "amelioration": 0.027675
+   },
+   {
+    "id": "S66-partie_5_biographie-R8-a",
+    "source": "S66_controle_PASS",
+    "texte": "Controle S66 R8-a : R8 — la biographie cite le hash réel du journal S64 au moment de l'écriture, le nombre de lignes et un chemin de re-vérification. Verifie PASS. Methode : Recalcul indépendant sha256 du journal S64 et de tous les journaux cités ; comparaison aux champs sha256/sha256_au_moment/n_lignes_au_moment/chemin_reverificati",
+    "extrait": "Controle S66 R8-a : R8 — la biographie cite le hash réel du journal S64 au moment de l'écriture, le nombre de lignes et un chemin de re-vérification. Verifie PASS…",
+    "loss_base": 6.042505,
+    "loss_adapt": 6.016472,
+    "amelioration": 0.026033
+   },
+   {
+    "id": "S66-partie_3_epargne-R5-session",
+    "source": "S66_controle_PASS",
+    "texte": "Controle S66 R5-session : R5 — session conversationnelle complète simulée avec signal de fatigue : différence mesurée à chaque tour. Verifie PASS. Methode : Trois tours réels en sous-processus CLI, comparés un à un (même question, sans fatigue puis avec --fatigue) ; mesure des mots par tour.",
+    "extrait": "Controle S66 R5-session : R5 — session conversationnelle complète simulée avec signal de fatigue : différence mesurée à chaque tour. Verifie PASS. Methode : Trois tours réels en sous-processus CLI…",
+    "loss_base": 6.308081,
+    "loss_adapt": 6.28409,
+    "amelioration": 0.023991
+   },
+   {
+    "id": "S66-partie_5_biographie-R9-c",
+    "source": "S66_controle_PASS",
+    "texte": "Controle S66 R9-c : R9 — demander le récit sous 3 formes (courte, longue, chronologique) via la voix : les chiffres et les 13 réparations tiennent dans les trois, formes distinctes. Verifie PASS. Methode : Appels de la voix avec qualificatifs explicites (courte/longue/chronologique) ; comptage indépendant des chiffres, des 13 IDs, de la mention 13 échecs et de la ",
+    "extrait": "Controle S66 R9-c : R9 — demander le récit sous 3 formes (courte, longue, chronologique) via la voix : les chiffres et les 13 réparations tiennent dans les trois, formes…",
+    "loss_base": 6.190236,
+    "loss_adapt": 6.166659,
+    "amelioration": 0.023577
+   }
+  ],
+  "gain_moyen_loss": 0.011457,
+  "episodes_ameliores": 58
+ },
+ "1cb04017895e2491df160b6348f546abe80a35fb148992f724e9ac298d3d5e94|3123882e7833f6a8ffb5973ba30de07298b6ce8946377fb87488c4c93b83864f": {
+  "schema": "numenia.s68.voix.episode_appris/1",
+  "session": "S68",
+  "date": "2026-12-25T19:30:43+00:00",
+  "methode": "l'adaptateur LoRA actif note chaque episode vecu (perte du modele adapte contre base, 64 tokens) ; l'episode avec la plus grande reduction de perte est l'episode appris",
+  "dataset": "data/lab/s68/lora/dataset.jsonl",
+  "dataset_sha256": "3123882e7833f6a8ffb5973ba30de07298b6ce8946377fb87488c4c93b83864f",
+  "n_episodes": 169,
+  "adaptateur": "data/lab/s67/lora/adaptateurs/adaptateur_LC68-20261225T192937-dcc6.pt",
+  "adaptateur_sha256": "1cb04017895e2491df160b6348f546abe80a35fb148992f724e9ac298d3d5e94",
+  "selectionne": {
+   "id": "S68-partie_b_compteur-B-nouveaute",
+   "source": "S68_controle_PASS",
+   "texte": "Controle S68 B-nouveaute : 3 mesures avec 3 regles differentes jamais vues, sondes renouvelees a chaque mesure et tenues a l'ecart des exemples. Verifie PASS. Methode : Lecture des signatures et empreintes (baseline S67 + 3 sessions toutes distinctes) ; verification sondes/exemples disjoints ; priors figes avant chaque test.",
+   "extrait": "Controle S68 B-nouveaute : 3 mesures avec 3 regles differentes jamais vues, sondes renouvelees a chaque mesure et tenues a l'ecart des exemples. Verifie PASS. Methode : Lecture des signatures…",
+   "loss_base": 6.518974,
+   "loss_adapt": 6.342066,
+   "amelioration": 0.176908
+  },
+  "top": [
+   {
+    "id": "S68-partie_b_compteur-B-nouveaute",
+    "source": "S68_controle_PASS",
+    "texte": "Controle S68 B-nouveaute : 3 mesures avec 3 regles differentes jamais vues, sondes renouvelees a chaque mesure et tenues a l'ecart des exemples. Verifie PASS. Methode : Lecture des signatures et empreintes (baseline S67 + 3 sessions toutes distinctes) ; verification sondes/exemples disjoints ; priors figes avant chaque test.",
+    "extrait": "Controle S68 B-nouveaute : 3 mesures avec 3 regles differentes jamais vues, sondes renouvelees a chaque mesure et tenues a l'ecart des exemples. Verifie PASS. Methode : Lecture des signatures…",
+    "loss_base": 6.518974,
+    "loss_adapt": 6.342066,
+    "amelioration": 0.176908
+   },
+   {
+    "id": "S66-partie_5_biographie-R8-a",
+    "source": "S66_controle_PASS",
+    "texte": "Controle S66 R8-a : R8 — la biographie cite le hash réel du journal S64 au moment de l'écriture, le nombre de lignes et un chemin de re-vérification. Verifie PASS. Methode : Recalcul indépendant sha256 du journal S64 et de tous les journaux cités ; comparaison aux champs sha256/sha256_au_moment/n_lignes_au_moment/chemin_reverificati",
+    "extrait": "Controle S66 R8-a : R8 — la biographie cite le hash réel du journal S64 au moment de l'écriture, le nombre de lignes et un chemin de re-vérification. Verifie PASS…",
+    "loss_base": 6.042505,
+    "loss_adapt": 5.880133,
+    "amelioration": 0.162372
+   },
+   {
+    "id": "S66-partie_6_dettes-R10-dettes",
+    "source": "S66_controle_PASS",
+    "texte": "Controle S66 R10-dettes : R10 — les 10 dettes S65 sont passées en revue : réparées avec référence, partielles ou non traitées avec raison publiée et session proposée. Verifie PASS. Methode : Revue pièce par pièce des 10 dettes S65 (data/lab/s65/partie_*.json) confrontée aux preuves S66 (parties 1–5, e1_06_clic_reel.json, captures) ; compte des statu",
+    "extrait": "Controle S66 R10-dettes : R10 — les 10 dettes S65 sont passées en revue : réparées avec référence, partielles ou non traitées avec raison publiée et session proposée. Verifie PASS…",
+    "loss_base": 6.430068,
+    "loss_adapt": 6.268409,
+    "amelioration": 0.161659
+   },
+   {
+    "id": "S68-partie_a_nuits-A-perturbation",
+    "source": "S68_controle_PASS",
+    "texte": "Controle S68 A-perturbation : contre-test : une journee perturbee (activite anormale injectee) fait reagir la consolidation differemment, reaction journalisee. Verifie PASS. Methode : Sandbox : meme journee reelle copiee deux fois ; la seconde recoit une activite anormale (tours repetes, tours synthetiques, echecs) ; comparaison des reactions",
+    "extrait": "Controle S68 A-perturbation : contre-test : une journee perturbee (activite anormale injectee) fait reagir la consolidation differemment, reaction journalisee. Verifie PASS. Methode : Sandbox : meme journee reelle copiee deux…",
+    "loss_base": 6.670354,
+    "loss_adapt": 6.509804,
+    "amelioration": 0.16055
+   },
+   {
+    "id": "S68-partie_b_compteur-B-mesure-tendance",
+    "source": "S68_controle_PASS",
+    "texte": "Controle S68 B-mesure-tendance : le compteur est mesure 3 fois sur des regles differentes et la TENDANCE sur 3 mesures est publiee (pas le meilleur chiffre) ; baisse ou stagnation publiee. Verifie PASS. Methode : Lecture des 3 sessions, de la baseline S67, du calcul de tendance (moyenne, deltas, direction) et du message de stagnation/baisse ; verification de l'historique",
+    "extrait": "Controle S68 B-mesure-tendance : le compteur est mesure 3 fois sur des regles differentes et la TENDANCE sur 3 mesures est publiee (pas le meilleur chiffre) ; baisse ou stagnation…",
+    "loss_base": 6.514657,
+    "loss_adapt": 6.356102,
+    "amelioration": 0.158555
+   }
+  ],
+  "gain_moyen_loss": 0.040476,
+  "episodes_ameliores": 115
+ }
+}

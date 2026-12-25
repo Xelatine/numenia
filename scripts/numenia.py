@@ -29,13 +29,19 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 def _reponse(question: str, etat: str) -> str:
     try:
-        import s64_voix as V
+        # S68 C1 : la voix est branchee sur l'adaptateur LoRA actif (style S64 scelle).
+        import s68_voix as V68
 
-        return V.generer_reponse(question, etat=etat)
+        return V68.repondre(question, etat=etat)
     except Exception:
-        import s64_identite as I
+        try:
+            import s64_voix as V
 
-        return I.repondre("nom", profil=I.profil_par_etat(etat))
+            return V.generer_reponse(question, etat=etat)
+        except Exception:
+            import s64_identite as I
+
+            return I.repondre("nom", profil=I.profil_par_etat(etat))
 
 
 def talk(args) -> int:

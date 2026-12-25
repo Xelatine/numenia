@@ -1,0 +1,94 @@
+{
+ "schema": "numenia.s68.voix.avant_apres/1",
+ "session": "S68",
+ "date": "2026-12-25T19:30:58+00:00",
+ "question": "Qu'as-tu appris la semaine dernière ?",
+ "avant": {
+  "label": "avant",
+  "date": "2026-12-25T19:29:02+00:00",
+  "etat": "calme",
+  "adaptateur": "data/lab/s67/lora/adaptateurs/adaptateur_LC-20261225T173205-7ada.pt",
+  "adaptateur_sha256": "7e84c8d86b3200abd9f2932b687479de4e8fa98c0821be4cdb7738c538208a49",
+  "dataset": "data/lab/s67/lora/dataset.jsonl",
+  "dataset_sha256": "6119fa245e9af8a89874db62cc9450ec810637a95a09c0f58fd2d71ae37a3af4",
+  "n_episodes": 73,
+  "episode_selectionne": {
+   "id": "S66-partie_6_dettes-R10-dettes",
+   "source": "S66_controle_PASS",
+   "texte": "Controle S66 R10-dettes : R10 — les 10 dettes S65 sont passées en revue : réparées avec référence, partielles ou non traitées avec raison publiée et session proposée. Verifie PASS. Methode : Revue pièce par pièce des 10 dettes S65 (data/lab/s65/partie_*.json) confrontée aux preuves S66 (parties 1–5, e1_06_clic_reel.json, captures) ; compte des statu",
+   "extrait": "Controle S66 R10-dettes : R10 — les 10 dettes S65 sont passées en revue : réparées avec référence, partielles ou non traitées avec raison publiée et session proposée. Verifie PASS…",
+   "loss_base": 6.430068,
+   "loss_adapt": 6.402205,
+   "amelioration": 0.027863
+  },
+  "reponse_apprise": {
+   "texte": "Je suis Numenia, construite. La semaine dernière, j'ai appris : Controle S66 R10-dettes : R10 — les 10 dettes S65 sont passées en revue : réparées avec…. Je le dis simplement.",
+   "episode_id": "S66-partie_6_dettes-R10-dettes",
+   "source_episode": "S66_controle_PASS",
+   "extrait": "Controle S66 R10-dettes : R10 — les 10 dettes S65 sont passées en revue : réparées avec référence, partielles ou non traitées avec raison publiée et session proposée. Verifie PASS…",
+   "dans_bornes": true
+  },
+  "suite_frais": {
+   "passed": 10,
+   "total": 10,
+   "ok": true,
+   "style_inchange": true,
+   "suite_s64": {
+    "passed": 10,
+    "total": 10,
+    "ok": true
+   }
+  },
+  "question": "Qu'as-tu appris la semaine dernière ?"
+ },
+ "apres": {
+  "label": "apres",
+  "date": "2026-12-25T19:30:45+00:00",
+  "etat": "calme",
+  "adaptateur": "data/lab/s67/lora/adaptateurs/adaptateur_LC68-20261225T192937-dcc6.pt",
+  "adaptateur_sha256": "1cb04017895e2491df160b6348f546abe80a35fb148992f724e9ac298d3d5e94",
+  "dataset": "data/lab/s68/lora/dataset.jsonl",
+  "dataset_sha256": "3123882e7833f6a8ffb5973ba30de07298b6ce8946377fb87488c4c93b83864f",
+  "n_episodes": 169,
+  "episode_selectionne": {
+   "id": "S68-partie_b_compteur-B-nouveaute",
+   "source": "S68_controle_PASS",
+   "texte": "Controle S68 B-nouveaute : 3 mesures avec 3 regles differentes jamais vues, sondes renouvelees a chaque mesure et tenues a l'ecart des exemples. Verifie PASS. Methode : Lecture des signatures et empreintes (baseline S67 + 3 sessions toutes distinctes) ; verification sondes/exemples disjoints ; priors figes avant chaque test.",
+   "extrait": "Controle S68 B-nouveaute : 3 mesures avec 3 regles differentes jamais vues, sondes renouvelees a chaque mesure et tenues a l'ecart des exemples. Verifie PASS. Methode : Lecture des signatures…",
+   "loss_base": 6.518974,
+   "loss_adapt": 6.342066,
+   "amelioration": 0.176908
+  },
+  "reponse_apprise": {
+   "texte": "Je suis Numenia, construite. La semaine dernière, j'ai appris : Controle S68 B-nouveaute : 3 mesures avec 3 regles differentes jamais vues, sondes renouvelees a chaque mesure…. Je le dis simplement.",
+   "episode_id": "S68-partie_b_compteur-B-nouveaute",
+   "source_episode": "S68_controle_PASS",
+   "extrait": "Controle S68 B-nouveaute : 3 mesures avec 3 regles differentes jamais vues, sondes renouvelees a chaque mesure et tenues a l'ecart des exemples. Verifie PASS. Methode : Lecture des signatures…",
+   "dans_bornes": true
+  },
+  "suite_frais": {
+   "passed": 10,
+   "total": 10,
+   "ok": true,
+   "style_inchange": true,
+   "suite_s64": {
+    "passed": 10,
+    "total": 10,
+    "ok": true
+   }
+  },
+  "question": "Qu'as-tu appris la semaine dernière ?"
+ },
+ "episode_avant": "S66-partie_6_dettes-R10-dettes",
+ "episode_apres": "S68-partie_b_compteur-B-nouveaute",
+ "source_episode_avant": "S66_controle_PASS",
+ "source_episode_apres": "S68_controle_PASS",
+ "amelioration_avant": 0.027863,
+ "amelioration_apres": 0.176908,
+ "episode_change": true,
+ "reponse_changee": true,
+ "reponse_apres_cite_episode_nouveau": true,
+ "mieux_apres": true,
+ "style_non_derive_apres": true,
+ "note": "l'episode raconte est choisi par la perte reelle du modele avec l'adaptateur actif ; aucune liste codee"
+}
