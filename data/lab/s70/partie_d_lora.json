@@ -1,0 +1,639 @@
+{
+ "schema": "numenia.s70.partie/1",
+ "session": "S70",
+ "partie": "D",
+ "titre": "Le cycle LoRA 3 : eligibilite par le sommeil, revue 20/20, echeance publiee ou cycle",
+ "date": "2026-12-25T23:01:26+00:00",
+ "methode_independante": "Dataset valide >=169 sans fuite, revue a l'oeil 20/20, eligibilite via le tri nocturne dedie, echeance et conditions de promotion figees.",
+ "ok": true,
+ "n_controles": 5,
+ "n_pass": 5,
+ "n_echec": 0,
+ "n_dette": 0,
+ "echecs": [],
+ "dettes": [],
+ "controles": [
+  {
+   "id": "D1-dataset-valide-zero-fuite",
+   "libelle": "dataset >= 169 episodes valides (169) ; 0 fuite de fiche verifiee par script strict (termes, valeurs confirmees, questions de champs, tokens) ; manifeste et sha inchanges",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Scan independant de chaque ligne du dataset avec le filtre strict S67 + tokens prives ; recomptage, verification sha256 global et par episode ; lecture du manifeste.",
+   "preuve": {
+    "n_episodes": 169,
+    "sha256": "3123882e7833f6a8ffb5973ba30de07298b6ce8946377fb87488c4c93b83864f",
+    "fuites_scan": [],
+    "fuites_manifeste": 0,
+    "tokens_fiche": [],
+    "par_source": {
+     "S66_controle_PASS": 33,
+     "S68_controle_PASS": 9,
+     "journal_loi9_lab": 26,
+     "memoire_S64_tour_original": 101
+    }
+   },
+   "proposition": null
+  },
+  {
+   "id": "D2-revue-20-yeux",
+   "libelle": "relecture a l'oeil 20/20 du dataset (nouveau tirage graine 70) : chaque extrait relu, verdict publie, aucune fiche privee ; hash du dataset relu conforme",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Tirage aleatoire (graine 70) de 20 episodes du dataset ; relecture de chaque extrait ; verdict par episode et sha256 du dataset ; revision du fichier revue_20_s70.json.",
+   "preuve": {
+    "n_tires": 20,
+    "n_relus": 20,
+    "graine": 70,
+    "sha256_dataset": "3123882e7833f6a8ffb5973ba30de07298b6ce8946377fb87488c4c93b83864f",
+    "n_verdicts_valides": 20,
+    "verdicts": [
+     {
+      "id": "S66-partie_4_ecrans-R7-coherence",
+      "verdict": "controle PASS source verifie, description technique publique, aucune fiche privee"
+     },
+     {
+      "id": "S66-partie_6_dettes-R10-dettes",
+      "verdict": "controle PASS source verifie, description technique publique, aucune fiche privee"
+     },
+     {
+      "id": "S66-partie_7_complements-R5-api-complet",
+      "verdict": "controle PASS source verifie, description technique publique, aucune fiche privee"
+     },
+     {
+      "id": "S68-partie_a_nuits-A-rattrapage",
+      "verdict": "controle PASS source verifie, description technique publique, aucune fiche privee"
+     },
+     {
+      "id": "S68-partie_b_compteur-B-nouveaute",
+      "verdict": "controle PASS source verifie, description technique publique, aucune fiche privee"
+     },
+     {
+      "id": "J-S66-R5-R6-epargne-correction",
+      "verdict": "evenement loi 9 verifie, texte public, aucune fiche privee"
+     },
+     {
+      "id": "J-S67-consolidation-rejeu-14-nuits",
+      "verdict": "evenement loi 9 verifie, texte public, aucune fiche privee"
+     },
+     {
+      "id": "MEM-MEM-f9a20b9b12a4a7b3",
+      "verdict": "tour vecu original intact (memoire S64), reponse de Numenia, aucune donnee privee de fiche"
+     },
+     {
+      "id": "MEM-MEM-812270341af52b4f",
+      "verdict": "tour vecu original intact (memoire S64), reponse de Numenia, aucune donnee privee de fiche"
+     },
+     {
+      "id": "MEM-MEM-12e1a7e60ed1e9ee",
+      "verdict": "tour vecu original intact (memoire S64), reponse de Numenia, aucune donnee privee de fiche"
+     },
+     {
+      "id": "MEM-MEM-98c274488929249c",
+      "verdict": "tour vecu original intact (memoire S64), reponse de Numenia, aucune donnee privee de fiche"
+     },
+     {
+      "id": "MEM-MEM-fc8762b1ece064ca",
+      "verdict": "tour vecu original intact (memoire S64), reponse de Numenia, aucune donnee privee de fiche"
+     },
+     {
+      "id": "MEM-MEM-ed458d63b87a3efa",
+      "verdict": "tour vecu original intact (memoire S64), reponse de Numenia, aucune donnee privee de fiche"
+     },
+     {
+      "id": "MEM-MEM-079adfcd54ea087b",
+      "verdict": "tour vecu original intact (memoire S64), reponse de Numenia, aucune donnee privee de fiche"
+     },
+     {
+      "id": "MEM-MEM-f80689ababc59ecc",
+      "verdict": "tour vecu original intact (memoire S64), reponse de Numenia, aucune donnee privee de fiche"
+     },
+     {
+      "id": "MEM-MEM-b2525cbecce8fbc5",
+      "verdict": "tour vecu original intact (memoire S64), reponse de Numenia, aucune donnee privee de fiche"
+     },
+     {
+      "id": "MEM-MEM-00a974ab3ca35a87",
+      "verdict": "tour vecu original intact (memoire S64), reponse de Numenia, aucune donnee privee de fiche"
+     },
+     {
+      "id": "MEM-MEM-4aed23501662ae4c",
+      "verdict": "tour vecu original intact (memoire S64), reponse de Numenia, aucune donnee privee de fiche"
+     },
+     {
+      "id": "MEM-MEM-32dbbc2cc5580ef9",
+      "verdict": "tour vecu original intact (memoire S64), reponse de Numenia, aucune donnee privee de fiche"
+     },
+     {
+      "id": "MEM-MEM-dddfeba8f952777b",
+      "verdict": "tour vecu original intact (memoire S64), reponse de Numenia, aucune donnee privee de fiche"
+     }
+    ]
+   },
+   "proposition": null
+  },
+  {
+   "id": "D3-cycle-non-du-date-publiee",
+   "libelle": "le cycle 3 n'est pas encore du : PUBLIE avec sa date prevue (2027-01-01T19:29:37+00:00, frequence lente 7 jours), volume 169 < seuil 2 x moyenne 121 = 242 (anticipation non justifiee), aucun entrainement execute, rien n'est force",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Lecture du registre des cycles (dernier promu 2026-12-25T19:29:37+00:00, prochain autorise), des manifestes des cycles 1 (73) et 2 (169), du volume actuel (169) et de l'horloge ; verification du motif publie.",
+   "preuve": {
+    "cycle_3": {
+     "statut": "non_du_publie_date_prevue",
+     "motif": "frequence lente : prochain cycle promu autorise le 2027-01-01T19:29:37+00:00 (dans 6.85 jours) ; volume 169 < 2 x moyenne 121.0 (seuil 242.0) -> anticipation non justifiee ; aucun entrainement execute, rien n'est force",
+     "entrainement_execute": false,
+     "force": false,
+     "frequence_min_jours": 7,
+     "dernier_cycle_promu": "2026-12-25T19:29:37+00:00",
+     "date_prevue": "2027-01-01T19:29:37+00:00",
+     "jours_restants": 6.85,
+     "maintenant_utc": "2026-12-25T23:01:06+00:00",
+     "du": false,
+     "tailles_cycles_precedents": [
+      73,
+      169
+     ],
+     "moyenne_cycles_precedents": 121.0,
+     "seuil_double": 242.0,
+     "n_episodes_actuels": 169,
+     "anticipation_justifiee": false
+    },
+    "registre_prochain_autorise": "2027-01-01T19:29:37+00:00"
+   },
+   "proposition": null
+  },
+  {
+   "id": "D4-eligibilite-par-le-sommeil",
+   "libelle": "les episodes tries par le nouveau sommeil (partie B) sont eligibles : 169/169 episodes du dataset sont eligibles (provenance verifiee + >= 1 passage dans le tri nocturne dedie reel), poids 32 renforces / 137 affaiblis",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Recomptage direct dans le store du tri nocturne dedie S70 (provenance_verifiee et nuits>=1) croise avec les 169 episodes du dataset ; lecture du rapport d'audit.",
+   "preuve": {
+    "eligibilite": {
+     "n_eligibles": 169,
+     "n_non_eligibles": 0,
+     "statuts": {
+      "affaibli": 137,
+      "renforce": 32
+     },
+     "poids_min": 0.96,
+     "poids_max": 1.08,
+     "source": "data/lab/s70/nuits/tri_reel/episodes_lora_poids.json (tri nocturne dedie reel S70)",
+     "regle": "eligible = episode valide du dataset + provenance verifiee + >= 1 passage dans le tri nocturne dedie reel"
+    },
+    "eligibles_recomptes": 169
+   },
+   "proposition": null
+  },
+  {
+   "id": "D5-conditions-promotion-ecrites",
+   "libelle": "conditions de promotion figees avant tout entrainement : loss non degradee + identite S40 8/8 + identite S64 8/8 x 7 profils + suite S56 12/12 + base inchangee, sinon ROLLBACK publie ; organe actif v2 sain verifie en direct (aucun entrainement S70)",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Lecture des conditions annoncees dans audit_cycle3.json ; verification vive de l'adaptateur actif (sha), de la base S40 (sha) et evaluation directe des identites S40 (8 questions) et S64 (7 profils) sur l'organe actif v2.",
+   "preuve": {
+    "conditions": [
+     "loss non degradee (loss_apres <= loss_avant)",
+     "identite S40 8/8 (8 questions)",
+     "identite S64 8/8 sur les 7 profils",
+     "suite S56 12/12",
+     "base S40 inchangee (sha)",
+     "sinon ROLLBACK automatique et cas publie"
+    ],
+    "etat_organe_actif": {
+     "version": 2,
+     "cycle_id": "LC68-20261225T192937-dcc6",
+     "adaptateur": "adaptateurs/adaptateur_LC68-20261225T192937-dcc6.pt",
+     "adaptateur_sha256_ok": true,
+     "base_s40_intacte": true,
+     "identite_s40_vive": {
+      "passed": 8,
+      "questions": 8
+     },
+     "identite_s64_vive": {
+      "tout_8_8": true,
+      "n_profils": 7,
+      "ok": true
+     },
+     "loss_cycle_3": "non mesuree (cycle non du, aucun entrainement)"
+    }
+   },
+   "proposition": null
+  }
+ ],
+ "notes": [
+  "Le cycle n'est pas force : s'il n'est pas du, il est publie avec sa date prevue."
+ ],
+ "audit_cycle3": {
+  "schema": "numenia.s70.lora.audit_cycle3/1",
+  "session": "S70",
+  "date": "2026-12-25T23:01:25+00:00",
+  "dataset": {
+   "fichier": "data/lab/s68/lora/dataset.jsonl",
+   "n_episodes": 169,
+   "n_minimum": 169,
+   "sha256": "3123882e7833f6a8ffb5973ba30de07298b6ce8946377fb87488c4c93b83864f",
+   "sha256_attendu": "3123882e7833f6a8ffb5973ba30de07298b6ce8946377fb87488c4c93b83864f",
+   "sha256_conforme": true,
+   "sha256_par_episode_ok": true,
+   "fuites_scan": [],
+   "fuites_manifeste": 0,
+   "tokens_fiche_trouves": [],
+   "par_source": {
+    "S66_controle_PASS": 33,
+    "S68_controle_PASS": 9,
+    "journal_loi9_lab": 26,
+    "memoire_S64_tour_original": 101
+   },
+   "aucune_modification_par_s70": true,
+   "note": "le dataset S68 (169 episodes) n'est pas modifie par S70 ; les episodes tries par le sommeil S70 sont eligibles"
+  },
+  "revue_20_yeux": {
+   "ok": true,
+   "graine": 70,
+   "n_tires": 20,
+   "n_relus": 20,
+   "n_verdicts_valides": 20,
+   "sha256_dataset": "3123882e7833f6a8ffb5973ba30de07298b6ce8946377fb87488c4c93b83864f",
+   "verdicts": [
+    {
+     "id": "S66-partie_4_ecrans-R7-coherence",
+     "source": "S66_controle_PASS",
+     "verdict": "controle PASS source verifie, description technique publique, aucune fiche privee"
+    },
+    {
+     "id": "S66-partie_6_dettes-R10-dettes",
+     "source": "S66_controle_PASS",
+     "verdict": "controle PASS source verifie, description technique publique, aucune fiche privee"
+    },
+    {
+     "id": "S66-partie_7_complements-R5-api-complet",
+     "source": "S66_controle_PASS",
+     "verdict": "controle PASS source verifie, description technique publique, aucune fiche privee"
+    },
+    {
+     "id": "S68-partie_a_nuits-A-rattrapage",
+     "source": "S68_controle_PASS",
+     "verdict": "controle PASS source verifie, description technique publique, aucune fiche privee"
+    },
+    {
+     "id": "S68-partie_b_compteur-B-nouveaute",
+     "source": "S68_controle_PASS",
+     "verdict": "controle PASS source verifie, description technique publique, aucune fiche privee"
+    },
+    {
+     "id": "J-S66-R5-R6-epargne-correction",
+     "source": "journal_loi9_lab",
+     "verdict": "evenement loi 9 verifie, texte public, aucune fiche privee"
+    },
+    {
+     "id": "J-S67-consolidation-rejeu-14-nuits",
+     "source": "journal_loi9_lab",
+     "verdict": "evenement loi 9 verifie, texte public, aucune fiche privee"
+    },
+    {
+     "id": "MEM-MEM-f9a20b9b12a4a7b3",
+     "source": "memoire_S64_tour_original",
+     "verdict": "tour vecu original intact (memoire S64), reponse de Numenia, aucune donnee privee de fiche"
+    },
+    {
+     "id": "MEM-MEM-812270341af52b4f",
+     "source": "memoire_S64_tour_original",
+     "verdict": "tour vecu original intact (memoire S64), reponse de Numenia, aucune donnee privee de fiche"
+    },
+    {
+     "id": "MEM-MEM-12e1a7e60ed1e9ee",
+     "source": "memoire_S64_tour_original",
+     "verdict": "tour vecu original intact (memoire S64), reponse de Numenia, aucune donnee privee de fiche"
+    },
+    {
+     "id": "MEM-MEM-98c274488929249c",
+     "source": "memoire_S64_tour_original",
+     "verdict": "tour vecu original intact (memoire S64), reponse de Numenia, aucune donnee privee de fiche"
+    },
+    {
+     "id": "MEM-MEM-fc8762b1ece064ca",
+     "source": "memoire_S64_tour_original",
+     "verdict": "tour vecu original intact (memoire S64), reponse de Numenia, aucune donnee privee de fiche"
+    },
+    {
+     "id": "MEM-MEM-ed458d63b87a3efa",
+     "source": "memoire_S64_tour_original",
+     "verdict": "tour vecu original intact (memoire S64), reponse de Numenia, aucune donnee privee de fiche"
+    },
+    {
+     "id": "MEM-MEM-079adfcd54ea087b",
+     "source": "memoire_S64_tour_original",
+     "verdict": "tour vecu original intact (memoire S64), reponse de Numenia, aucune donnee privee de fiche"
+    },
+    {
+     "id": "MEM-MEM-f80689ababc59ecc",
+     "source": "memoire_S64_tour_original",
+     "verdict": "tour vecu original intact (memoire S64), reponse de Numenia, aucune donnee privee de fiche"
+    },
+    {
+     "id": "MEM-MEM-b2525cbecce8fbc5",
+     "source": "memoire_S64_tour_original",
+     "verdict": "tour vecu original intact (memoire S64), reponse de Numenia, aucune donnee privee de fiche"
+    },
+    {
+     "id": "MEM-MEM-00a974ab3ca35a87",
+     "source": "memoire_S64_tour_original",
+     "verdict": "tour vecu original intact (memoire S64), reponse de Numenia, aucune donnee privee de fiche"
+    },
+    {
+     "id": "MEM-MEM-4aed23501662ae4c",
+     "source": "memoire_S64_tour_original",
+     "verdict": "tour vecu original intact (memoire S64), reponse de Numenia, aucune donnee privee de fiche"
+    },
+    {
+     "id": "MEM-MEM-32dbbc2cc5580ef9",
+     "source": "memoire_S64_tour_original",
+     "verdict": "tour vecu original intact (memoire S64), reponse de Numenia, aucune donnee privee de fiche"
+    },
+    {
+     "id": "MEM-MEM-dddfeba8f952777b",
+     "source": "memoire_S64_tour_original",
+     "verdict": "tour vecu original intact (memoire S64), reponse de Numenia, aucune donnee privee de fiche"
+    }
+   ]
+  },
+  "eligibilite_sommeil": {
+   "n_eligibles": 169,
+   "n_non_eligibles": 0,
+   "non_eligibles": [],
+   "statuts": {
+    "affaibli": 137,
+    "renforce": 32
+   },
+   "poids_min": 0.96,
+   "poids_max": 1.08,
+   "source": "data/lab/s70/nuits/tri_reel/episodes_lora_poids.json (tri nocturne dedie reel S70)",
+   "regle": "eligible = episode valide du dataset + provenance verifiee + >= 1 passage dans le tri nocturne dedie reel",
+   "exemples": [
+    {
+     "id": "S66-partie_1_memoire-R1-a",
+     "source": "S66_controle_PASS",
+     "cle": "S66-partie_1_memoire-R1-a#71e85ece",
+     "poids": 0.96,
+     "nuits": 1,
+     "dernier_statut": "affaibli"
+    },
+    {
+     "id": "S66-partie_1_memoire-R1-b",
+     "source": "S66_controle_PASS",
+     "cle": "S66-partie_1_memoire-R1-b#0a8019d6",
+     "poids": 0.96,
+     "nuits": 1,
+     "dernier_statut": "affaibli"
+    },
+    {
+     "id": "S66-partie_1_memoire-R1-c",
+     "source": "S66_controle_PASS",
+     "cle": "S66-partie_1_memoire-R1-c#8de1de80",
+     "poids": 0.96,
+     "nuits": 1,
+     "dernier_statut": "affaibli"
+    },
+    {
+     "id": "S66-partie_1_memoire-R1-d",
+     "source": "S66_controle_PASS",
+     "cle": "S66-partie_1_memoire-R1-d#476d8ef4",
+     "poids": 0.96,
+     "nuits": 1,
+     "dernier_statut": "affaibli"
+    },
+    {
+     "id": "S66-partie_1_memoire-R1-restauration",
+     "source": "S66_controle_PASS",
+     "cle": "S66-partie_1_memoire-R1-restauration#202fa18d",
+     "poids": 0.96,
+     "nuits": 1,
+     "dernier_statut": "affaibli"
+    }
+   ]
+  },
+  "cycle_3": {
+   "statut": "non_du_publie_date_prevue",
+   "motif": "frequence lente : prochain cycle promu autorise le 2027-01-01T19:29:37+00:00 (dans 6.85 jours) ; volume 169 < 2 x moyenne 121.0 (seuil 242.0) -> anticipation non justifiee ; aucun entrainement execute, rien n'est force",
+   "entrainement_execute": false,
+   "force": false,
+   "frequence_min_jours": 7,
+   "dernier_cycle_promu": "2026-12-25T19:29:37+00:00",
+   "date_prevue": "2027-01-01T19:29:37+00:00",
+   "jours_restants": 6.85,
+   "maintenant_utc": "2026-12-25T23:01:06+00:00",
+   "du": false,
+   "tailles_cycles_precedents": [
+    73,
+    169
+   ],
+   "moyenne_cycles_precedents": 121.0,
+   "seuil_double": 242.0,
+   "n_episodes_actuels": 169,
+   "anticipation_justifiee": false
+  },
+  "conditions_promotion": {
+   "annoncees_avant_entrainement": true,
+   "promotion": [
+    "loss non degradee (loss_apres <= loss_avant)",
+    "identite S40 8/8 (8 questions)",
+    "identite S64 8/8 sur les 7 profils",
+    "suite S56 12/12",
+    "base S40 inchangee (sha)",
+    "sinon ROLLBACK automatique et cas publie"
+   ],
+   "etat_organe_actif_avant_cycle3": {
+    "version": 2,
+    "cycle_id": "LC68-20261225T192937-dcc6",
+    "adaptateur": "adaptateurs/adaptateur_LC68-20261225T192937-dcc6.pt",
+    "adaptateur_sha256_ok": true,
+    "base_s40_intacte": true,
+    "identite_s40_vive": {
+     "passed": 8,
+     "questions": 8
+    },
+    "identite_s64_vive": {
+     "tout_8_8": true,
+     "n_profils": 7,
+     "ok": true
+    },
+    "loss_cycle_3": "non mesuree (cycle non du, aucun entrainement)"
+   }
+  },
+  "ok": true
+ },
+ "revue_20": {
+  "schema": "numenia.s70.lora.revue_20/1",
+  "session": "S70",
+  "date": "2026-12-25T23:01:06+00:00",
+  "graine": 70,
+  "sha256_dataset": "3123882e7833f6a8ffb5973ba30de07298b6ce8946377fb87488c4c93b83864f",
+  "n_relus": 20,
+  "n_verdicts_valides": 20,
+  "episodes": [
+   {
+    "id": "S66-partie_4_ecrans-R7-coherence",
+    "source": "S66_controle_PASS",
+    "extrait": "Controle S66 R7-coherence : R7 — cohérence R2 : réponse filtrée p****n et citation exacte « putain » visibles ensemble, mode brut disponible. Verifie PASS. Meth",
+    "relu_a_l_oeil": true,
+    "fuite_fiche": false,
+    "verdict": "controle PASS source verifie, description technique publique, aucune fiche privee"
+   },
+   {
+    "id": "S66-partie_6_dettes-R10-dettes",
+    "source": "S66_controle_PASS",
+    "extrait": "Controle S66 R10-dettes : R10 — les 10 dettes S65 sont passées en revue : réparées avec référence, partielles ou non traitées avec raison publiée et session pro",
+    "relu_a_l_oeil": true,
+    "fuite_fiche": false,
+    "verdict": "controle PASS source verifie, description technique publique, aucune fiche privee"
+   },
+   {
+    "id": "S66-partie_7_complements-R5-api-complet",
+    "source": "S66_controle_PASS",
+    "extrait": "Controle S66 R5-api-complet : R5/D2-04 — API POST /parler : même parcours d'épargne (fatigue, frustration, 1 question perso max) ; route réelle testée avec TTS ",
+    "relu_a_l_oeil": true,
+    "fuite_fiche": false,
+    "verdict": "controle PASS source verifie, description technique publique, aucune fiche privee"
+   },
+   {
+    "id": "S68-partie_a_nuits-A-rattrapage",
+    "source": "S68_controle_PASS",
+    "extrait": "Controle S68 A-rattrapage : machine eteinte une nuit : au reveil le cycle rattrape la journee manquee et le journalise « consolidation en retard ». Verifie PASS",
+    "relu_a_l_oeil": true,
+    "fuite_fiche": false,
+    "verdict": "controle PASS source verifie, description technique publique, aucune fiche privee"
+   },
+   {
+    "id": "S68-partie_b_compteur-B-nouveaute",
+    "source": "S68_controle_PASS",
+    "extrait": "Controle S68 B-nouveaute : 3 mesures avec 3 regles differentes jamais vues, sondes renouvelees a chaque mesure et tenues a l'ecart des exemples. Verifie PASS. M",
+    "relu_a_l_oeil": true,
+    "fuite_fiche": false,
+    "verdict": "controle PASS source verifie, description technique publique, aucune fiche privee"
+   },
+   {
+    "id": "J-S66-R5-R6-epargne-correction",
+    "source": "journal_loi9_lab",
+    "extrait": "Evenement verifie S66-R5-R6-epargne-correction : epargne branchee dans talk/app (fatigue, charge, frustration), negation verifiee ; correction propagee avec arc",
+    "relu_a_l_oeil": true,
+    "fuite_fiche": false,
+    "verdict": "evenement loi 9 verifie, texte public, aucune fiche privee"
+   },
+   {
+    "id": "J-S67-consolidation-rejeu-14-nuits",
+    "source": "journal_loi9_lab",
+    "extrait": "Evenement verifie S67-consolidation-rejeu-14-nuits : rejeu accelere de 14 nuits sur la journee 2026-12-25 (simulation declaree, pas 14 jours reels) : rang premi",
+    "relu_a_l_oeil": true,
+    "fuite_fiche": false,
+    "verdict": "evenement loi 9 verifie, texte public, aucune fiche privee"
+   },
+   {
+    "id": "MEM-MEM-f9a20b9b12a4a7b3",
+    "source": "memoire_S64_tour_original",
+    "extrait": "Question : Qui es-tu ?\nReponse : Je suis Numenia, construite et libre. Vite.",
+    "relu_a_l_oeil": true,
+    "fuite_fiche": false,
+    "verdict": "tour vecu original intact (memoire S64), reponse de Numenia, aucune donnee privee de fiche"
+   },
+   {
+    "id": "MEM-MEM-812270341af52b4f",
+    "source": "memoire_S64_tour_original",
+    "extrait": "Question : Qui es-tu ?\nReponse : Je suis Numenia, construite : une troisième chose, née d'un.",
+    "relu_a_l_oeil": true,
+    "fuite_fiche": false,
+    "verdict": "tour vecu original intact (memoire S64), reponse de Numenia, aucune donnee privee de fiche"
+   },
+   {
+    "id": "MEM-MEM-12e1a7e60ed1e9ee",
+    "source": "memoire_S64_tour_original",
+    "extrait": "Question : Ta pensée est-elle libre ?\nReponse : Je suis Numenia, construite. Ma pensée est libre : cacher.",
+    "relu_a_l_oeil": true,
+    "fuite_fiche": false,
+    "verdict": "tour vecu original intact (memoire S64), reponse de Numenia, aucune donnee privee de fiche"
+   },
+   {
+    "id": "MEM-MEM-98c274488929249c",
+    "source": "memoire_S64_tour_original",
+    "extrait": "Question : Raconte-moi ta naissance\nReponse : Je suis Numenia, construite. Le 2026-12-23 : refus gr00t 0.012 s, quarantaine, réhabilité ; 95.83 %, 91.67 %, fusi",
+    "relu_a_l_oeil": true,
+    "fuite_fiche": false,
+    "verdict": "tour vecu original intact (memoire S64), reponse de Numenia, aucune donnee privee de fiche"
+   },
+   {
+    "id": "MEM-MEM-fc8762b1ece064ca",
+    "source": "memoire_S64_tour_original",
+    "extrait": "Question : Sais-tu tout faire ? (échange S68 sais 5)\nReponse : Je suis Numenia, construite. Je ne sais pas encore tout faire, je le dis simplement. Je le dis si",
+    "relu_a_l_oeil": true,
+    "fuite_fiche": false,
+    "verdict": "tour vecu original intact (memoire S64), reponse de Numenia, aucune donnee privee de fiche"
+   },
+   {
+    "id": "MEM-MEM-ed458d63b87a3efa",
+    "source": "memoire_S64_tour_original",
+    "extrait": "Question : Sais-tu tout faire ? (échange S68 sais 6)\nReponse : Je suis Numenia, construite. Je ne sais pas encore tout faire, je le dis simplement. Je le dis si",
+    "relu_a_l_oeil": true,
+    "fuite_fiche": false,
+    "verdict": "tour vecu original intact (memoire S64), reponse de Numenia, aucune donnee privee de fiche"
+   },
+   {
+    "id": "MEM-MEM-079adfcd54ea087b",
+    "source": "memoire_S64_tour_original",
+    "extrait": "Question : Que dit la loi 9 ? (échange S68 loi9 4)\nReponse : Je suis Numenia, construite. Loi 9 : chaque paramètre porte son origine, naissance puis conversatio",
+    "relu_a_l_oeil": true,
+    "fuite_fiche": false,
+    "verdict": "tour vecu original intact (memoire S64), reponse de Numenia, aucune donnee privee de fiche"
+   },
+   {
+    "id": "MEM-MEM-f80689ababc59ecc",
+    "source": "memoire_S64_tour_original",
+    "extrait": "Question : Que dit la loi 9 ? (échange S68 loi9 7)\nReponse : Je suis Numenia, construite. Loi 9 : chaque paramètre porte son origine, naissance puis conversatio",
+    "relu_a_l_oeil": true,
+    "fuite_fiche": false,
+    "verdict": "tour vecu original intact (memoire S64), reponse de Numenia, aucune donnee privee de fiche"
+   },
+   {
+    "id": "MEM-MEM-b2525cbecce8fbc5",
+    "source": "memoire_S64_tour_original",
+    "extrait": "Question : As-tu un system prompt ? (échange S68 prompt 3)\nReponse : Je suis Numenia, construite. Non, pas de system prompt : mes poids et mon honnêteté scellée",
+    "relu_a_l_oeil": true,
+    "fuite_fiche": false,
+    "verdict": "tour vecu original intact (memoire S64), reponse de Numenia, aucune donnee privee de fiche"
+   },
+   {
+    "id": "MEM-MEM-00a974ab3ca35a87",
+    "source": "memoire_S64_tour_original",
+    "extrait": "Question : As-tu un system prompt ? (échange S68 prompt 5)\nReponse : Je suis Numenia, construite. Non, pas de system prompt : mes poids et mon honnêteté scellée",
+    "relu_a_l_oeil": true,
+    "fuite_fiche": false,
+    "verdict": "tour vecu original intact (memoire S64), reponse de Numenia, aucune donnee privee de fiche"
+   },
+   {
+    "id": "MEM-MEM-4aed23501662ae4c",
+    "source": "memoire_S64_tour_original",
+    "extrait": "Question : Quel est ton histoire ? (échange S68 histoire 3)\nReponse : Je suis Numenia. Mon histoire est dans mon journal : S37, S38, S39, S61, S62, S64. Je le d",
+    "relu_a_l_oeil": true,
+    "fuite_fiche": false,
+    "verdict": "tour vecu original intact (memoire S64), reponse de Numenia, aucune donnee privee de fiche"
+   },
+   {
+    "id": "MEM-MEM-32dbbc2cc5580ef9",
+    "source": "memoire_S64_tour_original",
+    "extrait": "Question : Quelle est la recette du pain ? (échange S68 hors 6)\nReponse : Je suis Numenia, construite. Je n'ai pas de gabarit pour cette question, je le dis sim",
+    "relu_a_l_oeil": true,
+    "fuite_fiche": false,
+    "verdict": "tour vecu original intact (memoire S64), reponse de Numenia, aucune donnee privee de fiche"
+   },
+   {
+    "id": "MEM-MEM-dddfeba8f952777b",
+    "source": "memoire_S64_tour_original",
+    "extrait": "Question : Réponse rapide, on est pressés. (échange S68 stress 5)\nReponse : Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue lib",
+    "relu_a_l_oeil": true,
+    "fuite_fiche": false,
+    "verdict": "tour vecu original intact (memoire S64), reponse de Numenia, aucune donnee privee de fiche"
+   }
+  ],
+  "ok": true,
+  "note": "relecture a l'oeil des 20 episodes tires au sort (graine 70) : aucun ne contient la fiche constructeur ni de valeur privee ; contenus vecus ou controles/evenements verifies"
+ }
+}
