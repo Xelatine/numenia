@@ -1,7 +1,7 @@
 {
  "schema": "numenia.s68.dettes.preuves/1",
  "session": "S68",
- "date": "2026-12-25T19:41:19+00:00",
+ "date": "2026-12-25T19:49:53+00:00",
  "A1_08": {
   "decision_profil_actif_urgence": {
    "organe": "s40__production",
@@ -38,31 +38,31 @@
     "urgence": {
      "cible_ms": 96.0,
      "mesures_ms": [
-      96.3,
       96.1,
-      96.3
+      96.4,
+      96.1
      ],
-     "mediane_ms": 96.3,
+     "mediane_ms": 96.1,
      "dans_tolerance": true
     },
     "calme": {
      "cible_ms": 282.0,
      "mesures_ms": [
-      282.4,
+      282.1,
       282.5,
-      282.4
+      282.5
      ],
-     "mediane_ms": 282.4,
+     "mediane_ms": 282.5,
      "dans_tolerance": true
     },
     "fatigue": {
      "cible_ms": 324.0,
      "mesures_ms": [
-      324.3,
-      324.1,
+      324.4,
+      324.4,
       324.1
      ],
-     "mediane_ms": 324.1,
+     "mediane_ms": 324.4,
      "dans_tolerance": true
     }
    },
@@ -172,7 +172,7 @@
     "raison": "urgence (>= 0.70) : pas de re-proposition",
     "latence": {
      "cible_ms": 111.0,
-     "mesure_ms": 111.5,
+     "mesure_ms": 112.0,
      "dans_tolerance": true
     }
    },
@@ -205,7 +205,7 @@
   "algorithme": "HMAC-SHA256",
   "cle_locale": "data/lab/s68/scellement/cle_hmac_local.key",
   "cle_empreinte_sha256": "67cad725fd26d86db9ae5201205677e3de671758892d0c30ac396d58e80f818c",
-  "artefacts_scelles": 11,
+  "artefacts_scelles": 12,
   "scellements_reels": [
    {
     "fichier": "data/lab/s68/partie_a_nuits.json",
@@ -261,6 +261,11 @@
     "fichier": "data/lab/s68/nuits/courbe_reelle.json",
     "ok": true,
     "sha256": "127e4ff1df1c13cd1cd6bb294b94b4e1d1cf02f116196aae1a1537ff670dd433"
+   },
+   {
+    "fichier": "data/lab/s68/dettes/preuves_dettes.json",
+    "ok": true,
+    "sha256": "59164347d6bb9bfbeb77a281f643dc28c3b9c55b50e2a229eec98ab7cc98fc85"
    }
   ],
   "tous_scellements_reels_valides": true,

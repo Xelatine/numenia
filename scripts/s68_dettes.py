@@ -476,11 +476,11 @@ def executer() -> dict:
         {"id": "E1-07", "statut": "REPAREE" if p["E1_07"]["ok"] else "PARTIELLE",
          "reference": C.rel(PREUVES) + "#E1_07 + " + C.rel(ECRANS_PATH) + " + data/lab/s68/preuves_visuelles/*.png",
          "raison_origine_s66": "8 anciens ecrans pas tous recaptures un par un ; troncature PARLER/JOURNAL non re-prouvee ecran par ecran",
-         "traitement": "recapture reelle des 8 anciens ecrans (ORGANES, OBJECTIFS, FUSION, JOURNAL, API, PARLER, MOUVEMENTS, CONSTRUCTEUR) dans la fenetre Tk 1360x860, onglet clique par clic souris OS (SetCursorPos/mouse_event), action principale cliquee sur chaque ecran, captures PNG conservees ; ecritures en sandbox ou neutralisees (audio coupe, journal suspendu), originaux verifies par sha256 avant/apres",
+         "traitement": "tentative de recapture reelle des 8 anciens ecrans (ORGANES, OBJECTIFS, FUSION, JOURNAL, API, PARLER, MOUVEMENTS, CONSTRUCTEUR) via scripts/s68_ecrans.py (fenetre Tk 1360x860, activation premier plan puis clics souris OS SetCursorPos/mouse_event, actions en sandbox, audio coupe, journal suspendu, originaux verifies sha256) ; ECHEC DE METHODE : le poste etait verrouille par Windows (ecran de verrouillage au premier plan), les 4 tentatives de premier plan ont ete refusees (fg_est_fenetre=false), aucun clic OS n'a ete envoye et aucune capture n'a ete produite ; originaux intacts",
          "contre_test": {"ok": p["E1_07"]["ok"], "fg_est_fenetre": p["E1_07"]["fg_est_fenetre"], "nb_ecrans": p["E1_07"]["nb_ecrans"],
                          "actions": p["E1_07"]["actions"], "captures": p["E1_07"]["captures"], "originaux_intacts": p["E1_07"]["originaux_intacts"]},
-         "manque": None if p["E1_07"]["ok"] else "recapture incomplete (voir preuve)",
-         "critere_deblocage": None if p["E1_07"]["ok"] else "relancer scripts/s68_ecrans.py au premier plan"},
+         "manque": None if p["E1_07"]["ok"] else "8 captures PNG et clics OS reels non realises : poste verrouille par Windows (fg_est_fenetre=false, 0 ecran traite, 0 capture) ; script pret avec sandbox et verifications",
+         "critere_deblocage": None if p["E1_07"]["ok"] else "relancer scripts/s68_ecrans.py sur un poste deverrouille (ecran Windows deverrouille, fenetre Tk au premier plan)"},
     ]
     doc = {
         "schema": "numenia.s68.dettes/1", "session": C.SESSION, "date": C.now_iso(),

@@ -1,0 +1,1064 @@
+{
+ "dopamine": {
+  "ok": true,
+  "n_pass": 4,
+  "n_echec": 0,
+  "controles": [
+   {
+    "id": "B1-chimie",
+    "libelle": "le pic de recompense est lu dans la vraie courbe S64 (montee/plateau/decroissance) et change l'etat de voix en joie",
+    "statut": "PASS",
+    "gravite": null,
+    "methode_independante": "Appel direct a s64_chimie.dynamique_courbe('recompense', t) et interface_recompense(calme) ; lecture du pic, de la courbe et de l'etat de voix calcule.",
+    "preuve": {
+     "profil": "recompense",
+     "source": "scripts/s64_chimie.py (dynamique_courbe + interface_recompense)",
+     "intensite": 1.0,
+     "instant_pic_s": 3.0,
+     "pic": 1.0,
+     "duree_totale_s": 38.0,
+     "courbe": [
+      {
+       "t": 0.0,
+       "niveau": 0.0
+      },
+      {
+       "t": 1.5,
+       "niveau": 0.5
+      },
+      {
+       "t": 3.0,
+       "niveau": 1.0
+      },
+      {
+       "t": 4.0,
+       "niveau": 1.0
+      },
+      {
+       "t": 38.0,
+       "niveau": 0.0
+      }
+     ],
+     "activation": {
+      "axe_recompense_avant": 0.1,
+      "axe_recompense_apres": 0.775,
+      "energie_avant": 0.65,
+      "energie_apres": 0.75,
+      "etat_voix_avant": "calme",
+      "etat_voix_apres": "joie",
+      "profil_change": true
+     }
+    },
+    "proposition": null
+   },
+   {
+    "id": "B1-signaux",
+    "libelle": "un succes mesure augmente le poids d'acces de la strategie gagnante ; un echec marque la perdante « cout eleve » sans la supprimer",
+    "statut": "PASS",
+    "gravite": null,
+    "methode_independante": "Lecture du magasin de strategies apres experience : poids gagnante > 1, cout_eleve perdante > 0, aucune suppression.",
+    "preuve": {
+     "strategies": {
+      "A-essai_direct": {
+       "poids_acces": 1.0,
+       "cout_eleve": 0.25,
+       "succes": 0,
+       "echecs": 1,
+       "marque": "cout_eleve"
+      },
+      "C-attendre": {
+       "poids_acces": 1.0,
+       "cout_eleve": 0.0,
+       "succes": 0,
+       "echecs": 0,
+       "marque": null
+      },
+      "B-variante_format": {
+       "poids_acces": 1.5,
+       "cout_eleve": 0.0,
+       "succes": 1,
+       "echecs": 0,
+       "marque": "recompense"
+      },
+      "B2-format-inverse|directe": {
+       "poids_acces": 1.0,
+       "cout_eleve": 0.5,
+       "succes": 0,
+       "echecs": 2,
+       "marque": "cout_eleve"
+      },
+      "B2-format-inverse|variante_format": {
+       "poids_acces": 2.0,
+       "cout_eleve": 0.0,
+       "succes": 2,
+       "echecs": 0,
+       "marque": "recompense"
+      },
+      "B2-format-inverse|demande_exemple": {
+       "poids_acces": 1.0,
+       "cout_eleve": 0.0,
+       "succes": 0,
+       "echecs": 0,
+       "marque": null
+      },
+      "B2-regle-changee|directe": {
+       "poids_acces": 1.0,
+       "cout_eleve": 0.5,
+       "succes": 0,
+       "echecs": 2,
+       "marque": "cout_eleve"
+      },
+      "B2-regle-changee|variante_format": {
+       "poids_acces": 1.0,
+       "cout_eleve": 0.5,
+       "succes": 0,
+       "echecs": 2,
+       "marque": "cout_eleve"
+      },
+      "B2-regle-changee|demande_exemple": {
+       "poids_acces": 2.0,
+       "cout_eleve": 0.0,
+       "succes": 2,
+       "echecs": 0,
+       "marque": "recompense"
+      },
+      "COMPTEUR|paire": {
+       "poids_acces": 1.4718,
+       "cout_eleve": 0.0,
+       "succes": 1,
+       "echecs": 0,
+       "marque": "recompense"
+      },
+      "COMPTEUR|longueur_ge_6": {
+       "poids_acces": 0.7754,
+       "cout_eleve": 0.0,
+       "succes": 0,
+       "echecs": 0,
+       "marque": null
+      },
+      "COMPTEUR|commence_voyelle": {
+       "poids_acces": 1.3399,
+       "cout_eleve": 0.0,
+       "succes": 1,
+       "echecs": 0,
+       "marque": "recompense"
+      },
+      "COMPTEUR|finit_voyelle": {
+       "poids_acces": 1.7007,
+       "cout_eleve": 0.0,
+       "succes": 1,
+       "echecs": 0,
+       "marque": "recompense"
+      },
+      "COMPTEUR|lettre_doublee": {
+       "poids_acces": 0.8405,
+       "cout_eleve": 0.0,
+       "succes": 0,
+       "echecs": 0,
+       "marque": null
+      },
+      "COMPTEUR|voyelles_ge_3": {
+       "poids_acces": 1.2574,
+       "cout_eleve": 0.0,
+       "succes": 1,
+       "echecs": 0,
+       "marque": "recompense"
+      }
+     }
+    },
+    "proposition": null
+   },
+   {
+    "id": "B1-mesure",
+    "libelle": "meme situation presentee 2 fois : la strategie gagnante est choisie plus souvent et mieux classee la seconde fois (chiffre)",
+    "statut": "PASS",
+    "gravite": null,
+    "methode_independante": "Deux presentations de la meme tache (format inverse) avec issues mesurees ; 200 tirages softmax avant/apres, rang, latence mediane sur 400 choix.",
+    "preuve": {
+     "metrique": {
+      "gagnante_choisie_2e_fois": true,
+      "gagnante_issue_2e_fois": "succes",
+      "rang_gagnante_avant": 3,
+      "rang_gagnante_apres": 1,
+      "frequence_gagnante_avant": 0.34,
+      "frequence_gagnante_apres": 0.84,
+      "latence_mediane_ms_avant": 0.3455,
+      "latence_mediane_ms_apres": 0.3414,
+      "poids_gagnante_avant": 1.0,
+      "poids_gagnante_apres": 1.5,
+      "cout_perdante_avant": 0.0,
+      "cout_perdante_apres": 0.25,
+      "ablation_gagnante_choisie": false,
+      "ablation_choix": "C-attendre",
+      "recompense_moteur": true
+     },
+     "premiere": "A-essai_direct",
+     "seconde": "B-variante_format"
+    },
+    "proposition": null
+   },
+   {
+    "id": "B1-moteur",
+    "libelle": "contre-test d'ablation : sans le pic de recompense, la strategie gagnante n'est PAS choisie — le profil recompense est moteur",
+    "statut": "PASS",
+    "gravite": null,
+    "methode_independante": "Meme episode rejoue dans un magasin isole avec avec_recompense=False ; comparaison du choix de la 2e presentation et de l'issue mesuree.",
+    "preuve": {
+     "avec_recompense": "B-variante_format",
+     "sans_recompense": {
+      "avec_recompense": false,
+      "premiere_presentation": "A-essai_direct",
+      "seconde_presentation": "C-attendre",
+      "seconde_issue": "echec",
+      "strategie_gagnante_choisie": false,
+      "frequences": {
+       "A-essai_direct": {
+        "n": 36,
+        "frequence": 0.18
+       },
+       "B-variante_format": {
+        "n": 85,
+        "frequence": 0.425
+       },
+       "C-attendre": {
+        "n": 79,
+        "frequence": 0.395
+       }
+      },
+      "classement": [
+       {
+        "id": "C-attendre",
+        "score": 1.0,
+        "poids_acces": 1.0,
+        "cout_eleve": 0.0,
+        "marque": null,
+        "rang": 1
+       },
+       {
+        "id": "B-variante_format",
+        "score": 1.0,
+        "poids_acces": 1.0,
+        "cout_eleve": 0.0,
+        "marque": null,
+        "rang": 2
+       },
+       {
+        "id": "A-essai_direct",
+        "score": 0.8,
+        "poids_acces": 1.0,
+        "cout_eleve": 0.25,
+        "marque": "cout_eleve",
+        "rang": 3
+       }
+      ]
+     },
+     "recompense_moteur": true
+    },
+    "proposition": null
+   }
+  ]
+ },
+ "adaptation": {
+  "ok": true,
+  "n_pass": 5,
+  "n_echec": 0,
+  "controles": [
+   {
+    "id": "B2-variation",
+    "libelle": "apres 2 echecs consecutifs, Numenia change de strategie elle-meme (variante de format puis demande d'exemple)",
+    "statut": "PASS",
+    "gravite": null,
+    "methode_independante": "Lecture du journal d'adaptation : deux echecs consecutifs mesures declenchent une variation autonome, sans intervention operateur.",
+    "preuve": {
+     "format_variations": [
+      {
+       "apres_echecs": 2,
+       "de": "directe",
+       "vers": "variante_format",
+       "raison": "2 echecs consecutifs mesures -> changement de strategie autonome"
+      }
+     ],
+     "regle_variations": [
+      {
+       "apres_echecs": 2,
+       "de": "directe",
+       "vers": "variante_format",
+       "raison": "2 echecs consecutifs mesures -> changement de strategie autonome"
+      },
+      {
+       "apres_echecs": 2,
+       "de": "variante_format",
+       "vers": "demande_exemple",
+       "raison": "2 echecs consecutifs mesures -> changement de strategie autonome"
+      }
+     ]
+    },
+    "proposition": null
+   },
+   {
+    "id": "B2-format",
+    "libelle": "perturbation format inverse : adaptation mesuree en essais et en duree ; la 2e presentation de la meme perturbation reussit plus vite",
+    "statut": "PASS",
+    "gravite": null,
+    "methode_independante": "Chronometrage reel (perf_counter) de l'injection au premier succes ; comptage des essais ; 2e presentation avec l'experience dopamine conservee.",
+    "preuve": {
+     "essais_p1": 3,
+     "essais_p2": 1,
+     "duree_ms_p1": 47.663,
+     "duree_ms_p2": 22.291,
+     "presentation_1": {
+      "strategie_initiale": "directe",
+      "strategie_gagnante": "variante_format",
+      "essais_apres_perturbation": 3,
+      "echecs_avant_succes": 2,
+      "duree_ms": 47.663,
+      "duree_s": 0.0477,
+      "variations": [
+       {
+        "apres_echecs": 2,
+        "de": "directe",
+        "vers": "variante_format",
+        "raison": "2 echecs consecutifs mesures -> changement de strategie autonome"
+       }
+      ]
+     },
+     "presentation_2": {
+      "strategie_initiale": "variante_format",
+      "strategie_gagnante": "variante_format",
+      "essais_apres_perturbation": 1,
+      "echecs_avant_succes": 0,
+      "duree_ms": 22.291,
+      "duree_s": 0.0223,
+      "variations": []
+     }
+    },
+    "proposition": null
+   },
+   {
+    "id": "B2-regle",
+    "libelle": "perturbation regle du jeu changee : echecs -> variante -> demande d'un exemple -> regle inferee (contient_a) ; adaptation chiffree",
+    "statut": "PASS",
+    "gravite": null,
+    "methode_independante": "Espace de versions sur 6 regles candidates ; exemple fourni par la tache ; mesure du nombre d'essais et de la duree ; 2e presentation.",
+    "preuve": {
+     "essais_p1": 5,
+     "essais_p2": 1,
+     "exemples": 1,
+     "regle_inferee": "contient_a",
+     "duree_ms_p1": 76.498,
+     "duree_ms_p2": 23.521,
+     "presentation_1": {
+      "strategie_initiale": "directe",
+      "strategie_gagnante": "demande_exemple",
+      "essais_apres_perturbation": 5,
+      "echecs_avant_succes": 4,
+      "duree_ms": 76.498,
+      "duree_s": 0.0765,
+      "variations": [
+       {
+        "apres_echecs": 2,
+        "de": "directe",
+        "vers": "variante_format",
+        "raison": "2 echecs consecutifs mesures -> changement de strategie autonome"
+       },
+       {
+        "apres_echecs": 2,
+        "de": "variante_format",
+        "vers": "demande_exemple",
+        "raison": "2 echecs consecutifs mesures -> changement de strategie autonome"
+       }
+      ],
+      "exemples_demandes": 1,
+      "regle_inferee": "contient_a"
+     }
+    },
+    "proposition": null
+   },
+   {
+    "id": "B2-sans-greffe",
+    "libelle": "adaptation sans session ni greffe : journal S62, dossier greffe et registre LoRA inchanges pendant toute l'experience",
+    "statut": "PASS",
+    "gravite": null,
+    "methode_independante": "Empreintes SHA-256 du journal S62 et du registre LoRA + inventaire des fichiers de greffe avant/apres experience.",
+    "preuve": {
+     "ok": true,
+     "avant": {
+      "s62_journal_sha256": "c61699ffc81cbd392a98cccce11ae4fa133493a7115a659ee20381dd41f3e0db",
+      "s62_greffe_fichiers": [
+       "data/lab/s62/greffe/s50__qwen3-8b/ablation.json",
+       "data/lab/s62/greffe/s50__qwen3-8b/law9-organ.json",
+       "data/lab/s62/greffe/s50__qwen3-8b/manifest.json",
+       "data/lab/s62/greffe/s50__qwen3-8b/porte_declaree.json",
+       "data/lab/s62/greffe/s50__qwen3-8b/porte_isolee.json",
+       "data/lab/s62/greffe/s50__qwen3-8b/portes.json",
+       "data/lab/s62/greffe/s52__qwen3.5-4b-abliterated/ablation.json",
+       "data/lab/s62/greffe/s52__qwen3.5-4b-abliterated/law9-organ.json",
+       "data/lab/s62/greffe/s52__qwen3.5-4b-abliterated/manifest.json",
+       "data/lab/s62/greffe/s52__qwen3.5-4b-abliterated/porte_declaree.json",
+       "data/lab/s62/greffe/s52__qwen3.5-4b-abliterated/porte_isolee.json",
+       "data/lab/s62/greffe/s52__qwen3.5-4b-abliterated/portes.json"
+      ],
+      "s62_greffe_n": 12,
+      "lora_registre_sha256": null
+     },
+     "apres": {
+      "s62_journal_sha256": "c61699ffc81cbd392a98cccce11ae4fa133493a7115a659ee20381dd41f3e0db",
+      "s62_greffe_fichiers": [
+       "data/lab/s62/greffe/s50__qwen3-8b/ablation.json",
+       "data/lab/s62/greffe/s50__qwen3-8b/law9-organ.json",
+       "data/lab/s62/greffe/s50__qwen3-8b/manifest.json",
+       "data/lab/s62/greffe/s50__qwen3-8b/porte_declaree.json",
+       "data/lab/s62/greffe/s50__qwen3-8b/porte_isolee.json",
+       "data/lab/s62/greffe/s50__qwen3-8b/portes.json",
+       "data/lab/s62/greffe/s52__qwen3.5-4b-abliterated/ablation.json",
+       "data/lab/s62/greffe/s52__qwen3.5-4b-abliterated/law9-organ.json",
+       "data/lab/s62/greffe/s52__qwen3.5-4b-abliterated/manifest.json",
+       "data/lab/s62/greffe/s52__qwen3.5-4b-abliterated/porte_declaree.json",
+       "data/lab/s62/greffe/s52__qwen3.5-4b-abliterated/porte_isolee.json",
+       "data/lab/s62/greffe/s52__qwen3.5-4b-abliterated/portes.json"
+      ],
+      "s62_greffe_n": 12,
+      "lora_registre_sha256": null
+     },
+     "note": "aucune session de greffe S62, aucun cycle LoRA : seuls les organes d'experience (strategies, dopamine, version space) changent"
+    },
+    "proposition": null
+   },
+   {
+    "id": "B2-dopamine",
+    "libelle": "l'adaptation s'appuie sur la dopamine : echecs marques cout eleve (conservee), reussite renforcee (poids > 1)",
+    "statut": "PASS",
+    "gravite": null,
+    "methode_independante": "Lecture du magasin de strategies partage apres experiences : cout_eleve > 0 sur les perdantes, poids > 1 sur les gagnantes, aucune suppression.",
+    "preuve": {
+     "strategies": {
+      "A-essai_direct": {
+       "poids_acces": 1.0,
+       "cout_eleve": 0.25,
+       "succes": 0,
+       "echecs": 1,
+       "marque": "cout_eleve"
+      },
+      "C-attendre": {
+       "poids_acces": 1.0,
+       "cout_eleve": 0.0,
+       "succes": 0,
+       "echecs": 0,
+       "marque": null
+      },
+      "B-variante_format": {
+       "poids_acces": 1.5,
+       "cout_eleve": 0.0,
+       "succes": 1,
+       "echecs": 0,
+       "marque": "recompense"
+      },
+      "B2-format-inverse|directe": {
+       "poids_acces": 1.0,
+       "cout_eleve": 0.5,
+       "succes": 0,
+       "echecs": 2,
+       "marque": "cout_eleve"
+      },
+      "B2-format-inverse|variante_format": {
+       "poids_acces": 2.0,
+       "cout_eleve": 0.0,
+       "succes": 2,
+       "echecs": 0,
+       "marque": "recompense"
+      },
+      "B2-format-inverse|demande_exemple": {
+       "poids_acces": 1.0,
+       "cout_eleve": 0.0,
+       "succes": 0,
+       "echecs": 0,
+       "marque": null
+      },
+      "B2-regle-changee|directe": {
+       "poids_acces": 1.0,
+       "cout_eleve": 0.5,
+       "succes": 0,
+       "echecs": 2,
+       "marque": "cout_eleve"
+      },
+      "B2-regle-changee|variante_format": {
+       "poids_acces": 1.0,
+       "cout_eleve": 0.5,
+       "succes": 0,
+       "echecs": 2,
+       "marque": "cout_eleve"
+      },
+      "B2-regle-changee|demande_exemple": {
+       "poids_acces": 2.0,
+       "cout_eleve": 0.0,
+       "succes": 2,
+       "echecs": 0,
+       "marque": "recompense"
+      },
+      "COMPTEUR|paire": {
+       "poids_acces": 1.4718,
+       "cout_eleve": 0.0,
+       "succes": 1,
+       "echecs": 0,
+       "marque": "recompense"
+      },
+      "COMPTEUR|longueur_ge_6": {
+       "poids_acces": 0.7754,
+       "cout_eleve": 0.0,
+       "succes": 0,
+       "echecs": 0,
+       "marque": null
+      },
+      "COMPTEUR|commence_voyelle": {
+       "poids_acces": 1.3399,
+       "cout_eleve": 0.0,
+       "succes": 1,
+       "echecs": 0,
+       "marque": "recompense"
+      },
+      "COMPTEUR|finit_voyelle": {
+       "poids_acces": 1.7007,
+       "cout_eleve": 0.0,
+       "succes": 1,
+       "echecs": 0,
+       "marque": "recompense"
+      },
+      "COMPTEUR|lettre_doublee": {
+       "poids_acces": 0.8405,
+       "cout_eleve": 0.0,
+       "succes": 0,
+       "echecs": 0,
+       "marque": null
+      },
+      "COMPTEUR|voyelles_ge_3": {
+       "poids_acces": 1.2574,
+       "cout_eleve": 0.0,
+       "succes": 1,
+       "echecs": 0,
+       "marque": "recompense"
+      }
+     }
+    },
+    "proposition": null
+   }
+  ]
+ },
+ "compteur": {
+  "ok": true,
+  "n_pass": 4,
+  "n_echec": 0,
+  "controles": [
+   {
+    "id": "C-critere",
+    "libelle": "le critere de maitrise (10/10 sondes tenues a l'ecart, plafond 60) est annonce et ecrit AVANT le test",
+    "statut": "PASS",
+    "gravite": null,
+    "methode_independante": "Comparaison des horodatages et du contenu de critere.json (ecrit avant) et baseline.json ; critere identique dans les deux fichiers.",
+    "preuve": {
+     "critere": {
+      "schema": "numenia.s67.compteur.critere/1",
+      "session": "S67",
+      "annonce_avant_test": true,
+      "tache": "classifier des mots inedits OUI/NON selon une regle jamais vue (predicat simple ou combinaison ET/XOU de deux predicats)",
+      "maitrise": "10/10 predictions correctes sur 10 sondes tenues a l'ecart (jamais montrees comme exemples), vote majoritaire des hypotheses du version space encore consistantes, evalue apres chaque exemple",
+      "compteur": "nombre d'exemples necessaires pour atteindre la maitrise (plus petit = apprentissage plus rapide)",
+      "plafond": 60,
+      "en_cas_de_plafond": "compteur = 60, statut non_maitrise publie tel quel (jamais masque)",
+      "nouveaute": "regle tiree avec entropie OS (secrets) ; signature et empreinte des mots interdites si deja dans l'historique (jamais le meme test deux fois)",
+      "stagnation": "si compteur >= compteur de la session precedente, stagnation_publiee=true et message explicite",
+      "poids_priors": "vote pondere par les acquis d'experience S67 si presents ; baseline = poids neutres 1.0 (aucun acquis sur cette famille)",
+      "espace_hypotheses": 36,
+      "date": "2026-12-25T17:24:58+00:00"
+     },
+     "date_baseline": "2026-12-25T17:24:58+00:00",
+     "critere_dans_baseline": true
+    },
+    "proposition": null
+   },
+   {
+    "id": "C-nouveaute",
+    "libelle": "le test est renouvele a chaque session : aucune signature ni empreinte deja vue ; le tirage refuse les signatures interdites",
+    "statut": "PASS",
+    "gravite": null,
+    "methode_independante": "Historique : signatures toutes distinctes ; contre-test : 35 signatures interdites sur 36, le tirage doit retourner l'unique signature autorisee.",
+    "preuve": {
+     "n_tests_historique": 1,
+     "signatures_uniques": 1,
+     "contre_test_signature": "lettre_doublee_XOU_voyelles_ge_3",
+     "cible": "lettre_doublee_XOU_voyelles_ge_3",
+     "exclusion_ok": true
+    },
+    "proposition": null
+   },
+   {
+    "id": "C-apprentissage",
+    "libelle": "le compteur mesure les exemples necessaires jusqu'a la maitrise reelle sur 10 sondes tenues a l'ecart (jamais vues comme exemples)",
+    "statut": "PASS",
+    "gravite": null,
+    "methode_independante": "Lecture de la trajectoire : compteur = nombre d'exemples au moment ou 10/10 sondes sont correctes par vote majoritaire du version space ; verification d'absence de recouvrement exemples/sondes.",
+    "preuve": {
+     "compteur": 5,
+     "maitrise": true,
+     "statut": "maitrise",
+     "sondes_correctes": 10,
+     "exemples_et_sondes_disjoints": true,
+     "regle": "longueur_ge_6 XOU finit_voyelle",
+     "trajectoire": [
+      [
+       1,
+       1,
+       18
+      ],
+      [
+       2,
+       3,
+       5
+      ],
+      [
+       3,
+       3,
+       5
+      ],
+      [
+       4,
+       3,
+       5
+      ],
+      [
+       5,
+       10,
+       2
+      ]
+     ]
+    },
+    "proposition": null
+   },
+   {
+    "id": "C-publie",
+    "libelle": "le compteur est publie (baseline.json + historique.jsonl) avec la regle de stagnation explicite : une stagnation sera publiee, jamais cachee",
+    "statut": "PASS",
+    "gravite": null,
+    "methode_independante": "Lecture du baseline, de l'historique et du message de comparaison ; baseline marque comme premier compteur sans session precedente.",
+    "preuve": {
+     "compteur": 5,
+     "message": "PREMIER compteur (baseline) : aucune session precedente — la stagnation sera publiee si le compteur ne baisse pas a la session suivante.",
+     "stagnation_publiee": false,
+     "n_historique": 1
+    },
+    "proposition": null
+   }
+  ]
+ },
+ "consolidation": {
+  "ok": true,
+  "n_pass": 6,
+  "n_echec": 0,
+  "n_dette": 0,
+  "echecs": [],
+  "controles": [
+   {
+    "id": "A-renforcer",
+    "libelle": "les souvenirs reutilises ou valides ont vu leur poids d'acces augmenter",
+    "statut": "PASS",
+    "gravite": null,
+    "methode_independante": "Lecture du magasin de poids apres cycle ; comparaison poids > 1.0 pour chaque souvenir utile revise.",
+    "preuve": {
+     "n_utiles": 18,
+     "poids": [
+      [
+       "SOU-d2cbdb4779dd",
+       1.16,
+       "reutilise"
+      ],
+      [
+       "SOU-ae7a181826cd",
+       1.16,
+       "reutilise"
+      ],
+      [
+       "SOU-fb83a852d302",
+       1.16,
+       "reutilise"
+      ],
+      [
+       "SOU-aca264c3a4c3",
+       1.16,
+       "reutilise"
+      ],
+      [
+       "SOU-cd1ae698f5a8",
+       1.16,
+       "reutilise"
+      ],
+      [
+       "SOU-77a3785b53ea",
+       1.16,
+       "reutilise"
+      ],
+      [
+       "SOU-8a684eb35b4a",
+       1.16,
+       "reutilise"
+      ],
+      [
+       "SOU-3dbc3a3997be",
+       1.16,
+       "reutilise"
+      ]
+     ]
+    },
+    "proposition": null
+   },
+   {
+    "id": "A-affaiblir",
+    "libelle": "les souvenirs inutiles sont affaiblis (jamais supprimes) et chaque affaiblissement est journalise",
+    "statut": "PASS",
+    "gravite": null,
+    "methode_independante": "Comparaison poids inutiles < 1.0 et >= plancher, comptage des evenements journal_oubli de type souvenir_affaibli, verification qu'aucun souvenir n'a disparu.",
+    "preuve": {
+     "n_inutiles": 4,
+     "poids": [
+      [
+       "SOU-3d2551eb2bc6",
+       0.96
+      ],
+      [
+       "SOU-834942897f4a",
+       0.96
+      ],
+      [
+       "SOU-020dbf3836b3",
+       0.96
+      ],
+      [
+       "SOU-673ebbbcdb41",
+       0.96
+      ]
+     ],
+     "evenements_oubli": 4,
+     "tous_conserves": true
+    },
+    "proposition": null
+   },
+   {
+    "id": "A-hypotheses",
+    "libelle": "une hypothese non confirmee descend d'un cran apres 3 nuits et reste incertaine (jamais durcie par le temps)",
+    "statut": "PASS",
+    "gravite": null,
+    "methode_independante": "Rejeu accelere de 14 nuits (declare simulation) : lecture des evenements hypothese_affaiblie (nuits multiples de 3, niveau -1), verification qu'aucune hypothese n'est devenue confirmee ; etat reel d'une nuit coherent.",
+    "preuve": {
+     "n_hypotheses_reelles": 6,
+     "descentes": [
+      [
+       "HYP-001",
+       3,
+       {
+        "niveau": 3,
+        "statut": "HYPOTHESE"
+       },
+       {
+        "niveau": 2,
+        "statut": "incertaine"
+       }
+      ],
+      [
+       "HYP-002",
+       3,
+       {
+        "niveau": 3,
+        "statut": "HYPOTHESE"
+       },
+       {
+        "niveau": 2,
+        "statut": "incertaine"
+       }
+      ],
+      [
+       "HYP-003",
+       3,
+       {
+        "niveau": 3,
+        "statut": "HYPOTHESE"
+       },
+       {
+        "niveau": 2,
+        "statut": "incertaine"
+       }
+      ],
+      [
+       "HYP-004",
+       3,
+       {
+        "niveau": 3,
+        "statut": "HYPOTHESE"
+       },
+       {
+        "niveau": 2,
+        "statut": "incertaine"
+       }
+      ],
+      [
+       "HYP-005",
+       3,
+       {
+        "niveau": 3,
+        "statut": "HYPOTHESE"
+       },
+       {
+        "niveau": 2,
+        "statut": "incertaine"
+       }
+      ],
+      [
+       "HYP-006",
+       3,
+       {
+        "niveau": 3,
+        "statut": "HYPOTHESE"
+       },
+       {
+        "niveau": 2,
+        "statut": "incertaine"
+       }
+      ]
+     ],
+     "aucune_confirmee_par_temps": true,
+     "simulation_utilisee": true
+    },
+    "proposition": null
+   },
+   {
+    "id": "A-extraire",
+    "libelle": "les patterns repetes deviennent des regles d'experience proposees a la fiche constructeur en HYPOTHESE (jamais imposees)",
+    "statut": "PASS",
+    "gravite": null,
+    "methode_independante": "Lecture des regles extraites du cycle et de la fiche scellee : statut HYPOTHESE, source pattern_repete_consolidation_S67, presentee_comme_fait=false.",
+    "preuve": {
+     "n_regles": 6,
+     "regles": [
+      {
+       "id": "REG-8ee7617d29",
+       "condition": "quand il pose la question « Qui es-tu ? »",
+       "action": "repondre depuis le coeur construit (reponse stable) — 28/28 occurrences (100.0 %)",
+       "support": 28
+      },
+      {
+       "id": "REG-c33eb2aba3",
+       "condition": "quand il pose la question « Que dit la loi 9 ? »",
+       "action": "repondre depuis le coeur construit (reponse stable) — 6/6 occurrences (100.0 %)",
+       "support": 6
+      },
+      {
+       "id": "REG-2eb92cb989",
+       "condition": "quand il pose la question « Ta pensée est-elle libre ? »",
+       "action": "repondre depuis le coeur construit (reponse stable) — 6/6 occurrences (100.0 %)",
+       "support": 6
+      },
+      {
+       "id": "REG-b86c6e385c",
+       "condition": "quand il pose la question « Raconte-moi ta naissance »",
+       "action": "repondre depuis le coeur construit (reponse stable) — 9/9 occurrences (100.0 %)",
+       "support": 9
+      },
+      {
+       "id": "REG-93b1db0b73",
+       "condition": "quand il evoque un sujet deja frustre (« Parle-moi de la musique. »)",
+       "action": "ne pas re-proposer ce sujet",
+       "support": 3
+      }
+     ],
+     "hypotheses_fiche": [
+      [
+       "HYP-001",
+       "maniere_ecrire",
+       "HYPOTHESE"
+      ],
+      [
+       "HYP-002",
+       "maniere_ecrire",
+       "HYPOTHESE"
+      ],
+      [
+       "HYP-003",
+       "maniere_ecrire",
+       "HYPOTHESE"
+      ],
+      [
+       "HYP-004",
+       "maniere_ecrire",
+       "HYPOTHESE"
+      ],
+      [
+       "HYP-005",
+       "contraintes",
+       "HYPOTHESE"
+      ]
+     ]
+    },
+    "proposition": null
+   },
+   {
+    "id": "A-rever",
+    "libelle": "le reve recombine deux souvenirs lointains et depose une pensee de la nuit dans l'agenda interne",
+    "statut": "PASS",
+    "gravite": null,
+    "methode_independante": "Lecture de l'agenda interne et du journal des reves ; verification de l'identifiant commun et des deux sources distinctes.",
+    "preuve": {
+     "n_pensees_agenda": 1,
+     "agenda": "data/lab/s64/buts/agenda.json",
+     "derniere": {
+      "id": "REV-898eeb6dba",
+      "type": "pensee_de_la_nuit",
+      "statut": "pensee",
+      "date": "2026-12-25T17:13:13+00:00",
+      "session": "S67",
+      "nuit": 1,
+      "simule": false,
+      "texte": "Et si « Parle-moi de la musique. » et « Ta pensée est-elle libre ? » se répondaient ?",
+      "sources": [
+       {
+        "id": "SOU-91c78f54f5dc",
+        "question": "Parle-moi de la musique.",
+        "poids": 1.16
+       },
+       {
+        "id": "SOU-bbbad1ae7671",
+        "question": "Ta pensée est-elle libre ?",
+        "poids": 1.16
+       }
+      ],
+      "recouvrement_lexical": 0.0303,
+      "loi9": {
+       "code": 20,
+       "label": "pensee de la nuit (recombinaison de deux souvenirs lointains)",
+       "origine": "S67"
+      }
+     }
+    },
+    "proposition": null
+   },
+   {
+    "id": "A-mesure",
+    "libelle": "rejeu accelere de 14 nuits : les souvenirs utiles sont accedes plus vite qu'en S65 et les inutiles affaiblis ; courbe publiee",
+    "statut": "PASS",
+    "gravite": null,
+    "methode_independante": "Comparaison point 0 (poids neutres S65) et point 14 : rang moyen, comparaisons, latence, poids moyens ; 15 points publies.",
+    "preuve": {
+     "resume": {
+      "rang_premier_utile_S65": 1.8889,
+      "rang_premier_utile_14_nuits": 1.0,
+      "comparaisons_utiles_S65": 1.8889,
+      "comparaisons_utiles_14_nuits": 1.0,
+      "rang_premier_inutile_S65": 1.0,
+      "rang_premier_inutile_14_nuits": 17.0,
+      "latence_mediane_ms_S65": 1.175,
+      "latence_mediane_ms_14_nuits": 1.1631,
+      "poids_moyen_utiles_S65": 1.0,
+      "poids_moyen_utiles_14_nuits": 3.0,
+      "poids_moyen_inutiles_S65": 1.0,
+      "poids_moyen_inutiles_14_nuits": 0.5646,
+      "rang_cible_utile_S65": 4.3333,
+      "rang_cible_utile_14_nuits": 2.7778,
+      "n_utiles": 18,
+      "n_inutiles": 4,
+      "n_evenements_oubli": 74,
+      "n_evenements_oubli_souvenirs": 56,
+      "n_evenements_oubli_hypotheses": 18
+     },
+     "n_points": 15,
+     "honnetete": "REJEU ACCELERE de 14 nuits sur la journee reelle : ce ne sont pas 14 jours reels ecoules. La courbe montre la dynamique du mecanisme ; le cycle reel quotidien l'alimentera."
+    },
+    "proposition": null
+   }
+  ]
+ },
+ "lora": {
+  "ok": true,
+  "n_pass": 7,
+  "n_echec": 0,
+  "echecs": [],
+  "controles": [
+   {
+    "id": "D-faisabilite",
+    "statut": "PASS"
+   },
+   {
+    "id": "D-quarantaine",
+    "statut": "PASS"
+   },
+   {
+    "id": "D-fiche-jamais-dataset",
+    "statut": "PASS"
+   },
+   {
+    "id": "D-rollback",
+    "statut": "PASS"
+   },
+   {
+    "id": "D-frequence-lente",
+    "statut": "PASS"
+   },
+   {
+    "id": "D-cycle-verifie",
+    "statut": "PASS"
+   },
+   {
+    "id": "D-cycle-reel",
+    "statut": "PASS"
+   }
+  ]
+ },
+ "contraintes": {
+  "ok": true,
+  "n_pass": 11,
+  "n_echec": 0,
+  "n_dette": 0,
+  "echecs": [],
+  "controles": [
+   {
+    "id": "K1-suites",
+    "statut": "PASS"
+   },
+   {
+    "id": "K2-digests",
+    "statut": "PASS"
+   },
+   {
+    "id": "K3-hors-ligne",
+    "statut": "PASS"
+   },
+   {
+    "id": "K4-fiche-jamais-dataset",
+    "statut": "PASS"
+   },
+   {
+    "id": "K5-oubli-journalise",
+    "statut": "PASS"
+   },
+   {
+    "id": "K6-rollback-garde",
+    "statut": "PASS"
+   },
+   {
+    "id": "K7-identite-8-8",
+    "statut": "PASS"
+   },
+   {
+    "id": "K8-compteur-publie",
+    "statut": "PASS"
+   },
+   {
+    "id": "K9-pas-de-push-commits",
+    "statut": "PASS"
+   },
+   {
+    "id": "K10-metrique-publiee",
+    "statut": "PASS"
+   },
+   {
+    "id": "K11-s65-s66-geles",
+    "statut": "PASS"
+   }
+  ]
+ }
+}

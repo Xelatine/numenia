@@ -1,7 +1,7 @@
 {
  "schema": "numenia.s68.dettes/1",
  "session": "S68",
- "date": "2026-12-25T19:41:27+00:00",
+ "date": "2026-12-25T19:50:01+00:00",
  "source_dettes": "data/lab/s66/partie_6_dettes.json (S65/S66) ; suivi S67",
  "statuts_admis": [
   "REPAREE",
@@ -51,31 +51,31 @@
      "urgence": {
       "cible_ms": 96.0,
       "mesures_ms": [
-       96.3,
        96.1,
-       96.3
+       96.4,
+       96.1
       ],
-      "mediane_ms": 96.3,
+      "mediane_ms": 96.1,
       "dans_tolerance": true
      },
      "calme": {
       "cible_ms": 282.0,
       "mesures_ms": [
-       282.4,
+       282.1,
        282.5,
-       282.4
+       282.5
       ],
-      "mediane_ms": 282.4,
+      "mediane_ms": 282.5,
       "dans_tolerance": true
      },
      "fatigue": {
       "cible_ms": 324.0,
       "mesures_ms": [
-       324.3,
-       324.1,
+       324.4,
+       324.4,
        324.1
       ],
-      "mediane_ms": 324.1,
+      "mediane_ms": 324.4,
       "dans_tolerance": true
      }
     },
@@ -86,7 +86,7 @@
      "raison": "urgence (>= 0.70) : pas de re-proposition",
      "latence": {
       "cible_ms": 111.0,
-      "mesure_ms": 111.5,
+      "mesure_ms": 112.0,
       "dans_tolerance": true
      }
     }
@@ -102,7 +102,7 @@
    "traitement": "HMAC-SHA256 local en sidecar S68 sur les artefacts de session (cle locale de laboratoire, empreinte publiee) ; controle de tous les scellements reels ; contre-test d'alteration detectee et de mauvaise cle refusee",
    "contre_test": {
     "ok": true,
-    "artefacts_scelles": 11,
+    "artefacts_scelles": 12,
     "contre_test": {
      "original_valide": true,
      "alteration_detectee": true,
@@ -235,7 +235,7 @@
    "statut": "PARTIELLE",
    "reference": "data/lab/s68/dettes/preuves_dettes.json#E1_07 + data/lab/s68/preuves_visuelles/recapture_8_ecrans.json + data/lab/s68/preuves_visuelles/*.png",
    "raison_origine_s66": "8 anciens ecrans pas tous recaptures un par un ; troncature PARLER/JOURNAL non re-prouvee ecran par ecran",
-   "traitement": "recapture reelle des 8 anciens ecrans (ORGANES, OBJECTIFS, FUSION, JOURNAL, API, PARLER, MOUVEMENTS, CONSTRUCTEUR) dans la fenetre Tk 1360x860, onglet clique par clic souris OS (SetCursorPos/mouse_event), action principale cliquee sur chaque ecran, captures PNG conservees ; ecritures en sandbox ou neutralisees (audio coupe, journal suspendu), originaux verifies par sha256 avant/apres",
+   "traitement": "tentative de recapture reelle des 8 anciens ecrans (ORGANES, OBJECTIFS, FUSION, JOURNAL, API, PARLER, MOUVEMENTS, CONSTRUCTEUR) via scripts/s68_ecrans.py (fenetre Tk 1360x860, activation premier plan puis clics souris OS SetCursorPos/mouse_event, actions en sandbox, audio coupe, journal suspendu, originaux verifies sha256) ; ECHEC DE METHODE : le poste etait verrouille par Windows (ecran de verrouillage au premier plan), les 4 tentatives de premier plan ont ete refusees (fg_est_fenetre=false), aucun clic OS n'a ete envoye et aucune capture n'a ete produite ; originaux intacts",
    "contre_test": {
     "ok": false,
     "fg_est_fenetre": false,
@@ -244,8 +244,8 @@
     "captures": [],
     "originaux_intacts": true
    },
-   "manque": "recapture incomplete (voir preuve)",
-   "critere_deblocage": "relancer scripts/s68_ecrans.py au premier plan"
+   "manque": "8 captures PNG et clics OS reels non realises : poste verrouille par Windows (fg_est_fenetre=false, 0 ecran traite, 0 capture) ; script pret avec sandbox et verifications",
+   "critere_deblocage": "relancer scripts/s68_ecrans.py sur un poste deverrouille (ecran Windows deverrouille, fenetre Tk au premier plan)"
   }
  ],
  "compte": {
