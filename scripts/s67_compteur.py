@@ -60,14 +60,21 @@ CRITERE = {
 
 
 def _gen_word(rng: random.Random) -> str:
+    # 35 % des mots commencent par une voyelle (sinon le predicat commence_voyelle serait toujours faux).
     n = rng.randint(3, 9)
-    s = ""
-    while len(s) < n:
-        s += rng.choice("bcdfghjklmnprstvwxz") + rng.choice(V)
+    consonnes = "bcdfghjklmnprstvwxz"
+    chars: list[str] = []
     if rng.random() < 0.35:
-        i = rng.randrange(len(s))
+        chars.append(rng.choice(V))
+    while len(chars) < n:
+        chars.append(rng.choice(consonnes))
+        if len(chars) < n:
+            chars.append(rng.choice(V))
+    s = "".join(chars)
+    if rng.random() < 0.25:
+        i = rng.randrange(1, len(s))
         s = s[:i] + s[i] + s[i:]
-    return s[: max(3, n + 1)] if len(s) > n else s
+    return s[:max(3, n)]
 
 
 def _predicats() -> dict:
@@ -281,6 +288,51 @@ def lancer_baseline(graine: int | None = None) -> dict:
     return baseline
 
 
+def lancer_session(graine: int | None = None) -> dict:
+    """Session suivante (ou baseline si historique vide) : critere reecrit avant, test inedit, stagnation publiee."""
+    hist = _lire_historique()
+    if not hist:
+        return lancer_baseline(graine=graine)
+    DIR.mkdir(parents=True, exist_ok=True)
+    critere = {**CRITERE, "date": C.now_iso()}
+    C.write_json(CRITERE_PATH, critere)
+    signatures = {h.get("regle_signature") for h in hist}
+    empreintes = {h.get("empreinte_test") for h in hist}
+    rng = random.Random(graine) if graine is not None else random.Random(secrets.randbits(64))
+    test = generer_test(rng=rng, signatures_interdites=signatures, empreintes_interdites=empreintes)
+    test_id = "CPT-" + C.now_iso().replace("-", "").replace(":", "").replace("+0000", "")[:15] + "-" + test["regle"]["signature"][:8]
+    id_unique, k = test_id, 1
+    while any(h.get("test_id") == id_unique for h in hist):
+        k += 1
+        id_unique = f"{test_id}-{k}"
+    res = executer_test(test)
+    comp = _comparer(res["compteur"], hist)
+    session = {
+        "schema": SCHEMA, "session": C.SESSION, "date": C.now_iso(), "test_id": id_unique,
+        "baseline": False, "critere": critere, "critere_annonce_avant_test": True,
+        "regle_signature": test["regle"]["signature"], "regle_description": test["regle"]["nom"],
+        "empreinte_test": test["empreinte"], "test_inedit": True, "n_hypotheses_initiales": 36,
+        **res, "historique_comparaison": comp, "stagnation_publiee": comp.get("stagnation_publiee") is True,
+        "loi9": {"code": 20, "label": "compteur d'apprentissage S67 (session)", "origine": "S67"},
+    }
+    C.write_json(DIR / "dernier.json", session)
+    C.ajouter_jsonl(HISTORIQUE_PATH, {
+        "schema": SCHEMA, "session": C.SESSION, "date": session["date"], "test_id": id_unique,
+        "baseline": False, "regle_signature": session["regle_signature"], "regle_description": session["regle_description"],
+        "empreinte_test": session["empreinte_test"], "compteur": session["compteur"], "maitrise": session["maitrise"],
+        "statut": session["statut"], "sondes_correctes_finales": session["sondes_correctes_finales"],
+        "stagnation_publiee": session["stagnation_publiee"], "message": comp.get("message"),
+    })
+    C.journaliser(
+        "S67-compteur-apprentissage-session",
+        f"compteur d'apprentissage : regle inedite « {session['regle_description']} », maitrise en {session['compteur']} exemples "
+        f"({session['sondes_correctes_finales']}/{session['n_sondes']} sondes) ; {comp.get('message')}",
+        [CRITERE_PATH, DIR / "dernier.json", HISTORIQUE_PATH],
+        {"compteur": session["compteur"], "maitrise": session["maitrise"], "stagnation_publiee": session["stagnation_publiee"], "test_id": id_unique},
+    )
+    return session
+
+
 def verifier() -> dict:
     critere = C.load_json(CRITERE_PATH, {}) or {}
     baseline = C.load_json(BASELINE_PATH, {}) or {}
@@ -334,13 +386,21 @@ def verifier() -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser(description="S67 C — compteur d'apprentissage (baseline + historique).")
     ap.add_argument("--baseline", action="store_true", help="lance le premier compteur (critere annonce avant, regle inedite)")
+    ap.add_argument("--session", action="store_true", help="lance la session suivante : nouveau test inedit, historique, stagnation publiee")
+    ap.add_argument("--forcer", action="store_true", help="autorise --baseline meme si un historique existe (contre-test seulement)")
     ap.add_argument("--graine", type=int, default=None, help="graine deterministe (tests seulement)")
     ap.add_argument("--verifier", action="store_true")
     ap.add_argument("--historique", action="store_true")
     args = ap.parse_args()
     if args.baseline:
+        if _lire_historique() and not args.forcer:
+            print(json.dumps({"erreur": "historique deja present : --baseline ecraserait le premier compteur ; utiliser --session (nouveau test inedit) ou --forcer pour un contre-test"}, ensure_ascii=False, indent=1))
+            return 1
         b = lancer_baseline(graine=args.graine)
         print(json.dumps({k: b[k] for k in ("test_id", "regle_description", "compteur", "maitrise", "statut", "sondes_correctes_finales", "duree_ms", "stagnation_publiee")} | {"message": b["historique_comparaison"].get("message")}, ensure_ascii=False, indent=1))
+    if args.session:
+        s = lancer_session(graine=args.graine)
+        print(json.dumps({k: s[k] for k in ("test_id", "regle_description", "compteur", "maitrise", "statut", "sondes_correctes_finales", "duree_ms", "stagnation_publiee")} | {"message": s["historique_comparaison"].get("message")}, ensure_ascii=False, indent=1))
     if args.verifier:
         v = verifier()
         baseline = C.load_json(BASELINE_PATH, {})

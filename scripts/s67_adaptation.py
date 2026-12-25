@@ -283,6 +283,13 @@ def mesurer(lab=None) -> dict:
     etat_d["strategies"] = {k: v for k, v in (etat_d.get("strategies") or {}).items() if not str(k).startswith("B2-")}
     etat_d["situations"] = {k: v for k, v in (etat_d.get("situations") or {}).items() if not str(k).startswith("B2-")}
     D.sauver(etat_d, lab)
+    # Meme remise a zero cote magasin partage de consolidation (les strategies B2-* ne sont pas des souvenirs).
+    import s67_consolidation as A
+
+    dirs_a = A._dirs(lab)
+    etat_a = A.charger_poids(dirs_a)
+    etat_a["strategies"] = {k: v for k, v in (etat_a.get("strategies") or {}).items() if not str(k).startswith("B2-")}
+    A.sauver_poids(etat_a, dirs_a)
     greffe_avant = _hash_greffe()
 
     # --- Experience 1 : format inverse ---
@@ -404,7 +411,9 @@ def _rejouer_presentation(situation: str, regle_vraie: str, mots: list[tuple[str
 def verifier(lab=None) -> dict:
     p = _dirs(lab)
     result_path = (Path(lab) if lab else LAB) / "partie_b2_adaptation.json"
-    res = C.load_json(result_path, {}) or {}
+    res_brut = C.load_json(result_path, {}) or {}
+    # Rejouable : le fichier publie peut etre la mesure brute ou la partie complete (cle "mesure").
+    res = res_brut.get("mesure") if isinstance(res_brut.get("mesure"), dict) else res_brut
     m = res.get("metrique", {})
     controles = []
     # B2-variation : changement autonome apres 2 echecs
@@ -475,8 +484,10 @@ def main() -> int:
         print(json.dumps({"metrique": res["metrique"], "sans_greffe": res["sans_greffe"]["ok"]}, ensure_ascii=False, indent=1))
     if args.verifier:
         v = verifier()
+        brut = C.load_json(LAB / "partie_b2_adaptation.json", {}) or {}
+        mesure = brut.get("mesure") if isinstance(brut.get("mesure"), dict) else brut
         part = C.partie("B2", "L'adaptation rapide (echec -> analyse -> variation)", "Deux perturbations injectees (format inverse, regle changee), chronometrage reel, 2e presentation, preuve d'absence de greffe.", v["controles"], notes=["Duree mesuree en millisecondes reelles ; l'adaptation est bien plus rapide qu'une session ou une greffe."])
-        part["mesure"] = C.load_json(LAB / "partie_b2_adaptation.json", {})
+        part["mesure"] = mesure
         C.write_json(LAB / "partie_b2_adaptation.json", part)
         print(json.dumps({"ok": v["ok"], "n_pass": v["n_pass"], "n_echec": v["n_echec"], "controles": v["controles"]}, ensure_ascii=False, indent=1))
         return 0 if v["ok"] else 1

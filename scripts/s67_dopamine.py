@@ -390,7 +390,9 @@ def verifier(lab=None) -> dict:
     ))
     # B1-mesure : mesure publiee
     result_path = (Path(lab) if lab else LAB) / "partie_b1_dopamine.json"
-    res = C.load_json(result_path, {}) or {}
+    res_brut = C.load_json(result_path, {}) or {}
+    # Rejouable : le fichier publie peut etre la mesure brute ou la partie complete (cle "mesure").
+    res = res_brut.get("mesure") if isinstance(res_brut.get("mesure"), dict) else res_brut
     m = res.get("metrique", {})
     ok_mes = bool(m.get("gagnante_choisie_2e_fois") and m.get("gagnante_issue_2e_fois") == "succes" and m.get("poids_gagnante_apres", 0) > m.get("poids_gagnante_avant", 0) and m.get("rang_gagnante_apres") == 1)
     controles.append(C.controle(
@@ -423,8 +425,10 @@ def main() -> int:
         print(json.dumps({"metrique": res["metrique"], "signaux": res["signaux"]}, ensure_ascii=False, indent=1))
     if args.verifier:
         v = verifier()
+        brut = C.load_json(LAB / "partie_b1_dopamine.json", {}) or {}
+        mesure = brut.get("mesure") if isinstance(brut.get("mesure"), dict) else brut
         part = C.partie("B1", "La dopamine fonctionnelle (renforcement reel)", "Experience meme situation 2 fois avec issues mesurees + ablation sans recompense + verification du magasin.", v["controles"], notes=["Le profil recompense S64 est appele par s64_chimie (courbe + interface), pas un booleen."])
-        part["mesure"] = C.load_json(LAB / "partie_b1_dopamine.json", {})
+        part["mesure"] = mesure
         C.write_json(LAB / "partie_b1_dopamine.json", part)
         print(json.dumps({"ok": v["ok"], "n_pass": v["n_pass"], "n_echec": v["n_echec"], "controles": v["controles"]}, ensure_ascii=False, indent=1))
         return 0 if v["ok"] else 1

@@ -704,7 +704,7 @@ def cycle_lora(lab=None, racine=None, forcer: bool = False, degrade: bool = Fals
     suite = verifier_suite_s56(d)
     base_sha_fichier = C.sha256_file(d["base"])
     base_ok = base_sha_fichier == C.S40_CORE_HASH
-    loss_ok = bool(tr["metriques"]["loss_apres"] == tr["metriques"]["loss_apres"])  # non-NaN
+    loss_ok = bool(tr["metriques"]["loss_apres"] == tr["metriques"]["loss_apres"] and tr["metriques"]["loss_apres"] <= tr["metriques"]["loss_avant"])  # non-NaN et non degradee
     ok_candidat = bool(
         ident_s40["passed"] == 8 and ident_s40["questions"] == 8
         and ident_s64.get("tout_8_8") and ident_s64.get("ok")

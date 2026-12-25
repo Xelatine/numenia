@@ -206,7 +206,7 @@ def renforcer_souvenir(sid: str, texte: str, delta: float, raison: str, source: 
     entree["derniere_raison"] = raison
     entree.setdefault("journal_poids", []).append({"date": C.now_iso(), "avant": avant, "apres": entree["poids_acces"], "raison": raison, "source": source})
     entree["journal_poids"] = entree["journal_poids"][-50:]
-    if cle.startswith("STRAT-"):
+    if not cle.startswith("SOU-"):
         etat["strategies"][cle] = entree
     else:
         etat["souvenirs"][cle] = entree
@@ -455,13 +455,14 @@ def extraire_regles(journee: dict, fiche_path: Path | None, lab: Path, dirs: dic
         })
         if rid in existantes:
             continue
-        C.ajouter_jsonl(dirs["regles"], r)
-        nouvelles.append(r)
+        r["hypothese_fiche"] = None
         if fiche_path is not None and Path(fiche_path).exists():
             obs = f"pattern repete {r['support']} fois dans la journee {journee['jour']} (sources memoire: {', '.join(str(x) for x in r['ids_source'][:3])})"
             pr = _proposer_hypothese_fiche(Path(fiche_path), r["champ_fiche"], f"{r['condition']}, {r['action']}", obs, lab)
             proposees.append({"regle": rid, "hypothese": pr.get("hypothese", {}).get("id"), "deja_proposee": pr.get("deja_proposee"), "statut": "HYPOTHESE"})
             r["hypothese_fiche"] = pr.get("hypothese", {}).get("id")
+        C.ajouter_jsonl(dirs["regles"], r)
+        nouvelles.append(r)
     return {"n_regles": len(regles), "n_nouvelles": len(nouvelles), "regles": nouvelles, "proposees_fiche": proposees,
             "jamais_imposees": True}
 

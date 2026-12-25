@@ -105,7 +105,7 @@ Décision publiée : `faisable = {decis.get('faisable')}` — « {decis.get('mot
 - Configuration déclarée avant le cycle : rang 8, {ent.get('config', {}).get('pas')} pas AdamW, lr {ent.get('config', {}).get('lr')}, batch {ent.get('config', {}).get('batch')}, seq_len {ent.get('config', {}).get('seq_len')}, base gelée, graine {ent.get('config', {}).get('graine')} ; {ent.get('n_fenetres_train')} fenêtres train / {ent.get('n_fenetres_eval')} eval.
 - **Loss d'évaluation : {ent.get('loss_avant')} → {ent.get('loss_apres')}** (pertes par pas : {ent.get('pertes_pas')}).
 - Durée d'entraînement : {ent.get('duree_s')} s ; **pic VRAM mesuré : {ent.get('vram_pic_mo')} Mo** ; base hash avant = après (`{ent.get('base_hash_avant', '')[:16]}…`, `base_inchangee = {ent.get('base_inchangee')}`).
-- **Vérification légère : suite S56 {ver.get('suite_s56', {}).get('passed')}/{ver.get('suite_s56', {}).get('total')} ; identité S40 {ver.get('identite_s40_candidat', {}).get('passed')}/8 (exact {ver.get('identite_s40_candidat', {}).get('exact')}, F1 {ver.get('identite_s40_candidat', {}).get('mean_char_f1')}) ; identité S64 {ver.get('identite_s64_candidat', {}).get('tout_8_8')} sur {ver.get('identite_s64_candidat', {}).get('n_profils')} profils (8/8 partout).**
+- **Vérification légère : suite S56 {ver.get('suite_s56', {}).get('passed')}/{ver.get('suite_s56', {}).get('total')} ; identité S40 {ver.get('identite_s40_candidat', {}).get('passed')}/8 (exact {ver.get('identite_s40_candidat', {}).get('exact')}, F1 {ver.get('identite_s40_candidat', {}).get('mean_char_f1')}) ; identité S64 {ver.get('identite_s64_candidat', {}).get('tout_8_8')} sur {ver.get('identite_s64_candidat', {}).get('n_profils')} profils (8/8 partout).** Critère de promotion : ces contrôles + base inchangée + **loss d'évaluation non dégradée (`loss_apres <= loss_avant`)** — le cycle réel a baissé.
 - **Statut : {cy.get('statut')}.** L'organe entraîné remplace l'ancien : adaptateur actif `{actif.get('adaptateur')}` (version {actif.get('version')}, sha `{actif.get('sha256', '')[:16]}…`), **archive de l'ancien organe** : base S40 conservée par référence (`{org.get('archives', [{}])[0].get('fichier', '')}`, jamais modifiée) ; les promotions suivantes archivent l'adaptateur précédent dans `archives/`.
 - Fréquence lente : au plus **1 cycle promu tous les 7 jours** ; prochain cycle autorisé : `{cy.get('prochain_autorise')}`.
 
@@ -126,7 +126,7 @@ Décision publiée : `faisable = {decis.get('faisable')}` — « {decis.get('mot
 - Relecture de la journée : {jour.get('n_tours')} tours, {jour.get('n_actions')} actions, {jour.get('n_jeux')} jeux, {jour.get('n_echecs')} échecs.
 - **RENFORCER** : {renf.get('n')} souvenirs réutilisés/validés voient leur poids d'accès monter (ex. `1.0 → 1.16`, journalisé).
 - **AFFAIBLIR (contrôlé, journalisé)** : {aff.get('n')} souvenirs de test synthétiques non réutilisés : poids `1.0 → 0.96`, **jamais supprimés** (`journal_oubli.jsonl`, {len(oubli_reel)} événements réels avec quoi, pourquoi, avant/après).
-- **EXTRAIRE** : {len(regles)} règles d'expérience extraites des patterns répétés, **proposées à la fiche constructeur comme hypothèses** HYP-001 à HYP-006 (statut `HYPOTHESE`/incertaine, jamais imposées ; fiche scellée et valide).
+- **EXTRAIRE** : {len(regles)} règles d'expérience extraites des patterns répétés, **proposées à la fiche constructeur comme hypothèses** HYP-001 à HYP-006 (statut `HYPOTHESE`/incertaine, jamais imposées ; fiche scellée et valide) ; chaque règle porte son lien `hypothese_fiche` (HYP-001..HYP-006).
 - **RÊVER** : {len(reves)} « pensée de la nuit » (`{reves[0].get('id') if reves else '—'}`) déposée dans l'agenda interne S64 scellé.
 - AFFAIBLIR les hypothèses : après 3 nuits sans confirmation, un cran en moins et re-marquage `incertaine` — **jamais durcie en fait par le temps**.
 
@@ -151,7 +151,7 @@ Décision publiée : `faisable = {decis.get('faisable')}` — « {decis.get('mot
 
 ## 3. Dopamine fonctionnelle — branchée + mesure de renforcement
 
-**Commande / module : `scripts/s67_dopamine.py`** (commit {_commit_pour("S67 Partie B1")}) ; 4/4 PASS (`data/lab/s67/partie_b1_dopamine.json`). Le profil récompense S64, décoratif en S65, est branché comme **moteur** : succès mesuré → pic de récompense (S64 `dynamique_courbe("recompense", 3.0) = 1.0`) → poids d'accès de la stratégie gagnante augmenté (+0.50 × pic) ; échec → signal inversé léger (+0.25 « coût élevé »), **la stratégie perdante n'est ni supprimée ni punie**, elle est pondérée.
+**Commande / module : `scripts/s67_dopamine.py`** (commit {_commit_pour("S67 Partie B1")}) ; **4/4 PASS, vérificateur rejouable depuis l'état livré** (`data/lab/s67/partie_b1_dopamine.json`). Le profil récompense S64, décoratif en S65, est branché comme **moteur** : succès mesuré → pic de récompense (S64 `dynamique_courbe("recompense", 3.0) = 1.0`) → poids d'accès de la stratégie gagnante augmenté (+0.50 × pic) ; échec → signal inversé léger (+0.25 « coût élevé »), **la stratégie perdante n'est ni supprimée ni punie**, elle est pondérée.
 
 **Protocole :** même situation `{b1.get('mesure', {}).get('situation')}` présentée 2 fois. 1re présentation : choix argmax sans expérience → `A-essai_direct` → **échec** → coût élevé 0.0 → {m1.get('cout_perdante_apres')} (poids conservé 1.0, `supprimee = {b1.get('mesure', {}).get('signaux', {}).get('echec', {}).get('supprimee')}`) ; essai de la variante → **succès** → pic {b1.get('mesure', {}).get('signaux', {}).get('succes', {}).get('pic')}, poids `B-variante_format` {m1.get('poids_gagnante_avant')} → {m1.get('poids_gagnante_apres')}, chimie S64 : axe récompense 0.10 → 0.775, énergie 0.65 → 0.75, voix `calme → joie`.
 
@@ -170,7 +170,7 @@ Décision publiée : `faisable = {decis.get('faisable')}` — « {decis.get('mot
 
 ## 4. Adaptation rapide — mesure en essais et en durée
 
-**Module : `scripts/s67_adaptation.py`** (commit {_commit_pour("S67 Partie B2")}) ; 5/5 PASS (`data/lab/s67/partie_b2_adaptation.json`). Boucle : **2 échecs consécutifs d'une approche → Numenia change de stratégie elle-même** (`directe → variante_format → demande_exemple`), sans session ni greffe.
+**Module : `scripts/s67_adaptation.py`** (commit {_commit_pour("S67 Partie B2")}) ; **5/5 PASS, vérificateur rejouable depuis l'état livré** (`data/lab/s67/partie_b2_adaptation.json`). Boucle : **2 échecs consécutifs d'une approche → Numenia change de stratégie elle-même** (`directe → variante_format → demande_exemple`), sans session ni greffe.
 
 | Perturbation injectée | 1re présentation | 2e présentation | Variations |
 |---|---|---|---|
@@ -188,6 +188,7 @@ Décision publiée : `faisable = {decis.get('faisable')}` — « {decis.get('mot
 - **Critère annoncé AVANT le test** (`annonce_avant_test = {crit.get('annonce_avant_test')}`, {crit.get('date')}) : classer des mots inédits OUI/NON selon une règle **jamais vue** (36 hypothèses : 6 prédicats + 15 ET + 15 XOU) ; **maîtrise = 10/10 prédictions correctes sur 10 sondes tenues à l'écart** (jamais montrées), par vote majoritaire des hypothèses encore consistantes, évalué après chaque exemple ; **compteur = nombre d'exemples nécessaires pour atteindre la maîtrise** (plafond 60, échec publié tel quel).
 - **Nouveauté :** règle tirée avec entropie OS (`secrets`) ; signature et empreinte des mots interdites si déjà dans l'historique → **jamais le même test deux fois**.
 - **Stagnation :** si compteur ≥ session précédente, `stagnation_publiee = true` et message explicite ; publié même si le moteur ne progresse pas.
+- **Corrections post-audit :** générateur de mots corrigé (35 % de voyelles initiales, contre 0 % avant) pour les tests suivants ; la baseline S67 publiée reste le test annoncé, non régénéré. La commande `--session` lance la session suivante (critère réécrit avant, test inédit, historique, stagnation publiée) et `--baseline` refuse désormais d'écraser le premier compteur.
 
 ### Baseline S67
 | Champ | Valeur |
@@ -198,7 +199,7 @@ Décision publiée : `faisable = {decis.get('faisable')}` — « {decis.get('mot
 | Statut | {base.get('statut')} |
 | Comparaison historique | {base.get('historique_comparaison', {}).get('message')} |
 
-**Honnêteté :** c'est une **baseline** (première mesure, aucun historique). S67 ne peut donc pas encore montrer le compteur baisser ; les sessions suivantes le feront avec un test neuf à chaque fois. Les poids de vote sont neutres (1.0) tant qu'aucun acquis n'existe sur cette famille.
+**Honnêteté :** c'est une **baseline** (première mesure, aucun historique). S67 ne peut donc pas encore montrer le compteur baisser ; les sessions suivantes le feront avec un test neuf à chaque fois (mode `--session`). Les poids de vote sont neutres (1.0) : la dopamine n'alimente pas encore les poids `COMPTEUR|…`.
 
 ---
 
@@ -222,7 +223,10 @@ Points saillants : suites de base **S56 12/12, S54 10/10, S46b 10/10** (dossiers
 2. Le compteur est une **baseline** : aucune baisse mesurée en S67 ; la stagnation sera publiée telle quelle à la prochaine session.
 3. La latence d'accès/choix ne montre pas de gain de vitesse ; les gains mesurés sont le rang, le poids et la fréquence de choix.
 4. LoRA : natif rang 8 fp32/bf16 (pas QLoRA 4-bit), cycle court (6 pas, 73 épisodes) → preuve de fonctionnement et de contrôle (promotion, archive, rollback, quarantaine, fréquence), pas encore de preuve de gain de capacité.
-5. La dopamine et l'adaptation sont mesurées sur des situations contrôlées ; la généralisation à grande échelle reste à établir.
+5. La dopamine et l'adaptation sont mesurées sur des situations contrôlées ; la conversation réelle ne les alimente pas encore et la généralisation à grande échelle reste à établir.
+6. Le pont LoRA modifie l'organe neuronal S40 (chargé pour l'identité 8/8 et la suite S56) ; la voix symbolique de `numenia talk` (S64) ne charge pas encore cet adaptateur. Le remplacement d'organe est actif pour S40, pas encore branché dans la conversation symbolique.
+7. Les poids de vote du compteur (`COMPTEUR|…`) restent neutres : la dopamine ne les alimente pas encore ; la baisse du compteur devra être observée à la session suivante avec le mode `--session`.
+8. Après audit : le magasin de consolidation contient exactement 22 souvenirs ; les 3 stratégies sont rangées dans `strategies` et réconciliées avec la dopamine (plus de mélange). Les vérificateurs B1/B2 relisent le bloc `mesure` publié et re-PASS depuis l'état livré.
 
 ---
 
