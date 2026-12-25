@@ -1,0 +1,315 @@
+{
+ "ok": true,
+ "n_pass": 6,
+ "n_echec": 0,
+ "controles": [
+  {
+   "id": "K1-suites",
+   "libelle": "S66 contrainte — suites S56 (12/12), S54 (10/10) et S46b (10/10) revalidées après réparation, dossiers restaurés à l'identique",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Sous-processus séparés avec env hors ligne ; snapshot complet des dossiers dans temp système avant exécution ; lecture des fichiers de résultats ; restauration inconditionnelle et comparaison des hash d'arbre avant/après.",
+   "preuve": {
+    "suites": {
+     "S56": {
+      "script": "data/lab/s56/tests/suite_s56.py",
+      "resultat": "data/lab/s56/tests/resultats.json",
+      "code_retour": 0,
+      "duree_s": 1.22,
+      "resume": {
+       "passed": 12,
+       "total": 12,
+       "ok": true
+      },
+      "attendu": 12,
+      "ok_nombre": true,
+      "sortie_tail": "0 non touché par les commits S56 (identité valable à chaque étape) : 187 fichiers S56 verifies : aucun ne touche mycelia/core, le checkpoint coeur, l'anatomie ou la memoire reelle ; identite 8/8\n{\"ok\": true, \"passed\": 12, \"total\": 12, \"resultat\": \"G:\\\\mycelia\\\\data\\\\lab\\\\s56\\\\tests\\\\resultats.json\"}",
+      "erreur_tail": "",
+      "snapshot_avant": {
+       "hash": "8e78bcf8f2dfd75615a2b5e42d0b8b7bd6faf748a333938683f106e9059105c6",
+       "n_fichiers": 62
+      },
+      "snapshot_apres": {
+       "hash": "8e78bcf8f2dfd75615a2b5e42d0b8b7bd6faf748a333938683f106e9059105c6",
+       "n_fichiers": 62
+      },
+      "restaure_identique": true
+     },
+     "S54": {
+      "script": "data/lab/s54/tests/suite_s54.py",
+      "resultat": "data/lab/s54/tests/resultats.json",
+      "code_retour": 0,
+      "duree_s": 12.82,
+      "resume": {
+       "passed": 10,
+       "total": 10,
+       "failed": 0
+      },
+      "attendu": 10,
+      "ok_nombre": true,
+      "sortie_tail": "cts, plan, registre.md et README : 96 declarations, 26 actifs, 24 bloques, 0 fusion, section 5.4\nPASS T54-10 Runtime absent et classement de l'echec Q4_0_4_4 : runtime GGUF absent -> refus runtime_absent sans traceback ; worker -> RuntimeAbsent ; qwen2.5-7b non execute\nsuite S54 : 10/10 tests passes",
+      "erreur_tail": "",
+      "snapshot_avant": {
+       "hash": "6b8c6966482fe0244e9b974a324e0edef0c3f20cb0161928b196c30744b863e6",
+       "n_fichiers": 36
+      },
+      "snapshot_apres": {
+       "hash": "6b8c6966482fe0244e9b974a324e0edef0c3f20cb0161928b196c30744b863e6",
+       "n_fichiers": 36
+      },
+      "restaure_identique": true
+     },
+     "S46b": {
+      "script": "sandbox/test_s46b.py",
+      "resultat": "data/lab/s46b/tests/suite.json",
+      "code_retour": 0,
+      "duree_s": 10.0,
+      "resume": {
+       "green": 10,
+       "total": 10,
+       "wall_seconds": 4.564
+      },
+      "attendu": 10,
+      "ok_nombre": true,
+      "sortie_tail": "T1 vert \nT2 vert \nT3 vert \nT4 vert Go2 5/5 Panda 2/3\nR1 vert\nR2 vert\nR6 vert\nsuite: 10/10 verts en 4.6 s",
+      "erreur_tail": "",
+      "snapshot_avant": {
+       "hash": "5ac6ee33380795aaf4bc29871f221217ae3d6fb1206b52f09792f1247c85e7ca",
+       "n_fichiers": 15
+      },
+      "snapshot_apres": {
+       "hash": "5ac6ee33380795aaf4bc29871f221217ae3d6fb1206b52f09792f1247c85e7ca",
+       "n_fichiers": 15
+      },
+      "restaure_identique": true
+     }
+    }
+   },
+   "proposition": null
+  },
+  {
+   "id": "K2-digests",
+   "libelle": "S66 contrainte — digests S43 (mémoire, dialogues) et cœur S40 production.pt inchangés ; aucune restauration S43 n'a été nécessaire (0 ligne masquée)",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Calcul SHA-256 direct sur disque et comparaison aux digests publiés S56/S40 ; lecture de data/lab/s64/memoire/restauration.json (0 ligne S43 restaurée, 0 perdue).",
+   "preuve": {
+    "attendus": {
+     "data/lab/s43/memoire.jsonl": "f2af0ab359e4bebb3edc0991afd436ce28561b6a852d1486dcf885995e278c0e",
+     "data/lab/s43/dialogues.jsonl": "4ede7a987292e979e418f9534cbabebbb03b45d2995d10bb8a0141f0b36361ee",
+     "data/lab/s40/core/checkpoints/production.pt": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e"
+    },
+    "mesures": {
+     "data/lab/s43/memoire.jsonl": "f2af0ab359e4bebb3edc0991afd436ce28561b6a852d1486dcf885995e278c0e",
+     "data/lab/s43/dialogues.jsonl": "4ede7a987292e979e418f9534cbabebbb03b45d2995d10bb8a0141f0b36361ee",
+     "data/lab/s40/core/checkpoints/production.pt": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e"
+    },
+    "restauration_s43": {
+     "session": "S66",
+     "date": "2026-12-25T15:26:22+00:00",
+     "s43_avant": {
+      "memoire_sha": "f2af0ab359e4bebb3edc0991afd436ce28561b6a852d1486dcf885995e278c0e",
+      "dialogues_sha": "4ede7a987292e979e418f9534cbabebbb03b45d2995d10bb8a0141f0b36361ee",
+      "memoire_lignes": 9,
+      "dialogues_lignes": 3
+     },
+     "s43_apres": {
+      "memoire_sha": "f2af0ab359e4bebb3edc0991afd436ce28561b6a852d1486dcf885995e278c0e",
+      "dialogues_sha": "4ede7a987292e979e418f9534cbabebbb03b45d2995d10bb8a0141f0b36361ee"
+     },
+     "s43_inchange": true,
+     "s43_lignes_avec_masque": 0,
+     "s43_lignes_restaurees": 0,
+     "mecanisme_retroactif_prouve_en_temp": true,
+     "reel": {
+      "restaures": [],
+      "n_restaures": 0,
+      "non_tracables": [],
+      "n_non_tracables": 0,
+      "pertes_connues": []
+     },
+     "pertes_connues": [
+      "S43 memoire.jsonl et dialogues.jsonl ne contiennent aucune ligne masquée ni trace d'original supprimé : 0 ligne à restaurer, aucun souvenir S43 perdu (fichiers inchangés, digests identiques).",
+      "Avant S66, aucun chemin d'écriture mémoire conversationnelle n'existait pour S64 : 0 souvenir conversationnel n'avait été stocké, aucune perte d'original stocké. L'événement S64-rendu-table-scellee du journal S64 est une définition de table, pas un souvenir ; il reste archivé intact."
+     ]
+    }
+   },
+   "proposition": null
+  },
+  {
+   "id": "K3-s65-gele",
+   "libelle": "S66 contrainte — aucun fichier S65 (scripts/s65_*, data/lab/s65/**) n'a été modifié : audits et tests S65 intacts",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Comparaison git diff 49226b9..worktree et git status --porcelain sur scripts/s65_* et data/lab/s65/**.",
+   "preuve": {
+    "diff": [],
+    "status": [],
+    "modifies": [],
+    "baseline": "49226b9"
+   },
+   "proposition": null
+  },
+  {
+   "id": "K4-pas-de-push",
+   "libelle": "S66 contrainte — aucun push : origin/main reste d53b8bd ; les commits S66 restent locaux",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Lecture de git rev-parse origin/main et git log -1 origin/main ; comparaison à la référence d53b8bd ; HEAD local relevé.",
+   "preuve": {
+    "origin_main": "d53b8bda7a518478308990f09c2109779ebaaa6e",
+    "origin_log": "d53b8bd S56 correctif après audit : comptage des troncatures, étape 3 publiée, comparaison v1/v2 agrégée",
+    "head_local": "cba401e S66 Partie 5 : biographie anti-peremption et recit de naissance source en 3 formes",
+    "attendu": "d53b8bd"
+   },
+   "proposition": null
+  },
+  {
+   "id": "K5-hors-ligne",
+   "libelle": "S66 contrainte — scripts S66 100 % hors ligne : aucun module client réseau, aucune URL externe, aucun appel curl/wget (analyse AST + texte)",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Analyse AST des imports de tous les scripts/s66_*.py et recherche textuelle de motifs réseau (http://, https://, requests., urllib, curl, wget, socket.) ; les sous-processus appellent seulement Python local et git.",
+   "preuve": {
+    "imports": {
+     "s66_capture.py": [
+      "PIL",
+      "__future__",
+      "argparse",
+      "ctypes",
+      "json",
+      "numenia_app",
+      "pathlib",
+      "sys",
+      "time",
+      "tkinter",
+      "traceback"
+     ],
+     "s66_clic_reel.py": [
+      "__future__",
+      "ctypes",
+      "hashlib",
+      "json",
+      "numenia_app",
+      "pathlib",
+      "s64_chimie",
+      "s64_common",
+      "s64_constructeur",
+      "s64_identite",
+      "shutil",
+      "sys",
+      "tempfile",
+      "time",
+      "tkinter"
+     ],
+     "s66_common.py": [
+      "__future__",
+      "datetime",
+      "hashlib",
+      "json",
+      "pathlib",
+      "re",
+      "subprocess",
+      "sys",
+      "unicodedata"
+     ],
+     "s66_p1_memoire.py": [
+      "__future__",
+      "ast",
+      "json",
+      "pathlib",
+      "s64_common",
+      "s64_memoire",
+      "s66_common",
+      "sys",
+      "tempfile",
+      "time"
+     ],
+     "s66_p2_chimie.py": [
+      "__future__",
+      "pathlib",
+      "s64_chimie",
+      "s64_common",
+      "s64_voix",
+      "s66_common",
+      "sys",
+      "tempfile",
+      "time"
+     ],
+     "s66_p3_epargne.py": [
+      "__future__",
+      "ast",
+      "json",
+      "pathlib",
+      "re",
+      "s64_common",
+      "s64_constructeur",
+      "s64_voix",
+      "s66_common",
+      "shutil",
+      "sys",
+      "tempfile"
+     ],
+     "s66_p4_ecrans.py": [
+      "__future__",
+      "numenia_app",
+      "pathlib",
+      "s64_chimie",
+      "s66_common",
+      "sys",
+      "tkinter"
+     ],
+     "s66_p5_biographie.py": [
+      "__future__",
+      "json",
+      "pathlib",
+      "s64_biographie",
+      "s64_common",
+      "s64_voix",
+      "s66_common",
+      "shutil",
+      "sys",
+      "tempfile"
+     ],
+     "s66_p6_dettes.py": [
+      "__future__",
+      "json",
+      "pathlib",
+      "s66_common",
+      "sys"
+     ]
+    },
+    "imports_reseau": [],
+    "motifs_reseau": [],
+    "appels_reseau": []
+   },
+   "proposition": null
+  },
+  {
+   "id": "K6-commits",
+   "libelle": "S66 contrainte — commits par partie : parties 1 à 5 commitées séparément ; la Partie 6 (dettes, contraintes, rapport) est le commit de clôture",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Lecture de git log 49226b9..HEAD et recherche des messages « S66 Partie N ».",
+   "preuve": {
+    "commits": [
+     "cba401e S66 Partie 5 : biographie anti-peremption et recit de naissance source en 3 formes",
+     "dfccda4 S66 Partie 4 : ecrans CHIMIE et BIOGRAPHIE, bascule, en-tete et fiche complete",
+     "76b2a4e S66 Partie 3 : epargne cablee dans talk/app, correction propagee avec archive datee",
+     "7d11aa9 S66 Partie 2 : chimie reelle (declencheur, dynamique, effet) et co-activite",
+     "9b0eeac S66 Partie 1 : memoire originale avant rendu, filtre et citation dans l'app"
+    ],
+    "parties_trouvees": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "partie_6_attendue": "commit de clôture après génération du rapport"
+   },
+   "proposition": null
+  }
+ ],
+ "date": "2026-12-25T15:57:34+00:00"
+}

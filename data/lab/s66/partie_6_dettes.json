@@ -1,0 +1,408 @@
+{
+ "schema": "numenia.s66.reparation.partie/1",
+ "session": "S66",
+ "partie": "6",
+ "titre": "R10 — revue des 10 dettes S65 et bilan final des 13 échecs",
+ "date": "2026-12-25T15:55:09+00:00",
+ "methode_independante": "Revue pièce par pièce, preuve de clic OS réel, lecture des JSON S65/S66.",
+ "ok": true,
+ "n_controles": 3,
+ "n_pass": 3,
+ "n_echec": 0,
+ "n_dette": 0,
+ "echecs": [],
+ "dettes": [],
+ "controles": [
+  {
+   "id": "R10-E1-06",
+   "libelle": "R10 — dette E1-06 : tentative réelle au premier plan et clics souris OS (navigation, filtre/citation, correction de champ en copie, bascule chimique)",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Script séparé scripts/s66_clic_reel.py : fenêtre Tk réelle, activation premier plan (AttachThreadInput/AllowSetForegroundWindow/Alt/SetForegroundWindow), clics SetCursorPos/mouse_event, saisie clavier OS VkKeyScanW, correction dans une copie temporaire (originaux vérifiés par sha256 avant/après).",
+   "preuve": {
+    "preuve": "data/lab/s66/e1_06_clic_reel.json",
+    "ok": true,
+    "fg_est_fenetre": true,
+    "tentatives": [
+     {
+      "essai": 1,
+      "fg_avant": 987142,
+      "fg_apres": 987142,
+      "ok": true
+     }
+    ],
+    "etapes": {
+     "onglet_dialogue": true,
+     "bouton_surface": {
+      "texte": "p****n de sortie",
+      "ok": true
+     },
+     "bouton_citation": {
+      "texte": "« putain »",
+      "ok": true
+     },
+     "onglet_constructeur": true,
+     "ligne_appellation": {
+      "items": [
+       "appellation",
+       "situation",
+       "passions",
+       "humour",
+       "maniere_ecrire",
+       "pourquoi_numenia",
+       "jamais_faire",
+       "contraintes"
+      ],
+      "bbox": [
+       2,
+       28,
+       207,
+       22
+      ],
+      "selection": [
+       "appellation"
+      ],
+      "ok": true
+     },
+     "saisie": {
+      "valeur": "Camille",
+      "ok": true
+     },
+     "bouton_corriger": {
+      "valeur_fiche_copie": "Camille",
+      "statut": "ligne « appellation » corrigée par l'opérateur ; correction propagée dans la mémoire d'identité",
+      "ok": true
+     },
+     "onglet_chimie": true,
+     "bascule_chimie": {
+      "actifs": [
+       "urgence"
+      ],
+      "ok": true
+     }
+    },
+    "originaux_intacts": true,
+    "originaux": {
+     "avant": {
+      "data\\constructeur\\fiche.yaml": "48fe3fe976daebdb8de815c72687f045d2ee1531ed17c4f887961b6dbcf547aa",
+      "data\\lab\\s64\\constructeur\\memoire_identite.json": "d1c1abe5da4cb7d6809cf77979e192a8ecce6f3d5ac477e262f525cc7e29f740",
+      "data\\lab\\s64\\identite\\coeur.json": "49ad513de492de3139704d6f543d1fc0e25841eaed7a36fb6e0d91d8d118902e",
+      "data\\lab\\s64\\journal.jsonl": "da071e20e12c49cd50d875c94911558f0ca82db6697bb68f0674439a9799845d",
+      "data\\lab\\s64\\chimie\\etat_actif.json": "697d896f51488ef897f9f4cc9b05d8eaf971c22e1a64ee74a9c465a8776534d7"
+     },
+     "apres": {
+      "data\\constructeur\\fiche.yaml": "48fe3fe976daebdb8de815c72687f045d2ee1531ed17c4f887961b6dbcf547aa",
+      "data\\lab\\s64\\constructeur\\memoire_identite.json": "d1c1abe5da4cb7d6809cf77979e192a8ecce6f3d5ac477e262f525cc7e29f740",
+      "data\\lab\\s64\\identite\\coeur.json": "49ad513de492de3139704d6f543d1fc0e25841eaed7a36fb6e0d91d8d118902e",
+      "data\\lab\\s64\\journal.jsonl": "da071e20e12c49cd50d875c94911558f0ca82db6697bb68f0674439a9799845d",
+      "data\\lab\\s64\\chimie\\etat_actif.json": "697d896f51488ef897f9f4cc9b05d8eaf971c22e1a64ee74a9c465a8776534d7"
+     }
+    },
+    "limite_levee": true
+   },
+   "proposition": null
+  },
+  {
+   "id": "R10-dettes",
+   "libelle": "R10 — les 10 dettes S65 sont passées en revue : réparées avec référence, partielles ou non traitées avec raison publiée et session proposée",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Revue pièce par pièce des 10 dettes S65 (data/lab/s65/partie_*.json) confrontée aux preuves S66 (parties 1–5, e1_06_clic_reel.json, captures) ; compte des statuts.",
+   "preuve": {
+    "dettes": [
+     {
+      "id": "A1-08",
+      "statut": "NON_TRAITEE",
+      "reference": null,
+      "raison": "Aucun registre de quarantaine n'existe dans le système ; le cas « profil actif + organe en quarantaine » reste non injectable. Hors du périmètre strict des 13 échecs R1–R9.",
+      "session_proposee": "S67 — créer un registre de quarantaine d'organes et tester le couplage chimie-organes (profil actif + organe en quarantaine)."
+     },
+     {
+      "id": "A1-09",
+      "statut": "PARTIELLEMENT_REPAREE",
+      "reference": "R3/R4 (data/lab/s66/partie_2_chimie.json : R3-effets, R4-composition)",
+      "raison": "R3 a livré un effet mesurable par profil (ton gated, longueur) et R4 la co-activité composée. La latence de réponse, l'abstention d'action et l'articulation avec la quarantaine ne sont pas implémentées.",
+      "session_proposee": "S67 — ajouter latence/abstention gated et couplage quarantaine (avec A1-08)."
+     },
+     {
+      "id": "A1-12",
+      "statut": "NON_TRAITEE",
+      "reference": null,
+      "raison": "Le scellement reste un sha256 non signé : rescellement possible par un acteur local. Aucune clé locale/HMAC n'a été introduite pour ne pas changer le format scellé S64 hors périmètre.",
+      "session_proposee": "S67 — ajouter une signature ou un HMAC avec clé locale pour les scellements."
+     },
+     {
+      "id": "C1-05",
+      "statut": "PARTIELLEMENT_REPAREE",
+      "reference": "R4 (data/lab/s66/partie_2_chimie.json : R4-composition, R4-transitions ; scripts/s64_chimie.py composer_profils)",
+      "raison": "Les états mixtes de profils déclarés sont désormais composés par somme pondérée égale (axes + énergie + clauses juxtaposées). Un nom de profil inconnu passé à s64_identite.profil_par_etat retombe encore sur calme silencieux ; S64 chimie refuse désormais les profils inconnus dans composer_profils.",
+      "session_proposee": "S67 — refuser explicitement les noms inconnus ou exposer un profil personnalisé par axes dans s64_identite.profil_par_etat."
+     },
+     {
+      "id": "C3-03",
+      "statut": "NON_TRAITEE",
+      "reference": null,
+      "raison": "Trois tics déclarés (« vraiment », « pas encore », « je le vois ») restent absents du corpus généré ; retirer ces tics du profil scellé ou les réaliser changerait la voix scellée S64 hors périmètre.",
+      "session_proposee": "S67 — retirer les tics non réalisés du profil publié ou les implémenter dans les clauses de voix (avec re-scellement)."
+     },
+     {
+      "id": "C3-04",
+      "statut": "NON_TRAITEE",
+      "reference": null,
+      "raison": "La voix reste à gabarits : une question hors lexique retombe sur le gabarit « nom » ; brancher un décodeur de langue sur le cœur S40 n'est pas dans le périmètre S66.",
+      "session_proposee": "S67 — déclarer explicitement la voix comme gabarits publiés et/ou brancher un décodeur de langue sur le cœur S40."
+     },
+     {
+      "id": "E1-06",
+      "statut": "REPAREE",
+      "reference": "R10 — clic souris OS réel délivré et efficace (data/lab/s66/e1_06_clic_reel.json, scripts/s66_clic_reel.py)",
+      "raison": "La nouvelle tentative au premier plan a réussi : Windows a laissé la fenêtre Tk au premier plan ; clics souris OS réels sur l'onglet DIALOGUE, « afficher la surface (filtrée) » (p****n), « demander citation exacte » (« putain »), onglet CONSTRUCTEUR, ligne appellation, saisie clavier OS « Camille », « corriger la ligne » (fiche copie = Camille), onglet CHIMIE, « activer urgence » (état urgence). Fichiers originaux intacts (hashes avant == après). La dette de méthode est levée ; le harnais Tk de la Partie 4 reste conservé comme preuve intermédiaire.",
+      "session_proposee": null
+     },
+     {
+      "id": "E1-07",
+      "statut": "PARTIELLEMENT_REPAREE",
+      "reference": "R7 (data/lab/s66/partie_4_ecrans.json : R7-entete, R7-ecrans, R7-troncatures ; scripts/numenia_app.py barres horizontales sur _arbre)",
+      "raison": "En-tête corrigé en S64, barres de défilement horizontales ajoutées à tous les tableaux, hauteurs du CONSTRUCTEUR réduites pour rendre la fiche complète visible, textes des nouveaux écrans ajustés et captures 01–04 relues. Les 8 anciens écrans (ORGANES, OBJECTIFS, FUSION, JOURNAL, API, PARLER, MOUVEMENTS, CONSTRUCTEUR) n'ont pas tous été recapturés un par un dans S66 ; la troncature S62 résiduelle de PARLER/JOURNAL n'est donc pas visuellement re-prouvée écran par écran.",
+      "session_proposee": "S67 — recapture visuelle des 8 anciens écrans après les barres horizontales et le redimensionnement, et correction ciblée des colonnes restantes."
+     },
+     {
+      "id": "E1-08",
+      "statut": "REPAREE",
+      "reference": "R7 (data/lab/s66/partie_4_ecrans.json : R7-entete PASS ; capture 01_dialogue_filtre_citation.png)",
+      "raison": "L'en-tête affiche « NUMENIA // LA MÉTICULE S64 — RÉPARÉE S66 » (plus de S62) et le titre de fenêtre mentionne S64/S66 ; capture réelle et inventaire headless concordent.",
+      "session_proposee": null
+     },
+     {
+      "id": "E1-09",
+      "statut": "REPAREE",
+      "reference": "R7 (data/lab/s66/partie_4_ecrans.json : R7-fiche-complete PASS ; capture 04_constructeur_fiche_complete.png)",
+      "raison": "La section « FICHE COMPLÈTE (SCELLÉE, 100 % LOCALE, JAMAIS EXPORTABLE PAR L'API) » est visible avec son contenu dans la fenêtre 1360x860 ; hauteurs des tableaux réduites.",
+      "session_proposee": null
+     }
+    ],
+    "compte": {
+     "REPAREE": 3,
+     "PARTIELLEMENT_REPAREE": 3,
+     "NON_TRAITEE": 4
+    },
+    "ids_attendus": [
+     "A1-08",
+     "A1-09",
+     "A1-12",
+     "C1-05",
+     "C3-03",
+     "C3-04",
+     "E1-06",
+     "E1-07",
+     "E1-08",
+     "E1-09"
+    ],
+    "e1_06_preuve_ok": true
+   },
+   "proposition": null
+  },
+  {
+   "id": "R10-bilan",
+   "libelle": "R10 — bilan final : sur les 13 échecs S65, X réparés et prouvés, Y en cours, Z impossibles (chaque échec relié à ses contrôles S66 PASS)",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Lecture indépendante des JSON S65 (13 ECHEC) et S66 parties 1–6 ; vérification que chaque échec pointe vers des contrôles PASS (la dette de méthode R7-bascule étant levée par le clic OS réel R10-E1-06).",
+   "preuve": {
+    "echecs_s65": [
+     "A1-02",
+     "A1-04",
+     "A1-06",
+     "B1-05",
+     "B1-08",
+     "C2-01",
+     "C2-03",
+     "D2-04",
+     "D2-07",
+     "E1-02",
+     "E1-03",
+     "E1-04",
+     "E1-05"
+    ],
+    "n_echecs": 13,
+    "detail": {
+     "A1-02": {
+      "references": [
+       "partie_2_chimie:R3-A1-02",
+       "partie_2_chimie:R3-declencheurs",
+       "partie_2_chimie:R3-dynamiques"
+      ],
+      "statuts": {
+       "partie_2_chimie:R3-A1-02": "PASS",
+       "partie_2_chimie:R3-declencheurs": "PASS",
+       "partie_2_chimie:R3-dynamiques": "PASS"
+      },
+      "reparé_et_prouvé": true
+     },
+     "A1-04": {
+      "references": [
+       "partie_2_chimie:R3-A1-04",
+       "partie_2_chimie:R3-effets"
+      ],
+      "statuts": {
+       "partie_2_chimie:R3-A1-04": "PASS",
+       "partie_2_chimie:R3-effets": "PASS"
+      },
+      "reparé_et_prouvé": true
+     },
+     "A1-06": {
+      "references": [
+       "partie_2_chimie:R4-composition",
+       "partie_2_chimie:R4-transitions"
+      ],
+      "statuts": {
+       "partie_2_chimie:R4-composition": "PASS",
+       "partie_2_chimie:R4-transitions": "PASS"
+      },
+      "reparé_et_prouvé": true
+     },
+     "B1-05": {
+      "references": [
+       "partie_1_memoire:R1-a",
+       "partie_1_memoire:R1-b",
+       "partie_1_memoire:R1-c",
+       "partie_1_memoire:R1-d",
+       "partie_1_memoire:R1-restauration"
+      ],
+      "statuts": {
+       "partie_1_memoire:R1-a": "PASS",
+       "partie_1_memoire:R1-b": "PASS",
+       "partie_1_memoire:R1-c": "PASS",
+       "partie_1_memoire:R1-d": "PASS",
+       "partie_1_memoire:R1-restauration": "PASS"
+      },
+      "reparé_et_prouvé": true
+     },
+     "B1-08": {
+      "references": [
+       "partie_1_memoire:R1-c",
+       "partie_1_memoire:R2",
+       "partie_4_ecrans:R7-ecrans",
+       "partie_4_ecrans:R7-coherence"
+      ],
+      "statuts": {
+       "partie_1_memoire:R1-c": "PASS",
+       "partie_1_memoire:R2": "PASS",
+       "partie_4_ecrans:R7-ecrans": "PASS",
+       "partie_4_ecrans:R7-coherence": "PASS"
+      },
+      "reparé_et_prouvé": true
+     },
+     "C2-01": {
+      "references": [
+       "partie_5_biographie:R8-a",
+       "partie_5_biographie:R8-b"
+      ],
+      "statuts": {
+       "partie_5_biographie:R8-a": "PASS",
+       "partie_5_biographie:R8-b": "PASS"
+      },
+      "reparé_et_prouvé": true
+     },
+     "C2-03": {
+      "references": [
+       "partie_5_biographie:R9-a",
+       "partie_5_biographie:R9-b",
+       "partie_5_biographie:R9-c",
+       "partie_5_biographie:R9-d"
+      ],
+      "statuts": {
+       "partie_5_biographie:R9-a": "PASS",
+       "partie_5_biographie:R9-b": "PASS",
+       "partie_5_biographie:R9-c": "PASS",
+       "partie_5_biographie:R9-d": "PASS"
+      },
+      "reparé_et_prouvé": true
+     },
+     "D2-04": {
+      "references": [
+       "partie_3_epargne:R5-fatigue",
+       "partie_3_epargne:R5-frustration",
+       "partie_3_epargne:R5-session",
+       "partie_3_epargne:R5-appels",
+       "partie_3_epargne:R5-negation"
+      ],
+      "statuts": {
+       "partie_3_epargne:R5-fatigue": "PASS",
+       "partie_3_epargne:R5-frustration": "PASS",
+       "partie_3_epargne:R5-session": "PASS",
+       "partie_3_epargne:R5-appels": "PASS",
+       "partie_3_epargne:R5-negation": "PASS"
+      },
+      "reparé_et_prouvé": true
+     },
+     "D2-07": {
+      "references": [
+       "partie_3_epargne:R6",
+       "partie_3_epargne:R6-sans-archivage-sel"
+      ],
+      "statuts": {
+       "partie_3_epargne:R6": "PASS",
+       "partie_3_epargne:R6-sans-archivage-sel": "PASS"
+      },
+      "reparé_et_prouvé": true
+     },
+     "E1-02": {
+      "references": [
+       "partie_4_ecrans:R7-ecrans"
+      ],
+      "statuts": {
+       "partie_4_ecrans:R7-ecrans": "PASS"
+      },
+      "reparé_et_prouvé": true
+     },
+     "E1-03": {
+      "references": [
+       "partie_4_ecrans:R7-ecrans",
+       "partie_4_ecrans:R7-bascule",
+       "partie_6_dettes:R10-E1-06"
+      ],
+      "statuts": {
+       "partie_4_ecrans:R7-ecrans": "PASS",
+       "partie_4_ecrans:R7-bascule": "DETTE",
+       "partie_6_dettes:R10-E1-06": "PASS"
+      },
+      "reparé_et_prouvé": true
+     },
+     "E1-04": {
+      "references": [
+       "partie_1_memoire:R1-b",
+       "partie_1_memoire:R2",
+       "partie_4_ecrans:R7-coherence"
+      ],
+      "statuts": {
+       "partie_1_memoire:R1-b": "PASS",
+       "partie_1_memoire:R2": "PASS",
+       "partie_4_ecrans:R7-coherence": "PASS"
+      },
+      "reparé_et_prouvé": true
+     },
+     "E1-05": {
+      "references": [
+       "partie_1_memoire:R2",
+       "partie_4_ecrans:R7-coherence"
+      ],
+      "statuts": {
+       "partie_1_memoire:R2": "PASS",
+       "partie_4_ecrans:R7-coherence": "PASS"
+      },
+      "reparé_et_prouvé": true
+     }
+    },
+    "X_reparés_prouvés": 13,
+    "Y_en_cours": 0,
+    "Z_impossible": 0
+   },
+   "proposition": null
+  }
+ ],
+ "notes": [
+  "E1-06 : la tentative réelle a réussi (contrairement à S65) ; la dette de méthode est levée, le harnais Tk de la Partie 4 reste conservé comme preuve intermédiaire.",
+  "Les dettes non traitées ou partielles sont publiées avec raison et session proposée ; aucune n'est maquillée en PASS."
+ ]
+}
