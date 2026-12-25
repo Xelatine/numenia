@@ -1,0 +1,285 @@
+{
+ "schema": "numenia.s67.apprentissage.partie/1",
+ "session": "S67",
+ "partie": "C",
+ "titre": "Le compteur d'apprentissage (baseline)",
+ "date": "2026-12-25T17:24:59+00:00",
+ "methode_independante": "Critere annonce avant test + regle inedite tiree par entropie OS + version space + comptage jusqu'a maitrise ; historique et stagnation.",
+ "ok": true,
+ "n_controles": 4,
+ "n_pass": 4,
+ "n_echec": 0,
+ "n_dette": 0,
+ "echecs": [],
+ "dettes": [],
+ "controles": [
+  {
+   "id": "C-critere",
+   "libelle": "le critere de maitrise (10/10 sondes tenues a l'ecart, plafond 60) est annonce et ecrit AVANT le test",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Comparaison des horodatages et du contenu de critere.json (ecrit avant) et baseline.json ; critere identique dans les deux fichiers.",
+   "preuve": {
+    "critere": {
+     "schema": "numenia.s67.compteur.critere/1",
+     "session": "S67",
+     "annonce_avant_test": true,
+     "tache": "classifier des mots inedits OUI/NON selon une regle jamais vue (predicat simple ou combinaison ET/XOU de deux predicats)",
+     "maitrise": "10/10 predictions correctes sur 10 sondes tenues a l'ecart (jamais montrees comme exemples), vote majoritaire des hypotheses du version space encore consistantes, evalue apres chaque exemple",
+     "compteur": "nombre d'exemples necessaires pour atteindre la maitrise (plus petit = apprentissage plus rapide)",
+     "plafond": 60,
+     "en_cas_de_plafond": "compteur = 60, statut non_maitrise publie tel quel (jamais masque)",
+     "nouveaute": "regle tiree avec entropie OS (secrets) ; signature et empreinte des mots interdites si deja dans l'historique (jamais le meme test deux fois)",
+     "stagnation": "si compteur >= compteur de la session precedente, stagnation_publiee=true et message explicite",
+     "poids_priors": "vote pondere par les acquis d'experience S67 si presents ; baseline = poids neutres 1.0 (aucun acquis sur cette famille)",
+     "espace_hypotheses": 36,
+     "date": "2026-12-25T17:24:58+00:00"
+    },
+    "date_baseline": "2026-12-25T17:24:58+00:00",
+    "critere_dans_baseline": true
+   },
+   "proposition": null
+  },
+  {
+   "id": "C-nouveaute",
+   "libelle": "le test est renouvele a chaque session : aucune signature ni empreinte deja vue ; le tirage refuse les signatures interdites",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Historique : signatures toutes distinctes ; contre-test : 35 signatures interdites sur 36, le tirage doit retourner l'unique signature autorisee.",
+   "preuve": {
+    "n_tests_historique": 1,
+    "signatures_uniques": 1,
+    "contre_test_signature": "lettre_doublee_XOU_voyelles_ge_3",
+    "cible": "lettre_doublee_XOU_voyelles_ge_3",
+    "exclusion_ok": true
+   },
+   "proposition": null
+  },
+  {
+   "id": "C-apprentissage",
+   "libelle": "le compteur mesure les exemples necessaires jusqu'a la maitrise reelle sur 10 sondes tenues a l'ecart (jamais vues comme exemples)",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Lecture de la trajectoire : compteur = nombre d'exemples au moment ou 10/10 sondes sont correctes par vote majoritaire du version space ; verification d'absence de recouvrement exemples/sondes.",
+   "preuve": {
+    "compteur": 5,
+    "maitrise": true,
+    "statut": "maitrise",
+    "sondes_correctes": 10,
+    "exemples_et_sondes_disjoints": true,
+    "regle": "longueur_ge_6 XOU finit_voyelle",
+    "trajectoire": [
+     [
+      1,
+      1,
+      18
+     ],
+     [
+      2,
+      3,
+      5
+     ],
+     [
+      3,
+      3,
+      5
+     ],
+     [
+      4,
+      3,
+      5
+     ],
+     [
+      5,
+      10,
+      2
+     ]
+    ]
+   },
+   "proposition": null
+  },
+  {
+   "id": "C-publie",
+   "libelle": "le compteur est publie (baseline.json + historique.jsonl) avec la regle de stagnation explicite : une stagnation sera publiee, jamais cachee",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Lecture du baseline, de l'historique et du message de comparaison ; baseline marque comme premier compteur sans session precedente.",
+   "preuve": {
+    "compteur": 5,
+    "message": "PREMIER compteur (baseline) : aucune session precedente — la stagnation sera publiee si le compteur ne baisse pas a la session suivante.",
+    "stagnation_publiee": false,
+    "n_historique": 1
+   },
+   "proposition": null
+  }
+ ],
+ "notes": [
+  "S67 publie le PREMIER compteur (baseline) ; les sessions suivantes le feront baisser ou la stagnation sera publiee."
+ ],
+ "baseline": {
+  "schema": "numenia.s67.compteur/1",
+  "session": "S67",
+  "date": "2026-12-25T17:24:58+00:00",
+  "test_id": "CPT-20261225T172458-longueur",
+  "baseline": true,
+  "critere": {
+   "schema": "numenia.s67.compteur.critere/1",
+   "session": "S67",
+   "annonce_avant_test": true,
+   "tache": "classifier des mots inedits OUI/NON selon une regle jamais vue (predicat simple ou combinaison ET/XOU de deux predicats)",
+   "maitrise": "10/10 predictions correctes sur 10 sondes tenues a l'ecart (jamais montrees comme exemples), vote majoritaire des hypotheses du version space encore consistantes, evalue apres chaque exemple",
+   "compteur": "nombre d'exemples necessaires pour atteindre la maitrise (plus petit = apprentissage plus rapide)",
+   "plafond": 60,
+   "en_cas_de_plafond": "compteur = 60, statut non_maitrise publie tel quel (jamais masque)",
+   "nouveaute": "regle tiree avec entropie OS (secrets) ; signature et empreinte des mots interdites si deja dans l'historique (jamais le meme test deux fois)",
+   "stagnation": "si compteur >= compteur de la session precedente, stagnation_publiee=true et message explicite",
+   "poids_priors": "vote pondere par les acquis d'experience S67 si presents ; baseline = poids neutres 1.0 (aucun acquis sur cette famille)",
+   "espace_hypotheses": 36,
+   "date": "2026-12-25T17:24:58+00:00"
+  },
+  "critere_annonce_avant_test": true,
+  "regle_signature": "longueur_ge_6_XOU_finit_voyelle",
+  "regle_description": "longueur_ge_6 XOU finit_voyelle",
+  "empreinte_test": "a8d0b38026cebc006013fcccba434163e4793e17fd2c0e06e1cda4364cc7ff42",
+  "test_inedit": true,
+  "n_hypotheses_initiales": 36,
+  "compteur": 5,
+  "maitrise": true,
+  "statut": "maitrise",
+  "n_exemples": 5,
+  "n_sondes": 10,
+  "sondes_correctes_finales": 10,
+  "accord_min_final": 1.0,
+  "hypotheses_survivantes_finales": 2,
+  "sondes": [
+   "gunimi",
+   "tifira",
+   "vetijy",
+   "kihulocazo",
+   "sopa",
+   "wuut",
+   "mefapukoxa",
+   "cerytacobu",
+   "cupy",
+   "kyxe"
+  ],
+  "predictions_finales": [
+   {
+    "mot": "gunimi",
+    "predit": "NON",
+    "attendu": "NON"
+   },
+   {
+    "mot": "tifira",
+    "predit": "NON",
+    "attendu": "NON"
+   },
+   {
+    "mot": "vetijy",
+    "predit": "NON",
+    "attendu": "NON"
+   },
+   {
+    "mot": "kihulocazo",
+    "predit": "NON",
+    "attendu": "NON"
+   },
+   {
+    "mot": "sopa",
+    "predit": "OUI",
+    "attendu": "OUI"
+   },
+   {
+    "mot": "wuut",
+    "predit": "NON",
+    "attendu": "NON"
+   },
+   {
+    "mot": "mefapukoxa",
+    "predit": "NON",
+    "attendu": "NON"
+   },
+   {
+    "mot": "cerytacobu",
+    "predit": "NON",
+    "attendu": "NON"
+   },
+   {
+    "mot": "cupy",
+    "predit": "OUI",
+    "attendu": "OUI"
+   },
+   {
+    "mot": "kyxe",
+    "predit": "OUI",
+    "attendu": "OUI"
+   }
+  ],
+  "exemples": [
+   {
+    "n": 1,
+    "mot": "siguttuk",
+    "etiquette": "OUI",
+    "hypotheses_avant": 36,
+    "hypotheses_apres": 18,
+    "sondes_correctes": 1,
+    "accord_min": 0.5556
+   },
+   {
+    "n": 2,
+    "mot": "weju",
+    "etiquette": "OUI",
+    "hypotheses_avant": 18,
+    "hypotheses_apres": 5,
+    "sondes_correctes": 3,
+    "accord_min": 0.6
+   },
+   {
+    "n": 3,
+    "mot": "suso",
+    "etiquette": "OUI",
+    "hypotheses_avant": 5,
+    "hypotheses_apres": 5,
+    "sondes_correctes": 3,
+    "accord_min": 0.6
+   },
+   {
+    "n": 4,
+    "mot": "zoohasos",
+    "etiquette": "OUI",
+    "hypotheses_avant": 5,
+    "hypotheses_apres": 5,
+    "sondes_correctes": 3,
+    "accord_min": 0.6
+   },
+   {
+    "n": 5,
+    "mot": "malahodi",
+    "etiquette": "NON",
+    "hypotheses_avant": 5,
+    "hypotheses_apres": 2,
+    "sondes_correctes": 10,
+    "accord_min": 1.0
+   }
+  ],
+  "duree_ms": 0.599,
+  "poids_priors": {
+   "source": "aucun acquis sur les familles d'hypotheses du compteur : poids neutres 1.0",
+   "poids": {},
+   "neutre": true
+  },
+  "historique_comparaison": {
+   "precedent": null,
+   "delta": null,
+   "stagne": null,
+   "stagnation_publiee": false,
+   "message": "PREMIER compteur (baseline) : aucune session precedente — la stagnation sera publiee si le compteur ne baisse pas a la session suivante."
+  },
+  "stagnation_publiee": false,
+  "loi9": {
+   "code": 20,
+   "label": "compteur d'apprentissage S67 (baseline)",
+   "origine": "S67"
+  }
+ }
+}

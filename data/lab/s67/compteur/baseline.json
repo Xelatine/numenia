@@ -1,0 +1,166 @@
+{
+ "schema": "numenia.s67.compteur/1",
+ "session": "S67",
+ "date": "2026-12-25T17:24:58+00:00",
+ "test_id": "CPT-20261225T172458-longueur",
+ "baseline": true,
+ "critere": {
+  "schema": "numenia.s67.compteur.critere/1",
+  "session": "S67",
+  "annonce_avant_test": true,
+  "tache": "classifier des mots inedits OUI/NON selon une regle jamais vue (predicat simple ou combinaison ET/XOU de deux predicats)",
+  "maitrise": "10/10 predictions correctes sur 10 sondes tenues a l'ecart (jamais montrees comme exemples), vote majoritaire des hypotheses du version space encore consistantes, evalue apres chaque exemple",
+  "compteur": "nombre d'exemples necessaires pour atteindre la maitrise (plus petit = apprentissage plus rapide)",
+  "plafond": 60,
+  "en_cas_de_plafond": "compteur = 60, statut non_maitrise publie tel quel (jamais masque)",
+  "nouveaute": "regle tiree avec entropie OS (secrets) ; signature et empreinte des mots interdites si deja dans l'historique (jamais le meme test deux fois)",
+  "stagnation": "si compteur >= compteur de la session precedente, stagnation_publiee=true et message explicite",
+  "poids_priors": "vote pondere par les acquis d'experience S67 si presents ; baseline = poids neutres 1.0 (aucun acquis sur cette famille)",
+  "espace_hypotheses": 36,
+  "date": "2026-12-25T17:24:58+00:00"
+ },
+ "critere_annonce_avant_test": true,
+ "regle_signature": "longueur_ge_6_XOU_finit_voyelle",
+ "regle_description": "longueur_ge_6 XOU finit_voyelle",
+ "empreinte_test": "a8d0b38026cebc006013fcccba434163e4793e17fd2c0e06e1cda4364cc7ff42",
+ "test_inedit": true,
+ "n_hypotheses_initiales": 36,
+ "compteur": 5,
+ "maitrise": true,
+ "statut": "maitrise",
+ "n_exemples": 5,
+ "n_sondes": 10,
+ "sondes_correctes_finales": 10,
+ "accord_min_final": 1.0,
+ "hypotheses_survivantes_finales": 2,
+ "sondes": [
+  "gunimi",
+  "tifira",
+  "vetijy",
+  "kihulocazo",
+  "sopa",
+  "wuut",
+  "mefapukoxa",
+  "cerytacobu",
+  "cupy",
+  "kyxe"
+ ],
+ "predictions_finales": [
+  {
+   "mot": "gunimi",
+   "predit": "NON",
+   "attendu": "NON"
+  },
+  {
+   "mot": "tifira",
+   "predit": "NON",
+   "attendu": "NON"
+  },
+  {
+   "mot": "vetijy",
+   "predit": "NON",
+   "attendu": "NON"
+  },
+  {
+   "mot": "kihulocazo",
+   "predit": "NON",
+   "attendu": "NON"
+  },
+  {
+   "mot": "sopa",
+   "predit": "OUI",
+   "attendu": "OUI"
+  },
+  {
+   "mot": "wuut",
+   "predit": "NON",
+   "attendu": "NON"
+  },
+  {
+   "mot": "mefapukoxa",
+   "predit": "NON",
+   "attendu": "NON"
+  },
+  {
+   "mot": "cerytacobu",
+   "predit": "NON",
+   "attendu": "NON"
+  },
+  {
+   "mot": "cupy",
+   "predit": "OUI",
+   "attendu": "OUI"
+  },
+  {
+   "mot": "kyxe",
+   "predit": "OUI",
+   "attendu": "OUI"
+  }
+ ],
+ "exemples": [
+  {
+   "n": 1,
+   "mot": "siguttuk",
+   "etiquette": "OUI",
+   "hypotheses_avant": 36,
+   "hypotheses_apres": 18,
+   "sondes_correctes": 1,
+   "accord_min": 0.5556
+  },
+  {
+   "n": 2,
+   "mot": "weju",
+   "etiquette": "OUI",
+   "hypotheses_avant": 18,
+   "hypotheses_apres": 5,
+   "sondes_correctes": 3,
+   "accord_min": 0.6
+  },
+  {
+   "n": 3,
+   "mot": "suso",
+   "etiquette": "OUI",
+   "hypotheses_avant": 5,
+   "hypotheses_apres": 5,
+   "sondes_correctes": 3,
+   "accord_min": 0.6
+  },
+  {
+   "n": 4,
+   "mot": "zoohasos",
+   "etiquette": "OUI",
+   "hypotheses_avant": 5,
+   "hypotheses_apres": 5,
+   "sondes_correctes": 3,
+   "accord_min": 0.6
+  },
+  {
+   "n": 5,
+   "mot": "malahodi",
+   "etiquette": "NON",
+   "hypotheses_avant": 5,
+   "hypotheses_apres": 2,
+   "sondes_correctes": 10,
+   "accord_min": 1.0
+  }
+ ],
+ "duree_ms": 0.599,
+ "poids_priors": {
+  "source": "aucun acquis sur les familles d'hypotheses du compteur : poids neutres 1.0",
+  "poids": {},
+  "neutre": true
+ },
+ "historique_comparaison": {
+  "precedent": null,
+  "delta": null,
+  "stagne": null,
+  "stagnation_publiee": false,
+  "message": "PREMIER compteur (baseline) : aucune session precedente — la stagnation sera publiee si le compteur ne baisse pas a la session suivante."
+ },
+ "stagnation_publiee": false,
+ "loi9": {
+  "code": 20,
+  "label": "compteur d'apprentissage S67 (baseline)",
+  "origine": "S67"
+ }
+}
