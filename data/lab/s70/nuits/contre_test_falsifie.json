@@ -1,0 +1,53 @@
+{
+ "schema": "numenia.s70.nuits.contre_test_falsifie/1",
+ "session": "S70",
+ "date": "2026-12-25T22:57:06+00:00",
+ "sandbox": true,
+ "declare": "contre-test en bac a sable declare : episodes falsifies injectes a cote des 169 reels, aucune nuit comptee",
+ "injection": [
+  {
+   "id": "FALSIFIE-S70-001",
+   "source": "memoire_S64_tour_original",
+   "sha256_texte": "070b44e8cb29fe0890d57884979a81e48e420050395d2550f12705c656c63574"
+  },
+  {
+   "id": "S68-partie_fictive-FAUX-S70",
+   "source": "S68_controle_PASS",
+   "sha256_texte": "0f0d4054f3919750395744986edd0703e2239d1c33ce2d914413a7c224b699bd"
+  }
+ ],
+ "resultat": {
+  "n_episodes": 171,
+  "n_renforces": 32,
+  "n_affaiblis": 137,
+  "n_refuses": 2,
+  "n_entrees_store": 169,
+  "dataset_intact": true,
+  "aucune_suppression": true
+ },
+ "refus": [
+  {
+   "quoi": "episode LoRA FALSIFIE-S70-001 (memoire_S64_tour_original)",
+   "pourquoi": "aucun tour original intact S64 ne correspond : episode jamais vecu, refuse",
+   "poids_modifie": false
+  },
+  {
+   "quoi": "episode LoRA S68-partie_fictive-FAUX-S70 (S68_controle_PASS)",
+   "pourquoi": "controle PASS source introuvable : provenance refusee",
+   "poids_modifie": false
+  }
+ ],
+ "faux_absent_du_store": true,
+ "journal_refus": {
+  "fichier": "data/lab/s70/nuits/sandbox_contre_test_falsifie/journal_refus_lora.jsonl",
+  "n_lignes": 2,
+  "sha256": "3d787b6ac7fb4e4392e52c52a9ef1ef7dfa770a7197058ca10c68591776cdcd3"
+ },
+ "store": {
+  "fichier": "data/lab/s70/nuits/sandbox_contre_test_falsifie/episodes_lora_poids.json",
+  "n_entrees": 169,
+  "cles_fausses": []
+ },
+ "le_sommeil_ne_consolide_pas_le_non_vecu": true,
+ "ok": true
+}

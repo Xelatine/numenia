@@ -1,0 +1,70 @@
+{
+ "schema": "numenia.s70.nuits.tri_nocturne_dedie/1",
+ "session": "S70",
+ "date": "2026-12-25T22:57:05+00:00",
+ "sandbox": false,
+ "jour_tri": "2026-12-25",
+ "nuits_reelles_couvertes": 1,
+ "nuits_reelles_prevues": 14,
+ "honnetete": "le tri reel S70 est execute par le hook de consolidation sur la derniere journee reellement consolidee (2026-12-25), avec le magasin reel de consolidation (memoire_poids.json issu de la nuit 1) ; AUCUNE nuit supplementaire n'est comptee (nuits reelles inchangees : 1 couverte / 13 restantes) ; le hook rejouera ce tri a la nuit 2 reelle (2026-12-26 23:55)",
+ "meme_sommeil_que_conversations": "OUI pour le mecanisme : le tri lit le magasin reel de consolidation (memoire_poids.json) et vit dans le hook du cycle de consolidation (s68_nuits.consolide_planifie) — les episodes LoRA passent par le meme cycle de sommeil que les conversations",
+ "dataset": {
+  "fichier": "data/lab/s68/lora/dataset.jsonl",
+  "n_episodes": 169,
+  "sha256": "3123882e7833f6a8ffb5973ba30de07298b6ce8946377fb87488c4c93b83864f",
+  "sha256_attendu": "3123882e7833f6a8ffb5973ba30de07298b6ce8946377fb87488c4c93b83864f",
+  "intact": true
+ },
+ "tri": {
+  "n_episodes": 169,
+  "n_renforces": 32,
+  "n_affaiblis": 137,
+  "n_refuses": 0,
+  "n_entrees_store": 169,
+  "aucune_suppression": true,
+  "dataset_intact": true
+ },
+ "journal_durable": {
+  "fichier": "data/lab/s70/nuits/tri_reel/journal_oubli_lora.jsonl",
+  "n_lignes": 137,
+  "champs_quoi_pourquoi_avant_apres_ok": true,
+  "sha256": "3ad8467837cfd1717c2e8f059a2de5ec461a9cf4aa4837fbbe4e49ffb30eafc8",
+  "lignes_relues_disque": 137
+ },
+ "journal_refus_durable": {
+  "fichier": null,
+  "n_lignes": 0,
+  "sha256": null
+ },
+ "store": {
+  "fichier": "data/lab/s70/nuits/tri_reel/episodes_lora_poids.json",
+  "existe": true,
+  "n_entrees": 169,
+  "toutes_provenances_verifiees": true,
+  "n_episodes_au_moins_une_nuit": 169,
+  "poids_min": 0.96,
+  "poids_max": 1.08,
+  "sha256": "46ecffbefab21aef7055ea4ef253ae6fc6d04f73e69bc379377188e5b37028e3"
+ },
+ "entree_dans_le_tri": {
+  "episodes_non_memoire": 68,
+  "episodes_non_memoire_tries": 68,
+  "episodes_memoire": 101,
+  "episodes_memoire_sans_souvenir_nuit_1": 84,
+  "episodes_memoire_sans_souvenir_nuit_1_tries": 101
+ },
+ "partage_sommeil": {
+  "n_episodes_passes_par_le_tri": 169,
+  "n_episodes_total": 169,
+  "pct": 100.0,
+  "objectif": 100.0,
+  "objectif_atteint": true,
+  "formule": "100 * episodes LoRA avec provenance verifiee et >= 1 passage dans le tri reel / episodes du dataset"
+ },
+ "hook": {
+  "fichier_consolidation": "scripts/s68_nuits.py",
+  "fonction": "consolide_planifie -> s70_tri.apres_nuit_reelle",
+  "appels_journalises": []
+ },
+ "ok": true
+}

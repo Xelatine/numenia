@@ -184,8 +184,8 @@ def consolide_planifie(maintenant: datetime | None = None, lab=None, racine=None
             except Exception as exc:
                 cr["schemas_structurels"] = {"erreur": f"{type(exc).__name__}: {exc}"}
             try:
-                import s69_nuits as N69
-                cr["tri_episodes_lora"] = N69.apres_nuit_reelle(jour=cr.get("jour"), nuit=cr.get("nuit"))
+                import s70_tri as T70
+                cr["tri_episodes_lora"] = T70.apres_nuit_reelle(jour=cr.get("jour"), nuit=cr.get("nuit"))
             except Exception as exc:
                 cr["tri_episodes_lora"] = {"erreur": f"{type(exc).__name__}: {exc}"}
     if not jours_a_faire:

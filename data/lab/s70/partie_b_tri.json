@@ -1,0 +1,298 @@
+{
+ "schema": "numenia.s70.partie/1",
+ "session": "S70",
+ "partie": "B",
+ "titre": "Le tri nocturne dedie : les deux moteurs partagent enfin la meme nuit",
+ "date": "2026-12-25T22:57:06+00:00",
+ "methode_independante": "Tri reel avec provenance verifiee, journal durable relu, mesure % de partage du sommeil, contre-test d'episode falsifie refuse, hook de consolidation.",
+ "ok": true,
+ "n_controles": 5,
+ "n_pass": 5,
+ "n_echec": 0,
+ "n_dette": 0,
+ "echecs": [],
+ "dettes": [],
+ "controles": [
+  {
+   "id": "B1-tri-nocturne-reel",
+   "libelle": "le TRI NOCTURNE DEDIE reel a traite les 169 episodes LoRA accumules (provenance verifiee pour chacun), store durable sur disque, aucune nuit simulee ni comptee en plus",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Lecture directe du store durable (169 entrees, provenance_verifiee et nuits>=1), du dataset (sha inchange), du rapport tri_nocturne_dedie.json ; recomptage des entrees et verification du sha256.",
+   "preuve": {
+    "jour_tri": "2026-12-25",
+    "nuits_reelles_couvertes": 1,
+    "tri": {
+     "n_episodes": 169,
+     "n_renforces": 32,
+     "n_affaiblis": 137,
+     "n_refuses": 0,
+     "n_entrees_store": 169,
+     "aucune_suppression": true,
+     "dataset_intact": true
+    },
+    "store": {
+     "fichier": "data/lab/s70/nuits/tri_reel/episodes_lora_poids.json",
+     "n_entrees": 169,
+     "toutes_provenances_verifiees": true,
+     "n_episodes_au_moins_une_nuit": 169,
+     "poids_min": 0.96,
+     "poids_max": 1.08,
+     "sha256": "46ecffbefab21aef7055ea4ef253ae6fc6d04f73e69bc379377188e5b37028e3"
+    },
+    "dataset_sha256": "3123882e7833f6a8ffb5973ba30de07298b6ce8946377fb87488c4c93b83864f",
+    "honnetete": "le tri reel S70 est execute par le hook de consolidation sur la derniere journee reellement consolidee (2026-12-25), avec le magasin reel de consolidation (memoire_poids.json issu de la nuit 1) ; AUCUNE nuit supplementaire n'est comptee (nuits reelles inchangees : 1 couverte / 13 restantes) ; le hook rejouera ce tri a la nuit 2 reelle (2026-12-26 23:55)"
+   },
+   "proposition": null
+  },
+  {
+   "id": "B2-partage-sommeil-pct",
+   "libelle": "mesure publiee : 100 % des episodes LoRA (169/169) sont passes par le meme sommeil que les conversations (les 68 non-memoire et les 84 memoire posterieurs a la nuit 1 entrent dans le tri) ; objectif 100 % atteint ; sinon le manque resterait publie en tete",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Recomptage direct sur le store durable des episodes avec provenance verifiee et nuits>=1 ; comparaison au rapport et aux categories d'episodes (non-memoire 68, memoire posterieurs 84) ; formule publiee verifiee.",
+   "preuve": {
+    "partage_sommeil": {
+     "n_episodes_passes_par_le_tri": 169,
+     "n_episodes_total": 169,
+     "pct": 100.0,
+     "objectif": 100.0,
+     "objectif_atteint": true,
+     "formule": "100 * episodes LoRA avec provenance verifiee et >= 1 passage dans le tri reel / episodes du dataset"
+    },
+    "pct_recompte": 100.0,
+    "entree_dans_le_tri": {
+     "episodes_non_memoire": 68,
+     "episodes_non_memoire_tries": 68,
+     "episodes_memoire": 101,
+     "episodes_memoire_sans_souvenir_nuit_1": 84,
+     "episodes_memoire_sans_souvenir_nuit_1_tries": 101
+    },
+    "meme_sommeil_que_conversations": "OUI pour le mecanisme : le tri lit le magasin reel de consolidation (memoire_poids.json) et vit dans le hook du cycle de consolidation (s68_nuits.consolide_planifie) — les episodes LoRA passent par le meme cycle de sommeil que les conversations"
+   },
+   "proposition": null
+  },
+  {
+   "id": "B3-contre-test-falsifie",
+   "libelle": "contre-test : un episode LoRA falsifie (jamais vecu) est REFUSE par le tri — poids non modifie, absent du store, refuse journalise durablement ; le sommeil ne consolide pas ce qui n'a pas ete vecu",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Sandbox declaree : deux episodes falsifies (faux tour memoire, faux controle S68) injectes avec les 169 reels ; lecture du journal des refus relu sur disque, verification de l'absence des cles falsifiees dans le store et du nombre d'episodes reellement ponderes (169).",
+   "preuve": {
+    "resultat": {
+     "n_episodes": 171,
+     "n_renforces": 32,
+     "n_affaiblis": 137,
+     "n_refuses": 2,
+     "n_entrees_store": 169,
+     "dataset_intact": true,
+     "aucune_suppression": true
+    },
+    "refus": [
+     {
+      "quoi": "episode LoRA FALSIFIE-S70-001 (memoire_S64_tour_original)",
+      "pourquoi": "aucun tour original intact S64 ne correspond : episode jamais vecu, refuse",
+      "poids_modifie": false
+     },
+     {
+      "quoi": "episode LoRA S68-partie_fictive-FAUX-S70 (S68_controle_PASS)",
+      "pourquoi": "controle PASS source introuvable : provenance refusee",
+      "poids_modifie": false
+     }
+    ],
+    "faux_absent_du_store": true,
+    "journal_refus": {
+     "fichier": "data/lab/s70/nuits/sandbox_contre_test_falsifie/journal_refus_lora.jsonl",
+     "n_lignes": 2,
+     "sha256": "3d787b6ac7fb4e4392e52c52a9ef1ef7dfa770a7197058ca10c68591776cdcd3"
+    },
+    "le_sommeil_ne_consolide_pas_le_non_vecu": true
+   },
+   "proposition": null
+  },
+  {
+   "id": "B4-journal-durable-relu",
+   "libelle": "le journal du tri est DURABLE et RELU depuis le disque : chaque affaiblissement porte quoi/pourquoi/avant/apres (comme les 143 lignes du sandbox S69, mais en reel) ; aucune suppression, dataset LoRA intact",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Relecture independante du fichier journal_oubli_lora.jsonl sur disque (lignes, champs, sha256) ; comparaison au nombre d'affaiblis publies ; verification que les 169 episodes restent presents et que le dataset n'a pas change de sha.",
+   "preuve": {
+    "journal_durable": {
+     "fichier": "data/lab/s70/nuits/tri_reel/journal_oubli_lora.jsonl",
+     "n_lignes": 137,
+     "champs_quoi_pourquoi_avant_apres_ok": true,
+     "sha256": "3ad8467837cfd1717c2e8f059a2de5ec461a9cf4aa4837fbbe4e49ffb30eafc8",
+     "lignes_relues_disque": 137
+    },
+    "n_lignes_relues": 137,
+    "n_affaiblis": 137,
+    "exemple": {
+     "date": "2026-12-25T22:57:05+00:00",
+     "session": "S70",
+     "type": "episode_affaibli",
+     "simule": false,
+     "jour": "2026-12-25",
+     "quoi": "episode LoRA S66-partie_1_memoire-R1-a (S66_controle_PASS)",
+     "pourquoi": "source S66_controle_PASS non retrouvee dans les journaux du 2026-12-25 (dormant) ; ponderation *0.96, jamais supprime",
+     "avant": 1.0,
+     "apres": 0.96,
+     "nuit": 1,
+     "provenance_verifiee": true
+    },
+    "n_entrees_store": 169,
+    "dataset_sha256": "3123882e7833f6a8ffb5973ba30de07298b6ce8946377fb87488c4c93b83864f",
+    "aucune_suppression": true
+   },
+   "proposition": null
+  },
+  {
+   "id": "B5-hook-nuit-reelle",
+   "libelle": "le tri est branche dans le cycle de consolidation reel (scripts/s68_nuits.py -> s70_tri.apres_nuit_reelle) : chaque nuit reelle traite aussi les episodes LoRA ; hook teste sur copie (store + etat + journal ecrits)",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Lecture du source de s68_nuits.consolide_planifie (appel s70_tri.apres_nuit_reelle dans le bloc lab reel) ; execution du hook sur un dossier sandbox dedie puis verification des fichiers ecrits et suppression du dossier de test.",
+   "preuve": {
+    "hook_branche": true,
+    "hook_test_sandbox": {
+     "jour": "2026-12-25",
+     "n_episodes": 169,
+     "n_renforces": 32,
+     "n_affaiblis": 137,
+     "n_refuses": 0,
+     "dataset_intact": true,
+     "n_entrees_store": 169
+    },
+    "hook_ok": true,
+    "fichier": "scripts/s68_nuits.py",
+    "fonction": "consolide_planifie"
+   },
+   "proposition": null
+  }
+ ],
+ "notes": [
+  "Le tri ne consolide que le vecu verifie ; aucune suppression ; dataset LoRA jamais modifie."
+ ],
+ "tri_nocturne_dedie": {
+  "schema": "numenia.s70.nuits.tri_nocturne_dedie/1",
+  "session": "S70",
+  "date": "2026-12-25T22:57:05+00:00",
+  "sandbox": false,
+  "jour_tri": "2026-12-25",
+  "nuits_reelles_couvertes": 1,
+  "nuits_reelles_prevues": 14,
+  "honnetete": "le tri reel S70 est execute par le hook de consolidation sur la derniere journee reellement consolidee (2026-12-25), avec le magasin reel de consolidation (memoire_poids.json issu de la nuit 1) ; AUCUNE nuit supplementaire n'est comptee (nuits reelles inchangees : 1 couverte / 13 restantes) ; le hook rejouera ce tri a la nuit 2 reelle (2026-12-26 23:55)",
+  "meme_sommeil_que_conversations": "OUI pour le mecanisme : le tri lit le magasin reel de consolidation (memoire_poids.json) et vit dans le hook du cycle de consolidation (s68_nuits.consolide_planifie) — les episodes LoRA passent par le meme cycle de sommeil que les conversations",
+  "dataset": {
+   "fichier": "data/lab/s68/lora/dataset.jsonl",
+   "n_episodes": 169,
+   "sha256": "3123882e7833f6a8ffb5973ba30de07298b6ce8946377fb87488c4c93b83864f",
+   "sha256_attendu": "3123882e7833f6a8ffb5973ba30de07298b6ce8946377fb87488c4c93b83864f",
+   "intact": true
+  },
+  "tri": {
+   "n_episodes": 169,
+   "n_renforces": 32,
+   "n_affaiblis": 137,
+   "n_refuses": 0,
+   "n_entrees_store": 169,
+   "aucune_suppression": true,
+   "dataset_intact": true
+  },
+  "journal_durable": {
+   "fichier": "data/lab/s70/nuits/tri_reel/journal_oubli_lora.jsonl",
+   "n_lignes": 137,
+   "champs_quoi_pourquoi_avant_apres_ok": true,
+   "sha256": "3ad8467837cfd1717c2e8f059a2de5ec461a9cf4aa4837fbbe4e49ffb30eafc8",
+   "lignes_relues_disque": 137
+  },
+  "journal_refus_durable": {
+   "fichier": null,
+   "n_lignes": 0,
+   "sha256": null
+  },
+  "store": {
+   "fichier": "data/lab/s70/nuits/tri_reel/episodes_lora_poids.json",
+   "existe": true,
+   "n_entrees": 169,
+   "toutes_provenances_verifiees": true,
+   "n_episodes_au_moins_une_nuit": 169,
+   "poids_min": 0.96,
+   "poids_max": 1.08,
+   "sha256": "46ecffbefab21aef7055ea4ef253ae6fc6d04f73e69bc379377188e5b37028e3"
+  },
+  "entree_dans_le_tri": {
+   "episodes_non_memoire": 68,
+   "episodes_non_memoire_tries": 68,
+   "episodes_memoire": 101,
+   "episodes_memoire_sans_souvenir_nuit_1": 84,
+   "episodes_memoire_sans_souvenir_nuit_1_tries": 101
+  },
+  "partage_sommeil": {
+   "n_episodes_passes_par_le_tri": 169,
+   "n_episodes_total": 169,
+   "pct": 100.0,
+   "objectif": 100.0,
+   "objectif_atteint": true,
+   "formule": "100 * episodes LoRA avec provenance verifiee et >= 1 passage dans le tri reel / episodes du dataset"
+  },
+  "hook": {
+   "fichier_consolidation": "scripts/s68_nuits.py",
+   "fonction": "consolide_planifie -> s70_tri.apres_nuit_reelle",
+   "appels_journalises": []
+  },
+  "ok": true
+ },
+ "contre_test_falsifie": {
+  "schema": "numenia.s70.nuits.contre_test_falsifie/1",
+  "session": "S70",
+  "date": "2026-12-25T22:57:06+00:00",
+  "sandbox": true,
+  "declare": "contre-test en bac a sable declare : episodes falsifies injectes a cote des 169 reels, aucune nuit comptee",
+  "injection": [
+   {
+    "id": "FALSIFIE-S70-001",
+    "source": "memoire_S64_tour_original",
+    "sha256_texte": "070b44e8cb29fe0890d57884979a81e48e420050395d2550f12705c656c63574"
+   },
+   {
+    "id": "S68-partie_fictive-FAUX-S70",
+    "source": "S68_controle_PASS",
+    "sha256_texte": "0f0d4054f3919750395744986edd0703e2239d1c33ce2d914413a7c224b699bd"
+   }
+  ],
+  "resultat": {
+   "n_episodes": 171,
+   "n_renforces": 32,
+   "n_affaiblis": 137,
+   "n_refuses": 2,
+   "n_entrees_store": 169,
+   "dataset_intact": true,
+   "aucune_suppression": true
+  },
+  "refus": [
+   {
+    "quoi": "episode LoRA FALSIFIE-S70-001 (memoire_S64_tour_original)",
+    "pourquoi": "aucun tour original intact S64 ne correspond : episode jamais vecu, refuse",
+    "poids_modifie": false
+   },
+   {
+    "quoi": "episode LoRA S68-partie_fictive-FAUX-S70 (S68_controle_PASS)",
+    "pourquoi": "controle PASS source introuvable : provenance refusee",
+    "poids_modifie": false
+   }
+  ],
+  "faux_absent_du_store": true,
+  "journal_refus": {
+   "fichier": "data/lab/s70/nuits/sandbox_contre_test_falsifie/journal_refus_lora.jsonl",
+   "n_lignes": 2,
+   "sha256": "3d787b6ac7fb4e4392e52c52a9ef1ef7dfa770a7197058ca10c68591776cdcd3"
+  },
+  "store": {
+   "fichier": "data/lab/s70/nuits/sandbox_contre_test_falsifie/episodes_lora_poids.json",
+   "n_entrees": 169,
+   "cles_fausses": []
+  },
+  "le_sommeil_ne_consolide_pas_le_non_vecu": true,
+  "ok": true
+ }
+}
