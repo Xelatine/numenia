@@ -74,13 +74,24 @@ def talk(args) -> int:
 
 
 def consolide(args) -> int:
-    """S67 — cycle de consolidation (sommeil de Numenia), appelable manuellement ou par planificateur."""
-    import json
-    import s67_consolidation as A
+    """S68 — consolidation au vrai moment : jour vecu + rattrapage des nuits manquees.
 
-    res = A.cycle(jour=args.jour, rever_actif=not args.sans_reve, forcer=bool(args.forcer))
-    resume = {k: res[k] for k in ("jour", "nuit", "simule", "deja_fait", "renforcer", "affaiblir_souvenirs", "extraire", "hypotheses", "reve", "duree_ms") if k in res}
-    print(json.dumps(resume, ensure_ascii=False, indent=1))
+    `--planifie` est appele par la tache planifiee locale (chaque nuit).  Sans
+    option, le cycle du jour reellement vecu tourne et les jours manques sont
+    rattrapes avec la mention journalisee « consolidation en retard ».
+    """
+    import json
+    if args.jour is not None or args.sans_reve:
+        import s67_consolidation as A
+
+        res = A.cycle(jour=args.jour, rever_actif=not args.sans_reve, forcer=bool(args.forcer))
+        resume = {k: res[k] for k in ("jour", "nuit", "simule", "deja_fait", "renforcer", "affaiblir_souvenirs", "extraire", "hypotheses", "reve", "duree_ms") if k in res}
+        print(json.dumps(resume, ensure_ascii=False, indent=1))
+        return 0
+    import s68_nuits as N
+
+    res = N.consolide_planifie(forcer=bool(args.forcer))
+    print(json.dumps(res, ensure_ascii=False, indent=1))
     return 0
 
 
@@ -91,6 +102,7 @@ def main(argv=None) -> int:
     c.add_argument("--jour", default=None, help="journee a relire (AAAA-MM-JJ, defaut aujourd'hui)")
     c.add_argument("--sans-reve", action="store_true", help="desactive le reve (pensee de la nuit)")
     c.add_argument("--forcer", action="store_true", help="relance un cycle deja fait pour ce jour")
+    c.add_argument("--planifie", action="store_true", help="S68 : mode planificateur (jour vecu + rattrapage des nuits manquees, journalise)")
     t = sub.add_parser("talk", help="parler a Numenia (rendu ecrit par defaut, --brut pour l'operateur)")
     t.add_argument("--brut", action="store_true", help="desactive le filtre de rendu ecrit pour l'operateur seul")
     t.add_argument("--question", default=None)
