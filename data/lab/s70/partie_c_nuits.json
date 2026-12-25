@@ -3,7 +3,7 @@
  "session": "S70",
  "partie": "C",
  "titre": "Les nuits reelles : verifier, publier, ne pas feindre",
- "date": "2026-12-25T22:58:55+00:00",
+ "date": "2026-12-25T23:02:32+00:00",
  "methode_independante": "Etat frais du planificateur et des cycles reels, courbe reelle recalculee et ecart rejeu/reel, rattrapage, tri LoRA en nuit reelle.",
  "ok": true,
  "n_controles": 5,
@@ -15,13 +15,13 @@
  "controles": [
   {
    "id": "C1-etat-nuits-reelles",
-   "libelle": "etat frais du sommeil reel : 1 nuit reelle couverte / 13 restantes, 0 nouvelle, 0 simulation ; la nuit du 2026-12-26 23:55 n'a PAS encore eu lieu (publie tel quel, prochaine nuit attendue 2026-12-26T23:55+01:00) ; le declenchement de ce soir 23:55 ne cree pas de double cycle",
+   "libelle": "etat frais du sommeil reel : 1 nuit reelle couverte / 13 restantes, 0 nouvelle, 0 simulation ; la nuit du 2026-12-26 23:55 n'a PAS encore eu lieu (publie tel quel, prochaine nuit attendue 2026-12-26T23:55+01:00) ; le declenchement de ce soir 23:55 suit la journee locale (journee deja consolidee => pas de double cycle ; sinon il consolide la nouvelle journee)",
    "statut": "PASS",
    "gravite": null,
    "methode_independante": "Lecture directe des cycles reels (simule=False) du magasin S67, interrogation schtasks /XML de la tache NumeniaConsolidation_S68, horloge locale et rapport etat_nuits_s70.json ; aucune nuit simulee comptee.",
    "preuve": {
     "etat": {
-     "maintenant_local": "2026-12-25T23:58:54+01:00",
+     "maintenant_local": "2026-12-26T00:02:31+01:00",
      "cycles_reels": 1,
      "cycles_simules": 0,
      "n_nuits_reelles_couvertes": 1,
@@ -35,15 +35,17 @@
       "a_eu_lieu": false,
       "pas_encore_echue": true,
       "prochaine_nuit_reelle_attendue": "2026-12-26T23:55:00+01:00",
-      "constat": "la nuit du 2026-12-26 23:55 n'a PAS encore eu lieu (maintenant local 2026-12-25T23:58:54+01:00 < 2026-12-26T23:55:00+01:00) : aucune nuit n'est inventee ; nuits reelles = 1/14, prochaine attendue 2026-12-26T23:55:00+01:00"
+      "constat": "la nuit du 2026-12-26 23:55 n'a PAS encore eu lieu (maintenant local 2026-12-26T00:02:31+01:00 < 2026-12-26T23:55:00+01:00) : aucune nuit n'est inventee ; nuits reelles = 1/14, prochaine attendue 2026-12-26T23:55:00+01:00"
      },
      "ce_soir_2355": {
-      "quand": "2026-12-25T23:55:00+01:00",
-      "journee_deja_consolidee": true,
-      "fera_un_nouveau_cycle": false,
-      "note": "la journee 2026-12-25 est deja consolidee (dernier jour 2026-12-25) : le declenchement de 23:55 ne cree pas de double cycle"
+      "quand": "2026-12-26T23:55:00+01:00",
+      "journee_deja_consolidee": false,
+      "fera_un_nouveau_cycle": true,
+      "note": "la journee 2026-12-26 n'est pas encore consolidee : le cycle de 23:55 la consolidera"
      }
     },
+    "journee_courante": "2026-12-26",
+    "journee_deja_consolidee": false,
     "planificateur": {
      "tache": "NumeniaConsolidation_S68",
      "heure_locale": "23:55",
@@ -73,7 +75,7 @@
       "poids_moyen_utiles": 1.0,
       "rang_premier_inutile": 1.0,
       "poids_moyen_inutiles": 1.0,
-      "latence_mediane_ms": 0.6441,
+      "latence_mediane_ms": 0.8628,
       "n_utiles": 18,
       "n_inutiles": 4
      },
@@ -128,7 +130,7 @@
      "poids_moyen_utiles": 1.16,
      "rang_premier_inutile": 9.0,
      "poids_moyen_inutiles": 0.96,
-     "latence_mediane_ms": 0.6355,
+     "latence_mediane_ms": 0.8002,
      "n_utiles": 18,
      "n_inutiles": 4,
      "n_evenements_oubli_reels": 4,
@@ -227,8 +229,8 @@
  "etat_nuits": {
   "schema": "numenia.s70.nuits.etat/1",
   "session": "S70",
-  "date": "2026-12-25T22:58:54+00:00",
-  "maintenant_local": "2026-12-25T23:58:54+01:00",
+  "date": "2026-12-25T23:02:31+00:00",
+  "maintenant_local": "2026-12-26T00:02:31+01:00",
   "planificateur": {
    "tache": "NumeniaConsolidation_S68",
    "heure_locale": "23:55",
@@ -251,13 +253,13 @@
    "a_eu_lieu": false,
    "pas_encore_echue": true,
    "prochaine_nuit_reelle_attendue": "2026-12-26T23:55:00+01:00",
-   "constat": "la nuit du 2026-12-26 23:55 n'a PAS encore eu lieu (maintenant local 2026-12-25T23:58:54+01:00 < 2026-12-26T23:55:00+01:00) : aucune nuit n'est inventee ; nuits reelles = 1/14, prochaine attendue 2026-12-26T23:55:00+01:00"
+   "constat": "la nuit du 2026-12-26 23:55 n'a PAS encore eu lieu (maintenant local 2026-12-26T00:02:31+01:00 < 2026-12-26T23:55:00+01:00) : aucune nuit n'est inventee ; nuits reelles = 1/14, prochaine attendue 2026-12-26T23:55:00+01:00"
   },
   "ce_soir_2355": {
-   "quand": "2026-12-25T23:55:00+01:00",
-   "journee_deja_consolidee": true,
-   "fera_un_nouveau_cycle": false,
-   "note": "la journee 2026-12-25 est deja consolidee (dernier jour 2026-12-25) : le declenchement de 23:55 ne cree pas de double cycle"
+   "quand": "2026-12-26T23:55:00+01:00",
+   "journee_deja_consolidee": false,
+   "fera_un_nouveau_cycle": true,
+   "note": "la journee 2026-12-26 n'est pas encore consolidee : le cycle de 23:55 la consolidera"
   },
   "rattrapage": {
    "n_evenements_rattrapage_reels": 0,
@@ -274,7 +276,7 @@
  "courbe_reelle": {
   "schema": "numenia.s70.nuits.courbe/1",
   "session": "S70",
-  "date": "2026-12-25T22:58:55+00:00",
+  "date": "2026-12-25T23:02:31+00:00",
   "honnetete": "aucune nuit n'est simulee : seuls les cycles simule=False du magasin reel sont comptes ; les nuits restantes seront produites par le planificateur au fil des jours reellement vecus",
   "planificateur": {
    "tache": "NumeniaConsolidation_S68",
@@ -296,13 +298,13 @@
    "a_eu_lieu": false,
    "pas_encore_echue": true,
    "prochaine_nuit_reelle_attendue": "2026-12-26T23:55:00+01:00",
-   "constat": "la nuit du 2026-12-26 23:55 n'a PAS encore eu lieu (maintenant local 2026-12-25T23:58:54+01:00 < 2026-12-26T23:55:00+01:00) : aucune nuit n'est inventee ; nuits reelles = 1/14, prochaine attendue 2026-12-26T23:55:00+01:00"
+   "constat": "la nuit du 2026-12-26 23:55 n'a PAS encore eu lieu (maintenant local 2026-12-26T00:02:31+01:00 < 2026-12-26T23:55:00+01:00) : aucune nuit n'est inventee ; nuits reelles = 1/14, prochaine attendue 2026-12-26T23:55:00+01:00"
   },
   "ce_soir_2355": {
-   "quand": "2026-12-25T23:55:00+01:00",
-   "journee_deja_consolidee": true,
-   "fera_un_nouveau_cycle": false,
-   "note": "la journee 2026-12-25 est deja consolidee (dernier jour 2026-12-25) : le declenchement de 23:55 ne cree pas de double cycle"
+   "quand": "2026-12-26T23:55:00+01:00",
+   "journee_deja_consolidee": false,
+   "fera_un_nouveau_cycle": true,
+   "note": "la journee 2026-12-26 n'est pas encore consolidee : le cycle de 23:55 la consolidera"
   },
   "points_reels": [
    {
@@ -315,7 +317,7 @@
     "poids_moyen_utiles": 1.0,
     "rang_premier_inutile": 1.0,
     "poids_moyen_inutiles": 1.0,
-    "latence_mediane_ms": 0.6441,
+    "latence_mediane_ms": 0.8628,
     "n_utiles": 18,
     "n_inutiles": 4
    },
@@ -553,7 +555,7 @@
    "poids_moyen_utiles": 1.16,
    "rang_premier_inutile": 9.0,
    "poids_moyen_inutiles": 0.96,
-   "latence_mediane_ms": 0.6355,
+   "latence_mediane_ms": 0.8002,
    "n_utiles": 18,
    "n_inutiles": 4,
    "n_evenements_oubli_reels": 4,

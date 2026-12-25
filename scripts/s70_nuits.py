@@ -217,6 +217,11 @@ def verifier() -> dict:
     tous = C.lire_jsonl(CONS._dirs()["cycles"])
     Ctl = []
     n2 = e.get("nuit_2026_12_26_23_55") or {}
+    # Horloge reelle : le declenchement de 23:55 suit la journee locale ; double cycle seulement si la journee courante est deja consolidee.
+    maintenant = _parse_date(e.get("maintenant_local"))
+    aujourdhui = maintenant.strftime("%Y-%m-%d") if maintenant else None
+    journee_deja = bool(aujourdhui is not None and aujourdhui == e.get("dernier_jour_consolide"))
+    cs = e.get("ce_soir_2355") or {}
     ok_c1 = bool(
         e.get("planificateur", {}).get("tache_presente_xml") is True
         and e.get("cycles_reels") == len(reels) == 1 and all(not c.get("simule") for c in reels)
@@ -227,18 +232,19 @@ def verifier() -> dict:
         and n2.get("a_eu_lieu") is False and n2.get("pas_encore_echue") is True
         and n2.get("prochaine_nuit_reelle_attendue") and str(n2.get("prochaine_nuit_reelle_attendue")).startswith("2026-12-26T23:55")
         and "PAS encore eu lieu" in str(n2.get("constat"))
-        and e.get("ce_soir_2355", {}).get("journee_deja_consolidee") is True and e.get("ce_soir_2355", {}).get("fera_un_nouveau_cycle") is False
+        and cs.get("journee_deja_consolidee") is journee_deja and cs.get("fera_un_nouveau_cycle") is (not journee_deja)
         and cb.get("n_nuits_reelles_couvertes") == 1 and cb.get("n_nuits_reelles_restantes") == 13
         and "aucune nuit n'est simulee" in str(e.get("honnetete", "")).lower()
     )
     Ctl.append(C.controle(
         "C1-etat-nuits-reelles",
-        "etat frais du sommeil reel : 1 nuit reelle couverte / 13 restantes, 0 nouvelle, 0 simulation ; la nuit du 2026-12-26 23:55 n'a PAS encore eu lieu (publie tel quel, prochaine nuit attendue 2026-12-26T23:55+01:00) ; le declenchement de ce soir 23:55 ne cree pas de double cycle",
+        "etat frais du sommeil reel : 1 nuit reelle couverte / 13 restantes, 0 nouvelle, 0 simulation ; la nuit du 2026-12-26 23:55 n'a PAS encore eu lieu (publie tel quel, prochaine nuit attendue 2026-12-26T23:55+01:00) ; le declenchement de ce soir 23:55 suit la journee locale (journee deja consolidee => pas de double cycle ; sinon il consolide la nouvelle journee)",
         "PASS" if ok_c1 else "ECHEC", None if ok_c1 else "majeure",
         "Lecture directe des cycles reels (simule=False) du magasin S67, interrogation schtasks /XML de la tache NumeniaConsolidation_S68, horloge locale et rapport etat_nuits_s70.json ; aucune nuit simulee comptee.",
         {"etat": {k: e.get(k) for k in ("maintenant_local", "cycles_reels", "cycles_simules", "n_nuits_reelles_couvertes",
                                         "n_nuits_reelles_restantes", "nuits_reelles_jours", "dernier_jour_consolide",
                                         "nuit_2026_12_26_23_55", "ce_soir_2355")},
+         "journee_courante": aujourdhui, "journee_deja_consolidee": journee_deja,
          "planificateur": e.get("planificateur")},
     ))
     ecarts = cb.get("ecarts_rejeu_vs_reel") or []
