@@ -248,9 +248,9 @@ def executer() -> dict:
                         "champs_quoi_pourquoi_ok": champs_ok, "aucune_suppression_reelle": len(A.charger_poids(d)["souvenirs"]) == 22,
                         "aucune_hypothese_durcie": not any(h.get("statut") == "confirmee" for h in A.charger_hypotheses(sim_dirs)["hypotheses"].values()),
                         "lora_sandbox": {"n_renforces": res_tri.get("n_renforces"), "n_affaiblis": res_tri.get("n_affaiblis"),
-                                         "journalises": jl.get("n"), "journal_fichier": C.rel(jp) if jp is not None else None,
+                                         "journalises": jl.get("n"), "journal_fichier": S.rel(jp) if jp is not None else None,
                                          "journal_lignes_relues_disque": len(lignes_lora), "journal_champs_ok": champs_lora_ok,
-                                         "store_fichier": C.rel(sp_path) if sp_path is not None else None, "store_ok": store_lora_ok,
+                                         "store_fichier": S.rel(sp_path) if sp_path is not None else None, "store_ok": store_lora_ok,
                                          "dataset_intact": res_tri.get("dataset_intact"), "episodes_presents": sp.get("n_entrees")}}
     except Exception as exc:
         ok_oubli = False

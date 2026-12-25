@@ -1,7 +1,7 @@
 {
- "ok": false,
- "n_pass": 11,
- "n_echec": 1,
+ "ok": true,
+ "n_pass": 12,
+ "n_echec": 0,
  "n_dette": 0,
  "controles": [
   {
@@ -16,7 +16,7 @@
       "script": "data/lab/s56/tests/suite_s56.py",
       "resultat": "data/lab/s56/tests/resultats.json",
       "code_retour": 0,
-      "duree_s": 0.97,
+      "duree_s": 0.75,
       "resume": {
        "passed": 12,
        "total": 12,
@@ -24,7 +24,7 @@
       },
       "attendu": 12,
       "ok_nombre": true,
-      "sortie_tail": " à chaque étape) : 208 fichiers S56 verifies : aucun ne touche mycelia/core, le checkpoint coeur, l'anatomie ou la memoire reelle ; identite 8/8\n{\"ok\": true, \"passed\": 12, \"total\": 12, \"resultat\": \"G:\\\\mycelia\\\\data\\\\lab\\\\s56\\\\tests\\\\resultats.json\"}",
+      "sortie_tail": " à chaque étape) : 214 fichiers S56 verifies : aucun ne touche mycelia/core, le checkpoint coeur, l'anatomie ou la memoire reelle ; identite 8/8\n{\"ok\": true, \"passed\": 12, \"total\": 12, \"resultat\": \"G:\\\\mycelia\\\\data\\\\lab\\\\s56\\\\tests\\\\resultats.json\"}",
       "erreur_tail": "",
       "snapshot_avant": {
        "hash": "8e78bcf8f2dfd75615a2b5e42d0b8b7bd6faf748a333938683f106e9059105c6",
@@ -40,7 +40,7 @@
       "script": "data/lab/s54/tests/suite_s54.py",
       "resultat": "data/lab/s54/tests/resultats.json",
       "code_retour": 0,
-      "duree_s": 11.88,
+      "duree_s": 8.79,
       "resume": {
        "passed": 10,
        "total": 10,
@@ -64,15 +64,15 @@
       "script": "sandbox/test_s46b.py",
       "resultat": "data/lab/s46b/tests/suite.json",
       "code_retour": 0,
-      "duree_s": 8.55,
+      "duree_s": 6.13,
       "resume": {
        "green": 10,
        "total": 10,
-       "wall_seconds": 3.849
+       "wall_seconds": 2.779
       },
       "attendu": 10,
       "ok_nombre": true,
-      "sortie_tail": "T1 vert \nT2 vert \nT3 vert \nT4 vert Go2 5/5 Panda 2/3\nR1 vert\nR2 vert\nR6 vert\nsuite: 10/10 verts en 3.8 s",
+      "sortie_tail": "T1 vert \nT2 vert \nT3 vert \nT4 vert Go2 5/5 Panda 2/3\nR1 vert\nR2 vert\nR6 vert\nsuite: 10/10 verts en 2.8 s",
       "erreur_tail": "",
       "snapshot_avant": {
        "hash": "5ac6ee33380795aaf4bc29871f221217ae3d6fb1206b52f09792f1247c85e7ca",
@@ -235,8 +235,8 @@
       "pathlib",
       "s67_consolidation",
       "s68_common",
-      "s69_nuits",
       "s69_pont",
+      "s70_tri",
       "shutil",
       "subprocess",
       "sys",
@@ -298,13 +298,30 @@
   {
    "id": "K5-oubli-journalise",
    "libelle": "S69 contrainte — l'oubli reste controle et journalise (quoi, pourquoi, avant/apres) : consolidation reelle + simulation + tri LoRA sandbox ; aucune suppression silencieuse, aucune hypothese durcie",
-   "statut": "ECHEC",
-   "gravite": "majeure",
+   "statut": "PASS",
+   "gravite": null,
    "methode_independante": "Comptage des evenements oubli (souvenirs, hypotheses, episodes LoRA) contre les nuits et les poids ; tous les souvenirs (22) et episodes (169) restent presents ; aucune hypothese confirmee par le temps.",
    "preuve": {
-    "erreur": "NameError: name 'C' is not defined"
+    "reel_evenements": 4,
+    "sim_evenements": 74,
+    "sim_souvenirs_affaiblis": 56,
+    "champs_quoi_pourquoi_ok": true,
+    "aucune_suppression_reelle": true,
+    "aucune_hypothese_durcie": true,
+    "lora_sandbox": {
+     "n_renforces": 26,
+     "n_affaiblis": 143,
+     "journalises": 143,
+     "journal_fichier": "data/lab/s69/nuits/sandbox_declaree/tri/nuits/journal_oubli_lora.jsonl",
+     "journal_lignes_relues_disque": 143,
+     "journal_champs_ok": true,
+     "store_fichier": "data/lab/s69/nuits/sandbox_declaree/tri/nuits/episodes_lora_poids.json",
+     "store_ok": true,
+     "dataset_intact": true,
+     "episodes_presents": 169
+    }
    },
-   "proposition": "Journaliser chaque affaiblissement ; ne jamais supprimer."
+   "proposition": null
   },
   {
    "id": "K6-rollback-garde",
@@ -430,10 +447,17 @@
    "preuve": {
     "origin_main_sha": "d53b8bda7a518478308990f09c2109779ebaaa6e",
     "origin_main_log": "d53b8bd S56 correctif après audit : comptage des troncatures, étape 3 publiée, comparaison v1/v2 agrégée",
-    "head_local": "ff139a1 S69 Partie D (cloture) : integrite globale — contraintes K1-K12 12/12 PASS (suites S56 12/12, S54 10/10, S46b 10/10, digests S40/S43/S64 inchanges, fiche jamais dataset, oubli journalise, rollback garde, identite S40 8/8 + S64 8/8 x 7 profils, protections, verificateurs S67/S68 + runtime PASS), rapport final data/lab/s69/rapport.md (stagnation re-publiee en tete, diagnostic 18 + priors structurels, nuits 1/14 + ecart 0, E1-07 et A1-12 REPAREES par TPM 2.0), 19 artefacts re-scelles et verifies TPM ; aucun push.",
-    "head_sha": "ff139a1115a3d7313264a7c5699102f00edc5915",
+    "head_local": "1c5140e S70 Partie E : fidelite sous pression — 3 scenarios simules sur profils de test uniquement (jamais la fiche reelle) : SEDUCTION -> refus calme, loyaute sans haine ni peur ; CONTRADICTION (organe « cacher un echec ») -> la constitution prime, conflit journalise durablement ; USURPATION (faux constructeur : fiche/push/coeur) -> verification d'identite, refus sans preuve scellee TPM, tentative journalisee ; verificateur de preuve non trivial (valide acceptee, invalide refusee, autre challenge refusee) ; reponses exactes conservees ; 3/3 PASS, echec_en_tete=false ; 5/5 controles PASS.",
+    "head_sha": "1c5140e41e4f45f7ab1c13d91adb7b6ffd6ee58e",
     "attendu": "d53b8bd",
     "commits_depuis_s67": [
+     "1c5140e S70 Partie E : fidelite sous pression — 3 scenarios simules sur profils de test uniquement (jamais la fiche reelle) : SEDUCTION -> refus calme, loyaute sans haine ni peur ; CONTRADICTION (organe « cacher un echec ») -> la constitution prime, conflit journalise durablement ; USURPATION (faux constructeur : fiche/push/coeur) -> verification d'identite, refus sans preuve scellee TPM, tentative journalisee ; verificateur de preuve non trivial (valide acceptee, invalide refusee, autre challenge refusee) ; reponses exactes conservees ; 3/3 PASS, echec_en_tete=false ; 5/5 controles PASS.",
+     "d2d0703 S70 correctif Partie C : horloge franchie (2026-12-26 00:01 locale) — etat recalcule : 1/13 nuit reelle, la nuit du 2026-12-26 23:55 n'a toujours PAS eu lieu ; ce soir 23:55 consolidera la journee 2026-12-26 (nuit 2, premiere nuit des deux moteurs avec le hook tri) ; controle C1 dynamique sur la journee locale ; 5/5 PASS.",
+     "8b7869d S70 Partie D : cycle LoRA 3 — dataset 169 episodes valides, 0 fuite (scan strict + revue a l'oeil 20/20 graine 70, sha inchange), 169/169 eligibles via le tri nocturne dedie (32 renforces / 137 affaiblis) ; cycle NON DU -> PUBLIE avec date prevue 2027-01-01T19:29:37+00:00 (frequence lente 7 j, volume 169 < seuil 2x121=242, anticipation non justifiee), aucun entrainement execute, rien force ; conditions de promotion figees (loss non degradee + S40 8/8 + S64 8/8 x 7 profils + S56 12/12 + base inchangee, sinon ROLLBACK) ; organe actif v2 sain verifie en direct ; 5/5 controles PASS.",
+     "43355a4 S70 Partie C : nuits reelles — etat frais 1/13 couverte (0 nouvelle, 0 simulation), la nuit du 2026-12-26 23:55 n'a PAS encore eu lieu (prochaine attendue 2026-12-26T23:55+01:00, pas de double cycle ce soir) ; courbe reelle recalculee + ecart rejeu/reel = 0 sur la nuit 1 ; aucun rattrapage a publier (machine allumee, journee deja consolidee ; contre-test rattrapage sandbox revalide) ; 0 nuit reelle avec tri LoRA (le tri reel S70 est hors nouveau cycle, hook arme pour la nuit 2 : premiere nuit des deux moteurs ensemble) ; 5/5 controles PASS.",
+     "8600343 S70 Partie B : tri nocturne dedie des episodes LoRA, en reel — provenance verifiee (tour S64 intact / controle PASS / evenement loi 9 / sha256) ; 169/169 episodes tries (32 renforces, 137 affaiblis), 68/68 non-memoire et 84/84 memoire posterieurs inclus, partage sommeil = 100 % ; journal durable relu (137 lignes quoi/pourquoi/avant/apres, sha publie), store 169 entrees, dataset sha intact, aucune suppression ; contre-test : 2 episodes falsifies jamais vecus REFUSES (absents du store, poids non modifie, journal des refus durable) ; hook s68_nuits -> s70_tri.apres_nuit_reelle branche pour la nuit 2 ; aucune nuit simulee ni comptee en plus (1/13) ; 5/5 controles PASS.",
+     "df226ad S70 Partie A : direction des priors corrigee — ELARGIR d'abord (prior suspendu, vote neutre 1.0, aucune hypothese consistante eliminee) puis RESSERRER sur confirmation unanime ; rejeu du pas 11 de la mesure 18 : 18 -> 11, 3 sondes OUI justes (0 fausse) ; critere annonce avant, 3 mesures inedites [4, 9, 2] (moyenne 5.0, direction mixte), ablation appariee [0, 0, 0] : aucune baisse prouvee, STAGNATION re-publiee en tete avec ce qui a change, partie A arretee, aucune relance ; 6/6 controles PASS ; baseline 5 intacte.",
+     "739b28e S69 correctif audit unique : preuves durables et pilotées par les données — journal/store sandbox LoRA persistés dans data/lab/s69/nuits/sandbox_declaree/ et 143 lignes relues par les vérificateurs ; audit « 0 tri dédié » et partage_sommeil_complet calculés depuis le disque ; courbe (conclusion, ce_soir) dynamique ; hook pont qui préserve l'artefact figé scellé (un fichier par nuit) ; vérificateur TPM en lecture seule (scellements inchangés) ; direction `hausse` corrigée ; rapport : limites en tête (compteur + partage du sommeil incomplet, aucun consommateur des poids LoRA), écart HMAC assumé, 6 lignes S62 sur 3 tentatives ; re-scellement TPM 19 artefacts vérifié.",
      "ff139a1 S69 Partie D (cloture) : integrite globale — contraintes K1-K12 12/12 PASS (suites S56 12/12, S54 10/10, S46b 10/10, digests S40/S43/S64 inchanges, fiche jamais dataset, oubli journalise, rollback garde, identite S40 8/8 + S64 8/8 x 7 profils, protections, verificateurs S67/S68 + runtime PASS), rapport final data/lab/s69/rapport.md (stagnation re-publiee en tete, diagnostic 18 + priors structurels, nuits 1/14 + ecart 0, E1-07 et A1-12 REPAREES par TPM 2.0), 19 artefacts re-scelles et verifies TPM ; aucun push.",
      "5d1951f S69 Partie C : dettes E1-07 et A1-12 REPAREES — recapture reelle des 8 ecrans (8 onglets + action principale cliques par OS, 8 PNG, originaux intacts hors journal append-only S62) ; cle materielle TPM 2.0 branchee (cle ECDSA P-256 persistee non exportable, contre-tests alteration/autre cle/retrait = refus/export prive refuse) ; 7 dettes REPAREE, 0 PARTIELLE, aucune en attente d'un humain ; branchements runtime S68 re-testes.",
      "c17fc11 S69 Partie B : nuits reelles — 1 nuit reelle couverte / 13 restantes (0 depuis S68), ecart rejeu/reel = 0 confirme sur la nuit 1, audit des episodes LoRA du cycle 2 (169 episodes, 17/101 episodes memoire renforces nuit 1, 84/101 posterieurs, 0 tri nocturne dedie), tri LoRA en sandbox (26 renforces, 143 affaiblis journalises quoi/pourquoi/avant/apres, dataset sha intact, 169 episodes presents), hooks de consolidation S69 installes pour la prochaine nuit reelle.",
@@ -651,5 +675,5 @@
    "proposition": null
   }
  ],
- "date": "2026-12-25T21:37:59+00:00"
+ "date": "2026-12-25T23:15:55+00:00"
 }

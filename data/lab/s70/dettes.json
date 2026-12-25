@@ -1,0 +1,74 @@
+{
+  "schema": "numenia.s70.dettes/1",
+  "session": "S70",
+  "date": "2026-12-26T00:30:00+01:00",
+  "source_dettes": "data/lab/s69/dettes.json (7 dettes S65/S66 toutes REPAREE) ; suivi S70 : tout nouveau manque recoit un statut immediat",
+  "statuts_admis": ["REPAREE", "PARTIELLE", "PERMANENTE", "PERMANENTE-CONDITIONNELLE"],
+  "dettes_heritees": {
+    "source": "data/lab/s69/dettes.json",
+    "n": 7,
+    "statut": "REPAREE",
+    "compte": {"REPAREE": 7, "PARTIELLE": 0, "PERMANENTE": 0, "PERMANENTE-CONDITIONNELLE": 0},
+    "constat": "les 7 dettes S65/S66 restent REPAREE ; aucune n'est rouverte par S70"
+  },
+  "dettes": [
+    {
+      "id": "S69-K5-NameError",
+      "statut": "REPAREE",
+      "reference": "scripts/s69_constraintes.py ligne 251 (K5) + data/lab/s69/contraintes.json + data/lab/s69/scellement/scellements_tpm.json",
+      "raison_origine_s70": "le verificateur S69 K5 a leve NameError: name 'C' is not defined (C.rel au lieu de S.rel) : K5 etait ECHEC, contraintes S69 11/12",
+      "traitement": "correction C.rel -> S.rel dans scripts/s69_constraintes.py, re-execution reelle : 12/12 PASS (K5 PASS), re-scellement des 19 artefacts S69 par la cle TPM NumeniaS69_Sceau et verification lecture seule + contre-tests : ok=true, 19/19 valides",
+      "contre_test": {"ok": true, "s69_contraintes_n_pass": 12, "s69_contraintes_n_echec": 0, "s69_tpm_ok": true, "s69_tpm_artefacts": 19},
+      "manque": null,
+      "critere_deblocage": null
+    },
+    {
+      "id": "S69-B4-hook-successeur",
+      "statut": "REPAREE",
+      "reference": "scripts/s69_nuits.py (verificateur B4) + scripts/s68_nuits.py (hook) + data/lab/s70/verifs_s69.json",
+      "raison_origine_s70": "le hook S69 du tri LoRA dans s68_nuits a ete remplace par le successeur s70_tri.apres_nuit_reelle (partie B) : le verificateur S69 B4 cherchait encore la chaine s69_nuits et echouait",
+      "traitement": "le verificateur S69 accepte explicitement le successeur publie s70_tri au point d'appel apres_nuit_reelle ; re-execution S69 : nuits 5/5 PASS, contraintes 12/12 PASS ; le controle B5 S70 verifie le hook successeur",
+      "contre_test": {"ok": true, "s69_nuits_n_pass": 5, "s69_nuits_n_echec": 0, "s69_contraintes_n_pass": 12},
+      "manque": null,
+      "critere_deblocage": null
+    },
+    {
+      "id": "S70-nuit-deux-moteurs-pas-encore-eue",
+      "statut": "PARTIELLE",
+      "reference": "data/lab/s70/nuits/etat_nuits_s70.json + data/lab/s70/nuits/tri_nocturne_dedie.json + scripts/s68_nuits.py",
+      "raison_origine_s70": "la nuit reelle du 2026-12-26 23:55 n'a pas encore eu lieu (maintenant local 2026-12-26T00:02+01:00) : le tri LoRA reel a ete execute sur la journee deja consolidee 2026-12-25 (169/169, journal durable 137 lignes), mais aucune nuit reelle n'a encore fait dormir les deux moteurs ensemble (n_nuits_reelles_avec_tri_lora=0)",
+      "traitement": "hook dedie arme et verifie en B5 (s68_nuits.consolide_planifie -> s70_tri.apres_nuit_reelle), store de 169 episodes pret, aucun cycle simule, aucune nuit inventee ; nuits reelles = 1/14 (13 restantes)",
+      "contre_test": {"ok": true, "partage_sommeil_pct": 100.0, "contre_test_falsifie_refuses": 2, "prochaine_nuit_reelle": "2026-12-26T23:55:00+01:00"},
+      "manque": "la nuit reelle 2 (2026-12-26 23:55) n'est pas encore echue : le tri dans une nuit reelle n'est pas encore constate",
+      "critere_deblocage": "laisser la nuit reelle du 2026-12-26 23:55 s'executer (tache planifiee NumeniaConsolidation_S68) ; publier ensuite la courbe reelle et ecart rejeu/reel de la nuit 2"
+    },
+    {
+      "id": "S70-compteur-stagnation-mecanisme",
+      "statut": "PARTIELLE",
+      "reference": "data/lab/s70/compteur/tendance.json + data/lab/s70/pont/rejeu_mesure18.json",
+      "raison_origine_s70": "le mecanisme des priors S70 corrige la direction (pas 11 : 18 -> 11, 3 -> 0 sondes fausses) mais les 3 mesures nouvelles donnent [4, 9, 2] (moyenne 5.0, ablation [0,0,0]) : aucune baisse prouvee, stagnation re-publiee en tete",
+      "traitement": "baisse_publiee=false, stagnation_publiee=true, diagnostic stagnation_republiee_direction_corrigee_mecanisme_insuffisant ; aucune 4e mesure, aucune relance ; piste S71 ecrite",
+      "contre_test": {"ok": false, "mesures_s70": [4, 9, 2], "moyenne_s70": 5.0, "ablation_deltas": [0, 0, 0], "cas_pas11_corrige": true},
+      "manque": "le prior de forme suspendu avant confirmation ne accelere pas le compteur ; ablation nulle par construction",
+      "critere_deblocage": "S71 : nouvelle piste mecaniste (le prior doit aider a choisir les exemples sans jamais eliminer la bonne hypothese), 3 mesures nouvelles, ablation obligatoire"
+    },
+    {
+      "id": "S70-cycle3-non-du",
+      "statut": "PARTIELLE",
+      "reference": "data/lab/s70/lora/audit_cycle3.json + data/lab/s70/lora/revue_20_s70.json",
+      "raison_origine_s70": "le cycle LoRA 3 n'est pas du : frequence lente (prochain cycle promu autorise le 2027-01-01T19:29:37+00:00, dans 6.85 jours) et volume 169 < seuil 242 (2 x moyenne 121.0) donc anticipation non justifiee",
+      "traitement": "cycle 3 publie avec sa date prevue 2027-01-01T19:29:37+00:00, aucun entrainement execute, rien n'est force ; dataset 169 valide, 0 fuite, revue 20/20, 169/169 eligibles par le tri nocturne dedie ; conditions de promotion annoncees avant tout entrainement",
+      "contre_test": {"ok": true, "dataset_n": 169, "fuites": 0, "revue_n": 20, "n_eligibles": 169, "entrainement_execute": false},
+      "manque": "cycle LoRA 3 pas encore execute (non du)",
+      "critere_deblocage": "date prevue 2027-01-01T19:29:37+00:00 ou volume >= 242 episodes valides"
+    }
+  ],
+  "compte": {"REPAREE": 2, "PARTIELLE": 3, "PERMANENTE": 0, "PERMANENTE-CONDITIONNELLE": 0},
+  "zero_dette_sans_statut": true,
+  "dettes_restantes_en_attente": [
+    "S70-nuit-deux-moteurs-pas-encore-eue",
+    "S70-compteur-stagnation-mecanisme",
+    "S70-cycle3-non-du"
+  ],
+  "note": "tout nouveau manque S70 recoit un statut immediat parmi REPAREE / PARTIELLE / PERMANENTE / PERMANENTE-CONDITIONNELLE ; aucune dette sans statut"
+}

@@ -585,7 +585,10 @@ def verifier() -> dict:
     try:
         src_nuits = (ROOT / "scripts/s68_nuits.py").read_text(encoding="utf-8")
         hook_pont = "s69_pont" in src_nuits and "apres_nuit_reelle" in src_nuits
-        hook_lora = "s69_nuits" in src_nuits and "apres_nuit_reelle" in src_nuits
+        # S70 : le hook dedie S69 est remplace par le successeur s70_tri (meme point d'appel
+        # apres_nuit_reelle dans s68_nuits.consolide_planifie) ; le verificateur accepte
+        # explicitement ce successeur (S70 Partie B, controle B5).
+        hook_lora = ("s69_nuits" in src_nuits or "s70_tri" in src_nuits) and "apres_nuit_reelle" in src_nuits
     except Exception:
         hook_pont = hook_lora = False
     res_s = sand.get("resultat") or {}
