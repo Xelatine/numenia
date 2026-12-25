@@ -533,6 +533,23 @@ def appliquer_epargne(question: str, reponse_originale: str, etat: dict | None =
     }
 
 
+def preparer_tour(question: str, reponse_originale: str, signaux: dict | None = None, fiche=None,
+                  conversation_id: str | None = None, demander_question: bool = False, lab=None) -> dict:
+    """Parcours unique talk/app/API : épargne (fatigue, charge, frustration) puis question personnelle (1 max)."""
+    fiche = fiche if isinstance(fiche, dict) else (charger_fiche() or {})
+    signaux = dict(signaux or {})
+    conseils = epargner(signaux, fiche=fiche)
+    appl = appliquer_epargne(question, reponse_originale, signaux, fiche=fiche, epargne=conseils)
+    sortie = appl["reponse"]
+    question_perso = None
+    if demander_question and conseils.get("question_personnelle_autorisee") and conversation_id:
+        prop = proposer_question(str(conversation_id), fiche=fiche, lab=lab)
+        if prop:
+            question_perso = prop["question"]
+            sortie = (sortie + " " + question_perso).strip()
+    return {"reponse": sortie, "question_personnelle": question_perso, "epargne": conseils, "application": appl}
+
+
 def exporter_api(*_args, **_kwargs):
     """Interdit absolu : la fiche ne quitte jamais la machine, aucun export par l'API."""
     raise PermissionError("interdit : la fiche du constructeur ne quitte jamais la machine et n'est jamais exportable par l'API")

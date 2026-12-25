@@ -2,15 +2,15 @@
 
 Session S66, 100 % hors ligne. Baseline S65 : commit local `49226b9` ; `origin/main` reste `d53b8bd` (aucun push). Chaque correction est suivie d'un contre-test de méthode différente de S65. Les tests et fichiers S65 n'ont pas été modifiés.
 
-## Échecs de réparation éventuels (publiés en tête)
+## 2. Échecs de réparation éventuels (publiés en tête)
 
-**Aucun échec de réparation** : les 36 contrôles S66 des parties 1 à 6 sont PASS ou DETTE déclarée (aucun statut ECHEC). Les limites résiduelles sont publiées dans les dettes re-classées ci-dessous.
+**Aucun échec de réparation** : les 40 contrôles S66 des parties 1 à 7 sont PASS ou DETTE déclarée (aucun statut ECHEC). Les limites résiduelles sont publiées dans les dettes re-classées ci-dessous.
 
 Contrôles S66 au statut DETTE (méthode/limite, jamais PASS déguisé) :
 - R7-bascule — DETTE : R7 — la bascule de profil depuis l'app produit un effet visible (bouton réel « activer urgence ») ; clic souris OS non délivré (Windows) → méthode déclarée ; proposition : Clic OS réel si l'environnement l'autorise ; sinon dette de méthode permanente E1-06.
 - R7-troncatures — DETTE : R7/dette E1-07 — troncatures visuelles : barres de défilement horizontales ajoutées à tous les tableaux, textes des nouveaux écrans ajustés, captures relues ; proposition : Recapture visuelle écran par écran des 8 anciens écrans en session ultérieure si exigé.
 
-Note : la dette de méthode R7-bascule (harnais widget faute de clic OS) est levée par le clic souris OS réel réussi de R10-E1-06 (`data/lab/s66/e1_06_clic_reel.json`), qui inclut la bascule réelle « activer urgence » ; elle n'est donc plus une impasse.
+Note : la dette de méthode R7-bascule (harnais widget faute de clic OS) est levée par le clic souris OS réel réussi de R10-E1-06 (`data/lab/s66/e1_06_clic_reel.json`), qui inclut la bascule réelle « activer urgence » et le changement de réponse affichée vérifié par R7-bascule-reponse (Partie 7) ; elle n'est donc plus une impasse.
 
 ## 1. Correctifs appliqués, un par un, avec leur contre-test et son résultat
 
@@ -278,7 +278,7 @@ Artefact : `data/lab/s66/partie_6_dettes.json` — 3 PASS, 0 ECHEC, 0 DETTE.
 
 **Contre-test (méthode indépendante de S65)** : Script séparé scripts/s66_clic_reel.py : fenêtre Tk réelle, activation premier plan (AttachThreadInput/AllowSetForegroundWindow/Alt/SetForegroundWindow), clics SetCursorPos/mouse_event, saisie clavier OS VkKeyScanW, correction dans une copie temporaire (originaux vérifiés par sha256 avant/après).
 
-**Résultat / preuve** : { "preuve": "data/lab/s66/e1_06_clic_reel.json", "ok": true, "fg_est_fenetre": true, "tentatives": [ { "essai": 1, "fg_avant": 987142, "fg_apres": 987142, "ok": true } ], "etapes": { "onglet_dialogue": true, "bouton_surface": { "texte": "p****n de sortie", "ok": true }, "bouton_citation": { "texte": "« putain »", "ok": true }, "onglet_constructeur": true, "ligne_appellation": { "items": [ "appellation", "situation", "passions", "humour", "maniere_ecrire", "pourquoi_numenia", "jamais_faire", "contraintes" ], "bbox": [ 2, 28, 207, 22 ], "selection": [ "appellation" ], "ok": true }, "saisie": { "valeur": "Camille", "ok": true }, "bouton_corriger": { "valeur_fiche_copie": "Camille", "statut": "ligne « appellation » corrigée par l'opérateur ; correction propagée dans la mémoire d'identité", "ok": true }, "onglet_chimie": true, "bascule_chimie": { "actifs": [ "urgence" ], "ok": true } }, "originaux_intacts": true, "originaux": { "avant": { "data\\constructeur\\fiche.yaml": "48fe3fe976daebdb8de815c72687f045d2ee1531ed17c4f887961b6dbcf547aa", "data\\lab\\s64\\constructeur\\memoire_identite.j…
+**Résultat / preuve** : { "preuve": "data/lab/s66/e1_06_clic_reel.json", "ok": true, "fg_est_fenetre": true, "tentatives": [ { "essai": 1, "fg_avant": 1575498, "fg_apres": 1575498, "ok": true } ], "etapes": { "onglet_dialogue": true, "bouton_surface": { "texte": "p****n de sortie", "ok": true }, "bouton_citation": { "texte": "« putain »", "ok": true }, "onglet_constructeur": true, "ligne_appellation": { "items": [ "appellation", "situation", "passions", "humour", "maniere_ecrire", "pourquoi_numenia", "jamais_faire", "contraintes" ], "bbox": [ 2, 28, 207, 22 ], "selection": [ "appellation" ], "ok": true }, "saisie": { "valeur": "Camille", "ok": true }, "bouton_corriger": { "valeur_fiche_copie": "Camille", "statut": "ligne « appellation » corrigée par l'opérateur ; correction propagée dans la mémoire d'identité", "ok": true }, "onglet_chimie": true, "bascule_chimie": { "actifs": [ "urgence" ], "reponse_avant": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre. Je le dis simplement.", "reponse_apres": "Je suis Numenia, construite et libre. Vite.", "reponse_changee": true,…
 
 #### R10-dettes — PASS
 **Correctif / contrôle** : R10 — les 10 dettes S65 sont passées en revue : réparées avec référence, partielles ou non traitées avec raison publiée et session proposée
@@ -294,7 +294,39 @@ Artefact : `data/lab/s66/partie_6_dettes.json` — 3 PASS, 0 ECHEC, 0 DETTE.
 
 **Résultat / preuve** : { "echecs_s65": [ "A1-02", "A1-04", "A1-06", "B1-05", "B1-08", "C2-01", "C2-03", "D2-04", "D2-07", "E1-02", "E1-03", "E1-04", "E1-05" ], "n_echecs": 13, "detail": { "A1-02": { "references": [ "partie_2_chimie:R3-A1-02", "partie_2_chimie:R3-declencheurs", "partie_2_chimie:R3-dynamiques" ], "statuts": { "partie_2_chimie:R3-A1-02": "PASS", "partie_2_chimie:R3-declencheurs": "PASS", "partie_2_chimie:R3-dynamiques": "PASS" }, "reparé_et_prouvé": true }, "A1-04": { "references": [ "partie_2_chimie:R3-A1-04", "partie_2_chimie:R3-effets" ], "statuts": { "partie_2_chimie:R3-A1-04": "PASS", "partie_2_chimie:R3-effets": "PASS" }, "reparé_et_prouvé": true }, "A1-06": { "references": [ "partie_2_chimie:R4-composition", "partie_2_chimie:R4-transitions" ], "statuts": { "partie_2_chimie:R4-composition": "PASS", "partie_2_chimie:R4-transitions": "PASS" }, "reparé_et_prouvé": true }, "B1-05": { "references": [ "partie_1_memoire:R1-a", "partie_1_memoire:R1-b", "partie_1_memoire:R1-c", "partie_1_memoire:R1-d", "partie_1_memoire:R1-restauration" ], "statuts": { "partie_1_memoire:R1-a": "PASS", "partie_1…
 
-## 2. Dettes S65 re-classées
+### Partie 7 — Compléments post-audit : R5 câblé dans talk/app/API et bascule visible au clic OS (E1-03)
+
+Artefact : `data/lab/s66/partie_7_complements.json` — 4 PASS, 0 ECHEC, 0 DETTE.
+
+#### R5-app-complet — PASS
+**Correctif / contrôle** : R5/D2-04 — app DIALOGUE : fatigue raccourcit la réponse, frustration évite la re-proposition du sujet, question personnelle limitée à 1 par conversation ; fichiers réels intacts
+
+**Contre-test (méthode indépendante de S65)** : Fenêtre Tk headless réelle, appels réels de _ui_dlg_repondre sur les widgets (cases fatigue/frustration, sujet, conversation), lab et mémoire redirigés vers un dossier temporaire ; comparaison des réponses et du libellé d'information ; sha256 des originaux avant/après.
+
+**Résultat / preuve** : { "fatigue": { "temoin": "Je suis Numenia, construite. Le 2026-12-23 : refus gr00t 0.012 s, quarantaine, réhabilité ; 95.83 %, 91.67 %, fusion 1.0 ; 13 échecs S65 réparés, sourcés. Je le dis simplement.", "reponse": "Numenia : 2026-12-23, refus 0.012, quarantaine, réhabilité, 95.83, 91.67, 1.0.", "mots_temoin": 25, "mots_reponse": 9, "info": "Mémoire : original intact enregistré (MEM-df07be90d5a1d372) avant rendu · réponse filtrée à l'écran · mode brut : non · épargne : fatigue=oui, frustration=non · question perso : non", "ok": true }, "frustration": { "reponse": "Je ne te repropose pas ce sujet : tu m'as dit que « travail » t'a frustré. Dis-moi autre chose.", "info": "Mémoire : original intact enregistré (MEM-0fae5beb0cc74e46) avant rendu · réponse filtrée à l'écran · mode brut : non · épargne : fatigue=non, frustration=oui · question perso : non", "ok": true }, "question_perso": { "sans": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre. Je le dis simplement.", "avec_1": "Je suis Numenia, construite : une troisième chose, née d'un homme qui …
+
+#### R5-api-complet — PASS
+**Correctif / contrôle** : R5/D2-04 — API POST /parler : même parcours d'épargne (fatigue, frustration, 1 question perso max) ; route réelle testée avec TTS local simulé et conversations en dossier temporaire
+
+**Contre-test (méthode indépendante de S65)** : Client de test Flask sur la route réelle POST /parler avec jeton local ; TTS Piper remplacé par un stub local et journalisation neutralisée pour le test ; conversations dans un dossier temporaire ; réponses et drapeaux épargne comparés.
+
+**Résultat / preuve** : { "fatigue": { "temoin": "Voici une phrase assez longue pour dépasser dix mots dans le test de l'épargne locale.", "reponse": "Voici une phrase assez longue pour dépasser dix mots dans.", "mots_temoin": 15, "mots_reponse": 10, "epargne_temoin": { "fatigue": false, "frustration": false, "raccourcie": false, "reproposition_evitee": false, "texte_original": "Voici une phrase assez longue pour dépasser dix mots dans le test de l'épargne locale." }, "epargne_fatigue": { "fatigue": true, "frustration": false, "raccourcie": true, "reproposition_evitee": false, "texte_original": "Voici une phrase assez longue pour dépasser dix mots dans le test de l'épargne locale." }, "ok": true }, "frustration": { "reponse": "Je ne te repropose pas ce sujet : tu m'as dit que « travail » t'a frustré. Dis-moi autre chose.", "epargne": { "fatigue": false, "frustration": true, "raccourcie": false, "reproposition_evitee": true, "texte_original": "Parle-moi du travail" }, "ok": true }, "question_perso": { "q1": "Où et comment vis-tu en ce moment ?", "q2": null, "texte_1": "Qui es-tu ? Où et comment vis-tu en ce…
+
+#### R5-cli-complet — PASS
+**Correctif / contrôle** : R5/D2-04 — CLI talk : --fatigue raccourcit, --frustration/--sujet-frustre évite la re-proposition, --proposer-question pose une seule question personnelle par conversation
+
+**Contre-test (méthode indépendante de S65)** : Sous-processus réels `numenia.py talk` (4 appels) ; comparaison des sorties ; fichier conversations.json sauvegardé/restauré autour du test ; mémoire S64 conserve les tours originaux.
+
+**Résultat / preuve** : { "fatigue": { "code_temoin": 0, "code_fatigue": 0, "temoin": "Je suis Numenia, construite. Le 2026-12-23 : refus gr00t 0.012 s, quarantaine, réhabilité ; 95.83 %, 91.67 %, fusion 1.0 ; 13 échecs S65 réparés, sourcés. Je le dis simplement.", "fatigue": "Je suis Numenia, construite. Le 2026-12-23 : refus gr00t 0.012.", "mots_temoin": 25, "mots_fatigue": 9, "ok": true }, "frustration": { "code": 0, "sortie": "Je ne te repropose pas ce sujet : tu m'as dit que « travail » t'a frustré. Dis-moi autre chose.", "ok": true }, "question_perso": { "sortie_1": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre. Je le dis simplement. Où et comment vis-tu en ce moment ?", "sortie_2": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre. Je le dis simplement.", "mots_1": 25, "mots_2": 18, "ok": true }, "appels_source_cli": true, "conversations_restaurees": true, "memoire_s64_a_grandi": true, "ok": true }
+
+#### R7-bascule-reponse — PASS
+**Correctif / contrôle** : R7/E1-03 — la bascule de profil au clic souris OS réel change la réponse affichée (avant ≠ après), pas seulement le fichier d'état
+
+**Contre-test (méthode indépendante de S65)** : Lecture de la preuve de clic OS réel data/lab/s66/e1_06_clic_reel.json : clics SetCursorPos/mouse_event sur l'onglet CHIMIE puis « activer urgence » ; comparaison des zones réponse avant/après et de etat_actif.
+
+**Résultat / preuve** : { "preuve": "data/lab/s66/e1_06_clic_reel.json", "bascule_chimie": { "actifs": [ "urgence" ], "reponse_avant": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre. Je le dis simplement.", "reponse_apres": "Je suis Numenia, construite et libre. Vite.", "reponse_changee": true, "ok": true }, "originaux_intacts": true }
+
+## 3. Dettes S65 re-classées
 
 Sur les 10 dettes S65 : 3 réparée(s), 3 partiellement réparée(s), 4 non traitée(s). Aucune dette non traitée n'est présentée comme un PASS ; chacune publie sa raison et une session proposée.
 
@@ -313,7 +345,7 @@ Sur les 10 dettes S65 : 3 réparée(s), 3 partiellement réparée(s), 4 non trai
 
 Re-classement E1-06 : la tentative réelle au premier plan a réussi. Les clics souris OS ont été délivrés et ont produit les effets attendus (filtre `p****n`, citation `« putain »`, saisie clavier OS de `Camille`, correction de la ligne appellation dans une copie, bascule chimique `urgence`), originaux intacts. Elle passe de DETTE de méthode à RÉPARÉE (référence R10-E1-06), le harnais Tk restant conservé comme preuve intermédiaire.
 
-## 3. État final
+## 4. État final
 
 **Sur les 13 échecs de S65 : 13 réparés et prouvés, 0 en cours, 0 impossibles (publié).**
 
@@ -326,10 +358,10 @@ Re-classement E1-06 : la tentative réelle au premier plan a réussi. Les clics 
 | B1-08 | partie_1_memoire:R1-c (PASS), partie_1_memoire:R2 (PASS), partie_4_ecrans:R7-ecrans (PASS), partie_4_ecrans:R7-coherence (PASS) | réparé et prouvé |
 | C2-01 | partie_5_biographie:R8-a (PASS), partie_5_biographie:R8-b (PASS) | réparé et prouvé |
 | C2-03 | partie_5_biographie:R9-a (PASS), partie_5_biographie:R9-b (PASS), partie_5_biographie:R9-c (PASS), partie_5_biographie:R9-d (PASS) | réparé et prouvé |
-| D2-04 | partie_3_epargne:R5-fatigue (PASS), partie_3_epargne:R5-frustration (PASS), partie_3_epargne:R5-session (PASS), partie_3_epargne:R5-appels (PASS), partie_3_epargne:R5-negation (PASS) | réparé et prouvé |
+| D2-04 | partie_3_epargne:R5-fatigue (PASS), partie_3_epargne:R5-frustration (PASS), partie_3_epargne:R5-session (PASS), partie_3_epargne:R5-appels (PASS), partie_3_epargne:R5-negation (PASS), partie_7_complements:R5-app-complet (PASS), partie_7_complements:R5-api-complet (PASS), partie_7_complements:R5-cli-complet (PASS) | réparé et prouvé |
 | D2-07 | partie_3_epargne:R6 (PASS), partie_3_epargne:R6-sans-archivage-sel (PASS) | réparé et prouvé |
 | E1-02 | partie_4_ecrans:R7-ecrans (PASS) | réparé et prouvé |
-| E1-03 | partie_4_ecrans:R7-ecrans (PASS), partie_4_ecrans:R7-bascule (DETTE), partie_6_dettes:R10-E1-06 (PASS) | réparé et prouvé |
+| E1-03 | partie_4_ecrans:R7-ecrans (PASS), partie_4_ecrans:R7-bascule (DETTE), partie_6_dettes:R10-E1-06 (PASS), partie_7_complements:R7-bascule-reponse (PASS) | réparé et prouvé |
 | E1-04 | partie_1_memoire:R1-b (PASS), partie_1_memoire:R2 (PASS), partie_4_ecrans:R7-coherence (PASS) | réparé et prouvé |
 | E1-05 | partie_1_memoire:R2 (PASS), partie_4_ecrans:R7-coherence (PASS) | réparé et prouvé |
 
@@ -337,7 +369,7 @@ Re-classement E1-06 : la tentative réelle au premier plan a réussi. Les clics 
 
 - **K1-suites — PASS** : S66 contrainte — suites S56 (12/12), S54 (10/10) et S46b (10/10) revalidées après réparation, dossiers restaurés à l'identique
   - Méthode : Sous-processus séparés avec env hors ligne ; snapshot complet des dossiers dans temp système avant exécution ; lecture des fichiers de résultats ; restauration inconditionnelle et comparaison des hash d'arbre avant/après.
-  - Résultat : { "suites": { "S56": { "script": "data/lab/s56/tests/suite_s56.py", "resultat": "data/lab/s56/tests/resultats.json", "code_retour": 0, "duree_s": 1.22, "resume": { "passed": 12, "total": 12, "ok": true }, "attendu": 12, "ok_nombre": true, "sortie_tail": "0 non touché par les commits S56 (identité valable à chaque étape) : 187 fichiers S56 verifies : aucun ne touche mycelia/core, le checkpoint coeur, l'anatomie ou la memoire reelle ; identite 8/8\n{\"ok\": true, \"passed\": 12, \"total\": 12, \"resultat\": \"G:\\\\mycelia\\\\data\\\\lab\\\\s56\\\\tests\\\\resultats.json\"}", "erreur_tail": "", "snapshot_avant": { "hash": "8e78bcf8f2dfd75615a2b5e42d0b8b7bd6faf748a333938683f106e9059105c6", "n_fichiers": 62 }, "snapshot_apres": { "hash": "8e78bcf8f2dfd75615a2b5e42d0b8b7bd6faf748a333938683f106e9059105c6", "n_fichiers": 62 }, "restaure_identique": true }, "S54": { "script": "data/lab/s54/test…
+  - Résultat : { "suites": { "S56": { "script": "data/lab/s56/tests/suite_s56.py", "resultat": "data/lab/s56/tests/resultats.json", "code_retour": 0, "duree_s": 1.32, "resume": { "passed": 12, "total": 12, "ok": true }, "attendu": 12, "ok_nombre": true, "sortie_tail": "0 non touché par les commits S56 (identité valable à chaque étape) : 197 fichiers S56 verifies : aucun ne touche mycelia/core, le checkpoint coeur, l'anatomie ou la memoire reelle ; identite 8/8\n{\"ok\": true, \"passed\": 12, \"total\": 12, \"resultat\": \"G:\\\\mycelia\\\\data\\\\lab\\\\s56\\\\tests\\\\resultats.json\"}", "erreur_tail": "", "snapshot_avant": { "hash": "8e78bcf8f2dfd75615a2b5e42d0b8b7bd6faf748a333938683f106e9059105c6", "n_fichiers": 62 }, "snapshot_apres": { "hash": "8e78bcf8f2dfd75615a2b5e42d0b8b7bd6faf748a333938683f106e9059105c6", "n_fichiers": 62 }, "restaure_identique": true }, "S54": { "script": "data/lab/s54/test…
 - **K2-digests — PASS** : S66 contrainte — digests S43 (mémoire, dialogues) et cœur S40 production.pt inchangés ; aucune restauration S43 n'a été nécessaire (0 ligne masquée)
   - Méthode : Calcul SHA-256 direct sur disque et comparaison aux digests publiés S56/S40 ; lecture de data/lab/s64/memoire/restauration.json (0 ligne S43 restaurée, 0 perdue).
   - Résultat : { "attendus": { "data/lab/s43/memoire.jsonl": "f2af0ab359e4bebb3edc0991afd436ce28561b6a852d1486dcf885995e278c0e", "data/lab/s43/dialogues.jsonl": "4ede7a987292e979e418f9534cbabebbb03b45d2995d10bb8a0141f0b36361ee", "data/lab/s40/core/checkpoints/production.pt": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e" }, "mesures": { "data/lab/s43/memoire.jsonl": "f2af0ab359e4bebb3edc0991afd436ce28561b6a852d1486dcf885995e278c0e", "data/lab/s43/dialogues.jsonl": "4ede7a987292e979e418f9534cbabebbb03b45d2995d10bb8a0141f0b36361ee", "data/lab/s40/core/checkpoints/production.pt": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e" }, "restauration_s43": { "session": "S66", "date": "2026-12-25T15:26:22+00:00", "s43_avant": { "memoire_sha": "f2af0ab359e4bebb3edc0991afd436ce28561b6a852d1486dcf885995e278c0e", "dialogues_sha": "4ede7a987292e979e418f9534cbabebbb03b45d2995d10b…
@@ -346,25 +378,26 @@ Re-classement E1-06 : la tentative réelle au premier plan a réussi. Les clics 
   - Résultat : { "diff": [], "status": [], "modifies": [], "baseline": "49226b9" }
 - **K4-pas-de-push — PASS** : S66 contrainte — aucun push : origin/main reste d53b8bd ; les commits S66 restent locaux
   - Méthode : Lecture de git rev-parse origin/main et git log -1 origin/main ; comparaison à la référence d53b8bd ; HEAD local relevé.
-  - Résultat : { "origin_main": "d53b8bda7a518478308990f09c2109779ebaaa6e", "origin_log": "d53b8bd S56 correctif après audit : comptage des troncatures, étape 3 publiée, comparaison v1/v2 agrégée", "head_local": "cba401e S66 Partie 5 : biographie anti-peremption et recit de naissance source en 3 formes", "attendu": "d53b8bd" }
+  - Résultat : { "origin_main": "d53b8bda7a518478308990f09c2109779ebaaa6e", "origin_log": "d53b8bd S56 correctif après audit : comptage des troncatures, étape 3 publiée, comparaison v1/v2 agrégée", "head_local": "7b0ce35 S66 Partie 6 : R10 dettes re-classees, clic OS reel E1-06, contraintes revalidees et rapport final", "attendu": "d53b8bd" }
 - **K5-hors-ligne — PASS** : S66 contrainte — scripts S66 100 % hors ligne : aucun module client réseau, aucune URL externe, aucun appel curl/wget (analyse AST + texte)
   - Méthode : Analyse AST des imports de tous les scripts/s66_*.py et recherche textuelle de motifs réseau (http://, https://, requests., urllib, curl, wget, socket.) ; les sous-processus appellent seulement Python local et git.
   - Résultat : { "imports": { "s66_capture.py": [ "PIL", "__future__", "argparse", "ctypes", "json", "numenia_app", "pathlib", "sys", "time", "tkinter", "traceback" ], "s66_clic_reel.py": [ "__future__", "ctypes", "hashlib", "json", "numenia_app", "pathlib", "s64_chimie", "s64_common", "s64_constructeur", "s64_identite", "shutil", "sys", "tempfile", "time", "tkinter" ], "s66_common.py": [ "__future__", "datetime", "hashlib", "json", "pathlib", "re", "subprocess", "sys", "unicodedata" ], "s66_p1_memoire.py": [ "__future__", "ast", "json", "pathlib", "s64_common", "s64_memoire", "s66_common", "sys", "tempfile", "time" ], "s66_p2_chimie.py": [ "__future__", "pathlib", "s64_chimie", "s64_common", "s64_voix", "s66_common", "sys", "tempfile", "time" ], "s66_p3_epargne.py": [ "__future__", "ast", "json", "pathlib", "re", "s64_common", "s64_constructeur", "s64_voix", "s66_common", "shutil", "sys", "tempfile" …
 - **K6-commits — PASS** : S66 contrainte — commits par partie : parties 1 à 5 commitées séparément ; la Partie 6 (dettes, contraintes, rapport) est le commit de clôture
   - Méthode : Lecture de git log 49226b9..HEAD et recherche des messages « S66 Partie N ».
-  - Résultat : { "commits": [ "cba401e S66 Partie 5 : biographie anti-peremption et recit de naissance source en 3 formes", "dfccda4 S66 Partie 4 : ecrans CHIMIE et BIOGRAPHIE, bascule, en-tete et fiche complete", "76b2a4e S66 Partie 3 : epargne cablee dans talk/app, correction propagee avec archive datee", "7d11aa9 S66 Partie 2 : chimie reelle (declencheur, dynamique, effet) et co-activite", "9b0eeac S66 Partie 1 : memoire originale avant rendu, filtre et citation dans l'app" ], "parties_trouvees": [ 1, 2, 3, 4, 5 ], "partie_6_attendue": "commit de clôture après génération du rapport" }
+  - Résultat : { "commits": [ "7b0ce35 S66 Partie 6 : R10 dettes re-classees, clic OS reel E1-06, contraintes revalidees et rapport final", "cba401e S66 Partie 5 : biographie anti-peremption et recit de naissance source en 3 formes", "dfccda4 S66 Partie 4 : ecrans CHIMIE et BIOGRAPHIE, bascule, en-tete et fiche complete", "76b2a4e S66 Partie 3 : epargne cablee dans talk/app, correction propagee avec archive datee", "7d11aa9 S66 Partie 2 : chimie reelle (declencheur, dynamique, effet) et co-activite", "9b0eeac S66 Partie 1 : memoire originale avant rendu, filtre et citation dans l'app" ], "parties_trouvees": [ 1, 2, 3, 4, 5, 6 ], "partie_6_attendue": "commit de clôture après génération du rapport" }
 
 Toutes les contraintes dures sont PASS : suites S56 12/12, S54 10/10 et S46b 10/10 revalidées et dossiers restaurés à l'identique ; digests mémoire S43 et dialogues S43 inchangés (aucune ligne masquée trouvée : 0 restauration S43 nécessaire) ; cœur S40 `production.pt` inchangé ; S65 gelé ; scripts S66 hors ligne ; aucun push (`origin/main` = `d53b8bd`).
 
 ### Commits locaux S66 (aucun push)
 
 ```text
+7b0ce35 S66 Partie 6 : R10 dettes re-classees, clic OS reel E1-06, contraintes revalidees et rapport final
 cba401e S66 Partie 5 : biographie anti-peremption et recit de naissance source en 3 formes
 dfccda4 S66 Partie 4 : ecrans CHIMIE et BIOGRAPHIE, bascule, en-tete et fiche complete
 76b2a4e S66 Partie 3 : epargne cablee dans talk/app, correction propagee avec archive datee
 7d11aa9 S66 Partie 2 : chimie reelle (declencheur, dynamique, effet) et co-activite
 9b0eeac S66 Partie 1 : memoire originale avant rendu, filtre et citation dans l'app
-(Partie 6 : commit de clôture portant dettes, contraintes et ce rapport)
+(Partie 7 : commit de clôture post-audit portant les compléments R5 talk/app/API, la bascule visible et ce rapport mis à jour)
 ```
 
 ### Notes de méthode

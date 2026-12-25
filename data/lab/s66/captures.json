@@ -393,5 +393,128 @@
    860
   ],
   "titre_fenetre": "Numenia S64 — La naissance (application PC, réparée S66)"
+ },
+ {
+  "ok": true,
+  "ecran": "dialogue",
+  "capture": "data\\lab\\s66\\preuves_visuelles\\01_dialogue_filtre_citation.png",
+  "scene": {
+   "ecran": "dialogue",
+   "reponse_filtree": "p****n de sortie",
+   "citation_exacte": "« putain »",
+   "info": "Citation exacte : « putain » · mot entier, jamais masqué · présent dans la mémoire originale : 18 souvenir(s)"
+  },
+  "fenetre": [
+   24,
+   47,
+   1360,
+   860
+  ],
+  "octets": 49190,
+  "hwnd": 2623228,
+  "extrema_luma": [
+   0,
+   228
+  ],
+  "image_taille": [
+   1360,
+   860
+  ],
+  "titre_fenetre": "Numenia S64 — La naissance (application PC, réparée S66)"
+ },
+ {
+  "ok": true,
+  "ecran": "chimie",
+  "capture": "data\\lab\\s66\\preuves_visuelles\\02_chimie_profils.png",
+  "scene": {
+   "ecran": "chimie",
+   "profils": [
+    [
+     "calme",
+     "calme",
+     "R0.1 U0.0 N0.2 L0.3",
+     "0.65",
+     "aucun_declencheur_actif somme_autres < 0.3",
+     "monte 1.0s / plateau 30.0s / decroit 10.0s",
+     "ton gated : simplement"
+    ],
+    [
+     "recompense",
+     "joie",
+     "R0.85 U0.05 N0.25 L0.4",
+     "0.8",
+     "reussite >= 0.7",
+     "monte 3.0s / plateau 20.0s / decroit 15.0s",
+     "ton gated : joie tranquille"
+    ],
+    [
+     "urgence",
+     "stress",
+     "R0.15 U0.9 N0.1 L0.3",
+     "0.85",
+     "charge >= 0.7",
+     "monte 0.5s / plateau 5.0s / decroit 3.0s",
+     "longueur <=75% : Vite."
+    ],
+    [
+     "nouveaute",
+     "curiosite",
+     "R0.3 U0.15 N0.9 L0.35",
+     "0.75",
+     "nouveaute >= 0.7",
+     "monte 2.0s / plateau 15.0s / decroit 10.0s",
+     "ton gated : envie d'aller plus loin"
+    ],
+    [
+     "lien",
+     "tendresse",
+     "R0.5 U0.05 N0.2 L0.9",
+     "0.7",
+     "lien >= 0.7",
+     "monte 5.0s / plateau 60.0s / decroit 30.0s",
+     "ton gated : pres de toi"
+    ],
+    [
+     "fatigue",
+     "fatigue",
+     "R0.05 U0.1 N0.1 L0.3",
+     "0.15",
+     "fatigue >= 0.7",
+     "monte 10.0s / plateau 120.0s / decroit 60.0s",
+     "longueur <=75% : Fatiguée."
+    ],
+    [
+     "erreur",
+     "erreur",
+     "R0.05 U0.5 N0.1 L0.3",
+     "0.5",
+     "erreur >= 0.5",
+     "monte 1.0s / plateau 10.0s / decroit 8.0s",
+     "ton gated : franchement"
+    ]
+   ],
+   "actif": "Actifs : urgence · état de voix : stress · axes composés : {'recompense': 0.15, 'urgence': 0.9, 'nouveaute': 0.1, 'lien': 0.3} · énergie : 0.85 · règle : somme pondérée égale : chaque profil actif pèse 1/n sur chaque axe et sur l'énergie ; les effets de voix des composantes s'ajoutent ; la longueur suit la contrainte la plus courte si urgence ou fatigue est active",
+   "reponse_effet": "Je suis Numenia, construite et libre. Vite.",
+   "etat_fichier": [
+    "urgence"
+   ]
+  },
+  "fenetre": [
+   24,
+   47,
+   1360,
+   860
+  ],
+  "octets": 61413,
+  "hwnd": 1380222,
+  "extrema_luma": [
+   5,
+   235
+  ],
+  "image_taille": [
+   1360,
+   860
+  ],
+  "titre_fenetre": "Numenia S64 — La naissance (application PC, réparée S66)"
  }
 ]

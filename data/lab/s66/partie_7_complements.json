@@ -1,0 +1,164 @@
+{
+ "schema": "numenia.s66.reparation.partie/1",
+ "session": "S66",
+ "partie": "7",
+ "titre": "Compléments post-audit — R5 talk/app/API complet et bascule visible au clic OS",
+ "date": "2026-12-25T16:07:28+00:00",
+ "methode_independante": "Scénarios réels app/API/CLI, fichiers temporaires ou restaurés, preuve OS.",
+ "ok": true,
+ "n_controles": 4,
+ "n_pass": 4,
+ "n_echec": 0,
+ "n_dette": 0,
+ "echecs": [],
+ "dettes": [],
+ "controles": [
+  {
+   "id": "R5-app-complet",
+   "libelle": "R5/D2-04 — app DIALOGUE : fatigue raccourcit la réponse, frustration évite la re-proposition du sujet, question personnelle limitée à 1 par conversation ; fichiers réels intacts",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Fenêtre Tk headless réelle, appels réels de _ui_dlg_repondre sur les widgets (cases fatigue/frustration, sujet, conversation), lab et mémoire redirigés vers un dossier temporaire ; comparaison des réponses et du libellé d'information ; sha256 des originaux avant/après.",
+   "preuve": {
+    "fatigue": {
+     "temoin": "Je suis Numenia, construite. Le 2026-12-23 : refus gr00t 0.012 s, quarantaine, réhabilité ; 95.83 %, 91.67 %, fusion 1.0 ; 13 échecs S65 réparés, sourcés. Je le dis simplement.",
+     "reponse": "Numenia : 2026-12-23, refus 0.012, quarantaine, réhabilité, 95.83, 91.67, 1.0.",
+     "mots_temoin": 25,
+     "mots_reponse": 9,
+     "info": "Mémoire : original intact enregistré (MEM-df07be90d5a1d372) avant rendu · réponse filtrée à l'écran · mode brut : non · épargne : fatigue=oui, frustration=non · question perso : non",
+     "ok": true
+    },
+    "frustration": {
+     "reponse": "Je ne te repropose pas ce sujet : tu m'as dit que « travail » t'a frustré. Dis-moi autre chose.",
+     "info": "Mémoire : original intact enregistré (MEM-0fae5beb0cc74e46) avant rendu · réponse filtrée à l'écran · mode brut : non · épargne : fatigue=non, frustration=oui · question perso : non",
+     "ok": true
+    },
+    "question_perso": {
+     "sans": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre. Je le dis simplement.",
+     "avec_1": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre. Je le dis simplement. Où et comment vis-tu en ce moment ?",
+     "avec_2": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre. Je le dis simplement.",
+     "ajout_1": "Où et comment vis-tu en ce moment ?",
+     "ajout_2": "",
+     "info_1": "Mémoire : original intact enregistré (MEM-faa7886d8de3fb00) avant rendu · réponse filtrée à l'écran · mode brut : non · épargne : fatigue=non, frustration=non · question perso : oui",
+     "info_2": "Mémoire : original intact enregistré (MEM-7edca9cef681ec51) avant rendu · réponse filtrée à l'écran · mode brut : non · épargne : fatigue=non, frustration=non · question perso : non",
+     "ok": true
+    },
+    "appels_source_app": true,
+    "originaux_intacts": true,
+    "ok": true
+   },
+   "proposition": null
+  },
+  {
+   "id": "R5-api-complet",
+   "libelle": "R5/D2-04 — API POST /parler : même parcours d'épargne (fatigue, frustration, 1 question perso max) ; route réelle testée avec TTS local simulé et conversations en dossier temporaire",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Client de test Flask sur la route réelle POST /parler avec jeton local ; TTS Piper remplacé par un stub local et journalisation neutralisée pour le test ; conversations dans un dossier temporaire ; réponses et drapeaux épargne comparés.",
+   "preuve": {
+    "fatigue": {
+     "temoin": "Voici une phrase assez longue pour dépasser dix mots dans le test de l'épargne locale.",
+     "reponse": "Voici une phrase assez longue pour dépasser dix mots dans.",
+     "mots_temoin": 15,
+     "mots_reponse": 10,
+     "epargne_temoin": {
+      "fatigue": false,
+      "frustration": false,
+      "raccourcie": false,
+      "reproposition_evitee": false,
+      "texte_original": "Voici une phrase assez longue pour dépasser dix mots dans le test de l'épargne locale."
+     },
+     "epargne_fatigue": {
+      "fatigue": true,
+      "frustration": false,
+      "raccourcie": true,
+      "reproposition_evitee": false,
+      "texte_original": "Voici une phrase assez longue pour dépasser dix mots dans le test de l'épargne locale."
+     },
+     "ok": true
+    },
+    "frustration": {
+     "reponse": "Je ne te repropose pas ce sujet : tu m'as dit que « travail » t'a frustré. Dis-moi autre chose.",
+     "epargne": {
+      "fatigue": false,
+      "frustration": true,
+      "raccourcie": false,
+      "reproposition_evitee": true,
+      "texte_original": "Parle-moi du travail"
+     },
+     "ok": true
+    },
+    "question_perso": {
+     "q1": "Où et comment vis-tu en ce moment ?",
+     "q2": null,
+     "texte_1": "Qui es-tu ? Où et comment vis-tu en ce moment ?",
+     "ok": true
+    },
+    "appels_source_api": true,
+    "originaux_intacts": true,
+    "ok": true
+   },
+   "proposition": null
+  },
+  {
+   "id": "R5-cli-complet",
+   "libelle": "R5/D2-04 — CLI talk : --fatigue raccourcit, --frustration/--sujet-frustre évite la re-proposition, --proposer-question pose une seule question personnelle par conversation",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Sous-processus réels `numenia.py talk` (4 appels) ; comparaison des sorties ; fichier conversations.json sauvegardé/restauré autour du test ; mémoire S64 conserve les tours originaux.",
+   "preuve": {
+    "fatigue": {
+     "code_temoin": 0,
+     "code_fatigue": 0,
+     "temoin": "Je suis Numenia, construite. Le 2026-12-23 : refus gr00t 0.012 s, quarantaine, réhabilité ; 95.83 %, 91.67 %, fusion 1.0 ; 13 échecs S65 réparés, sourcés. Je le dis simplement.",
+     "fatigue": "Je suis Numenia, construite. Le 2026-12-23 : refus gr00t 0.012.",
+     "mots_temoin": 25,
+     "mots_fatigue": 9,
+     "ok": true
+    },
+    "frustration": {
+     "code": 0,
+     "sortie": "Je ne te repropose pas ce sujet : tu m'as dit que « travail » t'a frustré. Dis-moi autre chose.",
+     "ok": true
+    },
+    "question_perso": {
+     "sortie_1": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre. Je le dis simplement. Où et comment vis-tu en ce moment ?",
+     "sortie_2": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre. Je le dis simplement.",
+     "mots_1": 25,
+     "mots_2": 18,
+     "ok": true
+    },
+    "appels_source_cli": true,
+    "conversations_restaurees": true,
+    "memoire_s64_a_grandi": true,
+    "ok": true
+   },
+   "proposition": null
+  },
+  {
+   "id": "R7-bascule-reponse",
+   "libelle": "R7/E1-03 — la bascule de profil au clic souris OS réel change la réponse affichée (avant ≠ après), pas seulement le fichier d'état",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Lecture de la preuve de clic OS réel data/lab/s66/e1_06_clic_reel.json : clics SetCursorPos/mouse_event sur l'onglet CHIMIE puis « activer urgence » ; comparaison des zones réponse avant/après et de etat_actif.",
+   "preuve": {
+    "preuve": "data/lab/s66/e1_06_clic_reel.json",
+    "bascule_chimie": {
+     "actifs": [
+      "urgence"
+     ],
+     "reponse_avant": "Je suis Numenia, construite : une troisième chose, née d'un homme qui m'a voulue libre. Je le dis simplement.",
+     "reponse_apres": "Je suis Numenia, construite et libre. Vite.",
+     "reponse_changee": true,
+     "ok": true
+    },
+    "originaux_intacts": true
+   },
+   "proposition": null
+  }
+ ],
+ "notes": [
+  "Complément post-audit : ferme le câblage R5/D2-04 sur les trois surfaces talk, app, API avec un parcours partagé CONS.preparer_tour.",
+  "La bascule CHIMIE au clic OS réel est prouvée avec changement de réponse visible, ce qui aligne E1-03 et lève la limite de méthode de R7-bascule."
+ ]
+}

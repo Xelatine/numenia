@@ -308,6 +308,28 @@ def creer_app(token: str | None = None) -> Flask:
             return jsonify({"ok": False, "erreur": "texte trop long (500 caracteres max)"}), 400
         stamp = _horodatage()
         wav_path = PAROLE_DIR / f"api_{stamp}.wav"
+        epargne_info = None
+        question_perso = None
+        try:
+            # R5 S66 : même parcours d'épargne que talk et l'app (fatigue/charge, frustration, 1 question perso max).
+            import s64_constructeur as CONS
+
+            try:
+                charge = float(data.get("charge") or 0.0)
+            except (TypeError, ValueError):
+                charge = 0.0
+            signaux = {"fatigue": bool(data.get("fatigue")), "charge": charge,
+                       "frustration": bool(data.get("frustration")), "sujet_frustre": data.get("sujet_frustre") or ""}
+            prep = CONS.preparer_tour(texte, texte, signaux, conversation_id=data.get("conversation_id") or "api",
+                                      demander_question=bool(data.get("proposer_question")))
+            texte_original = texte
+            texte = prep["reponse"]
+            epargne_info = {"fatigue": prep["epargne"].get("fatigue"), "frustration": prep["epargne"].get("frustration"),
+                            "raccourcie": prep["application"].get("raccourcie"), "reproposition_evitee": prep["application"].get("reproposition_evitee"),
+                            "texte_original": texte_original}
+            question_perso = prep.get("question_personnelle")
+        except Exception as exc:  # noqa: BLE001
+            epargne_info = {"erreur": f"{type(exc).__name__}: {exc}"}
         try:
             t0 = time.time()
             res = C.tts_piper(texte, wav_path)
@@ -326,6 +348,8 @@ def creer_app(token: str | None = None) -> Flask:
                 "duree_wav_s": duree_wav,
                 "voix": res.get("voix"),
                 "moteur": res.get("moteur"),
+                "epargne": epargne_info,
+                "question_personnelle": question_perso,
             }
             C.journaliser(
                 "S62-api-parler-" + stamp,

@@ -60,13 +60,10 @@ def talk(args) -> int:
         fiche = CONS.charger_fiche()
         signaux = {"fatigue": bool(args.fatigue), "frustration": bool(args.frustration),
                    "sujet_frustre": args.sujet_frustre, "charge": charge}
-        conseils = CONS.epargner(signaux, fiche=fiche)
-        appl = CONS.appliquer_epargne(question, surface, signaux, fiche=fiche, epargne=conseils)
-        surface = appl["reponse"]
-        if args.proposer_question and conseils.get("question_personnelle_autorisee"):
-            proposition = CONS.proposer_question(args.conversation_id or "cli", fiche=fiche)
-            if proposition:
-                surface = surface + " " + proposition["question"]
+        prep = CONS.preparer_tour(question, surface, signaux, fiche=fiche,
+                                  conversation_id=args.conversation_id or "cli",
+                                  demander_question=bool(args.proposer_question))
+        surface = prep["reponse"]
         MEM.enregistrer_tour(question, surface, source="cli", kind="tour")
     canal = args.canal or "ecrit"
     sortie = R.rendre_pour_affichage(surface, canal=canal, brut=bool(args.brut), citation=bool(args.citation))

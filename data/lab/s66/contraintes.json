@@ -15,7 +15,7 @@
       "script": "data/lab/s56/tests/suite_s56.py",
       "resultat": "data/lab/s56/tests/resultats.json",
       "code_retour": 0,
-      "duree_s": 1.22,
+      "duree_s": 1.32,
       "resume": {
        "passed": 12,
        "total": 12,
@@ -23,7 +23,7 @@
       },
       "attendu": 12,
       "ok_nombre": true,
-      "sortie_tail": "0 non touché par les commits S56 (identité valable à chaque étape) : 187 fichiers S56 verifies : aucun ne touche mycelia/core, le checkpoint coeur, l'anatomie ou la memoire reelle ; identite 8/8\n{\"ok\": true, \"passed\": 12, \"total\": 12, \"resultat\": \"G:\\\\mycelia\\\\data\\\\lab\\\\s56\\\\tests\\\\resultats.json\"}",
+      "sortie_tail": "0 non touché par les commits S56 (identité valable à chaque étape) : 197 fichiers S56 verifies : aucun ne touche mycelia/core, le checkpoint coeur, l'anatomie ou la memoire reelle ; identite 8/8\n{\"ok\": true, \"passed\": 12, \"total\": 12, \"resultat\": \"G:\\\\mycelia\\\\data\\\\lab\\\\s56\\\\tests\\\\resultats.json\"}",
       "erreur_tail": "",
       "snapshot_avant": {
        "hash": "8e78bcf8f2dfd75615a2b5e42d0b8b7bd6faf748a333938683f106e9059105c6",
@@ -39,7 +39,7 @@
       "script": "data/lab/s54/tests/suite_s54.py",
       "resultat": "data/lab/s54/tests/resultats.json",
       "code_retour": 0,
-      "duree_s": 12.82,
+      "duree_s": 15.07,
       "resume": {
        "passed": 10,
        "total": 10,
@@ -63,15 +63,15 @@
       "script": "sandbox/test_s46b.py",
       "resultat": "data/lab/s46b/tests/suite.json",
       "code_retour": 0,
-      "duree_s": 10.0,
+      "duree_s": 11.35,
       "resume": {
        "green": 10,
        "total": 10,
-       "wall_seconds": 4.564
+       "wall_seconds": 5.117
       },
       "attendu": 10,
       "ok_nombre": true,
-      "sortie_tail": "T1 vert \nT2 vert \nT3 vert \nT4 vert Go2 5/5 Panda 2/3\nR1 vert\nR2 vert\nR6 vert\nsuite: 10/10 verts en 4.6 s",
+      "sortie_tail": "T1 vert \nT2 vert \nT3 vert \nT4 vert Go2 5/5 Panda 2/3\nR1 vert\nR2 vert\nR6 vert\nsuite: 10/10 verts en 5.1 s",
       "erreur_tail": "",
       "snapshot_avant": {
        "hash": "5ac6ee33380795aaf4bc29871f221217ae3d6fb1206b52f09792f1247c85e7ca",
@@ -159,7 +159,7 @@
    "preuve": {
     "origin_main": "d53b8bda7a518478308990f09c2109779ebaaa6e",
     "origin_log": "d53b8bd S56 correctif après audit : comptage des troncatures, étape 3 publiée, comparaison v1/v2 agrégée",
-    "head_local": "cba401e S66 Partie 5 : biographie anti-peremption et recit de naissance source en 3 formes",
+    "head_local": "7b0ce35 S66 Partie 6 : R10 dettes re-classees, clic OS reel E1-06, contraintes revalidees et rapport final",
     "attendu": "d53b8bd"
    },
    "proposition": null
@@ -261,6 +261,7 @@
      ],
      "s66_p5_biographie.py": [
       "__future__",
+      "hashlib",
       "json",
       "pathlib",
       "s64_biographie",
@@ -272,6 +273,28 @@
       "tempfile"
      ],
      "s66_p6_dettes.py": [
+      "__future__",
+      "json",
+      "pathlib",
+      "s66_common",
+      "sys"
+     ],
+     "s66_p7_complements.py": [
+      "__future__",
+      "hashlib",
+      "json",
+      "numenia_api",
+      "numenia_app",
+      "pathlib",
+      "s64_constructeur",
+      "s64_voix",
+      "s66_common",
+      "shutil",
+      "sys",
+      "tempfile",
+      "tkinter"
+     ],
+     "s66_rapport.py": [
       "__future__",
       "json",
       "pathlib",
@@ -293,6 +316,7 @@
    "methode_independante": "Lecture de git log 49226b9..HEAD et recherche des messages « S66 Partie N ».",
    "preuve": {
     "commits": [
+     "7b0ce35 S66 Partie 6 : R10 dettes re-classees, clic OS reel E1-06, contraintes revalidees et rapport final",
      "cba401e S66 Partie 5 : biographie anti-peremption et recit de naissance source en 3 formes",
      "dfccda4 S66 Partie 4 : ecrans CHIMIE et BIOGRAPHIE, bascule, en-tete et fiche complete",
      "76b2a4e S66 Partie 3 : epargne cablee dans talk/app, correction propagee avec archive datee",
@@ -304,12 +328,13 @@
      2,
      3,
      4,
-     5
+     5,
+     6
     ],
     "partie_6_attendue": "commit de clôture après génération du rapport"
    },
    "proposition": null
   }
  ],
- "date": "2026-12-25T15:57:34+00:00"
+ "date": "2026-12-25T16:08:11+00:00"
 }

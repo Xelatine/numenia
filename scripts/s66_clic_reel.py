@@ -230,10 +230,14 @@ def main() -> int:
         # 3) CHIMIE : clic onglet + bouton « activer urgence » dans la copie d'état
         clic_widget(app.onglets["chimie"])
         e["onglet_chimie"] = app.ecran == "chimie"
+        rep_avant = app.chimie_reponse.get("1.0", "end").strip() if hasattr(app, "chimie_reponse") else ""
         b_urg = _trouver(root, "Button", "activer urgence")
         clic_widget(b_urg)
         etat_ch = CH.etat_actif()
-        e["bascule_chimie"] = {"actifs": etat_ch.get("actifs"), "ok": "urgence" in (etat_ch.get("actifs") or [])}
+        rep_apres = app.chimie_reponse.get("1.0", "end").strip() if hasattr(app, "chimie_reponse") else ""
+        e["bascule_chimie"] = {"actifs": etat_ch.get("actifs"), "reponse_avant": rep_avant, "reponse_apres": rep_apres,
+                               "reponse_changee": bool(rep_avant and rep_apres and rep_avant != rep_apres),
+                               "ok": bool("urgence" in (etat_ch.get("actifs") or []) and rep_avant and rep_apres and rep_avant != rep_apres)}
         res["ok"] = bool(e.get("onglet_dialogue") and e["bouton_surface"]["ok"] and e["bouton_citation"]["ok"]
                          and e.get("onglet_constructeur") and row_click and e["saisie"]["ok"] and e["bouton_corriger"]["ok"]
                          and e.get("onglet_chimie") and e["bascule_chimie"]["ok"])

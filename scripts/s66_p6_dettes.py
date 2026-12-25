@@ -53,10 +53,11 @@ REPARATIONS = {
     "B1-08": ["partie_1_memoire:R1-c", "partie_1_memoire:R2", "partie_4_ecrans:R7-ecrans", "partie_4_ecrans:R7-coherence"],
     "C2-01": ["partie_5_biographie:R8-a", "partie_5_biographie:R8-b"],
     "C2-03": ["partie_5_biographie:R9-a", "partie_5_biographie:R9-b", "partie_5_biographie:R9-c", "partie_5_biographie:R9-d"],
-    "D2-04": ["partie_3_epargne:R5-fatigue", "partie_3_epargne:R5-frustration", "partie_3_epargne:R5-session", "partie_3_epargne:R5-appels", "partie_3_epargne:R5-negation"],
+    "D2-04": ["partie_3_epargne:R5-fatigue", "partie_3_epargne:R5-frustration", "partie_3_epargne:R5-session", "partie_3_epargne:R5-appels", "partie_3_epargne:R5-negation",
+              "partie_7_complements:R5-app-complet", "partie_7_complements:R5-api-complet", "partie_7_complements:R5-cli-complet"],
     "D2-07": ["partie_3_epargne:R6", "partie_3_epargne:R6-sans-archivage-sel"],
     "E1-02": ["partie_4_ecrans:R7-ecrans"],
-    "E1-03": ["partie_4_ecrans:R7-ecrans", "partie_4_ecrans:R7-bascule", "partie_6_dettes:R10-E1-06"],
+    "E1-03": ["partie_4_ecrans:R7-ecrans", "partie_4_ecrans:R7-bascule", "partie_6_dettes:R10-E1-06", "partie_7_complements:R7-bascule-reponse"],
     "E1-04": ["partie_1_memoire:R1-b", "partie_1_memoire:R2", "partie_4_ecrans:R7-coherence"],
     "E1-05": ["partie_1_memoire:R2", "partie_4_ecrans:R7-coherence"],
 }
@@ -89,7 +90,8 @@ def executer() -> dict:
     e106_ok = bool(e106.get("ok") and e106.get("fg_est_fenetre") and not e106.get("fg_bloque_par_windows") and e106.get("originaux_intacts")
                    and etapes.get("onglet_dialogue") and etapes.get("bouton_surface", {}).get("ok") and etapes.get("bouton_citation", {}).get("ok")
                    and etapes.get("onglet_constructeur") and etapes.get("ligne_appellation", {}).get("ok") and etapes.get("saisie", {}).get("ok")
-                   and etapes.get("bouton_corriger", {}).get("ok") and etapes.get("onglet_chimie") and etapes.get("bascule_chimie", {}).get("ok"))
+                   and etapes.get("bouton_corriger", {}).get("ok") and etapes.get("onglet_chimie") and etapes.get("bascule_chimie", {}).get("ok")
+                   and etapes.get("bascule_chimie", {}).get("reponse_changee"))
     idx["partie_6_dettes:R10-E1-06"] = {"statut": "PASS" if e106_ok else "ECHEC", "libelle": "clic OS reel E1-06"}
     Ctl.append(S.controle(
         "R10-E1-06", "R10 — dette E1-06 : tentative réelle au premier plan et clics souris OS (navigation, filtre/citation, correction de champ en copie, bascule chimique)",

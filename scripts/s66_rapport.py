@@ -19,6 +19,7 @@ PARTIES = [
     ("4", "partie_4_ecrans.json", "Partie 4 — Les écrans CHIMIE et BIOGRAPHIE, bascule, citation/filtre visibles (R7)"),
     ("5", "partie_5_biographie.json", "Partie 5 — La biographie fiable (R8) et le récit complet sourcé (R9)"),
     ("6", "partie_6_dettes.json", "Partie 6 — Les 10 dettes S65 (R10) et le bilan final"),
+    ("7", "partie_7_complements.json", "Partie 7 — Compléments post-audit : R5 câblé dans talk/app/API et bascule visible au clic OS (E1-03)"),
 ]
 
 
@@ -55,13 +56,13 @@ def executer() -> dict:
     L.append("Session S66, 100 % hors ligne. Baseline S65 : commit local `49226b9` ; `origin/main` reste `d53b8bd` (aucun push). "
              "Chaque correction est suivie d'un contre-test de méthode différente de S65. Les tests et fichiers S65 n'ont pas été modifiés.")
     L.append("")
-    L.append("## Échecs de réparation éventuels (publiés en tête)")
+    L.append("## 2. Échecs de réparation éventuels (publiés en tête)")
     L.append("")
     if echecs:
         for c in echecs:
             L.append(f"- **{c.get('id')} — ÉCHEC** : {c.get('libelle')} (gravité : {c.get('gravite')}).")
     else:
-        L.append(f"**Aucun échec de réparation** : les {len(tous_controles)} contrôles S66 des parties 1 à 6 sont PASS ou DETTE déclarée (aucun statut ECHEC). "
+        L.append(f"**Aucun échec de réparation** : les {len(tous_controles)} contrôles S66 des parties 1 à 7 sont PASS ou DETTE déclarée (aucun statut ECHEC). "
                  "Les limites résiduelles sont publiées dans les dettes re-classées ci-dessous.")
     if dettes_s66:
         L.append("")
@@ -70,7 +71,7 @@ def executer() -> dict:
             L.append(f"- {c.get('id')} — DETTE : {c.get('libelle')} ; proposition : {c.get('proposition')}")
         L.append("")
         L.append("Note : la dette de méthode R7-bascule (harnais widget faute de clic OS) est levée par le clic souris OS réel réussi de R10-E1-06 "
-                 "(`data/lab/s66/e1_06_clic_reel.json`), qui inclut la bascule réelle « activer urgence » ; elle n'est donc plus une impasse.")
+                 "(`data/lab/s66/e1_06_clic_reel.json`), qui inclut la bascule réelle « activer urgence » et le changement de réponse affichée vérifié par R7-bascule-reponse (Partie 7) ; elle n'est donc plus une impasse.")
     L.append("")
     L.append("## 1. Correctifs appliqués, un par un, avec leur contre-test et son résultat")
     L.append("")
@@ -92,7 +93,7 @@ def executer() -> dict:
                 L.append("")
                 L.append(f"**Suite proposée** : {c.get('proposition')}")
             L.append("")
-    L.append("## 2. Dettes S65 re-classées")
+    L.append("## 3. Dettes S65 re-classées")
     L.append("")
     compte = dd.get("compte") or {}
     L.append(f"Sur les 10 dettes S65 : {compte.get('REPAREE', 0)} réparée(s), {compte.get('PARTIELLEMENT_REPAREE', 0)} partiellement réparée(s), "
@@ -107,7 +108,7 @@ def executer() -> dict:
              "(filtre `p****n`, citation `« putain »`, saisie clavier OS de `Camille`, correction de la ligne appellation dans une copie, bascule chimique `urgence`), "
              "originaux intacts. Elle passe de DETTE de méthode à RÉPARÉE (référence R10-E1-06), le harnais Tk restant conservé comme preuve intermédiaire.")
     L.append("")
-    L.append("## 3. État final")
+    L.append("## 4. État final")
     L.append("")
     L.append(f"**Sur les 13 échecs de S65 : {X} réparés et prouvés, {Y} en cours, {Z} impossibles (publié).**")
     L.append("")
@@ -137,7 +138,7 @@ def executer() -> dict:
     L.append("```text")
     for l in log_s66.splitlines():
         L.append(l)
-    L.append("(Partie 6 : commit de clôture portant dettes, contraintes et ce rapport)")
+    L.append("(Partie 7 : commit de clôture post-audit portant les compléments R5 talk/app/API, la bascule visible et ce rapport mis à jour)")
     L.append("```")
     L.append("")
     L.append("### Notes de méthode")

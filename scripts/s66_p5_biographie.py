@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import shutil
 import sys
@@ -105,7 +106,7 @@ def executer() -> dict:
         extra = ligne.get("extra") if isinstance(ligne.get("extra"), dict) else {}
         verif_chiffres[val] = {"ligne": n, "champ": champ, "valeur": extra.get(champ), "valeur_ok": extra.get(champ) == att,
                                "chiffre_dans_ligne": val in raw or ("1.0" in raw if val == "1.0" else False),
-                               "sha256_ligne": C.sha256_file.__name__ and __import__("hashlib").sha256(raw.encode("utf-8")).hexdigest(),
+                               "sha256_ligne": hashlib.sha256(raw.encode("utf-8")).hexdigest(),
                                "etiquette": ligne.get("etiquette"), "date": ligne.get("date")}
     chiffres_bio = {c.get("chiffre"): c for c in bio.get("chiffres_naissance") or []}
     sources_bio_ok = bool(len(chiffres_bio) == 4 and all(k in chiffres_bio and chiffres_bio[k].get("ligne") == attendus[k][0] and str(chiffres_bio[k].get("champ")).split(".")[-1] == attendus[k][1] for k in attendus))

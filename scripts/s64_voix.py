@@ -307,7 +307,7 @@ def generer_reponse(question: str, etat: str = "calme", profil=None, fiche=None,
             return BIO.raconter_naissance(forme="chronologique")
         if "court" in t:
             return BIO.raconter_naissance(forme="courte")
-        if "long" in t or "complet" in t or "détaill" in t or "dettaill" in t:
+        if "long" in t or "complet" in t or "detaille" in t:
             return BIO.raconter_naissance(forme="longue")
         return _reponse_naissance_compacte(ev)
     if ev in ("stress", "fatigue"):

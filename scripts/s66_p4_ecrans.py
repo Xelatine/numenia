@@ -46,7 +46,8 @@ def executer() -> dict:
     bio_scene = (par_ecran.get("biographie") or {}).get("scene") or {}
     dlg_scene = (par_ecran.get("dialogue") or {}).get("scene") or {}
     cons_scene = (par_ecran.get("constructeur") or {}).get("scene") or {}
-    captures_ok = bool(all(v["existe"] and v["octets"] > 1500 and v["capture_ok"] and v["extrema_luma"] and v["extrema_luma"][0] != 0 or (v["extrema_luma"] and v["extrema_luma"][1] > 0) for v in cap_infos.values()))
+    captures_ok = bool(all(v["existe"] and v["octets"] > 1500 and v["capture_ok"] and isinstance(v["extrema_luma"], (list, tuple))
+                            and len(v["extrema_luma"]) == 2 and v["extrema_luma"][1] > v["extrema_luma"][0] for v in cap_infos.values()))
 
     # ---- introspection headless structurelle ----
     root = tk.Tk()

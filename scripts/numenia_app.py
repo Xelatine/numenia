@@ -1343,6 +1343,27 @@ class ApplicationPC:
             bg=COULEURS["fond"], fg=COULEURS["doux"], selectcolor=COULEURS["champ"], activebackground=COULEURS["fond"],
             activeforeground=COULEURS["accent"], font=("Courier New", 9), highlightthickness=0,
         ).pack(side="left", padx=(6, 0))
+        ligne_ep = tk.Frame(cadre, bg=COULEURS["fond"])
+        ligne_ep.pack(fill="x", pady=(0, 3))
+        self.dlg_frustration = tk.BooleanVar(value=False)
+        tk.Checkbutton(
+            ligne_ep, text="frustration (ne pas re-proposer)", variable=self.dlg_frustration,
+            bg=COULEURS["fond"], fg=COULEURS["doux"], selectcolor=COULEURS["champ"], activebackground=COULEURS["fond"],
+            activeforeground=COULEURS["accent"], font=("Courier New", 9), highlightthickness=0,
+        ).pack(side="left")
+        tk.Label(ligne_ep, text=" SUJET FRUSTRÉ ", bg=COULEURS["fond"], fg=COULEURS["doux"], font=("Courier New", 9)).pack(side="left")
+        self.dlg_sujet_frustre = self._champ(ligne_ep, largeur=16)
+        self.dlg_sujet_frustre.pack(side="left")
+        self.dlg_proposer_question = tk.BooleanVar(value=False)
+        tk.Checkbutton(
+            ligne_ep, text="question perso (1 max)", variable=self.dlg_proposer_question,
+            bg=COULEURS["fond"], fg=COULEURS["doux"], selectcolor=COULEURS["champ"], activebackground=COULEURS["fond"],
+            activeforeground=COULEURS["accent"], font=("Courier New", 9), highlightthickness=0,
+        ).pack(side="left", padx=(8, 0))
+        tk.Label(ligne_ep, text=" CONVERSATION ", bg=COULEURS["fond"], fg=COULEURS["doux"], font=("Courier New", 9)).pack(side="left")
+        self.dlg_conversation = self._champ(ligne_ep, largeur=12)
+        self.dlg_conversation.insert(0, "app")
+        self.dlg_conversation.pack(side="left")
         panneaux = tk.Frame(cadre, bg=COULEURS["fond"])
         panneaux.pack(fill="both", expand=True, pady=(4, 2))
         gauche = tk.Frame(panneaux, bg=COULEURS["fond"])
@@ -1361,17 +1382,20 @@ class ApplicationPC:
     def _ui_dlg_repondre(self):
         question = self.dlg_question.get().strip() or "Qui es-tu ?"
         fatigue = bool(self.dlg_fatigue.get())
+        frustration = bool(self.dlg_frustration.get())
+        sujet = self.dlg_sujet_frustre.get().strip()
+        conv = (self.dlg_conversation.get().strip() if hasattr(self, "dlg_conversation") else "app") or "app"
         original = VOIX.generer_reponse(question, etat="fatigue" if fatigue else "calme")
         fiche = CONS.charger_fiche()
-        signaux = {"fatigue": fatigue, "charge": 0.9 if fatigue else 0.0}
-        conseils = CONS.epargner(signaux, fiche=fiche)
-        appl = CONS.appliquer_epargne(question, original, signaux, fiche=fiche, epargne=conseils)
-        original = appl["reponse"]
+        signaux = {"fatigue": fatigue, "charge": 0.9 if fatigue else 0.0, "frustration": frustration, "sujet_frustre": sujet}
+        prep = CONS.preparer_tour(question, original, signaux, fiche=fiche, conversation_id=conv,
+                                  demander_question=bool(self.dlg_proposer_question.get()))
+        original = prep["reponse"]
         rec = MEM.enregistrer_tour(question, original, source="app", kind="tour")
         affiche = RENDU.rendre_pour_affichage(original, brut=bool(self.dlg_brut.get()))
         self._remplir_zone(self.dlg_reponse, affiche)
         self.dlg_info.configure(
-            text=f"Mémoire : original intact enregistré ({rec['id']}) avant rendu · réponse filtrée à l'écran · mode brut : {'oui' if self.dlg_brut.get() else 'non'} · épargne : {'oui' if fatigue else 'non'}"
+            text=f"Mémoire : original intact enregistré ({rec['id']}) avant rendu · réponse filtrée à l'écran · mode brut : {'oui' if self.dlg_brut.get() else 'non'} · épargne : fatigue={'oui' if fatigue else 'non'}, frustration={'oui' if frustration else 'non'} · question perso : {'oui' if prep.get('question_personnelle') else 'non'}"
         )
         self.statut("réponse affichée après stockage de l'original ; filtre appliqué à l'affichage seulement", True)
 
