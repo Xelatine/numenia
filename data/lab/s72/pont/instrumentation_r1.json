@@ -1,0 +1,193 @@
+{
+ "schema": "numenia.s72.pont.instrumentation/1",
+ "session": "S72",
+ "date": "2026-12-26T23:45:27+00:00",
+ "protocole_sha256": "73ab2e878a7e6e50d3d268d3ab5c89ae414d3333a79afb54b525a0c2705c6f75",
+ "protocole_date": "2026-12-26T23:45:05+00:00",
+ "titre": "A3 — instrumentation R1 : 3 tests complets S70 rejoues dans le banc S72 (priors morts), 150 points de decision",
+ "methode": "les 3 tests S70 complets sont rejoues dans le banc d'essai S72 (copie de la boucle S70 scellee, priors morts poids 1.0) avec R1 retiree (reference) puis R1 activee ; a chaque point de decision (pas x sonde) on compare le label, la phase, le nombre de survivants (identique : R1 ne filtre rien) et le nombre d'unites de vote (hypotheses vs classes) ; non-perturbation : la reference redonne les sorties S70 publiees [4, 9, 2], predictions finales et phases identiques.",
+ "total": {
+  "n_points_decision": 150,
+  "n_labels_changes": 11,
+  "n_points_elargir": 140,
+  "n_points_resserrer": 10,
+  "n_changements_elargir": 11,
+  "n_changements_resserrer": 0,
+  "n_points_survivants_identiques": 150,
+  "n_mesures_tracees": 3,
+  "compteurs_reference_sans_r1": [
+   4,
+   9,
+   2
+  ],
+  "observation_non_perturbante": true,
+  "survivants_identiques_a_chaque_pas": true,
+  "verdict": "DANS LE CIRCUIT (11/150 labels changes)"
+ },
+ "mesures": [
+  {
+   "n_session": 1,
+   "regle_signature": "finit_voyelle_XOU_lettre_doublee",
+   "compteur_publie_s70": 4,
+   "compteur_reference_sans_r1": 4,
+   "compteur_avec_r1": 4,
+   "delta_sans_r1_moins_avec_r1_sur_test_s70": 0,
+   "maitrise_reference": true,
+   "maitrise_r1": false,
+   "predictions_ref_identiques_s70": true,
+   "phases_ref_identiques_s70": true,
+   "observation_non_perturbante": true,
+   "n_pas": 4,
+   "n_points_decision": 40,
+   "n_points_phase_elargir": 40,
+   "n_points_phase_resserrer": 0,
+   "n_labels_changes": 8,
+   "n_changements_elargir": 8,
+   "n_changements_resserrer": 0,
+   "survivants_identiques_a_chaque_pas": true,
+   "n_survivants_moyen_sans_r1": 15.0,
+   "n_unites_vote_moyen_avec_r1": 10.25,
+   "trace_changements": [
+    {
+     "pas": 1,
+     "probe": 1,
+     "phase": "elargir",
+     "attendu": "OUI",
+     "predit_sans_r1": "NON",
+     "predit_avec_r1": "OUI"
+    },
+    {
+     "pas": 1,
+     "probe": 4,
+     "phase": "elargir",
+     "attendu": "OUI",
+     "predit_sans_r1": "NON",
+     "predit_avec_r1": "OUI"
+    },
+    {
+     "pas": 2,
+     "probe": 1,
+     "phase": "elargir",
+     "attendu": "OUI",
+     "predit_sans_r1": "NON",
+     "predit_avec_r1": "OUI"
+    },
+    {
+     "pas": 2,
+     "probe": 4,
+     "phase": "elargir",
+     "attendu": "OUI",
+     "predit_sans_r1": "NON",
+     "predit_avec_r1": "OUI"
+    },
+    {
+     "pas": 3,
+     "probe": 1,
+     "phase": "elargir",
+     "attendu": "OUI",
+     "predit_sans_r1": "NON",
+     "predit_avec_r1": "OUI"
+    },
+    {
+     "pas": 3,
+     "probe": 4,
+     "phase": "elargir",
+     "attendu": "OUI",
+     "predit_sans_r1": "NON",
+     "predit_avec_r1": "OUI"
+    },
+    {
+     "pas": 4,
+     "probe": 2,
+     "phase": "elargir",
+     "attendu": "OUI",
+     "predit_sans_r1": "OUI",
+     "predit_avec_r1": "NON"
+    },
+    {
+     "pas": 4,
+     "probe": 3,
+     "phase": "elargir",
+     "attendu": "OUI",
+     "predit_sans_r1": "OUI",
+     "predit_avec_r1": "NON"
+    }
+   ]
+  },
+  {
+   "n_session": 2,
+   "regle_signature": "longueur_ge_6_XOU_commence_voyelle",
+   "compteur_publie_s70": 9,
+   "compteur_reference_sans_r1": 9,
+   "compteur_avec_r1": 9,
+   "delta_sans_r1_moins_avec_r1_sur_test_s70": 0,
+   "maitrise_reference": true,
+   "maitrise_r1": true,
+   "predictions_ref_identiques_s70": true,
+   "phases_ref_identiques_s70": true,
+   "observation_non_perturbante": true,
+   "n_pas": 9,
+   "n_points_decision": 90,
+   "n_points_phase_elargir": 80,
+   "n_points_phase_resserrer": 10,
+   "n_labels_changes": 1,
+   "n_changements_elargir": 1,
+   "n_changements_resserrer": 0,
+   "survivants_identiques_a_chaque_pas": true,
+   "n_survivants_moyen_sans_r1": 7.6667,
+   "n_unites_vote_moyen_avec_r1": 5.7778,
+   "trace_changements": [
+    {
+     "pas": 1,
+     "probe": 1,
+     "phase": "elargir",
+     "attendu": "OUI",
+     "predit_sans_r1": "OUI",
+     "predit_avec_r1": "NON"
+    }
+   ]
+  },
+  {
+   "n_session": 3,
+   "regle_signature": "commence_voyelle_ET_finit_voyelle",
+   "compteur_publie_s70": 2,
+   "compteur_reference_sans_r1": 2,
+   "compteur_avec_r1": 2,
+   "delta_sans_r1_moins_avec_r1_sur_test_s70": 0,
+   "maitrise_reference": true,
+   "maitrise_r1": true,
+   "predictions_ref_identiques_s70": true,
+   "phases_ref_identiques_s70": true,
+   "observation_non_perturbante": true,
+   "n_pas": 2,
+   "n_points_decision": 20,
+   "n_points_phase_elargir": 20,
+   "n_points_phase_resserrer": 0,
+   "n_labels_changes": 2,
+   "n_changements_elargir": 2,
+   "n_changements_resserrer": 0,
+   "survivants_identiques_a_chaque_pas": true,
+   "n_survivants_moyen_sans_r1": 23.5,
+   "n_unites_vote_moyen_avec_r1": 12.5,
+   "trace_changements": [
+    {
+     "pas": 1,
+     "probe": 3,
+     "phase": "elargir",
+     "attendu": "NON",
+     "predit_sans_r1": "OUI",
+     "predit_avec_r1": "NON"
+    },
+    {
+     "pas": 1,
+     "probe": 6,
+     "phase": "elargir",
+     "attendu": "NON",
+     "predit_sans_r1": "OUI",
+     "predit_avec_r1": "NON"
+    }
+   ]
+  }
+ ],
+ "ok": true
+}

@@ -1,0 +1,42 @@
+{
+ "schema": "numenia.s72.compteur.critere/1",
+ "session": "S72",
+ "date": "2026-12-26T23:45:33+00:00",
+ "annonce_avant_test": true,
+ "protocole_sha256": "73ab2e878a7e6e50d3d268d3ab5c89ae414d3333a79afb54b525a0c2705c6f75",
+ "tache": "classifier des mots inedits OUI/NON selon une regle jamais vue (predicat simple ou combinaison ET/XOU de deux predicats)",
+ "maitrise": "10/10 predictions correctes sur 10 sondes tenues a l'ecart (jamais montrees comme exemples), vote majoritaire des hypotheses du version space encore consistantes, evalue apres chaque exemple",
+ "compteur": "nombre d'exemples necessaires pour atteindre la maitrise (plus petit = apprentissage plus rapide)",
+ "plafond": 60,
+ "n_sondes": 10,
+ "en_cas_de_plafond": "compteur = 60, statut non_maitrise publie tel quel (jamais masque)",
+ "n_mesures": 3,
+ "nouveaute": "3 regles differentes JAMAIS vues (exclues : baseline S67 + 3 regles S68 + 3 regles S69 + 3 regles S70), empreintes inedites ; sondes renouvelees (disjointes entre mesures, disjointes des exemples et de toutes les sondes S67-S70)",
+ "mecanisme": "R1 ON : vote par classe d'equivalence sur les 10 sondes apres elimination inchangee (chaque classe = 1.0, egalite -> OUI) ; ablation R1 OFF : vote majoritaire brut des survivants (chaque hypothese = 1.0) ; priors morts dans les deux cas",
+ "ablation": "meme test rejoue avec R1 RETIREE (vote majoritaire brut) ; obligatoire pour toute baisse revendiquee",
+ "seuils_publies": {
+  "delta_officiel_moyen_min": 1.0,
+  "n_deltas_positifs_min": 2,
+  "delta_diagnostic_moyen_min": 0.5,
+  "alpha": 0.05,
+  "n_permutations": 10000,
+  "graine_permutations": 20261227,
+  "n_diagnostic": 300,
+  "graine_diagnostic": 72,
+  "n_mesures_officielles_max": 3,
+  "baseline": 5,
+  "plafond": 60,
+  "n_sondes": 10
+ },
+ "criteres_de_decision": {
+  "tendance_descend": "moyenne des 3 mesures avec R1 < baseline 5 ET derniere < 5 ET derniere <= premiere",
+  "ablation_officielle_probante": "delta moyen (sans R1 - avec R1) >= +1.0 exemple ET au moins 2/3 deltas > 0",
+  "significativite_diagnostique": "echantillon pre-enregistre 300 tests graine 72 : sign-flip p < 0.05 ET delta moyen >= +0.5",
+  "coherence_de_signe": "delta moyen officiel > 0 ET delta moyen diagnostique > 0",
+  "baisse_publiee": "tendance_descend ET ablation_officielle_probante ET significativite_diagnostique ET coherence_de_signe",
+  "sinon": "stagnation re-publiee EN TETE, R1 declare mort comme les priors, R2 nommee non testee, aucune 4e mesure"
+ },
+ "baseline_reference": 5,
+ "baseline_jamais_reecrite": true,
+ "pas_de_relance": "sessions_s72.json deja ecrit => refus de relancer (exactement 3 mesures officielles)"
+}

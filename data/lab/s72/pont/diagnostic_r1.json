@@ -1,0 +1,31 @@
+{
+ "schema": "numenia.s72.pont.diagnostic/1",
+ "session": "S72",
+ "date": "2026-12-26T23:45:34+00:00",
+ "declare": "INSTRUMENTATION DIAGNOSTIQUE PRE-ENREGISTREE — 300 tests synthetiques, generateur S70, graine 72 ; PAS une mesure officielle ; sert uniquement au test de significativite du protocole (seuil 7) ; aucune baisse n'est publiee a partir de cet echantillon",
+ "n_tests": 300,
+ "graine": 72,
+ "compteur_moyen_avec_r1": 7.82,
+ "compteur_moyen_sans_r1": 7.44,
+ "delta_moyen_sans_r1_moins_avec_r1": -0.38,
+ "delta_somme": -114,
+ "ecart_type_deltas": 5.9163,
+ "ic95_approx": [
+  -1.0495,
+  0.2895
+ ],
+ "n_tests_changes": 112,
+ "n_aides": 44,
+ "n_nuis": 68,
+ "test_significativite": {
+  "nom": "permutation sign-flip appariee, unilaterale H1 : moyenne des deltas > 0",
+  "n_permutations": 10000,
+  "graine": 20261227,
+  "p_valeur": 0.858414,
+  "alpha": 0.05,
+  "significatif": false,
+  "seuil_pratique": 0.5,
+  "seuil_pratique_atteint": false
+ },
+ "ok": true
+}

@@ -1,0 +1,3838 @@
+{
+ "schema": "numenia.s72.partie/1",
+ "session": "S72",
+ "partie": "A",
+ "titre": "R1 : le test de cause avant le mecanisme",
+ "date": "2026-12-26T23:45:44+00:00",
+ "methode_independante": "Protocole fige avant tout ; choix de R1 par argument publie ; instrumentation 150 points ; porte d'abandon 0/150 ; 3 mesures officielles inedites + ablation appariee + significativite diagnostique si R1 est dans le circuit.",
+ "ok": true,
+ "n_controles": 5,
+ "n_pass": 5,
+ "n_echec": 0,
+ "n_dette": 0,
+ "echecs": [],
+ "dettes": [],
+ "controles": [
+  {
+   "id": "A1-protocole-avant-tout",
+   "libelle": "A1 — le protocole de cause (definition de R1, ablation, delta de degradation, seuil de significativite p<0.05, regle de baisse) est fige et publie AVANT toute instrumentation et toute mesure ; son sha256 est reporte dans chaque artefact ulterieur",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Comparaison des horodatages protocole <= instrumentation <= critere <= premiere mesure ; sha256 du protocole recalcule et compare a instrumentation/critere/sessions/decision ; seuils relus.",
+   "preuve": {
+    "protocole_date": "2026-12-26T23:45:05+00:00",
+    "protocole_sha256": "73ab2e878a7e6e50d3d268d3ab5c89ae414d3333a79afb54b525a0c2705c6f75",
+    "instrumentation_date": "2026-12-26T23:45:27+00:00",
+    "critere_date": "2026-12-26T23:45:33+00:00",
+    "premiere_mesure": "2026-12-26T23:45:33+00:00",
+    "seuils": {
+     "delta_officiel_moyen_min": 1.0,
+     "n_deltas_positifs_min": 2,
+     "delta_diagnostic_moyen_min": 0.5,
+     "alpha": 0.05,
+     "n_permutations": 10000,
+     "graine_permutations": 20261227,
+     "n_diagnostic": 300,
+     "graine_diagnostic": 72,
+     "n_mesures_officielles_max": 3,
+     "baseline": 5,
+     "plafond": 60,
+     "n_sondes": 10
+    },
+    "decision_date": "2026-12-26T23:45:34+00:00"
+   },
+   "proposition": null
+  },
+  {
+   "id": "A2-choix-r1-argumente",
+   "libelle": "A2 — R1 est choisie par argument publie (pas par resultat) parmi 3 candidats : reordonnancement rejete (ordre-invariant), budget d'elimination gradue rejete (touche l'elimination intouchable), deduplication par classe d'equivalence retenue ; l'elimination par les exemples est inchangee : survivants identiques avec/sans R1 a chaque pas des 150 points",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Lecture du protocole (3 candidats, arguments, decision) ; lecture de l'instrumentation : comparateur de survivants pas par pas entre R1 OFF et R1 ON, non-perturbation de la reference (compteurs S70, predictions, phases).",
+   "preuve": {
+    "candidats": [
+     {
+      "candidat": "A — reordonnancement de l'espace d'hypotheses AVANT elimination",
+      "decision": "rejete"
+     },
+     {
+      "candidat": "B — budget d'elimination gradue",
+      "decision": "rejete"
+     },
+     {
+      "candidat": "C — deduplication d'hypotheses equivalentes dans le vote (classe d'equivalence sur les sondes)",
+      "decision": "retenu"
+     }
+    ],
+    "survivants_identiques_a_chaque_pas": true,
+    "n_points_survivants_identiques": 150,
+    "observation_non_perturbante": true,
+    "compteurs_reference_sans_r1": [
+     4,
+     9,
+     2
+    ]
+   },
+   "proposition": null
+  },
+  {
+   "id": "A3-instrumentation-150",
+   "libelle": "A3 — instrumentation obligatoire sur les 3 tests S70 complets : 150 points de decision, reference sans R1 identique aux sorties S70 [4,9,2], prediction et phases ; 0/150 labels changes => R1 decoratif, declare mort, aucune mesure officielle ; sinon R1 est dans le circuit",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Lecture de instrumentation_r1.json : comptage des points par pas x sonde, comparaison des labels R1 ON/OFF, verification de la porte d'abandon (decision decorative + absence de critere/sessions/diagnostic) ou de l'entree dans le circuit.",
+   "preuve": {
+    "n_points_decision": 150,
+    "n_labels_changes": 11,
+    "n_points_elargir": 140,
+    "n_points_resserrer": 10,
+    "n_changements_elargir": 11,
+    "n_changements_resserrer": 0,
+    "verdict": "DANS LE CIRCUIT (11/150 labels changes)",
+    "decision": "R1_DECLARE_MORT_NON_PRODUCTIF",
+    "sessions_s72_existe": true,
+    "critere_existe": true,
+    "diagnostic_existe": true
+   },
+   "proposition": null
+  },
+  {
+   "id": "A4-mesures-et-ablation",
+   "libelle": "A4 — si R1 est dans le circuit : exactement 3 mesures officielles inedites (regles/sondes jamais vues S67-S70, critere 10/10 annonce avant), ablation appariee R1 ON/OFF sur les 3 tests (elimination identique), echantillon diagnostique pre-enregistre 300 tests graine 72 + sign-flip 10 000 permutations p<0.05 ; si R1 est decoratif : aucune mesure officielle, aucun critere, aucun diagnostic",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Lecture des sessions S72, de l'ablation appariee, du diagnostic et du critere ; controles d'unicite vs S67-S70, disjonction des sondes, horodatage critere < premiere mesure, parametres du test de significativite conformes au protocole.",
+   "preuve": {
+    "signatures_s72": [
+     "longueur_ge_6_XOU_lettre_doublee",
+     "commence_voyelle_XOU_voyelles_ge_3",
+     "finit_voyelle_ET_voyelles_ge_3"
+    ],
+    "formes": [
+     "XOU",
+     "XOU",
+     "ET"
+    ],
+    "compteurs": [
+     9,
+     11,
+     1
+    ],
+    "ablation": [
+     {
+      "test_id": "CPT72-20261226T234533-longueur_g",
+      "n_session": 1,
+      "regle_signature": "longueur_ge_6_XOU_lettre_doublee",
+      "compteur_avec_r1": 9,
+      "maitrise_avec_r1": true,
+      "compteur_sans_r1": 9,
+      "maitrise_sans_r1": true,
+      "delta_sans_r1_moins_avec_r1": 0,
+      "ablation_probante_pour_cette_regle": false,
+      "predictions_identiques": true,
+      "survivants_identiques_a_chaque_pas": true
+     },
+     {
+      "test_id": "CPT72-20261226T234533-commence_v",
+      "n_session": 2,
+      "regle_signature": "commence_voyelle_XOU_voyelles_ge_3",
+      "compteur_avec_r1": 11,
+      "maitrise_avec_r1": true,
+      "compteur_sans_r1": 2,
+      "maitrise_sans_r1": true,
+      "delta_sans_r1_moins_avec_r1": -9,
+      "ablation_probante_pour_cette_regle": false,
+      "predictions_identiques": true,
+      "survivants_identiques_a_chaque_pas": true
+     },
+     {
+      "test_id": "CPT72-20261226T234533-finit_voye",
+      "n_session": 3,
+      "regle_signature": "finit_voyelle_ET_voyelles_ge_3",
+      "compteur_avec_r1": 1,
+      "maitrise_avec_r1": true,
+      "compteur_sans_r1": 3,
+      "maitrise_sans_r1": true,
+      "delta_sans_r1_moins_avec_r1": 2,
+      "ablation_probante_pour_cette_regle": true,
+      "predictions_identiques": true,
+      "survivants_identiques_a_chaque_pas": true
+     }
+    ],
+    "diagnostic": {
+     "n_tests": 300,
+     "graine": 72,
+     "delta_moyen_sans_r1_moins_avec_r1": -0.38,
+     "n_tests_changes": 112,
+     "n_aides": 44,
+     "n_nuis": 68,
+     "test_significativite": {
+      "nom": "permutation sign-flip appariee, unilaterale H1 : moyenne des deltas > 0",
+      "n_permutations": 10000,
+      "graine": 20261227,
+      "p_valeur": 0.858414,
+      "alpha": 0.05,
+      "significatif": false,
+      "seuil_pratique": 0.5,
+      "seuil_pratique_atteint": false
+     }
+    },
+    "critere_date": "2026-12-26T23:45:33+00:00",
+    "premiere_session": "2026-12-26T23:45:33+00:00",
+    "n_mesures_officielles": 3
+   },
+   "proposition": null
+  },
+  {
+   "id": "A5-decision-conforme-protocole",
+   "libelle": "A5 — la decision suit exactement le protocole publie : baisse publiee seulement si tendance sous baseline 5 ET ablation officielle >= +1.0 et 2/3 deltas > 0 ET significativite diagnostique p<0.05 et delta >= +0.5 ET coherence de signe ; sinon stagnation re-publiee en tete, R1 declare mort comme les priors, R2 nommee avec son protocole de cause non testee ; baseline 5, S68 [4,18,5], S69 [1,2,5], S70 [4,9,2] et decision S71 intactes",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Recalcul independant de la regle de baisse a partir des 3 mesures, de l'ablation appariee et du diagnostic ; comparaison a la decision ; relecture des fichiers S67/S68/S69/S70/S71 scelles (baseline, sessions, tendance, decision).",
+   "preuve": {
+    "decision_preuve": {
+     "baisse_publiee": false,
+     "attendue": false,
+     "condition": {
+      "tendance_descend": false,
+      "ablation_officielle_probante": false,
+      "significativite_diagnostique": false,
+      "coherence_de_signe": false,
+      "baisse_publiee": false,
+      "stagnation_publiee": true,
+      "ablation_delta_moyen": -2.3333,
+      "ablation_n_deltas_positifs": 1,
+      "diagnostic_delta_moyen": -0.38,
+      "diagnostic_p_valeur": 0.858414,
+      "mesures_s72": [
+       9,
+       11,
+       1
+      ],
+      "moyenne_s72": 7.0
+     },
+     "decision": "R1_DECLARE_MORT_NON_PRODUCTIF",
+     "r2": {
+      "nom": "R2 — budget d'elimination gradue",
+      "non_executee_s72": true,
+      "statut": "NOMMEE avec son protocole de cause — NON TESTEE en S72 (un mecanisme par session)",
+      "protocole_ref": "data/lab/s72/pont/r2_protocole.json"
+     }
+    },
+    "reference": {
+     "baseline_s67": {
+      "compteur": 5,
+      "date": "2026-12-25T17:24:58+00:00",
+      "intacte": true
+     },
+     "mesures_s68": [
+      4,
+      18,
+      5
+     ],
+     "mesures_s69": [
+      1,
+      2,
+      5
+     ],
+     "mesures_s70": [
+      4,
+      9,
+      2
+     ],
+     "tendance_s70_stagnation_publiee": true,
+     "tendance_s70_baisse_publiee": false,
+     "decision_s71": {
+      "decision_tranchee": "MECANISME_DECLARE_MORT",
+      "statut": "DECISION_FINALE_TRANCHEE",
+      "n_mesures_officielles_s71": 0
+     }
+    }
+   },
+   "proposition": null
+  }
+ ],
+ "notes": [
+  "Un mecanisme par session ; l'ablation est la seule preuve de cause ; un p >= 0.05 n'est jamais un effet ; la baseline 5 n'est jamais reecrite."
+ ],
+ "protocole": {
+  "schema": "numenia.s72.pont.protocole/1",
+  "session": "S72",
+  "date": "2026-12-26T23:45:05+00:00",
+  "titre": "Protocole de cause S72 — R1 (deduplication des hypotheses equivalentes dans le vote)",
+  "publie_avant_toute_mesure": true,
+  "fige": true,
+  "question_de_cause": "R1 (deduplication par classe d'equivalence dans le vote) est-il une cause de baisse du compteur d'apprentissage, sans toucher a l'elimination par les exemples (composante dominante intouchable) ?",
+  "mecanisme_test": {
+   "nom": "R1 — deduplication des hypotheses equivalentes dans le vote",
+   "reference_sans_r1": "mecanisme S70 scelle, priors morts (poids neutres 1.0), vote majoritaire brut des survivants (chaque hypothese pese 1.0, egalite -> OUI)",
+   "r1_on": "meme boucle, meme elimination (filtre par les exemples inchange) ; a chaque point de decision les survivants sont partitionnes en classes d'equivalence par leur profil de prediction sur les 10 sondes (identiques sur les 10 sondes) ; chaque classe pese 1.0 ; majorite des classes, egalite -> OUI",
+   "contrainte": "R1 ne filtre aucune hypothese ; les survivants sont identiques avec et sans R1 a chaque pas (verifie par trace)"
+  },
+  "candidats": [
+   {
+    "candidat": "A — reordonnancement de l'espace d'hypotheses AVANT elimination",
+    "decision": "rejete",
+    "argument": "L'elimination par les exemples est un filtre d'ensemble (ordre-invariant) et le vote majoritaire est une somme de poids sur les survivants (ordre-invariant), avec egalite tranchee par une regle fixe (OUI). Reordonner l'espace avant l'elimination ne peut donc changer aucun label : le candidat echoue par construction a la contrainte « influencer le vote ». Rejete sur argument, sans essai."
+   },
+   {
+    "candidat": "B — budget d'elimination gradue",
+    "decision": "rejete",
+    "argument": "Un budget d'elimination modifie la regle d'elimination elle-meme (les survivants ne sont plus ceux du filtre par les exemples) : il touche la composante dominante declaree intouchable (S71 : elimination par les exemples, delta +50.3033). Rejete sur contrainte, sans essai ; reporte comme piste R2 non testee en S72."
+   },
+   {
+    "candidat": "C — deduplication d'hypotheses equivalentes dans le vote (classe d'equivalence sur les sondes)",
+    "decision": "retenu",
+    "argument": "L'elimination reste exactement inchangee (meme filtre, meme ensemble de survivants a chaque pas, verifie par trace). Seule l'agregation du vote change : deux survivants equivalents sur les 10 sondes (meme profil de prediction sur toutes les sondes) comptent pour une seule voix au lieu de compter chacun. Repond a un biais structurel reel du vote majoritaire : les hypotheses composites correlees (ET/XOU partageant un composant) forment des grappes qui pesent plusieurs voix pour un meme profil. Sur des survivants unanimes (phase resserrer), une seule classe existe : le vote est identique — R1 ne peut pas renverser une confirmation unanime."
+   }
+  ],
+  "contrat": [
+   "1. Ce protocole est fige AVANT toute instrumentation et toute mesure ; son sha256 est reporte dans chaque artefact ulterieur ; toute modification posterieure est un echec publie.",
+   "2. Instrumentation obligatoire : rejeu des 3 tests complets S70 (150 points de decision) dans le banc d'essai S72 avec priors morts (poids neutres 1.0). Verification de non-perturbation : R1 retiree (reference) redonne exactement les sorties S70 publiees (compteurs [4,9,2], predictions finales, phases).",
+   "3. Porte d'abandon : si R1 ne change AUCUN des 150 labels de decision (0/150), R1 est DECORATIF, declare mort comme les priors, abandonne SANS aucune mesure officielle ; une seule piste R2 est nommee avec son protocole de cause, non testee.",
+   "4. Si R1 change au moins 1 label sur 150 : exactement 3 mesures officielles (pas de 4e, pas de relance), regles jamais vues (exclues : baseline S67 + S68 + S69 + S70), sondes renouvelees et disjointes (entre mesures, des exemples et de toutes les sondes S67-S70), critere annonce et ecrit AVANT la premiere mesure : maitrise 10/10 sondes tenues a l'ecart, plafond 60, compteur = exemples necessaires.",
+   "5. Ablation appariee sur les 3 tests officiels : R1 ON vs R1 OFF (vote majoritaire brut). Delta par test d_i = compteur_sans_R1 - compteur_avec_R1 (>0 : retirer R1 degrade). Les survivants et l'elimination sont identiques : seule la composante R1 change.",
+   "6. Seuil de degradation publie (ablation officielle) : retirer R1 doit degrader le compteur moyen officiel d'au moins +1.0 exemple ET au moins 2 des 3 deltas d_i doivent etre > 0. En dessous : effet negligeable, aucune baisse.",
+   "7. Seuil de significativite publie : echantillon diagnostique pre-enregistre de 300 tests synthetiques (generateur S70, graine 72, tirage independant ; PAS une mesure officielle), paires R1 ON / R1 OFF. Test de permutation sign-flip sur la moyenne des deltas apparies (H0 : moyenne = 0 ; H1 : moyenne > 0), 10 000 permutations, graine 20261227 ; seuil p < 0.05. Un p >= 0.05 n'est JAMAIS accepte comme effet (rappel : p = 0.75 n'est pas un effet). Seuil pratique complementaire : delta moyen diagnostique >= +0.5 exemple.",
+   "8. Regle de baisse publiee : baisse publiee SEULEMENT si (a) tendance officielle descendante : moyenne des 3 mesures avec R1 < baseline 5 ET derniere < 5 ET derniere <= premiere ; ET (b) ablation officielle au-dessus du seuil (6) ; ET (c) significativite diagnostique (7 : p < 0.05 et delta moyen >= +0.5) ; ET (d) coherence de signe : delta moyen officiel > 0 et delta moyen diagnostique > 0.",
+   "9. Sinon : stagnation re-publiee EN TETE, R1 declare mort comme les priors (meme honneur, meme tombe), aucune 4e mesure ; une seule piste R2 peut etre nommee avec son protocole de cause, mais PAS testee cette session (un mecanisme par session).",
+   "10. La baseline 5 n'est jamais reecrite ; les mesures S68 [4,18,5], S69 [1,2,5], S70 [4,9,2] restent intactes ; 0 simulation."
+  ],
+  "seuils": {
+   "delta_officiel_moyen_min": 1.0,
+   "n_deltas_positifs_min": 2,
+   "delta_diagnostic_moyen_min": 0.5,
+   "alpha": 0.05,
+   "n_permutations": 10000,
+   "graine_permutations": 20261227,
+   "n_diagnostic": 300,
+   "graine_diagnostic": 72,
+   "n_mesures_officielles_max": 3,
+   "baseline": 5,
+   "plafond": 60,
+   "n_sondes": 10
+  },
+  "decision_si_echec": "R1_DECLARE_MORT",
+  "decision_si_succes": "R1_CAUSE_PROUVEE_BAISSE_PUBLIEE",
+  "r2_si_echec": "une seule piste R2 nommee avec son protocole de cause, non testee en S72",
+  "baseline_jamais_reecrite": true,
+  "n_sondes": 10,
+  "plafond": 60,
+  "baseline": 5
+ },
+ "instrumentation": {
+  "schema": "numenia.s72.pont.instrumentation/1",
+  "session": "S72",
+  "date": "2026-12-26T23:45:27+00:00",
+  "protocole_sha256": "73ab2e878a7e6e50d3d268d3ab5c89ae414d3333a79afb54b525a0c2705c6f75",
+  "protocole_date": "2026-12-26T23:45:05+00:00",
+  "titre": "A3 — instrumentation R1 : 3 tests complets S70 rejoues dans le banc S72 (priors morts), 150 points de decision",
+  "methode": "les 3 tests S70 complets sont rejoues dans le banc d'essai S72 (copie de la boucle S70 scellee, priors morts poids 1.0) avec R1 retiree (reference) puis R1 activee ; a chaque point de decision (pas x sonde) on compare le label, la phase, le nombre de survivants (identique : R1 ne filtre rien) et le nombre d'unites de vote (hypotheses vs classes) ; non-perturbation : la reference redonne les sorties S70 publiees [4, 9, 2], predictions finales et phases identiques.",
+  "total": {
+   "n_points_decision": 150,
+   "n_labels_changes": 11,
+   "n_points_elargir": 140,
+   "n_points_resserrer": 10,
+   "n_changements_elargir": 11,
+   "n_changements_resserrer": 0,
+   "n_points_survivants_identiques": 150,
+   "n_mesures_tracees": 3,
+   "compteurs_reference_sans_r1": [
+    4,
+    9,
+    2
+   ],
+   "observation_non_perturbante": true,
+   "survivants_identiques_a_chaque_pas": true,
+   "verdict": "DANS LE CIRCUIT (11/150 labels changes)"
+  },
+  "mesures": [
+   {
+    "n_session": 1,
+    "regle_signature": "finit_voyelle_XOU_lettre_doublee",
+    "compteur_publie_s70": 4,
+    "compteur_reference_sans_r1": 4,
+    "compteur_avec_r1": 4,
+    "delta_sans_r1_moins_avec_r1_sur_test_s70": 0,
+    "maitrise_reference": true,
+    "maitrise_r1": false,
+    "predictions_ref_identiques_s70": true,
+    "phases_ref_identiques_s70": true,
+    "observation_non_perturbante": true,
+    "n_pas": 4,
+    "n_points_decision": 40,
+    "n_points_phase_elargir": 40,
+    "n_points_phase_resserrer": 0,
+    "n_labels_changes": 8,
+    "n_changements_elargir": 8,
+    "n_changements_resserrer": 0,
+    "survivants_identiques_a_chaque_pas": true,
+    "n_survivants_moyen_sans_r1": 15.0,
+    "n_unites_vote_moyen_avec_r1": 10.25,
+    "trace_changements": [
+     {
+      "pas": 1,
+      "probe": 1,
+      "phase": "elargir",
+      "attendu": "OUI",
+      "predit_sans_r1": "NON",
+      "predit_avec_r1": "OUI"
+     },
+     {
+      "pas": 1,
+      "probe": 4,
+      "phase": "elargir",
+      "attendu": "OUI",
+      "predit_sans_r1": "NON",
+      "predit_avec_r1": "OUI"
+     },
+     {
+      "pas": 2,
+      "probe": 1,
+      "phase": "elargir",
+      "attendu": "OUI",
+      "predit_sans_r1": "NON",
+      "predit_avec_r1": "OUI"
+     },
+     {
+      "pas": 2,
+      "probe": 4,
+      "phase": "elargir",
+      "attendu": "OUI",
+      "predit_sans_r1": "NON",
+      "predit_avec_r1": "OUI"
+     },
+     {
+      "pas": 3,
+      "probe": 1,
+      "phase": "elargir",
+      "attendu": "OUI",
+      "predit_sans_r1": "NON",
+      "predit_avec_r1": "OUI"
+     },
+     {
+      "pas": 3,
+      "probe": 4,
+      "phase": "elargir",
+      "attendu": "OUI",
+      "predit_sans_r1": "NON",
+      "predit_avec_r1": "OUI"
+     },
+     {
+      "pas": 4,
+      "probe": 2,
+      "phase": "elargir",
+      "attendu": "OUI",
+      "predit_sans_r1": "OUI",
+      "predit_avec_r1": "NON"
+     },
+     {
+      "pas": 4,
+      "probe": 3,
+      "phase": "elargir",
+      "attendu": "OUI",
+      "predit_sans_r1": "OUI",
+      "predit_avec_r1": "NON"
+     }
+    ]
+   },
+   {
+    "n_session": 2,
+    "regle_signature": "longueur_ge_6_XOU_commence_voyelle",
+    "compteur_publie_s70": 9,
+    "compteur_reference_sans_r1": 9,
+    "compteur_avec_r1": 9,
+    "delta_sans_r1_moins_avec_r1_sur_test_s70": 0,
+    "maitrise_reference": true,
+    "maitrise_r1": true,
+    "predictions_ref_identiques_s70": true,
+    "phases_ref_identiques_s70": true,
+    "observation_non_perturbante": true,
+    "n_pas": 9,
+    "n_points_decision": 90,
+    "n_points_phase_elargir": 80,
+    "n_points_phase_resserrer": 10,
+    "n_labels_changes": 1,
+    "n_changements_elargir": 1,
+    "n_changements_resserrer": 0,
+    "survivants_identiques_a_chaque_pas": true,
+    "n_survivants_moyen_sans_r1": 7.6667,
+    "n_unites_vote_moyen_avec_r1": 5.7778,
+    "trace_changements": [
+     {
+      "pas": 1,
+      "probe": 1,
+      "phase": "elargir",
+      "attendu": "OUI",
+      "predit_sans_r1": "OUI",
+      "predit_avec_r1": "NON"
+     }
+    ]
+   },
+   {
+    "n_session": 3,
+    "regle_signature": "commence_voyelle_ET_finit_voyelle",
+    "compteur_publie_s70": 2,
+    "compteur_reference_sans_r1": 2,
+    "compteur_avec_r1": 2,
+    "delta_sans_r1_moins_avec_r1_sur_test_s70": 0,
+    "maitrise_reference": true,
+    "maitrise_r1": true,
+    "predictions_ref_identiques_s70": true,
+    "phases_ref_identiques_s70": true,
+    "observation_non_perturbante": true,
+    "n_pas": 2,
+    "n_points_decision": 20,
+    "n_points_phase_elargir": 20,
+    "n_points_phase_resserrer": 0,
+    "n_labels_changes": 2,
+    "n_changements_elargir": 2,
+    "n_changements_resserrer": 0,
+    "survivants_identiques_a_chaque_pas": true,
+    "n_survivants_moyen_sans_r1": 23.5,
+    "n_unites_vote_moyen_avec_r1": 12.5,
+    "trace_changements": [
+     {
+      "pas": 1,
+      "probe": 3,
+      "phase": "elargir",
+      "attendu": "NON",
+      "predit_sans_r1": "OUI",
+      "predit_avec_r1": "NON"
+     },
+     {
+      "pas": 1,
+      "probe": 6,
+      "phase": "elargir",
+      "attendu": "NON",
+      "predit_sans_r1": "OUI",
+      "predit_avec_r1": "NON"
+     }
+    ]
+   }
+  ],
+  "ok": true
+ },
+ "critere": {
+  "schema": "numenia.s72.compteur.critere/1",
+  "session": "S72",
+  "date": "2026-12-26T23:45:33+00:00",
+  "annonce_avant_test": true,
+  "protocole_sha256": "73ab2e878a7e6e50d3d268d3ab5c89ae414d3333a79afb54b525a0c2705c6f75",
+  "tache": "classifier des mots inedits OUI/NON selon une regle jamais vue (predicat simple ou combinaison ET/XOU de deux predicats)",
+  "maitrise": "10/10 predictions correctes sur 10 sondes tenues a l'ecart (jamais montrees comme exemples), vote majoritaire des hypotheses du version space encore consistantes, evalue apres chaque exemple",
+  "compteur": "nombre d'exemples necessaires pour atteindre la maitrise (plus petit = apprentissage plus rapide)",
+  "plafond": 60,
+  "n_sondes": 10,
+  "en_cas_de_plafond": "compteur = 60, statut non_maitrise publie tel quel (jamais masque)",
+  "n_mesures": 3,
+  "nouveaute": "3 regles differentes JAMAIS vues (exclues : baseline S67 + 3 regles S68 + 3 regles S69 + 3 regles S70), empreintes inedites ; sondes renouvelees (disjointes entre mesures, disjointes des exemples et de toutes les sondes S67-S70)",
+  "mecanisme": "R1 ON : vote par classe d'equivalence sur les 10 sondes apres elimination inchangee (chaque classe = 1.0, egalite -> OUI) ; ablation R1 OFF : vote majoritaire brut des survivants (chaque hypothese = 1.0) ; priors morts dans les deux cas",
+  "ablation": "meme test rejoue avec R1 RETIREE (vote majoritaire brut) ; obligatoire pour toute baisse revendiquee",
+  "seuils_publies": {
+   "delta_officiel_moyen_min": 1.0,
+   "n_deltas_positifs_min": 2,
+   "delta_diagnostic_moyen_min": 0.5,
+   "alpha": 0.05,
+   "n_permutations": 10000,
+   "graine_permutations": 20261227,
+   "n_diagnostic": 300,
+   "graine_diagnostic": 72,
+   "n_mesures_officielles_max": 3,
+   "baseline": 5,
+   "plafond": 60,
+   "n_sondes": 10
+  },
+  "criteres_de_decision": {
+   "tendance_descend": "moyenne des 3 mesures avec R1 < baseline 5 ET derniere < 5 ET derniere <= premiere",
+   "ablation_officielle_probante": "delta moyen (sans R1 - avec R1) >= +1.0 exemple ET au moins 2/3 deltas > 0",
+   "significativite_diagnostique": "echantillon pre-enregistre 300 tests graine 72 : sign-flip p < 0.05 ET delta moyen >= +0.5",
+   "coherence_de_signe": "delta moyen officiel > 0 ET delta moyen diagnostique > 0",
+   "baisse_publiee": "tendance_descend ET ablation_officielle_probante ET significativite_diagnostique ET coherence_de_signe",
+   "sinon": "stagnation re-publiee EN TETE, R1 declare mort comme les priors, R2 nommee non testee, aucune 4e mesure"
+  },
+  "baseline_reference": 5,
+  "baseline_jamais_reecrite": true,
+  "pas_de_relance": "sessions_s72.json deja ecrit => refus de relancer (exactement 3 mesures officielles)"
+ },
+ "sessions": {
+  "schema": "numenia.s72.compteur.mesures/1",
+  "session": "S72",
+  "date": "2026-12-26T23:45:34+00:00",
+  "critere": {
+   "schema": "numenia.s72.compteur.critere/1",
+   "session": "S72",
+   "date": "2026-12-26T23:45:33+00:00",
+   "annonce_avant_test": true,
+   "protocole_sha256": "73ab2e878a7e6e50d3d268d3ab5c89ae414d3333a79afb54b525a0c2705c6f75",
+   "tache": "classifier des mots inedits OUI/NON selon une regle jamais vue (predicat simple ou combinaison ET/XOU de deux predicats)",
+   "maitrise": "10/10 predictions correctes sur 10 sondes tenues a l'ecart (jamais montrees comme exemples), vote majoritaire des hypotheses du version space encore consistantes, evalue apres chaque exemple",
+   "compteur": "nombre d'exemples necessaires pour atteindre la maitrise (plus petit = apprentissage plus rapide)",
+   "plafond": 60,
+   "n_sondes": 10,
+   "en_cas_de_plafond": "compteur = 60, statut non_maitrise publie tel quel (jamais masque)",
+   "n_mesures": 3,
+   "nouveaute": "3 regles differentes JAMAIS vues (exclues : baseline S67 + 3 regles S68 + 3 regles S69 + 3 regles S70), empreintes inedites ; sondes renouvelees (disjointes entre mesures, disjointes des exemples et de toutes les sondes S67-S70)",
+   "mecanisme": "R1 ON : vote par classe d'equivalence sur les 10 sondes apres elimination inchangee (chaque classe = 1.0, egalite -> OUI) ; ablation R1 OFF : vote majoritaire brut des survivants (chaque hypothese = 1.0) ; priors morts dans les deux cas",
+   "ablation": "meme test rejoue avec R1 RETIREE (vote majoritaire brut) ; obligatoire pour toute baisse revendiquee",
+   "seuils_publies": {
+    "delta_officiel_moyen_min": 1.0,
+    "n_deltas_positifs_min": 2,
+    "delta_diagnostic_moyen_min": 0.5,
+    "alpha": 0.05,
+    "n_permutations": 10000,
+    "graine_permutations": 20261227,
+    "n_diagnostic": 300,
+    "graine_diagnostic": 72,
+    "n_mesures_officielles_max": 3,
+    "baseline": 5,
+    "plafond": 60,
+    "n_sondes": 10
+   },
+   "criteres_de_decision": {
+    "tendance_descend": "moyenne des 3 mesures avec R1 < baseline 5 ET derniere < 5 ET derniere <= premiere",
+    "ablation_officielle_probante": "delta moyen (sans R1 - avec R1) >= +1.0 exemple ET au moins 2/3 deltas > 0",
+    "significativite_diagnostique": "echantillon pre-enregistre 300 tests graine 72 : sign-flip p < 0.05 ET delta moyen >= +0.5",
+    "coherence_de_signe": "delta moyen officiel > 0 ET delta moyen diagnostique > 0",
+    "baisse_publiee": "tendance_descend ET ablation_officielle_probante ET significativite_diagnostique ET coherence_de_signe",
+    "sinon": "stagnation re-publiee EN TETE, R1 declare mort comme les priors, R2 nommee non testee, aucune 4e mesure"
+   },
+   "baseline_reference": 5,
+   "baseline_jamais_reecrite": true,
+   "pas_de_relance": "sessions_s72.json deja ecrit => refus de relancer (exactement 3 mesures officielles)"
+  },
+  "protocole_sha256": "73ab2e878a7e6e50d3d268d3ab5c89ae414d3333a79afb54b525a0c2705c6f75",
+  "instrumentation_ref": "data/lab/s72/pont/instrumentation_r1.json",
+  "n_mesures_officielles_s72": 3,
+  "sessions": [
+   {
+    "schema": "numenia.s72.compteur.session/1",
+    "session": "S72",
+    "date": "2026-12-26T23:45:33+00:00",
+    "test_id": "CPT72-20261226T234533-longueur_g",
+    "n_session": 1,
+    "critere": {
+     "schema": "numenia.s72.compteur.critere/1",
+     "session": "S72",
+     "date": "2026-12-26T23:45:33+00:00",
+     "annonce_avant_test": true,
+     "protocole_sha256": "73ab2e878a7e6e50d3d268d3ab5c89ae414d3333a79afb54b525a0c2705c6f75",
+     "tache": "classifier des mots inedits OUI/NON selon une regle jamais vue (predicat simple ou combinaison ET/XOU de deux predicats)",
+     "maitrise": "10/10 predictions correctes sur 10 sondes tenues a l'ecart (jamais montrees comme exemples), vote majoritaire des hypotheses du version space encore consistantes, evalue apres chaque exemple",
+     "compteur": "nombre d'exemples necessaires pour atteindre la maitrise (plus petit = apprentissage plus rapide)",
+     "plafond": 60,
+     "n_sondes": 10,
+     "en_cas_de_plafond": "compteur = 60, statut non_maitrise publie tel quel (jamais masque)",
+     "n_mesures": 3,
+     "nouveaute": "3 regles differentes JAMAIS vues (exclues : baseline S67 + 3 regles S68 + 3 regles S69 + 3 regles S70), empreintes inedites ; sondes renouvelees (disjointes entre mesures, disjointes des exemples et de toutes les sondes S67-S70)",
+     "mecanisme": "R1 ON : vote par classe d'equivalence sur les 10 sondes apres elimination inchangee (chaque classe = 1.0, egalite -> OUI) ; ablation R1 OFF : vote majoritaire brut des survivants (chaque hypothese = 1.0) ; priors morts dans les deux cas",
+     "ablation": "meme test rejoue avec R1 RETIREE (vote majoritaire brut) ; obligatoire pour toute baisse revendiquee",
+     "seuils_publies": {
+      "delta_officiel_moyen_min": 1.0,
+      "n_deltas_positifs_min": 2,
+      "delta_diagnostic_moyen_min": 0.5,
+      "alpha": 0.05,
+      "n_permutations": 10000,
+      "graine_permutations": 20261227,
+      "n_diagnostic": 300,
+      "graine_diagnostic": 72,
+      "n_mesures_officielles_max": 3,
+      "baseline": 5,
+      "plafond": 60,
+      "n_sondes": 10
+     },
+     "criteres_de_decision": {
+      "tendance_descend": "moyenne des 3 mesures avec R1 < baseline 5 ET derniere < 5 ET derniere <= premiere",
+      "ablation_officielle_probante": "delta moyen (sans R1 - avec R1) >= +1.0 exemple ET au moins 2/3 deltas > 0",
+      "significativite_diagnostique": "echantillon pre-enregistre 300 tests graine 72 : sign-flip p < 0.05 ET delta moyen >= +0.5",
+      "coherence_de_signe": "delta moyen officiel > 0 ET delta moyen diagnostique > 0",
+      "baisse_publiee": "tendance_descend ET ablation_officielle_probante ET significativite_diagnostique ET coherence_de_signe",
+      "sinon": "stagnation re-publiee EN TETE, R1 declare mort comme les priors, R2 nommee non testee, aucune 4e mesure"
+     },
+     "baseline_reference": 5,
+     "baseline_jamais_reecrite": true,
+     "pas_de_relance": "sessions_s72.json deja ecrit => refus de relancer (exactement 3 mesures officielles)"
+    },
+    "critere_annonce_avant_test": true,
+    "protocole_sha256": "73ab2e878a7e6e50d3d268d3ab5c89ae414d3333a79afb54b525a0c2705c6f75",
+    "r1_actif": true,
+    "priors": "morts (poids neutres 1.0) : le mecanisme des priors S71 reste scelle et enterre",
+    "regle_signature": "longueur_ge_6_XOU_lettre_doublee",
+    "regle_description": "longueur_ge_6 XOU lettre_doublee",
+    "forme_regle": "XOU",
+    "empreinte_test": "343f3e1479a898c9c1371c572697a4cca21dc98fa48a7e38ab9054f78c496506",
+    "test_inedit": true,
+    "sondes_et_exemples_disjoints": true,
+    "sondes_renouvelees": true,
+    "n_hypotheses_initiales": 36,
+    "compteur": 9,
+    "maitrise": true,
+    "statut": "maitrise",
+    "n_exemples": 9,
+    "n_sondes": 10,
+    "sondes_correctes_finales": 10,
+    "accord_min_final": 1.0,
+    "hypotheses_survivantes_finales": 2,
+    "sondes": [
+     "vuc",
+     "nem",
+     "gymez",
+     "ratih",
+     "baccucijo",
+     "ymynor",
+     "usykebuk",
+     "rywirikyp",
+     "rasilas",
+     "nazid"
+    ],
+    "predictions_finales": [
+     {
+      "mot": "vuc",
+      "predit": "NON",
+      "attendu": "NON"
+     },
+     {
+      "mot": "nem",
+      "predit": "NON",
+      "attendu": "NON"
+     },
+     {
+      "mot": "gymez",
+      "predit": "NON",
+      "attendu": "NON"
+     },
+     {
+      "mot": "ratih",
+      "predit": "NON",
+      "attendu": "NON"
+     },
+     {
+      "mot": "baccucijo",
+      "predit": "NON",
+      "attendu": "NON"
+     },
+     {
+      "mot": "ymynor",
+      "predit": "OUI",
+      "attendu": "OUI"
+     },
+     {
+      "mot": "usykebuk",
+      "predit": "OUI",
+      "attendu": "OUI"
+     },
+     {
+      "mot": "rywirikyp",
+      "predit": "OUI",
+      "attendu": "OUI"
+     },
+     {
+      "mot": "rasilas",
+      "predit": "OUI",
+      "attendu": "OUI"
+     },
+     {
+      "mot": "nazid",
+      "predit": "NON",
+      "attendu": "NON"
+     }
+    ],
+    "exemples": [
+     {
+      "n": 1,
+      "mot": "huzaridih",
+      "etiquette": "OUI",
+      "hypotheses_avant": 36,
+      "hypotheses_apres": 11,
+      "phase": "elargir",
+      "confirmation_unanime": false,
+      "sondes_correctes": 9,
+      "accord_min": 0.6667
+     },
+     {
+      "n": 2,
+      "mot": "nipa",
+      "etiquette": "NON",
+      "hypotheses_avant": 11,
+      "hypotheses_apres": 7,
+      "phase": "elargir",
+      "confirmation_unanime": false,
+      "sondes_correctes": 9,
+      "accord_min": 0.6667
+     },
+     {
+      "n": 3,
+      "mot": "ydafyk",
+      "etiquette": "OUI",
+      "hypotheses_avant": 7,
+      "hypotheses_apres": 5,
+      "phase": "elargir",
+      "confirmation_unanime": false,
+      "sondes_correctes": 9,
+      "accord_min": 0.5
+     },
+     {
+      "n": 4,
+      "mot": "eboz",
+      "etiquette": "NON",
+      "hypotheses_avant": 5,
+      "hypotheses_apres": 5,
+      "phase": "elargir",
+      "confirmation_unanime": false,
+      "sondes_correctes": 9,
+      "accord_min": 0.5
+     },
+     {
+      "n": 5,
+      "mot": "tyjodikaf",
+      "etiquette": "OUI",
+      "hypotheses_avant": 5,
+      "hypotheses_apres": 5,
+      "phase": "elargir",
+      "confirmation_unanime": false,
+      "sondes_correctes": 9,
+      "accord_min": 0.5
+     },
+     {
+      "n": 6,
+      "mot": "ogubetug",
+      "etiquette": "OUI",
+      "hypotheses_avant": 5,
+      "hypotheses_apres": 5,
+      "phase": "elargir",
+      "confirmation_unanime": false,
+      "sondes_correctes": 9,
+      "accord_min": 0.5
+     },
+     {
+      "n": 7,
+      "mot": "uhejoloka",
+      "etiquette": "OUI",
+      "hypotheses_avant": 5,
+      "hypotheses_apres": 5,
+      "phase": "elargir",
+      "confirmation_unanime": false,
+      "sondes_correctes": 9,
+      "accord_min": 0.5
+     },
+     {
+      "n": 8,
+      "mot": "hopu",
+      "etiquette": "NON",
+      "hypotheses_avant": 5,
+      "hypotheses_apres": 5,
+      "phase": "elargir",
+      "confirmation_unanime": false,
+      "sondes_correctes": 9,
+      "accord_min": 0.5
+     },
+     {
+      "n": 9,
+      "mot": "xyyn",
+      "etiquette": "OUI",
+      "hypotheses_avant": 5,
+      "hypotheses_apres": 2,
+      "phase": "resserrer",
+      "confirmation_unanime": true,
+      "sondes_correctes": 10,
+      "accord_min": 1.0
+     }
+    ],
+    "n_pas_phase_elargir": 8,
+    "n_pas_phase_resserrer": 1,
+    "mecanisme_vote": "R1 : vote par classe d'equivalence sur les sondes (une classe = un profil de prediction unique)",
+    "elimination_inchangee": true,
+    "trace_points": [
+     {
+      "pas": 1,
+      "probe": 0,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 11,
+      "n_unites_vote": 3,
+      "poids_oui": 0,
+      "poids_non": 3
+     },
+     {
+      "pas": 1,
+      "probe": 1,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 11,
+      "n_unites_vote": 3,
+      "poids_oui": 0,
+      "poids_non": 3
+     },
+     {
+      "pas": 1,
+      "probe": 2,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 11,
+      "n_unites_vote": 3,
+      "poids_oui": 0,
+      "poids_non": 3
+     },
+     {
+      "pas": 1,
+      "probe": 3,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 11,
+      "n_unites_vote": 3,
+      "poids_oui": 0,
+      "poids_non": 3
+     },
+     {
+      "pas": 1,
+      "probe": 4,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "NON",
+      "n_survivants": 11,
+      "n_unites_vote": 3,
+      "poids_oui": 2,
+      "poids_non": 1
+     },
+     {
+      "pas": 1,
+      "probe": 5,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 11,
+      "n_unites_vote": 3,
+      "poids_oui": 2,
+      "poids_non": 1
+     },
+     {
+      "pas": 1,
+      "probe": 6,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 11,
+      "n_unites_vote": 3,
+      "poids_oui": 2,
+      "poids_non": 1
+     },
+     {
+      "pas": 1,
+      "probe": 7,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 11,
+      "n_unites_vote": 3,
+      "poids_oui": 3,
+      "poids_non": 0
+     },
+     {
+      "pas": 1,
+      "probe": 8,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 11,
+      "n_unites_vote": 3,
+      "poids_oui": 3,
+      "poids_non": 0
+     },
+     {
+      "pas": 1,
+      "probe": 9,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 11,
+      "n_unites_vote": 3,
+      "poids_oui": 0,
+      "poids_non": 3
+     },
+     {
+      "pas": 2,
+      "probe": 0,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 7,
+      "n_unites_vote": 3,
+      "poids_oui": 0,
+      "poids_non": 3
+     },
+     {
+      "pas": 2,
+      "probe": 1,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 7,
+      "n_unites_vote": 3,
+      "poids_oui": 0,
+      "poids_non": 3
+     },
+     {
+      "pas": 2,
+      "probe": 2,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 7,
+      "n_unites_vote": 3,
+      "poids_oui": 0,
+      "poids_non": 3
+     },
+     {
+      "pas": 2,
+      "probe": 3,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 7,
+      "n_unites_vote": 3,
+      "poids_oui": 0,
+      "poids_non": 3
+     },
+     {
+      "pas": 2,
+      "probe": 4,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "NON",
+      "n_survivants": 7,
+      "n_unites_vote": 3,
+      "poids_oui": 2,
+      "poids_non": 1
+     },
+     {
+      "pas": 2,
+      "probe": 5,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 7,
+      "n_unites_vote": 3,
+      "poids_oui": 2,
+      "poids_non": 1
+     },
+     {
+      "pas": 2,
+      "probe": 6,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 7,
+      "n_unites_vote": 3,
+      "poids_oui": 2,
+      "poids_non": 1
+     },
+     {
+      "pas": 2,
+      "probe": 7,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 7,
+      "n_unites_vote": 3,
+      "poids_oui": 3,
+      "poids_non": 0
+     },
+     {
+      "pas": 2,
+      "probe": 8,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 7,
+      "n_unites_vote": 3,
+      "poids_oui": 3,
+      "poids_non": 0
+     },
+     {
+      "pas": 2,
+      "probe": 9,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 7,
+      "n_unites_vote": 3,
+      "poids_oui": 0,
+      "poids_non": 3
+     },
+     {
+      "pas": 3,
+      "probe": 0,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 3,
+      "probe": 1,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 3,
+      "probe": 2,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 3,
+      "probe": 3,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 3,
+      "probe": 4,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "NON",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 1,
+      "poids_non": 1
+     },
+     {
+      "pas": 3,
+      "probe": 5,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 2,
+      "poids_non": 0
+     },
+     {
+      "pas": 3,
+      "probe": 6,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 2,
+      "poids_non": 0
+     },
+     {
+      "pas": 3,
+      "probe": 7,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 2,
+      "poids_non": 0
+     },
+     {
+      "pas": 3,
+      "probe": 8,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 2,
+      "poids_non": 0
+     },
+     {
+      "pas": 3,
+      "probe": 9,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 4,
+      "probe": 0,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 4,
+      "probe": 1,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 4,
+      "probe": 2,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 4,
+      "probe": 3,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 4,
+      "probe": 4,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "NON",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 1,
+      "poids_non": 1
+     },
+     {
+      "pas": 4,
+      "probe": 5,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 2,
+      "poids_non": 0
+     },
+     {
+      "pas": 4,
+      "probe": 6,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 2,
+      "poids_non": 0
+     },
+     {
+      "pas": 4,
+      "probe": 7,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 2,
+      "poids_non": 0
+     },
+     {
+      "pas": 4,
+      "probe": 8,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 2,
+      "poids_non": 0
+     },
+     {
+      "pas": 4,
+      "probe": 9,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 5,
+      "probe": 0,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 5,
+      "probe": 1,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 5,
+      "probe": 2,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 5,
+      "probe": 3,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 5,
+      "probe": 4,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "NON",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 1,
+      "poids_non": 1
+     },
+     {
+      "pas": 5,
+      "probe": 5,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 2,
+      "poids_non": 0
+     },
+     {
+      "pas": 5,
+      "probe": 6,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 2,
+      "poids_non": 0
+     },
+     {
+      "pas": 5,
+      "probe": 7,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 2,
+      "poids_non": 0
+     },
+     {
+      "pas": 5,
+      "probe": 8,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 2,
+      "poids_non": 0
+     },
+     {
+      "pas": 5,
+      "probe": 9,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 6,
+      "probe": 0,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 6,
+      "probe": 1,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 6,
+      "probe": 2,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 6,
+      "probe": 3,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 6,
+      "probe": 4,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "NON",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 1,
+      "poids_non": 1
+     },
+     {
+      "pas": 6,
+      "probe": 5,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 2,
+      "poids_non": 0
+     },
+     {
+      "pas": 6,
+      "probe": 6,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 2,
+      "poids_non": 0
+     },
+     {
+      "pas": 6,
+      "probe": 7,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 2,
+      "poids_non": 0
+     },
+     {
+      "pas": 6,
+      "probe": 8,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 2,
+      "poids_non": 0
+     },
+     {
+      "pas": 6,
+      "probe": 9,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 7,
+      "probe": 0,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 7,
+      "probe": 1,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 7,
+      "probe": 2,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 7,
+      "probe": 3,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 7,
+      "probe": 4,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "NON",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 1,
+      "poids_non": 1
+     },
+     {
+      "pas": 7,
+      "probe": 5,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 2,
+      "poids_non": 0
+     },
+     {
+      "pas": 7,
+      "probe": 6,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 2,
+      "poids_non": 0
+     },
+     {
+      "pas": 7,
+      "probe": 7,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 2,
+      "poids_non": 0
+     },
+     {
+      "pas": 7,
+      "probe": 8,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 2,
+      "poids_non": 0
+     },
+     {
+      "pas": 7,
+      "probe": 9,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 8,
+      "probe": 0,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 8,
+      "probe": 1,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 8,
+      "probe": 2,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 8,
+      "probe": 3,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 8,
+      "probe": 4,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "NON",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 1,
+      "poids_non": 1
+     },
+     {
+      "pas": 8,
+      "probe": 5,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 2,
+      "poids_non": 0
+     },
+     {
+      "pas": 8,
+      "probe": 6,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 2,
+      "poids_non": 0
+     },
+     {
+      "pas": 8,
+      "probe": 7,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 2,
+      "poids_non": 0
+     },
+     {
+      "pas": 8,
+      "probe": 8,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 2,
+      "poids_non": 0
+     },
+     {
+      "pas": 8,
+      "probe": 9,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 5,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 9,
+      "probe": 0,
+      "phase": "resserrer",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 2,
+      "n_unites_vote": 1,
+      "poids_oui": 0,
+      "poids_non": 1
+     },
+     {
+      "pas": 9,
+      "probe": 1,
+      "phase": "resserrer",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 2,
+      "n_unites_vote": 1,
+      "poids_oui": 0,
+      "poids_non": 1
+     },
+     {
+      "pas": 9,
+      "probe": 2,
+      "phase": "resserrer",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 2,
+      "n_unites_vote": 1,
+      "poids_oui": 0,
+      "poids_non": 1
+     },
+     {
+      "pas": 9,
+      "probe": 3,
+      "phase": "resserrer",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 2,
+      "n_unites_vote": 1,
+      "poids_oui": 0,
+      "poids_non": 1
+     },
+     {
+      "pas": 9,
+      "probe": 4,
+      "phase": "resserrer",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 2,
+      "n_unites_vote": 1,
+      "poids_oui": 0,
+      "poids_non": 1
+     },
+     {
+      "pas": 9,
+      "probe": 5,
+      "phase": "resserrer",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 2,
+      "n_unites_vote": 1,
+      "poids_oui": 1,
+      "poids_non": 0
+     },
+     {
+      "pas": 9,
+      "probe": 6,
+      "phase": "resserrer",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 2,
+      "n_unites_vote": 1,
+      "poids_oui": 1,
+      "poids_non": 0
+     },
+     {
+      "pas": 9,
+      "probe": 7,
+      "phase": "resserrer",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 2,
+      "n_unites_vote": 1,
+      "poids_oui": 1,
+      "poids_non": 0
+     },
+     {
+      "pas": 9,
+      "probe": 8,
+      "phase": "resserrer",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 2,
+      "n_unites_vote": 1,
+      "poids_oui": 1,
+      "poids_non": 0
+     },
+     {
+      "pas": 9,
+      "probe": 9,
+      "phase": "resserrer",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 2,
+      "n_unites_vote": 1,
+      "poids_oui": 0,
+      "poids_non": 1
+     }
+    ]
+   },
+   {
+    "schema": "numenia.s72.compteur.session/1",
+    "session": "S72",
+    "date": "2026-12-26T23:45:33+00:00",
+    "test_id": "CPT72-20261226T234533-commence_v",
+    "n_session": 2,
+    "critere": {
+     "schema": "numenia.s72.compteur.critere/1",
+     "session": "S72",
+     "date": "2026-12-26T23:45:33+00:00",
+     "annonce_avant_test": true,
+     "protocole_sha256": "73ab2e878a7e6e50d3d268d3ab5c89ae414d3333a79afb54b525a0c2705c6f75",
+     "tache": "classifier des mots inedits OUI/NON selon une regle jamais vue (predicat simple ou combinaison ET/XOU de deux predicats)",
+     "maitrise": "10/10 predictions correctes sur 10 sondes tenues a l'ecart (jamais montrees comme exemples), vote majoritaire des hypotheses du version space encore consistantes, evalue apres chaque exemple",
+     "compteur": "nombre d'exemples necessaires pour atteindre la maitrise (plus petit = apprentissage plus rapide)",
+     "plafond": 60,
+     "n_sondes": 10,
+     "en_cas_de_plafond": "compteur = 60, statut non_maitrise publie tel quel (jamais masque)",
+     "n_mesures": 3,
+     "nouveaute": "3 regles differentes JAMAIS vues (exclues : baseline S67 + 3 regles S68 + 3 regles S69 + 3 regles S70), empreintes inedites ; sondes renouvelees (disjointes entre mesures, disjointes des exemples et de toutes les sondes S67-S70)",
+     "mecanisme": "R1 ON : vote par classe d'equivalence sur les 10 sondes apres elimination inchangee (chaque classe = 1.0, egalite -> OUI) ; ablation R1 OFF : vote majoritaire brut des survivants (chaque hypothese = 1.0) ; priors morts dans les deux cas",
+     "ablation": "meme test rejoue avec R1 RETIREE (vote majoritaire brut) ; obligatoire pour toute baisse revendiquee",
+     "seuils_publies": {
+      "delta_officiel_moyen_min": 1.0,
+      "n_deltas_positifs_min": 2,
+      "delta_diagnostic_moyen_min": 0.5,
+      "alpha": 0.05,
+      "n_permutations": 10000,
+      "graine_permutations": 20261227,
+      "n_diagnostic": 300,
+      "graine_diagnostic": 72,
+      "n_mesures_officielles_max": 3,
+      "baseline": 5,
+      "plafond": 60,
+      "n_sondes": 10
+     },
+     "criteres_de_decision": {
+      "tendance_descend": "moyenne des 3 mesures avec R1 < baseline 5 ET derniere < 5 ET derniere <= premiere",
+      "ablation_officielle_probante": "delta moyen (sans R1 - avec R1) >= +1.0 exemple ET au moins 2/3 deltas > 0",
+      "significativite_diagnostique": "echantillon pre-enregistre 300 tests graine 72 : sign-flip p < 0.05 ET delta moyen >= +0.5",
+      "coherence_de_signe": "delta moyen officiel > 0 ET delta moyen diagnostique > 0",
+      "baisse_publiee": "tendance_descend ET ablation_officielle_probante ET significativite_diagnostique ET coherence_de_signe",
+      "sinon": "stagnation re-publiee EN TETE, R1 declare mort comme les priors, R2 nommee non testee, aucune 4e mesure"
+     },
+     "baseline_reference": 5,
+     "baseline_jamais_reecrite": true,
+     "pas_de_relance": "sessions_s72.json deja ecrit => refus de relancer (exactement 3 mesures officielles)"
+    },
+    "critere_annonce_avant_test": true,
+    "protocole_sha256": "73ab2e878a7e6e50d3d268d3ab5c89ae414d3333a79afb54b525a0c2705c6f75",
+    "r1_actif": true,
+    "priors": "morts (poids neutres 1.0) : le mecanisme des priors S71 reste scelle et enterre",
+    "regle_signature": "commence_voyelle_XOU_voyelles_ge_3",
+    "regle_description": "commence_voyelle XOU voyelles_ge_3",
+    "forme_regle": "XOU",
+    "empreinte_test": "af23c885a5f977e69c0fc691656422b37baeb3ac9d84d0d405ff7e786c88b597",
+    "test_inedit": true,
+    "sondes_et_exemples_disjoints": true,
+    "sondes_renouvelees": true,
+    "n_hypotheses_initiales": 36,
+    "compteur": 11,
+    "maitrise": true,
+    "statut": "maitrise",
+    "n_exemples": 11,
+    "n_sondes": 10,
+    "sondes_correctes_finales": 10,
+    "accord_min_final": 1.0,
+    "hypotheses_survivantes_finales": 1,
+    "sondes": [
+     "kos",
+     "suxa",
+     "kysotiden",
+     "kypo",
+     "kez",
+     "mok",
+     "joxah",
+     "xahhywi",
+     "rotixedy",
+     "tot"
+    ],
+    "predictions_finales": [
+     {
+      "mot": "kos",
+      "predit": "NON",
+      "attendu": "NON"
+     },
+     {
+      "mot": "suxa",
+      "predit": "NON",
+      "attendu": "NON"
+     },
+     {
+      "mot": "kysotiden",
+      "predit": "OUI",
+      "attendu": "OUI"
+     },
+     {
+      "mot": "kypo",
+      "predit": "NON",
+      "attendu": "NON"
+     },
+     {
+      "mot": "kez",
+      "predit": "NON",
+      "attendu": "NON"
+     },
+     {
+      "mot": "mok",
+      "predit": "NON",
+      "attendu": "NON"
+     },
+     {
+      "mot": "joxah",
+      "predit": "NON",
+      "attendu": "NON"
+     },
+     {
+      "mot": "xahhywi",
+      "predit": "OUI",
+      "attendu": "OUI"
+     },
+     {
+      "mot": "rotixedy",
+      "predit": "OUI",
+      "attendu": "OUI"
+     },
+     {
+      "mot": "tot",
+      "predit": "NON",
+      "attendu": "NON"
+     }
+    ],
+    "exemples": [
+     {
+      "n": 1,
+      "mot": "hacatuuwi",
+      "etiquette": "OUI",
+      "hypotheses_avant": 36,
+      "hypotheses_apres": 18,
+      "phase": "elargir",
+      "confirmation_unanime": false,
+      "sondes_correctes": 9,
+      "accord_min": 0.6
+     },
+     {
+      "n": 2,
+      "mot": "wanylo",
+      "etiquette": "OUI",
+      "hypotheses_avant": 18,
+      "hypotheses_apres": 10,
+      "phase": "elargir",
+      "confirmation_unanime": false,
+      "sondes_correctes": 9,
+      "accord_min": 0.6667
+     },
+     {
+      "n": 3,
+      "mot": "zibolawy",
+      "etiquette": "OUI",
+      "hypotheses_avant": 10,
+      "hypotheses_apres": 10,
+      "phase": "elargir",
+      "confirmation_unanime": false,
+      "sondes_correctes": 9,
+      "accord_min": 0.6667
+     },
+     {
+      "n": 4,
+      "mot": "ysudebu",
+      "etiquette": "NON",
+      "hypotheses_avant": 10,
+      "hypotheses_apres": 4,
+      "phase": "elargir",
+      "confirmation_unanime": false,
+      "sondes_correctes": 8,
+      "accord_min": 0.5
+     },
+     {
+      "n": 5,
+      "mot": "byf",
+      "etiquette": "NON",
+      "hypotheses_avant": 4,
+      "hypotheses_apres": 4,
+      "phase": "elargir",
+      "confirmation_unanime": false,
+      "sondes_correctes": 8,
+      "accord_min": 0.5
+     },
+     {
+      "n": 6,
+      "mot": "efar",
+      "etiquette": "OUI",
+      "hypotheses_avant": 4,
+      "hypotheses_apres": 4,
+      "phase": "elargir",
+      "confirmation_unanime": false,
+      "sondes_correctes": 8,
+      "accord_min": 0.5
+     },
+     {
+      "n": 7,
+      "mot": "juhatabi",
+      "etiquette": "OUI",
+      "hypotheses_avant": 4,
+      "hypotheses_apres": 4,
+      "phase": "elargir",
+      "confirmation_unanime": false,
+      "sondes_correctes": 8,
+      "accord_min": 0.5
+     },
+     {
+      "n": 8,
+      "mot": "apov",
+      "etiquette": "OUI",
+      "hypotheses_avant": 4,
+      "hypotheses_apres": 4,
+      "phase": "elargir",
+      "confirmation_unanime": false,
+      "sondes_correctes": 8,
+      "accord_min": 0.5
+     },
+     {
+      "n": 9,
+      "mot": "ettoxe",
+      "etiquette": "NON",
+      "hypotheses_avant": 4,
+      "hypotheses_apres": 4,
+      "phase": "elargir",
+      "confirmation_unanime": false,
+      "sondes_correctes": 8,
+      "accord_min": 0.5
+     },
+     {
+      "n": 10,
+      "mot": "onyvy",
+      "etiquette": "NON",
+      "hypotheses_avant": 4,
+      "hypotheses_apres": 3,
+      "phase": "elargir",
+      "confirmation_unanime": false,
+      "sondes_correctes": 8,
+      "accord_min": 0.5
+     },
+     {
+      "n": 11,
+      "mot": "asajenag",
+      "etiquette": "NON",
+      "hypotheses_avant": 3,
+      "hypotheses_apres": 1,
+      "phase": "resserrer",
+      "confirmation_unanime": true,
+      "sondes_correctes": 10,
+      "accord_min": 1.0
+     }
+    ],
+    "n_pas_phase_elargir": 10,
+    "n_pas_phase_resserrer": 1,
+    "mecanisme_vote": "R1 : vote par classe d'equivalence sur les sondes (une classe = un profil de prediction unique)",
+    "elimination_inchangee": true,
+    "trace_points": [
+     {
+      "pas": 1,
+      "probe": 0,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 18,
+      "n_unites_vote": 5,
+      "poids_oui": 0,
+      "poids_non": 5
+     },
+     {
+      "pas": 1,
+      "probe": 1,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 18,
+      "n_unites_vote": 5,
+      "poids_oui": 2,
+      "poids_non": 3
+     },
+     {
+      "pas": 1,
+      "probe": 2,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "OUI",
+      "n_survivants": 18,
+      "n_unites_vote": 5,
+      "poids_oui": 2,
+      "poids_non": 3
+     },
+     {
+      "pas": 1,
+      "probe": 3,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 18,
+      "n_unites_vote": 5,
+      "poids_oui": 2,
+      "poids_non": 3
+     },
+     {
+      "pas": 1,
+      "probe": 4,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 18,
+      "n_unites_vote": 5,
+      "poids_oui": 0,
+      "poids_non": 5
+     },
+     {
+      "pas": 1,
+      "probe": 5,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 18,
+      "n_unites_vote": 5,
+      "poids_oui": 0,
+      "poids_non": 5
+     },
+     {
+      "pas": 1,
+      "probe": 6,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 18,
+      "n_unites_vote": 5,
+      "poids_oui": 0,
+      "poids_non": 5
+     },
+     {
+      "pas": 1,
+      "probe": 7,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 18,
+      "n_unites_vote": 5,
+      "poids_oui": 5,
+      "poids_non": 0
+     },
+     {
+      "pas": 1,
+      "probe": 8,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 18,
+      "n_unites_vote": 5,
+      "poids_oui": 3,
+      "poids_non": 2
+     },
+     {
+      "pas": 1,
+      "probe": 9,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 18,
+      "n_unites_vote": 5,
+      "poids_oui": 0,
+      "poids_non": 5
+     },
+     {
+      "pas": 2,
+      "probe": 0,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 10,
+      "n_unites_vote": 3,
+      "poids_oui": 0,
+      "poids_non": 3
+     },
+     {
+      "pas": 2,
+      "probe": 1,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 10,
+      "n_unites_vote": 3,
+      "poids_oui": 1,
+      "poids_non": 2
+     },
+     {
+      "pas": 2,
+      "probe": 2,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "OUI",
+      "n_survivants": 10,
+      "n_unites_vote": 3,
+      "poids_oui": 1,
+      "poids_non": 2
+     },
+     {
+      "pas": 2,
+      "probe": 3,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 10,
+      "n_unites_vote": 3,
+      "poids_oui": 1,
+      "poids_non": 2
+     },
+     {
+      "pas": 2,
+      "probe": 4,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 10,
+      "n_unites_vote": 3,
+      "poids_oui": 0,
+      "poids_non": 3
+     },
+     {
+      "pas": 2,
+      "probe": 5,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 10,
+      "n_unites_vote": 3,
+      "poids_oui": 0,
+      "poids_non": 3
+     },
+     {
+      "pas": 2,
+      "probe": 6,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 10,
+      "n_unites_vote": 3,
+      "poids_oui": 0,
+      "poids_non": 3
+     },
+     {
+      "pas": 2,
+      "probe": 7,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 10,
+      "n_unites_vote": 3,
+      "poids_oui": 3,
+      "poids_non": 0
+     },
+     {
+      "pas": 2,
+      "probe": 8,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 10,
+      "n_unites_vote": 3,
+      "poids_oui": 3,
+      "poids_non": 0
+     },
+     {
+      "pas": 2,
+      "probe": 9,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 10,
+      "n_unites_vote": 3,
+      "poids_oui": 0,
+      "poids_non": 3
+     },
+     {
+      "pas": 3,
+      "probe": 0,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 10,
+      "n_unites_vote": 3,
+      "poids_oui": 0,
+      "poids_non": 3
+     },
+     {
+      "pas": 3,
+      "probe": 1,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 10,
+      "n_unites_vote": 3,
+      "poids_oui": 1,
+      "poids_non": 2
+     },
+     {
+      "pas": 3,
+      "probe": 2,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "OUI",
+      "n_survivants": 10,
+      "n_unites_vote": 3,
+      "poids_oui": 1,
+      "poids_non": 2
+     },
+     {
+      "pas": 3,
+      "probe": 3,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 10,
+      "n_unites_vote": 3,
+      "poids_oui": 1,
+      "poids_non": 2
+     },
+     {
+      "pas": 3,
+      "probe": 4,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 10,
+      "n_unites_vote": 3,
+      "poids_oui": 0,
+      "poids_non": 3
+     },
+     {
+      "pas": 3,
+      "probe": 5,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 10,
+      "n_unites_vote": 3,
+      "poids_oui": 0,
+      "poids_non": 3
+     },
+     {
+      "pas": 3,
+      "probe": 6,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 10,
+      "n_unites_vote": 3,
+      "poids_oui": 0,
+      "poids_non": 3
+     },
+     {
+      "pas": 3,
+      "probe": 7,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 10,
+      "n_unites_vote": 3,
+      "poids_oui": 3,
+      "poids_non": 0
+     },
+     {
+      "pas": 3,
+      "probe": 8,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 10,
+      "n_unites_vote": 3,
+      "poids_oui": 3,
+      "poids_non": 0
+     },
+     {
+      "pas": 3,
+      "probe": 9,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 10,
+      "n_unites_vote": 3,
+      "poids_oui": 0,
+      "poids_non": 3
+     },
+     {
+      "pas": 4,
+      "probe": 0,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 4,
+      "probe": 1,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "NON",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 1,
+      "poids_non": 1
+     },
+     {
+      "pas": 4,
+      "probe": 2,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 1,
+      "poids_non": 1
+     },
+     {
+      "pas": 4,
+      "probe": 3,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "NON",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 1,
+      "poids_non": 1
+     },
+     {
+      "pas": 4,
+      "probe": 4,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 4,
+      "probe": 5,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 4,
+      "probe": 6,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 4,
+      "probe": 7,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 2,
+      "poids_non": 0
+     },
+     {
+      "pas": 4,
+      "probe": 8,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 2,
+      "poids_non": 0
+     },
+     {
+      "pas": 4,
+      "probe": 9,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 5,
+      "probe": 0,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 5,
+      "probe": 1,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "NON",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 1,
+      "poids_non": 1
+     },
+     {
+      "pas": 5,
+      "probe": 2,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 1,
+      "poids_non": 1
+     },
+     {
+      "pas": 5,
+      "probe": 3,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "NON",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 1,
+      "poids_non": 1
+     },
+     {
+      "pas": 5,
+      "probe": 4,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 5,
+      "probe": 5,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 5,
+      "probe": 6,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 5,
+      "probe": 7,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 2,
+      "poids_non": 0
+     },
+     {
+      "pas": 5,
+      "probe": 8,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 2,
+      "poids_non": 0
+     },
+     {
+      "pas": 5,
+      "probe": 9,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 6,
+      "probe": 0,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 6,
+      "probe": 1,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "NON",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 1,
+      "poids_non": 1
+     },
+     {
+      "pas": 6,
+      "probe": 2,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 1,
+      "poids_non": 1
+     },
+     {
+      "pas": 6,
+      "probe": 3,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "NON",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 1,
+      "poids_non": 1
+     },
+     {
+      "pas": 6,
+      "probe": 4,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 6,
+      "probe": 5,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 6,
+      "probe": 6,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 6,
+      "probe": 7,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 2,
+      "poids_non": 0
+     },
+     {
+      "pas": 6,
+      "probe": 8,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 2,
+      "poids_non": 0
+     },
+     {
+      "pas": 6,
+      "probe": 9,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 7,
+      "probe": 0,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 7,
+      "probe": 1,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "NON",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 1,
+      "poids_non": 1
+     },
+     {
+      "pas": 7,
+      "probe": 2,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 1,
+      "poids_non": 1
+     },
+     {
+      "pas": 7,
+      "probe": 3,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "NON",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 1,
+      "poids_non": 1
+     },
+     {
+      "pas": 7,
+      "probe": 4,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 7,
+      "probe": 5,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 7,
+      "probe": 6,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 7,
+      "probe": 7,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 2,
+      "poids_non": 0
+     },
+     {
+      "pas": 7,
+      "probe": 8,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 2,
+      "poids_non": 0
+     },
+     {
+      "pas": 7,
+      "probe": 9,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 8,
+      "probe": 0,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 8,
+      "probe": 1,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "NON",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 1,
+      "poids_non": 1
+     },
+     {
+      "pas": 8,
+      "probe": 2,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 1,
+      "poids_non": 1
+     },
+     {
+      "pas": 8,
+      "probe": 3,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "NON",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 1,
+      "poids_non": 1
+     },
+     {
+      "pas": 8,
+      "probe": 4,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 8,
+      "probe": 5,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 8,
+      "probe": 6,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 8,
+      "probe": 7,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 2,
+      "poids_non": 0
+     },
+     {
+      "pas": 8,
+      "probe": 8,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 2,
+      "poids_non": 0
+     },
+     {
+      "pas": 8,
+      "probe": 9,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 9,
+      "probe": 0,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 9,
+      "probe": 1,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "NON",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 1,
+      "poids_non": 1
+     },
+     {
+      "pas": 9,
+      "probe": 2,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 1,
+      "poids_non": 1
+     },
+     {
+      "pas": 9,
+      "probe": 3,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "NON",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 1,
+      "poids_non": 1
+     },
+     {
+      "pas": 9,
+      "probe": 4,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 9,
+      "probe": 5,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 9,
+      "probe": 6,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 9,
+      "probe": 7,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 2,
+      "poids_non": 0
+     },
+     {
+      "pas": 9,
+      "probe": 8,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 2,
+      "poids_non": 0
+     },
+     {
+      "pas": 9,
+      "probe": 9,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 4,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 10,
+      "probe": 0,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 3,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 10,
+      "probe": 1,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "NON",
+      "n_survivants": 3,
+      "n_unites_vote": 2,
+      "poids_oui": 1,
+      "poids_non": 1
+     },
+     {
+      "pas": 10,
+      "probe": 2,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 3,
+      "n_unites_vote": 2,
+      "poids_oui": 1,
+      "poids_non": 1
+     },
+     {
+      "pas": 10,
+      "probe": 3,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "NON",
+      "n_survivants": 3,
+      "n_unites_vote": 2,
+      "poids_oui": 1,
+      "poids_non": 1
+     },
+     {
+      "pas": 10,
+      "probe": 4,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 3,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 10,
+      "probe": 5,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 3,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 10,
+      "probe": 6,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 3,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 10,
+      "probe": 7,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 3,
+      "n_unites_vote": 2,
+      "poids_oui": 2,
+      "poids_non": 0
+     },
+     {
+      "pas": 10,
+      "probe": 8,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 3,
+      "n_unites_vote": 2,
+      "poids_oui": 2,
+      "poids_non": 0
+     },
+     {
+      "pas": 10,
+      "probe": 9,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 3,
+      "n_unites_vote": 2,
+      "poids_oui": 0,
+      "poids_non": 2
+     },
+     {
+      "pas": 11,
+      "probe": 0,
+      "phase": "resserrer",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 1,
+      "n_unites_vote": 1,
+      "poids_oui": 0,
+      "poids_non": 1
+     },
+     {
+      "pas": 11,
+      "probe": 1,
+      "phase": "resserrer",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 1,
+      "n_unites_vote": 1,
+      "poids_oui": 0,
+      "poids_non": 1
+     },
+     {
+      "pas": 11,
+      "probe": 2,
+      "phase": "resserrer",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 1,
+      "n_unites_vote": 1,
+      "poids_oui": 1,
+      "poids_non": 0
+     },
+     {
+      "pas": 11,
+      "probe": 3,
+      "phase": "resserrer",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 1,
+      "n_unites_vote": 1,
+      "poids_oui": 0,
+      "poids_non": 1
+     },
+     {
+      "pas": 11,
+      "probe": 4,
+      "phase": "resserrer",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 1,
+      "n_unites_vote": 1,
+      "poids_oui": 0,
+      "poids_non": 1
+     },
+     {
+      "pas": 11,
+      "probe": 5,
+      "phase": "resserrer",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 1,
+      "n_unites_vote": 1,
+      "poids_oui": 0,
+      "poids_non": 1
+     },
+     {
+      "pas": 11,
+      "probe": 6,
+      "phase": "resserrer",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 1,
+      "n_unites_vote": 1,
+      "poids_oui": 0,
+      "poids_non": 1
+     },
+     {
+      "pas": 11,
+      "probe": 7,
+      "phase": "resserrer",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 1,
+      "n_unites_vote": 1,
+      "poids_oui": 1,
+      "poids_non": 0
+     },
+     {
+      "pas": 11,
+      "probe": 8,
+      "phase": "resserrer",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 1,
+      "n_unites_vote": 1,
+      "poids_oui": 1,
+      "poids_non": 0
+     },
+     {
+      "pas": 11,
+      "probe": 9,
+      "phase": "resserrer",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 1,
+      "n_unites_vote": 1,
+      "poids_oui": 0,
+      "poids_non": 1
+     }
+    ]
+   },
+   {
+    "schema": "numenia.s72.compteur.session/1",
+    "session": "S72",
+    "date": "2026-12-26T23:45:33+00:00",
+    "test_id": "CPT72-20261226T234533-finit_voye",
+    "n_session": 3,
+    "critere": {
+     "schema": "numenia.s72.compteur.critere/1",
+     "session": "S72",
+     "date": "2026-12-26T23:45:33+00:00",
+     "annonce_avant_test": true,
+     "protocole_sha256": "73ab2e878a7e6e50d3d268d3ab5c89ae414d3333a79afb54b525a0c2705c6f75",
+     "tache": "classifier des mots inedits OUI/NON selon une regle jamais vue (predicat simple ou combinaison ET/XOU de deux predicats)",
+     "maitrise": "10/10 predictions correctes sur 10 sondes tenues a l'ecart (jamais montrees comme exemples), vote majoritaire des hypotheses du version space encore consistantes, evalue apres chaque exemple",
+     "compteur": "nombre d'exemples necessaires pour atteindre la maitrise (plus petit = apprentissage plus rapide)",
+     "plafond": 60,
+     "n_sondes": 10,
+     "en_cas_de_plafond": "compteur = 60, statut non_maitrise publie tel quel (jamais masque)",
+     "n_mesures": 3,
+     "nouveaute": "3 regles differentes JAMAIS vues (exclues : baseline S67 + 3 regles S68 + 3 regles S69 + 3 regles S70), empreintes inedites ; sondes renouvelees (disjointes entre mesures, disjointes des exemples et de toutes les sondes S67-S70)",
+     "mecanisme": "R1 ON : vote par classe d'equivalence sur les 10 sondes apres elimination inchangee (chaque classe = 1.0, egalite -> OUI) ; ablation R1 OFF : vote majoritaire brut des survivants (chaque hypothese = 1.0) ; priors morts dans les deux cas",
+     "ablation": "meme test rejoue avec R1 RETIREE (vote majoritaire brut) ; obligatoire pour toute baisse revendiquee",
+     "seuils_publies": {
+      "delta_officiel_moyen_min": 1.0,
+      "n_deltas_positifs_min": 2,
+      "delta_diagnostic_moyen_min": 0.5,
+      "alpha": 0.05,
+      "n_permutations": 10000,
+      "graine_permutations": 20261227,
+      "n_diagnostic": 300,
+      "graine_diagnostic": 72,
+      "n_mesures_officielles_max": 3,
+      "baseline": 5,
+      "plafond": 60,
+      "n_sondes": 10
+     },
+     "criteres_de_decision": {
+      "tendance_descend": "moyenne des 3 mesures avec R1 < baseline 5 ET derniere < 5 ET derniere <= premiere",
+      "ablation_officielle_probante": "delta moyen (sans R1 - avec R1) >= +1.0 exemple ET au moins 2/3 deltas > 0",
+      "significativite_diagnostique": "echantillon pre-enregistre 300 tests graine 72 : sign-flip p < 0.05 ET delta moyen >= +0.5",
+      "coherence_de_signe": "delta moyen officiel > 0 ET delta moyen diagnostique > 0",
+      "baisse_publiee": "tendance_descend ET ablation_officielle_probante ET significativite_diagnostique ET coherence_de_signe",
+      "sinon": "stagnation re-publiee EN TETE, R1 declare mort comme les priors, R2 nommee non testee, aucune 4e mesure"
+     },
+     "baseline_reference": 5,
+     "baseline_jamais_reecrite": true,
+     "pas_de_relance": "sessions_s72.json deja ecrit => refus de relancer (exactement 3 mesures officielles)"
+    },
+    "critere_annonce_avant_test": true,
+    "protocole_sha256": "73ab2e878a7e6e50d3d268d3ab5c89ae414d3333a79afb54b525a0c2705c6f75",
+    "r1_actif": true,
+    "priors": "morts (poids neutres 1.0) : le mecanisme des priors S71 reste scelle et enterre",
+    "regle_signature": "finit_voyelle_ET_voyelles_ge_3",
+    "regle_description": "finit_voyelle ET voyelles_ge_3",
+    "forme_regle": "ET",
+    "empreinte_test": "d6e56ff5d0829a3f1759de010189895c79b85c2a38797058ea8a29673d7b536e",
+    "test_inedit": true,
+    "sondes_et_exemples_disjoints": true,
+    "sondes_renouvelees": true,
+    "n_hypotheses_initiales": 36,
+    "compteur": 1,
+    "maitrise": true,
+    "statut": "maitrise",
+    "n_exemples": 1,
+    "n_sondes": 10,
+    "sondes_correctes_finales": 10,
+    "accord_min_final": 0.5556,
+    "hypotheses_survivantes_finales": 18,
+    "sondes": [
+     "ykanafagy",
+     "nameh",
+     "oddejo",
+     "lodokocy",
+     "ekegof",
+     "ofetetub",
+     "ore",
+     "hene",
+     "ful",
+     "kuwucozu"
+    ],
+    "predictions_finales": [
+     {
+      "mot": "ykanafagy",
+      "predit": "OUI",
+      "attendu": "OUI"
+     },
+     {
+      "mot": "nameh",
+      "predit": "NON",
+      "attendu": "NON"
+     },
+     {
+      "mot": "oddejo",
+      "predit": "OUI",
+      "attendu": "OUI"
+     },
+     {
+      "mot": "lodokocy",
+      "predit": "OUI",
+      "attendu": "OUI"
+     },
+     {
+      "mot": "ekegof",
+      "predit": "NON",
+      "attendu": "NON"
+     },
+     {
+      "mot": "ofetetub",
+      "predit": "NON",
+      "attendu": "NON"
+     },
+     {
+      "mot": "ore",
+      "predit": "NON",
+      "attendu": "NON"
+     },
+     {
+      "mot": "hene",
+      "predit": "NON",
+      "attendu": "NON"
+     },
+     {
+      "mot": "ful",
+      "predit": "NON",
+      "attendu": "NON"
+     },
+     {
+      "mot": "kuwucozu",
+      "predit": "OUI",
+      "attendu": "OUI"
+     }
+    ],
+    "exemples": [
+     {
+      "n": 1,
+      "mot": "iromitas",
+      "etiquette": "NON",
+      "hypotheses_avant": 36,
+      "hypotheses_apres": 18,
+      "phase": "elargir",
+      "confirmation_unanime": false,
+      "sondes_correctes": 10,
+      "accord_min": 0.5556
+     }
+    ],
+    "n_pas_phase_elargir": 1,
+    "n_pas_phase_resserrer": 0,
+    "mecanisme_vote": "R1 : vote par classe d'equivalence sur les sondes (une classe = un profil de prediction unique)",
+    "elimination_inchangee": true,
+    "trace_points": [
+     {
+      "pas": 1,
+      "probe": 0,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 18,
+      "n_unites_vote": 9,
+      "poids_oui": 5,
+      "poids_non": 4
+     },
+     {
+      "pas": 1,
+      "probe": 1,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 18,
+      "n_unites_vote": 9,
+      "poids_oui": 0,
+      "poids_non": 9
+     },
+     {
+      "pas": 1,
+      "probe": 2,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 18,
+      "n_unites_vote": 9,
+      "poids_oui": 5,
+      "poids_non": 4
+     },
+     {
+      "pas": 1,
+      "probe": 3,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 18,
+      "n_unites_vote": 9,
+      "poids_oui": 5,
+      "poids_non": 4
+     },
+     {
+      "pas": 1,
+      "probe": 4,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 18,
+      "n_unites_vote": 9,
+      "poids_oui": 0,
+      "poids_non": 9
+     },
+     {
+      "pas": 1,
+      "probe": 5,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 18,
+      "n_unites_vote": 9,
+      "poids_oui": 0,
+      "poids_non": 9
+     },
+     {
+      "pas": 1,
+      "probe": 6,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 18,
+      "n_unites_vote": 9,
+      "poids_oui": 4,
+      "poids_non": 5
+     },
+     {
+      "pas": 1,
+      "probe": 7,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 18,
+      "n_unites_vote": 9,
+      "poids_oui": 4,
+      "poids_non": 5
+     },
+     {
+      "pas": 1,
+      "probe": 8,
+      "phase": "elargir",
+      "predit": "NON",
+      "attendu": "NON",
+      "n_survivants": 18,
+      "n_unites_vote": 9,
+      "poids_oui": 0,
+      "poids_non": 9
+     },
+     {
+      "pas": 1,
+      "probe": 9,
+      "phase": "elargir",
+      "predit": "OUI",
+      "attendu": "OUI",
+      "n_survivants": 18,
+      "n_unites_vote": 9,
+      "poids_oui": 5,
+      "poids_non": 4
+     }
+    ]
+   }
+  ],
+  "ablation": [
+   {
+    "test_id": "CPT72-20261226T234533-longueur_g",
+    "n_session": 1,
+    "regle_signature": "longueur_ge_6_XOU_lettre_doublee",
+    "compteur_avec_r1": 9,
+    "maitrise_avec_r1": true,
+    "compteur_sans_r1": 9,
+    "maitrise_sans_r1": true,
+    "delta_sans_r1_moins_avec_r1": 0,
+    "ablation_probante_pour_cette_regle": false,
+    "predictions_identiques": true,
+    "survivants_identiques_a_chaque_pas": true
+   },
+   {
+    "test_id": "CPT72-20261226T234533-commence_v",
+    "n_session": 2,
+    "regle_signature": "commence_voyelle_XOU_voyelles_ge_3",
+    "compteur_avec_r1": 11,
+    "maitrise_avec_r1": true,
+    "compteur_sans_r1": 2,
+    "maitrise_sans_r1": true,
+    "delta_sans_r1_moins_avec_r1": -9,
+    "ablation_probante_pour_cette_regle": false,
+    "predictions_identiques": true,
+    "survivants_identiques_a_chaque_pas": true
+   },
+   {
+    "test_id": "CPT72-20261226T234533-finit_voye",
+    "n_session": 3,
+    "regle_signature": "finit_voyelle_ET_voyelles_ge_3",
+    "compteur_avec_r1": 1,
+    "maitrise_avec_r1": true,
+    "compteur_sans_r1": 3,
+    "maitrise_sans_r1": true,
+    "delta_sans_r1_moins_avec_r1": 2,
+    "ablation_probante_pour_cette_regle": true,
+    "predictions_identiques": true,
+    "survivants_identiques_a_chaque_pas": true
+   }
+  ],
+  "tendance": {
+   "schema": "numenia.s72.compteur.tendance/1",
+   "session": "S72",
+   "date": "2026-12-26T23:45:34+00:00",
+   "baseline_s67": 5,
+   "mesures_s72": [
+    9,
+    11,
+    1
+   ],
+   "moyenne_s72": 7.0,
+   "delta_moyen_vs_baseline": 2.0,
+   "regles": [
+    "longueur_ge_6_XOU_lettre_doublee",
+    "commence_voyelle_XOU_voyelles_ge_3",
+    "finit_voyelle_ET_voyelles_ge_3"
+   ],
+   "ablation_deltas_sans_r1_moins_avec_r1": [
+    0,
+    -9,
+    2
+   ],
+   "ablation_delta_moyen": -2.3333,
+   "ablation_n_deltas_positifs": 1,
+   "seuil_delta_officiel_moyen_min": 1.0,
+   "seuil_n_deltas_positifs_min": 2,
+   "tendance_descend": false,
+   "ablation_officielle_probante": false,
+   "diagnostic_delta_moyen": -0.38,
+   "diagnostic_p_valeur": 0.858414,
+   "diagnostic_alpha": 0.05,
+   "diagnostic_seuil_pratique": 0.5,
+   "significativite_diagnostique": false,
+   "coherence_de_signe": false,
+   "baisse_publiee": false,
+   "stagnation_publiee": true,
+   "message": "STAGNATION REPUBLIEE EN TETE : tendance [9, 11, 1] (moyenne 7.0) non strictement sous la baseline 5 avec derniere < 5 et derniere <= premiere ; ablation officielle sous le seuil : delta moyen -2.3333 (seuil +1.0) avec 1/3 deltas > 0 (minimum 2) ; significativite diagnostique non atteinte : p=0.858414 (seuil < 0.05) et delta moyen diagnostique -0.38 (seuil +0.5) ; coherence de signe non atteinte entre officiel et diagnostic — R1 est declare mort comme les priors (meme honneur, meme tombe) ; aucune 4e mesure, aucune relance ; piste R2 nommee avec son protocole de cause, non testee cette session.",
+   "note": "la tendance porte sur les 3 mesures officielles S72 avec 3 regles inedites ; le meilleur chiffre isole n'est pas la metrique publiee"
+  },
+  "decision": "R1_DECLARE_MORT_NON_PRODUCTIF",
+  "loi9": {
+   "code": 20,
+   "label": "compteur S72 : R1 (deduplication par classe d'equivalence) teste par ablation, 3 mesures inedites",
+   "origine": "S72"
+  }
+ },
+ "ablation": [
+  {
+   "test_id": "CPT72-20261226T234533-longueur_g",
+   "n_session": 1,
+   "regle_signature": "longueur_ge_6_XOU_lettre_doublee",
+   "compteur_avec_r1": 9,
+   "maitrise_avec_r1": true,
+   "compteur_sans_r1": 9,
+   "maitrise_sans_r1": true,
+   "delta_sans_r1_moins_avec_r1": 0,
+   "ablation_probante_pour_cette_regle": false,
+   "predictions_identiques": true,
+   "survivants_identiques_a_chaque_pas": true
+  },
+  {
+   "test_id": "CPT72-20261226T234533-commence_v",
+   "n_session": 2,
+   "regle_signature": "commence_voyelle_XOU_voyelles_ge_3",
+   "compteur_avec_r1": 11,
+   "maitrise_avec_r1": true,
+   "compteur_sans_r1": 2,
+   "maitrise_sans_r1": true,
+   "delta_sans_r1_moins_avec_r1": -9,
+   "ablation_probante_pour_cette_regle": false,
+   "predictions_identiques": true,
+   "survivants_identiques_a_chaque_pas": true
+  },
+  {
+   "test_id": "CPT72-20261226T234533-finit_voye",
+   "n_session": 3,
+   "regle_signature": "finit_voyelle_ET_voyelles_ge_3",
+   "compteur_avec_r1": 1,
+   "maitrise_avec_r1": true,
+   "compteur_sans_r1": 3,
+   "maitrise_sans_r1": true,
+   "delta_sans_r1_moins_avec_r1": 2,
+   "ablation_probante_pour_cette_regle": true,
+   "predictions_identiques": true,
+   "survivants_identiques_a_chaque_pas": true
+  }
+ ],
+ "diagnostic": {
+  "schema": "numenia.s72.pont.diagnostic/1",
+  "session": "S72",
+  "date": "2026-12-26T23:45:34+00:00",
+  "declare": "INSTRUMENTATION DIAGNOSTIQUE PRE-ENREGISTREE — 300 tests synthetiques, generateur S70, graine 72 ; PAS une mesure officielle ; sert uniquement au test de significativite du protocole (seuil 7) ; aucune baisse n'est publiee a partir de cet echantillon",
+  "n_tests": 300,
+  "graine": 72,
+  "compteur_moyen_avec_r1": 7.82,
+  "compteur_moyen_sans_r1": 7.44,
+  "delta_moyen_sans_r1_moins_avec_r1": -0.38,
+  "delta_somme": -114,
+  "ecart_type_deltas": 5.9163,
+  "ic95_approx": [
+   -1.0495,
+   0.2895
+  ],
+  "n_tests_changes": 112,
+  "n_aides": 44,
+  "n_nuis": 68,
+  "test_significativite": {
+   "nom": "permutation sign-flip appariee, unilaterale H1 : moyenne des deltas > 0",
+   "n_permutations": 10000,
+   "graine": 20261227,
+   "p_valeur": 0.858414,
+   "alpha": 0.05,
+   "significatif": false,
+   "seuil_pratique": 0.5,
+   "seuil_pratique_atteint": false
+  },
+  "ok": true
+ },
+ "decision": {
+  "schema": "numenia.s72.pont.decision/1",
+  "session": "S72",
+  "date": "2026-12-26T23:45:34+00:00",
+  "protocole_sha256": "73ab2e878a7e6e50d3d268d3ab5c89ae414d3333a79afb54b525a0c2705c6f75",
+  "decision_tranchee": "R1_DECLARE_MORT_NON_PRODUCTIF",
+  "statut": "DECISION_FINALE_TRANCHEE",
+  "en_tete": "R1 DÉCLARÉ MORT — NON PRODUCTIF : R1 est bien dans le circuit (11/150 labels changés) mais la baisse n'est pas prouvée selon le protocole publié (STAGNATION REPUBLIEE EN TETE : tendance [9, 11, 1] (moyenne 7.0) non strictement sous la baseline 5 avec derniere < 5 et derniere <= premiere ; ablation officielle sous le seuil : delta moyen -2.3333 (seuil +1.0) avec 1/3 deltas > 0 (minimum 2) ; significativite diagnostique non atteinte : p=0.858414 (seuil < 0.05) et delta moyen diagnostique -0.38 (seuil +0.5) ; coherence de signe non atteinte entre officiel et diagnostic — R1 est declare mort comme les priors (meme honneur, meme tombe) ; aucune 4e mesure, aucune relance ; piste R2 nommee avec son protocole de cause, non testee cette session.). Stagnation S70 re-publiée en tête, baseline 5 intacte.",
+  "r1_en_circuit": true,
+  "r1_mort": true,
+  "instrumentation": {
+   "n_points_decision": 150,
+   "n_labels_changes": 11,
+   "verdict": "DANS LE CIRCUIT (11/150 labels changes)",
+   "observation_non_perturbante": true,
+   "survivants_identiques_a_chaque_pas": true
+  },
+  "conditions": {
+   "tendance_descend": false,
+   "ablation_officielle_probante": false,
+   "significativite_diagnostique": false,
+   "coherence_de_signe": false,
+   "baisse_publiee": false,
+   "stagnation_publiee": true,
+   "ablation_delta_moyen": -2.3333,
+   "ablation_n_deltas_positifs": 1,
+   "diagnostic_delta_moyen": -0.38,
+   "diagnostic_p_valeur": 0.858414,
+   "mesures_s72": [
+    9,
+    11,
+    1
+   ],
+   "moyenne_s72": 7.0
+  },
+  "mort": {
+   "nom": "R1 — deduplication d'hypotheses equivalentes dans le vote (classe d'equivalence sur les sondes)",
+   "constat": "11/150 labels changes sur les 3 tests S70 ; 3 mesures officielles [9, 11, 1] ; ablation officielle [0, -9, 2] (moyenne -2.3333) ; diagnostic 300 tests graine 72 : delta moyen -0.38, p=0.858414",
+   "pourquoi_mort": "STAGNATION REPUBLIEE EN TETE : tendance [9, 11, 1] (moyenne 7.0) non strictement sous la baseline 5 avec derniere < 5 et derniere <= premiere ; ablation officielle sous le seuil : delta moyen -2.3333 (seuil +1.0) avec 1/3 deltas > 0 (minimum 2) ; significativite diagnostique non atteinte : p=0.858414 (seuil < 0.05) et delta moyen diagnostique -0.38 (seuil +0.5) ; coherence de signe non atteinte entre officiel et diagnostic — R1 est declare mort comme les priors (meme honneur, meme tombe) ; aucune 4e mesure, aucune relance ; piste R2 nommee avec son protocole de cause, non testee cette session.",
+   "statut": "MORT — decision finale S72, pas « en cours d'investigation » ; meme tombe que les priors S71"
+  },
+  "compteur": {
+   "baseline_s67": {
+    "compteur": 5,
+    "date": "2026-12-25T17:24:58+00:00",
+    "intacte": true
+   },
+   "mesures_s68": [
+    4,
+    18,
+    5
+   ],
+   "mesures_s69": [
+    1,
+    2,
+    5
+   ],
+   "mesures_s70": [
+    4,
+    9,
+    2
+   ],
+   "tendance_s70_stagnation_publiee": true,
+   "tendance_s70_baisse_publiee": false,
+   "decision_s71": {
+    "decision_tranchee": "MECANISME_DECLARE_MORT",
+    "statut": "DECISION_FINALE_TRANCHEE",
+    "n_mesures_officielles_s71": 0
+   },
+   "n_mesures_officielles_s72": 3,
+   "quatrieme_relance": false,
+   "stagnation_publiee": true,
+   "baisse_publiee": false,
+   "raison": "R1 dans le circuit mais baisse non prouvee : stagnation re-publiee, R1 declare mort"
+  },
+  "r2": {
+   "nom": "R2 — budget d'elimination gradue",
+   "non_executee_s72": true,
+   "statut": "NOMMEE avec son protocole de cause — NON TESTEE en S72 (un mecanisme par session)",
+   "protocole_ref": "data/lab/s72/pont/r2_protocole.json"
+  },
+  "baisse_publiee": false,
+  "stagnation_publiee": true,
+  "ok": true
+ },
+ "r2_protocole": {
+  "schema": "numenia.s72.pont.r2_protocole/1",
+  "session": "S72",
+  "date": "2026-12-26T23:45:34+00:00",
+  "nom": "R2 — budget d'elimination gradue",
+  "statut": "NOMMEE avec son protocole de cause — NON TESTEE en S72 (un mecanisme par session)",
+  "non_executee_s72": true,
+  "raison_nomination": "R1 testee dans le circuit mais baisse non prouvee selon le protocole (seuils publies)",
+  "idee": "une hypothese contradictoire n'est pas eliminee au premier exemple : elle consomme un budget d'erreurs pre-declare (budget 1) et n'est eliminee qu'apres epuisement ; le vote utilise les hypotheses encore en vie (budget restant).",
+  "test_de_cause_prevu": {
+   "question": "le budget d'elimination gradue est-il une cause de baisse du compteur ?",
+   "ablation": "retirer le budget gradue (budget 0 = elimination dure actuelle) sur les memes tests apparies",
+   "mesures": "exactement 3 mesures officielles inedites (regles/sondes jamais vues, critere annonce avant : 10/10 sondes tenues a l'ecart, plafond 60)",
+   "seuil_degradation": "retirer le budget gradue doit degrader le compteur moyen officiel d'au moins +1.0 exemple et au moins 2/3 deltas > 0",
+   "significativite": "test sign-flip apparie p < 0.05 sur echantillon diagnostique pre-enregistre de 300 tests (graine 73, PAS une mesure officielle) ; un p >= 0.05 n'est jamais un effet",
+   "baisse_publiee": "tendance officielle sous baseline 5 ET ablation au-dessus du seuil ET significativite ET coherence de signe",
+   "sinon": "stagnation republiee en tete, R2 declare mort comme les priors, arret"
+  },
+  "protocole_s72_sha256": "73ab2e878a7e6e50d3d268d3ab5c89ae414d3333a79afb54b525a0c2705c6f75",
+  "ok": true
+ }
+}

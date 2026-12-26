@@ -1,0 +1,21 @@
+{
+ "schema": "numenia.s72.pont.r2_protocole/1",
+ "session": "S72",
+ "date": "2026-12-26T23:45:34+00:00",
+ "nom": "R2 — budget d'elimination gradue",
+ "statut": "NOMMEE avec son protocole de cause — NON TESTEE en S72 (un mecanisme par session)",
+ "non_executee_s72": true,
+ "raison_nomination": "R1 testee dans le circuit mais baisse non prouvee selon le protocole (seuils publies)",
+ "idee": "une hypothese contradictoire n'est pas eliminee au premier exemple : elle consomme un budget d'erreurs pre-declare (budget 1) et n'est eliminee qu'apres epuisement ; le vote utilise les hypotheses encore en vie (budget restant).",
+ "test_de_cause_prevu": {
+  "question": "le budget d'elimination gradue est-il une cause de baisse du compteur ?",
+  "ablation": "retirer le budget gradue (budget 0 = elimination dure actuelle) sur les memes tests apparies",
+  "mesures": "exactement 3 mesures officielles inedites (regles/sondes jamais vues, critere annonce avant : 10/10 sondes tenues a l'ecart, plafond 60)",
+  "seuil_degradation": "retirer le budget gradue doit degrader le compteur moyen officiel d'au moins +1.0 exemple et au moins 2/3 deltas > 0",
+  "significativite": "test sign-flip apparie p < 0.05 sur echantillon diagnostique pre-enregistre de 300 tests (graine 73, PAS une mesure officielle) ; un p >= 0.05 n'est jamais un effet",
+  "baisse_publiee": "tendance officielle sous baseline 5 ET ablation au-dessus du seuil ET significativite ET coherence de signe",
+  "sinon": "stagnation republiee en tete, R2 declare mort comme les priors, arret"
+ },
+ "protocole_s72_sha256": "73ab2e878a7e6e50d3d268d3ab5c89ae414d3333a79afb54b525a0c2705c6f75",
+ "ok": true
+}
