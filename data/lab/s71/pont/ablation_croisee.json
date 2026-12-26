@@ -1,0 +1,114 @@
+{
+ "schema": "numenia.s71.pont.ablation_croisee/1",
+ "session": "S71",
+ "date": "2026-12-26T19:54:52+00:00",
+ "declare": "ABLATION CROISEE DIAGNOSTIQUE — 300 tests synthetiques, graine 71, memes tests pour chaque ligne ; PAS une mesure officielle ; aucune baisse publiee",
+ "n_tests": 300,
+ "graine": 71,
+ "tableau": [
+  {
+   "composante": "reference (mecanisme S71 branche complet)",
+   "ablation": "aucune",
+   "compteur_moyen": 6.7467,
+   "delta_moyen_vs_reference": 0.0,
+   "n_tests_changes": 0,
+   "n_aides": 0,
+   "n_nuis": 0,
+   "roles": "reference"
+  },
+  {
+   "composante": "prior de forme (branche)",
+   "ablation": "retire : poids neutres 1.0 partout",
+   "description": "vote majoritaire non pondere des survivants",
+   "compteur_moyen": 6.8,
+   "delta_moyen_vs_reference": 0.0533,
+   "n_tests_changes": 15,
+   "n_aides": 5,
+   "n_nuis": 10,
+   "roles": "secondaire"
+  },
+  {
+   "composante": "elimination par les exemples",
+   "ablation": "retiree : les survivants ne sont plus filtres",
+   "description": "version space fige aux 36 hypotheses initiales ; le vote ne change plus avec les exemples",
+   "compteur_moyen": 57.05,
+   "delta_moyen_vs_reference": 50.3033,
+   "n_tests_changes": 290,
+   "n_aides": 5,
+   "n_nuis": 285,
+   "roles": "dominante"
+  },
+  {
+   "composante": "regle d'egalite (defaut OUI)",
+   "ablation": "remplacee : egalite -> NON",
+   "description": "departage des excedents/ties inverse",
+   "compteur_moyen": 6.8033,
+   "delta_moyen_vs_reference": 0.0567,
+   "n_tests_changes": 30,
+   "n_aides": 14,
+   "n_nuis": 16,
+   "roles": "secondaire"
+  },
+  {
+   "composante": "structure du vote (majorite des hypotheses)",
+   "ablation": "remplacee : vote par forme (simple, ET, XOU pesent chacun pour 1)",
+   "description": "chaque forme s'exprime une fois, quel que soit le nombre d'hypotheses de la forme",
+   "compteur_moyen": 6.64,
+   "delta_moyen_vs_reference": -0.1067,
+   "n_tests_changes": 65,
+   "n_aides": 36,
+   "n_nuis": 29,
+   "roles": "secondaire"
+  },
+  {
+   "composante": "nombre d'hypotheses initiales (36)",
+   "ablation": "reduit par oracle : la forme vraie est connue (6 simples ou 15 composites)",
+   "description": "borne de l'espace : oracle non executable en reel, mesure le cout de l'ambiguite de forme",
+   "compteur_moyen": 5.42,
+   "delta_moyen_vs_reference": -1.3267,
+   "n_tests_changes": 145,
+   "n_aides": 114,
+   "n_nuis": 31,
+   "roles": "secondaire"
+  }
+ ],
+ "dominante": {
+  "composante": "elimination par les exemples",
+  "delta_moyen_vs_reference": 50.3033,
+  "n_tests_changes": 290,
+  "deuxieme_composante_hors_oracle": "structure du vote (majorite des hypotheses)",
+  "deuxieme_delta": -0.1067,
+  "facteur_domination": 471.45
+ },
+ "priors_et_loi_uniforme": {
+  "hypothese_generateur": "la regle est tiree uniformement parmi les 36 hypotheses (6 simples, 15 ET, 15 XOU)",
+  "regles_confirmees_par_forme": {
+   "simple": 2,
+   "ET": 3,
+   "XOU": 5
+  },
+  "attendu_si_uniforme": {
+   "simple": 1.6667,
+   "ET": 4.1667,
+   "XOU": 4.1667
+  },
+  "n_regles_confirmees": 10,
+  "chi2": 0.56,
+  "p_valeur_df2": 0.7558,
+  "uniforme_compatible": true,
+  "poids_formes_7_regles_S70": {
+   "simple": 1.15,
+   "ET": 0.85,
+   "XOU": 1.0154
+  },
+  "poids_formes_10_regles": {
+   "simple": 0.85,
+   "ET": 0.9375,
+   "XOU": 1.15
+  },
+  "effet_moyen_prior_7_regles": 0.0533,
+  "effet_moyen_prior_10_regles": -0.3333,
+  "conclusion": "les formes confirmees (2/3/5) sont compatibles avec le tirage uniforme sur les 36 hypotheses ; un prior de forme appris sur 7 ou 10 regles est du bruit d'echantillonnage (son effet moyen change de signe/ordre avec 2 regles de plus)"
+ },
+ "conclusion": "LE VOTE EST DOMINE PAR L'ELIMINATION DES HYPOTHESES PAR LES EXEMPLES : retirer cette composante fait passer le compteur moyen de 6.747 a 57.05 (delta +50.3033, 290/300 tests degrades). Le prior, meme branche, ne deplace le compteur que de -0.053 en moyenne (bruit). Les priors sont dans le circuit mais leur influence ne modifie pas le resultat : le vote est domine par autre chose — la composante qui change tout est la vraie cause."
+}

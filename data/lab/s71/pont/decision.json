@@ -1,0 +1,62 @@
+{
+ "schema": "numenia.s71.pont.decision/1",
+ "session": "S71",
+ "date": "2026-12-26T19:55:43+00:00",
+ "decision_tranchee": "MECANISME_DECLARE_MORT",
+ "en_tete": "MÉCANISME DES PRIORS DÉCLARÉ MORT — la cause réelle du compteur est prouvée : l'élimination des hypothèses par les exemples (retirer cette composante porte le compteur moyen de 6.7467 à 57.05 sur 300 tests diagnostiques) ; le prior de forme, branché, ne change que 15/300 tests et +0.0533 de moyenne, et son signal est indistinguable du tirage uniforme sur les 36 hypothèses (2/3/5 confirmées vs 1,67/4,17/4,17 attendues, p≈0,76).",
+ "cause_prouvee": {
+  "composante": "elimination par les exemples",
+  "delta_moyen_si_retiree": 50.3033,
+  "n_tests_degrades": 290,
+  "facteur_domination": 471.45,
+  "source": "data/lab/s71/pont/ablation_croisee.json",
+  "statut": "cause du compteur prouvee par ablation croisee : l'elimination des hypotheses par les exemples (moteur du version space)"
+ },
+ "mecanisme_mort": {
+  "nom": "prior de forme appris sur les regles confirmees, pondere dans le vote",
+  "constat": "hors circuit en S70 (0/150 labels changes a l'instrumentation), branche en S71 (vote pondere a chaque pas) : 0 label change sur les 3 tests S70, ablation refaite [0,0,0], 15/300 tests changes sur l'echantillon diagnostique (effet moyen +0.0533)",
+  "pourquoi_mort": "aucun levier causal mesurable ; de plus le generateur tire la regle uniformement sur les 36 hypotheses, donc le vote neutre (poids 1.0) est deja le predicteur bayesien optimal ; tout prior de forme est du bruit d'echantillonnage (p≈0.7558)",
+  "statut": "MORT — decision finale S71, pas « en cours d'investigation »",
+  "instrumentation_ref": "data/lab/s71/pont/instrumentation_s70.json",
+  "branchement_ref": "data/lab/s71/pont/branchement_s71.json"
+ },
+ "compteur": {
+  "baseline_s67": {
+   "compteur": 5,
+   "date": "2026-12-25T17:24:58+00:00",
+   "intacte": true
+  },
+  "mesures_s68": [
+   4,
+   18,
+   5
+  ],
+  "mesures_s69": [
+   1,
+   2,
+   5
+  ],
+  "mesures_s70": [
+   4,
+   9,
+   2
+  ],
+  "tendance_s70_stagnation_publiee": true,
+  "tendance_s70_baisse_publiee": false,
+  "rejeu_pas11_corrige": true,
+  "n_mesures_officielles_s71": 0,
+  "quatrieme_relance": false,
+  "raison_aucune_mesure": "aucune cause corrigible : la cause dominante est l'elimination elle-meme (le moteur d'apprentissage, retirer = ne plus apprendre) et le prior est sans levier ; relancer 3 mesures ne testerait aucune cause — la decision est tranchee cette session"
+ },
+ "piste_remplacement": {
+  "nom": "R1 — elimination active (selection de l'exemple le plus informatif) / mesure de la vitesse d'elimination",
+  "idee": "la cause etant l'elimination, deplacer le levier du vote vers l'ELIMINATION : (a) si l'ordre des exemples peut etre choisi, presenter l'exemple qui maximise l'elimination attendue d'hypotheses ; (b) sinon mesurer la vitesse d'elimination (nombre d'hypotheses vivantes par exemple) au lieu d'un compteur de sondes. La borne oracle de forme (espace reduit a la forme vraie : -1.27 de compteur moyen) montre la seule marge identifiee : la taille de l'espace initial.",
+  "test_de_cause_prevu": "critere annonce avant, 3 mesures max : comparer mecanisme avec selection active vs ordre aleatoire du flux ; l'ablation de la NOUVELLE cause (retirer la selection active) doit degrader la mesure pour publier une baisse ; sinon stagnation re-publiee et arret.",
+  "candidat_secondaire": "R2 — restriction precoce de forme (meta-regle apprise, testee hors echantillon) : test de cause = retirer la restriction doit ramener le compteur au neutre",
+  "non_executee_s71": true,
+  "statut": "proposee avec son test de cause prevu — aucune mesure lancee en S71"
+ },
+ "ambiguite_restante": false,
+ "statut": "DECISION_FINALE_TRANCHEE",
+ "ok": true
+}

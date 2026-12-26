@@ -1,0 +1,87 @@
+{
+ "schema": "numenia.s71.pont.branchement/1",
+ "session": "S71",
+ "date": "2026-12-26T19:54:43+00:00",
+ "titre": "A2 — correction n°1 : prior BRANCHE dans le vote a chaque pas, ablation REFAITE apres branchement",
+ "branchement": {
+  "avant": "S70 : prior suspendu (poids 1.0) en phase elargir ; applique seulement en phase resserrer ou les survivants sont unanimes",
+  "apres": "S71 : vote pondere par le prior a CHAQUE pas et pour CHAQUE sonde, sans suspension ni condition de confirmation",
+  "poids_formes": {
+   "simple": 1.15,
+   "ET": 0.85,
+   "XOU": 1.0154
+  },
+  "n_points_decision_prior_applique": 150,
+  "n_labels_changes_par_le_prior_sur_tests_s70": 0
+ },
+ "mesures_s70": [
+  {
+   "n_session": 1,
+   "regle_signature": "finit_voyelle_XOU_lettre_doublee",
+   "compteur_prior_branche": 4,
+   "compteur_prior_retire": 4,
+   "delta_neutre_moins_branche": 0,
+   "maitrise_prior_branche": true,
+   "maitrise_prior_retire": true,
+   "predictions_identiques": true,
+   "n_points_decision_traces": 40,
+   "n_labels_changes_par_le_prior": 0,
+   "tous_pas_prior_applique": true,
+   "compteur_publie_s70": 4,
+   "compteur_inchange": true
+  },
+  {
+   "n_session": 2,
+   "regle_signature": "longueur_ge_6_XOU_commence_voyelle",
+   "compteur_prior_branche": 9,
+   "compteur_prior_retire": 9,
+   "delta_neutre_moins_branche": 0,
+   "maitrise_prior_branche": true,
+   "maitrise_prior_retire": true,
+   "predictions_identiques": true,
+   "n_points_decision_traces": 90,
+   "n_labels_changes_par_le_prior": 0,
+   "tous_pas_prior_applique": true,
+   "compteur_publie_s70": 9,
+   "compteur_inchange": true
+  },
+  {
+   "n_session": 3,
+   "regle_signature": "commence_voyelle_ET_finit_voyelle",
+   "compteur_prior_branche": 2,
+   "compteur_prior_retire": 2,
+   "delta_neutre_moins_branche": 0,
+   "maitrise_prior_branche": true,
+   "maitrise_prior_retire": true,
+   "predictions_identiques": true,
+   "n_points_decision_traces": 20,
+   "n_labels_changes_par_le_prior": 0,
+   "tous_pas_prior_applique": true,
+   "compteur_publie_s70": 2,
+   "compteur_inchange": true
+  }
+ ],
+ "ablation_apres_branchement": {
+  "deltas_neutre_moins_branche": [
+   0,
+   0,
+   0
+  ],
+  "ablation_probante_sur_tests_s70": false,
+  "predictions_identiques": true,
+  "verdict": "ablation toujours NULLE sur les 3 tests S70 ([0,0,0]) : le prior branche ne change aucun label sur ces tests (poids bornes a +/-15 % autour de 1, marges de vote plus grandes)"
+ },
+ "echantillon_diagnostique": {
+  "declare": "INSTRUMENTATION DIAGNOSTIQUE — 300 tests synthetiques, graine 71 ; PAS une mesure officielle S71 ; aucune baisse publiee a partir de cet echantillon",
+  "n_tests": 300,
+  "graine": 71,
+  "compteur_moyen_prior_branche": 6.7467,
+  "compteur_moyen_prior_retire": 6.8,
+  "effet_moyen_du_prior": 0.0533,
+  "n_tests_changes_par_le_prior": 15,
+  "n_aides": 10,
+  "n_nuis": 5,
+  "effet_faible": true
+ },
+ "ok": true
+}
