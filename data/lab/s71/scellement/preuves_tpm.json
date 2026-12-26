@@ -1,0 +1,69 @@
+{
+ "schema": "numenia.s71.scellement.tpm.preuves/1",
+ "session": "S71",
+ "date": "2026-12-26T20:13:49+00:00",
+ "mode": "verification_lecture_seule",
+ "scellements_modifies_par_verification": false,
+ "scellements_fichier_date": "2026-12-26T20:13:44+00:00",
+ "fournisseur_cng": "Microsoft Platform Crypto Provider",
+ "algorithme": "ECDSA_P256",
+ "cle_reelle": "NumeniaS69_Sceau",
+ "cle_reelle_etat": "existante (verification lecture seule)",
+ "detection_materielle": {
+  "fournisseur_cng": "Microsoft Platform Crypto Provider",
+  "algorithme": "ECDSA_P256",
+  "peripheriques_securite": [
+   "AMD PSP 10.0 Device",
+   "Module de plateforme s�curis�e�2.0"
+  ],
+  "tpm_detecte": true,
+  "tpm_nom": "Module de plateforme s�curis�e�2.0",
+  "aucune_yubikey_fido": true,
+  "methode_detection": "Get-PnpDevice -Class SecurityDevices + ouverture reelle du fournisseur CNG Microsoft Platform Crypto Provider",
+  "code_retour_ps": 0
+ },
+ "cle_publique_sha256": "c170484463c7bfa13e2ceb293609a38071faf669798a131759eb77e59cc7a670",
+ "cle_privee_non_exportable": true,
+ "tentative_export_privee_reelle": {
+  "code": 2148073482,
+  "refuse": true,
+  "octets_attendus": 0
+ },
+ "artefacts_scelles": 21,
+ "tous_scellements_reels_valides": true,
+ "verifier_scellement": {
+  "ok": true,
+  "n": 21
+ },
+ "s70_lecture_seule": {
+  "artefacts_scelles": 27,
+  "tous_valides": true,
+  "scellements_tpm_sha256_avant": "aefaca6b796d70ec246b8769c3ed1275fb3486ee5be2fce9535313e9581a278a",
+  "scellements_tpm_sha256_apres": "aefaca6b796d70ec246b8769c3ed1275fb3486ee5be2fce9535313e9581a278a",
+  "scellements_inchanges": true,
+  "note": "lecture seule : les 27 sceaux S70 ne sont jamais reecrits par S71"
+ },
+ "s69_lecture_seule": {
+  "artefacts_scelles": 19,
+  "tous_valides": true,
+  "scellements_tpm_sha256_avant": "ba17e47e8b4433920c97f0f3d162eea1b7d3be248073806135a3434a681017f7",
+  "scellements_tpm_sha256_apres": "ba17e47e8b4433920c97f0f3d162eea1b7d3be248073806135a3434a681017f7",
+  "scellements_inchanges": true,
+  "note": "lecture seule : les 19 sceaux S69 ne sont jamais reecrits par S71"
+ },
+ "contre_test_sandbox_cle_test": {
+  "original_valide": true,
+  "alteration_detectee": true,
+  "signature_autre_cle_refusee": true,
+  "export_cle_privee_test_refuse": true,
+  "message_refus_apres_retrait": "cle absente du TPM (NumeniaS71_Test_126e1086) : 0x80090016 — signature refusee",
+  "retrait_cle_supprimee": {
+   "supprimee": true,
+   "code": 0
+  },
+  "signature_refusee_apres_retrait": true
+ },
+ "contre_test_ok": true,
+ "limite": "la cle privee reste dans le TPM local de cette machine : un acteur qui controle physiquement le TPM et la session Windows proprietaire peut l'utiliser ; la cle ne peut pas etre lue ni resceler hors TPM",
+ "ok": true
+}
