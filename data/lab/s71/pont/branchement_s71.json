@@ -1,8 +1,9 @@
 {
  "schema": "numenia.s71.pont.branchement/1",
  "session": "S71",
- "date": "2026-12-26T19:54:43+00:00",
+ "date": "2026-12-26T20:25:18+00:00",
  "titre": "A2 — correction n°1 : prior BRANCHE dans le vote a chaque pas, ablation REFAITE apres branchement",
+ "nature": "banc d'essai S71 : copie de la boucle de vote de s70_pont.executer_test_s70 avec le prior applique a chaque pas ; le mecanisme S70 scelle n'est pas modifie (27 artefacts S70 intacts) ; quand le prior est neutre, le banc redonne exactement les compteurs S70",
  "branchement": {
   "avant": "S70 : prior suspendu (poids 1.0) en phase elargir ; applique seulement en phase resserrer ou les survivants sont unanimes",
   "apres": "S71 : vote pondere par le prior a CHAQUE pas et pour CHAQUE sonde, sans suspension ni condition de confirmation",

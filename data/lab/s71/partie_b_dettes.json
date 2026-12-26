@@ -3,7 +3,7 @@
  "session": "S71",
  "partie": "B",
  "titre": "Les 3 dettes partielles : menage final",
- "date": "2026-12-26T19:58:50+00:00",
+ "date": "2026-12-26T20:26:09+00:00",
  "methode_independante": "Traitement ou statut exact des 3 dettes PARTIELLE S70 ; verification en direct des 2 dettes REPAREE (E1-07 PNG, A1-12 TPM).",
  "ok": true,
  "n_controles": 5,
@@ -14,7 +14,7 @@
  "dettes": {
   "schema": "numenia.s71.dettes/1",
   "session": "S71",
-  "date": "2026-12-26T19:58:50+00:00",
+  "date": "2026-12-26T20:26:09+00:00",
   "source_dettes": "data/lab/s70/dettes.json (2 REPAREE + 3 PARTIELLE) ; suivi S71 : les 3 PARTIELLE sont traitees ou statuees, aucune ne reste sans nom ni critere",
   "statuts_admis": [
    "REPAREE",
@@ -57,7 +57,7 @@
     "statut": "REPAREE",
     "reference": "data/lab/s71/pont/decision.json + instrumentation_s70.json + branchement_s71.json + ablation_croisee.json + partie_a_pont.json",
     "raison_origine_s70": "le mecanisme des priors S70 corrige la direction (pas 11 : 18 -> 11, 3 -> 0 sondes fausses) mais les 3 mesures nouvelles donnent [4, 9, 2] (moyenne 5.0, ablation [0,0,0]) : aucune baisse prouvee, stagnation re-publiee en tete",
-    "traitement": "S71 partie A tranche et ferme l'ambiguite : instrumentation du chemin de decision reel (0/150 labels changes par le prior -> hors circuit en S70), prior BRANCHE dans le vote a chaque pas puis ablation REFAITE ([0,0,0] sur les 3 tests S70 ; 15/300 tests diagnostiques changes, effet moyen +0.053), ABLATION CROISEE : l'elimination des hypotheses par les exemples est LA cause du compteur (+50.3 de moyenne si retiree, 290/300 tests degrades), le prior de forme est du bruit (formes confirmees 2/3/5 vs 1.67/4.17/4.17 attendues, p=0.756) -> MECANISME DES PRIORS DECLARE MORT ; baseline 5 et stagnations publiees conservees ; 0 nouvelle mesure officielle, pas de 4e relance ; piste de remplacement R1 proposee avec son test de cause prevu",
+    "traitement": "S71 partie A tranche et ferme l'ambiguite : instrumentation du chemin de decision reel (0/150 labels changes par le prior -> hors circuit en S70), prior BRANCHE dans le vote a chaque pas dans un banc d'essai S71 (mecanisme S70 scelle non modifie) puis ablation REFAITE ([0,0,0] sur les 3 tests S70 ; 15/300 tests diagnostiques changes, effet moyen +0.053), ABLATION CROISEE : l'elimination des hypotheses par les exemples est la composante dominante du compteur (+50.3 de moyenne si retiree, 290/300 tests degrades) — necessaire mais non corrigible (moteur d'apprentissage), aucune baisse publiee ; l'effet du prior de forme est compatible avec du bruit (formes confirmees 2/3/5 vs 1.67/4.17/4.17 attendues, p=0.756) -> MECANISME DES PRIORS DECLARE MORT ; baseline 5 et stagnations publiees conservees ; 0 nouvelle mesure officielle, pas de 4e relance ; piste de remplacement R1 proposee avec son test de cause prevu",
     "manque": null,
     "critere_deblocage": null,
     "contre_test": {
@@ -73,7 +73,7 @@
     "statut": "PERMANENTE-CONDITIONNELLE",
     "reference": "data/lab/s71/nuits/etat_nuits_s71.json + scripts/s68_nuits.py (hook) + data/lab/s70/nuits/tri_reel/",
     "raison_origine_s70": "la nuit reelle du 2026-12-26 23:55 n'a pas encore eu lieu (maintenant local 2026-12-26T00:02+01:00) : le tri LoRA reel a ete execute sur la journee deja consolidee 2026-12-25 (169/169, journal durable 137 lignes), mais aucune nuit reelle n'a encore fait dormir les deux moteurs ensemble (n_nuits_reelles_avec_tri_lora=0)",
-    "constat_s71": "la nuit reelle 2 (journee 2026-12-26, declenchement 23:55 locale) n'a pas encore eu lieu (maintenant local 2026-12-26T20:58:50+01:00) : aucune nuit simulee, aucune nuit comptee en plus ; nuits reelles = 1/14 (13 restantes) ; aucune nuit reelle n'a encore fait dormir les deux moteurs ensemble",
+    "constat_s71": "la nuit reelle 2 (journee 2026-12-26, declenchement 23:55 locale) n'a pas encore eu lieu (maintenant local 2026-12-26T21:26:09+01:00) : aucune nuit simulee, aucune nuit comptee en plus ; nuits reelles = 1/14 (13 restantes) ; aucune nuit reelle n'a encore fait dormir les deux moteurs ensemble",
     "traitement": "hook dedie arme et verifie (s68_nuits.consolide_planifie -> s70_tri.apres_nuit_reelle ; store 169 episodes pret, journal durable 137 lignes, 2 falsifies refuses) ; rien n'est force ni invente",
     "manque": "l'execution reelle de la nuit 2 : le tri LoRA dans une nuit reelle (hook apres_nuit_reelle execute) n'est pas encore constate",
     "critere_deblocage": "DATE : 2026-12-26T23:55:00+01:00 (heure locale Europe/Paris), execution reelle de la tache planifiee NumeniaConsolidation_S68 ; ACTION OPERATEUR : laisser la machine allumee et la session Windows proprietaire ouverte a 23:55 ; ensuite publier la courbe reelle de la nuit 2, l'ecart rejeu/reel et le journal du hook (premiere nuit ou les deux moteurs dorment ensemble)",
@@ -261,7 +261,7 @@
      "alteration_detectee": true,
      "signature_autre_cle_refusee": true,
      "export_cle_privee_test_refuse": true,
-     "message_refus_apres_retrait": "cle absente du TPM (NumeniaS71_Test_bb77ddc6) : 0x80090016 — signature refusee",
+     "message_refus_apres_retrait": "cle absente du TPM (NumeniaS71_Test_2c89537f) : 0x80090016 — signature refusee",
      "retrait_cle_supprimee": {
       "supprimee": true,
       "code": 0
@@ -496,7 +496,7 @@
       "alteration_detectee": true,
       "signature_autre_cle_refusee": true,
       "export_cle_privee_test_refuse": true,
-      "message_refus_apres_retrait": "cle absente du TPM (NumeniaS71_Test_bb77ddc6) : 0x80090016 — signature refusee",
+      "message_refus_apres_retrait": "cle absente du TPM (NumeniaS71_Test_2c89537f) : 0x80090016 — signature refusee",
       "retrait_cle_supprimee": {
        "supprimee": true,
        "code": 0

@@ -16,7 +16,7 @@
       "script": "data/lab/s56/tests/suite_s56.py",
       "resultat": "data/lab/s56/tests/resultats.json",
       "code_retour": 0,
-      "duree_s": 1.06,
+      "duree_s": 1.58,
       "resume": {
        "passed": 12,
        "total": 12,
@@ -40,7 +40,7 @@
       "script": "data/lab/s54/tests/suite_s54.py",
       "resultat": "data/lab/s54/tests/resultats.json",
       "code_retour": 0,
-      "duree_s": 11.25,
+      "duree_s": 18.11,
       "resume": {
        "passed": 10,
        "total": 10,
@@ -64,15 +64,15 @@
       "script": "sandbox/test_s46b.py",
       "resultat": "data/lab/s46b/tests/suite.json",
       "code_retour": 0,
-      "duree_s": 8.07,
+      "duree_s": 14.2,
       "resume": {
        "green": 10,
        "total": 10,
-       "wall_seconds": 3.753
+       "wall_seconds": 4.422
       },
       "attendu": 10,
       "ok_nombre": true,
-      "sortie_tail": "T1 vert \nT2 vert \nT3 vert \nT4 vert Go2 5/5 Panda 2/3\nR1 vert\nR2 vert\nR6 vert\nsuite: 10/10 verts en 3.8 s",
+      "sortie_tail": "T1 vert \nT2 vert \nT3 vert \nT4 vert Go2 5/5 Panda 2/3\nR1 vert\nR2 vert\nR6 vert\nsuite: 10/10 verts en 4.4 s",
       "erreur_tail": "",
       "snapshot_avant": {
        "hash": "5ac6ee33380795aaf4bc29871f221217ae3d6fb1206b52f09792f1247c85e7ca",
@@ -192,12 +192,8 @@
      ],
      "s71_rapport.py": [
       "__future__",
-      "json",
       "pathlib",
-      "s69_tpm",
-      "s70_tpm",
       "s71_common",
-      "s71_tpm",
       "sys"
      ],
      "s71_tpm.py": [
@@ -386,14 +382,14 @@
    "preuve": {
     "decision": "MECANISME_DECLARE_MORT",
     "statut": "DECISION_FINALE_TRANCHEE",
-    "en_tete": "MÉCANISME DES PRIORS DÉCLARÉ MORT — la cause réelle du compteur est prouvée : l'élimination des hypothèses par les exemples (retirer cette composante porte le compteur moyen de 6.7467 à 57.05 sur 300 tests diagnostiques) ; le prior de forme, branché, ne change que 15/300 tests et +0.0533 de moyenne, et son signal est indistinguable du tirage uniforme sur les 36 hypothèses (2/3/5 confirmées vs 1,67/4,17/4,17 attendues, p≈0,76).",
+    "en_tete": "MÉCANISME DES PRIORS DÉCLARÉ MORT — décision finale tranchée : le prior de forme n'a aucun levier causal mesurable. L'ablation croisée (300 tests diagnostiques, graine 71, pas une mesure officielle) identifie la composante dominante du compteur — l'élimination des hypothèses par les exemples : la retirer porte le compteur moyen de 6.7467 à 57.05, mais c'est le moteur d'apprentissage lui-même (non corrigible) et aucune baisse n'est publiée. Le prior branché ne change que 15/300 tests et +0.0533 de moyenne (retirer le prior dégrade), compatible avec le bruit ; son signal est indistinguable du tirage uniforme sur les 36 hypothèses (2/3/5 confirmées vs 1,67/4,17/4,17 attendues, p≈0,76).",
     "cause": {
      "composante": "elimination par les exemples",
      "delta_moyen_si_retiree": 50.3033,
      "n_tests_degrades": 290,
      "facteur_domination": 471.45,
      "source": "data/lab/s71/pont/ablation_croisee.json",
-     "statut": "cause du compteur prouvee par ablation croisee : l'elimination des hypotheses par les exemples (moteur du version space)"
+     "statut": "composante dominante du compteur identifiee par ablation croisee : l'elimination des hypotheses par les exemples (moteur du version space) — necessaire mais NON corrigible (la retirer = ne plus apprendre) ; aucune baisse publiee, aucune cause de stagnation corrigee"
     },
     "instrumentation": {
      "n_points_decision": 150,
@@ -486,14 +482,16 @@
    "preuve": {
     "origin_main": "d53b8bda7a518478308990f09c2109779ebaaa6e",
     "origin_attendu": "d53b8bd",
-    "head": "70ac2b7b530e8e64d3f002eb9591d64176db8d25",
-    "head_oneline": "70ac2b7 S71 Partie C : la premiere nuit commune — etat frais 2026-12-26T21:01+01:00 : la nuit du 2026-12-26 23:55 n'a PAS encore eu lieu, publiee EN ATTENTE avec sa date exacte 2026-12-26T23:55:00+01:00 ; nuits reelles = 1/14 (13 restantes), 0 simulation, 0 acceleration ; courbe reelle nuit 1 recalculee (rang 1er utile 1.0, poids utiles 1.16, 4 oublis journalises) et ecart rejeu/reel = 0 ; aucun rattrapage ; 0 nuit reelle avec tri LoRA (le tri S70 etait hors nouveau cycle, hook arme pour la nuit 2, aucune nuit inventee) ; 5/5 controles PASS. 🤖 Generated with Freebuff Co-Authored-By: Freebuff <noreply@freebuff.com>",
+    "head": "af8e43fc9b36939c380558fd1616f197f0b997eb",
+    "head_oneline": "af8e43f S71 Partie D : integrite et scellement — verificateurs S67/S68/S69/S70 re-executes pendant S71 (22 modules, tous PASS, s67..s70 restaures a l'identique), runtime S68 re-teste, mutants de fidelite re-executes (E1 et E2 echouent quand la regle est retiree, E3 refuse meme une preuve TPM valide) ; contraintes K1-K12 12/12 PASS ; rapport data/lab/s71/rapport.md (5 sections imposees, decision en tete MECANISME DECLARE MORT + cause prouvee = elimination par les exemples, tableau d'ablation croisee complet, 3 dettes fermees/statuees, nuits 1/14 + nuit 2 EN ATTENTE datee, integrite, phrase finale exacte) ; 21 artefacts S71 scelles TPM avec la cle materielle existante NumeniaS69_Sceau (contre-tests detection alteration/autre cle/export refuse/retrait) ; 27 sceaux S70 et 19 sceaux S69 verifies en lecture seule et inchanges ; aucun push (origin/main d53b8bd). 🤖 Generated with Freebuff Co-Authored-By: Freebuff <noreply@freebuff.com>",
     "commits_s71": [
+     "af8e43f S71 Partie D : integrite et scellement — verificateurs S67/S68/S69/S70 re-executes pendant S71 (22 modules, tous PASS, s67..s70 restaures a l'identique), runtime S68 re-teste, mutants de fidelite re-executes (E1 et E2 echouent quand la regle est retiree, E3 refuse meme une preuve TPM valide) ; contraintes K1-K12 12/12 PASS ; rapport data/lab/s71/rapport.md (5 sections imposees, decision en tete MECANISME DECLARE MORT + cause prouvee = elimination par les exemples, tableau d'ablation croisee complet, 3 dettes fermees/statuees, nuits 1/14 + nuit 2 EN ATTENTE datee, integrite, phrase finale exacte) ; 21 artefacts S71 scelles TPM avec la cle materielle existante NumeniaS69_Sceau (contre-tests detection alteration/autre cle/export refuse/retrait) ; 27 sceaux S70 et 19 sceaux S69 verifies en lecture seule et inchanges ; aucun push (origin/main d53b8bd). 🤖 Generated with Freebuff Co-Authored-By: Freebuff <noreply@freebuff.com>",
      "70ac2b7 S71 Partie C : la premiere nuit commune — etat frais 2026-12-26T21:01+01:00 : la nuit du 2026-12-26 23:55 n'a PAS encore eu lieu, publiee EN ATTENTE avec sa date exacte 2026-12-26T23:55:00+01:00 ; nuits reelles = 1/14 (13 restantes), 0 simulation, 0 acceleration ; courbe reelle nuit 1 recalculee (rang 1er utile 1.0, poids utiles 1.16, 4 oublis journalises) et ecart rejeu/reel = 0 ; aucun rattrapage ; 0 nuit reelle avec tri LoRA (le tri S70 etait hors nouveau cycle, hook arme pour la nuit 2, aucune nuit inventee) ; 5/5 controles PASS. 🤖 Generated with Freebuff Co-Authored-By: Freebuff <noreply@freebuff.com>",
      "be88298 S71 Partie B : les 3 dettes PARTIELLE S70 fermees ou statuees — S70-compteur-stagnation-mecanisme -> REPAREE (decision finale A : mecanisme declare mort, cause prouvee) ; S70-nuit-deux-moteurs-pas-encore-eue -> PERMANENTE-CONDITIONNELLE (critere exact : date 2026-12-26T23:55:00+01:00, tache NumeniaConsolidation_S68, machine allumee et session ouverte) ; S70-cycle3-non-du -> PERMANENTE-CONDITIONNELLE (critere exact : date 2027-01-01T19:29:37+00:00 ou volume >= 242 episodes valides, au premier des deux) ; 0 PARTIELLE restante, 0 dette sans statut ni critere ; les 2 REPAREE verifiees en direct : E1-07 8 PNG existent et sha256 conformes, A1-12 19 sceaux TPM S69 valides en lecture seule + cle privee non exportable + contre-tests TPM refusent encore (alteration, autre cle, export, retrait) ; 5/5 controles PASS. 🤖 Generated with Freebuff Co-Authored-By: Freebuff <noreply@freebuff.com>",
      "815e0a6 S71 Partie A : trancher l'ambiguite du compteur — instrumentation du chemin de decision reel (3 mesures completes S70, observateur transparent) : 0/150 labels changes par le prior (suspendu sur 140 points, actif sur 10 points unanimes) -> HORS CIRCUIT ; prior BRANCHE dans le vote a chaque pas puis ablation REFAITE ([0,0,0] sur les 3 tests S70, 15/300 tests diagnostiques changes, effet moyen +0.053) ; ABLATION CROISEE complete sur 300 tests diagnostiques (graine 71, pas une mesure officielle) : retirer l'ELIMINATION DES HYPOTHESES PAR LES EXEMPLES = +50.3 de compteur moyen (290/300 tests degrades) = LA VRAIE CAUSE, prior et autres composantes < 0.5 (oracle de forme -1.33) ; formes confirmees 2/3/5 vs 1.67/4.17/4.17 attendues (p=0.756) -> prior de forme = bruit ; DECISION FINALE : MECANISME DES PRIORS DECLARE MORT, cause du compteur PROUVEE (elimination), baseline 5 et stagnations publiees intactes, 0 nouvelle mesure officielle, pas de 4e relance, piste de remplacement R1 (elimination active) proposee avec son test de cause prevu ; 5/5 controles PASS. 🤖 Generated with Freebuff Co-Authored-By: Freebuff <noreply@freebuff.com>"
     ],
     "parties": {
+     "S71 Partie D": "af8e43f S71 Partie D : integrite et scellement — verificateurs S67/S68/S69/S70 re-executes pendant S71 (22 modules, tous PASS, s67..s70 restaures a l'identique), runtime S68 re-teste, mutants de fidelite re-executes (E1 et E2 echouent quand la regle est retiree, E3 refuse meme une preuve TPM valide) ; contraintes K1-K12 12/12 PASS ; rapport data/lab/s71/rapport.md (5 sections imposees, decision en tete MECANISME DECLARE MORT + cause prouvee = elimination par les exemples, tableau d'ablation croisee complet, 3 dettes fermees/statuees, nuits 1/14 + nuit 2 EN ATTENTE datee, integrite, phrase finale exacte) ; 21 artefacts S71 scelles TPM avec la cle materielle existante NumeniaS69_Sceau (contre-tests detection alteration/autre cle/export refuse/retrait) ; 27 sceaux S70 et 19 sceaux S69 verifies en lecture seule et inchanges ; aucun push (origin/main d53b8bd). 🤖 Generated with Freebuff Co-Authored-By: Freebuff <noreply@freebuff.com>",
      "S71 Partie C": "70ac2b7 S71 Partie C : la premiere nuit commune — etat frais 2026-12-26T21:01+01:00 : la nuit du 2026-12-26 23:55 n'a PAS encore eu lieu, publiee EN ATTENTE avec sa date exacte 2026-12-26T23:55:00+01:00 ; nuits reelles = 1/14 (13 restantes), 0 simulation, 0 acceleration ; courbe reelle nuit 1 recalculee (rang 1er utile 1.0, poids utiles 1.16, 4 oublis journalises) et ecart rejeu/reel = 0 ; aucun rattrapage ; 0 nuit reelle avec tri LoRA (le tri S70 etait hors nouveau cycle, hook arme pour la nuit 2, aucune nuit inventee) ; 5/5 controles PASS. 🤖 Generated with Freebuff Co-Authored-By: Freebuff <noreply@freebuff.com>",
      "S71 Partie B": "be88298 S71 Partie B : les 3 dettes PARTIELLE S70 fermees ou statuees — S70-compteur-stagnation-mecanisme -> REPAREE (decision finale A : mecanisme declare mort, cause prouvee) ; S70-nuit-deux-moteurs-pas-encore-eue -> PERMANENTE-CONDITIONNELLE (critere exact : date 2026-12-26T23:55:00+01:00, tache NumeniaConsolidation_S68, machine allumee et session ouverte) ; S70-cycle3-non-du -> PERMANENTE-CONDITIONNELLE (critere exact : date 2027-01-01T19:29:37+00:00 ou volume >= 242 episodes valides, au premier des deux) ; 0 PARTIELLE restante, 0 dette sans statut ni critere ; les 2 REPAREE verifiees en direct : E1-07 8 PNG existent et sha256 conformes, A1-12 19 sceaux TPM S69 valides en lecture seule + cle privee non exportable + contre-tests TPM refusent encore (alteration, autre cle, export, retrait) ; 5/5 controles PASS. 🤖 Generated with Freebuff Co-Authored-By: Freebuff <noreply@freebuff.com>",
      "S71 Partie A": "815e0a6 S71 Partie A : trancher l'ambiguite du compteur — instrumentation du chemin de decision reel (3 mesures completes S70, observateur transparent) : 0/150 labels changes par le prior (suspendu sur 140 points, actif sur 10 points unanimes) -> HORS CIRCUIT ; prior BRANCHE dans le vote a chaque pas puis ablation REFAITE ([0,0,0] sur les 3 tests S70, 15/300 tests diagnostiques changes, effet moyen +0.053) ; ABLATION CROISEE complete sur 300 tests diagnostiques (graine 71, pas une mesure officielle) : retirer l'ELIMINATION DES HYPOTHESES PAR LES EXEMPLES = +50.3 de compteur moyen (290/300 tests degrades) = LA VRAIE CAUSE, prior et autres composantes < 0.5 (oracle de forme -1.33) ; formes confirmees 2/3/5 vs 1.67/4.17/4.17 attendues (p=0.756) -> prior de forme = bruit ; DECISION FINALE : MECANISME DES PRIORS DECLARE MORT, cause du compteur PROUVEE (elimination), baseline 5 et stagnations publiees intactes, 0 nouvelle mesure officielle, pas de 4e relance, piste de remplacement R1 (elimination active) proposee avec son test de cause prevu ; 5/5 controles PASS. 🤖 Generated with Freebuff Co-Authored-By: Freebuff <noreply@freebuff.com>"
@@ -581,37 +579,50 @@
     "s71_diff_commits_hors_perimetre": [],
     "s71_statut_hors_perimetre": [],
     "fichiers_s71_commites": [
+     "data/lab/s71/contraintes.json",
      "data/lab/s71/dettes.json",
+     "data/lab/s71/fidelity_mutants.json",
      "data/lab/s71/journal_loi9.jsonl",
      "data/lab/s71/nuits/courbe_reelle_s71.json",
      "data/lab/s71/nuits/etat_nuits_s71.json",
      "data/lab/s71/partie_a_pont.json",
      "data/lab/s71/partie_b_dettes.json",
      "data/lab/s71/partie_c_nuits.json",
+     "data/lab/s71/partie_d_integrite.json",
      "data/lab/s71/pont/ablation_croisee.json",
      "data/lab/s71/pont/branchement_s71.json",
      "data/lab/s71/pont/decision.json",
      "data/lab/s71/pont/instrumentation_s70.json",
-     "scripts/s71_common.py",
-     "scripts/s71_dettes.py",
-     "scripts/s71_nuits.py",
-     "scripts/s71_pont.py"
-    ],
-    "fichiers_s71_modifies": [
-     "data/lab/s71/contraintes.json",
-     "data/lab/s71/fidelity_mutants.json",
-     "data/lab/s71/journal_loi9.jsonl",
-     "data/lab/s71/partie_d_integrite.json",
+     "data/lab/s71/rapport.json",
+     "data/lab/s71/rapport.md",
      "data/lab/s71/runtime_retest.json",
+     "data/lab/s71/scellement/preuves_tpm.json",
+     "data/lab/s71/scellement/scellements_tpm.json",
      "data/lab/s71/verifs_restauration.json",
      "data/lab/s71/verifs_s67.json",
      "data/lab/s71/verifs_s68.json",
      "data/lab/s71/verifs_s69.json",
      "data/lab/s71/verifs_s70.json",
+     "scripts/s71_common.py",
      "scripts/s71_constraintes.py",
+     "scripts/s71_dettes.py",
+     "scripts/s71_nuits.py",
+     "scripts/s71_pont.py",
      "scripts/s71_rapport.py",
      "scripts/s71_tpm.py",
      "scripts/s71_verifs.py"
+    ],
+    "fichiers_s71_modifies": [
+     "data/lab/s71/dettes.json",
+     "data/lab/s71/journal_loi9.jsonl",
+     "data/lab/s71/partie_a_pont.json",
+     "data/lab/s71/partie_b_dettes.json",
+     "data/lab/s71/pont/ablation_croisee.json",
+     "data/lab/s71/pont/branchement_s71.json",
+     "data/lab/s71/pont/decision.json",
+     "scripts/s71_dettes.py",
+     "scripts/s71_pont.py",
+     "scripts/s71_rapport.py"
     ],
     "note": "S71 = scripts/s71_* et data/lab/s71 uniquement ; S65..S70 restent intacts (verificateurs executes avec snapshot/restauration) ; les modifications preexistantes du worktree hors S71 (sessions anterieures, non stagees) ne sont ni touchees ni committees"
    },
@@ -754,5 +765,5 @@
    "proposition": null
   }
  ],
- "date": "2026-12-26T20:12:41+00:00"
+ "date": "2026-12-26T20:26:57+00:00"
 }

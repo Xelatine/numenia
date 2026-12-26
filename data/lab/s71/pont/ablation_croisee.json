@@ -1,7 +1,7 @@
 {
  "schema": "numenia.s71.pont.ablation_croisee/1",
  "session": "S71",
- "date": "2026-12-26T19:54:52+00:00",
+ "date": "2026-12-26T20:25:27+00:00",
  "declare": "ABLATION CROISEE DIAGNOSTIQUE — 300 tests synthetiques, graine 71, memes tests pour chaque ligne ; PAS une mesure officielle ; aucune baisse publiee",
  "n_tests": 300,
  "graine": 71,
@@ -108,7 +108,7 @@
   },
   "effet_moyen_prior_7_regles": 0.0533,
   "effet_moyen_prior_10_regles": -0.3333,
-  "conclusion": "les formes confirmees (2/3/5) sont compatibles avec le tirage uniforme sur les 36 hypotheses ; un prior de forme appris sur 7 ou 10 regles est du bruit d'echantillonnage (son effet moyen change de signe/ordre avec 2 regles de plus)"
+  "conclusion": "les formes confirmees (2/3/5) sont compatibles avec le tirage uniforme sur les 36 hypotheses ; un prior de forme appris sur 7 ou 10 regles a un effet compatible avec du bruit d'echantillonnage (son effet moyen change de signe/ordre avec 2 regles de plus)"
  },
- "conclusion": "LE VOTE EST DOMINE PAR L'ELIMINATION DES HYPOTHESES PAR LES EXEMPLES : retirer cette composante fait passer le compteur moyen de 6.747 a 57.05 (delta +50.3033, 290/300 tests degrades). Le prior, meme branche, ne deplace le compteur que de -0.053 en moyenne (bruit). Les priors sont dans le circuit mais leur influence ne modifie pas le resultat : le vote est domine par autre chose — la composante qui change tout est la vraie cause."
+ "conclusion": "LE VOTE EST DOMINE PAR L'ELIMINATION DES HYPOTHESES PAR LES EXEMPLES : retirer cette composante fait passer le compteur moyen de 6.747 a 57.05 (delta +50.3033, 290/300 tests degrades) : c'est le moteur d'apprentissage lui-meme, non corrigible, aucune baisse publiee. Retirer le prior branche degrade le compteur de +0.0533 en moyenne (meme convention que le tableau : delta = ablation - reference), effet negligeable et compatible avec le bruit. Les priors sont dans le circuit mais leur influence ne modifie pas le resultat : le vote est domine par autre chose — l'elimination des hypotheses par les exemples."
 }

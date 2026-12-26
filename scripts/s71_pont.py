@@ -8,20 +8,24 @@
        CIRCUIT (suspendu en phase elargir, actif seulement quand les survivants
        sont unanimes — la ou le poids ne peut rien changer).
   A2 — BRANCHEMENT : correction n°1 — le prior est branche dans le vote a CHAQUE
-       pas (vote pondere, sans suspension) ; l'ablation est REFAITE apres
-       branchement (temoin apparié : memes tests, poids neutres 1.0).
-       Si l'ablation reste nulle : ABLATION CROISEE — retirer chaque composante du
-       mecanisme une par une sur un echantillon diagnostique fixe (300 tests,
-       graine 71, PAS une mesure officielle) et publier le tableau des deltas.
-  A3 — DECISION FINALE : la composante qui change tout est L'ELIMINATION DES
-       HYPOTHESES PAR LES EXEMPLES (+50.9 de compteur moyen si retiree) ; le prior
-       de forme n'a aucun levier (branche : 22/300 tests changes, -0.15 en moyenne)
-       et son signal est du bruit d'echantillonnage (formes confirmees 2/3/5 vs
-       1.67/4.17/4.17 attendues sous la loi uniforme des 36 hypotheses, p~0.76).
-       => MECANISME DES PRIORS DECLARE MORT ; cause du compteur PROUVEE
-       (elimination) ; baseline 5 conservee, stagnations publiees, AUCUNE nouvelle
-       mesure officielle, PAS de 4e relance ; piste de REMPLACEMENT proposee avec
-       son test de cause prevu.
+       pas (vote pondere, sans suspension) dans un BANC D'ESSAI S71 qui rejoue la
+       boucle de vote de s70_pont.executer_test_s70 (le mecanisme S70 scelle n'est
+       pas modifie) ; l'ablation est REFAITE apres branchement (temoin apparié :
+       memes tests, poids neutres 1.0).  Si l'ablation reste nulle : ABLATION
+       CROISEE — retirer chaque composante du mecanisme une par une sur un
+       echantillon diagnostique fixe (300 tests, graine 71, PAS une mesure
+       officielle) et publier le tableau des deltas.
+  A3 — DECISION FINALE : la composante dominante est L'ELIMINATION DES HYPOTHESES
+       PAR LES EXEMPLES (+50.3033 de compteur moyen si retiree, 290/300 tests
+       degrades) : c'est le moteur d'apprentissage lui-meme, non corrigible, et
+       aucune baisse n'est publiee.  Le prior de forme n'a aucun levier causal
+       mesurable (branche : 15/300 tests changes, +0.0533 de moyenne en retirant
+       le prior) et son signal est compatible avec du bruit d'echantillonnage
+       (formes confirmees 2/3/5 vs 1.67/4.17/4.17 attendues sous la loi uniforme
+       des 36 hypotheses, p~0.76).
+       => MECANISME DES PRIORS DECLARE MORT ; baseline 5 conservee, stagnations
+       publiees, AUCUNE nouvelle mesure officielle, PAS de 4e relance ; piste de
+       REMPLACEMENT proposee avec son test de cause prevu.
 """
 
 from __future__ import annotations
@@ -298,7 +302,6 @@ def executer_test_s71(test: dict, priors: dict, tie: str = "OUI", eliminer: bool
             accord_final = round(min(accords), 4) if accords else 0.0
             break
     if not predictions_finales:
-        confirme = P70._unanime(survivants, sondes)
         for p in sondes:
             pred, accord, _, _ = _vote_pondere(survivants, p, priors, tie)
             predictions_finales.append({"mot": p, "predit": pred, "attendu": CPT._pred(regle, p)})
@@ -359,6 +362,7 @@ def brancher() -> dict:
     doc = {
         "schema": "numenia.s71.pont.branchement/1", "session": C.SESSION, "date": C.now_iso(),
         "titre": "A2 — correction n°1 : prior BRANCHE dans le vote a chaque pas, ablation REFAITE apres branchement",
+        "nature": "banc d'essai S71 : copie de la boucle de vote de s70_pont.executer_test_s70 avec le prior applique a chaque pas ; le mecanisme S70 scelle n'est pas modifie (27 artefacts S70 intacts) ; quand le prior est neutre, le banc redonne exactement les compteurs S70",
         "branchement": {
             "avant": "S70 : prior suspendu (poids 1.0) en phase elargir ; applique seulement en phase resserrer ou les survivants sont unanimes",
             "apres": "S71 : vote pondere par le prior a CHAQUE pas et pour CHAQUE sonde, sans suspension ni condition de confirmation",
@@ -467,7 +471,7 @@ def ablation_croisee() -> dict:
     for t in tests:
         f = P70._forme(t["regle"]["signature"])
         esp = [h for h in H if P70._forme(h["signature"]) == f]
-        oracle.append(run(t, priors=priors_neutre, espace=esp))
+        oracle.append(run(t, espace=esp))  # seule la composante « nombre d'hypotheses initiales » change (memes priors que la reference)
     ajouter("nombre d'hypotheses initiales (36)", "reduit par oracle : la forme vraie est connue (6 simples ou 15 composites)",
             oracle, "borne de l'espace : oracle non executable en reel, mesure le cout de l'ambiguite de forme")
 
@@ -505,13 +509,14 @@ def ablation_croisee() -> dict:
             "poids_formes_7_regles_S70": _poids_formes(_poids_s70()),
             "poids_formes_10_regles": {f: round(poids10[next(h["signature"] for h in H if P70._forme(h["signature"]) == f)], 4) for f in FORMES},
             "effet_moyen_prior_7_regles": eff7, "effet_moyen_prior_10_regles": eff10,
-            "conclusion": "les formes confirmees (2/3/5) sont compatibles avec le tirage uniforme sur les 36 hypotheses ; un prior de forme appris sur 7 ou 10 regles est du bruit d'echantillonnage (son effet moyen change de signe/ordre avec 2 regles de plus)",
+            "conclusion": "les formes confirmees (2/3/5) sont compatibles avec le tirage uniforme sur les 36 hypotheses ; un prior de forme appris sur 7 ou 10 regles a un effet compatible avec du bruit d'echantillonnage (son effet moyen change de signe/ordre avec 2 regles de plus)",
         },
         "conclusion": ("LE VOTE EST DOMINE PAR L'ELIMINATION DES HYPOTHESES PAR LES EXEMPLES : retirer cette composante fait passer le compteur "
                        f"moyen de {round(mean_base, 3)} a {dominante['compteur_moyen']} (delta {dominante['delta_moyen_vs_reference']:+}, "
-                       f"{dominante['n_tests_changes']}/{N_DIAG} tests degrades). Le prior, meme branche, ne deplace le compteur que de "
-                       f"{-eff7:+.3f} en moyenne (bruit). Les priors sont dans le circuit mais leur influence ne modifie pas le resultat : "
-                       "le vote est domine par autre chose — la composante qui change tout est la vraie cause."),
+                       f"{dominante['n_tests_changes']}/{N_DIAG} tests degrades) : c'est le moteur d'apprentissage lui-meme, non corrigible, aucune baisse publiee. "
+                       f"Retirer le prior branche degrade le compteur de {eff7:+.4f} en moyenne (meme convention que le tableau : delta = ablation - reference), "
+                       "effet negligeable et compatible avec le bruit. Les priors sont dans le circuit mais leur influence ne modifie pas le resultat : "
+                       "le vote est domine par autre chose — l'elimination des hypotheses par les exemples."),
     }
     PONT.mkdir(parents=True, exist_ok=True)
     C.write_json(ABLATION_CROISEE_PATH, doc)
@@ -542,30 +547,33 @@ def decision() -> dict:
     lignes = ac.get("tableau") or []
     comp_ref = next((x for x in lignes if str(x.get("composante", "")).startswith("reference")), {})
     comp_elim = next((x for x in lignes if x.get("composante") == "elimination par les exemples"), {})
+    comp_oracle = next((x for x in lignes if str(x.get("composante", "")).startswith("nombre d'hypotheses")), {})
     dg = br.get("echantillon_diagnostique") or {}
     pu = ac.get("priors_et_loi_uniforme") or {}
     doc = {
         "schema": "numenia.s71.pont.decision/1", "session": C.SESSION, "date": C.now_iso(),
         "decision_tranchee": "MECANISME_DECLARE_MORT",
-        "en_tete": ("MÉCANISME DES PRIORS DÉCLARÉ MORT — la cause réelle du compteur est prouvée : l'élimination des hypothèses par les exemples "
-                    f"(retirer cette composante porte le compteur moyen de {comp_ref.get('compteur_moyen')} à {comp_elim.get('compteur_moyen')} sur 300 tests diagnostiques) ; "
-                    f"le prior de forme, branché, ne change que {dg.get('n_tests_changes_par_le_prior')}/300 tests et {dg.get('effet_moyen_du_prior'):+.4f} de moyenne, "
-                    "et son signal est indistinguable du tirage uniforme sur les 36 hypothèses (2/3/5 confirmées vs 1,67/4,17/4,17 attendues, p≈0,76)."),
+        "en_tete": ("MÉCANISME DES PRIORS DÉCLARÉ MORT — décision finale tranchée : le prior de forme n'a aucun levier causal mesurable. "
+                    f"L'ablation croisée (300 tests diagnostiques, graine 71, pas une mesure officielle) identifie la composante dominante du compteur — l'élimination des hypothèses par les exemples : "
+                    f"la retirer porte le compteur moyen de {comp_ref.get('compteur_moyen')} à {comp_elim.get('compteur_moyen')}, mais c'est le moteur d'apprentissage lui-même (non corrigible) et aucune baisse n'est publiée. "
+                    f"Le prior branché ne change que {dg.get('n_tests_changes_par_le_prior')}/300 tests et {dg.get('effet_moyen_du_prior'):+.4f} de moyenne (retirer le prior dégrade), compatible avec le bruit ; "
+                    "son signal est indistinguable du tirage uniforme sur les 36 hypothèses (2/3/5 confirmées vs 1,67/4,17/4,17 attendues, p≈0,76)."),
+        "nature_du_branchement": "banc d'essai S71 : copie de la boucle de vote de s70_pont.executer_test_s70 avec le prior applique a chaque pas ; le mecanisme S70 scelle n'est pas modifie",
         "cause_prouvee": {
             "composante": dom.get("composante"),
             "delta_moyen_si_retiree": dom.get("delta_moyen_vs_reference"),
             "n_tests_degrades": dom.get("n_tests_changes"),
             "facteur_domination": dom.get("facteur_domination"),
             "source": C.rel(ABLATION_CROISEE_PATH),
-            "statut": "cause du compteur prouvee par ablation croisee : l'elimination des hypotheses par les exemples (moteur du version space)",
+            "statut": "composante dominante du compteur identifiee par ablation croisee : l'elimination des hypotheses par les exemples (moteur du version space) — necessaire mais NON corrigible (la retirer = ne plus apprendre) ; aucune baisse publiee, aucune cause de stagnation corrigee",
         },
         "mecanisme_mort": {
             "nom": "prior de forme appris sur les regles confirmees, pondere dans le vote",
-            "constat": ("hors circuit en S70 (0/150 labels changes a l'instrumentation), branche en S71 (vote pondere a chaque pas) : "
+            "constat": ("hors circuit en S70 (0/150 labels changes a l'instrumentation), branche en S71 (banc d'essai : copie de la boucle de vote S70, vote pondere a chaque pas) : "
                         "0 label change sur les 3 tests S70, ablation refaite [0,0,0], "
                         f"{dg.get('n_tests_changes_par_le_prior')}/300 tests changes sur l'echantillon diagnostique (effet moyen {dg.get('effet_moyen_du_prior'):+.4f})"),
             "pourquoi_mort": ("aucun levier causal mesurable ; de plus le generateur tire la regle uniformement sur les 36 hypotheses, donc le vote neutre "
-                              f"(poids 1.0) est deja le predicteur bayesien optimal ; tout prior de forme est du bruit d'echantillonnage (p≈{pu.get('p_valeur_df2')})"),
+                              f"(poids 1.0) est deja le predicteur bayesien optimal ; l'effet d'un prior de forme est compatible avec du bruit d'echantillonnage (p≈{pu.get('p_valeur_df2')})"),
             "statut": "MORT — decision finale S71, pas « en cours d'investigation »",
             "instrumentation_ref": C.rel(INSTRUMENTATION_PATH), "branchement_ref": C.rel(BRANCHEMENT_PATH),
         },
@@ -585,7 +593,7 @@ def decision() -> dict:
             "nom": "R1 — elimination active (selection de l'exemple le plus informatif) / mesure de la vitesse d'elimination",
             "idee": ("la cause etant l'elimination, deplacer le levier du vote vers l'ELIMINATION : (a) si l'ordre des exemples peut etre choisi, presenter "
                      "l'exemple qui maximise l'elimination attendue d'hypotheses ; (b) sinon mesurer la vitesse d'elimination (nombre d'hypotheses vivantes "
-                     "par exemple) au lieu d'un compteur de sondes. La borne oracle de forme (espace reduit a la forme vraie : -1.27 de compteur moyen) "
+                     f"par exemple) au lieu d'un compteur de sondes. La borne oracle de forme (espace reduit a la forme vraie : {comp_oracle.get('delta_moyen_vs_reference')} de compteur moyen) "
                      "montre la seule marge identifiee : la taille de l'espace initial."),
             "test_de_cause_prevu": ("critere annonce avant, 3 mesures max : comparer mecanisme avec selection active vs ordre aleatoire du flux ; "
                                     "l'ablation de la NOUVELLE cause (retirer la selection active) doit degrader la mesure pour publier une baisse ; "
@@ -602,7 +610,7 @@ def decision() -> dict:
     C.write_json(DECISION_PATH, doc)
     C.journaliser(
         "S71-A3-decision",
-        f"decision finale : MECANISME DES PRIORS DECLARE MORT ; cause du compteur prouvee = {dom.get('composante')} (delta {dom.get('delta_moyen_vs_reference')}) ; "
+        f"decision finale : MECANISME DES PRIORS DECLARE MORT ; composante dominante identifiee = {dom.get('composante')} (delta {dom.get('delta_moyen_vs_reference')}, non corrigible, aucune baisse publiee) ; "
         f"baseline 5 intacte, stagnations publiees, 0 nouvelle mesure officielle, pas de 4e relance ; piste de remplacement R1 proposee avec son test de cause",
         [DECISION_PATH], {"decision": "MECANISME_DECLARE_MORT", "dominante": dom.get("composante")},
     )
@@ -670,7 +678,7 @@ def verifier() -> dict:
     )
     Ctl.append(C.controle(
         "A2-branchement-ablation-refaite",
-        "A2 — correction n°1 : le prior est BRANCHE dans le vote pondere a chaque pas (plus de suspension) ; l'ablation est REFAITE apres branchement : [0,0,0] sur les 3 tests S70, predictions identiques, non probante ; sur l'echantillon diagnostique fixe (300 tests, graine 71, PAS une mesure officielle) le prior branche change peu de tests et l'effet moyen reste faible",
+        "A2 — correction n°1 : le prior est BRANCHE dans le vote pondere a chaque pas (plus de suspension) dans un banc d'essai S71 qui rejoue la boucle de vote S70 (le mecanisme S70 scelle n'est pas modifie) ; l'ablation est REFAITE apres branchement : [0,0,0] sur les 3 tests S70, predictions identiques, non probante ; sur l'echantillon diagnostique fixe (300 tests, graine 71, PAS une mesure officielle) le prior branche change peu de tests et l'effet moyen reste faible",
         "PASS" if ok_a2 else "ECHEC", None if ok_a2 else "majeure",
         "Execution du mecanisme S71 branche (vote pondere a chaque pas) et de son temoin neutre apparie sur les 3 tests S70 ; comparaison point par point des traces ; echantillon diagnostique fixe pour estimer l'ordre de grandeur de l'effet du prior.",
         {"branchement": br.get("branchement"), "mesures_s70": mes_b, "ablation_apres_branchement": ab, "echantillon_diagnostique": diag},
@@ -699,7 +707,7 @@ def verifier() -> dict:
     )
     Ctl.append(C.controle(
         "A3-ablation-croisee-dominante",
-        "A2/A3 — tableau d'ablation croisee complet (6 lignes, memes 300 tests diagnostiques) : retirer l'ELIMINATION DES HYPOTHESES PAR LES EXEMPLES fait exploser le compteur (+~51, ~290/300 tests degrades) = LA VRAIE CAUSE ; retirer le prior branche ne change presque rien (<0.5) ; les formes confirmees (2/3/5) sont compatibles avec la loi uniforme sur les 36 hypotheses (p≈0.76) : le prior de forme est du bruit",
+        "A2/A3 — tableau d'ablation croisee complet (6 lignes, memes 300 tests diagnostiques, une seule composante changee par ligne) : retirer l'ELIMINATION DES HYPOTHESES PAR LES EXEMPLES fait exploser le compteur (+~50.3, 290/300 tests degrades) = composante dominante, moteur d'apprentissage non corrigible, aucune baisse publiee ; retirer le prior branche ne change presque rien (<0.5) ; les formes confirmees (2/3/5) sont compatibles avec la loi uniforme sur les 36 hypotheses (p≈0.76) : effet du prior de forme compatible avec le bruit",
         "PASS" if ok_a3 else "ECHEC", None if ok_a3 else "majeure",
         "Meme echantillon fixe de 300 tests (graine 71) pour toutes les lignes ; remplacement/retrait d'une seule composante a la fois ; calcul des deltas moyens, du nombre de tests degrades et du facteur de domination ; test chi2 d'adequation des formes confirmees a la composition de l'espace (6/15/15).",
         {"tableau": tab, "dominante": dom, "priors_et_loi_uniforme": pu, "conclusion": ac.get("conclusion")},
@@ -725,7 +733,7 @@ def verifier() -> dict:
     )
     Ctl.append(C.controle(
         "A4-decision-mecanisme-mort",
-        "A3 — decision FINALE et tranchee : MECANISME DES PRIORS DECLARE MORT (pas « en cours d'investigation ») ; cause du compteur PROUVEE = elimination des hypotheses par les exemples ; baseline 5 jamais reecrite (S67 intacte, S68 [4,18,5], S69 [1,2,5], S70 [4,9,2]), stagnation S70 toujours publiee ; AUCUNE nouvelle mesure officielle S71 (0), PAS de 4e relance, aucune ambiguite restante",
+        "A3 — decision FINALE et tranchee : MECANISME DES PRIORS DECLARE MORT (pas « en cours d'investigation ») ; composante dominante identifiee par ablation croisee = elimination des hypotheses par les exemples (non corrigible, aucune baisse publiee) ; baseline 5 jamais reecrite (S67 intacte, S68 [4,18,5], S69 [1,2,5], S70 [4,9,2]), stagnation S70 toujours publiee ; AUCUNE nouvelle mesure officielle S71 (0), PAS de 4e relance, aucune ambiguite restante",
         "PASS" if ok_a4 else "ECHEC", None if ok_a4 else "majeure",
         "Lecture directe de la decision, de la baseline S67, des sessions S68/S69/S70, de la tendance S70 ; verification de l'absence de sessions S71 (aucune mesure officielle) et de l'horodatage de la baseline.",
         {"decision": {k: dec.get(k) for k in ("decision_tranchee", "en_tete", "statut", "ambiguite_restante")},
