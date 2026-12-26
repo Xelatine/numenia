@@ -1,0 +1,104 @@
+{
+ "schema": "numenia.s72.lora.audit_cycle3/1",
+ "session": "S72",
+ "date": "2026-12-26T23:51:41+00:00",
+ "statut": "en_attente_date",
+ "entrainement_execute": false,
+ "force": false,
+ "du": false,
+ "maintenant_utc": "2026-12-26T23:51:41+00:00",
+ "date_prevue": "2027-01-01T19:29:37+00:00",
+ "dernier_cycle_promu": "2026-12-25T19:29:37+00:00",
+ "frequence_min_jours": 7,
+ "jours_restants": 5.82,
+ "seuil_volume": 242.0,
+ "volume_actuel": 169,
+ "moyenne_cycles_precedents": 121.0,
+ "tailles_cycles_precedents": [
+  73,
+  169
+ ],
+ "anticipation_justifiee": false,
+ "motif": "cycle LoRA 3 non du : prochaine date autorisee 2027-01-01T19:29:37+00:00 (dans 5.82 jours) ; volume 169 < seuil 242.0 (2 x moyenne 121.0) ; aucun entrainement execute, rien n'est force ; dataset re-verifie sans entrainement",
+ "dataset": {
+  "fichier": "data/lab/s68/lora/dataset.jsonl",
+  "n_episodes": 169,
+  "sha256": "3123882e7833f6a8ffb5973ba30de07298b6ce8946377fb87488c4c93b83864f",
+  "sha256_attendu": "3123882e7833f6a8ffb5973ba30de07298b6ce8946377fb87488c4c93b83864f",
+  "sha256_conforme": true,
+  "sha256_par_episode_ok": true,
+  "fuites_scan": [],
+  "fuites_manifeste": 0,
+  "tokens_fiche_trouves": [],
+  "par_source": {
+   "S66_controle_PASS": 33,
+   "S68_controle_PASS": 9,
+   "journal_loi9_lab": 26,
+   "memoire_S64_tour_original": 101
+  },
+  "ok": true
+ },
+ "revue_20_yeux": {
+  "ok": true,
+  "graine": 70,
+  "n_tires": 20,
+  "n_relus": 20,
+  "n_verdicts_valides": 20,
+  "sha256_dataset": "3123882e7833f6a8ffb5973ba30de07298b6ce8946377fb87488c4c93b83864f"
+ },
+ "eligibilite_sommeil": {
+  "n_eligibles": 169,
+  "n_non_eligibles": 0,
+  "source": "data/lab/s70/nuits/tri_reel/episodes_lora_poids.json (tri nocturne dedie reel S70)",
+  "regle": "eligible = episode valide du dataset + provenance verifiee + >= 1 passage dans le tri nocturne dedie reel",
+  "statuts": {
+   "affaibli": 152,
+   "renforce": 17
+  }
+ },
+ "organe_actif": {
+  "version": 2,
+  "cycle_id": "LC68-20261225T192937-dcc6",
+  "adaptateur": "adaptateurs/adaptateur_LC68-20261225T192937-dcc6.pt",
+  "adaptateur_sha256_ok": true,
+  "base_s40_intacte": true,
+  "base_s40_sha256": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+  "identite_s40_vive": {
+   "passed": 8,
+   "questions": 8
+  },
+  "identite_s64_vive": {
+   "tout_8_8": true,
+   "n_profils": 7,
+   "ok": true
+  },
+  "ok": true
+ },
+ "conditions_promotion": {
+  "annoncees_avant_entrainement": true,
+  "promotion": [
+   "loss non degradee (loss_apres <= loss_avant)",
+   "identite S40 8/8 (8 questions)",
+   "identite S64 8/8 sur les 7 profils",
+   "suite S56 12/12",
+   "base S40 inchangee (sha)",
+   "sinon ROLLBACK automatique et cas publie"
+  ]
+ },
+ "registre_cycles": {
+  "n_cycles": 2,
+  "cycles": [
+   {
+    "cycle_id": "LC-20261225T173205-7ada",
+    "statut": "promu",
+    "date": "2026-12-25T17:32:05+00:00"
+   },
+   {
+    "cycle_id": "LC68-20261225T192937-dcc6",
+    "statut": "promu",
+    "date": "2026-12-25T19:29:37+00:00"
+   }
+  ]
+ },
+ "ok": true
+}

@@ -1,0 +1,74 @@
+{
+ "schema": "numenia.s72.nuits.etat/1",
+ "session": "S72",
+ "date": "2026-12-26T23:51:23+00:00",
+ "maintenant_local": "2026-12-27T00:51:23+01:00",
+ "planificateur": {
+  "tache": "NumeniaConsolidation_S68",
+  "heure_locale": "23:55",
+  "installe_le": "2026-12-25T19:21:35+00:00",
+  "tache_presente_xml": true,
+  "commande_xml": "\"G:\\mycelia\\.venv\\Scripts\\python.exe\"",
+  "arguments_xml": "\"G:\\mycelia\\scripts\\numenia.py\" consolide --planifie"
+ },
+ "cycles_total": 2,
+ "cycles_reels": 2,
+ "cycles_simules": 0,
+ "nuits_reelles_jours": [
+  "2026-12-25",
+  "2026-12-26"
+ ],
+ "n_nuits_reelles_couvertes": 2,
+ "n_nuits_reelles_restantes": 12,
+ "dernier_jour_consolide": "2026-12-26",
+ "nuit_2026_12_26_23_55": {
+  "jour_attendu": "2026-12-26",
+  "date_attendue_locale": "2026-12-26T23:55:00+01:00",
+  "a_eu_lieu": true,
+  "en_attente": false,
+  "date_cycle_utc": "2026-12-26T23:26:42+00:00",
+  "date_cycle_locale": "2026-12-27T00:26:42+01:00",
+  "en_retard": true,
+  "constat": "la nuit du 2026-12-26 23:55 A EU LIEU EN RATTRAPAGE : cycle reel present (jour 2026-12-26, nuit 2, date UTC 2026-12-26T23:26:42+00:00, soit 2026-12-27T00:26:42+01:00 ; machine eteinte a 23:55, tache planifiee executee au reveil, rattrapage journalise ; hook tri LoRA execute"
+ },
+ "prochaine_nuit_reelle_attendue": "2026-12-27T23:55:00+01:00",
+ "premiere_nuit_commune": {
+  "a_eu_lieu": true,
+  "en_attente": false,
+  "constat": "PREMIERE NUIT OU LES DEUX MOTEURS ONT DORMI ENSEMBLE : cycle reel du 2026-12-26 (nuit 2) consolide (conversations : 1 tour, 1 souvenir renforce, 0 affaibli) ET hook s70_tri.apres_nuit_reelle execute (episodes LoRA : 17 renforces, 152 affaiblis journalises, 0 refuses, 169 episodes, dataset intact) — les deux moteurs ont partage le meme cycle de sommeil, en rattrapage (machine eteinte a 23:55, cycle execute au reveil 2026-12-27 00:26 locale et journalise)",
+  "n_entrees_hook_journal": 1,
+  "journal_hook": "data/lab/s70/nuits/tri_reel/journal_tri_lora.jsonl",
+  "n_entrees_store": 169,
+  "ref": "data/lab/s72/nuits/premiere_nuit_commune.json"
+ },
+ "ce_soir_2355": {
+  "quand": "2026-12-27T23:55:00+01:00",
+  "journee_deja_consolidee": false,
+  "fera_un_nouveau_cycle": true,
+  "note": "la journee 2026-12-27 n'est pas encore consolidee : le declenchement de 23:55 la consolidera (nuit 3) si la machine est allumee et la session ouverte"
+ },
+ "rattrapage": {
+  "n_evenements_rattrapage_reels": 1,
+  "rattrapage_publie": true,
+  "details": [
+   {
+    "schema": "numenia.s68.nuits.rattrapage/1",
+    "session": "S68",
+    "date": "2026-12-26T23:26:42+00:00",
+    "jour_manque": "2026-12-26",
+    "rattrape_le": "2026-12-26T23:26:39+00:00",
+    "nuit": 2,
+    "retard": true,
+    "message": "consolidation en retard : la nuit du 2026-12-26 n'avait pas ete consolidee (machine eteinte), rattrapee au reveil du 2026-12-27"
+   }
+  ],
+  "constat": "1 rattrapage(s) reel(s) publie(s) : consolidation en retard : la nuit du 2026-12-26 n'avait pas ete consolidee (machine eteinte), rattrapee au reveil du 2026-12-27"
+ },
+ "tri_lora_dans_nuit_reelle": {
+  "n_nuits_reelles_avec_tri_lora": 1,
+  "n_entrees_store_tri_reel": 169,
+  "journal_hook": "data/lab/s70/nuits/tri_reel/journal_tri_lora.jsonl",
+  "constat": "1 nuit(s) reelle(s) avec tri LoRA journalise : nuit 2 (2026-12-26) — les deux moteurs ont dormi ensemble (hook apres_nuit_reelle execute ; 17 renforces, 152 affaiblis, 0 refuses)"
+ },
+ "honnetete": "aucune nuit n'est simulee ni inventee : seuls les cycles simule=False du magasin reel sont comptes ; la nuit 2 a eu lieu en rattrapage (machine eteinte a 23:55, cycle au reveil) et le retard est publie ; les nuits restantes seront produites par le planificateur au fil des jours reellement vecus ; 0 acceleration"
+}

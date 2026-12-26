@@ -1,0 +1,140 @@
+{
+ "schema": "numenia.s72.nuits.premiere_nuit_commune/1",
+ "session": "S72",
+ "date": "2026-12-26T23:51:23+00:00",
+ "a_eu_lieu": true,
+ "jour": "2026-12-26",
+ "nuit": 2,
+ "constat": "PREMIERE NUIT OU LES DEUX MOTEURS ONT DORMI ENSEMBLE : cycle reel du 2026-12-26 (nuit 2) consolide (conversations : 1 tour, 1 souvenir renforce, 0 affaibli) ET hook s70_tri.apres_nuit_reelle execute (episodes LoRA : 17 renforces, 152 affaiblis journalises, 0 refuses, 169 episodes, dataset intact) — les deux moteurs ont partage le meme cycle de sommeil, en rattrapage (machine eteinte a 23:55, cycle execute au reveil 2026-12-27 00:26 locale et journalise)",
+ "cycle": {
+  "present": true,
+  "date_utc": "2026-12-26T23:26:42+00:00",
+  "date_locale": "2026-12-27T00:26:42+01:00",
+  "simule": false,
+  "journee": {
+   "n_tours": 1,
+   "n_actions": 0,
+   "n_jeux": 0,
+   "n_echecs": 0
+  },
+  "renforcer_n": 1,
+  "affaiblir_souvenirs_n": 0,
+  "acces_apres": {
+   "rang_premier_utile": 1.0,
+   "comparaisons_utiles": 1.0,
+   "rang_cible_utile": 2.7778,
+   "poids_moyen_utiles": 1.1667,
+   "rang_premier_inutile": 9.0,
+   "poids_moyen_inutiles": 0.96,
+   "latence_mediane_ms": 1.868,
+   "n_utiles": 18,
+   "n_inutiles": 4
+  }
+ },
+ "rattrapage": {
+  "n_evenements": 1,
+  "dernier": {
+   "schema": "numenia.s68.nuits.rattrapage/1",
+   "session": "S68",
+   "date": "2026-12-26T23:26:42+00:00",
+   "jour_manque": "2026-12-26",
+   "rattrape_le": "2026-12-26T23:26:39+00:00",
+   "nuit": 2,
+   "retard": true,
+   "message": "consolidation en retard : la nuit du 2026-12-26 n'avait pas ete consolidee (machine eteinte), rattrapee au reveil du 2026-12-27"
+  },
+  "retard": true,
+  "constat": "nuit 2 EUE EN RATTRAPAGE : consolidation en retard : la nuit du 2026-12-26 n'avait pas ete consolidee (machine eteinte), rattrapee au reveil du 2026-12-27 (jour manque 2026-12-26, rattrape le 2026-12-26T23:26:39+00:00)"
+ },
+ "moteur_conversations": {
+  "n_tours_journee": 1,
+  "n_renforces": 1,
+  "n_affaiblis": 0,
+  "reve": true
+ },
+ "moteur_lora": {
+  "hook": "scripts/s68_nuits.consolide_planifie -> s70_tri.apres_nuit_reelle",
+  "journal_hook": "data/lab/s70/nuits/tri_reel/journal_tri_lora.jsonl",
+  "n_entrees_journal_hook": 1,
+  "entrees_nuit2": [
+   {
+    "date": "2026-12-26T23:26:43+00:00",
+    "session": "S70",
+    "jour": "2026-12-26",
+    "nuit": 2,
+    "n_renforces": 17,
+    "n_affaiblis": 152,
+    "n_refuses": 0,
+    "n_episodes": 169,
+    "dataset_intact": true
+   }
+  ],
+  "derniere_entree": {
+   "date": "2026-12-26T23:26:43+00:00",
+   "session": "S70",
+   "jour": "2026-12-26",
+   "nuit": 2,
+   "n_renforces": 17,
+   "n_affaiblis": 152,
+   "n_refuses": 0,
+   "n_episodes": 169,
+   "dataset_intact": true
+  },
+  "n_renforces": 17,
+  "n_affaiblis": 152,
+  "n_refuses": 0,
+  "n_episodes": 169,
+  "dataset_intact_hook": true,
+  "store": {
+   "fichier": "data/lab/s70/nuits/tri_reel/episodes_lora_poids.json",
+   "n_entrees": 169,
+   "toutes_provenances_verifiees": true,
+   "toutes_au_moins_2_nuits": true,
+   "statuts_nuit2": {
+    "affaibli": 152,
+    "renforce": 17
+   },
+   "poids_min": 0.9216,
+   "poids_max": 1.16
+  },
+  "journal_oubli_lora": {
+   "fichier": "data/lab/s70/nuits/tri_reel/journal_oubli_lora.jsonl",
+   "n_lignes": 289,
+   "n_lignes_nuit2": 152,
+   "n_lignes_s70_initiales": 137,
+   "champs_ok": true
+  },
+  "journal_refus": {
+   "fichier": "data/lab/s70/nuits/tri_reel/journal_refus_lora.jsonl",
+   "existe": false,
+   "n_lignes": 0
+  },
+  "dataset": {
+   "fichier": "data/lab/s68/lora/dataset.jsonl",
+   "n_episodes": 169,
+   "sha256": "3123882e7833f6a8ffb5973ba30de07298b6ce8946377fb87488c4c93b83864f",
+   "sha256_attendu": "3123882e7833f6a8ffb5973ba30de07298b6ce8946377fb87488c4c93b83864f",
+   "intact": true
+  }
+ },
+ "hook_s69_schemas": {
+  "journal": "data/lab/s69/pont/journal_nuits.jsonl",
+  "n_entrees": 1,
+  "derniere": {
+   "date": "2026-12-26T23:26:43+00:00",
+   "session": "S69",
+   "jour": "2026-12-26",
+   "nuit": 2,
+   "evenement": "schemas structurels ajoutes par la consolidation nocturne (hypotheses faibles) dans un fichier par nuit ; l'artefact fige avant test reste intact",
+   "n_regles": 7,
+   "poids_par_forme": {
+    "simple": 1.15,
+    "ET": 0.85,
+    "XOU": 1.0154
+   },
+   "aucune_sonde_utilisee": true,
+   "fichier": "data/lab/s69/pont/nuits/schemas_structurels_nuit_2.json"
+  }
+ },
+ "ok": true
+}

@@ -1,0 +1,227 @@
+{
+ "schema": "numenia.s69.pont.schemas_structurels/1",
+ "session": "S69",
+ "date": "2026-12-26T23:26:43+00:00",
+ "contexte": "nuit_reelle",
+ "jour": "2026-12-26",
+ "nuit": 2,
+ "source": "consolidation des regles deja apprises (historique du compteur S67 + S68 + S69) — aucune sonde, aucun mot de sonde",
+ "aucune_sonde_utilisee": true,
+ "hypotheses_faibles": true,
+ "initialisees_comme_reponses": false,
+ "poids_bornes": 0.15,
+ "alpha_dirichlet": 6.0,
+ "regles_historique": [
+  {
+   "session": "S67",
+   "signature": "longueur_ge_6_XOU_finit_voyelle",
+   "compteur": 5
+  },
+  {
+   "session": "S68",
+   "signature": "commence_voyelle",
+   "compteur": 5
+  },
+  {
+   "session": "S68",
+   "signature": "paire_XOU_finit_voyelle",
+   "compteur": 4
+  },
+  {
+   "session": "S68",
+   "signature": "voyelles_ge_3",
+   "compteur": 18
+  },
+  {
+   "session": "S69",
+   "signature": "finit_voyelle_ET_lettre_doublee",
+   "compteur": 2
+  },
+  {
+   "session": "S69",
+   "signature": "paire_ET_lettre_doublee",
+   "compteur": 1
+  },
+  {
+   "session": "S69",
+   "signature": "paire_XOU_longueur_ge_6",
+   "compteur": 5
+  }
+ ],
+ "n_regles": 7,
+ "compte_par_forme": {
+  "simple": 2,
+  "ET": 2,
+  "XOU": 3
+ },
+ "proportion_observee": {
+  "simple": 0.2857,
+  "ET": 0.2857,
+  "XOU": 0.4286
+ },
+ "base_uniforme_36_hypotheses": {
+  "simple": 0.166667,
+  "ET": 0.416667,
+  "XOU": 0.416667
+ },
+ "posterior_faible": {
+  "simple": 0.230769,
+  "ET": 0.346154,
+  "XOU": 0.423077
+ },
+ "poids_par_forme": {
+  "simple": 1.15,
+  "ET": 0.85,
+  "XOU": 1.0154
+ },
+ "compteur_moyen_par_forme": {
+  "simple": {
+   "n": 2,
+   "compteur_moyen": 11.5,
+   "compteurs": [
+    5,
+    18
+   ]
+  },
+  "ET": {
+   "n": 2,
+   "compteur_moyen": 1.5,
+   "compteurs": [
+    2,
+    1
+   ]
+  },
+  "XOU": {
+   "n": 3,
+   "compteur_moyen": 4.6667,
+   "compteurs": [
+    5,
+    4,
+    5
+   ]
+  }
+ },
+ "poids_par_signature": {
+  "paire": 1.15,
+  "longueur_ge_6": 1.15,
+  "commence_voyelle": 1.15,
+  "finit_voyelle": 1.15,
+  "lettre_doublee": 1.15,
+  "voyelles_ge_3": 1.15,
+  "paire_ET_longueur_ge_6": 0.85,
+  "paire_XOU_longueur_ge_6": 1.0154,
+  "paire_ET_commence_voyelle": 0.85,
+  "paire_XOU_commence_voyelle": 1.0154,
+  "paire_ET_finit_voyelle": 0.85,
+  "paire_XOU_finit_voyelle": 1.0154,
+  "paire_ET_lettre_doublee": 0.85,
+  "paire_XOU_lettre_doublee": 1.0154,
+  "paire_ET_voyelles_ge_3": 0.85,
+  "paire_XOU_voyelles_ge_3": 1.0154,
+  "longueur_ge_6_ET_commence_voyelle": 0.85,
+  "longueur_ge_6_XOU_commence_voyelle": 1.0154,
+  "longueur_ge_6_ET_finit_voyelle": 0.85,
+  "longueur_ge_6_XOU_finit_voyelle": 1.0154,
+  "longueur_ge_6_ET_lettre_doublee": 0.85,
+  "longueur_ge_6_XOU_lettre_doublee": 1.0154,
+  "longueur_ge_6_ET_voyelles_ge_3": 0.85,
+  "longueur_ge_6_XOU_voyelles_ge_3": 1.0154,
+  "commence_voyelle_ET_finit_voyelle": 0.85,
+  "commence_voyelle_XOU_finit_voyelle": 1.0154,
+  "commence_voyelle_ET_lettre_doublee": 0.85,
+  "commence_voyelle_XOU_lettre_doublee": 1.0154,
+  "commence_voyelle_ET_voyelles_ge_3": 0.85,
+  "commence_voyelle_XOU_voyelles_ge_3": 1.0154,
+  "finit_voyelle_ET_lettre_doublee": 0.85,
+  "finit_voyelle_XOU_lettre_doublee": 1.0154,
+  "finit_voyelle_ET_voyelles_ge_3": 0.85,
+  "finit_voyelle_XOU_voyelles_ge_3": 1.0154,
+  "lettre_doublee_ET_voyelles_ge_3": 0.85,
+  "lettre_doublee_XOU_voyelles_ge_3": 1.0154
+ },
+ "schemas": [
+  {
+   "id": "SCH-01",
+   "type": "forme_de_regle",
+   "statut": "HYPOTHESE_FAIBLE",
+   "enonce": "les regles apprises recemment se repartissent par forme (simple / ET / XOU) ; ce schema donne un poids FAIBLE a chaque forme, jamais une reponse",
+   "compte_par_forme": {
+    "simple": 2,
+    "ET": 2,
+    "XOU": 3
+   },
+   "proportion_observee": {
+    "simple": 0.2857,
+    "ET": 0.2857,
+    "XOU": 0.4286
+   },
+   "base_uniforme": {
+    "simple": 0.166667,
+    "ET": 0.416667,
+    "XOU": 0.416667
+   },
+   "poids_par_forme": {
+    "simple": 1.15,
+    "ET": 0.85,
+    "XOU": 1.0154
+   },
+   "support": 7,
+   "poids_borne": 0.15,
+   "jamais_reponse": true,
+   "initialise_comme_reponse": false
+  },
+  {
+   "id": "SCH-02",
+   "type": "connecteurs",
+   "statut": "HYPOTHESE_FAIBLE",
+   "enonce": "regularite de forme : part des regles composites (connecteurs XOU/ET) et des regles simples parmi les regles deja apprises",
+   "part_composites": 0.7143,
+   "part_xou": 0.4286,
+   "part_et": 0.2857,
+   "jamais_reponse": true,
+   "initialise_comme_reponse": false
+  },
+  {
+   "id": "SCH-03",
+   "type": "facilite_de_forme",
+   "statut": "HYPOTHESE_FAIBLE",
+   "enonce": "observation de forme : compteur moyen par forme sur les regles deja maitrisees (petit echantillon, sert de description, pas de reponse)",
+   "compteur_moyen_par_forme": {
+    "simple": {
+     "n": 2,
+     "compteur_moyen": 11.5,
+     "compteurs": [
+      5,
+      18
+     ]
+    },
+    "ET": {
+     "n": 2,
+     "compteur_moyen": 1.5,
+     "compteurs": [
+      2,
+      1
+     ]
+    },
+    "XOU": {
+     "n": 3,
+     "compteur_moyen": 4.6667,
+     "compteurs": [
+      5,
+      4,
+      5
+     ]
+    }
+   },
+   "jamais_reponse": true,
+   "initialise_comme_reponse": false
+  }
+ ],
+ "patterns_contenu_adjacents": {
+  "source": "data/lab/s67/consolidation (patterns de contenu, inchanges)",
+  "n_souvenirs": 22,
+  "n_regles_experience": 6,
+  "n_hypotheses": 6,
+  "note": "la consolidation continue d'extraire des patterns de contenu (souvenirs, regles de dialogue, hypotheses) ; S69 AJOUTE a cote les schemas structurels de forme"
+ }
+}
