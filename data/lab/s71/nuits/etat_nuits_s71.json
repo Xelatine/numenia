@@ -1,0 +1,61 @@
+{
+ "schema": "numenia.s71.nuits.etat/1",
+ "session": "S71",
+ "date": "2026-12-26T20:01:18+00:00",
+ "maintenant_local": "2026-12-26T21:01:18+01:00",
+ "planificateur": {
+  "tache": "NumeniaConsolidation_S68",
+  "heure_locale": "23:55",
+  "installe_le": "2026-12-25T19:21:35+00:00",
+  "tache_presente_xml": true,
+  "commande_xml": "\"G:\\mycelia\\.venv\\Scripts\\python.exe\"",
+  "arguments_xml": "\"G:\\mycelia\\scripts\\numenia.py\" consolide --planifie"
+ },
+ "cycles_total": 1,
+ "cycles_reels": 1,
+ "cycles_simules": 0,
+ "nuits_reelles_jours": [
+  "2026-12-25"
+ ],
+ "n_nuits_reelles_couvertes": 1,
+ "n_nuits_reelles_restantes": 13,
+ "dernier_jour_consolide": "2026-12-25",
+ "nuit_2026_12_26_23_55": {
+  "jour_attendu": "2026-12-26",
+  "date_attendue": "2026-12-26T23:55:00+01:00",
+  "a_eu_lieu": false,
+  "en_attente": true,
+  "pas_encore_echue": true,
+  "retard_horaire_sans_cycle": false,
+  "prochaine_nuit_reelle_attendue": "2026-12-26T23:55:00+01:00",
+  "constat": "EN ATTENTE — la nuit du 2026-12-26 23:55 n'a PAS encore eu lieu (maintenant local 2026-12-26T21:01:18+01:00 < 2026-12-26T23:55:00+01:00) : 0 simulation, 0 acceleration ; nuits reelles = 1/14, prochaine attendue 2026-12-26T23:55:00+01:00"
+ },
+ "premiere_nuit_commune": {
+  "a_eu_lieu": false,
+  "en_attente": true,
+  "date_attendue": "2026-12-26T23:55:00+01:00",
+  "constat": "EN ATTENTE — la nuit du 2026-12-26 23:55 n'a pas encore eu lieu ; aucune nuit n'est simulee ni comptee en plus",
+  "ce_qui_sera_publie": "courbe reelle de la nuit 2 + ecart rejeu/reel + journal du hook s70_tri (premiere nuit ou les deux moteurs dorment ensemble)",
+  "n_entrees_hook_journal": 0,
+  "journal_hook": "data/lab/s70/nuits/tri_reel/journal_tri_lora.jsonl",
+  "entrees_hook": []
+ },
+ "ce_soir_2355": {
+  "quand": "2026-12-26T23:55:00+01:00",
+  "journee_deja_consolidee": false,
+  "fera_un_nouveau_cycle": true,
+  "note": "la journee 2026-12-26 n'est pas encore consolidee : le cycle de 23:55 la consolidera (nuit 2, deux moteurs ensemble)"
+ },
+ "rattrapage": {
+  "n_evenements_rattrapage_reels": 0,
+  "rattrapage_publie": false,
+  "constat": "aucune machine eteinte, aucune journee manquee : aucun rattrapage « consolidation en retard » a publier"
+ },
+ "tri_lora_dans_nuit_reelle": {
+  "n_nuits_reelles_avec_tri_lora": 0,
+  "n_entrees_store_tri_reel": 169,
+  "journal_hook": "data/lab/s70/nuits/tri_reel/journal_tri_lora.jsonl",
+  "constat": "aucune nuit reelle n'a encore trie d'episodes LoRA : le tri reel S70 a ete execute hors nouveau cycle sur la journee deja consolidee (2026-12-25) ; la nuit 2 (2026-12-26T23:55:00+01:00) sera la premiere nuit ou les deux moteurs dormiront ensemble (hook arme, verifie)"
+ },
+ "honnetete": "aucune nuit n'est simulee : seuls les cycles simule=False du magasin reel sont comptes ; les nuits restantes seront produites par le planificateur au fil des jours reellement vecus ; 0 acceleration"
+}
