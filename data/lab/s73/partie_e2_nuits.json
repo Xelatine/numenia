@@ -1,0 +1,195 @@
+{
+ "schema": "numenia.s73.partie/1",
+ "session": "S73",
+ "partie": "E2",
+ "titre": "Nuits : nuit réelle suivante si survenue, écart contre le nouvel intervalle B1, tri LoRA via hook, 2/14, 0 simulation",
+ "date": "2026-12-27T13:11:31+00:00",
+ "methode_independante": "Recomptage des cycles réels, comparaison de chaque nuit au nouvel intervalle B1 (calibré sur nuit 1), contrôle du hook tri LoRA et du store d'épisodes, preuve d'absence de simulation.",
+ "ok": true,
+ "n_controles": 4,
+ "n_pass": 4,
+ "n_echec": 0,
+ "n_dette": 0,
+ "echecs": [],
+ "dettes": [],
+ "controles": [
+  {
+   "id": "E2-nuits-recomptees-nuit-suivante",
+   "libelle": "E2 — nuits réelles recomptées : 2/14 couvertes (jours ['2026-12-25', '2026-12-26']), 12 restantes, 0 simulation ; nuit suivante attendue le 2026-12-27T23:55:00+01:00 (jour 2026-12-27) : survenue=False ; si une nuit réelle supplémentaire existe elle est incluse, sinon la nuit 3 n'est pas comptée à tort ; 0 simulation",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Relecture des cycles réels du magasin S67 (simule=False seulement), de l'horloge locale, des points de la courbe S73 et de l'état de la nuit suivante ; comparaison du compteur X/14 et de l'absence de cycle pour le jour suivant.",
+   "preuve": {
+    "cycles_reels": 2,
+    "jours": [
+     "2026-12-25",
+     "2026-12-26"
+    ],
+    "n_nuits_reelles_couvertes": 2,
+    "n_nuits_reelles_restantes": 12,
+    "maintenant_local": "2026-12-27T14:11:10+01:00",
+    "nuit_suivante": {
+     "jour_attendu": "2026-12-27",
+     "date_attendue_locale": "2026-12-27T23:55:00+01:00",
+     "survenue": false,
+     "en_attente": true,
+     "cycle_present": false,
+     "constat": "aucune nouvelle nuit depuis S72 : la nuit suivante attendue le 2026-12-27T23:55:00+01:00 n'est pas encore survenue (horloge locale 2026-12-27T14:11:10+01:00) ; 2/14 nuits reelles couvertes, 12 restantes ; 0 simulation"
+    },
+    "simulation_effectuee_s73": false,
+    "n_simulations_s73": 0
+   },
+   "proposition": null
+  },
+  {
+   "id": "E2-ecart-vs-intervalle-B1",
+   "libelle": "E2 — chaque nuit réelle couverte publie son écart rejeu/réel contre le NOUVEL intervalle B1 (et non plus l'égalité) : nuit 1 écart 0 DANS [0,0] ; nuit 2 écart (-0.1533 utiles / +0.0384 inutiles / rangs 0) DANS utiles [-0.16, 0], inutiles [0, +0.0384], rangs [0,0] ; 0 incident ; un écart hors intervalle serait publié en tête",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Comparaison des points réels S73 aux points de rejeu S67 scellés et aux intervalles publiés B1 (intervalle_rejeu.json, sha256 contrôlé) ; vérification des verdicts DANS_INTERVALLE et de l'absence d'incident.",
+   "preuve": {
+    "points": [
+     {
+      "nuit": 1,
+      "jour": "2026-12-25",
+      "ecart": {
+       "rang_premier_utile": 0.0,
+       "poids_moyen_utiles": 0.0,
+       "poids_moyen_inutiles": 0.0,
+       "rang_premier_inutile": 0.0,
+       "rang_cible_utile": 0.0
+      },
+      "intervalle_B1": {
+       "rang_premier_utile": [
+        0.0,
+        0.0
+       ],
+       "poids_moyen_utiles": [
+        0.0,
+        0.0
+       ],
+       "poids_moyen_inutiles": [
+        0.0,
+        0.0
+       ],
+       "rang_premier_inutile": [
+        0.0,
+        0.0
+       ],
+       "rang_cible_utile": [
+        0.0,
+        0.0
+       ]
+      },
+      "verdict": "DANS_INTERVALLE",
+      "source_intervalle": "data/lab/s73/rejeu/intervalle_rejeu.json"
+     },
+     {
+      "nuit": 2,
+      "jour": "2026-12-26",
+      "ecart": {
+       "rang_premier_utile": 0.0,
+       "poids_moyen_utiles": -0.1533,
+       "poids_moyen_inutiles": 0.0384,
+       "rang_premier_inutile": 0.0,
+       "rang_cible_utile": 0.0
+      },
+      "intervalle_B1": {
+       "rang_premier_utile": [
+        0.0,
+        0.0
+       ],
+       "poids_moyen_utiles": [
+        -0.16,
+        0.0
+       ],
+       "poids_moyen_inutiles": [
+        0.0,
+        0.0384
+       ],
+       "rang_premier_inutile": [
+        0.0,
+        0.0
+       ],
+       "rang_cible_utile": [
+        0.0,
+        0.0
+       ]
+      },
+      "verdict": "DANS_INTERVALLE",
+      "source_intervalle": "data/lab/s73/rejeu/intervalle_rejeu.json"
+     }
+    ],
+    "incident": false,
+    "incidents_en_tete": [],
+    "intervalle_source": "data/lab/s73/rejeu/intervalle_rejeu.json",
+    "intervalle_source_sha256": "cf51b9db70aad2c177f06ae227578416f5da65776ea581503975fb6e182cc0d1"
+   },
+   "proposition": null
+  },
+  {
+   "id": "E2-tri-lora-via-hook",
+   "libelle": "E2 — tri LoRA de la dernière nuit réelle via le hook (journal_tri_lora.jsonl : 1 entrée nuit 2, 17 renforcés, 152 affaiblis, 0 refusés, 169 épisodes, dataset intact) ; store 169 épisodes tous à provenance vérifiée et >= 2 nuits ; dataset sha 3123882e... intact ; si une nouvelle nuit réelle était survenue, une entrée de hook pour ce jour serait exigée",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Lecture du journal du hook, du store d'épisodes et du dataset (sha256) ; comparaison au nombre d'entrées de la courbe ; contrôle de l'entrée pour la nuit suivante si elle est survenue.",
+   "preuve": {
+    "tri_lora_via_hook": {
+     "journal": "data/lab/s70/nuits/tri_reel/journal_tri_lora.jsonl",
+     "n_entrees": 1,
+     "nuits_avec_tri_lora": [
+      2
+     ],
+     "derniere_entree": {
+      "date": "2026-12-26T23:26:43+00:00",
+      "session": "S70",
+      "jour": "2026-12-26",
+      "nuit": 2,
+      "n_renforces": 17,
+      "n_affaiblis": 152,
+      "n_refuses": 0,
+      "n_episodes": 169,
+      "dataset_intact": true
+     },
+     "n_entrees_pour_nuit_suivante": 0,
+     "store_n": 169,
+     "store_tous_au_moins_2_nuits": true,
+     "dataset_sha256": "3123882e7833f6a8ffb5973ba30de07298b6ce8946377fb87488c4c93b83864f",
+     "dataset_intact": true,
+     "provenances_verifiees": true
+    },
+    "journal_hook_n": 1,
+    "entree_nuit2": {
+     "date": "2026-12-26T23:26:43+00:00",
+     "session": "S70",
+     "jour": "2026-12-26",
+     "nuit": 2,
+     "n_renforces": 17,
+     "n_affaiblis": 152,
+     "n_refuses": 0,
+     "n_episodes": 169,
+     "dataset_intact": true
+    },
+    "store_n": 169,
+    "dataset_sha256": "3123882e7833f6a8ffb5973ba30de07298b6ce8946377fb87488c4c93b83864f"
+   },
+   "proposition": null
+  },
+  {
+   "id": "E2-zero-simulation",
+   "libelle": "E2 — 0 simulation : aucun cycle simulé dans le magasin réel, aucune nuit inventée ou accélérée, aucun artefact de simulation S73 ; seuls les cycles réels (simule=False) sont comptés",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Comptage des cycles simule=True, relecture de l'état S73 et inventaire du dossier nuits S73.",
+   "preuve": {
+    "cycles_simules": 0,
+    "simulation_effectuee_s73": false,
+    "n_simulations_s73": 0
+   },
+   "proposition": null
+  }
+ ],
+ "notes": [
+  "Les vraies nuits ne se simulent pas : la nuit 3 attendue le 2026-12-27 23:55 locale n'est pas encore survenue et n'est pas comptée ; un écart hors intervalle serait publié en tête."
+ ]
+}

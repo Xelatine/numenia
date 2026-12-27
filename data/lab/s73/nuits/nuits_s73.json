@@ -1,0 +1,211 @@
+{
+ "schema": "numenia.s73.nuits/1",
+ "session": "S73",
+ "date": "2026-12-27T13:11:10+00:00",
+ "maintenant_local": "2026-12-27T14:11:10+01:00",
+ "maintenant_utc": "2026-12-27T14:11:10+0100",
+ "n_nuits_prevues": 14,
+ "cycles_reels": 2,
+ "cycles_simules": 0,
+ "nuits_reelles_jours": [
+  "2026-12-25",
+  "2026-12-26"
+ ],
+ "n_nuits_reelles_couvertes": 2,
+ "n_nuits_reelles_restantes": 12,
+ "compteur_nuits_affiche": "2/14",
+ "dernier_jour_consolide": "2026-12-26",
+ "nuit_suivante": {
+  "jour_attendu": "2026-12-27",
+  "date_attendue_locale": "2026-12-27T23:55:00+01:00",
+  "survenue": false,
+  "en_attente": true,
+  "cycle_present": false,
+  "constat": "aucune nouvelle nuit depuis S72 : la nuit suivante attendue le 2026-12-27T23:55:00+01:00 n'est pas encore survenue (horloge locale 2026-12-27T14:11:10+01:00) ; 2/14 nuits reelles couvertes, 12 restantes ; 0 simulation"
+ },
+ "points": [
+  {
+   "nuit": 1,
+   "jour": "2026-12-25",
+   "date_cycle": "2026-12-25T17:13:13+00:00",
+   "simule": false,
+   "reel": {
+    "rang_premier_utile": 1.0,
+    "poids_moyen_utiles": 1.16,
+    "poids_moyen_inutiles": 0.96,
+    "rang_premier_inutile": 9.0,
+    "rang_cible_utile": 2.7778
+   },
+   "rejeu": {
+    "rang_premier_utile": 1.0,
+    "poids_moyen_utiles": 1.16,
+    "poids_moyen_inutiles": 0.96,
+    "rang_premier_inutile": 9.0,
+    "rang_cible_utile": 2.7778
+   },
+   "ecart_reel_moins_rejeu": {
+    "rang_premier_utile": 0.0,
+    "poids_moyen_utiles": 0.0,
+    "poids_moyen_inutiles": 0.0,
+    "rang_premier_inutile": 0.0,
+    "rang_cible_utile": 0.0
+   },
+   "intervalle_attendu_B1": {
+    "rang_premier_utile": [
+     0.0,
+     0.0
+    ],
+    "poids_moyen_utiles": [
+     0.0,
+     0.0
+    ],
+    "poids_moyen_inutiles": [
+     0.0,
+     0.0
+    ],
+    "rang_premier_inutile": [
+     0.0,
+     0.0
+    ],
+    "rang_cible_utile": [
+     0.0,
+     0.0
+    ]
+   },
+   "demi_largeurs": {
+    "rang_premier_utile": 0.0,
+    "poids_moyen_utiles": 0.0,
+    "poids_moyen_inutiles": 0.0,
+    "rang_premier_inutile": 0.0,
+    "rang_cible_utile": 0.0
+   },
+   "source_intervalle": "data/lab/s73/rejeu/intervalle_rejeu.json",
+   "methode_intervalle": "nuit 1 = journee du rejeu (2026-12-25) : egalite attendue par construction",
+   "par_champ_dans_intervalle": {
+    "rang_premier_utile": true,
+    "poids_moyen_utiles": true,
+    "poids_moyen_inutiles": true,
+    "rang_premier_inutile": true,
+    "rang_cible_utile": true
+   },
+   "dans_intervalle": true,
+   "verdict": "DANS_INTERVALLE"
+  },
+  {
+   "nuit": 2,
+   "jour": "2026-12-26",
+   "date_cycle": "2026-12-26T23:26:42+00:00",
+   "simule": false,
+   "reel": {
+    "rang_premier_utile": 1.0,
+    "poids_moyen_utiles": 1.1667,
+    "poids_moyen_inutiles": 0.96,
+    "rang_premier_inutile": 9.0,
+    "rang_cible_utile": 2.7778
+   },
+   "rejeu": {
+    "rang_premier_utile": 1.0,
+    "poids_moyen_utiles": 1.32,
+    "poids_moyen_inutiles": 0.9216,
+    "rang_premier_inutile": 9.0,
+    "rang_cible_utile": 2.7778
+   },
+   "ecart_reel_moins_rejeu": {
+    "rang_premier_utile": 0.0,
+    "poids_moyen_utiles": -0.1533,
+    "poids_moyen_inutiles": 0.0384,
+    "rang_premier_inutile": 0.0,
+    "rang_cible_utile": 0.0
+   },
+   "intervalle_attendu_B1": {
+    "rang_premier_utile": [
+     0.0,
+     0.0
+    ],
+    "poids_moyen_utiles": [
+     -0.16,
+     0.0
+    ],
+    "poids_moyen_inutiles": [
+     0.0,
+     0.0384
+    ],
+    "rang_premier_inutile": [
+     0.0,
+     0.0
+    ],
+    "rang_cible_utile": [
+     0.0,
+     0.0
+    ]
+   },
+   "demi_largeurs": {
+    "rang_premier_utile": 0.0,
+    "poids_moyen_utiles": 0.16,
+    "poids_moyen_inutiles": 0.0384,
+    "rang_premier_inutile": 0.0,
+    "rang_cible_utile": 0.0
+   },
+   "source_intervalle": "data/lab/s73/rejeu/intervalle_rejeu.json",
+   "methode_intervalle": "enveloppe des jours legitimes extremes (jour vide, utiles reutilises +0.16, utiles valides +0.12, synthetiques affaiblis *0.96) appliques a l'etat reel avant la nuit, compares au point de rejeu de la meme nuit",
+   "par_champ_dans_intervalle": {
+    "rang_premier_utile": true,
+    "poids_moyen_utiles": true,
+    "poids_moyen_inutiles": true,
+    "rang_premier_inutile": true,
+    "rang_cible_utile": true
+   },
+   "dans_intervalle": true,
+   "verdict": "DANS_INTERVALLE"
+  }
+ ],
+ "n_point_evalues": 2,
+ "tous_dans_intervalle_B1": true,
+ "incident": false,
+ "incidents_en_tete": [],
+ "intervalle_source": "data/lab/s73/rejeu/intervalle_rejeu.json",
+ "intervalle_source_sha256": "cf51b9db70aad2c177f06ae227578416f5da65776ea581503975fb6e182cc0d1",
+ "ecart_nuit1_nul_dans_intervalle": true,
+ "ecart_nuit2_dans_intervalle": true,
+ "tri_lora_via_hook": {
+  "journal": "data/lab/s70/nuits/tri_reel/journal_tri_lora.jsonl",
+  "n_entrees": 1,
+  "nuits_avec_tri_lora": [
+   2
+  ],
+  "derniere_entree": {
+   "date": "2026-12-26T23:26:43+00:00",
+   "session": "S70",
+   "jour": "2026-12-26",
+   "nuit": 2,
+   "n_renforces": 17,
+   "n_affaiblis": 152,
+   "n_refuses": 0,
+   "n_episodes": 169,
+   "dataset_intact": true
+  },
+  "n_entrees_pour_nuit_suivante": 0,
+  "store_n": 169,
+  "store_tous_au_moins_2_nuits": true,
+  "dataset_sha256": "3123882e7833f6a8ffb5973ba30de07298b6ce8946377fb87488c4c93b83864f",
+  "dataset_intact": true,
+  "provenances_verifiees": true
+ },
+ "rattrapages": {
+  "n": 1,
+  "dernier": {
+   "schema": "numenia.s68.nuits.rattrapage/1",
+   "session": "S68",
+   "date": "2026-12-26T23:26:42+00:00",
+   "jour_manque": "2026-12-26",
+   "rattrape_le": "2026-12-26T23:26:39+00:00",
+   "nuit": 2,
+   "retard": true,
+   "message": "consolidation en retard : la nuit du 2026-12-26 n'avait pas ete consolidee (machine eteinte), rattrapee au reveil du 2026-12-27"
+  }
+ },
+ "simulation_effectuee_s73": false,
+ "n_simulations_s73": 0,
+ "honnetete": "aucune nuit n'est simulee ni inventee : seuls les cycles simule=False du magasin reel sont comptes ; la nuit suivante n'est comptee que si un cycle reel existe ; l'ecart rejeu/reel est publie chaque nuit avec son intervalle B1 : DANS = normal, HORS = incident publie en tete",
+ "ok": true
+}

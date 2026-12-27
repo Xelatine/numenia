@@ -1,0 +1,86 @@
+{
+ "schema": "numenia.s73.rapport/1",
+ "session": "S73",
+ "date": "2026-12-27T13:36:58+00:00",
+ "fichier": "data/lab/s73/rapport.md",
+ "sha256": "449bb1804bfa94c9ad54c120b726016470ecb7d95e89b70019545645d34ad094",
+ "sections": [
+  "## 1. En tête : le destin du delta −9 — re-testé et confirmé ; le test 3 et son delta +2 meurent (épitaphe)",
+  "## 2. La règle d'archivage et son contre-test — rejouable par construction",
+  "## 3. La cause isolée de l'écart nuit 2 et l'intervalle validé sur la nuit 1",
+  "## 4. Le sort des 2 fichiers divergents — 2 contrats, 0 restauration",
+  "## 5. Le contrat R2 — publié maintenant, NON testé en S73, test en S74",
+  "## 6. Dettes, nuits, intégrité"
+ ],
+ "phrase_finale": "Rejouable par construction — un résultat qui ne s'archive pas n'existe pas, une marge qui n'est pas publiée n'est pas une marge",
+ "derniere_ligne_est_phrase_exacte": true,
+ "delta_moins9": {
+  "verdict": "DELTA_-9_RE_TESTE_CONFIRME_REJOUABLE",
+  "resultat": {
+   "statut": "VALIDE",
+   "delta_sans_minus_avec": -9,
+   "compteur_avec": 11,
+   "compteur_sans": 2,
+   "maitrise_avec": true,
+   "maitrise_sans": true,
+   "peut_produire_delta": true,
+   "rejouable_depuis_archive": true
+  },
+  "archive_sha256": "ec2d533dbc9ad28e7f26ee7854565e3fd498bf5f8826b3b51e263bdaa3c5072a"
+ },
+ "test3": {
+  "reconstituable": false,
+  "statut": "NUL_A_LA_CREATION",
+  "delta_initial": 2,
+  "statut_delta": "MORT",
+  "epitaphe": "un résultat non rejouable n'est pas un résultat"
+ },
+ "regle_archivage_sha256": "bbdb624bfd98ca955f3ff5605c7f7624e46d4dc81b3c196dc5c6aa92a2e05841",
+ "rejeu": {
+  "cause_isolee": "journee_rejouee_fixe",
+  "calibration_validee_sur_nuit1": true,
+  "incident": false
+ },
+ "divergence": {
+  "total_sceaux_scannes": 96,
+  "divergences_expliquees_par_contrat": 2,
+  "divergences_non_expliquees": 0,
+  "restauration_requise": false
+ },
+ "r2": {
+  "sha256": "4a61f93cb8c1281ffd921d0064105b633c010b603c3a189a09ca71fc5eaafcb8",
+  "teste_en_s73": false,
+  "session_test_prevue": "S74"
+ },
+ "dettes": {
+  "compte": {
+   "REPAREE": 4,
+   "PARTIELLE": 0,
+   "PERMANENTE": 0,
+   "PERMANENTE-CONDITIONNELLE": 1
+  },
+  "compteur_episodes": {
+   "volume_actuel": 169,
+   "seuil_volume": 242,
+   "affiche": "169/242",
+   "date_prevue": "2027-01-01T19:29:37+00:00",
+   "jours_restants": 5.26
+  }
+ },
+ "nuits": {
+  "compteur": "2/14",
+  "simulation": false,
+  "incident": false
+ },
+ "integrite": {
+  "contraintes_ok": true,
+  "contraintes_pass": 12,
+  "contraintes_echec": 0
+ },
+ "tpm": {
+  "scellements_fichier": "data/lab/s73/scellement/scellements_tpm.json",
+  "preuves_fichier": "data/lab/s73/scellement/preuves_tpm.json",
+  "artefacts_scelles": 35,
+  "note": "scellement TPM des artefacts S73 apres ecriture du rapport ; preuves de verification dans preuves_tpm.json"
+ }
+}

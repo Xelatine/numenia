@@ -1,0 +1,570 @@
+{
+ "schema": "numenia.s73.partie/1",
+ "session": "S73",
+ "partie": "E1",
+ "titre": "Dettes : la PERMANENTE-CONDITIONNELLE LoRA 3 (169/242) et les REPAREE qui tiennent",
+ "date": "2026-12-27T13:11:31+00:00",
+ "methode_independante": "Compteur d'épisodes 169/242 réaffiché, deux seuls accélérateurs légitimes (nuits réelles + conversations, jamais fabrication d'épisodes), vérification directe des dettes REPAREE (E1-07, A1-12 TPM, nuit, compteur, S69) et cohérence du compte.",
+ "ok": true,
+ "n_controles": 3,
+ "n_pass": 3,
+ "n_echec": 0,
+ "n_dette": 0,
+ "echecs": [],
+ "dettes": {
+  "schema": "numenia.s73.dettes/1",
+  "session": "S73",
+  "date": "2026-12-27T13:11:10+00:00",
+  "source_dettes": "data/lab/s72/dettes.json (4 REPAREE + 1 PERMANENTE-CONDITIONNELLE) ; S73 : statuts maintenus, compteur d'episodes 169/242 reaffiché, deux seuls accelerateurs legitimes (nuits reelles + conversations), jamais la fabrication d'episodes",
+  "statuts_admis": [
+   "REPAREE",
+   "PARTIELLE",
+   "PERMANENTE",
+   "PERMANENTE-CONDITIONNELLE"
+  ],
+  "dettes_s70_reprises": [
+   {
+    "id": "S69-K5-NameError",
+    "statut": "REPAREE",
+    "reference": "scripts/s69_constraintes.py + data/lab/s69/contraintes.json + data/lab/s69/scellement/scellements_tpm.json",
+    "traitement": "verifiee encore en S73 : S69 contraintes 12/12 PASS (K5 PASS), 19 sceaux TPM S69 valides en lecture seule et inchanges",
+    "verification_s73": {
+     "tient_toujours": true,
+     "s69_contraintes_n_pass": 12,
+     "s69_contraintes_n_echec": 0,
+     "k5_statut": "PASS",
+     "correction_S_rel_presente": true,
+     "preuve": "data/lab/s69/contraintes.json"
+    },
+    "manque": null,
+    "critere_deblocage": null
+   },
+   {
+    "id": "S69-B4-hook-successeur",
+    "statut": "REPAREE",
+    "reference": "scripts/s68_nuits.py + scripts/s69_nuits.py + data/lab/s70/verifs_s69.json",
+    "traitement": "verifiee encore en S73 : le hook de consolidation appelle s70_tri.apres_nuit_reelle et le verificateur S69 accepte ce successeur ; la nuit 2 reelle a execute ce hook (journal_tri_lora 1 entree)",
+    "verification_s73": {
+     "tient_toujours": true,
+     "hook_s68_nuits_vers_s70_tri": true,
+     "verificateur_s69_accepte_s70_tri": true
+    },
+    "manque": null,
+    "critere_deblocage": null
+   },
+   {
+    "id": "S70-compteur-stagnation-mecanisme",
+    "statut": "REPAREE",
+    "reference": "data/lab/s71/pont/decision.json + data/lab/s72/pont/decision.json + data/lab/s73/partie_d_r2.json",
+    "traitement": "REPAREE en S71 (mecanisme des priors mort, cause dominante = elimination par les exemples). Suivi S72 : R1 morte non productive, stagnation re-publiee, R2 nommee non testee. Suivi S73 : decision S72 inchangee, R2 sous contrat publiee (NON testee en S73, test S74), baseline 5 intacte, aucune mesure officielle S73, aucune 4e relance",
+    "manque": null,
+    "critere_deblocage": null,
+    "contre_test": {
+     "ok": true,
+     "decision_s72": "R1_DECLARE_MORT_NON_PRODUCTIF",
+     "r1_mort": true,
+     "stagnation_publiee": true,
+     "baisse_publiee": false,
+     "baseline_s67": 5,
+     "r2_s73": "sous contrat, non testee en S73, test S74"
+    },
+    "verification_s73": {
+     "tient": true
+    }
+   },
+   {
+    "id": "S70-nuit-deux-moteurs-pas-encore-eue",
+    "statut": "REPAREE",
+    "reference": "data/lab/s72/nuits/premiere_nuit_commune.json + data/lab/s73/nuits/nuits_s73.json + data/lab/s70/nuits/tri_reel/journal_tri_lora.jsonl",
+    "traitement": "REPAREE en S72 (nuit 2 reelle en rattrapage, hook tri LoRA execute, premiere nuit commune publiee) ; verifiee encore en S73 : 2 cycles reels (2026-12-25, 2026-12-26), hook 1 entree (17 renforces, 152 affaiblis, 0 refuses, 169 episodes, dataset intact), store 169 episodes tous verifies et a 2 nuits, rattrapage publie",
+    "manque": null,
+    "critere_deblocage": null,
+    "verification_s73": {
+     "tient": true,
+     "cycles_reels": [
+      "2026-12-25",
+      "2026-12-26"
+     ],
+     "hook_entrees": 1,
+     "rattrapages": 1,
+     "store_n": 169
+    }
+   },
+   {
+    "id": "S70-cycle3-non-du",
+    "statut": "PERMANENTE-CONDITIONNELLE",
+    "reference": "data/lab/s73/dettes.json + data/lab/s72/lora/audit_cycle3_s72.json + data/lab/s67/lora/registre_cycles.json",
+    "raison_origine_s70": "le cycle LoRA 3 n'est pas du : frequence lente (prochain cycle promu autorise le 2027-01-01T19:29:37+00:00, dans 6.85 jours) et volume 169 < seuil 242 (2 x moyenne 121.0) donc anticipation non justifiee",
+    "critere_s71": null,
+    "constat_s73": "critere NON ATTEINT au 2026-12-27T13:11:10+00:00 : date 2027-01-01T19:29:37+00:00 future (dans 5.26 jours) ET volume 169/242 < seuil 242 (2 x moyenne 121.0) ; aucun entrainement execute, aucun episode fabrique ; dataset 169 episodes intact (sha256 conforme) ; 0 simulation",
+    "traitement": "statut maintenu, critere reaffiché exactement ; le compteur d'episodes 169/242 est reaffiche ; DEUX SEULS accelerateurs legitimes : le vecu — nuits reelles + conversations — JAMAIS la fabrication d'episodes ; aucun entrainement force ; a l'echeance, lancer le cycle 3 avec les conditions de promotion figees, sinon ROLLBACK publie",
+    "manque": "le cycle LoRA 3 n'est pas encore execute (pas encore du : date future et volume 169 < 242)",
+    "critere_deblocage": "DATE : 2027-01-01T19:29:37+00:00 (7 jours apres le cycle 2 promu) OU VOLUME : au moins 242 episodes valides (2 x moyenne 121.0) — au premier des deux ; ACTION OPERATEUR : aucun entrainement force avant l'echeance ; a l'echeance, lancer le cycle 3 avec les conditions de promotion deja figees, sinon ROLLBACK",
+    "type_condition": "date ou volume",
+    "compteur_episodes": {
+     "volume_actuel": 169,
+     "seuil_volume": 242,
+     "affiche": "169/242",
+     "n_episodes_dataset": 169,
+     "dataset_sha256": "3123882e7833f6a8ffb5973ba30de07298b6ce8946377fb87488c4c93b83864f"
+    },
+    "accelerateurs_legitimes": {
+     "liste": [
+      "nuits_reelles",
+      "conversations"
+     ],
+     "description": "le vecu uniquement : nuits reelles (cycles de sommeil reels) + conversations reelles ; jamais la fabrication d'episodes",
+     "fabrication_episodes_interdite": true,
+     "jamais_fabriquer_episodes": true,
+     "autres_accelerateurs_autorises": []
+    },
+    "contre_test": {
+     "ok": true,
+     "date_atteinte": false,
+     "volume_atteint": false,
+     "maintenant_utc": "2026-12-27T13:11:10+00:00",
+     "maintenant_local": "2026-12-27T14:11:10+01:00",
+     "date_prevue": "2027-01-01T19:29:37+00:00",
+     "jours_restants": 5.26,
+     "volume_actuel": 169,
+     "seuil_volume": 242,
+     "compteur_affiche": "169/242",
+     "n_dataset": 169,
+     "dataset_sha256": "3123882e7833f6a8ffb5973ba30de07298b6ce8946377fb87488c4c93b83864f",
+     "dataset_intact": true,
+     "entrainement_execute": false,
+     "force": false,
+     "aucune_action_simulee": true,
+     "aucun_episode_fabrique_s73": true,
+     "accelerateurs_legitimes": [
+      "nuits_reelles",
+      "conversations"
+     ],
+     "fabrication_episodes_interdite": true
+    },
+    "verification_s73": {
+     "tient": true,
+     "critere_non_atteint": true
+    }
+   }
+  ],
+  "dettes_heritees_s69": {
+   "source": "data/lab/s69/dettes.json",
+   "n": 7,
+   "statut": "REPAREE",
+   "compte": {
+    "REPAREE": 7
+   },
+   "constat": "les 7 dettes S65/S66 restent REPAREE ; E1-07 et A1-12 re-verifiees en direct pendant S73"
+  },
+  "compte_dettes_s70_reprises": {
+   "REPAREE": 4,
+   "PARTIELLE": 0,
+   "PERMANENTE": 0,
+   "PERMANENTE-CONDITIONNELLE": 1
+  },
+  "partielles_restantes": [],
+  "zero_dette_sans_statut": true,
+  "aucune_partielle_sans_critere": true,
+  "LoRA3_compteur_episodes": {
+   "volume_actuel": 169,
+   "seuil_volume": 242,
+   "affiche": "169/242",
+   "date_prevue": "2027-01-01T19:29:37+00:00",
+   "jours_restants": 5.26
+  },
+  "LoRA3_accelerateurs_legitimes": {
+   "liste": [
+    "nuits_reelles",
+    "conversations"
+   ],
+   "detail": {
+    "nuits_reelles": "chaque nuit reelle consolidee (cycles reels du planificateur, 2/14 a ce jour)",
+    "conversations": "chaque conversation reelle valide (tours reels de la journee)"
+   },
+   "jamais_fabriquer_episodes": true,
+   "fabrication_episodes_interdite": true,
+   "autres_accelerateurs_autorises": []
+  },
+  "aucun_episode_fabrique_s73": true,
+  "preuves_reparees_s70": {
+   "E1-07": {
+    "dette": "E1-07",
+    "source": "data/lab/s68/preuves_visuelles/recapture_8_ecrans.json",
+    "n_ecrans": 8,
+    "n_png_disque": 8,
+    "fg_est_fenetre": true,
+    "recapture_ok": true,
+    "originaux_intacts": true,
+    "captures": [
+     {
+      "ecran": "organes",
+      "fichier": "data/lab/s68/preuves_visuelles/01_organes.png",
+      "existe": true,
+      "octets": 69174,
+      "sha256": "65b272cc72c7b8e7849f458b4e031ea2191b11f4ea62e4c488006937a86b0814",
+      "sha256_attendu": "65b272cc72c7b8e7849f458b4e031ea2191b11f4ea62e4c488006937a86b0814",
+      "sha256_ok": true,
+      "capture_ok": true,
+      "clic_os": true,
+      "action_ok": true,
+      "ok": true
+     },
+     {
+      "ecran": "objectifs",
+      "fichier": "data/lab/s68/preuves_visuelles/02_objectifs.png",
+      "existe": true,
+      "octets": 57043,
+      "sha256": "8d617505c1b4c8e4281dcc77fa4aef18128798bb244fc9801b011e82a7c94e9b",
+      "sha256_attendu": "8d617505c1b4c8e4281dcc77fa4aef18128798bb244fc9801b011e82a7c94e9b",
+      "sha256_ok": true,
+      "capture_ok": true,
+      "clic_os": true,
+      "action_ok": true,
+      "ok": true
+     },
+     {
+      "ecran": "fusion",
+      "fichier": "data/lab/s68/preuves_visuelles/03_fusion.png",
+      "existe": true,
+      "octets": 57736,
+      "sha256": "517bef508f6e6e79e5fbf5fc046970ef2b8fde3ddf49e3e40a4388f64b8e619f",
+      "sha256_attendu": "517bef508f6e6e79e5fbf5fc046970ef2b8fde3ddf49e3e40a4388f64b8e619f",
+      "sha256_ok": true,
+      "capture_ok": true,
+      "clic_os": true,
+      "action_ok": true,
+      "ok": true
+     },
+     {
+      "ecran": "journal",
+      "fichier": "data/lab/s68/preuves_visuelles/04_journal.png",
+      "existe": true,
+      "octets": 101248,
+      "sha256": "c35952a2748fe20a98468a7aec3ba566a4cca3e0ef37c1f8ad82fecd32aa5449",
+      "sha256_attendu": "c35952a2748fe20a98468a7aec3ba566a4cca3e0ef37c1f8ad82fecd32aa5449",
+      "sha256_ok": true,
+      "capture_ok": true,
+      "clic_os": true,
+      "action_ok": true,
+      "ok": true
+     },
+     {
+      "ecran": "api",
+      "fichier": "data/lab/s68/preuves_visuelles/05_api.png",
+      "existe": true,
+      "octets": 69637,
+      "sha256": "876326a2d11f13f6511c960fb8966705907805345269d1eda00d6d208dbc08df",
+      "sha256_attendu": "876326a2d11f13f6511c960fb8966705907805345269d1eda00d6d208dbc08df",
+      "sha256_ok": true,
+      "capture_ok": true,
+      "clic_os": true,
+      "action_ok": true,
+      "ok": true
+     },
+     {
+      "ecran": "parler",
+      "fichier": "data/lab/s68/preuves_visuelles/06_parler.png",
+      "existe": true,
+      "octets": 66170,
+      "sha256": "d94845d9ad8b7bf3acc66f7467f83aa0428341c96850123946b26e600acc5399",
+      "sha256_attendu": "d94845d9ad8b7bf3acc66f7467f83aa0428341c96850123946b26e600acc5399",
+      "sha256_ok": true,
+      "capture_ok": true,
+      "clic_os": true,
+      "action_ok": true,
+      "ok": true
+     },
+     {
+      "ecran": "mouvements",
+      "fichier": "data/lab/s68/preuves_visuelles/07_mouvements.png",
+      "existe": true,
+      "octets": 90316,
+      "sha256": "128fa39433a8bb62c9b1d62e4e3e5b2b2b6cd1f676b8438d6933bec0c5950f66",
+      "sha256_attendu": "128fa39433a8bb62c9b1d62e4e3e5b2b2b6cd1f676b8438d6933bec0c5950f66",
+      "sha256_ok": true,
+      "capture_ok": true,
+      "clic_os": true,
+      "action_ok": true,
+      "ok": true
+     },
+     {
+      "ecran": "constructeur",
+      "fichier": "data/lab/s68/preuves_visuelles/08_constructeur.png",
+      "existe": true,
+      "octets": 84619,
+      "sha256": "415d9a2b496cb5cf54f6cc941c3b70dafcc8e78e7cf066390de44a454346e6aa",
+      "sha256_attendu": "415d9a2b496cb5cf54f6cc941c3b70dafcc8e78e7cf066390de44a454346e6aa",
+      "sha256_ok": true,
+      "capture_ok": true,
+      "clic_os": true,
+      "action_ok": true,
+      "ok": true
+     }
+    ],
+    "toutes_les_8_captures_existent": true,
+    "tient_toujours": true
+   },
+   "A1-12": {
+    "dette": "A1-12",
+    "sceaux_s69": {
+     "n": 19,
+     "tous_valides": true,
+     "sha256_avant": "ba17e47e8b4433920c97f0f3d162eea1b7d3be248073806135a3434a681017f7",
+     "sha256_apres": "ba17e47e8b4433920c97f0f3d162eea1b7d3be248073806135a3434a681017f7",
+     "lecture_seule_inchangee": true,
+     "cle_publique_sha256": "c170484463c7bfa13e2ceb293609a38071faf669798a131759eb77e59cc7a670"
+    },
+    "cle_reelle": {
+     "cle": "NumeniaS69_Sceau",
+     "cle_publique_sha256": "c170484463c7bfa13e2ceb293609a38071faf669798a131759eb77e59cc7a670",
+     "export_prive_refuse": true,
+     "tentative_export": {
+      "code": 2148073482,
+      "refuse": true,
+      "octets_attendus": 0
+     },
+     "non_exportable": true
+    },
+    "contre_tests_tpm": {
+     "original_valide": true,
+     "alteration_detectee": true,
+     "signature_autre_cle_refusee": true,
+     "export_cle_privee_test_refuse": true,
+     "message_refus_apres_retrait": "cle absente du TPM (NumeniaS71_Test_d225249b) : 0x80090016 — signature refusee",
+     "retrait_cle_supprimee": {
+      "supprimee": true,
+      "code": 0
+     },
+     "signature_refusee_apres_retrait": true
+    },
+    "contre_tests_refusent_encore": true,
+    "tpm_detecte": true,
+    "detection_materielle": {
+     "fournisseur_cng": "Microsoft Platform Crypto Provider",
+     "algorithme": "ECDSA_P256",
+     "peripheriques_securite": [
+      "AMD PSP 10.0 Device",
+      "Module de plateforme s�curis�e�2.0"
+     ],
+     "tpm_detecte": true,
+     "tpm_nom": "Module de plateforme s�curis�e�2.0",
+     "aucune_yubikey_fido": true,
+     "methode_detection": "Get-PnpDevice -Class SecurityDevices + ouverture reelle du fournisseur CNG Microsoft Platform Crypto Provider",
+     "code_retour_ps": 0
+    },
+    "tient_toujours": true
+   },
+   "E1_07_tient_toujours": true,
+   "A1_12_tient_toujours": true
+  },
+  "note": "toute dette est nommee avec un statut et, si elle n'est pas REPAREE, le manque EXACT et le critere de deblocage EXACT (date, volume ou action operateur) ; aucun episode n'est fabrique"
+ },
+ "controles": [
+  {
+   "id": "E1-LoRA3-permanente-conditionnelle-169-242",
+   "libelle": "E1 — S70-cycle3-non-du reste PERMANENTE-CONDITIONNELLE : compteur d'épisodes 169/242 réaffiché (volume 169 < seuil 242, date 2027-01-01T19:29:37+00:00 future) ; deux seuls accélérateurs légitimes = le vécu (nuits réelles + conversations), JAMAIS la fabrication d'épisodes (aucune autre voie autorisée, 0 épisode fabriqué en S73, dataset 169 intact sha 3123882e..., aucun entraînement) ; critère réaffiché exactement",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Lecture du registre S73, recomptage direct des épisodes du store et du dataset, sha256 du dataset, horloge UTC comparée à l'échéance, contrôle des deux seuls accélérateurs et de l'interdiction de fabrication d'épisodes.",
+   "preuve": {
+    "dette": {
+     "id": "S70-cycle3-non-du",
+     "statut": "PERMANENTE-CONDITIONNELLE",
+     "manque": "le cycle LoRA 3 n'est pas encore execute (pas encore du : date future et volume 169 < 242)",
+     "critere_deblocage": "DATE : 2027-01-01T19:29:37+00:00 (7 jours apres le cycle 2 promu) OU VOLUME : au moins 242 episodes valides (2 x moyenne 121.0) — au premier des deux ; ACTION OPERATEUR : aucun entrainement force avant l'echeance ; a l'echeance, lancer le cycle 3 avec les conditions de promotion deja figees, sinon ROLLBACK",
+     "constat_s73": "critere NON ATTEINT au 2026-12-27T13:11:10+00:00 : date 2027-01-01T19:29:37+00:00 future (dans 5.26 jours) ET volume 169/242 < seuil 242 (2 x moyenne 121.0) ; aucun entrainement execute, aucun episode fabrique ; dataset 169 episodes intact (sha256 conforme) ; 0 simulation",
+     "traitement": "statut maintenu, critere reaffiché exactement ; le compteur d'episodes 169/242 est reaffiche ; DEUX SEULS accelerateurs legitimes : le vecu — nuits reelles + conversations — JAMAIS la fabrication d'episodes ; aucun entrainement force ; a l'echeance, lancer le cycle 3 avec les conditions de promotion figees, sinon ROLLBACK publie"
+    },
+    "compteur_episodes": {
+     "volume_actuel": 169,
+     "seuil_volume": 242,
+     "affiche": "169/242",
+     "n_episodes_dataset": 169,
+     "dataset_sha256": "3123882e7833f6a8ffb5973ba30de07298b6ce8946377fb87488c4c93b83864f"
+    },
+    "accelerateurs_legitimes": {
+     "liste": [
+      "nuits_reelles",
+      "conversations"
+     ],
+     "description": "le vecu uniquement : nuits reelles (cycles de sommeil reels) + conversations reelles ; jamais la fabrication d'episodes",
+     "fabrication_episodes_interdite": true,
+     "jamais_fabriquer_episodes": true,
+     "autres_accelerateurs_autorises": []
+    },
+    "contre_test": {
+     "ok": true,
+     "date_atteinte": false,
+     "volume_atteint": false,
+     "maintenant_utc": "2026-12-27T13:11:10+00:00",
+     "maintenant_local": "2026-12-27T14:11:10+01:00",
+     "date_prevue": "2027-01-01T19:29:37+00:00",
+     "jours_restants": 5.26,
+     "volume_actuel": 169,
+     "seuil_volume": 242,
+     "compteur_affiche": "169/242",
+     "n_dataset": 169,
+     "dataset_sha256": "3123882e7833f6a8ffb5973ba30de07298b6ce8946377fb87488c4c93b83864f",
+     "dataset_intact": true,
+     "entrainement_execute": false,
+     "force": false,
+     "aucune_action_simulee": true,
+     "aucun_episode_fabrique_s73": true,
+     "accelerateurs_legitimes": [
+      "nuits_reelles",
+      "conversations"
+     ],
+     "fabrication_episodes_interdite": true
+    },
+    "store_n": 169,
+    "dataset_n": 169,
+    "dataset_sha256": "3123882e7833f6a8ffb5973ba30de07298b6ce8946377fb87488c4c93b83864f"
+   },
+   "proposition": null
+  },
+  {
+   "id": "E1-reparees-tiennent",
+   "libelle": "E1 — les dettes REPAREE tiennent, vérifiées en direct : E1-07 (8/8 PNG + sha + 8 actions OS), A1-12 (TPM 2.0 : 19 sceaux S69 valides en lecture seule et inchangés, clé privée non exportable, contre-tests TPM refusent encore), S70-nuit-deux-moteurs-pas-encore-eue (2 cycles réels, hook 1 entrée, store 169 à 2 nuits, rattrapage publié), S70-compteur-stagnation-mecanisme (décision S72 R1 morte/stagnation re-publiée, baseline 5 intacte), S69-K5, S69-B4",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Vérification directe des 8 PNG et de leurs sha256 ; vérification TPM réelle lecture seule des 19 sceaux S69 + clé réelle non exportable + bac à sable TPM (clé de test créée puis supprimée) ; lecture S69 contraintes 12/12, du registre S72 et des sources du hook.",
+   "preuve": {
+    "E1_07": {
+     "tient": true,
+     "n_ecrans": 8
+    },
+    "A1_12": {
+     "tient": true,
+     "sceaux_s69": {
+      "n": 19,
+      "tous_valides": true,
+      "sha256_avant": "ba17e47e8b4433920c97f0f3d162eea1b7d3be248073806135a3434a681017f7",
+      "sha256_apres": "ba17e47e8b4433920c97f0f3d162eea1b7d3be248073806135a3434a681017f7",
+      "lecture_seule_inchangee": true,
+      "cle_publique_sha256": "c170484463c7bfa13e2ceb293609a38071faf669798a131759eb77e59cc7a670"
+     },
+     "cle_reelle": {
+      "cle": "NumeniaS69_Sceau",
+      "cle_publique_sha256": "c170484463c7bfa13e2ceb293609a38071faf669798a131759eb77e59cc7a670",
+      "export_prive_refuse": true,
+      "tentative_export": {
+       "code": 2148073482,
+       "refuse": true,
+       "octets_attendus": 0
+      },
+      "non_exportable": true
+     },
+     "contre_tests_tpm": {
+      "original_valide": true,
+      "alteration_detectee": true,
+      "signature_autre_cle_refusee": true,
+      "export_cle_privee_test_refuse": true,
+      "message_refus_apres_retrait": "cle absente du TPM (NumeniaS71_Test_d225249b) : 0x80090016 — signature refusee",
+      "retrait_cle_supprimee": {
+       "supprimee": true,
+       "code": 0
+      },
+      "signature_refusee_apres_retrait": true
+     }
+    },
+    "S70_nuit": {
+     "tient": true,
+     "cycles_reels": [
+      "2026-12-25",
+      "2026-12-26"
+     ],
+     "hook_entrees": 1,
+     "rattrapages": 1,
+     "store_n": 169
+    },
+    "S70_compteur": {
+     "ok": true,
+     "decision_s72": "R1_DECLARE_MORT_NON_PRODUCTIF",
+     "r1_mort": true,
+     "stagnation_publiee": true,
+     "baisse_publiee": false,
+     "baseline_s67": 5,
+     "r2_s73": "sous contrat, non testee en S73, test S74"
+    },
+    "S69_K5": {
+     "tient_toujours": true,
+     "s69_contraintes_n_pass": 12,
+     "s69_contraintes_n_echec": 0,
+     "k5_statut": "PASS",
+     "correction_S_rel_presente": true,
+     "preuve": "data/lab/s69/contraintes.json"
+    },
+    "S69_B4": {
+     "tient_toujours": true,
+     "hook_s68_nuits_vers_s70_tri": true,
+     "verificateur_s69_accepte_s70_tri": true
+    }
+   },
+   "proposition": null
+  },
+  {
+   "id": "E1-compte-et-coherence",
+   "libelle": "E1 — compte des 5 dettes S70 reprises : 4 REPAREE, 0 PARTIELLE, 0 PERMANENTE, 1 PERMANENTE-CONDITIONNELLE (LoRA 3) ; 0 PARTIELLE restante, zéro dette sans statut, toute dette non REPAREE porte un manque exact et un critère exact ; 7 dettes héritées S69 toutes REPAREE",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Lecture du registre S73, comptage des statuts, comparaison aux 5 dettes S71 (mêmes identifiants) et aux 7 dettes héritées S69 ; vérification que chaque dette non REPAREE a manque + critère.",
+   "preuve": {
+    "compte": {
+     "REPAREE": 4,
+     "PARTIELLE": 0,
+     "PERMANENTE": 0,
+     "PERMANENTE-CONDITIONNELLE": 1
+    },
+    "partielles_restantes": [],
+    "heritees_s69": {
+     "source": "data/lab/s69/dettes.json",
+     "n": 7,
+     "statut": "REPAREE",
+     "compte": {
+      "REPAREE": 7
+     },
+     "constat": "les 7 dettes S65/S66 restent REPAREE ; E1-07 et A1-12 re-verifiees en direct pendant S73"
+    },
+    "ids": [
+     "S69-K5-NameError",
+     "S69-B4-hook-successeur",
+     "S70-compteur-stagnation-mecanisme",
+     "S70-nuit-deux-moteurs-pas-encore-eue",
+     "S70-cycle3-non-du"
+    ],
+    "dettes": {
+     "S69-K5-NameError": {
+      "statut": "REPAREE",
+      "manque": null,
+      "critere": null
+     },
+     "S69-B4-hook-successeur": {
+      "statut": "REPAREE",
+      "manque": null,
+      "critere": null
+     },
+     "S70-compteur-stagnation-mecanisme": {
+      "statut": "REPAREE",
+      "manque": null,
+      "critere": null
+     },
+     "S70-nuit-deux-moteurs-pas-encore-eue": {
+      "statut": "REPAREE",
+      "manque": null,
+      "critere": null
+     },
+     "S70-cycle3-non-du": {
+      "statut": "PERMANENTE-CONDITIONNELLE",
+      "manque": "le cycle LoRA 3 n'est pas encore execute (pas encore du : date future et volume 169 < 242)",
+      "critere": "DATE : 2027-01-01T19:29:37+00:00 (7 jours apres le cycle 2 promu) OU VOLUME : au moins 242 episodes valides (2 x moyenne 121.0) — au premier des deux ; ACTION OPERATEUR : aucun entrainement force avant l'echeance ; a l'echeance, lancer le cycle 3 avec les conditions de promotion deja figees, sinon ROLLBACK"
+     }
+    }
+   },
+   "proposition": null
+  }
+ ],
+ "notes": [
+  "Aucune action simulée ; aucun épisode fabriqué ; le critère de déblocage est vérifié à l'horloge réelle et au volume réel."
+ ]
+}

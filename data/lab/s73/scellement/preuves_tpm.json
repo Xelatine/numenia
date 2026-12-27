@@ -1,0 +1,118 @@
+{
+ "schema": "numenia.s73.scellement.tpm.preuves/1",
+ "session": "S73",
+ "date": "2026-12-27T13:37:05+00:00",
+ "mode": "verification_lecture_seule",
+ "scellements_modifies_par_verification": false,
+ "scellements_fichier_date": "2026-12-27T13:36:59+00:00",
+ "fournisseur_cng": "Microsoft Platform Crypto Provider",
+ "algorithme": "ECDSA_P256",
+ "cle_reelle": "NumeniaS69_Sceau",
+ "cle_reelle_etat": "existante (verification lecture seule)",
+ "detection_materielle": {
+  "fournisseur_cng": "Microsoft Platform Crypto Provider",
+  "algorithme": "ECDSA_P256",
+  "peripheriques_securite": [
+   "AMD PSP 10.0 Device",
+   "Module de plateforme s�curis�e�2.0"
+  ],
+  "tpm_detecte": true,
+  "tpm_nom": "Module de plateforme s�curis�e�2.0",
+  "aucune_yubikey_fido": true,
+  "methode_detection": "Get-PnpDevice -Class SecurityDevices + ouverture reelle du fournisseur CNG Microsoft Platform Crypto Provider",
+  "code_retour_ps": 0
+ },
+ "cle_publique_sha256": "c170484463c7bfa13e2ceb293609a38071faf669798a131759eb77e59cc7a670",
+ "cle_privee_non_exportable": true,
+ "tentative_export_privee_reelle": {
+  "code": 2148073482,
+  "refuse": true,
+  "octets_attendus": 0
+ },
+ "artefacts_scelles": 35,
+ "tous_scellements_reels_valides": true,
+ "verifier_scellement": {
+  "ok": true,
+  "n": 35
+ },
+ "sceaux_anterieurs_lecture_seule": {
+  "total_sceaux_scannes": 96,
+  "s69": {
+   "artefacts_scelles": 19,
+   "n_valides": 19,
+   "tous_valides": true,
+   "scellements_inchanges": true,
+   "scellements_tpm_sha256": "ba17e47e8b4433920c97f0f3d162eea1b7d3be248073806135a3434a681017f7",
+   "note": "lecture seule : les 19 sceaux S69 ne sont jamais reecrits par S73"
+  },
+  "s70_instantane_scelle": {
+   "ok": true,
+   "n": 27,
+   "n_valides": 27,
+   "n_non_valides": 0,
+   "ref": "5dfbe3f",
+   "echecs": [],
+   "note": "instantane scelle git 5dfbe3f : 27/27 valides, lecture seule"
+  },
+  "s70_vivant": {
+   "ok": false,
+   "n": 27,
+   "n_valides": 25,
+   "n_non_valides": 2,
+   "fichiers_non_valides": [
+    "data/lab/s70/nuits/tri_reel/journal_oubli_lora.jsonl",
+    "data/lab/s70/nuits/tri_reel/episodes_lora_poids.json"
+   ],
+   "attendu_n_non_valides": 2,
+   "fichiers_en_evolution_attendus": [
+    "data/lab/s70/nuits/tri_reel/episodes_lora_poids.json",
+    "data/lab/s70/nuits/tri_reel/journal_oubli_lora.jsonl"
+   ],
+   "note": "etat vivant apres la nuit 2 reelle : 25/27 valides, 2 en evolution (journal_oubli_lora.jsonl 137->289 lignes, episodes_lora_poids.json poids mis a jour par le tri LoRA de la nuit 2) ; les sceaux S70 ne sont pas reecrits"
+  },
+  "s71": {
+   "artefacts_scelles": 21,
+   "n_valides": 21,
+   "tous_valides": true,
+   "scellements_inchanges": true,
+   "scellements_tpm_sha256": "c5b891989f13647320f9494135a5df6480e3b1a48c8d90a391ce76f900c04667",
+   "note": "lecture seule : les 21 sceaux S71 ne sont jamais reecrits par S73"
+  },
+  "s72": {
+   "artefacts_scelles": 29,
+   "n_valides": 29,
+   "tous_valides": true,
+   "scellements_inchanges": true,
+   "scellements_tpm_sha256": "a22792417a997332bb8043847a7a5c74f1b8470277a15155dad48f2321eb8830",
+   "note": "lecture seule : les 29 sceaux S72 ne sont jamais reecrits par S73"
+  },
+  "scellements_s69_s70_s71_s72_inchanges": true,
+  "sha256_scellements_avant": {
+   "S69": "ba17e47e8b4433920c97f0f3d162eea1b7d3be248073806135a3434a681017f7",
+   "S70": "aefaca6b796d70ec246b8769c3ed1275fb3486ee5be2fce9535313e9581a278a",
+   "S71": "c5b891989f13647320f9494135a5df6480e3b1a48c8d90a391ce76f900c04667",
+   "S72": "a22792417a997332bb8043847a7a5c74f1b8470277a15155dad48f2321eb8830"
+  },
+  "sha256_scellements_apres": {
+   "S69": "ba17e47e8b4433920c97f0f3d162eea1b7d3be248073806135a3434a681017f7",
+   "S70": "aefaca6b796d70ec246b8769c3ed1275fb3486ee5be2fce9535313e9581a278a",
+   "S71": "c5b891989f13647320f9494135a5df6480e3b1a48c8d90a391ce76f900c04667",
+   "S72": "a22792417a997332bb8043847a7a5c74f1b8470277a15155dad48f2321eb8830"
+  }
+ },
+ "contre_test_sandbox_cle_test": {
+  "original_valide": true,
+  "alteration_detectee": true,
+  "signature_autre_cle_refusee": true,
+  "export_cle_privee_test_refuse": true,
+  "message_refus_apres_retrait": "cle absente du TPM (NumeniaS73_Test_1855f91e) : 0x80090016 — signature refusee",
+  "retrait_cle_supprimee": {
+   "supprimee": true,
+   "code": 0
+  },
+  "signature_refusee_apres_retrait": true
+ },
+ "contre_test_ok": true,
+ "limite": "la cle privee reste dans le TPM local de cette machine : un acteur qui controle physiquement le TPM et la session Windows proprietaire peut l'utiliser ; la cle ne peut pas etre lue ni resceler hors TPM",
+ "ok": true
+}
