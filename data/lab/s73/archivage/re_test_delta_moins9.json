@@ -1,0 +1,49 @@
+{
+ "schema": "numenia.s73.archivage.re_test/1",
+ "session": "S73",
+ "date": "2026-12-27T12:41:08+00:00",
+ "objet": "delta -9 du test 2 S72 re-teste sous la regle A1 (archive complete des deux branches AVANT lecture du compteur)",
+ "test_id": "S72-TEST2-RETEST-A1",
+ "regle_signature": "commence_voyelle_XOU_voyelles_ge_3",
+ "graine": null,
+ "graine_note": "graine officielle S72 non archivee (defaut corrige par A1) ; le flux publie complet des 11 exemples executees suffit : R1 ON maitrise au pas 11, R1 OFF au pas 2",
+ "flux_publie_source": "data/lab/s72/pont/sessions_s72.json#session-2",
+ "n_exemples_flux": 11,
+ "archive_ref": "data/lab/s73/archivage/archive_test2_r1.json",
+ "archive_sha256": "ec2d533dbc9ad28e7f26ee7854565e3fd498bf5f8826b3b51e263bdaa3c5072a",
+ "statut_validation": "VALIDE",
+ "resultat_public": {
+  "statut": "VALIDE",
+  "delta_sans_minus_avec": -9,
+  "compteur_avec": 11,
+  "compteur_sans": 2,
+  "maitrise_avec": true,
+  "maitrise_sans": true,
+  "peut_produire_delta": true,
+  "rejouable_depuis_archive": true
+ },
+ "validation_rejeu": {
+  "ON": {
+   "compteur_rejoue": 11,
+   "maitrise_rejouee": true,
+   "n_exemples_rejoues": 11,
+   "champs_divergents": []
+  },
+  "OFF": {
+   "compteur_rejoue": 2,
+   "maitrise_rejouee": true,
+   "n_exemples_rejoues": 2,
+   "champs_divergents": []
+  }
+ },
+ "concorde_avec_S72_publie": true,
+ "s72_publie": {
+  "compteur_avec_r1": 11,
+  "compteur_sans_r1": 2,
+  "delta": -9
+ },
+ "verdict": "DELTA_-9_RE_TESTE_CONFIRME_REJOUABLE",
+ "lecture": "le delta -9 (sans R1 2 exemples, avec R1 11 exemples) est re-teste sous A1 : archive complete, rejeu exact depuis l'archive seule, delta -9 confirme ; c'est une preuve rejouable que R1 COUTE 9 exemples sur ce test (retirer R1 ameliore) — pas une preuve de degradation par retrait de R1",
+ "note_mapping": "le delta -9 appartient au test 2 (2 - 11) ; le test 3 porte le delta +2 (3 - 1) et son flux R1 OFF est, lui, non reconstituable (voir reconstruction_test3.json)",
+ "ok": true
+}

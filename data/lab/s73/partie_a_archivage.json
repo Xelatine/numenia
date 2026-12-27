@@ -1,0 +1,298 @@
+{
+ "schema": "numenia.s73.partie/1",
+ "session": "S73",
+ "partie": "A",
+ "titre": "Rejouable par construction : la regle d'archivage et le sort des deltas S72",
+ "date": "2026-12-27T12:41:08+00:00",
+ "methode_independante": "Regle d'archivage publiee avant tout, archive complete des deux branches avant lecture du compteur, NUL a la creation, contre-test de suppression, re-test du delta -9, reconstitution du test 3.",
+ "ok": true,
+ "n_controles": 5,
+ "n_pass": 5,
+ "n_echec": 0,
+ "n_dette": 0,
+ "echecs": [],
+ "dettes": [],
+ "controles": [
+  {
+   "id": "A1-regle-archivage-avant-tout",
+   "libelle": "A1 — la regle d'archivage est publiee AVANT tout test : les deux branches ON/OFF sont archivees COMPLETES avant lecture du compteur ; une archive incomplete est declaree NUL_A_LA_CREATION (delta=None, jamais de delta) ; archive scellee TPM avec le resultat ; contre-test de suppression obligatoire ; s'applique a R2 en S74",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Lecture du contrat de regle (8 articles), comparaison des horodatages regle <= archives/re-test/test3/contre-test, sha256 de reference dans l'archive, presence des clauses NUL / contre-test / scellement TPM.",
+   "preuve": {
+    "regle_date": "2026-12-27T12:40:38+00:00",
+    "dates": [
+     "2026-12-27T12:41:08+00:00",
+     "2026-12-27T12:41:08+00:00",
+     "2026-12-27T12:41:08+00:00",
+     "2026-12-27T12:41:08+00:00"
+    ],
+    "statut_nul": "NUL_A_LA_CREATION",
+    "delta_si_nul": null,
+    "regle_sha256": "bbdb624bfd98ca955f3ff5605c7f7624e46d4dc81b3c196dc5c6aa92a2e05841",
+    "applique_a_r2_s74": true
+   },
+   "proposition": null
+  },
+  {
+   "id": "A2-delta-moins9-re-teste",
+   "libelle": "A2 — le delta -9 (test 2 S72) est re-teste sous la regle A1 : archive complete des deux branches (R1 ON 11 exemples, R1 OFF 2 exemples, 11/2 traces completes, flux publie de 11 exemples), validation par rejeu exact depuis l'archive seule, delta -9 CONFIRME (2 - 11), identique aux valeurs S72 publiees ; preuve rejouable que R1 coute 9 exemples sur ce test (pas une degradation par retrait)",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Lecture de l'archive test 2 et du re-test : compteurs, maitrises, longueurs d'exemples/traces, rejeu des deux branches, comparaison a sessions_s72/ablation_s72 ; coherence du verdict.",
+   "preuve": {
+    "archive_sha256": "ec2d533dbc9ad28e7f26ee7854565e3fd498bf5f8826b3b51e263bdaa3c5072a",
+    "statut": "VALIDE",
+    "delta": -9,
+    "compteur_avec": 11,
+    "compteur_sans": 2,
+    "n_exemples_on": 11,
+    "n_exemples_off": 2,
+    "n_trace_on": 110,
+    "n_trace_off": 20,
+    "concorde_S72": true,
+    "verdict": "DELTA_-9_RE_TESTE_CONFIRME_REJOUABLE"
+   },
+   "proposition": null
+  },
+  {
+   "id": "A3-contre-test-archive-incomplete",
+   "libelle": "A3 — contre-test en banc d'essai : archive complete VALIDE (delta calcule) ; suppression volontaire d'un exemple (branche OFF, flux complet, branche ON + flux) -> le test se declare NUL_A_LA_CREATION lui-meme, delta=None, compteurs non publies, aucune possibilite de delta",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Execution reelle du banc (generateur S70, tirage independant) ; trois mutations de l'archive ; re-validation par rejeu ; verification que le resultat public d'une archive NUL ne contient aucun compteur ni delta.",
+   "preuve": {
+    "archive_complete": {
+     "statut": "VALIDE",
+     "delta": -3,
+     "resultat_public": {
+      "statut": "VALIDE",
+      "delta_sans_minus_avec": -3,
+      "compteur_avec": 6,
+      "compteur_sans": 3,
+      "maitrise_avec": true,
+      "maitrise_sans": true,
+      "peut_produire_delta": true,
+      "rejouable_depuis_archive": true
+     },
+     "graine": 7301,
+     "regle_signature": "longueur_ge_6_XOU_lettre_doublee",
+     "n_flux": 190
+    },
+    "mutations": {
+     "M1_branche_OFF": {
+      "statut": "NUL_A_LA_CREATION",
+      "resultat_public": {
+       "statut": "NUL_A_LA_CREATION",
+       "delta_sans_minus_avec": null,
+       "compteur_avec": null,
+       "compteur_sans": null,
+       "peut_produire_delta": false,
+       "raisons": [
+        "branche OFF : n_exemples 3 != 2 exemples archives",
+        "branche OFF : trace 20 != 3x10 points de decision",
+        "branche OFF : exemples executes differents du flux archive",
+        "branche OFF : maitrise sans 10/10 sondes au dernier pas",
+        "branche OFF : rejeu depuis l'archive divergente sur ['exemples', 'trace_points']"
+       ]
+      },
+      "raisons": [
+       "branche OFF : n_exemples 3 != 2 exemples archives",
+       "branche OFF : trace 20 != 3x10 points de decision",
+       "branche OFF : exemples executes differents du flux archive"
+      ]
+     },
+     "M2_flux": {
+      "statut": "NUL_A_LA_CREATION",
+      "resultat_public": {
+       "statut": "NUL_A_LA_CREATION",
+       "delta_sans_minus_avec": null,
+       "compteur_avec": null,
+       "compteur_sans": null,
+       "peut_produire_delta": false,
+       "raisons": [
+        "empreinte du test non conforme au flux archive (exemple manquant ou flux altere)",
+        "branche ON : exemples executes differents du flux archive",
+        "branche ON : rejeu depuis l'archive divergente sur ['exemples']"
+       ]
+      },
+      "raisons": [
+       "empreinte du test non conforme au flux archive (exemple manquant ou flux altere)",
+       "branche ON : exemples executes differents du flux archive",
+       "branche ON : rejeu depuis l'archive divergente sur ['exemples']"
+      ]
+     },
+     "M3_branche_ON_et_flux": {
+      "statut": "NUL_A_LA_CREATION",
+      "resultat_public": {
+       "statut": "NUL_A_LA_CREATION",
+       "delta_sans_minus_avec": null,
+       "compteur_avec": null,
+       "compteur_sans": null,
+       "peut_produire_delta": false,
+       "raisons": [
+        "branche ON : non-maitrise mais flux non epuise (5/189)",
+        "branche ON : compteur non-maitrise 6 != 60",
+        "branche ON : rejeu depuis l'archive divergente sur ['maitrise', 'n_exemples', 'exemples', 'trace_points']"
+       ]
+      },
+      "raisons": [
+       "branche ON : non-maitrise mais flux non epuise (5/189)",
+       "branche ON : compteur non-maitrise 6 != 60",
+       "branche ON : rejeu depuis l'archive divergente sur ['maitrise', 'n_exemples', 'exemples', 'trace_points']"
+      ]
+     }
+    }
+   },
+   "proposition": null
+  },
+  {
+   "id": "A4-test3-non-reconstituable-mort",
+   "libelle": "A4 — test 3 S72 (delta +2) : reconstitution depuis le banc d'essai S72 graine 72 (300 tests) = 0 correspondance ; graine officielle 64 bits non archivee ; exemples manquants non uniques (plusieurs paires valides) -> NON_RECONSTITUABLE ; test declare NUL_A_LA_CREATION, delta +2 declare MORT avec l'epitaphe exacte « un résultat non rejouable n'est pas un résultat » ; mapping publie : delta -9 = test 2 (confirme), delta +2 = test 3 (mort) ; ablation S72 relue [0, -9] moyenne -4.5, seuils non atteints",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Regeneration des 300 tests diagnostiques graine 72 (generateur S70, ensembles vides) et recherche de correspondance sur empreinte, sondes, regle+premier exemple ; lecture du code S72 d'origine (tirage secrets 64 bits) et des cles initiales de la session 3 ; recherche de paires valides distinctes reproduisant R1 OFF=3/R1 ON=1 ; relecture de l'ablation S72.",
+   "preuve": {
+    "verdict": "NON_RECONSTITUABLE",
+    "reconstituable": false,
+    "banc_graine_72": {
+     "n_tests_generes": 300,
+     "correspondances_empreinte": [],
+     "correspondances_sondes": [],
+     "correspondances_regle_et_premier_exemple": [],
+     "correspondances_premier_exemple": []
+    },
+    "graine_archivee": false,
+    "flux_archive": false,
+    "non_unicite": {
+     "n_paires": 8,
+     "exemples": [
+      {
+       "exemple_2": "yhohufip",
+       "exemple_3": "zeffyd",
+       "etiquette_2": "NON",
+       "etiquette_3": "NON",
+       "r1_off_compteur": 3,
+       "r1_on_compteur": 1
+      },
+      {
+       "exemple_2": "mywifyfe",
+       "exemple_3": "acoot",
+       "etiquette_2": "OUI",
+       "etiquette_3": "NON",
+       "r1_off_compteur": 3,
+       "r1_on_compteur": 1
+      },
+      {
+       "exemple_2": "epotyd",
+       "exemple_3": "lusyzz",
+       "etiquette_2": "NON",
+       "etiquette_3": "NON",
+       "r1_off_compteur": 3,
+       "r1_on_compteur": 1
+      },
+      {
+       "exemple_2": "ypezyybis",
+       "exemple_3": "jegoror",
+       "etiquette_2": "NON",
+       "etiquette_3": "NON",
+       "r1_off_compteur": 3,
+       "r1_on_compteur": 1
+      },
+      {
+       "exemple_2": "rexoniz",
+       "exemple_3": "ojocuusop",
+       "etiquette_2": "NON",
+       "etiquette_3": "NON",
+       "r1_off_compteur": 3,
+       "r1_on_compteur": 1
+      },
+      {
+       "exemple_2": "ipav",
+       "exemple_3": "ikku",
+       "etiquette_2": "NON",
+       "etiquette_3": "NON",
+       "r1_off_compteur": 3,
+       "r1_on_compteur": 1
+      },
+      {
+       "exemple_2": "xyfuwe",
+       "exemple_3": "abe",
+       "etiquette_2": "OUI",
+       "etiquette_3": "NON",
+       "r1_off_compteur": 3,
+       "r1_on_compteur": 1
+      },
+      {
+       "exemple_2": "inezyzy",
+       "exemple_3": "hego",
+       "etiquette_2": "OUI",
+       "etiquette_3": "NON",
+       "r1_off_compteur": 3,
+       "r1_on_compteur": 1
+      }
+     ]
+    },
+    "epitaphe": "un résultat non rejouable n'est pas un résultat",
+    "delta_test3_initial": 2,
+    "statut_delta_test3": "MORT",
+    "ablation_relue": {
+     "tests": [
+      {
+       "n_session": 1,
+       "delta_initial": 0,
+       "statut": "VALIDE",
+       "rejouable": true
+      },
+      {
+       "n_session": 2,
+       "delta_initial": -9,
+       "statut": "VALIDE_RETESTE_A1",
+       "rejouable": true
+      },
+      {
+       "n_session": 3,
+       "delta_initial": 2,
+       "statut": "NUL_A_LA_CREATION",
+       "rejouable": false,
+       "delta": null,
+       "statut_initial": "MORT"
+      }
+     ],
+     "delta_moyen_sur_tests_valides": -4.5,
+     "seuils_s72_atteints": false,
+     "decision_s72_inchangee": true,
+     "n_tests_valides": 2,
+     "n_deltas_positifs": 0,
+     "lecture": "avec la regle A1, le test 3 est NUL (aucun delta) ; les seuls deltas valides S72 sont [0, -9] (moyenne -4.5) : seuil +1.0 non atteint, 0/2 delta positif ; la decision S72 (R1 morte non productive, stagnation, baseline 5 intacte) ne change pas"
+    },
+    "note_mapping": "le delta -9 est celui du test 2 (sans R1 2 - avec R1 11) : re-teste sous A1 et confirme (re_test_delta_moins9.json) ; le test 3 portait le delta +2 (sans R1 3 - avec R1 1) : NON RECONSTITUABLE -> NUL a la creation, delta MORT"
+   },
+   "proposition": null
+  },
+  {
+   "id": "A5-s72-intact-aucune-nouvelle-mesure",
+   "libelle": "A5 — les donnees S72 ne sont pas reecrites (29 sceaux S72 valides, worktree data/lab/s72 + scripts/s72_* propre) ; baseline S67 = 5 intacte ; decision S72 inchangee (R1 morte non productive, stagnation, 0 4e mesure) ; aucun nouveau test officiel S73 (la partie A ne lance aucune mesure : re-test et reconstitution seulement)",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Verification des 29 sceaux TPM S72 en lecture seule (s72_tpm.verifier_scellement_s72), git status S72 vide, relecture baseline S67 et decision S72, absence de fichier de mesure officielle S73.",
+   "preuve": {
+    "sceaux_s72": {
+     "ok": true,
+     "n": 29
+    },
+    "git_status_s72": "",
+    "baseline": {
+     "compteur": 5,
+     "date": "2026-12-25T17:24:58+00:00"
+    },
+    "decision_s72": "R1_DECLARE_MORT_NON_PRODUCTIF",
+    "officiels_s73": []
+   },
+   "proposition": null
+  }
+ ],
+ "notes": [
+  "L'ablation est la seule preuve de cause ; une archive incomplete ne peut jamais produire de delta ; la baseline 5 n'est jamais reecrite."
+ ]
+}

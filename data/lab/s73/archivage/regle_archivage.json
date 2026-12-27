@@ -1,0 +1,48 @@
+{
+ "schema": "numenia.s73.archivage.regle/1",
+ "session": "S73",
+ "date": "2026-12-27T12:40:38+00:00",
+ "titre": "Regle d'archivage S73 — rejouable par construction (A1)",
+ "publiee_avant_tout_test": true,
+ "figee": true,
+ "contrat": [
+  "1. Tout test d'ablation archive MAINTENANT ses deux branches COMPLETES (ON et OFF) : graine (ou flux complet publie), regle, sondes, flux complet d'exemples, tous les exemples executes par chaque branche, toutes les sorties pas par pas (tous les points de decision : pas x sonde, label, phase, survivants, unites de vote, poids oui/non), predictions finales, compteur, maitrise, statut.",
+  "2. L'archive est produite AVANT que le compteur soit consulte : la validation de completude et le rejeu des deux branches depuis l'archive seule se font avant toute lecture de compteur ou de delta.",
+  "3. CONTRAINTE DURE : un test dont l'archive est incomplete (exemple manquant, trace manquante, branche absente, empreinte non conforme, rejeu divergent) est DECLARE NUL A LA CREATION (statut NUL_A_LA_CREATION, delta = None, compteurs non publies). Il ne peut JAMAIS produire de delta, ni entrer dans une moyenne, ni dans une decision.",
+  "4. Pour un test genere apres S73 : le flux complet des exemples est archive et l'empreinte du test est recalculee depuis l'archive (sha256 de regle + sondes + 60 premiers exemples) ; une suppression d'exemple casse l'empreinte et declare le test NUL.",
+  "5. Pour la reconstitution d'un test S72 dont seul un prefixe publie existe : le prefixe publie est archive tel quel ; le test n'est VALIDE que si les DEUX branches terminent (maitrise) a l'interieur de ce prefixe, sans exemple supplementaire necessaire.",
+  "6. L'archive et son resultat sont scelles TPM 2.0 (cle materielle existante NumeniaS69_Sceau, privee non exportable) avec le lot de la session ; le sceau couvre l'archive complete, le verdict et le delta (ou l'absence de delta si NUL).",
+  "7. CONTRE-TEST obligatoire : dans un banc d'essai, supprimer volontairement un exemple de l'archive (branche ou flux) -> le validateur doit declarer le test NUL lui-meme, sans delta.",
+  "8. La regle s'applique d'office a tout mecanisme futur, notamment R2 en S74 : aucune mesure officielle sans archive complete validee ; l'ablation reste la seule preuve de cause ; 3 mesures officielles max ; baseline 5 jamais reecrite."
+ ],
+ "statut_nul": "NUL_A_LA_CREATION",
+ "delta_si_nul": null,
+ "champs_obligatoires_archive": [
+  "graine ou flux_complet_publie",
+  "regle_signature",
+  "sondes (10)",
+  "flux_complet_exemples",
+  "empreinte_test",
+  "branches ON et OFF",
+  "resultats complets des deux branches",
+  "validation par rejeu",
+  "verdict et delta (ou None)"
+ ],
+ "champs_obligatoires_branche": [
+  "compteur",
+  "maitrise",
+  "statut",
+  "n_exemples",
+  "n_sondes",
+  "sondes",
+  "predictions_finales",
+  "exemples",
+  "trace_points",
+  "accord_min_final",
+  "hypotheses_survivantes_finales",
+  "sondes_correctes_finales",
+  "regle_signature"
+ ],
+ "scellement": "archive + resultat scelles TPM 2.0 avec le lot S73 (cle NumeniaS69_Sceau)",
+ "applique_a_r2_s74": true
+}

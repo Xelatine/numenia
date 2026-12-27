@@ -1,0 +1,89 @@
+{
+ "schema": "numenia.s73.archivage.contre_test/1",
+ "session": "S73",
+ "date": "2026-12-27T12:41:08+00:00",
+ "declare": "BANC D'ESSAI — PAS une mesure officielle ; sert uniquement a prouver que la suppression d'un exemple d'archive declare le test NUL lui-meme",
+ "archive_complete": {
+  "statut": "VALIDE",
+  "delta": -3,
+  "resultat_public": {
+   "statut": "VALIDE",
+   "delta_sans_minus_avec": -3,
+   "compteur_avec": 6,
+   "compteur_sans": 3,
+   "maitrise_avec": true,
+   "maitrise_sans": true,
+   "peut_produire_delta": true,
+   "rejouable_depuis_archive": true
+  },
+  "graine": 7301,
+  "regle_signature": "longueur_ge_6_XOU_lettre_doublee",
+  "n_flux": 190
+ },
+ "mutation_1_suppression_exemple_branche_OFF": {
+  "statut_validation": "NUL_A_LA_CREATION",
+  "resultat_public": {
+   "statut": "NUL_A_LA_CREATION",
+   "delta_sans_minus_avec": null,
+   "compteur_avec": null,
+   "compteur_sans": null,
+   "peut_produire_delta": false,
+   "raisons": [
+    "branche OFF : n_exemples 3 != 2 exemples archives",
+    "branche OFF : trace 20 != 3x10 points de decision",
+    "branche OFF : exemples executes differents du flux archive",
+    "branche OFF : maitrise sans 10/10 sondes au dernier pas",
+    "branche OFF : rejeu depuis l'archive divergente sur ['exemples', 'trace_points']"
+   ]
+  },
+  "raisons": [
+   "branche OFF : n_exemples 3 != 2 exemples archives",
+   "branche OFF : trace 20 != 3x10 points de decision",
+   "branche OFF : exemples executes differents du flux archive",
+   "branche OFF : maitrise sans 10/10 sondes au dernier pas",
+   "branche OFF : rejeu depuis l'archive divergente sur ['exemples', 'trace_points']"
+  ]
+ },
+ "mutation_2_suppression_exemple_flux": {
+  "statut_validation": "NUL_A_LA_CREATION",
+  "resultat_public": {
+   "statut": "NUL_A_LA_CREATION",
+   "delta_sans_minus_avec": null,
+   "compteur_avec": null,
+   "compteur_sans": null,
+   "peut_produire_delta": false,
+   "raisons": [
+    "empreinte du test non conforme au flux archive (exemple manquant ou flux altere)",
+    "branche ON : exemples executes differents du flux archive",
+    "branche ON : rejeu depuis l'archive divergente sur ['exemples']"
+   ]
+  },
+  "raisons": [
+   "empreinte du test non conforme au flux archive (exemple manquant ou flux altere)",
+   "branche ON : exemples executes differents du flux archive",
+   "branche ON : rejeu depuis l'archive divergente sur ['exemples']"
+  ]
+ },
+ "mutation_3_suppression_exemple_branche_ON_et_flux": {
+  "statut_validation": "NUL_A_LA_CREATION",
+  "resultat_public": {
+   "statut": "NUL_A_LA_CREATION",
+   "delta_sans_minus_avec": null,
+   "compteur_avec": null,
+   "compteur_sans": null,
+   "peut_produire_delta": false,
+   "raisons": [
+    "branche ON : non-maitrise mais flux non epuise (5/189)",
+    "branche ON : compteur non-maitrise 6 != 60",
+    "branche ON : rejeu depuis l'archive divergente sur ['maitrise', 'n_exemples', 'exemples', 'trace_points']"
+   ]
+  },
+  "raisons": [
+   "branche ON : non-maitrise mais flux non epuise (5/189)",
+   "branche ON : compteur non-maitrise 6 != 60",
+   "branche ON : rejeu depuis l'archive divergente sur ['maitrise', 'n_exemples', 'exemples', 'trace_points']"
+  ]
+ },
+ "regle": "toute archive incomplete est declaree NUL_A_LA_CREATION a la creation ; aucun delta ni compteur public n'est produit",
+ "ok": true
+}
