@@ -279,7 +279,9 @@ def tests(nom_cle_reelle: str = NOM_CLE, reseeller: bool = False) -> dict:
         "s69_lecture_seule": {**tiers["s69"], "note": "lecture seule : les 19 sceaux S69 ne sont jamais reecrits par S72"},
         "s70_lecture_seule_instantane_scelle": {**{k: v for k, v in s70_inst.items() if k != "entrees"},
                                                  "entrees_echecs": [x for x in s70_inst.get("entrees") or [] if not x["ok"]],
-                                                 "note": f"instantane scelle git {REF_INSTANTANE_S70} : 27/27 valides ; lecture seule"},
+                                                 "note": (f"instantane scelle git {REF_INSTANTANE_S70} : 27/27 valides ; lecture seule des blobs git (LF normalises par "
+                                                          ".gitattributes text=auto), octets CRLF vivants reconstitues pour la comparaison des sceaux S70 ; "
+                                                          "aucun fichier vivant n'est modifie")},
         "s70_etat_vivant_nuit2": s70_viv,
         "s71_lecture_seule": {**tiers["s71"], "note": "lecture seule : les 21 sceaux S71 ne sont jamais reecrits par S72"},
         "scellements_s69_s70_s71_inchanges": tiers["scellements_s69_s70_s71_inchanges"],

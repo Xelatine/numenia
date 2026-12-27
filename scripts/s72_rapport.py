@@ -104,6 +104,10 @@ def construire() -> str:
     img_diag = diag.get("ic95_approx") or ["?", "?"]
     pointeur_r2 = r2.get("test_de_cause_prevu") or ""
     restauration = rest.get("restauration") or {}
+    ins_mes = ins.get("mesures") or []
+    lim_ab = sdoc.get("limite_preuve_ablation") or {}
+    k11_preuve = next((c.get("preuve") or {} for c in contraintes.get("controles") or [] if c.get("id") == "K11-protections"), {})
+    k10_preuve = next((c.get("preuve") or {} for c in contraintes.get("controles") or [] if c.get("id") == "K10-metrique-publiee"), {})
 
     L = []
     A = L.append
@@ -125,12 +129,14 @@ def construire() -> str:
       f"**[{', '.join(str(x) for x in tot.get('compteurs_reference_sans_r1') or [])}]**, prédictions et phases identiques, observation non perturbante = {oui(tot.get('observation_non_perturbante'))} ; "
       f"survivants identiques avec/sans R1 à chaque pas = {tot.get('n_points_survivants_identiques')}/{tot.get('n_points_decision')} (l'élimination par les exemples est inchangée) ; "
       f"R1 change **{tot.get('n_labels_changes')} labels sur 150** ({tot.get('n_changements_elargir')} en phase élargir sur {tot.get('n_points_elargir')} points, "
-      f"{tot.get('n_changements_resserrer')} en phase resserrer sur {tot.get('n_points_resserrer')} points unanimement confirmés) → verdict : `{tot.get('verdict')}`. La porte d'abandon 0/150 est franchie : R1 est dans le circuit.")
+      f"{tot.get('n_changements_resserrer')} en phase resserrer sur {tot.get('n_points_resserrer')} points unanimement confirmés) → verdict : `{tot.get('verdict')}`. La porte d'abandon 0/150 est franchie : R1 est dans le circuit. "
+      f"**Échec d'instrumentation publié** : sur le test S70 n°1 (`{ins_mes[0].get('regle_signature') if ins_mes else '?'}`), R1 ne maîtrise pas dans le préfixe S70 publié de {ins_mes[0].get('n_exemples_executes_avec_r1') if ins_mes else '?'} exemples : maitrise_r1=false, compteur critère {ins_mes[0].get('compteur_avec_r1') if ins_mes else '?'}/non-maîtrise, statut `{ins_mes[0].get('statut_avec_r1') if ins_mes else '?'}` (n_exemples_executes={ins_mes[0].get('n_exemples_executes_avec_r1') if ins_mes else '?'}, plafond 60 non atteint) ; delta d'instrumentation correspondant {ins_mes[0].get('delta_sans_r1_moins_avec_r1_sur_test_s70') if ins_mes else '?'}.")
     A(f"- **Les 3 mesures officielles inédites (plafonnées à 3, aucune 4e)** : compteurs **{tend.get('mesures_s72')}** (règles `{', '.join(tend.get('regles') or [])}`), "
       f"moyenne **{tend.get('moyenne_s72')}** contre baseline 5 (le chiffre moyen est au-dessus de la baseline, pas en dessous), "
       f"dernière = {sessions[-1].get('compteur') if sessions else '?'} ; critère 10/10 sondes tenues à l'écart, plafond 60, maîtrise 10/10 pour les 3 tests.")
     A(f"- **Ablation appariée R1 ON / R1 OFF sur les 3 tests officiels** : deltas (sans R1 − avec R1) = **{deltas}**, moyenne **{tend.get('ablation_delta_moyen')}**, "
-      f"{tend.get('ablation_n_deltas_positifs')}/3 deltas positifs. Seuils publiés : moyenne ≥ +1.0 ET au moins 2/3 deltas > 0 → **NON atteints** (retirer R1 ne dégrade pas le compteur moyen : il l'améliore en moyenne).")
+      f"{tend.get('ablation_n_deltas_positifs')}/3 deltas positifs. Seuils publiés : moyenne ≥ +1.0 ET au moins 2/3 deltas > 0 → **NON atteints** (retirer R1 ne dégrade pas le compteur moyen : il l'améliore en moyenne). "
+      "**Limite de preuve publiée (post-audit, sans relance)** : les tests 1 et 2 sont rejoués exactement depuis les seuls artefacts ; le test 3 n'est pas rejouable depuis les artefacts seuls (2 exemples R1 OFF du flux officiel non archivés en S72, seul le préfixe gagnant R1 ON de 1 exemple était conservé). La décision ne dépend pas de cette limite : tendance_descend=false (moyenne 7.0 > baseline 5) et significativité=false (p=0.858414) suffisent à imposer stagnation et R1 morte, quelle que soit l'ablation du test 3. Flux complet, graine et traces R1 ON/OFF désormais archivés par le code S72 pour toute exécution future.")
     A(f"- **Échantillon diagnostique pré-enregistré (300 tests synthétiques, graine {diag.get('graine')}, PAS une mesure officielle)** : R1 change {diag.get('n_tests_changes')}/300 tests "
       f"({diag.get('n_aides')} aides, {diag.get('n_nuis')} nuis), delta moyen sans R1 − avec R1 = **{diag.get('delta_moyen_sans_r1_moins_avec_r1')}**, "
       f"IC95 approx [{img_diag[0]}, {img_diag[1]}] ; test sign-flip ({sig.get('n_permutations')} permutations, graine {sig.get('graine')}, unilatéral H1 moyenne > 0) : **p = {sig.get('p_valeur')}** (seuil < 0.05) → non significatif ; "
@@ -153,7 +159,7 @@ def construire() -> str:
     A("")
     A(f"- **Protocole figé ET PUBLIÉ AVANT toute instrumentation et toute mesure** : `data/lab/s72/pont/protocole_cause.json` + `data/lab/s72/protocole_cause.md`, "
       f"daté `{proto.get('date')}`, **sha256 `{C.sha256_file(LAB / 'pont/protocole_cause.json')}`**, commit contrat `03727ea` (avant le premier point de décision). "
-      f"Il est figé = {oui(proto.get('fige'))}, publié avant toute mesure = {oui(proto.get('publie_avant_toute_mesure'))} ; son sha256 est reporté dans chaque artefact ultérieur (instrumentation, critère, sessions, diagnostic, décision).")
+      f"Il est figé = {oui(proto.get('fige'))}, publié avant toute mesure = {oui(proto.get('publie_avant_toute_mesure'))} ; son sha256 est reporté dans chaque artefact ultérieur (instrumentation, critère, sessions, ablation, diagnostic, décision) — vérifié par A1, y compris diagnostic et ablation après correction post-audit (champs ajoutés sans changer aucune mesure).")
     A(f"- **Horodatage de la chaîne** : protocole `{proto.get('date')}` ≤ instrumentation `{ins.get('date')}` ≤ critère `{crit.get('date')}` ≤ première mesure `{sessions[0].get('date') if sessions else '?'}` ≤ décision `{dec.get('date')}`. "
       "Aucune modification du protocole après la première mesure (sha relu par le vérificateur A1 : PASS).")
     A(f"- **Question de cause** : R1 (déduplication des hypothèses équivalentes dans le vote) est-il une cause de baisse du compteur d'apprentissage, sans toucher à l'élimination par les exemples (composante dominante intouchable) ?")
@@ -191,8 +197,14 @@ def construire() -> str:
       f"maîtrise 10/10 sondes tenues à l'écart et plafond 60 respectés pour chaque test ; compteurs avec R1 : {tend.get('mesures_s72')}.")
     A(f"- **Ablation appariée, test par test** : " + " ; ".join(
         f"test {a.get('n_session')} `{a.get('regle_signature')}` : avec R1 {a.get('compteur_avec_r1')}, sans R1 {a.get('compteur_sans_r1')}, delta {a.get('delta_sans_r1_moins_avec_r1'):+}, "
-        f"prédictions identiques = {oui(a.get('predictions_identiques'))}, survivants identiques = {oui(a.get('survivants_identiques_a_chaque_pas'))}"
+        f"prédictions identiques = {oui(a.get('predictions_identiques'))}, survivants identiques = {oui(a.get('survivants_identiques_a_chaque_pas'))}, "
+        f"rejouable depuis les artefacts publiés = {oui(a.get('rejouable_depuis_artefacts_publies'))}"
         for a in ab) + ".")
+    A("- **Rejeu de l'ablation publié** : " + " ; ".join(
+        f"test {r.get('n_session')} : préfixe archivé {r.get('prefixe_archive')} exemple(s), R1 ON rejoué = {r.get('avec_r1_rejoue', {}).get('compteur')}/{oui(r.get('avec_r1_rejoue', {}).get('maitrise'))}, "
+        f"R1 OFF rejoué = {r.get('sans_r1_rejoue', {}).get('compteur')}/{oui(r.get('sans_r1_rejoue', {}).get('maitrise'))}, conforme = {oui(r.get('sans_r1_conforme'))}, rejouable = {oui(r.get('rejouable_depuis_artefacts_publies'))}"
+        for r in ((next((c.get('preuve') or {} for c in pa.get('controles') or [] if c.get('id') == 'A4-mesures-et-ablation'), {}) or {}).get('rejouabilite_ablation') or [])) + ". "
+      + (str(lim_ab.get("portee_decision") or "").replace("la baisse exige", "La baisse exige").replace("significativite", "significativité")))
     lect_txt = " ; ".join(
         f"test {a.get('n_session')} (`{a.get('regle_signature')}`) : avec R1 {a.get('compteur_avec_r1')}, sans R1 {a.get('compteur_sans_r1')} (delta {a.get('delta_sans_r1_moins_avec_r1'):+})"
         for a in ab)
@@ -222,6 +234,7 @@ def construire() -> str:
       f"(écart {(ec2.get('ecart_reel_moins_rejeu') or {}).get('poids_moyen_inutiles'):+}), rangs identiques. Cause publiée : le rejeu S67 rejoue chaque nuit la même journée 2026-12-25 (64 tours) ; la nuit réelle 2 a consolidé la journée 2026-12-26 (1 tour) : "
       f"le rejeu garde sa valeur sur la nuit 1 mais ne prédit plus quand la journée réelle change. Publié tel quel. {courbe.get('conclusion')}.")
     A(f"- **Rattrapage** : {det_txt(etat.get('rattrapage') or {})}. Tri LoRA dans une nuit réelle : {(etat.get('tri_lora_dans_nuit_reelle') or {}).get('n_nuits_reelles_avec_tri_lora')} nuit — {(etat.get('tri_lora_dans_nuit_reelle') or {}).get('constat')}.")
+    A("- **Sorties S64 (hors S72, non maquillées)** : `data/lab/s64/buts/agenda.json` et `data/lab/s64/buts/agenda.scellement.json` ont été mis à jour par le cycle réel S67 le `2026-12-26T23:26:42+00:00` (pensée de la nuit `REV-22646ca7ef`, sceau S64 mis à jour par S67) ; `data/lab/s64/memoire.jsonl` porte 7 tours CLI (dates du `2026-12-25T19:58:59+00:00` au `2026-12-27T00:02:49+00:00`). Ces 3 fichiers restent hors S72, ne sont pas stagés et aucun script S64 n'a été modifié.")
     A(f"- **Cycle LoRA 3 : EN ATTENTE, non dû, rien forcé.** Date publiée `{lora.get('date_prevue')}` ({lora.get('jours_restants')} jours restants à l'audit), volume **{lora.get('volume_actuel')} < seuil {lora.get('seuil_volume')}** (2 × moyenne {(lora.get('moyenne_cycles_precedents'))}) ; "
       f"statut `{lora.get('statut')}`, dû = {oui(lora.get('du'))}, entraînement exécuté = {oui(lora.get('entrainement_execute'))}, forcé = {oui(lora.get('force'))}. "
       f"Dataset re-vérifié SANS entraînement : {((lora.get('dataset') or {}).get('n_episodes'))} épisodes, sha conforme = {oui((lora.get('dataset') or {}).get('sha256_conforme'))}, 0 fuite (scan {((lora.get('dataset') or {}).get('fuites_scan'))}, manifeste {((lora.get('dataset') or {}).get('fuites_manifeste'))}), "
@@ -284,11 +297,13 @@ def construire() -> str:
       f"S71 lecture seule : {s71_l.get('artefacts_scelles')} sceaux, tous valides = {oui(s71_l.get('tous_valides'))}, scellements inchangés = {oui(s71_l.get('scellements_inchanges'))} ; "
       f"S70 instantané scellé `5dfbe3f` : {s70_inst.get('n_valides')}/{s70_inst.get('n')} valides ; **S70 état vivant : {s70_viv.get('n_valides')}/{s70_viv.get('n')} valides, {s70_viv.get('n_non_valides')} en évolution** "
       f"({', '.join(s70_viv.get('fichiers_non_valides') or [])} : journal d'oubli LoRA 137 → 289 lignes et poids des épisodes mis à jour par le tri de la nuit 2) ; aucun sceau S70/S69/S71 réécrit ; "
-      "contre-tests TPM : original valide, altération détectée, autre clé refusée, export privé refusé, retrait → signature refusée. Preuves : `data/lab/s72/scellement/scellements_tpm.json` et `preuves_tpm.json`.")
-    A(f"- **Compteur (K8)** : `R1_DECLARE_MORT_NON_PRODUCTIF`, stagnation re-publiée, baseline 5 intacte, S68/S69/S70/S71 intactes, 3 mesures officielles S72, 0 4e relance ; vérificateur A re-exécuté 5/5 PASS sans relancer aucune mesure.")
+      "contre-tests TPM : original valide, altération détectée, autre clé refusée, export privé refusé, retrait → signature refusée. "
+      "Note TPM : les blobs git de l'instantané `5dfbe3f` sont stockés en LF par `.gitattributes` (`text=auto`), alors que les sceaux S70 portent sur les octets vivants CRLF ; le vérificateur en lecture seule reconstitue strictement le CRLF depuis le blob avant comparaison du digest, sans modifier aucun fichier vivant. Preuves : `data/lab/s72/scellement/scellements_tpm.json` et `preuves_tpm.json`.")
+    A(f"- **Compteur (K8)** : `R1_DECLARE_MORT_NON_PRODUCTIF`, stagnation re-publiée, baseline 5 intacte, S68/S69/S70/S71 intactes, 3 mesures officielles S72, 0 4e relance ; vérificateur A re-exécuté 5/5 PASS sans relancer aucune mesure : diagnostic pré-enregistré recalculé indépendamment depuis la graine 72 (delta moyen -0.38, p=0.858414), ablation rejouée exactement pour les tests 1 et 2, limite du test 3 publiée.")
     A(f"- **Protections (K11)** : aucun script S65..S71 modifié ; data/lab/s65, s66, s71 intacts ; data/lab/s67..s70 : uniquement les 14 sorties runtime de la nuit 2 réelle (publiées en Partie B) ; "
       "aucun sceau S69/S70/S71 modifié ; S72 = `scripts/s72_*` et `data/lab/s72/*` uniquement ; les modifications préexistantes du worktree hors périmètre ne sont ni touchées ni stagées. "
-      "Les sorties runtime de la nuit 2 (dont `data/lab/s64/buts/agenda.json` mis à jour par la consolidation) restent hors S72 et ne sont pas maquillées.")
+      "S64 divulgué et contrôlé par K11 : `data/lab/s64/buts/agenda.json` + `agenda.scellement.json` (pensée de la nuit 2 réelle ajoutée par S67, sceau S64 mis à jour par S67) et `data/lab/s64/memoire.jsonl` (7 tours CLI) restent hors S72, non stagés, non maquillés ; aucun script S64 modifié.")
+    A("- **Correction post-audit (sans relance d'aucune mesure)** : `protocole_sha256` ajouté à `diagnostic_r1.json` et `ablation_s72.json` (valeurs inchangées) ; compteur de l'instrumentation test S70 n°1 corrigé en 60/non-maîtrise (`n_exemples_executes=4`, R1 ne maîtrise pas) ; rejouabilité de l'ablation publiée (tests 1-2 rejoués, test 3 déclaré non rejouable faute de flux complet archivé) ; preuve TPM CRLF explicitée ; sorties S64 divulguées ; `s72_pont.py` archive désormais graine, flux complet et traces R1 ON/OFF pour toute exécution future. Constat : R1 reste morte non productive, la limite du test 3 ne change pas la décision.")
     A(f"- **Dettes** : compte des 5 dettes S70 reprises : {compte_txt} ; zéro dette sans statut = {oui(dettes_doc.get('zero_dette_sans_statut'))}, aucune partielle sans critère = {oui(dettes_doc.get('aucune_partielle_sans_critere'))} ; 7 dettes héritées S69 toutes RÉPARÉE.")
     A(f"- **Commits S72** (par partie, aucun push ; `origin/main` = `{sha_o.strip() or C.ORIGIN_ATTENDU}`) :")
     for l in [x for x in log_s72.splitlines() if x.strip()]:
@@ -313,6 +328,8 @@ def main() -> int:
     contraintes = _L("contraintes.json")
     etat = _L("nuits/etat_nuits_s72.json")
     lora = _L("lora/audit_cycle3_s72.json")
+    sdoc = _L("pont/sessions_s72.json")
+    lim_ab = sdoc.get("limite_preuve_ablation") or {}
     scel = _L("scellement/scellements_tpm.json")
     preuv = _L("scellement/preuves_tpm.json")
     n_s72 = len(__import__("s72_tpm").ARTEFACTS)
@@ -333,6 +350,7 @@ def main() -> int:
                   "premiere_nuit_commune": (etat.get("premiere_nuit_commune") or {}).get("a_eu_lieu"),
                   "lora_statut": lora.get("statut"), "lora_date_prevue": lora.get("date_prevue")},
         "contraintes": {"ok": contraintes.get("ok"), "n_pass": contraintes.get("n_pass"), "n_echec": contraintes.get("n_echec")},
+        "limite_preuve_ablation": lim_ab,
         "scellement_s72": {"n_artefacts_scelles_final": n_s72, "ok_preuves": preuv.get("ok"),
                            "s70_instantane": (preuv.get("s70_lecture_seule_instantane_scelle") or {}).get("n_valides"),
                            "s70_vivant": (preuv.get("s70_etat_vivant_nuit2") or {}).get("n_valides"),

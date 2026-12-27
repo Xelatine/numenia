@@ -13,7 +13,8 @@
   "n_labels_changes": 11,
   "verdict": "DANS LE CIRCUIT (11/150 labels changes)",
   "observation_non_perturbante": true,
-  "survivants_identiques_a_chaque_pas": true
+  "survivants_identiques_a_chaque_pas": true,
+  "n_tests_s70_non_maitrises_avec_r1": 1
  },
  "conditions": {
   "tendance_descend": false,
@@ -81,5 +82,27 @@
  },
  "baisse_publiee": false,
  "stagnation_publiee": true,
- "ok": true
+ "ok": true,
+ "limite_preuve": {
+  "rejouable": [
+   {
+    "n_session": 1,
+    "regle_signature": "longueur_ge_6_XOU_lettre_doublee",
+    "rejouable_depuis_artefacts_publies": true
+   },
+   {
+    "n_session": 2,
+    "regle_signature": "commence_voyelle_XOU_voyelles_ge_3",
+    "rejouable_depuis_artefacts_publies": true
+   },
+   {
+    "n_session": 3,
+    "regle_signature": "finit_voyelle_ET_voyelles_ge_3",
+    "rejouable_depuis_artefacts_publies": false
+   }
+  ],
+  "ablation_entierement_rejouable_depuis_artefacts_publies": false,
+  "cause": "archivage initial limite au prefixe gagnant R1 ON ; pour le test 3 (maitrise R1 ON au pas 1), les 2 exemples suivants necessaires a l'execution R1 OFF (compteur 3) n'ont pas ete enregistres ; le code S72 archive desormais graine, flux complet et traces R1 ON/OFF pour toute execution future ; aucune 4e mesure et aucune regeneration n'ont ete faites",
+  "portee_decision": "la baisse exige tendance_descend ET ablation probante ET significativite ET coherence ; tendance_descend=false (moyenne 7.0 > baseline 5) et significativite=false (p=0.858414) suffisent a imposer stagnation et R1 morte, quelle que soit l'ablation du test 3"
+ }
 }

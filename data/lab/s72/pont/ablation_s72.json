@@ -10,7 +10,21 @@
   "delta_sans_r1_moins_avec_r1": 0,
   "ablation_probante_pour_cette_regle": false,
   "predictions_identiques": true,
-  "survivants_identiques_a_chaque_pas": true
+  "survivants_identiques_a_chaque_pas": true,
+  "protocole_sha256": "73ab2e878a7e6e50d3d268d3ab5c89ae414d3333a79afb54b525a0c2705c6f75",
+  "rejouable_depuis_artefacts_publies": true,
+  "rejeu_avec_r1": {
+   "compteur": 9,
+   "maitrise": true,
+   "statut": "maitrise"
+  },
+  "rejeu_sans_r1": {
+   "compteur": 9,
+   "maitrise": true,
+   "statut": "maitrise",
+   "n_exemples_executes": 9
+  },
+  "prefixe_archive": 9
  },
  {
   "test_id": "CPT72-20261226T234533-commence_v",
@@ -23,7 +37,21 @@
   "delta_sans_r1_moins_avec_r1": -9,
   "ablation_probante_pour_cette_regle": false,
   "predictions_identiques": true,
-  "survivants_identiques_a_chaque_pas": true
+  "survivants_identiques_a_chaque_pas": true,
+  "protocole_sha256": "73ab2e878a7e6e50d3d268d3ab5c89ae414d3333a79afb54b525a0c2705c6f75",
+  "rejouable_depuis_artefacts_publies": true,
+  "rejeu_avec_r1": {
+   "compteur": 11,
+   "maitrise": true,
+   "statut": "maitrise"
+  },
+  "rejeu_sans_r1": {
+   "compteur": 2,
+   "maitrise": true,
+   "statut": "maitrise",
+   "n_exemples_executes": 2
+  },
+  "prefixe_archive": 11
  },
  {
   "test_id": "CPT72-20261226T234533-finit_voye",
@@ -36,6 +64,21 @@
   "delta_sans_r1_moins_avec_r1": 2,
   "ablation_probante_pour_cette_regle": true,
   "predictions_identiques": true,
-  "survivants_identiques_a_chaque_pas": true
+  "survivants_identiques_a_chaque_pas": true,
+  "protocole_sha256": "73ab2e878a7e6e50d3d268d3ab5c89ae414d3333a79afb54b525a0c2705c6f75",
+  "rejouable_depuis_artefacts_publies": false,
+  "rejeu_avec_r1": {
+   "compteur": 1,
+   "maitrise": true,
+   "statut": "maitrise"
+  },
+  "rejeu_sans_r1": {
+   "compteur": 60,
+   "maitrise": false,
+   "statut": "non_maitrise_exemples_epuises",
+   "n_exemples_executes": 1
+  },
+  "prefixe_archive": 1,
+  "raison_limite": "2 exemples supplementaires du flux officiel (R1 OFF) non archives lors de la mesure initiale : sessions_s72.json ne conservait que le prefixe gagnant R1 ON de 1 exemple ; le compteur sans R1 = 3 provient de l'execution initiale et n'est pas rejouable depuis les seuls artefacts publies ; la decision reste independante de cette limite (tendance_descend=false et significativite_diagnostique=false)"
  }
 ]

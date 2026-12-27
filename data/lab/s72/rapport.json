@@ -1,9 +1,9 @@
 {
  "schema": "numenia.s72.rapport/1",
  "session": "S72",
- "date": "2026-12-27T11:21:44+00:00",
+ "date": "2026-12-27T11:54:25+00:00",
  "fichier": "data/lab/s72/rapport.md",
- "sha256": "32bef3b8f632dfa340fa0a813ee975cf26905d31593affaf1ee96cfe3edd5e63",
+ "sha256": "109ce0cf58522d8ac5421eba6677b21cf5d8d145faa293f25396ac6695f8e609",
  "sections": [
   "## 1. En tête : le sort de R1 — mort non productive comme les priors, la stagnation re-publiée",
   "## 2. Le protocole de cause publié avant les mesures",
@@ -67,6 +67,28 @@
   "ok": true,
   "n_pass": 12,
   "n_echec": 0
+ },
+ "limite_preuve_ablation": {
+  "rejouable": [
+   {
+    "n_session": 1,
+    "regle_signature": "longueur_ge_6_XOU_lettre_doublee",
+    "rejouable_depuis_artefacts_publies": true
+   },
+   {
+    "n_session": 2,
+    "regle_signature": "commence_voyelle_XOU_voyelles_ge_3",
+    "rejouable_depuis_artefacts_publies": true
+   },
+   {
+    "n_session": 3,
+    "regle_signature": "finit_voyelle_ET_voyelles_ge_3",
+    "rejouable_depuis_artefacts_publies": false
+   }
+  ],
+  "ablation_entierement_rejouable_depuis_artefacts_publies": false,
+  "cause": "archivage initial limite au prefixe gagnant R1 ON ; pour le test 3 (maitrise R1 ON au pas 1), les 2 exemples suivants necessaires a l'execution R1 OFF (compteur 3) n'ont pas ete enregistres ; le code S72 archive desormais graine, flux complet et traces R1 ON/OFF pour toute execution future ; aucune 4e mesure et aucune regeneration n'ont ete faites",
+  "portee_decision": "la baisse exige tendance_descend ET ablation probante ET significativite ET coherence ; tendance_descend=false (moyenne 7.0 > baseline 5) et significativite=false (p=0.858414) suffisent a imposer stagnation et R1 morte, quelle que soit l'ablation du test 3"
  },
  "scellement_s72": {
   "n_artefacts_scelles_final": 29,

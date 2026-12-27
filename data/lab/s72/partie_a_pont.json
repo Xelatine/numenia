@@ -3,7 +3,7 @@
  "session": "S72",
  "partie": "A",
  "titre": "R1 : le test de cause avant le mecanisme",
- "date": "2026-12-26T23:45:44+00:00",
+ "date": "2026-12-27T11:50:10+00:00",
  "methode_independante": "Protocole fige avant tout ; choix de R1 par argument publie ; instrumentation 150 points ; porte d'abandon 0/150 ; 3 mesures officielles inedites + ablation appariee + significativite diagnostique si R1 est dans le circuit.",
  "ok": true,
  "n_controles": 5,
@@ -18,7 +18,7 @@
    "libelle": "A1 — le protocole de cause (definition de R1, ablation, delta de degradation, seuil de significativite p<0.05, regle de baisse) est fige et publie AVANT toute instrumentation et toute mesure ; son sha256 est reporte dans chaque artefact ulterieur",
    "statut": "PASS",
    "gravite": null,
-   "methode_independante": "Comparaison des horodatages protocole <= instrumentation <= critere <= premiere mesure ; sha256 du protocole recalcule et compare a instrumentation/critere/sessions/decision ; seuils relus.",
+   "methode_independante": "Comparaison des horodatages protocole <= instrumentation <= critere <= premiere mesure ; sha256 du protocole recalcule et compare a instrumentation/critere/sessions/ablation/diagnostic/decision ; seuils relus.",
    "preuve": {
     "protocole_date": "2026-12-26T23:45:05+00:00",
     "protocole_sha256": "73ab2e878a7e6e50d3d268d3ab5c89ae414d3333a79afb54b525a0c2705c6f75",
@@ -39,7 +39,15 @@
      "plafond": 60,
      "n_sondes": 10
     },
-    "decision_date": "2026-12-26T23:45:34+00:00"
+    "decision_date": "2026-12-26T23:45:34+00:00",
+    "sha256_reportes": {
+     "instrumentation": true,
+     "critere": true,
+     "sessions": true,
+     "ablation": true,
+     "diagnostic": true,
+     "decision": true
+    }
    },
    "proposition": null
   },
@@ -98,10 +106,10 @@
   },
   {
    "id": "A4-mesures-et-ablation",
-   "libelle": "A4 — si R1 est dans le circuit : exactement 3 mesures officielles inedites (regles/sondes jamais vues S67-S70, critere 10/10 annonce avant), ablation appariee R1 ON/OFF sur les 3 tests (elimination identique), echantillon diagnostique pre-enregistre 300 tests graine 72 + sign-flip 10 000 permutations p<0.05 ; si R1 est decoratif : aucune mesure officielle, aucun critere, aucun diagnostic",
+   "libelle": "A4 — si R1 est dans le circuit : exactement 3 mesures officielles inedites (regles/sondes jamais vues S67-S70, critere 10/10 annonce avant), ablation appariee R1 ON/OFF sur les 3 tests (elimination identique), echantillon diagnostique pre-enregistre 300 tests graine 72 + sign-flip 10 000 permutations p<0.05 ; diagnostic recalcule independamment depuis la graine 72, ablation rejouee depuis les artefacts publies (tests 1 et 2 exactement, test 3 declare non rejouable faute de flux complet archive, decision independante de cette limite) ; si R1 est decoratif : aucune mesure officielle, aucun critere, aucun diagnostic",
    "statut": "PASS",
    "gravite": null,
-   "methode_independante": "Lecture des sessions S72, de l'ablation appariee, du diagnostic et du critere ; controles d'unicite vs S67-S70, disjonction des sondes, horodatage critere < premiere mesure, parametres du test de significativite conformes au protocole.",
+   "methode_independante": "Lecture des sessions S72, de l'ablation appariee, du diagnostic et du critere ; controles d'unicite vs S67-S70, disjonction des sondes, horodatage critere < premiere mesure, parametres du test de significativite conformes au protocole ; recalcul complet du diagnostic graine 72 sans ecriture ; rejeu R1 ON/OFF des 3 tests officiels a partir des prefixes archives et declaration verifiee de la limite du test 3.",
    "preuve": {
     "signatures_s72": [
      "longueur_ge_6_XOU_lettre_doublee",
@@ -130,7 +138,21 @@
       "delta_sans_r1_moins_avec_r1": 0,
       "ablation_probante_pour_cette_regle": false,
       "predictions_identiques": true,
-      "survivants_identiques_a_chaque_pas": true
+      "survivants_identiques_a_chaque_pas": true,
+      "protocole_sha256": "73ab2e878a7e6e50d3d268d3ab5c89ae414d3333a79afb54b525a0c2705c6f75",
+      "rejouable_depuis_artefacts_publies": true,
+      "rejeu_avec_r1": {
+       "compteur": 9,
+       "maitrise": true,
+       "statut": "maitrise"
+      },
+      "rejeu_sans_r1": {
+       "compteur": 9,
+       "maitrise": true,
+       "statut": "maitrise",
+       "n_exemples_executes": 9
+      },
+      "prefixe_archive": 9
      },
      {
       "test_id": "CPT72-20261226T234533-commence_v",
@@ -143,7 +165,21 @@
       "delta_sans_r1_moins_avec_r1": -9,
       "ablation_probante_pour_cette_regle": false,
       "predictions_identiques": true,
-      "survivants_identiques_a_chaque_pas": true
+      "survivants_identiques_a_chaque_pas": true,
+      "protocole_sha256": "73ab2e878a7e6e50d3d268d3ab5c89ae414d3333a79afb54b525a0c2705c6f75",
+      "rejouable_depuis_artefacts_publies": true,
+      "rejeu_avec_r1": {
+       "compteur": 11,
+       "maitrise": true,
+       "statut": "maitrise"
+      },
+      "rejeu_sans_r1": {
+       "compteur": 2,
+       "maitrise": true,
+       "statut": "maitrise",
+       "n_exemples_executes": 2
+      },
+      "prefixe_archive": 11
      },
      {
       "test_id": "CPT72-20261226T234533-finit_voye",
@@ -156,7 +192,22 @@
       "delta_sans_r1_moins_avec_r1": 2,
       "ablation_probante_pour_cette_regle": true,
       "predictions_identiques": true,
-      "survivants_identiques_a_chaque_pas": true
+      "survivants_identiques_a_chaque_pas": true,
+      "protocole_sha256": "73ab2e878a7e6e50d3d268d3ab5c89ae414d3333a79afb54b525a0c2705c6f75",
+      "rejouable_depuis_artefacts_publies": false,
+      "rejeu_avec_r1": {
+       "compteur": 1,
+       "maitrise": true,
+       "statut": "maitrise"
+      },
+      "rejeu_sans_r1": {
+       "compteur": 60,
+       "maitrise": false,
+       "statut": "non_maitrise_exemples_epuises",
+       "n_exemples_executes": 1
+      },
+      "prefixe_archive": 1,
+      "raison_limite": "2 exemples supplementaires du flux officiel (R1 OFF) non archives lors de la mesure initiale : sessions_s72.json ne conservait que le prefixe gagnant R1 ON de 1 exemple ; le compteur sans R1 = 3 provient de l'execution initiale et n'est pas rejouable depuis les seuls artefacts publies ; la decision reste independante de cette limite (tendance_descend=false et significativite_diagnostique=false)"
      }
     ],
     "diagnostic": {
@@ -177,6 +228,69 @@
       "seuil_pratique_atteint": false
      }
     },
+    "diagnostic_recalcule": {
+     "ok": true,
+     "delta_moyen": -0.38,
+     "p_valeur": 0.858414
+    },
+    "rejouabilite_ablation": [
+     {
+      "n_session": 1,
+      "regle_signature": "longueur_ge_6_XOU_lettre_doublee",
+      "prefixe_archive": 9,
+      "avec_r1_rejoue": {
+       "compteur": 9,
+       "maitrise": true,
+       "statut": "maitrise"
+      },
+      "sans_r1_rejoue": {
+       "compteur": 9,
+       "maitrise": true,
+       "statut": "maitrise"
+      },
+      "avec_r1_conforme": true,
+      "sans_r1_conforme": true,
+      "rejouable_depuis_artefacts_publies": true
+     },
+     {
+      "n_session": 2,
+      "regle_signature": "commence_voyelle_XOU_voyelles_ge_3",
+      "prefixe_archive": 11,
+      "avec_r1_rejoue": {
+       "compteur": 11,
+       "maitrise": true,
+       "statut": "maitrise"
+      },
+      "sans_r1_rejoue": {
+       "compteur": 2,
+       "maitrise": true,
+       "statut": "maitrise"
+      },
+      "avec_r1_conforme": true,
+      "sans_r1_conforme": true,
+      "rejouable_depuis_artefacts_publies": true
+     },
+     {
+      "n_session": 3,
+      "regle_signature": "finit_voyelle_ET_voyelles_ge_3",
+      "prefixe_archive": 1,
+      "avec_r1_rejoue": {
+       "compteur": 1,
+       "maitrise": true,
+       "statut": "maitrise"
+      },
+      "sans_r1_rejoue": {
+       "compteur": 60,
+       "maitrise": false,
+       "statut": "non_maitrise_exemples_epuises"
+      },
+      "avec_r1_conforme": true,
+      "sans_r1_conforme": false,
+      "rejouable_depuis_artefacts_publies": false
+     }
+    ],
+    "ablation_entierement_rejouable_depuis_artefacts_publies": false,
+    "limite_preuve": "test 3 : flux officiel complet non archive lors de la mesure initiale (prefixe gagnant R1 ON de 1 exemple seulement) ; le compteur sans R1 = 3 provient de l'execution initiale et n'est pas rejouable depuis les seuls artefacts publies ; tests 1 et 2 rejoues exactement ; la decision reste independante de cette limite car tendance_descend=false et significativite_diagnostique=false",
     "critere_date": "2026-12-26T23:45:33+00:00",
     "premiere_session": "2026-12-26T23:45:33+00:00",
     "n_mesures_officielles": 3
@@ -217,7 +331,8 @@
       "non_executee_s72": true,
       "statut": "NOMMEE avec son protocole de cause — NON TESTEE en S72 (un mecanisme par session)",
       "protocole_ref": "data/lab/s72/pont/r2_protocole.json"
-     }
+     },
+     "decision_robuste_sans_ablation_test3": true
     },
     "reference": {
      "baseline_s67": {
@@ -344,7 +459,8 @@
    ],
    "observation_non_perturbante": true,
    "survivants_identiques_a_chaque_pas": true,
-   "verdict": "DANS LE CIRCUIT (11/150 labels changes)"
+   "verdict": "DANS LE CIRCUIT (11/150 labels changes)",
+   "n_tests_s70_non_maitrises_avec_r1": 1
   },
   "mesures": [
    {
@@ -352,8 +468,8 @@
     "regle_signature": "finit_voyelle_XOU_lettre_doublee",
     "compteur_publie_s70": 4,
     "compteur_reference_sans_r1": 4,
-    "compteur_avec_r1": 4,
-    "delta_sans_r1_moins_avec_r1_sur_test_s70": 0,
+    "compteur_avec_r1": 60,
+    "delta_sans_r1_moins_avec_r1_sur_test_s70": -56,
     "maitrise_reference": true,
     "maitrise_r1": false,
     "predictions_ref_identiques_s70": true,
@@ -434,7 +550,10 @@
       "predit_sans_r1": "OUI",
       "predit_avec_r1": "NON"
      }
-    ]
+    ],
+    "n_exemples_executes_avec_r1": 4,
+    "statut_avec_r1": "non_maitrise_exemples_epuises",
+    "note_compteur": "prefixe S70 publie de 4 exemples epuise : R1 ne maitrise pas ; compteur critere = 60/non_maitrise, avec n_exemples_executes=4 (plafond 60 non atteint) ; delta calcule avec ce compteur critere"
    },
    {
     "n_session": 2,
@@ -467,7 +586,9 @@
       "predit_sans_r1": "OUI",
       "predit_avec_r1": "NON"
      }
-    ]
+    ],
+    "n_exemples_executes_avec_r1": 9,
+    "statut_avec_r1": "maitrise"
    },
    {
     "n_session": 3,
@@ -508,7 +629,9 @@
       "predit_sans_r1": "OUI",
       "predit_avec_r1": "NON"
      }
-    ]
+    ],
+    "n_exemples_executes_avec_r1": 2,
+    "statut_avec_r1": "maitrise"
    }
   ],
   "ok": true
@@ -1833,7 +1956,10 @@
       "poids_oui": 0,
       "poids_non": 1
      }
-    ]
+    ],
+    "ablation_rejouable_depuis_artefacts_publies": true,
+    "flux_complet_archive": false,
+    "mode_archivage_initial": "prefixe_gagnant_R1_ON_seulement"
    },
    {
     "schema": "numenia.s72.compteur.session/1",
@@ -3305,7 +3431,10 @@
       "poids_oui": 0,
       "poids_non": 1
      }
-    ]
+    ],
+    "ablation_rejouable_depuis_artefacts_publies": true,
+    "flux_complet_archive": false,
+    "mode_archivage_initial": "prefixe_gagnant_R1_ON_seulement"
    },
    {
     "schema": "numenia.s72.compteur.session/1",
@@ -3567,7 +3696,11 @@
       "poids_oui": 5,
       "poids_non": 4
      }
-    ]
+    ],
+    "ablation_rejouable_depuis_artefacts_publies": false,
+    "flux_complet_archive": false,
+    "mode_archivage_initial": "prefixe_gagnant_R1_ON_seulement",
+    "raison_limite": "2 exemples supplementaires du flux officiel (R1 OFF) non archives lors de la mesure initiale : sessions_s72.json ne conservait que le prefixe gagnant R1 ON de 1 exemple ; le compteur sans R1 = 3 provient de l'execution initiale et n'est pas rejouable depuis les seuls artefacts publies ; la decision reste independante de cette limite (tendance_descend=false et significativite_diagnostique=false)"
    }
   ],
   "ablation": [
@@ -3655,6 +3788,28 @@
    "code": 20,
    "label": "compteur S72 : R1 (deduplication par classe d'equivalence) teste par ablation, 3 mesures inedites",
    "origine": "S72"
+  },
+  "limite_preuve_ablation": {
+   "rejouable": [
+    {
+     "n_session": 1,
+     "regle_signature": "longueur_ge_6_XOU_lettre_doublee",
+     "rejouable_depuis_artefacts_publies": true
+    },
+    {
+     "n_session": 2,
+     "regle_signature": "commence_voyelle_XOU_voyelles_ge_3",
+     "rejouable_depuis_artefacts_publies": true
+    },
+    {
+     "n_session": 3,
+     "regle_signature": "finit_voyelle_ET_voyelles_ge_3",
+     "rejouable_depuis_artefacts_publies": false
+    }
+   ],
+   "ablation_entierement_rejouable_depuis_artefacts_publies": false,
+   "cause": "archivage initial limite au prefixe gagnant R1 ON ; pour le test 3 (maitrise R1 ON au pas 1), les 2 exemples suivants necessaires a l'execution R1 OFF (compteur 3) n'ont pas ete enregistres ; le code S72 archive desormais graine, flux complet et traces R1 ON/OFF pour toute execution future ; aucune 4e mesure et aucune regeneration n'ont ete faites",
+   "portee_decision": "la baisse exige tendance_descend ET ablation probante ET significativite ET coherence ; tendance_descend=false (moyenne 7.0 > baseline 5) et significativite=false (p=0.858414) suffisent a imposer stagnation et R1 morte, quelle que soit l'ablation du test 3"
   }
  },
  "ablation": [
@@ -3669,7 +3824,21 @@
    "delta_sans_r1_moins_avec_r1": 0,
    "ablation_probante_pour_cette_regle": false,
    "predictions_identiques": true,
-   "survivants_identiques_a_chaque_pas": true
+   "survivants_identiques_a_chaque_pas": true,
+   "protocole_sha256": "73ab2e878a7e6e50d3d268d3ab5c89ae414d3333a79afb54b525a0c2705c6f75",
+   "rejouable_depuis_artefacts_publies": true,
+   "rejeu_avec_r1": {
+    "compteur": 9,
+    "maitrise": true,
+    "statut": "maitrise"
+   },
+   "rejeu_sans_r1": {
+    "compteur": 9,
+    "maitrise": true,
+    "statut": "maitrise",
+    "n_exemples_executes": 9
+   },
+   "prefixe_archive": 9
   },
   {
    "test_id": "CPT72-20261226T234533-commence_v",
@@ -3682,7 +3851,21 @@
    "delta_sans_r1_moins_avec_r1": -9,
    "ablation_probante_pour_cette_regle": false,
    "predictions_identiques": true,
-   "survivants_identiques_a_chaque_pas": true
+   "survivants_identiques_a_chaque_pas": true,
+   "protocole_sha256": "73ab2e878a7e6e50d3d268d3ab5c89ae414d3333a79afb54b525a0c2705c6f75",
+   "rejouable_depuis_artefacts_publies": true,
+   "rejeu_avec_r1": {
+    "compteur": 11,
+    "maitrise": true,
+    "statut": "maitrise"
+   },
+   "rejeu_sans_r1": {
+    "compteur": 2,
+    "maitrise": true,
+    "statut": "maitrise",
+    "n_exemples_executes": 2
+   },
+   "prefixe_archive": 11
   },
   {
    "test_id": "CPT72-20261226T234533-finit_voye",
@@ -3695,7 +3878,22 @@
    "delta_sans_r1_moins_avec_r1": 2,
    "ablation_probante_pour_cette_regle": true,
    "predictions_identiques": true,
-   "survivants_identiques_a_chaque_pas": true
+   "survivants_identiques_a_chaque_pas": true,
+   "protocole_sha256": "73ab2e878a7e6e50d3d268d3ab5c89ae414d3333a79afb54b525a0c2705c6f75",
+   "rejouable_depuis_artefacts_publies": false,
+   "rejeu_avec_r1": {
+    "compteur": 1,
+    "maitrise": true,
+    "statut": "maitrise"
+   },
+   "rejeu_sans_r1": {
+    "compteur": 60,
+    "maitrise": false,
+    "statut": "non_maitrise_exemples_epuises",
+    "n_exemples_executes": 1
+   },
+   "prefixe_archive": 1,
+   "raison_limite": "2 exemples supplementaires du flux officiel (R1 OFF) non archives lors de la mesure initiale : sessions_s72.json ne conservait que le prefixe gagnant R1 ON de 1 exemple ; le compteur sans R1 = 3 provient de l'execution initiale et n'est pas rejouable depuis les seuls artefacts publies ; la decision reste independante de cette limite (tendance_descend=false et significativite_diagnostique=false)"
   }
  ],
  "diagnostic": {
@@ -3727,7 +3925,8 @@
    "seuil_pratique": 0.5,
    "seuil_pratique_atteint": false
   },
-  "ok": true
+  "ok": true,
+  "protocole_sha256": "73ab2e878a7e6e50d3d268d3ab5c89ae414d3333a79afb54b525a0c2705c6f75"
  },
  "decision": {
   "schema": "numenia.s72.pont.decision/1",
@@ -3744,7 +3943,8 @@
    "n_labels_changes": 11,
    "verdict": "DANS LE CIRCUIT (11/150 labels changes)",
    "observation_non_perturbante": true,
-   "survivants_identiques_a_chaque_pas": true
+   "survivants_identiques_a_chaque_pas": true,
+   "n_tests_s70_non_maitrises_avec_r1": 1
   },
   "conditions": {
    "tendance_descend": false,
@@ -3812,7 +4012,29 @@
   },
   "baisse_publiee": false,
   "stagnation_publiee": true,
-  "ok": true
+  "ok": true,
+  "limite_preuve": {
+   "rejouable": [
+    {
+     "n_session": 1,
+     "regle_signature": "longueur_ge_6_XOU_lettre_doublee",
+     "rejouable_depuis_artefacts_publies": true
+    },
+    {
+     "n_session": 2,
+     "regle_signature": "commence_voyelle_XOU_voyelles_ge_3",
+     "rejouable_depuis_artefacts_publies": true
+    },
+    {
+     "n_session": 3,
+     "regle_signature": "finit_voyelle_ET_voyelles_ge_3",
+     "rejouable_depuis_artefacts_publies": false
+    }
+   ],
+   "ablation_entierement_rejouable_depuis_artefacts_publies": false,
+   "cause": "archivage initial limite au prefixe gagnant R1 ON ; pour le test 3 (maitrise R1 ON au pas 1), les 2 exemples suivants necessaires a l'execution R1 OFF (compteur 3) n'ont pas ete enregistres ; le code S72 archive desormais graine, flux complet et traces R1 ON/OFF pour toute execution future ; aucune 4e mesure et aucune regeneration n'ont ete faites",
+   "portee_decision": "la baisse exige tendance_descend ET ablation probante ET significativite ET coherence ; tendance_descend=false (moyenne 7.0 > baseline 5) et significativite=false (p=0.858414) suffisent a imposer stagnation et R1 morte, quelle que soit l'ablation du test 3"
+  }
  },
  "r2_protocole": {
   "schema": "numenia.s72.pont.r2_protocole/1",

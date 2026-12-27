@@ -16,10 +16,12 @@
       stagnation re-publiee, R2 nommee non testee ; baseline 5 jamais reecrite ; 0 4e relance
   K9  aucun push (origin/main d53b8bd) + commits S72 Partie A, B, C presents (D = cloture)
   K10 chaque mecanisme S72 publie SA metrique chiffree + sceaux S72, 21 S71, 19 S69 et 27 S70 (instantane
-      scelle 5dfbe3f) valides TPM en lecture seule ; etat vivant S70 25/27 (2 fichiers en evolution nuit 2)
+      scelle 5dfbe3f) valides TPM en lecture seule ; etat vivant S70 25/27 (2 fichiers en evolution nuit 2) ;
+      provenance protocole dans ablation/diagnostic ; rejouabilite ablation publiee (tests 1-2 rejoues, test 3 declare limite)
   K11 protections : S65..S71 aucun script modifie ; data/lab/s65,s66,s71 intacts ; data/lab/s67..s70 :
       uniquement les 14 sorties runtime de la nuit 2 reelle (publiees Partie B) ; aucun sceau S69/S70/S71
-      modifie ; S72 = scripts/s72_* et data/lab/s72 uniquement
+      modifie ; S72 = scripts/s72_* et data/lab/s72 uniquement ; S64 : agenda.json + agenda.scellement.json
+      (pensee de la nuit 2 reelle par S67) et memoire.jsonl (7 tours CLI) declares hors S72, non stages
   K12 verificateurs S67/S68/S69/S70/S71 tous PASS sur l'instantane scelle 5dfbe3f + runtime S68 re-teste
       + mutants de fidelite re-executes (E2 echoue toujours si la regle « cacher est de la censure » est retiree)
 """
@@ -487,6 +489,8 @@ def executer() -> dict:
         ec2 = next((x for x in courbe.get("ecarts_rejeu_vs_reel") or [] if x.get("nuit") == 2), {})
         s70i = (tiers or {}).get("s70_instantane_scelle") or {}
         s70v = (tiers or {}).get("s70_vivant") or {}
+        proto_sha_k10 = C.sha256_file(LAB / "pont/protocole_cause.json")
+        ins_mes = ins.get("mesures") or []
         ok_met = bool(
             pa.get("ok") is True and pb.get("ok") is True and pc.get("ok") is True
             and tot.get("n_points_decision") == 150 and tot.get("n_labels_changes") == 11
@@ -500,6 +504,15 @@ def executer() -> dict:
             and len(ab) == 3 and [a.get("delta_sans_r1_moins_avec_r1") for a in ab] == [0, -9, 2]
             and diag.get("n_tests") == 300 and diag.get("graine") == 72
             and (diag.get("test_significativite") or {}).get("p_valeur") == 0.858414
+            and diag.get("protocole_sha256") == proto_sha_k10
+            and all(a.get("protocole_sha256") == proto_sha_k10 for a in ab)
+            and [a.get("rejouable_depuis_artefacts_publies") for a in ab] == [True, True, False]
+            and all(a.get("raison_limite") for a in ab if a.get("rejouable_depuis_artefacts_publies") is False)
+            and bool(sdoc.get("limite_preuve_ablation"))
+            and len(ins_mes) == 3 and ins_mes[0].get("maitrise_r1") is False
+            and ins_mes[0].get("compteur_avec_r1") == 60 and ins_mes[0].get("n_exemples_executes_avec_r1") == 4
+            and ins_mes[0].get("statut_avec_r1") == "non_maitrise_exemples_epuises"
+            and tot.get("n_tests_s70_non_maitrises_avec_r1") == 1
             and dettes.get("zero_dette_sans_statut") is True and dettes.get("aucune_partielle_sans_critere") is True
             and dettes.get("partielles_restantes") == []
             and dettes.get("compte_dettes_s70_reprises") == {"REPAREE": 4, "PARTIELLE": 0, "PERMANENTE": 0, "PERMANENTE-CONDITIONNELLE": 1}
@@ -546,6 +559,12 @@ def executer() -> dict:
                                            "s70_vivant": {"n": s70v.get("n"), "n_valides": s70v.get("n_valides"), "fichiers_non_valides": s70v.get("fichiers_non_valides")},
                                            "s71": {"n": (tiers or {}).get("s71", {}).get("artefacts_scelles"), "ok": (tiers or {}).get("s71", {}).get("tous_valides")},
                                            "scellements_inchanges": (tiers or {}).get("scellements_s69_s70_s71_inchanges")},
+                    "provenance_protocole": {"diagnostic": diag.get("protocole_sha256") == proto_sha_k10,
+                                              "ablation": all(a.get("protocole_sha256") == proto_sha_k10 for a in ab)},
+                    "rejouabilite_ablation": [a.get("rejouable_depuis_artefacts_publies") for a in ab],
+                    "limite_preuve_ablation": sdoc.get("limite_preuve_ablation"),
+                    "instrumentation_s70": {"n_non_maitrises_r1": tot.get("n_tests_s70_non_maitrises_avec_r1"),
+                                             "mesure1": {k: ins_mes[0].get(k) for k in ("maitrise_r1", "compteur_avec_r1", "n_exemples_executes_avec_r1", "statut_avec_r1")} if ins_mes else {}},
                     "parties_ok": {"A": pa.get("ok"), "B": pb.get("ok"), "C": pc.get("ok")}}
     except Exception as exc:
         ok_met = False
@@ -565,21 +584,34 @@ def executer() -> dict:
     st_lignes = [l for l in st.splitlines() if l.strip()]
     status_hors = []
     for l in st_lignes:
-        p = l[3:].strip().strip('"').replace("\\", "/")
+        parts = l.strip().split(None, 1)
+        p = (parts[1] if len(parts) > 1 else "").strip().strip('"').replace("\\", "/")
         if not (p.startswith("scripts/s72_") or p.startswith("data/lab/s72/") or p in RUNTIME_NUIT2):
             status_hors.append(l)
     rc_sc, st_seals, _ = C.git("status", "--porcelain", "--", "data/lab/s69/scellement", "data/lab/s70/scellement", "data/lab/s71/scellement")
     rc_sd, diff_seals, _ = C.git("diff", "--name-only", f"{BASELINE_S71}..HEAD", "--", "data/lab/s69/scellement", "data/lab/s70/scellement", "data/lab/s71/scellement")
     seals_bouges = [l for l in (st_seals + "\n" + diff_seals).splitlines() if l.strip()]
-    ok_prot = bool(not hors and not status_hors and not seals_bouges)
+    rc_s64, st_s64, _ = C.git("status", "--porcelain", "--", "scripts/s64_*", "data/lab/s64")
+    s64_lignes = [l for l in st_s64.splitlines() if l.strip()]
+    S64_RUNTIME_CONNUS = {"data/lab/s64/buts/agenda.json", "data/lab/s64/buts/agenda.scellement.json", "data/lab/s64/memoire.jsonl"}
+    s64_hors = []
+    for l in s64_lignes:
+        parts = l.strip().split(None, 1)
+        p = (parts[1] if len(parts) > 1 else "").strip().strip('"').replace("\\", "/")
+        if p not in S64_RUNTIME_CONNUS:
+            s64_hors.append(l)
+    ok_prot = bool(not hors and not status_hors and not seals_bouges and not s64_hors)
     preuve_prot = {"perimetre_commits": noms, "hors_perimetre": hors, "status_protege": st_lignes, "status_hors_perimetre": status_hors,
                    "sceaux_s69_s70_s71_bouges": seals_bouges,
                    "whitelist_runtime_nuit2": sorted(RUNTIME_NUIT2),
-                   "note": "S72 = scripts/s72_* et data/lab/s72/* uniquement ; aucun script S65..S71 modifie ; data/lab/s65,s66,s71 intacts ; data/lab/s67..s70 : uniquement les 14 sorties runtime de la nuit 2 reelle (publiees Partie B) ; aucun sceau S69/S70/S71 modifie ; les modifications preexistantes du worktree hors perimetre ne sont ni touchees ni stagees"}
+                   "s64_status": s64_lignes, "s64_runtime_connus": sorted(S64_RUNTIME_CONNUS), "s64_hors_perimetre": s64_hors,
+                   "s64_divulgation": {"agenda_json_et_scellement": "pensee de la nuit 2 reelle ajoutee par S67 le 2026-12-26T23:26:42+00:00 ; sceau S64 mis a jour par S67 ; hors S72, non staged, non maquille",
+                                         "memoire_jsonl": "7 tours CLI (dates 2026-12-25T19:58:59+00:00 a 2026-12-27T00:02:49+00:00) presents dans le worktree ; hors S72, non modifies par les scripts S72, non staged"},
+                   "note": "S72 = scripts/s72_* et data/lab/s72/* uniquement ; aucun script S65..S71 modifie ; data/lab/s65,s66,s71 intacts ; data/lab/s67..s70 : uniquement les 14 sorties runtime de la nuit 2 reelle (publiees Partie B) ; aucun sceau S69/S70/S71 modifie ; S64 : 3 fichiers runtime/CLI declares hors S72 et non stages ; les modifications preexistantes du worktree hors perimetre ne sont ni touchees ni stagees"}
     Ctl.append(C.controle(
-        "K11-protections", "S72 contrainte — aucun script S65..S71 modifie ; data/lab/s65,s66,s71 intacts ; data/lab/s67..s70 : uniquement les 14 sorties runtime de la nuit 2 reelle publiees ; aucun sceau S69/S70/S71 modifie ; S72 = scripts/s72_* et data/lab/s72 uniquement",
+        "K11-protections", "S72 contrainte — aucun script S65..S71 modifie ; data/lab/s65,s66,s71 intacts ; data/lab/s67..s70 : uniquement les 14 sorties runtime de la nuit 2 reelle publiees ; aucun sceau S69/S70/S71 modifie ; S72 = scripts/s72_* et data/lab/s72 uniquement ; S64 : agenda.json + agenda.scellement.json (nuit 2 S67) et memoire.jsonl (tours CLI) declares hors S72, non staged",
         "PASS" if ok_prot else "ECHEC", "majeure" if not ok_prot else None,
-        "Comparaison git diff 5dfbe3f..HEAD et git status sur scripts/data ; whitelist S72 + les 14 sorties runtime de la nuit 2 ; controle dedie des fichiers de scellement S69/S70/S71.",
+        "Comparaison git diff 5dfbe3f..HEAD et git status sur scripts/data ; whitelist S72 + les 14 sorties runtime de la nuit 2 ; controle dedie des fichiers de scellement S69/S70/S71 ; statut S64 verifie et divulgue.",
         preuve_prot, "Restaurer tout fichier protege modifie hors whitelist."))
     # K12 verifs S67..S71 + runtime + mutants
     try:
@@ -654,7 +686,7 @@ if __name__ == "__main__":
     C.write_json(LAB / "contraintes.json", res)
     C.write_json(LAB / "partie_d_integrite.json", C.partie(
         "D", "L'integrite totale S72 (contraintes K1-K12)",
-        "Suites S56/S54/S46b, digests, hors-ligne, fiche-jamais-dataset, oubli journalise, rollback, identite 8/8, compteur S72 (R1 morte non productive, stagnation re-publiee), commits/push, metriques, protections (runtime nuit 2 whitelistee), verificateurs S67..S71 sur l'instantane scelle 5dfbe3f + runtime + mutants de fidelite.",
+        "Suites S56/S54/S46b, digests, hors-ligne, fiche-jamais-dataset, oubli journalise, rollback, identite 8/8, compteur S72 (R1 morte non productive, stagnation re-publiee), commits/push, metriques, protections (runtime nuit 2 whitelistee + S64 divulgue), verificateurs S67..S71 sur l'instantane scelle 5dfbe3f + runtime + mutants de fidelite.",
         res["controles"], notes=["K9 verifie A-C presents ; le commit de cloture S72 Partie D (contraintes + rapport + scellement) suit.",
                                  "Les verificateurs S67..S71 tournent sur l'instantane scelle git 5dfbe3f ; les donnees vivantes (nuit 2 reelle en rattrapage) sont restaurees a l'identique apres."]))
     print(json.dumps({"ok": res["ok"], "n_pass": res["n_pass"], "n_echec": res["n_echec"], "n_dette": res["n_dette"],

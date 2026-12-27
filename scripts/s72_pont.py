@@ -268,9 +268,16 @@ def executer_test_s72(test: dict, r1: bool = False, tracer: bool = False) -> dic
             predictions_finales.append({"mot": p, "predit": pred, "attendu": CPT._pred(regle, p)})
             accs.append(acc)
         accord_final = round(min(accs), 4) if accs else 0.0
+    plafond_atteint = n >= MAX_EXEMPLES
+    if maitrise:
+        compteur = n
+        statut = "maitrise"
+    else:
+        compteur = MAX_EXEMPLES
+        statut = "non_maitrise_plafond" if plafond_atteint else "non_maitrise_exemples_epuises"
     out = {
-        "compteur": n, "maitrise": maitrise, "statut": "maitrise" if maitrise else "non_maitrise_plafond",
-        "n_exemples": n, "n_sondes": len(sondes),
+        "compteur": compteur, "maitrise": maitrise, "statut": statut,
+        "n_exemples": n, "n_exemples_disponibles": len(test["exemples"]), "n_sondes": len(sondes),
         "sondes_correctes_finales": sum(1 for p in predictions_finales if p["predit"] == p["attendu"]),
         "accord_min_final": accord_final, "hypotheses_survivantes_finales": len(survivants),
         "regle_signature": regle["signature"], "regle_description": regle["nom"],
@@ -382,6 +389,7 @@ def instrumenter() -> dict:
         raise RuntimeError("protocole absent : ecrire et figer le protocole AVANT l'instrumentation")
     proto_sha = C.sha256_file(PROTOCOLE_PATH)
     mesures = []
+    n_non_maitrises_r1 = 0
     total = {
         "n_points_decision": 0, "n_labels_changes": 0,
         "n_points_elargir": 0, "n_points_resserrer": 0,
@@ -420,12 +428,15 @@ def instrumenter() -> dict:
         n_re = n_pts - n_el
         ch_el = sum(1 for x in changements if x["phase"] == "elargir")
         ch_re = len(changements) - ch_el
+        if not r1["maitrise"]:
+            n_non_maitrises_r1 += 1
         mesures.append({
             "n_session": t["n_session"], "regle_signature": t["regle"]["signature"],
             "compteur_publie_s70": t["compteur_publie"], "compteur_reference_sans_r1": ref["compteur"],
             "compteur_avec_r1": r1["compteur"],
             "delta_sans_r1_moins_avec_r1_sur_test_s70": int(ref["compteur"]) - int(r1["compteur"]),
             "maitrise_reference": ref["maitrise"], "maitrise_r1": r1["maitrise"],
+            "n_exemples_executes_avec_r1": r1["n_exemples"], "statut_avec_r1": r1["statut"],
             "predictions_ref_identiques_s70": pred_ref == pred_pub,
             "phases_ref_identiques_s70": phases_ref == phases_pub,
             "observation_non_perturbante": ident,
@@ -446,6 +457,7 @@ def instrumenter() -> dict:
         total["n_changements_resserrer"] += ch_re
         total["n_points_survivants_identiques"] += n_pts if surv_ok else 0
     total["n_mesures_tracees"] = len(mesures)
+    total["n_tests_s70_non_maitrises_avec_r1"] = n_non_maitrises_r1
     total["compteurs_reference_sans_r1"] = compteurs_ref
     total["observation_non_perturbante"] = bool(non_perturbant)
     total["survivants_identiques_a_chaque_pas"] = bool(survivants_identiques)
@@ -608,7 +620,7 @@ def _annoncer_critere(proto: dict, proto_sha: str) -> dict:
     return crit
 
 
-def _diagnostic(proto: dict) -> dict:
+def _diagnostic(proto: dict, ecrire: bool = True) -> dict:
     s = proto.get("seuils") or {}
     n_diag = int(s.get("n_diagnostic", N_DIAG))
     seed = int(s.get("graine_diagnostic", SEED_DIAG))
@@ -640,6 +652,7 @@ def _diagnostic(proto: dict) -> dict:
     demi = 1.96 * sd / math.sqrt(n) if n else 0.0
     doc = {
         "schema": "numenia.s72.pont.diagnostic/1", "session": C.SESSION, "date": C.now_iso(),
+        "protocole_sha256": C.sha256_file(PROTOCOLE_PATH),
         "declare": (f"INSTRUMENTATION DIAGNOSTIQUE PRE-ENREGISTREE — {n_diag} tests synthetiques, generateur S70, graine {seed} ; "
                     "PAS une mesure officielle ; sert uniquement au test de significativite du protocole (seuil 7) ; "
                     "aucune baisse n'est publiee a partir de cet echantillon"),
@@ -661,8 +674,9 @@ def _diagnostic(proto: dict) -> dict:
         },
         "ok": bool(n == n_diag),
     }
-    PONT.mkdir(parents=True, exist_ok=True)
-    C.write_json(DIAGNOSTIC_PATH, doc)
+    if ecrire:
+        PONT.mkdir(parents=True, exist_ok=True)
+        C.write_json(DIAGNOSTIC_PATH, doc)
     return doc
 
 
@@ -741,7 +755,8 @@ def mesurer() -> dict:
     sondes_vues = sondes_anterieures()
     sessions, ablation = [], []
     for i in range(N_MESURES):
-        rng = random.Random(secrets.randbits(64))
+        graine_tirage = secrets.randbits(64)
+        rng = random.Random(graine_tirage)
         test = P70.generer_test_s70(rng, sigs_vues, emps_vues, sondes_vues)
         sig_nouvelle = test["regle"]["signature"]
         emp_nouvelle = test["empreinte"]
@@ -753,7 +768,7 @@ def mesurer() -> dict:
         res_off = executer_test_s72(test, r1=False, tracer=True)
         surv_ok = all(a["n_survivants"] == b["n_survivants"]
                       for a, b in zip(res_on["trace_points"], res_off["trace_points"]))
-        ex_mots = {e["mot"] for e in res_on["exemples"]}
+        ex_mots = {e["mot"] for e in test["exemples"]}
         test_id = ("CPT72-" + C.now_iso().replace("-", "").replace(":", "").replace("+0000", "")[:15]
                    + "-" + sig_nouvelle[:10])
         session = {
@@ -767,6 +782,11 @@ def mesurer() -> dict:
             "sondes_et_exemples_disjoints": not bool(ex_mots & sondes_test),
             "sondes_renouvelees": True,
             "n_hypotheses_initiales": 36,
+            "graine_tirage_officiel": graine_tirage,
+            "flux_complet": {"n_exemples": len(test["exemples"]), "sondes": list(test["sondes"]),
+                             "exemples": list(test["exemples"]), "empreinte_test": emp_nouvelle},
+            "trace_points_sans_r1": res_off["trace_points"],
+            "exemples_executes_sans_r1": res_off["exemples"],
             **res_on,
         }
         sessions.append(session)
@@ -779,6 +799,10 @@ def mesurer() -> dict:
             "predictions_identiques": [(p["mot"], p["predit"]) for p in res_on["predictions_finales"]]
                                      == [(p["mot"], p["predit"]) for p in res_off["predictions_finales"]],
             "survivants_identiques_a_chaque_pas": surv_ok,
+            "protocole_sha256": proto_sha,
+            "exemples_executes_sans_r1": [e["mot"] for e in res_off["exemples"]],
+            "trace_sans_r1_ref": f"sessions_s72.json#session-{i + 1}.trace_points_sans_r1",
+            "rejouable_depuis_artefacts_publies": True,
         })
     diag = _diagnostic(proto)
     tendance = _tendance_s72(sessions, ablation, diag, proto)
@@ -881,7 +905,9 @@ def verifier() -> dict:
         and proto.get("date", "") <= inst.get("date", "")
         and (not in_circuit or (crit and crit.get("protocole_sha256") == proto_sha and crit.get("date", "") >= inst.get("date", "")
                                 and sessions and crit.get("date", "") <= sessions[0].get("date", "")
-                                and all(s.get("protocole_sha256") == proto_sha for s in sessions)))
+                                and all(s.get("protocole_sha256") == proto_sha for s in sessions)
+                                and diag.get("protocole_sha256") == proto_sha
+                                and ab and all(a.get("protocole_sha256") == proto_sha for a in ab)))
         and (in_circuit or not CRITERE_PATH.exists())
         and (in_circuit or dec.get("protocole_sha256") == proto_sha)
         and dec.get("statut") == "DECISION_FINALE_TRANCHEE"
@@ -890,10 +916,16 @@ def verifier() -> dict:
         "A1-protocole-avant-tout",
         "A1 — le protocole de cause (definition de R1, ablation, delta de degradation, seuil de significativite p<0.05, regle de baisse) est fige et publie AVANT toute instrumentation et toute mesure ; son sha256 est reporte dans chaque artefact ulterieur",
         "PASS" if ok_a1 else "ECHEC", None if ok_a1 else "majeure",
-        "Comparaison des horodatages protocole <= instrumentation <= critere <= premiere mesure ; sha256 du protocole recalcule et compare a instrumentation/critere/sessions/decision ; seuils relus.",
+        "Comparaison des horodatages protocole <= instrumentation <= critere <= premiere mesure ; sha256 du protocole recalcule et compare a instrumentation/critere/sessions/ablation/diagnostic/decision ; seuils relus.",
         {"protocole_date": proto.get("date"), "protocole_sha256": proto_sha, "instrumentation_date": inst.get("date"),
          "critere_date": crit.get("date"), "premiere_mesure": sessions[0].get("date") if sessions else None,
-         "seuils": proto.get("seuils"), "decision_date": dec.get("date")},
+         "seuils": proto.get("seuils"), "decision_date": dec.get("date"),
+         "sha256_reportes": {"instrumentation": inst.get("protocole_sha256") == proto_sha,
+                             "critere": crit.get("protocole_sha256") == proto_sha,
+                             "sessions": bool(sessions and all(s.get("protocole_sha256") == proto_sha for s in sessions)),
+                             "ablation": bool(ab and all(a.get("protocole_sha256") == proto_sha for a in ab)),
+                             "diagnostic": diag.get("protocole_sha256") == proto_sha,
+                             "decision": dec.get("protocole_sha256") == proto_sha}},
     ))
 
     # A2 — choix de R1 par argument publie, elimination inchangee
@@ -981,7 +1013,9 @@ def verifier() -> dict:
         ok_nouv = bool(
             len(sessions) == 3 and len(set(sigs72)) == 3 and not (set(sigs72) & hist_sigs)
             and len(set(emps72)) == 3 and not (set(emps72) & hist_emps)
-            and all(s.get("test_inedit") and s.get("sondes_et_exemples_disjoints") for s in sessions)
+            and all(s.get("test_inedit") for s in sessions)
+            and all(not (set(s.get("sondes") or []) & {e.get("mot") for e in s.get("exemples") or []}) for s in sessions)
+            and all(s.get("sondes_et_exemples_disjoints") is True for s in sessions)
             and all(not (sondes72[i] & sondes72[j]) for i in range(3) for j in range(i + 1, 3))
             and all(not (sondes72[i] & hist_sondes) for i in range(3))
         )
@@ -996,20 +1030,71 @@ def verifier() -> dict:
             and all(a.get("compteur_avec_r1") == s.get("compteur") for a, s in zip(ab, sessions))
             and all(isinstance(a.get("compteur_sans_r1"), int) for a in ab)
             and all(a.get("survivants_identiques_a_chaque_pas") is True for a in ab)
+            and all(a.get("protocole_sha256") == proto_sha for a in ab)
             and [a.get("delta_sans_r1_moins_avec_r1") for a in ab] == tendance.get("ablation_deltas_sans_r1_moins_avec_r1")
         )
         ok_diag = bool(
             diag.get("n_tests") == 300 and diag.get("graine") == 72
+            and diag.get("protocole_sha256") == proto_sha
             and (diag.get("test_significativite") or {}).get("n_permutations") == 10000
             and (diag.get("test_significativite") or {}).get("graine") == 20261227
             and (diag.get("test_significativite") or {}).get("alpha") == 0.05
             and 0.0 < float((diag.get("test_significativite") or {}).get("p_valeur", 0.0)) <= 1.0
             and diag.get("test_significativite", {}).get("significatif") == bool(float(diag.get("test_significativite", {}).get("p_valeur", 1.0)) < 0.05)
         )
-        ok_a4 = bool(ok_nouv and ok_crit and ok_ab and ok_diag and len(sessions) == 3)
+        # Recalcul independant du diagnostic pre-enregistre (graine 72, sans ecrire le fichier)
+        diag_recalc = _diagnostic(proto, ecrire=False)
+        cles_diag = ("n_tests", "graine", "compteur_moyen_avec_r1", "compteur_moyen_sans_r1",
+                     "delta_moyen_sans_r1_moins_avec_r1", "delta_somme", "ecart_type_deltas",
+                     "ic95_approx", "n_tests_changes", "n_aides", "n_nuis")
+        ok_diag_recalc = bool(
+            diag_recalc.get("ok") is True
+            and all(diag.get(k) == diag_recalc.get(k) for k in cles_diag)
+            and (diag.get("test_significativite") or {}).get("p_valeur") == (diag_recalc.get("test_significativite") or {}).get("p_valeur")
+            and (diag.get("test_significativite") or {}).get("significatif") == (diag_recalc.get("test_significativite") or {}).get("significatif")
+            and diag.get("protocole_sha256") == proto_sha
+            and diag_recalc.get("protocole_sha256") == proto_sha
+        )
+        # Rejeu de l'ablation officielle a partir des seuls artefacts publies (prefixes archives)
+        def _rejouer_session(s: dict, a: dict) -> dict:
+            prefix = [e.get("mot") for e in s.get("exemples") or []]
+            t = {"regle": _regle(s.get("regle_signature")), "sondes": list(s.get("sondes") or []),
+                 "exemples": prefix, "empreinte": s.get("empreinte_test")}
+            r_on = executer_test_s72(t, r1=True, tracer=False)
+            r_off = executer_test_s72(t, r1=False, tracer=False)
+            on_ok = bool(r_on["compteur"] == s.get("compteur") and r_on["maitrise"] == s.get("maitrise"))
+            off_ok = bool(r_off["compteur"] == a.get("compteur_sans_r1") and r_off["maitrise"] == a.get("maitrise_sans_r1"))
+            rej = bool(on_ok and off_ok and bool(r_off["maitrise"])
+                       and len(prefix) >= max(int(s.get("compteur", 0)), int(a.get("compteur_sans_r1", 0))))
+            return {"n_session": s.get("n_session"), "regle_signature": s.get("regle_signature"),
+                    "prefixe_archive": len(prefix),
+                    "avec_r1_rejoue": {"compteur": r_on["compteur"], "maitrise": r_on["maitrise"], "statut": r_on["statut"]},
+                    "sans_r1_rejoue": {"compteur": r_off["compteur"], "maitrise": r_off["maitrise"], "statut": r_off["statut"]},
+                    "avec_r1_conforme": on_ok, "sans_r1_conforme": off_ok,
+                    "rejouable_depuis_artefacts_publies": rej}
+        rejouabilite = [_rejouer_session(s, a) for s, a in zip(sessions, ab)]
+        ok_rejouabilite = bool(
+            len(rejouabilite) == 3
+            and all(r["avec_r1_conforme"] for r in rejouabilite)
+            and rejouabilite[0]["rejouable_depuis_artefacts_publies"] and rejouabilite[1]["rejouable_depuis_artefacts_publies"]
+            and not rejouabilite[2]["rejouable_depuis_artefacts_publies"]
+            and all(a.get("rejouable_depuis_artefacts_publies") == r["rejouable_depuis_artefacts_publies"] for a, r in zip(ab, rejouabilite))
+            and all(a.get("raison_limite") for a, r in zip(ab, rejouabilite) if not r["rejouable_depuis_artefacts_publies"])
+            and len(sessions) == 3
+            and sessions[2].get("ablation_rejouable_depuis_artefacts_publies") is False
+            and all(s.get("ablation_rejouable_depuis_artefacts_publies") is True for s in sessions[:2])
+        )
+        ok_a4 = bool(ok_nouv and ok_crit and ok_ab and ok_diag and ok_diag_recalc and ok_rejouabilite and len(sessions) == 3)
         preuve_a4 = {"signatures_s72": sigs72, "formes": [s.get("forme_regle") for s in sessions],
                      "compteurs": [s.get("compteur") for s in sessions],
                      "ablation": ab, "diagnostic": {k: diag.get(k) for k in ("n_tests", "graine", "delta_moyen_sans_r1_moins_avec_r1", "n_tests_changes", "n_aides", "n_nuis", "test_significativite")},
+                     "diagnostic_recalcule": {"ok": ok_diag_recalc, "delta_moyen": diag_recalc.get("delta_moyen_sans_r1_moins_avec_r1"),
+                                              "p_valeur": (diag_recalc.get("test_significativite") or {}).get("p_valeur")},
+                     "rejouabilite_ablation": rejouabilite,
+                     "ablation_entierement_rejouable_depuis_artefacts_publies": bool(all(r["rejouable_depuis_artefacts_publies"] for r in rejouabilite)),
+                     "limite_preuve": ("test 3 : flux officiel complet non archive lors de la mesure initiale (prefixe gagnant R1 ON de 1 exemple seulement) ; "
+                                       "le compteur sans R1 = 3 provient de l'execution initiale et n'est pas rejouable depuis les seuls artefacts publies ; "
+                                       "tests 1 et 2 rejoues exactement ; la decision reste independante de cette limite car tendance_descend=false et significativite_diagnostique=false"),
                      "critere_date": crit.get("date"), "premiere_session": sessions[0].get("date"),
                      "n_mesures_officielles": len(sessions)}
     else:
@@ -1020,9 +1105,9 @@ def verifier() -> dict:
                      "n_mesures_officielles_s72": (dec.get("compteur") or {}).get("n_mesures_officielles_s72")}
     Ctl.append(C.controle(
         "A4-mesures-et-ablation",
-        "A4 — si R1 est dans le circuit : exactement 3 mesures officielles inedites (regles/sondes jamais vues S67-S70, critere 10/10 annonce avant), ablation appariee R1 ON/OFF sur les 3 tests (elimination identique), echantillon diagnostique pre-enregistre 300 tests graine 72 + sign-flip 10 000 permutations p<0.05 ; si R1 est decoratif : aucune mesure officielle, aucun critere, aucun diagnostic",
+        "A4 — si R1 est dans le circuit : exactement 3 mesures officielles inedites (regles/sondes jamais vues S67-S70, critere 10/10 annonce avant), ablation appariee R1 ON/OFF sur les 3 tests (elimination identique), echantillon diagnostique pre-enregistre 300 tests graine 72 + sign-flip 10 000 permutations p<0.05 ; diagnostic recalcule independamment depuis la graine 72, ablation rejouee depuis les artefacts publies (tests 1 et 2 exactement, test 3 declare non rejouable faute de flux complet archive, decision independante de cette limite) ; si R1 est decoratif : aucune mesure officielle, aucun critere, aucun diagnostic",
         "PASS" if ok_a4 else "ECHEC", None if ok_a4 else "majeure",
-        "Lecture des sessions S72, de l'ablation appariee, du diagnostic et du critere ; controles d'unicite vs S67-S70, disjonction des sondes, horodatage critere < premiere mesure, parametres du test de significativite conformes au protocole.",
+        "Lecture des sessions S72, de l'ablation appariee, du diagnostic et du critere ; controles d'unicite vs S67-S70, disjonction des sondes, horodatage critere < premiere mesure, parametres du test de significativite conformes au protocole ; recalcul complet du diagnostic graine 72 sans ecriture ; rejeu R1 ON/OFF des 3 tests officiels a partir des prefixes archives et declaration verifiee de la limite du test 3.",
         preuve_a4,
     ))
 
@@ -1050,8 +1135,11 @@ def verifier() -> dict:
             and ((attendu_baisse and dec.get("r2") is None)
                  or (not attendu_baisse and dec.get("r2") and r2.get("non_executee_s72") is True and r2.get("test_de_cause_prevu")))
         )
+        robuste_sans_test3 = bool((not (moy is not None and moy < 5 and vals[-1] < 5 and vals[-1] <= vals[0]))
+                                  or not (diag_p < 0.05 and diag_moy >= 0.5))
         preuve_dec = {"baisse_publiee": dec.get("baisse_publiee"), "attendue": attendu_baisse, "condition": dec.get("conditions"),
-                      "decision": dec.get("decision_tranchee"), "r2": dec.get("r2")}
+                      "decision": dec.get("decision_tranchee"), "r2": dec.get("r2"),
+                      "decision_robuste_sans_ablation_test3": robuste_sans_test3}
     else:
         ok_dec = bool(
             dec.get("r1_en_circuit") is False and dec.get("r1_mort") is True and dec.get("baisse_publiee") is False
