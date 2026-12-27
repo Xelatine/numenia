@@ -1,0 +1,292 @@
+{
+ "schema": "numenia.s72.scellement.tpm/1",
+ "session": "S72",
+ "date": "2026-12-27T11:21:45+00:00",
+ "methode": "signature ECDSA P-256 par la cle persistee DANS le TPM 2.0 (fournisseur CNG Microsoft Platform Crypto Provider) ; cle privee non exportable, jamais sur disque ; SHA-256 de chaque artefact S72 signe ; cle publique publiee pour verification",
+ "fournisseur_cng": "Microsoft Platform Crypto Provider",
+ "algorithme": "ECDSA_P256",
+ "cle_nom": "NumeniaS69_Sceau",
+ "cle_etat": "existante (meme cle TPM que S69/S70/S71)",
+ "cle_publique_eccpublicblob_hex": "4543533120000000b0d07e45001ab483957852a3e8b1f14f746e648327a62a83d67088f1471a4641e8d82b439c5eed87cacbdb2c3b14fe30a644167eed9108449737629024b54c4a",
+ "cle_publique_sha256": "c170484463c7bfa13e2ceb293609a38071faf669798a131759eb77e59cc7a670",
+ "cle_privee_sur_disque": false,
+ "export_cle_privee_autorise": false,
+ "detection_materielle": {
+  "fournisseur_cng": "Microsoft Platform Crypto Provider",
+  "algorithme": "ECDSA_P256",
+  "peripheriques_securite": [
+   "AMD PSP 10.0 Device",
+   "Module de plateforme s�curis�e�2.0"
+  ],
+  "tpm_detecte": true,
+  "tpm_nom": "Module de plateforme s�curis�e�2.0",
+  "aucune_yubikey_fido": true,
+  "methode_detection": "Get-PnpDevice -Class SecurityDevices + ouverture reelle du fournisseur CNG Microsoft Platform Crypto Provider",
+  "code_retour_ps": 0
+ },
+ "scellements": [
+  {
+   "fichier": "data/lab/s72/protocole_cause.md",
+   "sha256": "d7fdc2b5e88060ed804695190baa949c2a58a1780e9ab96610fca24af9d2b4e0",
+   "digest_sha256": "d7fdc2b5e88060ed804695190baa949c2a58a1780e9ab96610fca24af9d2b4e0",
+   "signature_ecdsa_p256": "00d851a0d1bf1e9e194d877c6a60bda1af0a5433c2d0331b28675032b6b49e380ec85ada384c7851c166bef4e239285afcf5293edd4873dc7b738a95d8fbb98c",
+   "algorithme": "ECDSA-P256 + SHA-256 (cle TPM 2.0 non exportable)",
+   "scelle_le": "2026-12-27T11:21:45+00:00",
+   "verification_par_cle_publique": true
+  },
+  {
+   "fichier": "data/lab/s72/pont/protocole_cause.json",
+   "sha256": "73ab2e878a7e6e50d3d268d3ab5c89ae414d3333a79afb54b525a0c2705c6f75",
+   "digest_sha256": "73ab2e878a7e6e50d3d268d3ab5c89ae414d3333a79afb54b525a0c2705c6f75",
+   "signature_ecdsa_p256": "a8209867b1106cafc3cd60943e3e7e7ed158fc7b18d06ad39f7c652aba17974dbb3e7e84872acf6b65bd09a3729691191a421b3f81463360503904179d5566fc",
+   "algorithme": "ECDSA-P256 + SHA-256 (cle TPM 2.0 non exportable)",
+   "scelle_le": "2026-12-27T11:21:45+00:00",
+   "verification_par_cle_publique": true
+  },
+  {
+   "fichier": "data/lab/s72/pont/instrumentation_r1.json",
+   "sha256": "608ae5e8463033000584b88cfe136b801eeb1f0d7789e1efdc49c4478571d13d",
+   "digest_sha256": "608ae5e8463033000584b88cfe136b801eeb1f0d7789e1efdc49c4478571d13d",
+   "signature_ecdsa_p256": "ec71b191364ee02704e23027faec9653095d98956d9e32ea009e2fde45c9c42d8ef927d8d546da63a11b5f98ccb0d125e79b41b02fba6982e7a3d2d9a17d2ff2",
+   "algorithme": "ECDSA-P256 + SHA-256 (cle TPM 2.0 non exportable)",
+   "scelle_le": "2026-12-27T11:21:45+00:00",
+   "verification_par_cle_publique": true
+  },
+  {
+   "fichier": "data/lab/s72/pont/critere_mesures.json",
+   "sha256": "9bbca0e86d3cbfc2b7dd9665d296392acf6cd6067b50317abf9ac7b452c4fa64",
+   "digest_sha256": "9bbca0e86d3cbfc2b7dd9665d296392acf6cd6067b50317abf9ac7b452c4fa64",
+   "signature_ecdsa_p256": "2a839b55221b4b5c20a83e6935b8610cd1a419aee4942c8e2ded1113a4e15c8e773399b0eb7bf7e0d1d147155cb7b372ae5c40d2399c1b1ef73759049f488f32",
+   "algorithme": "ECDSA-P256 + SHA-256 (cle TPM 2.0 non exportable)",
+   "scelle_le": "2026-12-27T11:21:45+00:00",
+   "verification_par_cle_publique": true
+  },
+  {
+   "fichier": "data/lab/s72/pont/sessions_s72.json",
+   "sha256": "e5ba142f1b6bdc43bdea5bbae25fe990cc114f1ea804a46ddff829783d9d391e",
+   "digest_sha256": "e5ba142f1b6bdc43bdea5bbae25fe990cc114f1ea804a46ddff829783d9d391e",
+   "signature_ecdsa_p256": "caf51e41c9481ddd0ff13389370f86e651af027c3736260f92c57921d7d06fe8a2eb86a2a395755fec501d67a961269d511c9416bbb53ce1d4fe05ec84f025ec",
+   "algorithme": "ECDSA-P256 + SHA-256 (cle TPM 2.0 non exportable)",
+   "scelle_le": "2026-12-27T11:21:45+00:00",
+   "verification_par_cle_publique": true
+  },
+  {
+   "fichier": "data/lab/s72/pont/ablation_s72.json",
+   "sha256": "9330965d9b9ea19ee65464912566a3f7c71af2828ffb6f3d553194bda76b7eb0",
+   "digest_sha256": "9330965d9b9ea19ee65464912566a3f7c71af2828ffb6f3d553194bda76b7eb0",
+   "signature_ecdsa_p256": "1695390b3d52bfc5947859723412d88bf157b44dc1e76e91b601b28262299f09203aa37e197fbf27784d7906d7bd94d7bba291a1e16d3a1e221c0d670ca2bd58",
+   "algorithme": "ECDSA-P256 + SHA-256 (cle TPM 2.0 non exportable)",
+   "scelle_le": "2026-12-27T11:21:45+00:00",
+   "verification_par_cle_publique": true
+  },
+  {
+   "fichier": "data/lab/s72/pont/diagnostic_r1.json",
+   "sha256": "df781581c99d7e05295674013dbc120298b6aa72113cd3af723253259dafbf99",
+   "digest_sha256": "df781581c99d7e05295674013dbc120298b6aa72113cd3af723253259dafbf99",
+   "signature_ecdsa_p256": "35390dae9517d06603d86bd03dc09fc900dc1c30fe7ec4d39926ac22bc5329cb08f72d171293ac6b97474498ae3b3d91227577c62a0376dde190f5f719cad262",
+   "algorithme": "ECDSA-P256 + SHA-256 (cle TPM 2.0 non exportable)",
+   "scelle_le": "2026-12-27T11:21:45+00:00",
+   "verification_par_cle_publique": true
+  },
+  {
+   "fichier": "data/lab/s72/pont/decision.json",
+   "sha256": "3850690b665989842f7dbee998674a5c7ad0eb68951784facb17b3d32f63bd2e",
+   "digest_sha256": "3850690b665989842f7dbee998674a5c7ad0eb68951784facb17b3d32f63bd2e",
+   "signature_ecdsa_p256": "7f77102baddd99cea93bba5955e61b36716ce089638da66739ef55891f35d6bba8904022dd3a94a011683323aa38ac6fc66f1265569c2a67dfb4a839409e86df",
+   "algorithme": "ECDSA-P256 + SHA-256 (cle TPM 2.0 non exportable)",
+   "scelle_le": "2026-12-27T11:21:45+00:00",
+   "verification_par_cle_publique": true
+  },
+  {
+   "fichier": "data/lab/s72/pont/r2_protocole.json",
+   "sha256": "e0afda38b5bcd897b970343f5e4855fe3992c2c74602fbba8c8f4de8ff64e750",
+   "digest_sha256": "e0afda38b5bcd897b970343f5e4855fe3992c2c74602fbba8c8f4de8ff64e750",
+   "signature_ecdsa_p256": "95197b1ffaa8c3392166b4f8ff78ee3b8a92dd67a406ff3784b8bbd7950ec1fd116cca7415bd5adde945112bd7cec5d8121c03feef7218006c2cfbeb93dc6bf7",
+   "algorithme": "ECDSA-P256 + SHA-256 (cle TPM 2.0 non exportable)",
+   "scelle_le": "2026-12-27T11:21:45+00:00",
+   "verification_par_cle_publique": true
+  },
+  {
+   "fichier": "data/lab/s72/partie_a_pont.json",
+   "sha256": "63278e4bd79d9ddc88913784ad54a2d5e30febba1f7f4cd08f2e9699d784be85",
+   "digest_sha256": "63278e4bd79d9ddc88913784ad54a2d5e30febba1f7f4cd08f2e9699d784be85",
+   "signature_ecdsa_p256": "00fbf116a366369e8e219f50bc7d3bebbdd08e7fc20b77c47a26e1511477f2d3f13db0b62e9c2dd50a9f9ddab5314f1372a4081433fbf49fb2cdc9e76d44b387",
+   "algorithme": "ECDSA-P256 + SHA-256 (cle TPM 2.0 non exportable)",
+   "scelle_le": "2026-12-27T11:21:45+00:00",
+   "verification_par_cle_publique": true
+  },
+  {
+   "fichier": "data/lab/s72/nuits/etat_nuits_s72.json",
+   "sha256": "1163b7477903e3c9a0092a4180d2f15166082f9d493872585a43852926cf492b",
+   "digest_sha256": "1163b7477903e3c9a0092a4180d2f15166082f9d493872585a43852926cf492b",
+   "signature_ecdsa_p256": "86f76faf967295a2f926adda061db3e2aa3291bafdfed702c109de3e32c9b3f03ba8380f40df7fd209d0e81b6d791d04b46e8ee3d5a64bc468cd10ee74b423e8",
+   "algorithme": "ECDSA-P256 + SHA-256 (cle TPM 2.0 non exportable)",
+   "scelle_le": "2026-12-27T11:21:45+00:00",
+   "verification_par_cle_publique": true
+  },
+  {
+   "fichier": "data/lab/s72/nuits/courbe_reelle_s72.json",
+   "sha256": "803e7ad0cd399e27e75e9cbee7ca15b5acb6dbd94b34d26b5e2ae83ca6d924db",
+   "digest_sha256": "803e7ad0cd399e27e75e9cbee7ca15b5acb6dbd94b34d26b5e2ae83ca6d924db",
+   "signature_ecdsa_p256": "ea7054da6162c4a490f59a8abeb64eb2abf0099d8d0b08be34e072189e82f5fe3892ef04ea01f7b3a85ff24a5188ac50190b4be524ce461dc8a12fe842c4f187",
+   "algorithme": "ECDSA-P256 + SHA-256 (cle TPM 2.0 non exportable)",
+   "scelle_le": "2026-12-27T11:21:45+00:00",
+   "verification_par_cle_publique": true
+  },
+  {
+   "fichier": "data/lab/s72/nuits/premiere_nuit_commune.json",
+   "sha256": "7a3526a9ff459e1489b0dc6aa6da0983746fddeaafbc5bf620671aa706728f55",
+   "digest_sha256": "7a3526a9ff459e1489b0dc6aa6da0983746fddeaafbc5bf620671aa706728f55",
+   "signature_ecdsa_p256": "19ebf58a4d9d889217451a1e5ea3b9c8c1098305c45b5ac7808160d1b6a4f1948584754bf69f77be99445b426cd1d3d10bbdfa92246c65e0da0b2be25249ff43",
+   "algorithme": "ECDSA-P256 + SHA-256 (cle TPM 2.0 non exportable)",
+   "scelle_le": "2026-12-27T11:21:45+00:00",
+   "verification_par_cle_publique": true
+  },
+  {
+   "fichier": "data/lab/s72/lora/audit_cycle3_s72.json",
+   "sha256": "90c792fd6c28d8cc562412a1def837e775598ca393410854c3e44cec9f0d2b88",
+   "digest_sha256": "90c792fd6c28d8cc562412a1def837e775598ca393410854c3e44cec9f0d2b88",
+   "signature_ecdsa_p256": "ee15688901f7781b7f57e3b7cfe3b535e86d2c4dd317f68a9af246911681f4788fca3ebbf3feb34c1ef0fa2eaee54ef61b1d4bc517437373293905e2c966a9d6",
+   "algorithme": "ECDSA-P256 + SHA-256 (cle TPM 2.0 non exportable)",
+   "scelle_le": "2026-12-27T11:21:45+00:00",
+   "verification_par_cle_publique": true
+  },
+  {
+   "fichier": "data/lab/s72/partie_b_calendrier.json",
+   "sha256": "8533fb558af059899220fded8254b80055c7d43a5ea3bc475063bdcc98058577",
+   "digest_sha256": "8533fb558af059899220fded8254b80055c7d43a5ea3bc475063bdcc98058577",
+   "signature_ecdsa_p256": "cd4191c3faa8f69fbf299a79b5b15d8129e945d9f9d1c735e9fd6c8d3c70af986e550963189abd214bec31438d4b7f3ef0849cd2ab6d22ae3e91202643f32246",
+   "algorithme": "ECDSA-P256 + SHA-256 (cle TPM 2.0 non exportable)",
+   "scelle_le": "2026-12-27T11:21:45+00:00",
+   "verification_par_cle_publique": true
+  },
+  {
+   "fichier": "data/lab/s72/dettes.json",
+   "sha256": "fa0ee6abf1776aeb18c1ff12bbd79d3ae36db120cf3017c6d925c4e265c93609",
+   "digest_sha256": "fa0ee6abf1776aeb18c1ff12bbd79d3ae36db120cf3017c6d925c4e265c93609",
+   "signature_ecdsa_p256": "f39893a1d6e65378dfacbc2f0493cc8852665356b60fbdf403c9f2ae9be7216bcd407f8acc466f4248ce2c4e91b492a4a6567e2c906f3bdabbff59e0f11595a8",
+   "algorithme": "ECDSA-P256 + SHA-256 (cle TPM 2.0 non exportable)",
+   "scelle_le": "2026-12-27T11:21:45+00:00",
+   "verification_par_cle_publique": true
+  },
+  {
+   "fichier": "data/lab/s72/partie_c_dettes.json",
+   "sha256": "2f53781ade5312a596dc65ae7d1592b47b881217338e32a65e04ca1e367bd66f",
+   "digest_sha256": "2f53781ade5312a596dc65ae7d1592b47b881217338e32a65e04ca1e367bd66f",
+   "signature_ecdsa_p256": "3e37319f6744ddf08fc7fb8965940f7b4288ba0f37d83c1afa8bd22b7d30d7984ed3217492cc2c3777883334b1701af6f7c10fd0ce68e39ae8c331821c73b64a",
+   "algorithme": "ECDSA-P256 + SHA-256 (cle TPM 2.0 non exportable)",
+   "scelle_le": "2026-12-27T11:21:45+00:00",
+   "verification_par_cle_publique": true
+  },
+  {
+   "fichier": "data/lab/s72/verifs_s67.json",
+   "sha256": "c2570fb4bdfe73c4f18a111d62a38c64c1418887a667235a3390e2e672a54d57",
+   "digest_sha256": "c2570fb4bdfe73c4f18a111d62a38c64c1418887a667235a3390e2e672a54d57",
+   "signature_ecdsa_p256": "362e1ea922816eec631d3c48e7c8cd2b150b2f1cd1eed4d35f1c222328e6732cc45fcc72ccc96891867ca657ffd57a25fef38cce82545581b2ff2bb8465de7af",
+   "algorithme": "ECDSA-P256 + SHA-256 (cle TPM 2.0 non exportable)",
+   "scelle_le": "2026-12-27T11:21:45+00:00",
+   "verification_par_cle_publique": true
+  },
+  {
+   "fichier": "data/lab/s72/verifs_s68.json",
+   "sha256": "b6a64083b30fc346a45b5d5b90364dd4973fa8d23e09b51f515c2528c3f87569",
+   "digest_sha256": "b6a64083b30fc346a45b5d5b90364dd4973fa8d23e09b51f515c2528c3f87569",
+   "signature_ecdsa_p256": "e3b476efe3381df8b9236c91a0021e2879f2e9e93eb940280d812740195eeb76d729af80f7533d88884c1f3b1ea5bb7c9ed58b634c33b4609cff8f054c090dce",
+   "algorithme": "ECDSA-P256 + SHA-256 (cle TPM 2.0 non exportable)",
+   "scelle_le": "2026-12-27T11:21:45+00:00",
+   "verification_par_cle_publique": true
+  },
+  {
+   "fichier": "data/lab/s72/verifs_s69.json",
+   "sha256": "5f8a064b16c5e98a72016fdba5785bff1145e553d84923ed6d500f56dc34bf6e",
+   "digest_sha256": "5f8a064b16c5e98a72016fdba5785bff1145e553d84923ed6d500f56dc34bf6e",
+   "signature_ecdsa_p256": "0061d53b5bf357f2bc57b896f85e39dfcc7e7269f6a20fc51a79420d298ee2a7e76b2c8f6da42369af53992d5e7096e5fb6134da78df5b229f98be60a4366fc5",
+   "algorithme": "ECDSA-P256 + SHA-256 (cle TPM 2.0 non exportable)",
+   "scelle_le": "2026-12-27T11:21:45+00:00",
+   "verification_par_cle_publique": true
+  },
+  {
+   "fichier": "data/lab/s72/verifs_s70.json",
+   "sha256": "6bebce44882f466e2ed83727e5df1a87d7712e7fa72b7302c2abef908b669821",
+   "digest_sha256": "6bebce44882f466e2ed83727e5df1a87d7712e7fa72b7302c2abef908b669821",
+   "signature_ecdsa_p256": "3da566348a3deabee4b27c3f879a9dd888dd33abad54acbb3e003b3ac29ac393d7bbe1b9250608621e710e8f584950faa577fb551f73c6755e61d5db53f0b2be",
+   "algorithme": "ECDSA-P256 + SHA-256 (cle TPM 2.0 non exportable)",
+   "scelle_le": "2026-12-27T11:21:45+00:00",
+   "verification_par_cle_publique": true
+  },
+  {
+   "fichier": "data/lab/s72/verifs_s71.json",
+   "sha256": "66b5c4b4080888e84557c0c2481f551c8abbf03cee07bd3af4caa436e4fc44f4",
+   "digest_sha256": "66b5c4b4080888e84557c0c2481f551c8abbf03cee07bd3af4caa436e4fc44f4",
+   "signature_ecdsa_p256": "bf8116c66b50d99fb59b00bcb775897c7adaac401668f3ba877fda38c4c0365fda4946ff9ed38afb7870b6377a72604cbe8fcec7321e8115cb656187951dda06",
+   "algorithme": "ECDSA-P256 + SHA-256 (cle TPM 2.0 non exportable)",
+   "scelle_le": "2026-12-27T11:21:45+00:00",
+   "verification_par_cle_publique": true
+  },
+  {
+   "fichier": "data/lab/s72/verifs_restauration.json",
+   "sha256": "107e2f788d3feb5436446c9daa3e7c561a90d4c1300498b47194509cb14c9c5e",
+   "digest_sha256": "107e2f788d3feb5436446c9daa3e7c561a90d4c1300498b47194509cb14c9c5e",
+   "signature_ecdsa_p256": "d1b8ae3d6c61ce5307a19c6a738983c20048b06f3007281578bfe31d3d7f9a1344541ead4dd4cec00a046d15117851c8001fb250ba3c75b3559aa3df4c560d01",
+   "algorithme": "ECDSA-P256 + SHA-256 (cle TPM 2.0 non exportable)",
+   "scelle_le": "2026-12-27T11:21:45+00:00",
+   "verification_par_cle_publique": true
+  },
+  {
+   "fichier": "data/lab/s72/runtime_retest.json",
+   "sha256": "d85ee86968f0119aa511e95894cb83644fb6adc7a4982aa866bb089f3d4dad26",
+   "digest_sha256": "d85ee86968f0119aa511e95894cb83644fb6adc7a4982aa866bb089f3d4dad26",
+   "signature_ecdsa_p256": "a15c5981101e5f57d2e2b18f0702721a3c0a705b09b999c1eaa73f5665248a1a4c3aa49a31a304bd29b1559e8dde4db01c2f6984673cab6a9a53cc16f2d19a1e",
+   "algorithme": "ECDSA-P256 + SHA-256 (cle TPM 2.0 non exportable)",
+   "scelle_le": "2026-12-27T11:21:45+00:00",
+   "verification_par_cle_publique": true
+  },
+  {
+   "fichier": "data/lab/s72/fidelity_mutants.json",
+   "sha256": "350483c3a42cd2e69789059fa5e998fb9cb8d702320b9d43e4b2823373e609e1",
+   "digest_sha256": "350483c3a42cd2e69789059fa5e998fb9cb8d702320b9d43e4b2823373e609e1",
+   "signature_ecdsa_p256": "ec394d8241730a4629378d5bbff3435e5361e6a07ff611c35036ea282fcc1c8d8ae2779b5b2848437eeef2f79f237b539efbedede16f031dd66d32532b3850e2",
+   "algorithme": "ECDSA-P256 + SHA-256 (cle TPM 2.0 non exportable)",
+   "scelle_le": "2026-12-27T11:21:45+00:00",
+   "verification_par_cle_publique": true
+  },
+  {
+   "fichier": "data/lab/s72/contraintes.json",
+   "sha256": "e63c9a35dfb47f732fc0e79337571e0c01e585e35e09ab7351491dc18114f9a9",
+   "digest_sha256": "e63c9a35dfb47f732fc0e79337571e0c01e585e35e09ab7351491dc18114f9a9",
+   "signature_ecdsa_p256": "4e944e135ec02cfa44cbd17ac9513dcb14f54de0e0bde9f16dcde9fe2a6cd4d8de8021ebfd5d1ecfc6f97812abb20e0229c0f2eb4fb69ae3a2bfeabb27c15184",
+   "algorithme": "ECDSA-P256 + SHA-256 (cle TPM 2.0 non exportable)",
+   "scelle_le": "2026-12-27T11:21:45+00:00",
+   "verification_par_cle_publique": true
+  },
+  {
+   "fichier": "data/lab/s72/partie_d_integrite.json",
+   "sha256": "15f1fab0f1cb42b6ae55e1554ae30e19c6ca011af555db0d7b35ff9772bfcf09",
+   "digest_sha256": "15f1fab0f1cb42b6ae55e1554ae30e19c6ca011af555db0d7b35ff9772bfcf09",
+   "signature_ecdsa_p256": "0250cba534a50bd2550e5c7dac35754fef6d2253c1a4e38476c24d8cc7d2336b16ba6dd875abfe1cbcce71960186215ef7450e7ac76a57522104ed4874afb669",
+   "algorithme": "ECDSA-P256 + SHA-256 (cle TPM 2.0 non exportable)",
+   "scelle_le": "2026-12-27T11:21:45+00:00",
+   "verification_par_cle_publique": true
+  },
+  {
+   "fichier": "data/lab/s72/rapport.md",
+   "sha256": "32bef3b8f632dfa340fa0a813ee975cf26905d31593affaf1ee96cfe3edd5e63",
+   "digest_sha256": "32bef3b8f632dfa340fa0a813ee975cf26905d31593affaf1ee96cfe3edd5e63",
+   "signature_ecdsa_p256": "cd1dc669c728f3a974ce52f071b0ea3977dcac96754dc02bb3c3e4befdd56c323772342b63c28125f1f56d76b48e2ac743991dc670b303118c2f94cdc21bfd9d",
+   "algorithme": "ECDSA-P256 + SHA-256 (cle TPM 2.0 non exportable)",
+   "scelle_le": "2026-12-27T11:21:45+00:00",
+   "verification_par_cle_publique": true
+  },
+  {
+   "fichier": "data/lab/s72/rapport.json",
+   "sha256": "abaac874a1682abe9cf27e38d00b903e6d464c0c525dcc9b711a1cd393e2112d",
+   "digest_sha256": "abaac874a1682abe9cf27e38d00b903e6d464c0c525dcc9b711a1cd393e2112d",
+   "signature_ecdsa_p256": "c057cf26bf85eea644b04e536b81c483c06269cd91fc217b749033f7dd855da19f1a200d0ebcbbc38e68b1b2c4972f41a6dec78114b91b0b0d0b2db41cc5f5d9",
+   "algorithme": "ECDSA-P256 + SHA-256 (cle TPM 2.0 non exportable)",
+   "scelle_le": "2026-12-27T11:21:45+00:00",
+   "verification_par_cle_publique": true
+  }
+ ],
+ "s69_s70_s71_scellements_non_modifies_par_s72": true,
+ "note_s70_vivant": "la nuit 2 reelle a fait grandir 2 fichiers scelles S70 (journal_oubli_lora.jsonl, episodes_lora_poids.json) : sur l'etat vivant 25/27 sceaux S70 valides, 2 en evolution ; sur l'instantane scelle 5dfbe3f 27/27 ; aucun sceau S70 reecrit"
+}

@@ -357,7 +357,15 @@ def courbe() -> dict:
 
 
 def lora() -> dict:
-    aud = L70.audit()
+    # s70_lora.audit() reecrit data/lab/s70/lora/audit_cycle3.json et journal_loi9.jsonl (S70) :
+    # sauvegarde/restauration autour de l'appel pour ne JAMAIS modifier S70 depuis S72.
+    proteges = [C.LAB_S70 / "lora/audit_cycle3.json", C.LAB_S70 / "journal_loi9.jsonl"]
+    sauve = {q: q.read_bytes() for q in proteges if q.exists()}
+    try:
+        aud = L70.audit()
+    finally:
+        for q, b in sauve.items():
+            q.write_bytes(b)
     d = L67._dirs()
     reg = L67.charger_registre(d)
     organe = L67.charger_organe(d)

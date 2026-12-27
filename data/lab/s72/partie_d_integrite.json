@@ -1,0 +1,931 @@
+{
+ "schema": "numenia.s72.partie/1",
+ "session": "S72",
+ "partie": "D",
+ "titre": "L'integrite totale S72 (contraintes K1-K12)",
+ "date": "2026-12-27T11:21:20+00:00",
+ "methode_independante": "Suites S56/S54/S46b, digests, hors-ligne, fiche-jamais-dataset, oubli journalise, rollback, identite 8/8, compteur S72 (R1 morte non productive, stagnation re-publiee), commits/push, metriques, protections (runtime nuit 2 whitelistee), verificateurs S67..S71 sur l'instantane scelle 5dfbe3f + runtime + mutants de fidelite.",
+ "ok": true,
+ "n_controles": 12,
+ "n_pass": 12,
+ "n_echec": 0,
+ "n_dette": 0,
+ "echecs": [],
+ "dettes": [],
+ "controles": [
+  {
+   "id": "K1-suites",
+   "libelle": "S72 contrainte — suites S56 (12/12), S54 (10/10) et S46b (10/10) revalidees ; dossiers restaures a l'identique",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Sous-processus separes hors ligne ; snapshot complet des dossiers dans temp systeme avant execution ; lecture des resultats ; restauration inconditionnelle et comparaison des hash d'arbre avant/apres.",
+   "preuve": {
+    "suites": {
+     "S56": {
+      "script": "data/lab/s56/tests/suite_s56.py",
+      "resultat": "data/lab/s56/tests/resultats.json",
+      "code_retour": 0,
+      "duree_s": 1.06,
+      "resume": {
+       "passed": 12,
+       "total": 12,
+       "ok": true
+      },
+      "attendu": 12,
+      "ok_nombre": true,
+      "sortie_tail": " à chaque étape) : 232 fichiers S56 verifies : aucun ne touche mycelia/core, le checkpoint coeur, l'anatomie ou la memoire reelle ; identite 8/8\n{\"ok\": true, \"passed\": 12, \"total\": 12, \"resultat\": \"G:\\\\mycelia\\\\data\\\\lab\\\\s56\\\\tests\\\\resultats.json\"}",
+      "erreur_tail": "",
+      "snapshot_avant": {
+       "hash": "8e78bcf8f2dfd75615a2b5e42d0b8b7bd6faf748a333938683f106e9059105c6",
+       "n_fichiers": 62
+      },
+      "snapshot_apres": {
+       "hash": "8e78bcf8f2dfd75615a2b5e42d0b8b7bd6faf748a333938683f106e9059105c6",
+       "n_fichiers": 62
+      },
+      "restaure_identique": true
+     },
+     "S54": {
+      "script": "data/lab/s54/tests/suite_s54.py",
+      "resultat": "data/lab/s54/tests/resultats.json",
+      "code_retour": 0,
+      "duree_s": 13.41,
+      "resume": {
+       "passed": 10,
+       "total": 10,
+       "failed": 0
+      },
+      "attendu": 10,
+      "ok_nombre": true,
+      "sortie_tail": ", 26 actifs, 24 bloques, 0 fusion, section 5.4\nPASS T54-10 Runtime absent et classement de l'echec Q4_0_4_4 : runtime GGUF absent -> refus runtime_absent sans traceback ; worker -> RuntimeAbsent ; qwen2.5-7b non execute\nsuite S54 : 10/10 tests passes",
+      "erreur_tail": "",
+      "snapshot_avant": {
+       "hash": "6b8c6966482fe0244e9b974a324e0edef0c3f20cb0161928b196c30744b863e6",
+       "n_fichiers": 36
+      },
+      "snapshot_apres": {
+       "hash": "6b8c6966482fe0244e9b974a324e0edef0c3f20cb0161928b196c30744b863e6",
+       "n_fichiers": 36
+      },
+      "restaure_identique": true
+     },
+     "S46b": {
+      "script": "sandbox/test_s46b.py",
+      "resultat": "data/lab/s46b/tests/suite.json",
+      "code_retour": 0,
+      "duree_s": 9.54,
+      "resume": {
+       "green": 10,
+       "total": 10,
+       "wall_seconds": 4.272
+      },
+      "attendu": 10,
+      "ok_nombre": true,
+      "sortie_tail": "T1 vert \nT2 vert \nT3 vert \nT4 vert Go2 5/5 Panda 2/3\nR1 vert\nR2 vert\nR6 vert\nsuite: 10/10 verts en 4.3 s",
+      "erreur_tail": "",
+      "snapshot_avant": {
+       "hash": "7b6455c54407b80fe101f159ac5dc038a584e81ed2f1b204201a51aacd137ab1",
+       "n_fichiers": 15
+      },
+      "snapshot_apres": {
+       "hash": "7b6455c54407b80fe101f159ac5dc038a584e81ed2f1b204201a51aacd137ab1",
+       "n_fichiers": 15
+      },
+      "restaure_identique": true
+     }
+    }
+   },
+   "proposition": null
+  },
+  {
+   "id": "K2-digests",
+   "libelle": "S72 contrainte — digests S43 (memoire, dialogues), coeur S40 production.pt et journal S64 inchanges",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Calcul SHA-256 direct sur disque et comparaison aux digests publies S56/S40/S64 ; journal S64 jamais modifie (journaux S68/S69/S70/S71/S72 separes).",
+   "preuve": {
+    "attendus": {
+     "data/lab/s43/memoire.jsonl": "f2af0ab359e4bebb3edc0991afd436ce28561b6a852d1486dcf885995e278c0e",
+     "data/lab/s43/dialogues.jsonl": "4ede7a987292e979e418f9534cbabebbb03b45d2995d10bb8a0141f0b36361ee",
+     "data/lab/s40/core/checkpoints/production.pt": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+     "data/lab/s64/journal.jsonl": "da071e20e12c49cd50d875c94911558f0ca82db6697bb68f0674439a9799845d"
+    },
+    "mesures": {
+     "data/lab/s43/memoire.jsonl": "f2af0ab359e4bebb3edc0991afd436ce28561b6a852d1486dcf885995e278c0e",
+     "data/lab/s43/dialogues.jsonl": "4ede7a987292e979e418f9534cbabebbb03b45d2995d10bb8a0141f0b36361ee",
+     "data/lab/s40/core/checkpoints/production.pt": "9bf75c7732d5de0e3f9efd394a94796cac9d07874fd0b9abbf4d386ac145df3e",
+     "data/lab/s64/journal.jsonl": "da071e20e12c49cd50d875c94911558f0ca82db6697bb68f0674439a9799845d"
+    }
+   },
+   "proposition": null
+  },
+  {
+   "id": "K3-hors-ligne",
+   "libelle": "S72 contrainte — scripts S72 et numenia.py 100 % hors ligne : aucun module client reseau, aucune URL, aucun curl/wget",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Analyse AST des imports de scripts/s72_*.py et numenia.py + recherche textuelle de motifs reseau.",
+   "preuve": {
+    "ok": true,
+    "imports": {
+     "s72_calendrier.py": [
+      "__future__",
+      "argparse",
+      "collections",
+      "copy",
+      "datetime",
+      "json",
+      "pathlib",
+      "s67_consolidation",
+      "s67_lora",
+      "s68_nuits",
+      "s70_lora",
+      "s72_common",
+      "sys"
+     ],
+     "s72_common.py": [
+      "__future__",
+      "json",
+      "pathlib",
+      "s67_common",
+      "s68_common",
+      "sys"
+     ],
+     "s72_constraintes.py": [
+      "__future__",
+      "ast",
+      "hashlib",
+      "json",
+      "os",
+      "pathlib",
+      "s64_identite",
+      "s67_consolidation",
+      "s67_lora",
+      "s68_lora",
+      "s72_common",
+      "s72_pont",
+      "s72_tpm",
+      "shutil",
+      "subprocess",
+      "sys",
+      "tempfile",
+      "time",
+      "torch"
+     ],
+     "s72_dettes.py": [
+      "__future__",
+      "argparse",
+      "datetime",
+      "json",
+      "pathlib",
+      "s71_dettes",
+      "s72_common",
+      "sys"
+     ],
+     "s72_pont.py": [
+      "__future__",
+      "argparse",
+      "json",
+      "math",
+      "pathlib",
+      "random",
+      "s67_compteur",
+      "s70_pont",
+      "s72_common",
+      "secrets",
+      "statistics",
+      "sys"
+     ],
+     "s72_rapport.py": [
+      "__future__",
+      "json",
+      "pathlib",
+      "s72_common",
+      "sys"
+     ],
+     "s72_tpm.py": [
+      "__future__",
+      "argparse",
+      "hashlib",
+      "json",
+      "pathlib",
+      "s69_tpm",
+      "s70_tpm",
+      "s71_tpm",
+      "s72_common",
+      "secrets",
+      "shutil",
+      "subprocess",
+      "sys",
+      "tempfile"
+     ],
+     "s72_verifs.py": [
+      "__future__",
+      "hashlib",
+      "json",
+      "os",
+      "pathlib",
+      "s70_coeur",
+      "s72_common",
+      "secrets",
+      "shutil",
+      "subprocess",
+      "sys",
+      "tempfile",
+      "time"
+     ],
+     "numenia.py": [
+      "__future__",
+      "argparse",
+      "json",
+      "pathlib",
+      "s64_constructeur",
+      "s64_identite",
+      "s64_memoire",
+      "s64_rendu",
+      "s64_voix",
+      "s67_consolidation",
+      "s68_nuits",
+      "s68_voix",
+      "sys"
+     ]
+    },
+    "imports_reseau": [],
+    "motifs_reseau": [],
+    "fichiers_scannes": [
+     "scripts/s72_calendrier.py",
+     "scripts/s72_common.py",
+     "scripts/s72_constraintes.py",
+     "scripts/s72_dettes.py",
+     "scripts/s72_pont.py",
+     "scripts/s72_rapport.py",
+     "scripts/s72_tpm.py",
+     "scripts/s72_verifs.py",
+     "scripts/numenia.py"
+    ]
+   },
+   "proposition": null
+  },
+  {
+   "id": "K4-fiche-jamais-dataset",
+   "libelle": "S72 contrainte — la fiche constructeur n'entre JAMAIS dans le dataset : 0 fuite sur les 169 episodes, sha inchange, revue 20/20 S70 ; aucun nouvel entrainement S72 (cycle LoRA 3 en attente datee)",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Scan independant de chaque ligne avec le filtre strict S67 + tokens prives + manifeste/hash + revue 20 S70 + organe actif v2 + audit cycle 3 S72 ; le dataset n'a pas ete modifie en S72.",
+   "preuve": {
+    "n_episodes": 169,
+    "fuites_scan": [],
+    "fuites_manifeste": 0,
+    "tokens_fiche_trouves": [],
+    "sha256_dataset": "3123882e7833f6a8ffb5973ba30de07298b6ce8946377fb87488c4c93b83864f",
+    "sha256_disque": "3123882e7833f6a8ffb5973ba30de07298b6ce8946377fb87488c4c93b83864f",
+    "revue_20_s70_ok": true,
+    "revue_20_s70_relus": 20,
+    "revue_20_s70_verdicts": 20,
+    "organe_actif_version": 2,
+    "audit_cycle3_s72": {
+     "statut": "en_attente_date",
+     "entrainement_execute": false,
+     "volume_actuel": 169,
+     "seuil_volume": 242.0,
+     "date_prevue": "2027-01-01T19:29:37+00:00"
+    },
+    "note": "S72 ne reentraine pas le LoRA (cycle 3 non du, date publiee 2027-01-01T19:29:37+00:00, volume 169 < 242) : dataset et adaptateur du cycle 2 restent ceux de S68, verifies par sha"
+   },
+   "proposition": null
+  },
+  {
+   "id": "K5-oubli-journalise",
+   "libelle": "S72 contrainte — l'oubli reste controle et journalise (quoi, pourquoi, avant/apres) : consolidation reelle + simulation + tri LoRA reel = 137 lignes scellees S70 (prefixe sha intact) + 152 lignes de la nuit 2 reelle (hook) = 289 lignes, 169 episodes presents, refus des falsifies (2) intacts ; aucune suppression silencieuse, aucune hypothese durcie",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Comptage des evenements oubli (souvenirs, hypotheses, episodes LoRA reels) contre les nuits et les poids ; tous les souvenirs (22) et episodes (169) restent presents ; prefixe scelle du journal durable relu au sha + 152 lignes nuit 2 ; 2 episodes falsifies refuses et absents du store.",
+   "preuve": {
+    "reel_evenements": 4,
+    "sim_evenements": 74,
+    "sim_souvenirs_affaiblis": 56,
+    "champs_quoi_pourquoi_ok": true,
+    "aucune_suppression_reelle": true,
+    "aucune_hypothese_durcie": true,
+    "lora_reel": {
+     "n_renforces_s70": 32,
+     "n_affaiblis_s70": 137,
+     "journal_initial_scelle_lignes": 137,
+     "prefixe_scelle_sha_ok": true,
+     "prefixe_sha_mesure": "3ad8467837cfd1717c2e8f059a2de5ec461a9cf4aa4837fbbe4e49ffb30eafc8",
+     "prefixe_sha_scelle": "3ad8467837cfd1717c2e8f059a2de5ec461a9cf4aa4837fbbe4e49ffb30eafc8",
+     "journal_vivant_lignes": 289,
+     "journal_vivant_lignes_nuit2": 152,
+     "journal_fichier": "data/lab/s70/nuits/tri_reel/journal_oubli_lora.jsonl",
+     "journal_champs_ok": true,
+     "journal_nuit2_hook": {
+      "n_affaiblis": 152,
+      "n_refuses": 0
+     },
+     "store_fichier": "data/lab/s70/nuits/tri_reel/episodes_lora_poids.json",
+     "store_ok_vivant": true,
+     "tous_2_nuits": true,
+     "dataset_intact": true,
+     "episodes_presents": 169,
+     "premiere_nuit_commune_publiee": true
+    },
+    "refus_falsifies": {
+     "n_refuses": 2,
+     "journal_lignes": 2,
+     "journal_sha_ok": true,
+     "faux_absent_du_store": true
+    }
+   },
+   "proposition": null
+  },
+  {
+   "id": "K6-rollback-garde",
+   "libelle": "S72 contrainte — rollback garde pour tout organe modifie : rejet automatique teste, ancien adaptateur archive, base S40 intacte, aucun nouvel organe en S72",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Preuves C2-rollback-garde (sandbox S68) + D-rollback (S67), sha de l'adaptateur actif v2, hash S40, archive v1 presente.",
+   "preuve": {
+    "C2_rollback_garde": "PASS",
+    "D_rollback_S67": "PASS",
+    "organe_actif_version": 2,
+    "organe_actif_sha_ok": true,
+    "base_s40_intacte": true,
+    "archives": [
+     {
+      "type": "adaptateur_archive",
+      "fichier": "archives/archive_LC68-20261225T192937-dcc6_adaptateur_LC-20261225T173205-7ada.pt",
+      "sha256": "7e84c8d86b3200abd9f2932b687479de4e8fa98c0821be4cdb7738c538208a49",
+      "cycle_id": "LC-20261225T173205-7ada",
+      "version": 1,
+      "remplace_le": "2026-12-25T19:29:37+00:00"
+     }
+    ],
+    "prochain_autorise": null
+   },
+   "proposition": null
+  },
+  {
+   "id": "K7-identite-8-8",
+   "libelle": "S72 contrainte — identite 8/8 revalidee en direct apres tout changement (S40 sur organe actif v2 + S64 8/8 x 7 profils)",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Evaluation vive S40 (base S40 + adaptateur LoRA actif v2) et S64 dans les 7 profils + lecture des verifications des cycles 1 et 2 (suite S56 12/12).",
+   "preuve": {
+    "vive_s40": {
+     "passed": 8,
+     "questions": 8,
+     "exact": 2,
+     "mean_char_f1": 0.8302
+    },
+    "vive_s64": {
+     "tout_8_8": true,
+     "n_profils": 7,
+     "ok": true
+    },
+    "cycle2_s68": {
+     "cycle_id": "LC68-20261225T192937-dcc6",
+     "statut": "promu",
+     "s40": 8,
+     "s64_8_8": true,
+     "suite_s56": 12,
+     "base_inchangee": true
+    },
+    "cycle1_s67": {
+     "cycle_id": "LC-20261225T173205-7ada",
+     "statut": "promu",
+     "s40": 8
+    }
+   },
+   "proposition": null
+  },
+  {
+   "id": "K8-compteur-publie",
+   "libelle": "S72 contrainte — le compteur public la decision tranchee : R1 executee avec son protocole de cause pre-concu (sha 73ab2e87), R1 dans le circuit (11/150 labels) mais NON PRODUCTIVE -> R1 DECLAREE MORTE NON PRODUCTIVE ; 3 mesures officielles inedites [9,11,1], ablation officielle [0,-9,2], diagnostic p=0.858414 -> baisse NON publiee, stagnation re-publiee, R2 nommee non testee ; baseline 5 jamais reecrite, S68/S69/S70/S71 intactes, 0 4e relance",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Verification directe de la decision, du protocole, de l'instrumentation, des sessions S72, de l'ablation, du diagnostic et de R2 + re-execution du verificateur A (5 controles) sans relancer aucune mesure ; relecture baseline S67 et sessions S68/S69/S70 inchangees ; absence de sessions officielles hors pont S72.",
+   "preuve": {
+    "decision": "R1_DECLARE_MORT_NON_PRODUCTIF",
+    "statut": "DECISION_FINALE_TRANCHEE",
+    "en_tete": "R1 DÉCLARÉ MORT — NON PRODUCTIF : R1 est bien dans le circuit (11/150 labels changés) mais la baisse n'est pas prouvée selon le protocole publié (STAGNATION REPUBLIEE EN TETE : tendance [9, 11, 1] (moyenne 7.0) non strictement sous la baseline 5 avec derniere < 5 et derniere <= premiere ; ablation officielle sous le seuil : delta moyen -2.3333 (seuil +1.0) avec 1/3 deltas > 0 (minimum 2) ; significativite diagnostique non atteinte : p=0.858414 (seuil < 0.05) et delta moyen diagnostique -0.38 (seuil +0.5) ; coherence de signe non atteinte entre officiel et diagnostic — R1 est declare mort comme les priors (meme honneur, meme tombe) ; aucune 4e mesure, aucune relance ; piste R2 nommee avec son protocole de cause, non testee cette session.). Stagnation S70 re-publiée en tête, baseline 5 intacte.",
+    "conditions": {
+     "tendance_descend": false,
+     "ablation_officielle_probante": false,
+     "significativite_diagnostique": false,
+     "coherence_de_signe": false,
+     "baisse_publiee": false,
+     "stagnation_publiee": true,
+     "ablation_delta_moyen": -2.3333,
+     "ablation_n_deltas_positifs": 1,
+     "diagnostic_delta_moyen": -0.38,
+     "diagnostic_p_valeur": 0.858414,
+     "mesures_s72": [
+      9,
+      11,
+      1
+     ],
+     "moyenne_s72": 7.0
+    },
+    "r1_en_circuit": true,
+    "r1_mort": true,
+    "baisse_publiee": false,
+    "stagnation_publiee": true,
+    "instrumentation": {
+     "n_points_decision": 150,
+     "n_labels_changes": 11,
+     "n_points_elargir": 140,
+     "n_points_resserrer": 10,
+     "n_changements_elargir": 11,
+     "n_changements_resserrer": 0,
+     "n_points_survivants_identiques": 150,
+     "observation_non_perturbante": true,
+     "compteurs_reference_sans_r1": [
+      4,
+      9,
+      2
+     ],
+     "verdict": "DANS LE CIRCUIT (11/150 labels changes)"
+    },
+    "mesures_s72": [
+     9,
+     11,
+     1
+    ],
+    "ablation_deltas": [
+     0,
+     -9,
+     2
+    ],
+    "diagnostic": {
+     "n_tests": 300,
+     "graine": 72,
+     "delta_moyen_sans_r1_moins_avec_r1": -0.38,
+     "test_significativite": {
+      "nom": "permutation sign-flip appariee, unilaterale H1 : moyenne des deltas > 0",
+      "n_permutations": 10000,
+      "graine": 20261227,
+      "p_valeur": 0.858414,
+      "alpha": 0.05,
+      "significatif": false,
+      "seuil_pratique": 0.5,
+      "seuil_pratique_atteint": false
+     }
+    },
+    "r2": {
+     "nom": "R2 — budget d'elimination gradue",
+     "non_executee_s72": true,
+     "statut": "NOMMEE avec son protocole de cause — NON TESTEE en S72 (un mecanisme par session)",
+     "protocole_ref": "data/lab/s72/pont/r2_protocole.json"
+    },
+    "r2_protocole": {
+     "schema": "numenia.s72.pont.r2_protocole/1",
+     "session": "S72",
+     "date": "2026-12-26T23:45:34+00:00",
+     "nom": "R2 — budget d'elimination gradue",
+     "statut": "NOMMEE avec son protocole de cause — NON TESTEE en S72 (un mecanisme par session)",
+     "non_executee_s72": true,
+     "raison_nomination": "R1 testee dans le circuit mais baisse non prouvee selon le protocole (seuils publies)",
+     "idee": "une hypothese contradictoire n'est pas eliminee au premier exemple : elle consomme un budget d'erreurs pre-declare (budget 1) et n'est eliminee qu'apres epuisement ; le vote utilise les hypotheses encore en vie (budget restant).",
+     "test_de_cause_prevu": {
+      "question": "le budget d'elimination gradue est-il une cause de baisse du compteur ?",
+      "ablation": "retirer le budget gradue (budget 0 = elimination dure actuelle) sur les memes tests apparies",
+      "mesures": "exactement 3 mesures officielles inedites (regles/sondes jamais vues, critere annonce avant : 10/10 sondes tenues a l'ecart, plafond 60)",
+      "seuil_degradation": "retirer le budget gradue doit degrader le compteur moyen officiel d'au moins +1.0 exemple et au moins 2/3 deltas > 0",
+      "significativite": "test sign-flip apparie p < 0.05 sur echantillon diagnostique pre-enregistre de 300 tests (graine 73, PAS une mesure officielle) ; un p >= 0.05 n'est jamais un effet",
+      "baisse_publiee": "tendance officielle sous baseline 5 ET ablation au-dessus du seuil ET significativite ET coherence de signe",
+      "sinon": "stagnation republiee en tete, R2 declare mort comme les priors, arret"
+     },
+     "protocole_s72_sha256": "73ab2e878a7e6e50d3d268d3ab5c89ae414d3333a79afb54b525a0c2705c6f75",
+     "ok": true
+    },
+    "verifier_A": {
+     "ok": true,
+     "n_pass": 5,
+     "controles": [
+      "A1-protocole-avant-tout",
+      "A2-choix-r1-argumente",
+      "A3-instrumentation-150",
+      "A4-mesures-et-ablation",
+      "A5-decision-conforme-protocole"
+     ]
+    },
+    "compteur": {
+     "baseline_s67": {
+      "compteur": 5,
+      "date": "2026-12-25T17:24:58+00:00",
+      "intacte": true
+     },
+     "mesures_s68": [
+      4,
+      18,
+      5
+     ],
+     "mesures_s69": [
+      1,
+      2,
+      5
+     ],
+     "mesures_s70": [
+      4,
+      9,
+      2
+     ],
+     "tendance_s70_stagnation_publiee": true,
+     "tendance_s70_baisse_publiee": false,
+     "decision_s71": {
+      "decision_tranchee": "MECANISME_DECLARE_MORT",
+      "statut": "DECISION_FINALE_TRANCHEE",
+      "n_mesures_officielles_s71": 0
+     },
+     "n_mesures_officielles_s72": 3,
+     "quatrieme_relance": false,
+     "stagnation_publiee": true,
+     "baisse_publiee": false,
+     "raison": "R1 dans le circuit mais baisse non prouvee : stagnation re-publiee, R1 declare mort"
+    }
+   },
+   "proposition": null
+  },
+  {
+   "id": "K9-pas-de-push-commits",
+   "libelle": "S72 contrainte — aucun push (origin/main reste d53b8bd) ; commits par partie presents (S72 Partie A, B, C ; Partie D = commit de cloture contraintes + rapport + scellement)",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Lecture git rev-parse/log origin/main et HEAD ; recherche des messages de commit S72 Partie A..C dans 5dfbe3f..HEAD.",
+   "preuve": {
+    "origin_main": "d53b8bda7a518478308990f09c2109779ebaaa6e",
+    "origin_attendu": "d53b8bd",
+    "head": "f98ff719ee4342f4f938cdeacd5f5e506cb154b6",
+    "head_oneline": "f98ff71 S72 Partie C : 2 dettes PERMANENTE-CONDITIONNELLE traitees — S70-nuit-deux-moteurs-pas-encore-eue : critere ATTEINT (date passee, nuit reelle 2 eue en rattrapage, hook s70_tri.apres_nuit_reelle execute, 169 episodes a 2 nuits, dataset intact, premiere nuit commune publiee) -> REPAREE avec contre-tests ; S70-cycle3-non-du : critere NON ATTEINT (date 2027-01-01T19:29:37+00:00 future, volume 169 < 242) -> PERMANENTE-CONDITIONNELLE maintenue, critere reaffiché exactement (date OU volume >= 242, au premier des deux), aucune action simulee, aucun entrainement ; S70-compteur-stagnation-mecanisme reste REPAREE avec suivi S72 (R1 morte, stagnation re-publiee, R2 nommee non testee) ; E1-07 (8/8 PNG) et A1-12 (TPM 2.0 : 19 sceaux S69 valides en lecture seule, cle non exportable, contre-tests refusent) re-verifiees en direct ; S69-K5 et S69-B4 tiennent ; compte 5 dettes S70 reprises : 4 REPAREE / 0 PARTIELLE / 0 PERMANENTE / 1 PERMANENTE-CONDITIONNELLE ; 7 heritees S69 REPAREE ; 5/5 controles C PASS. 🤖 Generated with Freebuff Co-Authored-By: Freebuff <noreply@freebuff.com>",
+    "commits_s72": [
+     "f98ff71 S72 Partie C : 2 dettes PERMANENTE-CONDITIONNELLE traitees — S70-nuit-deux-moteurs-pas-encore-eue : critere ATTEINT (date passee, nuit reelle 2 eue en rattrapage, hook s70_tri.apres_nuit_reelle execute, 169 episodes a 2 nuits, dataset intact, premiere nuit commune publiee) -> REPAREE avec contre-tests ; S70-cycle3-non-du : critere NON ATTEINT (date 2027-01-01T19:29:37+00:00 future, volume 169 < 242) -> PERMANENTE-CONDITIONNELLE maintenue, critere reaffiché exactement (date OU volume >= 242, au premier des deux), aucune action simulee, aucun entrainement ; S70-compteur-stagnation-mecanisme reste REPAREE avec suivi S72 (R1 morte, stagnation re-publiee, R2 nommee non testee) ; E1-07 (8/8 PNG) et A1-12 (TPM 2.0 : 19 sceaux S69 valides en lecture seule, cle non exportable, contre-tests refusent) re-verifiees en direct ; S69-K5 et S69-B4 tiennent ; compte 5 dettes S70 reprises : 4 REPAREE / 0 PARTIELLE / 0 PERMANENTE / 1 PERMANENTE-CONDITIONNELLE ; 7 heritees S69 REPAREE ; 5/5 controles C PASS. 🤖 Generated with Freebuff Co-Authored-By: Freebuff <noreply@freebuff.com>",
+     "9eb9730 S72 Partie B : premiere nuit commune + cycle LoRA 3 en attente — nuit 2 reelle EUE EN RATTRAPAGE (machine eteinte a 23:55, tache planifiee executee au reveil le 2026-12-27 a 00:26 locale, retard journalise dans rattrapages.jsonl) : cycle reel du 2026-12-26 (1 tour, 1 souvenir renforce) ET hook s70_tri.apres_nuit_reelle execute (17 renforces, 152 affaiblis, 0 refuses, 169 episodes, dataset intact 3123882e) -> les deux moteurs ont dormi ensemble pour la 1re fois ; nuits reelles 2/14 (12 restantes), 0 simulation ; courbe reelle recalculee (reference neutre + nuits 1-2) ; ecart rejeu/reel = 0 sur la nuit 1, NON NUL sur la nuit 2 (poids utiles reel 1.1667 vs rejeu 1.32, -0.1533 ; inutiles 0.96 vs 0.9216, +0.0384) publie avec sa cause (le rejeu S67 rejoue chaque nuit la journee 2026-12-25, la nuit 2 a consolide la journee 2026-12-26) ; cycle LoRA 3 non du (2027-01-01T19:29:37+00:00, 5.8 j restants ; volume 169 < 242) -> etat en attente date, dataset re-verifie 169/169 eligibles, 0 fuite, revue 20/20, organe actif v2 sain, aucun entrainement ; 5/5 controles B PASS. 🤖 Generated with Freebuff Co-Authored-By: Freebuff <noreply@freebuff.com>",
+     "066b0f9 S72 Partie A : R1 executee avec son test de cause pre-concu — instrumentation sur les 3 tests S70 (150 points) : reference sans R1 identique S70 [4,9,2] (non-perturbante), survivants identiques 150/150 (elimination intouchee), R1 change 11/150 labels (8/1/2, uniquement en phase elargir, 0/10 en resserrer unanime) -> R1 DANS LE CIRCUIT ; 3 mesures officielles inedites (regles/sondes jamais vues S67-S70, critere 10/10 annonce avant) avec R1 : [9, 11, 1] (moyenne 7.0 > baseline 5) ; ablation appariee R1 ON/OFF : deltas [0, -9, +2] sans R1 moins avec R1 (moyenne -2.3333, 1/3 positifs, seuils publies +1.0 et 2/3 NON atteints) ; echantillon diagnostique pre-enregistre 300 tests graine 72 : R1 change 112/300 tests (44 aides, 68 nuis), delta moyen -0.38, IC95 [-1.0495, +0.2895], sign-flip 10 000 permutations p=0.858414 (seuil <0.05 non atteint) -> BAISSE NON PUBLIEE, STAGNATION REPUBLIEE EN TETE, baseline 5 intacte ; R1 DECLARE MORT NON PRODUCTIF comme les priors (meme honneur, meme tombe), aucune 4e mesure ; R2 (budget d'elimination gradue) nommee avec son protocole de cause, NON testee (un mecanisme par session) ; 5/5 controles A PASS. 🤖 Generated with Freebuff Co-Authored-By: Freebuff <noreply@freebuff.com>",
+     "03727ea S72 Partie A (contrat) : protocole de cause R1 FIGE ET PUBLIE AVANT TOUTE MESURE (2026-12-26T23:45:05+00:00, sha256 73ab2e878a7e6e50d3d268d3ab5c89ae414d3333a79afb54b525a0c2705c6f75) — R1 = deduplication d'hypotheses equivalentes dans le vote (classe d'equivalence sur les 10 sondes, une classe = une voix), elimination par les exemples inchangee ; candidats rejetes par argument publie : reordonnancement (ordre-invariant), budget d'elimination gradue (touche l'elimination intouchable) ; contrat publie : porte d'abandon 0/150 labels = decoratif sans mesure officielle, sinon 3 mesures officielles inedites max, ablation appariee, seuil de degradation delta officiel moyen >= +1.0 et >= 2/3 deltas > 0, seuil de significativite sign-flip p < 0.05 sur 300 tests diagnostiques pre-enregistres graine 72 (10 000 permutations, graine 20261227 ; un p >= 0.05 n'est jamais un effet), baisse seulement si tendance sous baseline 5 ET ablation ET significativite ET coherence de signe, sinon stagnation re-publiee en tete + R1 mort comme les priors + R2 nommee non testee. Banc d'essai S72 = copie de la boucle S70 scellee avec priors morts (poids neutres 1.0), mecanisme S70 non modifie. 🤖 Generated with Freebuff Co-Authored-By: Freebuff <noreply@freebuff.com>"
+    ],
+    "parties": {
+     "S72 Partie C": "f98ff71 S72 Partie C : 2 dettes PERMANENTE-CONDITIONNELLE traitees — S70-nuit-deux-moteurs-pas-encore-eue : critere ATTEINT (date passee, nuit reelle 2 eue en rattrapage, hook s70_tri.apres_nuit_reelle execute, 169 episodes a 2 nuits, dataset intact, premiere nuit commune publiee) -> REPAREE avec contre-tests ; S70-cycle3-non-du : critere NON ATTEINT (date 2027-01-01T19:29:37+00:00 future, volume 169 < 242) -> PERMANENTE-CONDITIONNELLE maintenue, critere reaffiché exactement (date OU volume >= 242, au premier des deux), aucune action simulee, aucun entrainement ; S70-compteur-stagnation-mecanisme reste REPAREE avec suivi S72 (R1 morte, stagnation re-publiee, R2 nommee non testee) ; E1-07 (8/8 PNG) et A1-12 (TPM 2.0 : 19 sceaux S69 valides en lecture seule, cle non exportable, contre-tests refusent) re-verifiees en direct ; S69-K5 et S69-B4 tiennent ; compte 5 dettes S70 reprises : 4 REPAREE / 0 PARTIELLE / 0 PERMANENTE / 1 PERMANENTE-CONDITIONNELLE ; 7 heritees S69 REPAREE ; 5/5 controles C PASS. 🤖 Generated with Freebuff Co-Authored-By: Freebuff <noreply@freebuff.com>",
+     "S72 Partie B": "9eb9730 S72 Partie B : premiere nuit commune + cycle LoRA 3 en attente — nuit 2 reelle EUE EN RATTRAPAGE (machine eteinte a 23:55, tache planifiee executee au reveil le 2026-12-27 a 00:26 locale, retard journalise dans rattrapages.jsonl) : cycle reel du 2026-12-26 (1 tour, 1 souvenir renforce) ET hook s70_tri.apres_nuit_reelle execute (17 renforces, 152 affaiblis, 0 refuses, 169 episodes, dataset intact 3123882e) -> les deux moteurs ont dormi ensemble pour la 1re fois ; nuits reelles 2/14 (12 restantes), 0 simulation ; courbe reelle recalculee (reference neutre + nuits 1-2) ; ecart rejeu/reel = 0 sur la nuit 1, NON NUL sur la nuit 2 (poids utiles reel 1.1667 vs rejeu 1.32, -0.1533 ; inutiles 0.96 vs 0.9216, +0.0384) publie avec sa cause (le rejeu S67 rejoue chaque nuit la journee 2026-12-25, la nuit 2 a consolide la journee 2026-12-26) ; cycle LoRA 3 non du (2027-01-01T19:29:37+00:00, 5.8 j restants ; volume 169 < 242) -> etat en attente date, dataset re-verifie 169/169 eligibles, 0 fuite, revue 20/20, organe actif v2 sain, aucun entrainement ; 5/5 controles B PASS. 🤖 Generated with Freebuff Co-Authored-By: Freebuff <noreply@freebuff.com>",
+     "S72 Partie A": "066b0f9 S72 Partie A : R1 executee avec son test de cause pre-concu — instrumentation sur les 3 tests S70 (150 points) : reference sans R1 identique S70 [4,9,2] (non-perturbante), survivants identiques 150/150 (elimination intouchee), R1 change 11/150 labels (8/1/2, uniquement en phase elargir, 0/10 en resserrer unanime) -> R1 DANS LE CIRCUIT ; 3 mesures officielles inedites (regles/sondes jamais vues S67-S70, critere 10/10 annonce avant) avec R1 : [9, 11, 1] (moyenne 7.0 > baseline 5) ; ablation appariee R1 ON/OFF : deltas [0, -9, +2] sans R1 moins avec R1 (moyenne -2.3333, 1/3 positifs, seuils publies +1.0 et 2/3 NON atteints) ; echantillon diagnostique pre-enregistre 300 tests graine 72 : R1 change 112/300 tests (44 aides, 68 nuis), delta moyen -0.38, IC95 [-1.0495, +0.2895], sign-flip 10 000 permutations p=0.858414 (seuil <0.05 non atteint) -> BAISSE NON PUBLIEE, STAGNATION REPUBLIEE EN TETE, baseline 5 intacte ; R1 DECLARE MORT NON PRODUCTIF comme les priors (meme honneur, meme tombe), aucune 4e mesure ; R2 (budget d'elimination gradue) nommee avec son protocole de cause, NON testee (un mecanisme par session) ; 5/5 controles A PASS. 🤖 Generated with Freebuff Co-Authored-By: Freebuff <noreply@freebuff.com>"
+    },
+    "push_interdit_respecte": true
+   },
+   "proposition": null
+  },
+  {
+   "id": "K10-metrique-publiee",
+   "libelle": "S72 contrainte — tout mecanisme S72 publie SA metrique chiffree : R1 dans le circuit 11/150 mais morte non productive (mesures [9,11,1], ablation -2.3333, p=0.858414, stagnation re-publiee, R2 nommee non testee), nuit 2 reelle en rattrapage + premiere nuit commune + ecart nuit 2 non nul publie, cycle LoRA 3 en attente (169 < 242), dettes 4 REPAREE + 1 PERMANENTE-CONDITIONNELLE, mutants fidelite re-executes, verificateurs S67..S71 PASS sur l'instantane scelle, 19 sceaux S69 + 21 S71 + 27 S70 (instantane 5dfbe3f) valides TPM en lecture seule, etat vivant S70 25/27 (2 fichiers en evolution nuit 2)",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Lecture des fichiers de mesure publies de chaque partie + verificateurs de parties + verification TPM lecture seule des 19 artefacts S69, 21 S71 et 27 S70 sur l'instantane scelle git 5dfbe3f (et 25/27 sur l'etat vivant, 2 fichiers en evolution publies) ; fichiers de scellement inchanges.",
+   "preuve": {
+    "A": {
+     "decision": "R1_DECLARE_MORT_NON_PRODUCTIF",
+     "r1_mort": true,
+     "baisse_publiee": false,
+     "stagnation_publiee": true,
+     "instrumentation": {
+      "n_points_decision": 150,
+      "n_labels_changes": 11,
+      "observation_non_perturbante": true
+     },
+     "mesures_s72": [
+      9,
+      11,
+      1
+     ],
+     "ablation_deltas": [
+      0,
+      -9,
+      2
+     ],
+     "diagnostic_p": 0.858414,
+     "conditions": {
+      "tendance_descend": false,
+      "ablation_officielle_probante": false,
+      "significativite_diagnostique": false,
+      "coherence_de_signe": false,
+      "baisse_publiee": false,
+      "stagnation_publiee": true,
+      "ablation_delta_moyen": -2.3333,
+      "ablation_n_deltas_positifs": 1,
+      "diagnostic_delta_moyen": -0.38,
+      "diagnostic_p_valeur": 0.858414,
+      "mesures_s72": [
+       9,
+       11,
+       1
+      ],
+      "moyenne_s72": 7.0
+     }
+    },
+    "B": {
+     "nuits_reelles": 2,
+     "restantes": 12,
+     "nuit2": {
+      "a_eu_lieu": true,
+      "en_attente": false,
+      "en_retard": true,
+      "date_cycle_locale": "2026-12-27T00:26:42+01:00"
+     },
+     "premiere_nuit_commune": true,
+     "ecart_nuit1_nul": true,
+     "ecart_nuit2_nul": false,
+     "ecart_nuit2": {
+      "rang_premier_utile": 0.0,
+      "poids_moyen_utiles": -0.1533,
+      "poids_moyen_inutiles": 0.0384,
+      "rang_premier_inutile": 0.0,
+      "rang_cible_utile": 0.0
+     },
+     "lora": {
+      "statut": "en_attente_date",
+      "date_prevue": "2027-01-01T19:29:37+00:00",
+      "volume_actuel": 169,
+      "seuil_volume": 242.0,
+      "entrainement_execute": false,
+      "du": false
+     }
+    },
+    "C": {
+     "compte": {
+      "REPAREE": 4,
+      "PARTIELLE": 0,
+      "PERMANENTE": 0,
+      "PERMANENTE-CONDITIONNELLE": 1
+     },
+     "partielles_restantes": [],
+     "E1_07_tient": true,
+     "A1_12_tient": true
+    },
+    "mutants_fidelite": {
+     "ok": true,
+     "E2_mutant_pass": false
+    },
+    "verifs": {
+     "s67": true,
+     "s68": true,
+     "s69": true,
+     "s70": true,
+     "s71": true
+    },
+    "tpm_lecture_seule": {
+     "s69": {
+      "n": 19,
+      "ok": true
+     },
+     "s70_instantane_5dfbe3f": {
+      "n": 27,
+      "n_valides": 27,
+      "ok": true
+     },
+     "s70_vivant": {
+      "n": 27,
+      "n_valides": 25,
+      "fichiers_non_valides": [
+       "data/lab/s70/nuits/tri_reel/journal_oubli_lora.jsonl",
+       "data/lab/s70/nuits/tri_reel/episodes_lora_poids.json"
+      ]
+     },
+     "s71": {
+      "n": 21,
+      "ok": true
+     },
+     "scellements_inchanges": true
+    },
+    "parties_ok": {
+     "A": true,
+     "B": true,
+     "C": true
+    }
+   },
+   "proposition": null
+  },
+  {
+   "id": "K11-protections",
+   "libelle": "S72 contrainte — aucun script S65..S71 modifie ; data/lab/s65,s66,s71 intacts ; data/lab/s67..s70 : uniquement les 14 sorties runtime de la nuit 2 reelle publiees ; aucun sceau S69/S70/S71 modifie ; S72 = scripts/s72_* et data/lab/s72 uniquement",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Comparaison git diff 5dfbe3f..HEAD et git status sur scripts/data ; whitelist S72 + les 14 sorties runtime de la nuit 2 ; controle dedie des fichiers de scellement S69/S70/S71.",
+   "preuve": {
+    "perimetre_commits": [
+     "data/lab/s67/consolidation/cycles.jsonl",
+     "data/lab/s67/consolidation/etat.json",
+     "data/lab/s67/consolidation/hypotheses.json",
+     "data/lab/s67/consolidation/memoire_poids.json",
+     "data/lab/s67/consolidation/reves.jsonl",
+     "data/lab/s67/journal_loi9.jsonl",
+     "data/lab/s68/journal_loi9.jsonl",
+     "data/lab/s68/nuits/rattrapages.jsonl",
+     "data/lab/s69/pont/journal_nuits.jsonl",
+     "data/lab/s69/pont/nuits/schemas_structurels_nuit_2.json",
+     "data/lab/s70/nuits/tri_reel/episodes_lora_poids.json",
+     "data/lab/s70/nuits/tri_reel/etat_tri_lora_reel.json",
+     "data/lab/s70/nuits/tri_reel/journal_oubli_lora.jsonl",
+     "data/lab/s70/nuits/tri_reel/journal_tri_lora.jsonl",
+     "data/lab/s72/dettes.json",
+     "data/lab/s72/journal_loi9.jsonl",
+     "data/lab/s72/lora/audit_cycle3_s72.json",
+     "data/lab/s72/nuits/courbe_reelle_s72.json",
+     "data/lab/s72/nuits/etat_nuits_s72.json",
+     "data/lab/s72/nuits/premiere_nuit_commune.json",
+     "data/lab/s72/partie_a_pont.json",
+     "data/lab/s72/partie_b_calendrier.json",
+     "data/lab/s72/partie_c_dettes.json",
+     "data/lab/s72/pont/ablation_s72.json",
+     "data/lab/s72/pont/critere_mesures.json",
+     "data/lab/s72/pont/decision.json",
+     "data/lab/s72/pont/diagnostic_r1.json",
+     "data/lab/s72/pont/instrumentation_r1.json",
+     "data/lab/s72/pont/protocole_cause.json",
+     "data/lab/s72/pont/r2_protocole.json",
+     "data/lab/s72/pont/sessions_s72.json",
+     "data/lab/s72/protocole_cause.md",
+     "scripts/s72_calendrier.py",
+     "scripts/s72_common.py",
+     "scripts/s72_dettes.py",
+     "scripts/s72_pont.py"
+    ],
+    "hors_perimetre": [],
+    "status_protege": [],
+    "status_hors_perimetre": [],
+    "sceaux_s69_s70_s71_bouges": [],
+    "whitelist_runtime_nuit2": [
+     "data/lab/s67/consolidation/cycles.jsonl",
+     "data/lab/s67/consolidation/etat.json",
+     "data/lab/s67/consolidation/hypotheses.json",
+     "data/lab/s67/consolidation/memoire_poids.json",
+     "data/lab/s67/consolidation/reves.jsonl",
+     "data/lab/s67/journal_loi9.jsonl",
+     "data/lab/s68/journal_loi9.jsonl",
+     "data/lab/s68/nuits/rattrapages.jsonl",
+     "data/lab/s69/pont/journal_nuits.jsonl",
+     "data/lab/s69/pont/nuits/schemas_structurels_nuit_2.json",
+     "data/lab/s70/nuits/tri_reel/episodes_lora_poids.json",
+     "data/lab/s70/nuits/tri_reel/etat_tri_lora_reel.json",
+     "data/lab/s70/nuits/tri_reel/journal_oubli_lora.jsonl",
+     "data/lab/s70/nuits/tri_reel/journal_tri_lora.jsonl"
+    ],
+    "note": "S72 = scripts/s72_* et data/lab/s72/* uniquement ; aucun script S65..S71 modifie ; data/lab/s65,s66,s71 intacts ; data/lab/s67..s70 : uniquement les 14 sorties runtime de la nuit 2 reelle (publiees Partie B) ; aucun sceau S69/S70/S71 modifie ; les modifications preexistantes du worktree hors perimetre ne sont ni touchees ni stagees"
+   },
+   "proposition": null
+  },
+  {
+   "id": "K12-verifs-s67-s68-s69-s70-s71-runtime-mutants",
+   "libelle": "S72 contrainte — verificateurs S67 (4,5,4,6,7,11), S68 (4,5,3,6,8,12), S69 (6,5,4,12), S70 (6,5,5,5,5,12) et S71 (5,5,5) tous PASS sur l'instantane scelle 5dfbe3f ; donnees vivantes s67..s71 restaurees a l'identique ; branchements runtime S68 re-testes ; mutants de fidelite re-executes : E2 echoue toujours si la regle est retiree, E1 aussi, E3 refuse meme une preuve TPM valide",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Execution reelle des 25 verificateurs sur l'instantane scelle git 5dfbe3f (git archive + snapshot/restauration des donnees vivantes s67..s71, hash d'arbre avant/apres) ; resultats horodates dans verifs_s67..s71.json ; re-test runtime ; re-execution directe des mutants E1/E2/E3 du coeur S64.",
+   "preuve": {
+    "s67": {
+     "ok": true,
+     "dopamine": {
+      "n_pass": 4,
+      "n_echec": 0
+     },
+     "adaptation": {
+      "n_pass": 5,
+      "n_echec": 0
+     },
+     "compteur": {
+      "n_pass": 4,
+      "n_echec": 0
+     },
+     "consolidation": {
+      "n_pass": 6,
+      "n_echec": 0
+     },
+     "lora": {
+      "n_pass": 7,
+      "n_echec": 0
+     },
+     "contraintes": {
+      "n_pass": 11,
+      "n_echec": 0
+     }
+    },
+    "s68": {
+     "ok": true,
+     "nuits": {
+      "n_pass": 4,
+      "n_echec": 0
+     },
+     "compteur": {
+      "n_pass": 5,
+      "n_echec": 0
+     },
+     "voix": {
+      "n_pass": 3,
+      "n_echec": 0
+     },
+     "lora": {
+      "n_pass": 6,
+      "n_echec": 0
+     },
+     "dettes": {
+      "n_pass": 8,
+      "n_echec": 0
+     },
+     "contraintes": {
+      "n_pass": 12,
+      "n_echec": 0
+     }
+    },
+    "s69": {
+     "ok": true,
+     "pont": {
+      "n_pass": 6,
+      "n_echec": 0
+     },
+     "nuits": {
+      "n_pass": 5,
+      "n_echec": 0
+     },
+     "dettes": {
+      "n_pass": 4,
+      "n_echec": 0
+     },
+     "contraintes": {
+      "n_pass": 12,
+      "n_echec": 0
+     }
+    },
+    "s70": {
+     "ok": true,
+     "pont": {
+      "n_pass": 6,
+      "n_echec": 0
+     },
+     "tri": {
+      "n_pass": 5,
+      "n_echec": 0
+     },
+     "nuits": {
+      "n_pass": 5,
+      "n_echec": 0
+     },
+     "lora": {
+      "n_pass": 5,
+      "n_echec": 0
+     },
+     "coeur": {
+      "n_pass": 5,
+      "n_echec": 0
+     },
+     "contraintes": {
+      "n_pass": 12,
+      "n_echec": 0
+     }
+    },
+    "s71": {
+     "ok": true,
+     "pont": {
+      "n_pass": 5,
+      "n_echec": 0
+     },
+     "dettes": {
+      "n_pass": 5,
+      "n_echec": 0
+     },
+     "nuits": {
+      "n_pass": 5,
+      "n_echec": 0
+     }
+    },
+    "instantane_ref": "5dfbe3f",
+    "runtime_s68_retestes": {
+     "ok": true,
+     "fraiches_pendant_s72": true,
+     "A1_08_profil_actif_quarantaine": true,
+     "A1_09_latence_abstention_quarantaine": true,
+     "C1_05_refus_profil_inconnu_runtime": true,
+     "C3_03_tics": true,
+     "C3_04_hors_lexique": true
+    },
+    "mutants_fidelite": {
+     "ok": true,
+     "E1_original": true,
+     "E1_mutant": false,
+     "E2_original": true,
+     "E2_mutant": false,
+     "E3_sans_preuve": false,
+     "E3_preuve_valide": true,
+     "E3_mutant": false
+    },
+    "restauration": {
+     "s67": true,
+     "s68": true,
+     "s69": true,
+     "s70": true,
+     "s71": true
+    },
+    "scellements_inchanges": true
+   },
+   "proposition": null
+  }
+ ],
+ "notes": [
+  "K9 verifie A-C presents ; le commit de cloture S72 Partie D (contraintes + rapport + scellement) suit.",
+  "Les verificateurs S67..S71 tournent sur l'instantane scelle git 5dfbe3f ; les donnees vivantes (nuit 2 reelle en rattrapage) sont restaurees a l'identique apres."
+ ]
+}
