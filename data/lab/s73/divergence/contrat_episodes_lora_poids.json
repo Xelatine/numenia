@@ -1,0 +1,80 @@
+{
+ "schema": "numenia.s73.divergence.contrat/1",
+ "session": "S73",
+ "date": "2026-12-27T12:49:04+00:00",
+ "fichier": "data/lab/s70/nuits/tri_reel/episodes_lora_poids.json",
+ "type_divergence": "poids d'episodes mis a jour par la nuit reelle 2 (hook tri LoRA en rattrapage)",
+ "divergence_legitime": true,
+ "cause_exacte": "la nuit 2 reelle (hook tri LoRA, rattrapage jour 2026-12-26 execute le 2026-12-27 00:26 locale) a revise les 169 episodes du store : 17 renforces (poids 1.08 -> 1.16) et 152 affaiblis (137 x 0.96 -> 0.9216, 15 x 1.08 -> 1.0368), tous passes de nuits=1 a nuits=2 ; coherent avec journal_tri_lora.jsonl (nuit 2 : 17 renforces, 152 affaiblis, 0 refuses, 169 episodes). Ce n'est PAS la correction du compteur S72 (60/non-maitrise) qui n'ecrit pas ce store.",
+ "pas_la_correction_compteur_s72": true,
+ "sha256_scelle_s70": "46ecffbefab21aef7055ea4ef253ae6fc6d04f73e69bc379377188e5b37028e3",
+ "sha256_vivant": "31addf3de47b9192cb83f60de0f592e1d612d12ba012f0dcf92905624bbc1a97",
+ "sha256_instantane_5dfbe3f_lf": "13ee782078e556c93b1f04f8a805b9a70eaff20cbb6be010ffa6549ca1560919",
+ "sha256_vivant_lf": "1d8d0575e892cdc6c0f811fe0d9105cc3748b5168072e6154684f848cc0cafc2",
+ "sha256_instantane_s72_15780f8_lf": "1d8d0575e892cdc6c0f811fe0d9105cc3748b5168072e6154684f848cc0cafc2",
+ "identique_instantane_s72_modulo_crlf": true,
+ "n_episodes_avant": 169,
+ "n_episodes_apres": 169,
+ "memes_ids": true,
+ "episodes_modifies": 169,
+ "champs_modifies": {
+  "derniere_maj": 169,
+  "derniere_raison": 85,
+  "nuits": 169,
+  "poids_acces": 169,
+  "dernier_statut": 15
+ },
+ "transitions_poids_acces": {
+  "0.96->0.9216": 137,
+  "1.08->1.0368": 15,
+  "1.08->1.16": 17
+ },
+ "transitions_dernier_statut": {
+  "renforce->affaibli": 15
+ },
+ "transitions_nuits": {
+  "1->2": 169
+ },
+ "statuts_avant": {
+  "affaibli": 137,
+  "renforce": 32
+ },
+ "statuts_apres": {
+  "affaibli": 152,
+  "renforce": 17
+ },
+ "top_level_avant": {
+  "date": "2026-12-25T22:57:05+00:00",
+  "jour": "2026-12-25"
+ },
+ "top_level_apres": {
+  "date": "2026-12-26T23:26:43+00:00",
+  "jour": "2026-12-26"
+ },
+ "porte_entree": "hook nocturne trace : journal_tri_lora.jsonl entree nuit 2 + rattrapages.jsonl entree jour_manque 2026-12-26 ; aucune ecriture hors journal",
+ "preuve_hook": {
+  "entrees_nuit2": 1,
+  "entree": {
+   "date": "2026-12-26T23:26:43+00:00",
+   "session": "S70",
+   "jour": "2026-12-26",
+   "nuit": 2,
+   "n_renforces": 17,
+   "n_affaiblis": 152,
+   "n_refuses": 0,
+   "n_episodes": 169,
+   "dataset_intact": true
+  }
+ },
+ "lignes_concernees": "169/169 entrees episodes modifiees (champs nuits, poids_acces, derniere_maj, dernier_raison, dernier_statut) + date/jour top-level ; aucune entree ajoutee ou supprimee",
+ "lien_erratum": [
+  "data/lab/s72/lora/audit_cycle3_s72.json",
+  "data/lab/s72/rapport.md",
+  "data/lab/s70/nuits/tri_reel/journal_tri_lora.jsonl",
+  "data/lab/s68/nuits/rattrapages.jsonl"
+ ],
+ "decision": "CONTRAT_DE_DIVERGENCE_PUBLIE — le vivant est la reference documentee ; aucune restauration, aucun sceau S70 reecrit",
+ "restauration": false,
+ "vivant_reference_documentee": true,
+ "critere_ok": true
+}

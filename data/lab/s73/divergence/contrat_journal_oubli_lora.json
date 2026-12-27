@@ -1,0 +1,88 @@
+{
+ "schema": "numenia.s73.divergence.contrat/1",
+ "session": "S73",
+ "date": "2026-12-27T12:49:03+00:00",
+ "fichier": "data/lab/s70/nuits/tri_reel/journal_oubli_lora.jsonl",
+ "type_divergence": "croissance_par_nuit_reelle (hook tri LoRA, nuit 2 en rattrapage)",
+ "divergence_legitime": true,
+ "cause_exacte": "ecriture de la nuit 2 reelle : le hook tri LoRA (s70_tri.apres_nuit_reelle), execute par le cycle de nuit en rattrapage (jour 2026-12-26, run du 2026-12-27 00:26 locale), a ajoute 152 lignes d'oubli LoRA (type episode_affaibli) ; ce n'est PAS la correction du compteur S72 (60/non-maitrise) qui a touche code et artefacts S72, pas ce journal.",
+ "pas_la_correction_compteur_s72": true,
+ "sha256_scelle_s70": "3ad8467837cfd1717c2e8f059a2de5ec461a9cf4aa4837fbbe4e49ffb30eafc8",
+ "sha256_vivant": "78c4c0ea612cb88688332e6e539fdfbc8c6cc2df7e0699e716d019fe282a0e7f",
+ "sha256_instantane_5dfbe3f_lf": "7245f6f2981d869095d188e0174f716544bb109648173299ebd6c9eb68baa336",
+ "sha256_vivant_lf": "0159110f8d3860d5fe2e5826cf0236b0c7cc3e49d2f87deeb2f083456d6b032d",
+ "sha256_instantane_s72_15780f8_lf": "0159110f8d3860d5fe2e5826cf0236b0c7cc3e49d2f87deeb2f083456d6b032d",
+ "identique_instantane_s72_modulo_crlf": true,
+ "lignes_scellees": 137,
+ "lignes_vivantes": 289,
+ "lignes_ajoutees": 152,
+ "plage_lignes_ajoutees": "138-289",
+ "prefixe_identique": true,
+ "ajout": {
+  "n": 152,
+  "dates": {
+   "2026-12-26T23:26:43+00:00": 152
+  },
+  "jour": {
+   "2026-12-26": 152
+  },
+  "nuit": {
+   "2": 152
+  },
+  "type": {
+   "episode_affaibli": 152
+  },
+  "simule_false": true,
+  "tous_provenance_verifiee": true,
+  "exemple": {
+   "date": "2026-12-26T23:26:43+00:00",
+   "session": "S70",
+   "type": "episode_affaibli",
+   "simule": false,
+   "jour": "2026-12-26",
+   "quoi": "episode LoRA S66-partie_1_memoire-R1-a (S66_controle_PASS)",
+   "pourquoi": "source S66_controle_PASS non retrouvee dans les journaux du 2026-12-26 (dormant) ; ponderation *0.96, jamais supprime",
+   "avant": 0.96,
+   "apres": 0.9216,
+   "nuit": 2,
+   "provenance_verifiee": true
+  }
+ },
+ "porte_entree": "hook nocturne trace : journal_tri_lora.jsonl entree nuit 2 (17 renforces, 152 affaiblis, 0 refuses, 169 episodes, dataset intact) + rattrapages.jsonl entree jour_manque 2026-12-26 ; aucune ecriture hors journal",
+ "preuve_hook": {
+  "entrees_nuit2": 1,
+  "entree": {
+   "date": "2026-12-26T23:26:43+00:00",
+   "session": "S70",
+   "jour": "2026-12-26",
+   "nuit": 2,
+   "n_renforces": 17,
+   "n_affaiblis": 152,
+   "n_refuses": 0,
+   "n_episodes": 169,
+   "dataset_intact": true
+  },
+  "entrees_rattrapage": 1,
+  "rattrapage": {
+   "schema": "numenia.s68.nuits.rattrapage/1",
+   "session": "S68",
+   "date": "2026-12-26T23:26:42+00:00",
+   "jour_manque": "2026-12-26",
+   "rattrape_le": "2026-12-26T23:26:39+00:00",
+   "nuit": 2,
+   "retard": true,
+   "message": "consolidation en retard : la nuit du 2026-12-26 n'avait pas ete consolidee (machine eteinte), rattrapee au reveil du 2026-12-27"
+  }
+ },
+ "lignes_concernees": "138-289 (152 lignes episode_affaibli ajoutees, aucune ligne scellee modifiee ou supprimee)",
+ "lien_erratum": [
+  "data/lab/s72/lora/audit_cycle3_s72.json",
+  "data/lab/s72/rapport.md",
+  "data/lab/s70/nuits/tri_reel/journal_tri_lora.jsonl",
+  "data/lab/s68/nuits/rattrapages.jsonl"
+ ],
+ "decision": "CONTRAT_DE_DIVERGENCE_PUBLIE — le vivant est la reference documentee ; aucune restauration, aucun sceau S70 reecrit",
+ "restauration": false,
+ "vivant_reference_documentee": true,
+ "critere_ok": true
+}

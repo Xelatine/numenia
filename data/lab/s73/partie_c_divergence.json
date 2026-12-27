@@ -1,0 +1,225 @@
+{
+ "schema": "numenia.s73.partie/1",
+ "session": "S73",
+ "partie": "C",
+ "titre": "Vivant vs instantane : 25/27 explique par 2 contrats de divergence, 0 divergence silencieuse",
+ "date": "2026-12-27T12:49:06+00:00",
+ "methode_independante": "Contrats de divergence pour les 2 fichiers S70 divergents (cause = nuit 2 reelle tracee, pas la correction du compteur S72), audit des 96 sceaux S69-S72, regle de fin publiee (contrat ou restauration a la session suivante).",
+ "ok": true,
+ "n_controles": 3,
+ "n_pass": 3,
+ "n_echec": 0,
+ "n_dette": 0,
+ "echecs": [],
+ "dettes": [],
+ "controles": [
+  {
+   "id": "C1-contrat-journal-oubli-lora",
+   "libelle": "C1 — journal_oubli_lora.jsonl : cause exacte identifiee = ecriture de la nuit 2 reelle (hook tri LoRA en rattrapage, trace journal_tri_lora.jsonl + rattrapages.jsonl), PAS la correction du compteur S72 ; divergence LEGITIME -> contrat de divergence publie (137 lignes scellees conservees a l'identique, lignes 138-289 ajoutees le 2026-12-26T23:26:43+00:00, jour 2026-12-26, nuit 2, type episode_affaibli, simule false, provenance verifiee) ; vivant = reference documentee, aucune restauration, aucun sceau reecrit",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Lecture du fichier vivant, des blobs git scelles 5dfbe3f et de l'instantane S72 15780f8 (normalisation CRLF->LF), comparaison ligne a ligne du prefixe et analyse des 152 lignes ajoutees ; recoupement avec journal_tri_lora.jsonl et rattrapages.jsonl ; verification du sha256 vivant contre le contrat.",
+   "preuve": {
+    "lignes_scellees": 137,
+    "lignes_vivantes": 289,
+    "prefixe_identique": true,
+    "ajout": {
+     "n": 152,
+     "dates": {
+      "2026-12-26T23:26:43+00:00": 152
+     },
+     "jour": {
+      "2026-12-26": 152
+     },
+     "nuit": {
+      "2": 152
+     },
+     "type": {
+      "episode_affaibli": 152
+     },
+     "simule_false": true,
+     "tous_provenance_verifiee": true,
+     "exemple": {
+      "date": "2026-12-26T23:26:43+00:00",
+      "session": "S70",
+      "type": "episode_affaibli",
+      "simule": false,
+      "jour": "2026-12-26",
+      "quoi": "episode LoRA S66-partie_1_memoire-R1-a (S66_controle_PASS)",
+      "pourquoi": "source S66_controle_PASS non retrouvee dans les journaux du 2026-12-26 (dormant) ; ponderation *0.96, jamais supprime",
+      "avant": 0.96,
+      "apres": 0.9216,
+      "nuit": 2,
+      "provenance_verifiee": true
+     }
+    },
+    "identique_s72": true,
+    "sha256_scelle": "3ad8467837cfd1717c2e8f059a2de5ec461a9cf4aa4837fbbe4e49ffb30eafc8",
+    "sha256_vivant": "78c4c0ea612cb88688332e6e539fdfbc8c6cc2df7e0699e716d019fe282a0e7f",
+    "lien_erratum": [
+     "data/lab/s72/lora/audit_cycle3_s72.json",
+     "data/lab/s72/rapport.md",
+     "data/lab/s70/nuits/tri_reel/journal_tri_lora.jsonl",
+     "data/lab/s68/nuits/rattrapages.jsonl"
+    ],
+    "preuve_hook": {
+     "entrees_nuit2": 1,
+     "entree": {
+      "date": "2026-12-26T23:26:43+00:00",
+      "session": "S70",
+      "jour": "2026-12-26",
+      "nuit": 2,
+      "n_renforces": 17,
+      "n_affaiblis": 152,
+      "n_refuses": 0,
+      "n_episodes": 169,
+      "dataset_intact": true
+     },
+     "entrees_rattrapage": 1,
+     "rattrapage": {
+      "schema": "numenia.s68.nuits.rattrapage/1",
+      "session": "S68",
+      "date": "2026-12-26T23:26:42+00:00",
+      "jour_manque": "2026-12-26",
+      "rattrape_le": "2026-12-26T23:26:39+00:00",
+      "nuit": 2,
+      "retard": true,
+      "message": "consolidation en retard : la nuit du 2026-12-26 n'avait pas ete consolidee (machine eteinte), rattrapee au reveil du 2026-12-27"
+     }
+    },
+    "decision": "CONTRAT_DE_DIVERGENCE_PUBLIE — le vivant est la reference documentee ; aucune restauration, aucun sceau S70 reecrit"
+   },
+   "proposition": null
+  },
+  {
+   "id": "C2-contrat-episodes-lora-poids",
+   "libelle": "C2 — episodes_lora_poids.json : cause exacte = revision par la nuit 2 reelle (hook tri LoRA) ; divergence LEGITIME -> contrat de divergence publie : 169/169 episodes modifies (nuits 1->2 ; poids 137 x 0.96->0.9216, 15 x 1.08->1.0368, 17 x 1.08->1.16 ; statuts 137 affaibli + 32 renforce -> 152 affaibli + 17 renforce ; date/jour top-level 2026-12-25 -> 2026-12-26), coherent avec le hook (17 renforces, 152 affaiblis, 0 refuses, 169 episodes, dataset intact) ; vivant = reference documentee, aucune restauration",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Comparaison structuree JSON entre l'instantane scelle 5dfbe3f, l'instantane S72 15780f8 et le vivant ; comptage des champs modifies, transitions de poids et de statuts ; recoupement avec journal_tri_lora.jsonl ; controle du sha256 vivant.",
+   "preuve": {
+    "n_episodes": 169,
+    "episodes_modifies": 169,
+    "champs_modifies": {
+     "derniere_maj": 169,
+     "derniere_raison": 85,
+     "nuits": 169,
+     "poids_acces": 169,
+     "dernier_statut": 15
+    },
+    "transitions_poids": {
+     "0.96->0.9216": 137,
+     "1.08->1.0368": 15,
+     "1.08->1.16": 17
+    },
+    "statuts_avant": {
+     "affaibli": 137,
+     "renforce": 32
+    },
+    "statuts_apres": {
+     "affaibli": 152,
+     "renforce": 17
+    },
+    "top_level_avant": {
+     "date": "2026-12-25T22:57:05+00:00",
+     "jour": "2026-12-25"
+    },
+    "top_level_apres": {
+     "date": "2026-12-26T23:26:43+00:00",
+     "jour": "2026-12-26"
+    },
+    "identique_s72": true,
+    "preuve_hook": {
+     "entrees_nuit2": 1,
+     "entree": {
+      "date": "2026-12-26T23:26:43+00:00",
+      "session": "S70",
+      "jour": "2026-12-26",
+      "nuit": 2,
+      "n_renforces": 17,
+      "n_affaiblis": 152,
+      "n_refuses": 0,
+      "n_episodes": 169,
+      "dataset_intact": true
+     }
+    },
+    "decision": "CONTRAT_DE_DIVERGENCE_PUBLIE — le vivant est la reference documentee ; aucune restauration, aucun sceau S70 reecrit"
+   },
+   "proposition": null
+  },
+  {
+   "id": "C3-audit-divergence-0-non-expliquee",
+   "libelle": "C3 — audit vivant/instantane S69+S70+S71+S72 : 94/96 sceaux valides en vivant, 2 divergents S70 couverts par 2 contrats de divergence legitimes, 0 divergence non expliquee, 0 illegitime, 0 restauration, sceaux inchanges (instantane S70 27/27, vivant 25/27 explique) ; regle de fin publiee : a partir de S73 toute divergence declenche un contrat ou une restauration a la session SUIVANTE, seuil silencieux 0 (jamais plus de 25/27)",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Scan independant des 96 sceaux S69/S70/S71/S72 contre les fichiers vivants (sha256), rapprochement avec les 2 contrats, verification TPM de l'instantane S70 scelle 5dfbe3f et du vivant, controle de l'invariance des fichiers de scellement et de la publication de la regle de fin.",
+   "preuve": {
+    "scan": {
+     "S69": {
+      "n": 19,
+      "n_valides": 19,
+      "n_divergents": 0
+     },
+     "S70": {
+      "n": 27,
+      "n_valides": 25,
+      "n_divergents": 2
+     },
+     "S71": {
+      "n": 21,
+      "n_valides": 21,
+      "n_divergents": 0
+     },
+     "S72": {
+      "n": 29,
+      "n_valides": 29,
+      "n_divergents": 0
+     }
+    },
+    "total_divergents": 2,
+    "non_expliquees": 0,
+    "restauration_requise": false,
+    "scellements_inchanges": true,
+    "s70_instantane": {
+     "ok": true,
+     "n": 27,
+     "n_valides": 27,
+     "ref": "5dfbe3f"
+    },
+    "s70_vivant": {
+     "ok": false,
+     "n": 27,
+     "n_valides": 25,
+     "fichiers_non_valides": [
+      "data/lab/s70/nuits/tri_reel/journal_oubli_lora.jsonl",
+      "data/lab/s70/nuits/tri_reel/episodes_lora_poids.json"
+     ]
+    },
+    "regle_fin_divergence": {
+     "enonce": "A partir de S73, TOUTE divergence vivant/instantane detectee declenche, a la session SUIVANTE, soit un CONTRAT DE DIVERGENCE publie (cause exacte, lignes concernees, lien erratum, si legitime) soit une RESTAURATION depuis l'instantane scelle + faute publiee en tete + recherche de la porte d'entree (si illegitime). Aucune divergence silencieuse toleree : seuil 0, jamais plus de 25/27.",
+     "seuil_divergences_silencieuses": 0,
+     "delai": "session suivante",
+     "session_suivante_doit_scanner": true
+    },
+    "contrats": {
+     "data/lab/s70/nuits/tri_reel/journal_oubli_lora.jsonl": {
+      "chemin": "data/lab/s73/divergence/contrat_journal_oubli_lora.json",
+      "decision": "CONTRAT_DE_DIVERGENCE_PUBLIE — le vivant est la reference documentee ; aucune restauration, aucun sceau S70 reecrit",
+      "restauration": false,
+      "critere_ok": true
+     },
+     "data/lab/s70/nuits/tri_reel/episodes_lora_poids.json": {
+      "chemin": "data/lab/s73/divergence/contrat_episodes_lora_poids.json",
+      "decision": "CONTRAT_DE_DIVERGENCE_PUBLIE — le vivant est la reference documentee ; aucune restauration, aucun sceau S70 reecrit",
+      "restauration": false,
+      "critere_ok": true
+     }
+    }
+   },
+   "proposition": null
+  }
+ ],
+ "notes": [
+  "Les sceaux S70 ne sont pas reecrits ; aucun fichier vivant n'est restaure ; le vivant est la reference documentee par contrat ; seuil de divergence silencieuse = 0."
+ ]
+}

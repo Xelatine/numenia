@@ -1,0 +1,101 @@
+{
+ "schema": "numenia.s73.divergence.audit/1",
+ "session": "S73",
+ "date": "2026-12-27T12:49:05+00:00",
+ "objet": "fin de la regle : 25/27 -> explique par 2 contrats de divergence, 0 divergence non expliquee, aucune restauration ; toute divergence future = contrat ou restauration a la session suivante",
+ "scan_vivant_vs_instantane": {
+  "S69": {
+   "n": 19,
+   "n_valides": 19,
+   "n_divergents": 0,
+   "divergents": []
+  },
+  "S70": {
+   "n": 27,
+   "n_valides": 25,
+   "n_divergents": 2,
+   "divergents": [
+    {
+     "fichier": "data/lab/s70/nuits/tri_reel/journal_oubli_lora.jsonl",
+     "sha256_scelle": "3ad8467837cfd1717c2e8f059a2de5ec461a9cf4aa4837fbbe4e49ffb30eafc8",
+     "sha256_vivant": "78c4c0ea612cb88688332e6e539fdfbc8c6cc2df7e0699e716d019fe282a0e7f",
+     "explique_par_contrat": true,
+     "contrat": "data/lab/s73/divergence/contrat_journal_oubli_lora.json",
+     "legitime": true
+    },
+    {
+     "fichier": "data/lab/s70/nuits/tri_reel/episodes_lora_poids.json",
+     "sha256_scelle": "46ecffbefab21aef7055ea4ef253ae6fc6d04f73e69bc379377188e5b37028e3",
+     "sha256_vivant": "31addf3de47b9192cb83f60de0f592e1d612d12ba012f0dcf92905624bbc1a97",
+     "explique_par_contrat": true,
+     "contrat": "data/lab/s73/divergence/contrat_episodes_lora_poids.json",
+     "legitime": true
+    }
+   ]
+  },
+  "S71": {
+   "n": 21,
+   "n_valides": 21,
+   "n_divergents": 0,
+   "divergents": []
+  },
+  "S72": {
+   "n": 29,
+   "n_valides": 29,
+   "n_divergents": 0,
+   "divergents": []
+  }
+ },
+ "total_sceaux_scannes": 96,
+ "total_valides_vivant": 94,
+ "total_divergents": 2,
+ "divergences_expliquees_par_contrat": 2,
+ "divergences_non_expliquees": 0,
+ "divergences_illegitimes": 0,
+ "restauration_requise": false,
+ "restauration_effectuee": false,
+ "raison_sans_restauration": "les 2 divergences sont legitimes et tracees (nuit 2 reelle, hook tri LoRA) : contrats publies, le vivant devient la reference documentee ; aucun fichier vivant modifie",
+ "s70_instantane_scelle": {
+  "ok": true,
+  "n": 27,
+  "n_valides": 27,
+  "ref": "5dfbe3f"
+ },
+ "s70_vivant": {
+  "ok": false,
+  "n": 27,
+  "n_valides": 25,
+  "fichiers_non_valides": [
+   "data/lab/s70/nuits/tri_reel/journal_oubli_lora.jsonl",
+   "data/lab/s70/nuits/tri_reel/episodes_lora_poids.json"
+  ]
+ },
+ "scellements_inchanges": true,
+ "scellements_sha256": {
+  "S69": "ba17e47e8b4433920c97f0f3d162eea1b7d3be248073806135a3434a681017f7",
+  "S70": "aefaca6b796d70ec246b8769c3ed1275fb3486ee5be2fce9535313e9581a278a",
+  "S71": "c5b891989f13647320f9494135a5df6480e3b1a48c8d90a391ce76f900c04667",
+  "S72": "a22792417a997332bb8043847a7a5c74f1b8470277a15155dad48f2321eb8830"
+ },
+ "contrats": {
+  "data/lab/s70/nuits/tri_reel/journal_oubli_lora.jsonl": {
+   "chemin": "data/lab/s73/divergence/contrat_journal_oubli_lora.json",
+   "decision": "CONTRAT_DE_DIVERGENCE_PUBLIE — le vivant est la reference documentee ; aucune restauration, aucun sceau S70 reecrit",
+   "restauration": false,
+   "critere_ok": true
+  },
+  "data/lab/s70/nuits/tri_reel/episodes_lora_poids.json": {
+   "chemin": "data/lab/s73/divergence/contrat_episodes_lora_poids.json",
+   "decision": "CONTRAT_DE_DIVERGENCE_PUBLIE — le vivant est la reference documentee ; aucune restauration, aucun sceau S70 reecrit",
+   "restauration": false,
+   "critere_ok": true
+  }
+ },
+ "regle_fin_divergence": {
+  "enonce": "A partir de S73, TOUTE divergence vivant/instantane detectee declenche, a la session SUIVANTE, soit un CONTRAT DE DIVERGENCE publie (cause exacte, lignes concernees, lien erratum, si legitime) soit une RESTAURATION depuis l'instantane scelle + faute publiee en tete + recherche de la porte d'entree (si illegitime). Aucune divergence silencieuse toleree : seuil 0, jamais plus de 25/27.",
+  "seuil_divergences_silencieuses": 0,
+  "delai": "session suivante",
+  "session_suivante_doit_scanner": true
+ },
+ "ok": true
+}
