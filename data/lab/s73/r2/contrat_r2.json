@@ -1,0 +1,83 @@
+{
+ "schema": "numenia.s73.r2.contrat/1",
+ "session": "S73",
+ "date": "2026-12-27T12:54:13+00:00",
+ "titre": "Contrat R2 — ponderation par parcimonie syntaxique dans le vote",
+ "statut": "PUBLIE_ET_FIGE_AVANT_TOUT_ESSAI — NON TESTE EN S73 ; test prevu en S74",
+ "publie_avant_premier_essai": true,
+ "fige": true,
+ "teste_en_s73": false,
+ "session_test_prevue": "S74",
+ "question_de_cause": "R2 (ponderation par parcimonie syntaxique dans le vote : simples 1.0, composites ET/XOU 0.5) est-il une cause de baisse du compteur d'apprentissage, sans toucher a l'elimination par les exemples (composante dominante S71 intouchable) et sans defaut d'archivage possible (A1 d'office) ?",
+ "mecanisme": {
+  "nom": "R2 — ponderation par parcimonie syntaxique dans le vote",
+  "reference_sans_r2": "mécanisme S70/S72 scellé, priors morts (poids neutres 1.0), vote majoritaire brut des survivants (chaque hypothèse pèse 1.0), égalité -> OUI",
+  "r2_on": "même boucle, même élimination (filtre par les exemples inchangé) ; au vote, les 6 prédicats simples pèsent 1.0 et les 30 composites ET/XOU pèsent 0.5 ; vote majoritaire pondéré des survivants par sonde, égalité -> OUI ; poids fixés avant test, jamais appris",
+  "contrainte": "R2 ne filtre aucune hypothèse : les survivants sont identiques avec et sans R2 à chaque pas (vérifié par trace) ; l'élimination par les exemples n'est pas touchée",
+  "poids_par_forme": {
+   "simple": 1.0,
+   "composite_ET_XOU": 0.5
+  },
+  "n_simples": 6,
+  "n_composites": 30
+ },
+ "ablation": {
+  "quid_est_retire": "la pondération par parcimonie syntaxique est retirée : tous les survivants pèsent 1.0 (vote majoritaire brut) ; l'élimination par les exemples reste identique dans les deux branches",
+  "delta": "compteur_sans_R2 - compteur_avec_R2 (>0 : retirer R2 dégrade le compteur, R2 aide)",
+  "appariement": "mêmes tests appariés, mêmes exemples, mêmes sondes, même plafond 60, élimination identique ; seul le poids du vote change"
+ },
+ "rejouabilite_A1": {
+  "regle": "règle d'archivage A1 S73 — archive avant mesure, test NUL à la création si archive incomplète",
+  "regle_fichier": "data/lab/s73/archivage/regle_archivage.json",
+  "regle_sha256": "bbdb624bfd98ca955f3ff5605c7f7624e46d4dc81b3c196dc5c6aa92a2e05841",
+  "appliquee_d_office": true,
+  "archive": "chaque test d'ablation R2 archive AVANT que le compteur soit consulté ses 2 branches COMPLÈTES (R2 ON et R2 OFF : tous les exemples, toutes les graines, toutes les sorties, traces de décision, empreinte du flux)",
+  "controle": "contre-test A1 : suppression volontaire d'un exemple dans un banc d'essai -> le test se déclare NUL À LA CRÉATION lui-même, aucun delta",
+  "scellement": "archive scellée TPM avec le résultat (clé matérielle NumeniaS69_Sceau, lecture seule des sceaux antérieurs)"
+ },
+ "seuils": {
+  "delta_officiel_moyen_min": 1.0,
+  "n_deltas_positifs_min": 2,
+  "n_mesures_officielles_max": 3,
+  "delta": "sans R2 - avec R2 (>0 : retirer R2 degrade)",
+  "regles_et_sondes_officielles": "jamais vues S67-S72",
+  "plafond_exemples": 60,
+  "n_sondes": 10,
+  "critere_maitrise": "10/10 sondes tenues a l'ecart, annonce avant",
+  "baseline": 5,
+  "seuil_tendance": "moyenne officielle < 5 et derniere < 5 et derniere <= premiere",
+  "n_diagnostic": 300,
+  "graine_diagnostic": 73,
+  "generateur_diagnostic": "s70_pont.generer_test_s70 (diagnostic non officiel)",
+  "sha256_echantillon_diagnostic": "8070c8b2091606a3cd21d76b22fc8768f5a2f8791a6dfb9dce923366fb5f4c19",
+  "n_permutations": 10000,
+  "graine_permutations": 20261228,
+  "alpha": 0.05,
+  "delta_diagnostic_moyen_min": 0.5,
+  "coherence_de_signe": "signe du delta officiel moyen = signe du delta diagnostique moyen",
+  "rejouabilite": "regle A1 d'office : archive complete des 2 branches avant compteur ; incomplete = NUL a la creation ; scellee TPM"
+ },
+ "echantillon_diagnostic": {
+  "n": 300,
+  "graine": 73,
+  "generateur": "s70_pont.generer_test_s70",
+  "interdits": "ensembles vides (convention S72 : échantillon synthétique pré-enregistré, PAS une mesure officielle)",
+  "sha256": "8070c8b2091606a3cd21d76b22fc8768f5a2f8791a6dfb9dce923366fb5f4c19",
+  "hash_format": "sha256_objet(liste de 300 {regle: signature, sondes, exemples[:60], empreinte})",
+  "recalcule_depuis_graine_73": true
+ },
+ "decision_si_echec": "R2_DECLARE_MORT (stagnation re-publiee en tete, aucune 4e mesure, aucune relance)",
+ "decision_si_succes": "R2_CAUSE_PROUVEE_BAISSE_PUBLIEE",
+ "regles_du_jeu": [
+  "1. Ce contrat est figé AVANT le premier essai ; son sha256 est reporté dans chaque artefact S74 ; toute modification postérieure est un échec publié.",
+  "2. Un seul mécanisme testé en S74 : R2 ; aucun autre mécanisme dans la même session.",
+  "3. Exactement 3 mesures officielles inédites maximum (règles et sondes jamais vues S67-S72), critère 10/10 sondes annoncé avant, plafond 60.",
+  "4. Ablation appariée R2 ON / R2 OFF sur les 3 tests officiels ; delta = sans R2 - avec R2 ; seuils : moyenne >= +1.0 et au moins 2/3 deltas > 0.",
+  "5. Diagnostic pré-enregistré 300 tests générateur S70 graine 73 (sha256 8070c8b2...) : sign-flip apparié 10 000 permutations graine 20261228, alpha 0.05, seuil pratique delta moyen >= +0.5 ; p >= 0.05 n'est jamais un effet.",
+  "6. Baisse publiée seulement si : tendance officielle sous baseline 5 ET ablation au-dessus du seuil ET significativité ET cohérence de signe ; sinon stagnation re-publiée en tête et R2 déclaré mort.",
+  "7. Règle A1 d'office : archive complète des 2 branches AVANT compteur ; archive incomplète -> test NUL À LA CRÉATION ; archive scellée TPM avec le résultat.",
+  "8. Aucune mesure R2 en S73 ; aucune mesure officielle hors S74 ; baseline 5 jamais réécrite."
+ ],
+ "r2_nommee_s72_et_rejetee": "le candidat S72 « budget d'élimination gradué » touche l'élimination -> rejeté sur contrainte (voir contrainte_conception_r2.json) ; R2 sous contrat est le vote-seul par parcimonie",
+ "non_teste_s73": true
+}

@@ -1,0 +1,80 @@
+{
+ "schema": "numenia.s73.r2.contrainte/1",
+ "session": "S73",
+ "date": "2026-12-27T12:54:13+00:00",
+ "objet": "vérifier la contrainte de conception de R2 : influencer le vote SANS toucher l'élimination par les exemples (dominante S71 intouchable) et SANS défaut d'archivage possible (A1 d'office)",
+ "candidat_s72_rejete": {
+  "candidat_s72": "budget d'elimination gradue",
+  "decision": "REJETE_SUR_CONTRAINTE",
+  "argument": "un budget d'erreurs pre-declare modifie la regle d'elimination par les exemples : une hypothese contradictoire survit au premier exemple et n'est eliminee qu'apres epuisement.  Les survivants ne sont plus ceux du filtre par les exemples -> touche la composante dominante S71 (elimination par les exemples, delta +50.3033, intouchable). Rejete sur contrainte, sans essai.",
+  "temoin_controle": {
+   "graine": 7302,
+   "regle_signature": "finit_voyelle",
+   "exemple_0": "ijetimi",
+   "etiquette": "OUI",
+   "n_hypotheses": 36,
+   "n_survivants_elimination_dure": 18,
+   "n_survivants_budget_1_apres_1_exemple": 36,
+   "survivants_identiques": false,
+   "hypotheses_gardees_par_le_budget_contre_l_elimination_dure": [
+    "commence_voyelle_ET_lettre_doublee",
+    "commence_voyelle_XOU_finit_voyelle",
+    "commence_voyelle_XOU_voyelles_ge_3",
+    "finit_voyelle_ET_lettre_doublee",
+    "finit_voyelle_XOU_voyelles_ge_3",
+    "lettre_doublee",
+    "lettre_doublee_ET_voyelles_ge_3",
+    "longueur_ge_6_ET_lettre_doublee",
+    "longueur_ge_6_XOU_commence_voyelle",
+    "longueur_ge_6_XOU_finit_voyelle",
+    "longueur_ge_6_XOU_voyelles_ge_3",
+    "paire",
+    "paire_ET_commence_voyelle",
+    "paire_ET_finit_voyelle",
+    "paire_ET_lettre_doublee",
+    "paire_ET_longueur_ge_6",
+    "paire_ET_voyelles_ge_3",
+    "paire_XOU_lettre_doublee"
+   ],
+   "touche_l_elimination": true
+  },
+  "ok": true
+ },
+ "r2_vote_seul": {
+  "mecanisme": "R2 — ponderation par parcimonie syntaxique dans le vote",
+  "reference_sans_r2": "priors morts (poids neutres 1.0), vote majoritaire brut des survivants (chaque hypothese pese 1.0), egalite -> OUI",
+  "r2_on": "meme boucle, meme elimination (filtre par les exemples inchange) ; au vote, chaque predicat simple (6) pese 1.0 et chaque composite ET/XOU (30) pese 0.5 ; majorite ponderee par sonde, egalite -> OUI",
+  "poids": {
+   "simple": 1.0,
+   "composite_ET_XOU": 0.5,
+   "n_simples": 6,
+   "n_composites": 30
+  },
+  "temoin_controle": {
+   "graine": 7399,
+   "n_tests": 20,
+   "n_pas_compares": 114,
+   "n_points_vote_compares": 1140,
+   "n_labels_changes_par_r2": 11,
+   "influence_le_vote": true,
+   "survivants_identiques_a_chaque_pas": true,
+   "elimination_inchangee": true,
+   "source_meme_instruction_elimination": "survivants = [h for h in survivants if CPT._pred(h, mot) == etiquette] (identique dans les 2 branches)"
+  },
+  "ok": true
+ },
+ "dominante_s71_intouchable": {
+  "composante": "élimination par les exemples",
+  "delta_s71": 50.3033,
+  "raison": "cause dominante S71, jamais touchée par R2"
+ },
+ "contrainte_verifiee": true,
+ "a1_d_office": {
+  "regle_sha256": "bbdb624bfd98ca955f3ff5605c7f7624e46d4dc81b3c196dc5c6aa92a2e05841",
+  "appliquee": true
+ },
+ "sha256_echantillon_diagnostic_recalcule": "8070c8b2091606a3cd21d76b22fc8768f5a2f8791a6dfb9dce923366fb5f4c19",
+ "sha256_echantillon_diagnostic_attendu": "8070c8b2091606a3cd21d76b22fc8768f5a2f8791a6dfb9dce923366fb5f4c19",
+ "echantillon_diagnostic_conforme": true,
+ "ok": true
+}

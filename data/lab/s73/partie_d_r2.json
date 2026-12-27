@@ -1,0 +1,179 @@
+{
+ "schema": "numenia.s73.partie/1",
+ "session": "S73",
+ "partie": "D",
+ "titre": "R2 sous contrat : contrat publié avant le premier essai, contrainte de conception vérifiée, NON testée en S73",
+ "date": "2026-12-27T12:54:50+00:00",
+ "methode_independante": "Contrat R2 (pondération par parcimonie syntaxique dans le vote) figé avant essai, rejet argumenté du candidat S72 budget d'élimination, témoins contrôlés vote-seul/élimination inchangée, échantillon diagnostique pré-enregistré, preuve d'absence de mesure R2 en S73.",
+ "ok": true,
+ "n_controles": 3,
+ "n_pass": 3,
+ "n_echec": 0,
+ "n_dette": 0,
+ "echecs": [],
+ "dettes": [],
+ "controles": [
+  {
+   "id": "D1-contrat-r2-publie-avant-essai",
+   "libelle": "D1 — contrat R2 publiable et figé AVANT le premier essai : R2 = pondération par parcimonie syntaxique dans le vote (simples 1.0, composites ET/XOU 0.5) ; quid est retiré = la pondération (ablation tous poids 1.0, élimination identique) ; delta = sans R2 - avec R2 ; seuils : moyenne >= +1.0 et >= 2/3 deltas > 0, 3 mesures max, règles/sondes jamais vues S67-S72 ; diagnostic pré-enregistré 300 tests graine 73 (sha échantillon 8070c8b2...), sign-flip 10 000 permutations graine 20261228, alpha 0.05, seuil pratique >= +0.5 ; rejouabilité garantie par A1 d'office (archive complète des 2 branches avant compteur, NUL à la création, scellement TPM) ; test prévu S74 uniquement",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Lecture du contrat JSON et de sa version Markdown, contrôle des seuils, du mécanisme, de l'ablation, de l'échantillon diagnostique et du renvoi à la règle A1 (sha256 recalé sur le fichier réel).",
+   "preuve": {
+    "contrat_sha256": "4a61f93cb8c1281ffd921d0064105b633c010b603c3a189a09ca71fc5eaafcb8",
+    "statut": "PUBLIE_ET_FIGE_AVANT_TOUT_ESSAI — NON TESTE EN S73 ; test prevu en S74",
+    "teste_en_s73": false,
+    "session_test_prevue": "S74",
+    "ablation": {
+     "quid_est_retire": "la pondération par parcimonie syntaxique est retirée : tous les survivants pèsent 1.0 (vote majoritaire brut) ; l'élimination par les exemples reste identique dans les deux branches",
+     "delta": "compteur_sans_R2 - compteur_avec_R2 (>0 : retirer R2 dégrade le compteur, R2 aide)",
+     "appariement": "mêmes tests appariés, mêmes exemples, mêmes sondes, même plafond 60, élimination identique ; seul le poids du vote change"
+    },
+    "seuils": {
+     "delta_officiel_moyen_min": 1.0,
+     "n_deltas_positifs_min": 2,
+     "n_mesures_officielles_max": 3,
+     "delta": "sans R2 - avec R2 (>0 : retirer R2 degrade)",
+     "regles_et_sondes_officielles": "jamais vues S67-S72",
+     "plafond_exemples": 60,
+     "n_sondes": 10,
+     "critere_maitrise": "10/10 sondes tenues a l'ecart, annonce avant",
+     "baseline": 5,
+     "seuil_tendance": "moyenne officielle < 5 et derniere < 5 et derniere <= premiere",
+     "n_diagnostic": 300,
+     "graine_diagnostic": 73,
+     "generateur_diagnostic": "s70_pont.generer_test_s70 (diagnostic non officiel)",
+     "sha256_echantillon_diagnostic": "8070c8b2091606a3cd21d76b22fc8768f5a2f8791a6dfb9dce923366fb5f4c19",
+     "n_permutations": 10000,
+     "graine_permutations": 20261228,
+     "alpha": 0.05,
+     "delta_diagnostic_moyen_min": 0.5,
+     "coherence_de_signe": "signe du delta officiel moyen = signe du delta diagnostique moyen",
+     "rejouabilite": "regle A1 d'office : archive complete des 2 branches avant compteur ; incomplete = NUL a la creation ; scellee TPM"
+    },
+    "echantillon_diagnostic": {
+     "n": 300,
+     "graine": 73,
+     "generateur": "s70_pont.generer_test_s70",
+     "interdits": "ensembles vides (convention S72 : échantillon synthétique pré-enregistré, PAS une mesure officielle)",
+     "sha256": "8070c8b2091606a3cd21d76b22fc8768f5a2f8791a6dfb9dce923366fb5f4c19",
+     "hash_format": "sha256_objet(liste de 300 {regle: signature, sondes, exemples[:60], empreinte})",
+     "recalcule_depuis_graine_73": true
+    },
+    "rejouabilite_A1": {
+     "regle": "règle d'archivage A1 S73 — archive avant mesure, test NUL à la création si archive incomplète",
+     "regle_fichier": "data/lab/s73/archivage/regle_archivage.json",
+     "regle_sha256": "bbdb624bfd98ca955f3ff5605c7f7624e46d4dc81b3c196dc5c6aa92a2e05841",
+     "appliquee_d_office": true,
+     "archive": "chaque test d'ablation R2 archive AVANT que le compteur soit consulté ses 2 branches COMPLÈTES (R2 ON et R2 OFF : tous les exemples, toutes les graines, toutes les sorties, traces de décision, empreinte du flux)",
+     "controle": "contre-test A1 : suppression volontaire d'un exemple dans un banc d'essai -> le test se déclare NUL À LA CRÉATION lui-même, aucun delta",
+     "scellement": "archive scellée TPM avec le résultat (clé matérielle NumeniaS69_Sceau, lecture seule des sceaux antérieurs)"
+    }
+   },
+   "proposition": null
+  },
+  {
+   "id": "D2-contrainte-conception-vote-seul",
+   "libelle": "D2 — contrainte de conception vérifiée par témoins contrôlés : le candidat S72 « budget d'élimination gradué » touche l'élimination (survivants différents de l'élimination dure dès le 1er exemple) -> REJETÉ sur contrainte (dominante S71 intouchable, delta +50.3033) ; R2 vote-seul par parcimonie change le vote (labels changés sur 20 tests graine 7399) avec survivants strictement identiques à chaque pas (élimination inchangée) ; A1 d'office ; échantillon diagnostique graine 73 recalculé = sha 8070c8b2...",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Exécution de deux témoins contrôlés : simulation budget 1 vs élimination dure sur un test généré (graine 7302) ; moteur R2 ON/OFF sur 20 tests générés (graine 7399) comparant hash des survivants à chaque pas et labels votés ; recalcul de l'échantillon diagnostique 300 tests graine 73 par sha256_objet.",
+   "preuve": {
+    "candidat_s72_rejete": {
+     "candidat_s72": "budget d'elimination gradue",
+     "decision": "REJETE_SUR_CONTRAINTE",
+     "argument": "un budget d'erreurs pre-declare modifie la regle d'elimination par les exemples : une hypothese contradictoire survit au premier exemple et n'est eliminee qu'apres epuisement.  Les survivants ne sont plus ceux du filtre par les exemples -> touche la composante dominante S71 (elimination par les exemples, delta +50.3033, intouchable). Rejete sur contrainte, sans essai.",
+     "temoin_controle": {
+      "graine": 7302,
+      "regle_signature": "finit_voyelle",
+      "exemple_0": "ijetimi",
+      "etiquette": "OUI",
+      "n_hypotheses": 36,
+      "n_survivants_elimination_dure": 18,
+      "n_survivants_budget_1_apres_1_exemple": 36,
+      "survivants_identiques": false,
+      "hypotheses_gardees_par_le_budget_contre_l_elimination_dure": [
+       "commence_voyelle_ET_lettre_doublee",
+       "commence_voyelle_XOU_finit_voyelle",
+       "commence_voyelle_XOU_voyelles_ge_3",
+       "finit_voyelle_ET_lettre_doublee",
+       "finit_voyelle_XOU_voyelles_ge_3",
+       "lettre_doublee",
+       "lettre_doublee_ET_voyelles_ge_3",
+       "longueur_ge_6_ET_lettre_doublee",
+       "longueur_ge_6_XOU_commence_voyelle",
+       "longueur_ge_6_XOU_finit_voyelle",
+       "longueur_ge_6_XOU_voyelles_ge_3",
+       "paire",
+       "paire_ET_commence_voyelle",
+       "paire_ET_finit_voyelle",
+       "paire_ET_lettre_doublee",
+       "paire_ET_longueur_ge_6",
+       "paire_ET_voyelles_ge_3",
+       "paire_XOU_lettre_doublee"
+      ],
+      "touche_l_elimination": true
+     },
+     "ok": true
+    },
+    "r2_vote_seul": {
+     "mecanisme": "R2 — ponderation par parcimonie syntaxique dans le vote",
+     "reference_sans_r2": "priors morts (poids neutres 1.0), vote majoritaire brut des survivants (chaque hypothese pese 1.0), egalite -> OUI",
+     "r2_on": "meme boucle, meme elimination (filtre par les exemples inchange) ; au vote, chaque predicat simple (6) pese 1.0 et chaque composite ET/XOU (30) pese 0.5 ; majorite ponderee par sonde, egalite -> OUI",
+     "poids": {
+      "simple": 1.0,
+      "composite_ET_XOU": 0.5,
+      "n_simples": 6,
+      "n_composites": 30
+     },
+     "temoin_controle": {
+      "graine": 7399,
+      "n_tests": 20,
+      "n_pas_compares": 114,
+      "n_points_vote_compares": 1140,
+      "n_labels_changes_par_r2": 11,
+      "influence_le_vote": true,
+      "survivants_identiques_a_chaque_pas": true,
+      "elimination_inchangee": true,
+      "source_meme_instruction_elimination": "survivants = [h for h in survivants if CPT._pred(h, mot) == etiquette] (identique dans les 2 branches)"
+     },
+     "ok": true
+    },
+    "sha256_echantillon_diagnostic_recalcule": "8070c8b2091606a3cd21d76b22fc8768f5a2f8791a6dfb9dce923366fb5f4c19",
+    "a1_d_office": {
+     "regle_sha256": "bbdb624bfd98ca955f3ff5605c7f7624e46d4dc81b3c196dc5c6aa92a2e05841",
+     "appliquee": true
+    },
+    "contrainte_verifiee": true
+   },
+   "proposition": null
+  },
+  {
+   "id": "D3-r2-non-testee-s73",
+   "libelle": "D3 — R2 n'est PAS testée en S73 : 0 mesure officielle R2, 0 session, 0 ablation, 0 diagnostic, aucun compteur S73, baseline 5 intacte, protocole S72 « non exécutée » intact (sha scellé), contrat publié seul ; test en S74, un seul mécanisme à la fois",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Inventaire des fichiers data/lab/s73/r2 et data/lab/s73/compteur (aucun fichier de mesure/session/ablation/diagnostic R2), lecture de la baseline S67, contrôle du sha256 du protocole S72 contre son sceau TPM S72.",
+   "preuve": {
+    "teste_en_s73": false,
+    "session_test_prevue": "S74",
+    "mesures_officielles": 0,
+    "fichiers_r2_s73": [
+     "data/lab/s73/r2/contrainte_conception_r2.json",
+     "data/lab/s73/r2/contrat_r2.json",
+     "data/lab/s73/r2/contrat_r2.md"
+    ],
+    "fichiers_mesures_r2": [],
+    "fichiers_compteur_s73": [],
+    "baseline_s67_intacte": true,
+    "s72_r2_protocole_intact": true,
+    "contrat_r2_sha256": "4a61f93cb8c1281ffd921d0064105b633c010b603c3a189a09ca71fc5eaafcb8",
+    "s72_r2_protocole_sha256": "e0afda38b5bcd897b970343f5e4855fe3992c2c74602fbba8c8f4de8ff64e750"
+   },
+   "proposition": null
+  }
+ ],
+ "notes": [
+  "R2 est écrite et publiée maintenant, testée en S74 uniquement (un seul mécanisme par session) ; la règle A1 s'applique d'office ; aucune mesure R2 exécutée en S73."
+ ]
+}
