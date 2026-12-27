@@ -1,0 +1,166 @@
+{
+ "schema": "numenia.s73.rejeu.intervalle/1",
+ "session": "S73",
+ "date": "2026-12-27T12:44:47+00:00",
+ "objet": "recalibrer le rejeu : de l'egalite « ecart = 0 » a l'intervalle attendu publie chaque nuit (B1/B2)",
+ "politique": [
+  "Le rejeu S67 est une reference a journee fixe (2026-12-25) : il n'est pas reecrit ; sa marge est une propriete admise et publiee.",
+  "Chaque nuit reelle couverte publie : valeurs reelles, valeurs de rejeu, ecart (reel - rejeu), intervalle attendu par champ, verdict DANS_INTERVALLE / HORS_INTERVALLE.",
+  "L'intervalle est calcule par la regle declaree (enveloppe des jours legitimes extremes sur l'etat reel avant la nuit), jamais ajuste sur l'ecart observe.",
+  "Nuit 1 : journee identique au rejeu -> intervalle [0, 0] (egalite attendue).",
+  "A partir de S73 : un ecart DANS l'intervalle est normal ; un ecart HORS intervalle est un INCIDENT publie en tete du rapport."
+ ],
+ "champs": [
+  "rang_premier_utile",
+  "poids_moyen_utiles",
+  "poids_moyen_inutiles",
+  "rang_premier_inutile",
+  "rang_cible_utile"
+ ],
+ "n_nuits_reelles_couvertes": 2,
+ "nuits": [
+  {
+   "nuit": 1,
+   "jour": "2026-12-25",
+   "date_cycle": "2026-12-25T17:13:13+00:00",
+   "simule": false,
+   "reel": {
+    "rang_premier_utile": 1.0,
+    "poids_moyen_utiles": 1.16,
+    "poids_moyen_inutiles": 0.96,
+    "rang_premier_inutile": 9.0,
+    "rang_cible_utile": 2.7778
+   },
+   "rejeu": {
+    "rang_premier_utile": 1.0,
+    "poids_moyen_utiles": 1.16,
+    "poids_moyen_inutiles": 0.96,
+    "rang_premier_inutile": 9.0,
+    "rang_cible_utile": 2.7778
+   },
+   "ecart_reel_moins_rejeu": {
+    "rang_premier_utile": 0.0,
+    "poids_moyen_utiles": 0.0,
+    "poids_moyen_inutiles": 0.0,
+    "rang_premier_inutile": 0.0,
+    "rang_cible_utile": 0.0
+   },
+   "intervalle_attendu": {
+    "rang_premier_utile": [
+     0.0,
+     0.0
+    ],
+    "poids_moyen_utiles": [
+     0.0,
+     0.0
+    ],
+    "poids_moyen_inutiles": [
+     0.0,
+     0.0
+    ],
+    "rang_premier_inutile": [
+     0.0,
+     0.0
+    ],
+    "rang_cible_utile": [
+     0.0,
+     0.0
+    ]
+   },
+   "demi_largeurs": {
+    "rang_premier_utile": 0.0,
+    "poids_moyen_utiles": 0.0,
+    "poids_moyen_inutiles": 0.0,
+    "rang_premier_inutile": 0.0,
+    "rang_cible_utile": 0.0
+   },
+   "methode_intervalle": "nuit 1 = journee du rejeu (2026-12-25) : egalite attendue par construction",
+   "par_champ_dans_intervalle": {
+    "rang_premier_utile": true,
+    "poids_moyen_utiles": true,
+    "poids_moyen_inutiles": true,
+    "rang_premier_inutile": true,
+    "rang_cible_utile": true
+   },
+   "dans_intervalle": true,
+   "verdict": "DANS_INTERVALLE"
+  },
+  {
+   "nuit": 2,
+   "jour": "2026-12-26",
+   "date_cycle": "2026-12-26T23:26:42+00:00",
+   "simule": false,
+   "reel": {
+    "rang_premier_utile": 1.0,
+    "poids_moyen_utiles": 1.1667,
+    "poids_moyen_inutiles": 0.96,
+    "rang_premier_inutile": 9.0,
+    "rang_cible_utile": 2.7778
+   },
+   "rejeu": {
+    "rang_premier_utile": 1.0,
+    "poids_moyen_utiles": 1.32,
+    "poids_moyen_inutiles": 0.9216,
+    "rang_premier_inutile": 9.0,
+    "rang_cible_utile": 2.7778
+   },
+   "ecart_reel_moins_rejeu": {
+    "rang_premier_utile": 0.0,
+    "poids_moyen_utiles": -0.1533,
+    "poids_moyen_inutiles": 0.0384,
+    "rang_premier_inutile": 0.0,
+    "rang_cible_utile": 0.0
+   },
+   "intervalle_attendu": {
+    "rang_premier_utile": [
+     0.0,
+     0.0
+    ],
+    "poids_moyen_utiles": [
+     -0.16,
+     0.0
+    ],
+    "poids_moyen_inutiles": [
+     0.0,
+     0.0384
+    ],
+    "rang_premier_inutile": [
+     0.0,
+     0.0
+    ],
+    "rang_cible_utile": [
+     0.0,
+     0.0
+    ]
+   },
+   "demi_largeurs": {
+    "rang_premier_utile": 0.0,
+    "poids_moyen_utiles": 0.16,
+    "poids_moyen_inutiles": 0.0384,
+    "rang_premier_inutile": 0.0,
+    "rang_cible_utile": 0.0
+   },
+   "methode_intervalle": "enveloppe des jours legitimes extremes (jour vide, utiles reutilises +0.16, utiles valides +0.12, synthetiques affaiblis *0.96) appliques a l'etat reel avant la nuit, compares au point de rejeu de la meme nuit",
+   "par_champ_dans_intervalle": {
+    "rang_premier_utile": true,
+    "poids_moyen_utiles": true,
+    "poids_moyen_inutiles": true,
+    "rang_premier_inutile": true,
+    "rang_cible_utile": true
+   },
+   "dans_intervalle": true,
+   "verdict": "DANS_INTERVALLE"
+  }
+ ],
+ "nuit1_ecart_nul_dans_intervalle": true,
+ "nuit2_dans_intervalle": true,
+ "calibration_validee_sur_nuit1": true,
+ "incident": false,
+ "n_incidents": 0,
+ "incidents_en_tete": [],
+ "marge_admise": true,
+ "correction_appliquee": false,
+ "raison_sans_correction": "le rejeu S67 scelle est immuable (artefact S67) et la cause est le jour d'entree, pas un defaut de l'instrument : la marge est publiee comme intervalle au lieu d'une egalite",
+ "ok": true,
+ "incident_publie_en_tete": false
+}

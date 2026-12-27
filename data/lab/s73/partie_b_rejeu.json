@@ -1,0 +1,183 @@
+{
+ "schema": "numenia.s73.partie/1",
+ "session": "S73",
+ "partie": "B",
+ "titre": "Recalibrer le rejeu : cause isolee de l'ecart nuit 2 et intervalle valide sur la nuit 1",
+ "date": "2026-12-27T12:44:47+00:00",
+ "methode_independante": "Tests controles (disque S70, horloge de rattrapage, determinisme, jour d'entree), marge admise comme propriete du rejeu, intervalle attendu par nuit calcule par la regle et valide sur la nuit 1.",
+ "ok": true,
+ "n_controles": 2,
+ "n_pass": 2,
+ "n_echec": 0,
+ "n_dette": 0,
+ "echecs": [],
+ "dettes": [],
+ "controles": [
+  {
+   "id": "B1-cause-nuit2-isolee",
+   "libelle": "B1 — cause de l'ecart nuit 2 isolee par tests controles : etat disque S70 ecarte (reconstruction en bac isole SANS aucun fichier S70 -> valeurs reelles exactes, fichiers S70 inchanges), horloge de rattrapage ecartee (22:55 UTC vs 23:26 UTC, meme jour -> poids identiques), non-determinisme ecarte (2 executions identiques), jour d'entree RETENU (meme etat, jour 25 historique 64 tours -> rejeu 1.32/0.9216 ; jour 26 reel 1 tour -> reel 1.1667/0.96) ; decision : marge admise comme propriete du rejeu, pas de correction du passe",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Quatre tests controles re-executes : bac temporaire sans data/lab/s70, horodatages simules 22:55 vs 23:26 UTC, double execution, commutation du seul jour d'entree (journee historique coupee au cycle 1 contre journee reelle) ; comparaison aux valeurs S72 publiees.",
+   "preuve": {
+    "cause_isolee": "journee_rejouee_fixe",
+    "tests": {
+     "T_disque_s70": {
+      "reproduit_le_reel_publie": true,
+      "fichiers_s70_dans_bac": [],
+      "s70_inchanges": true,
+      "ecarte": true
+     },
+     "T_horloge_rattrapage": {
+      "poids_identiques": true,
+      "ecarte": true
+     },
+     "T_non_determinisme": {
+      "poids_identiques": true,
+      "reproduit_le_reel_publie": true,
+      "ecarte": true
+     },
+     "T_jour_entree": {
+      "reproduit_le_rejeu_publie": true,
+      "reproduit_le_reel_publie": true,
+      "retenu": true
+     }
+    },
+    "jour25": {
+     "rang_premier_utile": 1.0,
+     "poids_moyen_utiles": 1.32,
+     "poids_moyen_inutiles": 0.9216,
+     "rang_premier_inutile": 9.0,
+     "rang_cible_utile": 2.7778
+    },
+    "jour26": {
+     "rang_premier_utile": 1.0,
+     "poids_moyen_utiles": 1.1667,
+     "poids_moyen_inutiles": 0.96,
+     "rang_premier_inutile": 9.0,
+     "rang_cible_utile": 2.7778
+    },
+    "valeurs_publiees": {
+     "reel_nuit2": {
+      "rang_premier_utile": 1.0,
+      "poids_moyen_utiles": 1.1667,
+      "poids_moyen_inutiles": 0.96,
+      "rang_premier_inutile": 9.0,
+      "rang_cible_utile": 2.7778
+     },
+     "rejeu_nuit2": {
+      "rang_premier_utile": 1.0,
+      "poids_moyen_utiles": 1.32,
+      "poids_moyen_inutiles": 0.9216,
+      "rang_premier_inutile": 9.0,
+      "rang_cible_utile": 2.7778
+     },
+     "ecart_reel_moins_rejeu": {
+      "rang_premier_utile": 0.0,
+      "poids_moyen_utiles": -0.1533,
+      "poids_moyen_inutiles": 0.0384,
+      "rang_premier_inutile": 0.0,
+      "rang_cible_utile": 0.0
+     }
+    },
+    "decision": "marge_admise_comme_propriete_du_rejeu"
+   },
+   "proposition": null
+  },
+  {
+   "id": "B2-intervalle-valide-nuit1",
+   "libelle": "B2 — intervalle attendu publie par nuit (calcule par la regle : enveloppe des jours legitimes extremes sur l'etat reel avant la nuit) et VALIDE sur la nuit 1 : ecart nul 0 DANS [0,0] -> intervalle calibre ; nuit 2 : ecart (-0.1533 utiles / +0.0384 inutiles / rangs 0) DANS l'intervalle attendu (utiles [-0.16, 0], inutiles [0, +0.0384], rangs [0, 0]) ; 0 incident ; regle S73 : chaque nuit publie ecart + intervalle, hors intervalle = incident en tete",
+   "statut": "PASS",
+   "gravite": null,
+   "methode_independante": "Recalcul des ecarts depuis les cycles reels et le rejeu S67 scelle ; lecture des intervalles ; verification que la nuit 1 tombe dans [0,0], que la nuit 2 tombe dans l'enveloppe structurelle, qu'aucun incident n'est declare et que la politique est publiee.",
+   "preuve": {
+    "nuits": [
+     {
+      "nuit": 1,
+      "jour": "2026-12-25",
+      "ecart": {
+       "rang_premier_utile": 0.0,
+       "poids_moyen_utiles": 0.0,
+       "poids_moyen_inutiles": 0.0,
+       "rang_premier_inutile": 0.0,
+       "rang_cible_utile": 0.0
+      },
+      "intervalle": {
+       "rang_premier_utile": [
+        0.0,
+        0.0
+       ],
+       "poids_moyen_utiles": [
+        0.0,
+        0.0
+       ],
+       "poids_moyen_inutiles": [
+        0.0,
+        0.0
+       ],
+       "rang_premier_inutile": [
+        0.0,
+        0.0
+       ],
+       "rang_cible_utile": [
+        0.0,
+        0.0
+       ]
+      },
+      "dans_intervalle": true,
+      "verdict": "DANS_INTERVALLE"
+     },
+     {
+      "nuit": 2,
+      "jour": "2026-12-26",
+      "ecart": {
+       "rang_premier_utile": 0.0,
+       "poids_moyen_utiles": -0.1533,
+       "poids_moyen_inutiles": 0.0384,
+       "rang_premier_inutile": 0.0,
+       "rang_cible_utile": 0.0
+      },
+      "intervalle": {
+       "rang_premier_utile": [
+        0.0,
+        0.0
+       ],
+       "poids_moyen_utiles": [
+        -0.16,
+        0.0
+       ],
+       "poids_moyen_inutiles": [
+        0.0,
+        0.0384
+       ],
+       "rang_premier_inutile": [
+        0.0,
+        0.0
+       ],
+       "rang_cible_utile": [
+        0.0,
+        0.0
+       ]
+      },
+      "dans_intervalle": true,
+      "verdict": "DANS_INTERVALLE"
+     }
+    ],
+    "calibration_validee_sur_nuit1": true,
+    "incident": false,
+    "incidents_en_tete": [],
+    "politique": [
+     "Le rejeu S67 est une reference a journee fixe (2026-12-25) : il n'est pas reecrit ; sa marge est une propriete admise et publiee.",
+     "Chaque nuit reelle couverte publie : valeurs reelles, valeurs de rejeu, ecart (reel - rejeu), intervalle attendu par champ, verdict DANS_INTERVALLE / HORS_INTERVALLE.",
+     "L'intervalle est calcule par la regle declaree (enveloppe des jours legitimes extremes sur l'etat reel avant la nuit), jamais ajuste sur l'ecart observe.",
+     "Nuit 1 : journee identique au rejeu -> intervalle [0, 0] (egalite attendue).",
+     "A partir de S73 : un ecart DANS l'intervalle est normal ; un ecart HORS intervalle est un INCIDENT publie en tete du rapport."
+    ]
+   },
+   "proposition": null
+  }
+ ],
+ "notes": [
+  "L'intervalle est une marge publiee, pas une egalite ; un ecart hors intervalle est un incident publie en tete ; aucune nuit n'est simulee."
+ ]
+}

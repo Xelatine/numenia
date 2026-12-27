@@ -1,0 +1,163 @@
+{
+ "schema": "numenia.s73.rejeu.cause/1",
+ "session": "S73",
+ "date": "2026-12-27T12:44:46+00:00",
+ "objet": "isoler la cause de l'ecart rejeu/reel de la nuit 2 (-0.1533 poids utiles, +0.0384 poids inutiles) par tests controles, pas par devinette",
+ "etat_avant_nuit2": {
+  "n_souvenirs": 22,
+  "poids_moyen_utiles": 1.16,
+  "poids_moyen_inutiles": 0.96
+ },
+ "journees": {
+  "reel_2026_12_26": {
+   "n_tours": 1
+  },
+  "historique_2026_12_25": {
+   "n_tours": 64,
+   "coupe": "2026-12-25T17:13:13+00:00"
+  }
+ },
+ "valeurs_publiees_S72": {
+  "reel_nuit2": {
+   "rang_premier_utile": 1.0,
+   "poids_moyen_utiles": 1.1667,
+   "poids_moyen_inutiles": 0.96,
+   "rang_premier_inutile": 9.0,
+   "rang_cible_utile": 2.7778
+  },
+  "rejeu_nuit2": {
+   "rang_premier_utile": 1.0,
+   "poids_moyen_utiles": 1.32,
+   "poids_moyen_inutiles": 0.9216,
+   "rang_premier_inutile": 9.0,
+   "rang_cible_utile": 2.7778
+  },
+  "ecart_reel_moins_rejeu": {
+   "rang_premier_utile": 0.0,
+   "poids_moyen_utiles": -0.1533,
+   "poids_moyen_inutiles": 0.0384,
+   "rang_premier_inutile": 0.0,
+   "rang_cible_utile": 0.0
+  }
+ },
+ "tests_controles": {
+  "T_disque_s70": {
+   "hypothese": "les ecarts viennent d'un etat du disque (les 2 fichiers vivants divergents S70)",
+   "protocole": "reconstruction de la nuit 2 reelle dans un bac temporaire isole ne contenant AUCUN fichier data/lab/s70 (copie de s64/memoire.jsonl + memoire_poids avant nuit 2), puis revision et mesure d'acces",
+   "acces_obtenu": {
+    "rang_premier_utile": 1.0,
+    "poids_moyen_utiles": 1.1667,
+    "poids_moyen_inutiles": 0.96,
+    "rang_premier_inutile": 9.0,
+    "rang_cible_utile": 2.7778
+   },
+   "reproduit_le_reel_publie": true,
+   "fichiers_s70_dans_bac": [],
+   "sha256_s70_avant": {
+    "episodes": "31addf3de47b9192cb83f60de0f592e1d612d12ba012f0dcf92905624bbc1a97",
+    "journal": "78c4c0ea612cb88688332e6e539fdfbc8c6cc2df7e0699e716d019fe282a0e7f"
+   },
+   "sha256_s70_apres": {
+    "episodes": "31addf3de47b9192cb83f60de0f592e1d612d12ba012f0dcf92905624bbc1a97",
+    "journal": "78c4c0ea612cb88688332e6e539fdfbc8c6cc2df7e0699e716d019fe282a0e7f"
+   },
+   "s70_inchanges": true,
+   "acces_live_depuis_s67_seul": {
+    "rang_premier_utile": 1.0,
+    "poids_moyen_utiles": 1.1667,
+    "poids_moyen_inutiles": 0.96,
+    "rang_premier_inutile": 9.0,
+    "rang_cible_utile": 2.7778
+   },
+   "live_conforme_au_publie": true,
+   "ecarte": true
+  },
+  "T_horloge_rattrapage": {
+   "hypothese": "les ecarts viennent de l'horloge de rattrapage (cycle a 00:26 locale au lieu de 23:55)",
+   "protocole": "meme jour 2026-12-26, meme etat, revision avec horodatage 22:55 UTC (23:55 local) puis 23:26 UTC (00:26 local du 2026-12-27) ; les deux sont le meme jour UTC 2026-12-26",
+   "meme_jour_utc": true,
+   "horodatages": [
+    "2026-12-26T22:55:00+00:00",
+    "2026-12-26T23:26:42+00:00"
+   ],
+   "poids_identiques": true,
+   "acces_2255": {
+    "rang_premier_utile": 1.0,
+    "poids_moyen_utiles": 1.1667,
+    "poids_moyen_inutiles": 0.96,
+    "rang_premier_inutile": 9.0,
+    "rang_cible_utile": 2.7778
+   },
+   "acces_2326": {
+    "rang_premier_utile": 1.0,
+    "poids_moyen_utiles": 1.1667,
+    "poids_moyen_inutiles": 0.96,
+    "rang_premier_inutile": 9.0,
+    "rang_cible_utile": 2.7778
+   },
+   "note": "l'horodatage n'entre que dans les champs date/derniere_maj ; les poids, rangs et compteurs ne dependent que du jour et des tours",
+   "ecarte": true
+  },
+  "T_non_determinisme": {
+   "hypothese": "les ecarts viennent d'une vraie non-determinance",
+   "protocole": "deux executions independantes du meme jour 2026-12-26 sur le meme etat avant nuit 2",
+   "poids_identiques": true,
+   "reproduit_le_reel_publie": true,
+   "acces_1": {
+    "rang_premier_utile": 1.0,
+    "poids_moyen_utiles": 1.1667,
+    "poids_moyen_inutiles": 0.96,
+    "rang_premier_inutile": 9.0,
+    "rang_cible_utile": 2.7778
+   },
+   "acces_2": {
+    "rang_premier_utile": 1.0,
+    "poids_moyen_utiles": 1.1667,
+    "poids_moyen_inutiles": 0.96,
+    "rang_premier_inutile": 9.0,
+    "rang_cible_utile": 2.7778
+   },
+   "ecarte": true
+  },
+  "T_jour_entree": {
+   "hypothese": "les ecarts viennent du jour d'entree : le rejeu S67 rejoue toujours la journee 2026-12-25, la nuit 2 reelle a consolide 2026-12-26",
+   "protocole": "meme fonction _reviser_souvenirs, meme etat avant nuit 2, seul le jour change (journee historique 2026-12-25 de 64 tours coupee au cycle 1 contre journee reelle 2026-12-26 de 1 tour)",
+   "acces_avec_jour_2026_12_25": {
+    "rang_premier_utile": 1.0,
+    "poids_moyen_utiles": 1.32,
+    "poids_moyen_inutiles": 0.9216,
+    "rang_premier_inutile": 9.0,
+    "rang_cible_utile": 2.7778
+   },
+   "acces_avec_jour_2026_12_26": {
+    "rang_premier_utile": 1.0,
+    "poids_moyen_utiles": 1.1667,
+    "poids_moyen_inutiles": 0.96,
+    "rang_premier_inutile": 9.0,
+    "rang_cible_utile": 2.7778
+   },
+   "reproduit_le_rejeu_publie": true,
+   "reproduit_le_reel_publie": true,
+   "rejeu_publie_nuit2": {
+    "rang_premier_utile": 1.0,
+    "poids_moyen_utiles": 1.32,
+    "poids_moyen_inutiles": 0.9216,
+    "rang_premier_inutile": 9.0,
+    "rang_cible_utile": 2.7778
+   },
+   "reel_publie_nuit2": {
+    "rang_premier_utile": 1.0,
+    "poids_moyen_utiles": 1.1667,
+    "poids_moyen_inutiles": 0.96,
+    "rang_premier_inutile": 9.0,
+    "rang_cible_utile": 2.7778
+   },
+   "retenu": true
+  }
+ },
+ "cause_isolee": "journee_rejouee_fixe",
+ "cause_detail": "le rejeu S67 (courbe.json, jour_rejoue=2026-12-25) applique 14 fois la consolidation de la journee 2026-12-25 (64 tours : 18 utiles +0.16, 4 synthetiques *0.96) ; la nuit 2 reelle a consolide la journee 2026-12-26 (1 tour valide : 1 utile +0.12, 0 affaibli). Le seul changement du jour d'entree reproduit exactement les deux valeurs (rejeu 1.32/0.9216 ; reel 1.1667/0.96) ; ni l'etat disque S70, ni l'horloge de rattrapage, ni une non-determinance ne sont causes.",
+ "decision": "marge_admise_comme_propriete_du_rejeu",
+ "decision_detail": "le rejeu S67 est un artefact scelle immuable (journee fixe 2026-12-25) : aucune correction du passe, aucun fichier S67/S70 modifie ; l'egalite « ecart = 0 » etait une sur-claim. La marge est admise comme propriete du rejeu et publiee comme intervalle attendu par nuit (intervalle_rejeu.json) ; un ecart dans l'intervalle est normal, hors intervalle = incident publie en tete.",
+ "ok": true
+}
